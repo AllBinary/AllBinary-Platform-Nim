@@ -40,19 +40,21 @@ proc getFactoryInstance*(t: typedesc[NullRotationAnimationFactory]): NullRotatio
 method getInstance*(this: NullRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: NullRotationAnimationFactory, animationInterface: Animation): Animation {.discardable.}
 method setInitialScale*(this: NullRotationAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/NullRotationAnimation2 as NullRotationAnimation2Module
 export NullRotationAnimation2Module
 
-var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue: NullRotationAnimationFactory
-var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYSet = false
+var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue: NullRotationAnimationFactory
+var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet = false
 proc NULL_ROTATION_ANIMATION_FACTORYStatic*(t: typedesc[NullRotationAnimationFactory]): NullRotationAnimationFactory =
-    if not NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYSet:
-        NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYSet = true
-        NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue = newNullRotationAnimationFactory()
-    NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue
+    if not NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet:
+        NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet = true
+        NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue = newNullRotationAnimationFactory()
+    NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue
 proc `NULL_ROTATION_ANIMATION_FACTORYStatic=`*(t: typedesc[NullRotationAnimationFactory], value: NullRotationAnimationFactory) =
-    NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYSet = true
-    NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue = value
+    NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet = true
+    NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullRotationAnimationFactory(this: NullRotationAnimationFactory) =
@@ -79,4 +81,10 @@ method getInstanceAnimation*(this: NullRotationAnimationFactory, animationInterf
 
 method setInitialScale*(this: NullRotationAnimationFactory, scaleProperties: ScaleProperties) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullRotationAnimationFactory() {.used.} =
+        discard NullRotationAnimationFactory.getFactoryInstance()
+        discard NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORYStatic
+
 

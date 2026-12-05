@@ -26,6 +26,7 @@ type
 proc newGDResources*(): GDResources
 proc getInstance*(t: typedesc[GDResources]): GDResources {.discardable.}
 
+
 var GDResources_instanceValue: GDResources
 var GDResources_instanceSet = false
 proc instance*(t: typedesc[GDResources]): GDResources =
@@ -34,9 +35,10 @@ proc instance*(t: typedesc[GDResources]): GDResources =
         GDResources_instanceValue = newGDResources()
     GDResources_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGDResources(this: GDResources) =
-    this.resourceStringArray = newJArrayFrom[string]([])
+    this.resourceStringArray = newJArray[system.string](0, "")
     this.currentLayoutRequiredTotal = 0
     discard
 
@@ -49,4 +51,10 @@ proc newGDResources*(): GDResources =
 
 proc getInstance*(t: typedesc[GDResources]): GDResources {.discardable.} =
         return GDResources.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGDResources() {.used.} =
+        discard GDResources.getInstance()
+        discard GDResources.instance
+
 

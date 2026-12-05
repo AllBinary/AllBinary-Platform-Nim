@@ -1,85 +1,105 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.api5
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/android/api1/ActivityFractureUtilAPI1 as ActivityFractureUtilAPI1Module
+export ActivityFractureUtilAPI1Module
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.api1.ActivityFractureUtilAPI1 import ActivityFractureUtilAPI1
+type
+    ActivityFractureUtilAPI5* = ref object of ActivityFractureUtilAPI1
+        FEATURE_TOUCHSCREEN_MULTITOUCH*: string
+        FEATURE_TOUCHSCREEN*: string
+        FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT*: string
+
+proc newActivityFractureUtilAPI5*(): ActivityFractureUtilAPI5
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI5]): ActivityFractureUtilAPI5 {.discardable.}
+method process*(this: ActivityFractureUtilAPI5, activity: Activity)
+method isTouch*(this: ActivityFractureUtilAPI5, activity: Activity): bool {.base, discardable.}
+method isMultiTouch*(this: ActivityFractureUtilAPI5, activity: Activity): bool {.base, discardable.}
+method isMultiTouchDistinct*(this: ActivityFractureUtilAPI5, activity: Activity): bool {.base, discardable.}
+method isFeature*(this: ActivityFractureUtilAPI5, activity: Activity, property: string): bool {.base, discardable.}
+
+import org/allbinary/input/motion/button/TouchScreenTypeFactory as TouchScreenTypeFactoryModule
+export TouchScreenTypeFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/input/motion/button/TouchScreenFactory as TouchScreenFactoryModule
+export TouchScreenFactoryModule
+
+var ActivityFractureUtilAPI5_instance5Value: ActivityFractureUtilAPI5
+var ActivityFractureUtilAPI5_instance5Set = false
+proc instance5*(t: typedesc[ActivityFractureUtilAPI5]): ActivityFractureUtilAPI5 =
+    if not ActivityFractureUtilAPI5_instance5Set:
+        ActivityFractureUtilAPI5_instance5Set = true
+        ActivityFractureUtilAPI5_instance5Value = newActivityFractureUtilAPI5()
+    ActivityFractureUtilAPI5_instance5Value
 
 
-class ActivityFractureUtilAPI5(ActivityFractureUtilAPI1):
-    instance5: ActivityFractureUtilAPI5 = None
+# Java field initializers run after the base initializer
+proc initFieldsActivityFractureUtilAPI5(this: ActivityFractureUtilAPI5) =
+    this.FEATURE_TOUCHSCREEN_MULTITOUCH = "android.hardware.touchscreen.multitouch"
+    this.FEATURE_TOUCHSCREEN = "android.hardware.touchscreen"
+    this.FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT = "android.hardware.touchscreen.multitouch.distinct"
+    discard
 
-    def _init_fields(self) -> None:
-        self.FEATURE_TOUCHSCREEN_MULTITOUCH: str = "android.hardware.touchscreen.multitouch"
-        self.FEATURE_TOUCHSCREEN: str = "android.hardware.touchscreen"
-        self.FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT: str = "android.hardware.touchscreen.multitouch.distinct"
+proc initActivityFractureUtilAPI5*(this: ActivityFractureUtilAPI5) =
+    initActivityFractureUtilAPI1(this)
+    this.initFieldsActivityFractureUtilAPI5()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newActivityFractureUtilAPI5*(): ActivityFractureUtilAPI5 =
+    result = ActivityFractureUtilAPI5()
+    initActivityFractureUtilAPI5(result)
 
-    @staticmethod
-    def getInstance() -> ActivityFractureUtilAPI5:
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI5]): ActivityFractureUtilAPI5 {.discardable.} =
         return ActivityFractureUtilAPI5.instance5
-    
 
-    def process(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        from org.allbinary.input.motion.button.TouchScreenTypeFactory import TouchScreenTypeFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.input.motion.button.TouchScreenFactory import TouchScreenFactory
-        touchScreenFactory: TouchScreenFactory = TouchScreenFactory.getInstance()
-        touchScreenTypeFactory: TouchScreenTypeFactory = TouchScreenTypeFactory.getInstance()
-        touchScreenFactory.setTouch(self.isTouch(activity))
-        touchScreenFactory.setMultiTouch(self.isMultiTouch(activity))
-        touchScreenFactory.setMultiTouchDistinct(self.isMultiTouchDistinct(activity))
+method process*(this: ActivityFractureUtilAPI5, activity: Activity) =
+        let touchScreenFactory: TouchScreenFactory = TouchScreenFactory.getInstance()
+        let touchScreenTypeFactory: TouchScreenTypeFactory = TouchScreenTypeFactory.getInstance()
+        touchScreenFactory.setTouch(this.isTouch(activity))
+        touchScreenFactory.setMultiTouch(this.isMultiTouch(activity))
+        touchScreenFactory.setMultiTouchDistinct(this.isMultiTouchDistinct(activity))
         touchScreenTypeFactory.update(activity)
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(str(touchScreenFactory), self, commonStrings.PROCESS)
-    
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        PreLogUtil.put(touchScreenFactory.toString(), this, commonStrings.PROCESS)
 
-    def isTouch(self, activity: Activity) -> bool:
-        from android.app.Activity import Activity
-        return self.isFeature(activity, self.FEATURE_TOUCHSCREEN)
-    
+method isTouch*(this: ActivityFractureUtilAPI5, activity: Activity): bool {.base, discardable.} =
+        return this.isFeature(activity, this.FEATURE_TOUCHSCREEN)
 
-    def isMultiTouch(self, activity: Activity) -> bool:
-        from android.app.Activity import Activity
-        return self.isFeature(activity, self.FEATURE_TOUCHSCREEN_MULTITOUCH)
-    
+method isMultiTouch*(this: ActivityFractureUtilAPI5, activity: Activity): bool {.base, discardable.} =
+        return this.isFeature(activity, this.FEATURE_TOUCHSCREEN_MULTITOUCH)
 
-    def isMultiTouchDistinct(self, activity: Activity) -> bool:
-        from android.app.Activity import Activity
-        return self.isFeature(activity, self.FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT)
-    
+method isMultiTouchDistinct*(this: ActivityFractureUtilAPI5, activity: Activity): bool {.base, discardable.} =
+        return this.isFeature(activity, this.FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT)
 
-    def isFeature(self, activity: Activity, property: str) -> bool:
-        from android.app.Activity import Activity
+method isFeature*(this: ActivityFractureUtilAPI5, activity: Activity, property: string): bool {.base, discardable.} =
         return activity.getPackageManager().hasSystemFeature(property)
-# from android.app.Activity import Activity
-# from org.allbinary.input.motion.button.TouchScreenTypeFactory import TouchScreenTypeFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.input.motion.button.TouchScreenFactory import TouchScreenFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckActivityFractureUtilAPI5() {.used.} =
+        discard ActivityFractureUtilAPI5.getInstance()
+        discard ActivityFractureUtilAPI5.instance5
 
 
-def _ActivityFractureUtilAPI5_instance5() -> object:
-    return ActivityFractureUtilAPI5()
-
-lazy_static(ActivityFractureUtilAPI5, "instance5", _ActivityFractureUtilAPI5_instance5)
+when declared(newActivityFractureUtilAPI5Hook0):
+    newActivityFractureUtilAPI5Hook0 = proc (): ActivityFractureUtilAPI1 = newActivityFractureUtilAPI5()
 

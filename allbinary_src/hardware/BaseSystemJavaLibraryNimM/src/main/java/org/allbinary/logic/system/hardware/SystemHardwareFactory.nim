@@ -37,6 +37,7 @@ proc initSystemHardwareFactory*(this: SystemHardwareFactory)
 proc getInstance*(t: typedesc[SystemHardwareFactory]): SystemHardwareFactory {.discardable.}
 method getInstance*(this: SystemHardwareFactory, operatingSystemInterface: GenericOperatingSystem): HardwareInterface {.base, discardable.}
 proc static_toString*(t: typedesc[SystemHardwareFactory]): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -53,6 +54,7 @@ proc instance*(t: typedesc[SystemHardwareFactory]): SystemHardwareFactory =
         SystemHardwareFactory_instanceSet = true
         SystemHardwareFactory_instanceValue = newSystemHardwareFactory()
     SystemHardwareFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSystemHardwareFactory(this: SystemHardwareFactory) =
@@ -88,7 +90,15 @@ proc static_toString*(t: typedesc[SystemHardwareFactory]): string {.discardable.
         osBuffer.append("Hardware Info: \n")
         if (not jIsNil(systemHardwareFactory.hardwareInterface)):
             osBuffer.append(systemHardwareFactory.hardwareInterface.toString())
+            discard
         else:
             osBuffer.append(StringUtil.getInstance().NULL_STRING)
         return osBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckSystemHardwareFactory() {.used.} =
+        discard SystemHardwareFactory.getInstance()
+        discard SystemHardwareFactory.static_toString()
+        discard SystemHardwareFactory.instance
+
 

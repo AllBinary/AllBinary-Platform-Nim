@@ -79,6 +79,31 @@ method getDx*(this: ScrollSelectionForm): int32 {.base, discardable.}
 method getDy*(this: ScrollSelectionForm): int32 {.base, discardable.}
 method setButtonBasicColor*(this: ScrollSelectionForm, buttonBasicColor: BasicColor) {.base.}
 method getButtonBasicColor*(this: ScrollSelectionForm): BasicColor {.base, discardable.}
+
+var ScrollSelectionForm_INSIDE_FORMValue: string
+var ScrollSelectionForm_INSIDE_FORMSet = false
+proc INSIDE_FORMPrivate*(t: typedesc[ScrollSelectionForm]): string =
+    if not ScrollSelectionForm_INSIDE_FORMSet:
+        ScrollSelectionForm_INSIDE_FORMSet = true
+        ScrollSelectionForm_INSIDE_FORMValue = " inside form"
+    ScrollSelectionForm_INSIDE_FORMValue
+
+var ScrollSelectionForm_IS_IN_FORMValue: string
+var ScrollSelectionForm_IS_IN_FORMSet = false
+proc IS_IN_FORMPrivate*(t: typedesc[ScrollSelectionForm]): string =
+    if not ScrollSelectionForm_IS_IN_FORMSet:
+        ScrollSelectionForm_IS_IN_FORMSet = true
+        ScrollSelectionForm_IS_IN_FORMValue = "isInForm"
+    ScrollSelectionForm_IS_IN_FORMValue
+
+var ScrollSelectionForm_GET_SELECTED_INDEXValue: string
+var ScrollSelectionForm_GET_SELECTED_INDEXSet = false
+proc GET_SELECTED_INDEXPrivate*(t: typedesc[ScrollSelectionForm]): string =
+    if not ScrollSelectionForm_GET_SELECTED_INDEXSet:
+        ScrollSelectionForm_GET_SELECTED_INDEXSet = true
+        ScrollSelectionForm_GET_SELECTED_INDEXValue = "getSelectedIndexForPoint"
+    ScrollSelectionForm_GET_SELECTED_INDEXValue
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -122,6 +147,7 @@ proc NULL_SCROLL_SELECTION_FORM*(t: typedesc[ScrollSelectionForm]): JObject =
 proc `NULL_SCROLL_SELECTION_FORM=`*(t: typedesc[ScrollSelectionForm], value: JObject) =
     ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMSet = true
     ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMValue = value
+
 var ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMValue: JObject
 var ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMSet = false
 proc NULL_SCROLL_SELECTION_HORIZONTAL_FORM*(t: typedesc[ScrollSelectionForm]): JObject =
@@ -132,27 +158,7 @@ proc NULL_SCROLL_SELECTION_HORIZONTAL_FORM*(t: typedesc[ScrollSelectionForm]): J
 proc `NULL_SCROLL_SELECTION_HORIZONTAL_FORM=`*(t: typedesc[ScrollSelectionForm], value: JObject) =
     ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMSet = true
     ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMValue = value
-var ScrollSelectionForm_INSIDE_FORMValue: string
-var ScrollSelectionForm_INSIDE_FORMSet = false
-proc INSIDE_FORM*(t: typedesc[ScrollSelectionForm]): string =
-    if not ScrollSelectionForm_INSIDE_FORMSet:
-        ScrollSelectionForm_INSIDE_FORMSet = true
-        ScrollSelectionForm_INSIDE_FORMValue = " inside form"
-    ScrollSelectionForm_INSIDE_FORMValue
-var ScrollSelectionForm_IS_IN_FORMValue: string
-var ScrollSelectionForm_IS_IN_FORMSet = false
-proc IS_IN_FORM*(t: typedesc[ScrollSelectionForm]): string =
-    if not ScrollSelectionForm_IS_IN_FORMSet:
-        ScrollSelectionForm_IS_IN_FORMSet = true
-        ScrollSelectionForm_IS_IN_FORMValue = "isInForm"
-    ScrollSelectionForm_IS_IN_FORMValue
-var ScrollSelectionForm_GET_SELECTED_INDEXValue: string
-var ScrollSelectionForm_GET_SELECTED_INDEXSet = false
-proc GET_SELECTED_INDEX*(t: typedesc[ScrollSelectionForm]): string =
-    if not ScrollSelectionForm_GET_SELECTED_INDEXSet:
-        ScrollSelectionForm_GET_SELECTED_INDEXSet = true
-        ScrollSelectionForm_GET_SELECTED_INDEXValue = "getSelectedIndexForPoint"
-    ScrollSelectionForm_GET_SELECTED_INDEXValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsScrollSelectionForm(this: ScrollSelectionForm) =
@@ -211,12 +217,15 @@ method init*(this: ScrollSelectionForm, rectangle: Rectangle, formType: FormType
         if (jSame(formType, formTypeFactory.HORIZONTAL_FORM)):
             this.scrollSelectionFormFormTypeItemIndexPaintable = newScrollSelectionFormHorizontalPaintable(this)
             this.formTypeItemIndexDx = newScrollSelectionFormHorizontalDx(this)
+            discard
         elif (jSame(formType, formTypeFactory.VERTICAL_CENTER_FORM)):
             this.scrollSelectionFormFormTypeItemIndexPaintable = newScrollSelectionFormVerticalPaintable(this)
             this.formTypeItemIndexDx = newScrollSelectionFormVericalDx(this)
+            discard
         elif (jSame(formType, formTypeFactory.TEMP_HORIZONTAL_FORM)):
             this.scrollSelectionFormFormTypeItemIndexPaintable = newScrollSelectionFormTempHorizontalPaintable(this)
             this.formTypeItemIndexDx = newScrollSelectionFormTempHorizontalDx(this)
+            discard
         elif (jSame(formType, formTypeFactory.NULL_FORM_TYPE)):
             discard
         else:
@@ -280,7 +289,7 @@ method getSelectedIndexForPoint*(this: ScrollSelectionForm, point: GPoint): int3
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(commonLabels.TOTAL_LABEL)
         stringBuffer.appendint(size)
-        this.logUtil.putF(stringBuffer.toString(), this, ScrollSelectionForm.GET_SELECTED_INDEX)
+        this.logUtil.putF(stringBuffer.toString(), this, ScrollSelectionForm.GET_SELECTED_INDEXPrivate)
         var item: ABCustomItem = nil
         var width: int32 = 0
         var height: int32 = 0
@@ -300,7 +309,7 @@ method getSelectedIndexForPoint*(this: ScrollSelectionForm, point: GPoint): int3
                     stringBuffer.append(CommonSeps.getInstance().SPACE)
                     stringBuffer.append(commonLabels.INDEX_LABEL)
                     stringBuffer.appendint(index)
-                    this.logUtil.putF(stringBuffer.toString(), this, ScrollSelectionForm.GET_SELECTED_INDEX)
+                    this.logUtil.putF(stringBuffer.toString(), this, ScrollSelectionForm.GET_SELECTED_INDEXPrivate)
                     return index
                 if (jSame(this.formType, formTypeFactory.HORIZONTAL_FORM)):
                     dx = dx +% width +% this.border
@@ -324,11 +333,13 @@ method processInputKey*(this: ScrollSelectionForm, gameKeyCode: int32): int32 {.
         if (jSame(this.formType, formTypeFactory.HORIZONTAL_FORM)) or (jSame(this.formType, formTypeFactory.TEMP_HORIZONTAL_FORM)):
             if gameKeyCode == Canvas.RIGHT:
                 index = index +% 1
+                discard
             elif gameKeyCode == Canvas.LEFT:
                 index = index -% 1
         elif (jSame(this.formType, formTypeFactory.VERTICAL_CENTER_FORM)):
             if gameKeyCode == Canvas.DOWN:
                 index = index +% 1
+                discard
             elif gameKeyCode == Canvas.UP:
                 index = index -% 1
         elif (jSame(this.formType, formTypeFactory.NULL_FORM_TYPE)):
@@ -338,15 +349,17 @@ method processInputKey*(this: ScrollSelectionForm, gameKeyCode: int32): int32 {.
         let max: int32 = this.size() -% 1
         if index < 0:
             this.setSelectedIndex(0)
+            discard
         elif index > max:
             this.setSelectedIndex(max)
+            discard
         else:
             this.setSelectedIndex(index)
         return -1
 
 method isInForm*(this: ScrollSelectionForm, point: GPoint): bool {.base, discardable.} =
         if this.rectangleCollisionUtil.isInside(this.x, this.y -% this.halfBorder, this.rectangle.getMaxX() +% this.border, this.rectangle.getMaxY() +% this.border, point.getX(), point.getY()):
-            this.logUtil.putF(newStringMaker().append(StringUtil.getInstance().toString(point)).append(ScrollSelectionForm.INSIDE_FORM).toString(), this, ScrollSelectionForm.IS_IN_FORM)
+            this.logUtil.putF(newStringMaker().append(StringUtil.getInstance().toString(point)).append(ScrollSelectionForm.INSIDE_FORMPrivate).toString(), this, ScrollSelectionForm.IS_IN_FORMPrivate)
             return true
         return false
 
@@ -378,6 +391,15 @@ method setButtonBasicColor*(this: ScrollSelectionForm, buttonBasicColor: BasicCo
 
 method getButtonBasicColor*(this: ScrollSelectionForm): BasicColor {.base, discardable.} =
         return this.buttonBasicColor
+
+when defined(jStaticCheck):
+    proc jStaticCheckScrollSelectionForm() {.used.} =
+        discard ScrollSelectionForm.createForm(default(string), default(JArray[ABCustomItem]), default(ItemPaintableFactory), default(int32), default(BasicColor), default(BasicColor))
+        discard ScrollSelectionForm.getNullScrollSelectionForm()
+        discard ScrollSelectionForm.getNullScrollSelectionFormHorizontal()
+        discard ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM
+        discard ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM
+
 
 when declared(newScrollSelectionFormHook7):
     newScrollSelectionFormHook7 = proc (title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, border: int32, adjustedExtraBorder: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): PaintableForm = newScrollSelectionForm(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)

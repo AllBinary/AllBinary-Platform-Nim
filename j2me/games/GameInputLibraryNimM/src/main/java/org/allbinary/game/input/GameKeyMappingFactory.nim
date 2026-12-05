@@ -29,6 +29,7 @@ proc initGameKeyMappingFactory*(this: GameKeyMappingFactory)
 proc getInstance*(t: typedesc[GameKeyMappingFactory]): GameKeyMappingFactory {.discardable.}
 method getGameKey*(this: GameKeyMappingFactory, key: int32): GameKey {.base, discardable.}
 method setGameKey*(this: GameKeyMappingFactory, gameKey: GameKey) {.base.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/game/input/InputFactory as InputFactoryModule
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[GameKeyMappingFactory]): JObject =
 proc `instance=`*(t: typedesc[GameKeyMappingFactory], value: JObject) =
     GameKeyMappingFactory_instanceSet = true
     GameKeyMappingFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameKeyMappingFactory(this: GameKeyMappingFactory) =
@@ -94,4 +96,10 @@ method getGameKey*(this: GameKeyMappingFactory, key: int32): GameKey {.base, dis
 
 method setGameKey*(this: GameKeyMappingFactory, gameKey: GameKey) {.base.} =
         this.intKeyToGameKey[gameKey.getId()] = gameKey
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyMappingFactory() {.used.} =
+        discard GameKeyMappingFactory.getInstance()
+        discard GameKeyMappingFactory.instance
+
 

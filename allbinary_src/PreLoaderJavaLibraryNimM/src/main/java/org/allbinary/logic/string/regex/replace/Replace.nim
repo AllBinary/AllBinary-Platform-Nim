@@ -1,182 +1,215 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string.regex.replace
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/J2SEUtil as J2SEUtilModule
+export J2SEUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+
+type
+    Replace* = ref object of JObject
+        logUtil*: LogUtil
+        j2seUtil*: J2SEUtil
+        REPLACERS_U*: string
+        ALL*: string
+        FOUND_KEY*: string
+        hashMap*: HashMap
+
+proc newReplace*(key: string, value: string): Replace
+proc newReplace*(keys: JArray[string], values: JArray[string]): Replace
+proc newReplace*(hashMap: HashMap): Replace
+proc initReplace*(this: Replace, key: string, value: string)
+proc initReplace*(this: Replace, keys: JArray[string], values: JArray[string])
+proc initReplace*(this: Replace, hashMap: HashMap)
+method all*(this: Replace, replace: string): string {.base, discardable.}
+method upTo*(this: Replace, replace: string, total: int32): string {.base, discardable.}
+method line*(this: Replace, replace: string): string {.base, discardable.}
+proc main*(t: typedesc[Replace], args: JArray[string])
+
+import org/allbinary/globals/AppUrlGlobals as AppUrlGlobalsModule
+export AppUrlGlobalsModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
 
 
-
-class Replace:
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.J2SEUtil import J2SEUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.j2seUtil: J2SEUtil = J2SEUtil.getInstance()
-        self.REPLACERS_: str = "Replacers: "
-        self.ALL: str = "all"
-        self.FOUND_KEY: str = "found key total: "
-        self.hashMap: HashMap = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsReplace(this: Replace) =
+    this.logUtil = LogUtil.getInstance()
+    this.j2seUtil = J2SEUtil.getInstance()
+    this.REPLACERS_U = "Replacers: "
+    this.ALL = "all"
+    this.FOUND_KEY = "found key total: "
     
+    discard
 
-    def _constructor2(self, key: str, value: str) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        self._init_fields()
-        self.hashMap = StdUtil.getInstance().createHashMap()
-        self.hashMap.put([key], [value])
-    
+proc initReplace*(this: Replace, key: string, value: string) =
+        this.initFieldsReplace()
+        this.hashMap = StdUtil.getInstance().createHashMap()
+        this.hashMap.put(newJArrayFrom[string]([key]), newJArrayFrom[string]([value]))
 
-    def _constructor2(self, keys: list[str], values: list[str]) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        self._init_fields()
-        self.hashMap = StdUtil.getInstance().createHashMap()
-        self.hashMap.put(keys, values)
-    
+proc newReplace*(key: string, value: string): Replace =
+    result = Replace()
+    initReplace(result, key, value)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.hashMap = hashMap
-    
+proc initReplace*(this: Replace, keys: JArray[string], values: JArray[string]) =
+        this.initFieldsReplace()
+        this.hashMap = StdUtil.getInstance().createHashMap()
+        this.hashMap.put(keys, values)
 
-    def all(self, replace: str) -> str:
-        return self.upTo(replace, -2147483648)
-    
+proc newReplace*(keys: JArray[string], values: JArray[string]): Replace =
+    result = Replace()
+    initReplace(result, keys, values)
 
-    def upTo(self, replace: str, total: int) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        newStringBuffer: StringMaker = StringMaker()
-        totalNumberOfReplaces: int = 0
-        keys: list[str] = None
-        values: list[str] = None
-        keyArray: list[object] = self.j2seUtil.getHashMapAsArray(self.hashMap)
-        size: int = len(keyArray)
-        for index2 in range(0, size):
-            keys = keyArray[index2]
-            values = self.hashMap.get(keys)
-            foundTotal: int = 0
-            index: int = 0
-            nextKey: str = None
-            end: int = 0
-            nextSecondKey: str = None
-            begin2: int = 0
-            while index < len(replace):
-                begin: int = replace.find(keys[0], index)
-                if begin != -1:
-                    foundTotal += 1
-                    if foundTotal % 100 == 0:
-                        print(self.FOUND_KEY + str(foundTotal))
-                    nextKey = keys[0]
-                    end = begin + len(nextKey)
-                    newStringBuffer.delete(0, newStringBuffer.length())
-                    newStringBuffer.append(replace[0:begin])
-                    newStringBuffer.append(values[0])
-                    index = newStringBuffer.length()
-                    newStringBuffer.append(replace[end:len(replace)])
-                    replace = str(newStringBuffer)
-                    if len(keys) > 1:
-                        nextSecondKey = keys[1]
-                        begin2 = replace.find(nextSecondKey, index)
-                        if begin2 != -1:
-                            end2: int = begin2 + len(nextSecondKey)
-                            newStringBuffer.delete(0, newStringBuffer.length())
-                            newStringBuffer.append(replace[0:begin2])
-                            newStringBuffer.append(values[1])
-                            index = newStringBuffer.length()
-                            newStringBuffer.append(replace[end2:len(replace)])
-                            replace = str(newStringBuffer)
-                    totalNumberOfReplaces += 1
-                    if total != -2147483648 and totalNumberOfReplaces >= total:
-                        break
-                else:
-                    break
-        if totalNumberOfReplaces > 0:
-            if LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().REPLACE):
-                self.logUtil.putF("Total Number Of Replaces: " + str(totalNumberOfReplaces), self, self.ALL)
-        return replace
-    
+proc initReplace*(this: Replace, hashMap: HashMap) =
+        this.initFieldsReplace()
+        this.hashMap = hashMap
 
-    def line(self, replace: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        newStringBuffer: StringMaker = StringMaker()
-        totalNumberOfReplaces: int = 0
-        key: str = None
-        value: str = None
-        keyArray: list[object] = self.j2seUtil.getHashMapAsArray(self.hashMap)
-        size: int = len(keyArray)
-        for index2 in range(0, size):
-            key = keyArray[index2]
-            value = self.hashMap.get(key)
-            index: int = 0
-            while index < len(replace):
-                newStringBuffer.delete(0, newStringBuffer.length())
-                begin: int = replace.find(key, index)
-                if begin != -1:
-                    print(self.FOUND_KEY)
-                    end: int = replace.find('\n', begin + len(key)) + 1
-                    if end >= 0:
-                        newStringBuffer.append(replace[0:begin])
+proc newReplace*(hashMap: HashMap): Replace =
+    result = Replace()
+    initReplace(result, hashMap)
+
+method all*(this: Replace, replace: string): string {.base, discardable.} =
+        return this.upTo(replace, Integer.MIN_VALUE)
+
+method upTo*(this: Replace, replace: string, total: int32): string {.base, discardable.} =
+        var replace = replace
+        let newStringBuffer: StringMaker = newStringMaker()
+        var totalNumberOfReplaces: int32 = 0
+        var keys: JArray[string] = nil
+        var values: JArray[string] = nil
+        let keyArray: JArray[JObject] = this.j2seUtil.getHashMapAsArray(this.hashMap)
+        let size: int32 = keyArray.length
+        block:
+            var index2: int32 = 0
+            while index2 < size:
+                defer: index2 = index2 +% 1
+                keys = jObjectsToStrings(keyArray[index2])
+                values = jObjectsToStrings(this.hashMap.get(keys))
+                var foundTotal: int64 = 0'i64
+                var index: int32 = 0
+                var nextKey: string = ""
+                var `end`: int32 = 0
+                var nextSecondKey: string = ""
+                var begin2: int32 = 0
+                while index < jLength(replace):
+                    let begin: int32 = jIndexOf(replace, keys[0], index)
+                    if begin != -1:
+                        foundTotal = foundTotal +% 1
+                        if foundTotal mod 100'i64 == 0'i64:
+                            echo jstr(jstr(this.FOUND_KEY) & jstr(foundTotal))
+                        nextKey = keys[0]
+                        `end` = begin +% jLength(nextKey)
+                        newStringBuffer.delete(0, newStringBuffer.length())
+                        newStringBuffer.append(jSubstring(replace, 0, begin))
+                        newStringBuffer.append(values[0])
                         index = newStringBuffer.length()
-                        newStringBuffer.append(replace[end:len(replace)])
-                        replace = str(newStringBuffer)
-                        totalNumberOfReplaces += 1
-                else:
-                    break
-        if LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().REPLACE):
-            self.logUtil.putF("Total Number Of Replaces: " + str(totalNumberOfReplaces), self, self.ALL)
+                        newStringBuffer.append(jSubstring(replace, `end`, jLength(replace)))
+                        replace = newStringBuffer.toString()
+                        if keys.length > 1:
+                            nextSecondKey = keys[1]
+                            begin2 = jIndexOf(replace, nextSecondKey, index)
+                            if begin2 != -1:
+                                let end2: int32 = begin2 +% jLength(nextSecondKey)
+                                newStringBuffer.delete(0, newStringBuffer.length())
+                                newStringBuffer.append(jSubstring(replace, 0, begin2))
+                                newStringBuffer.append(values[1])
+                                index = newStringBuffer.length()
+                                newStringBuffer.append(jSubstring(replace, end2, jLength(replace)))
+                                replace = newStringBuffer.toString()
+                        totalNumberOfReplaces = totalNumberOfReplaces +% 1
+                        if total != Integer.MIN_VALUE and totalNumberOfReplaces >= total:
+                            break
+                    else:
+                        break
+        if totalNumberOfReplaces > 0:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().REPLACE):
+                this.logUtil.putF(jstr("Total Number Of Replaces: ") & jstr(totalNumberOfReplaces), this, this.ALL)
         return replace
-    
 
-    @staticmethod
-    def main(args: list[str]) -> None:
-        from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method line*(this: Replace, replace: string): string {.base, discardable.} =
+        var replace = replace
+        let newStringBuffer: StringMaker = newStringMaker()
+        var totalNumberOfReplaces: int32 = 0
+        var key: string = ""
+        var value: string = ""
+        let keyArray: JArray[JObject] = this.j2seUtil.getHashMapAsArray(this.hashMap)
+        let size: int32 = keyArray.length
+        block:
+            var index2: int32 = 0
+            while index2 < size:
+                defer: index2 = index2 +% 1
+                key = jstr(keyArray[index2])
+                value = jstr(this.hashMap.get(key))
+                var index: int32 = 0
+                while index < jLength(replace):
+                    newStringBuffer.delete(0, newStringBuffer.length())
+                    let begin: int32 = jIndexOf(replace, key, index)
+                    if begin != -1:
+                        echo jstr(this.FOUND_KEY)
+                        let `end`: int32 = jIndexOf(replace, uint16(ord('\n')), begin +% jLength(key)) +% 1
+                        if `end` >= 0:
+                            newStringBuffer.append(jSubstring(replace, 0, begin))
+                            index = newStringBuffer.length()
+                            newStringBuffer.append(jSubstring(replace, `end`, jLength(replace)))
+                            replace = newStringBuffer.toString()
+                            totalNumberOfReplaces = totalNumberOfReplaces +% 1
+                    else:
+                        break
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().REPLACE):
+            this.logUtil.putF(jstr("Total Number Of Replaces: ") & jstr(totalNumberOfReplaces), this, this.ALL)
+        return replace
+
+proc main*(t: typedesc[Replace], args: JArray[string]) =
         try:
-            stringUtil: StringUtil = StringUtil.getInstance()
-            appUrlGlobals: AppUrlGlobals = AppUrlGlobals()
+            let stringUtil: StringUtil = StringUtil.getInstance()
+            var appUrlGlobals: AppUrlGlobals = newAppUrlGlobals()
             appUrlGlobals.setWebappPath("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools")
-            self.URLGLOBALS.init(appUrlGlobals)
-            testString: str = "\"super gun\" big tank \"goodgunriflegun"
-            replace: Replace = Replace("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")
-            print("Old String: " + testString)
+            URLGLOBALS.init(appUrlGlobals)
+            var testString: string = "\"super gun\" big tank \"goodgunriflegun"
+            var replace: Replace = newReplace("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")
+            echo jstr(jstr("Old String: ") & jstr(testString))
             testString = replace.all(testString)
-            print("New String: " + testString)
-            replaceCat: Replace = Replace("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", stringUtil.EMPTY_STRING)
+            echo jstr(jstr("New String: ") & jstr(testString))
+            var replaceCat: Replace = newReplace("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", stringUtil.EMPTY_STRING)
             testString = replaceCat.all(testString)
-            print("New String: " + testString)
-        except Exception as e:
-            pass
-# from java.util.HashMap import HashMap
-# from org.allbinary.J2SEUtil import J2SEUtil
-# from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+            echo jstr(jstr("New String: ") & jstr(testString))
+        except CatchableError as jcaught:
+            discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckReplace() {.used.} =
+        Replace.main(default(JArray[string]))
 
 

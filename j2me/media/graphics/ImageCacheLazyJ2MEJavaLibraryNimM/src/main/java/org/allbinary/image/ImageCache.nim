@@ -19,6 +19,7 @@
 import allbinary_java
 import java/lang/Thread as ThreadModule
 export ThreadModule
+import java/lang/ClassLoader as ClassLoaderModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
 import javax/microedition/lcdui/Image as ImageModule
@@ -311,7 +312,7 @@ method get*(this: ImageCache, caller: string, width: int32, height: int32): Imag
         var foundIndex: int32 = this.getIndexWH(width, height)
         var image: Image = this.getFromAvailable(foundIndex, width, height)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
-            this.volume = this.volume + width *% height
+            this.volume = this.volume + (width *% height)
             if this.volume > 32000:
                 this.tsUtil.gc()
                 this.volume = 0
@@ -423,6 +424,11 @@ method initProgress*(this: ImageCache) =
 
 method isLazy*(this: ImageCache): bool {.base, discardable.} =
         return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageCache() {.used.} =
+        discard ImageCache.NULL_IMAGE_CACHE
+
 
 when declared(newImageCacheHook0):
     newImageCacheHook0 = proc (): ImageCacheBase = newImageCache()

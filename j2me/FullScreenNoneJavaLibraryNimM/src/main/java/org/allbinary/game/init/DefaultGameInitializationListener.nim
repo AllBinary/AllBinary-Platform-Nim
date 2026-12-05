@@ -40,6 +40,7 @@ proc newDefaultGameInitializationListener*(): DefaultGameInitializationListener
 proc initDefaultGameInitializationListener*(this: DefaultGameInitializationListener)
 method onEvent*(this: DefaultGameInitializationListener, eventObject: AllBinaryEventObject)
 method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializedEvent: GameInitializedEvent)
+
 import org/allbinary/game/configuration/event/GameInitializedEventHandler as GameInitializedEventHandlerModule
 export GameInitializedEventHandlerModule
 import org/allbinary/game/resource/FeatureResourceInitializationUtil as FeatureResourceInitializationUtilModule
@@ -83,6 +84,7 @@ method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializ
             FeatureResourceInitializationUtil.getInstance().init(gameInitializedEvent.getLevel())
             if this.firstTime:
                 this.firstTime = false
+                discard
             else:
                 this.swtJOGLProcessor.onSurfaceChanged()
         except CatchableError as jcaught:

@@ -21,4 +21,7 @@ import allbinary_java
 type
     BasicAnimationInterfaceFactoryInterface* = ref object of JObject
 
+proc newBasicAnimationInterfaceFactoryInterface*(): BasicAnimationInterfaceFactoryInterface = BasicAnimationInterfaceFactoryInterface()
+
+
 

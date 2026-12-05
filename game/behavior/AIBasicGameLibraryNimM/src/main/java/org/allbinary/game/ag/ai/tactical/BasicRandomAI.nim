@@ -45,6 +45,7 @@ type
 proc newBasicRandomAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput, inputProbability: InputProbability, visitor: Visitor): BasicRandomAI
 proc initBasicRandomAI*(this: BasicRandomAI, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput, inputProbability: InputProbability, visitor: Visitor)
 method processAI*(this: BasicRandomAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule
@@ -56,7 +57,7 @@ proc initFieldsBasicRandomAI(this: BasicRandomAI) =
     this.i_random = 0
     
     
-    this.keyArray = newJArrayFrom[int32]([Canvas.UP, Canvas.DOWN, Canvas.LEFT, Canvas.RIGHT, Canvas.KEY_NUM1, Canvas.KEY_NUM7, Canvas.KEY_NUM9])
+    this.keyArray = newJArrayFrom[int32]([int32(Canvas.UP), int32(Canvas.DOWN), int32(Canvas.LEFT), int32(Canvas.RIGHT), int32(Canvas.KEY_NUM1), int32(Canvas.KEY_NUM7), int32(Canvas.KEY_NUM9)])
     this.myRandomFactory = MyRandomFactory.getInstance()
     discard
 

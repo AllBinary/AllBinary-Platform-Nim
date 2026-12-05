@@ -1,29 +1,42 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/communication/sql/AbSqlBasic as AbSqlBasicModule
+export AbSqlBasicModule
 
-from org.allbinary.logic.communication.sql.AbSqlBasic import AbSqlBasic
+type
+    AbSqlTablePresentation* = ref object of AbSqlBasic
+
+proc newAbSqlTablePresentation*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlTablePresentation
+proc initAbSqlTablePresentation*(this: AbSqlTablePresentation, databaseConnectionInfoInterface: DbConnectionInfo)
 
 
-class AbSqlTablePresentation(AbSqlBasic):
-    
 
-    def __init__(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        super().__init__(databaseConnectionInfoInterface)
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
+proc initAbSqlTablePresentation*(this: AbSqlTablePresentation, databaseConnectionInfoInterface: DbConnectionInfo) =
+        initAbSqlBasic(this, databaseConnectionInfoInterface)
 
+proc newAbSqlTablePresentation*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlTablePresentation =
+    result = AbSqlTablePresentation()
+    initAbSqlTablePresentation(result, databaseConnectionInfoInterface)
+
+when declared(newAbSqlTablePresentationHook1):
+    newAbSqlTablePresentationHook1 = proc (databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBasic = newAbSqlTablePresentation(databaseConnectionInfoInterface)
 

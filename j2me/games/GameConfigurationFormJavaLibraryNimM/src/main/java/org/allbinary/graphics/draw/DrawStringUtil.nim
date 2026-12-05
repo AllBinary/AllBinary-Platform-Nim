@@ -29,6 +29,7 @@ proc newDrawStringUtil*(): DrawStringUtil
 proc getInstance*(t: typedesc[DrawStringUtil]): DrawStringUtil {.discardable.}
 method drawCenterString*(this: DrawStringUtil, graphics: Graphics, string: string, offset: int32, length: int32, x: int32, y: int32) {.base.}
 method drawCenterStrings*(this: DrawStringUtil, graphics: Graphics, stringArray: JArray[string], maxWidth: int32, charHeight: int32, x: int32, y: int32) {.base.}
+
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[DrawStringUtil]): DrawStringUtil =
         DrawStringUtil_instanceSet = true
         DrawStringUtil_instanceValue = newDrawStringUtil()
     DrawStringUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDrawStringUtil(this: DrawStringUtil) =
@@ -98,4 +100,10 @@ method drawCenterStrings*(this: DrawStringUtil, graphics: Graphics, stringArray:
                         offset = offset +% currentLength
                         currentLength = linePortion
                     extraLines = extraLines -% 1
+
+when defined(jStaticCheck):
+    proc jStaticCheckDrawStringUtil() {.used.} =
+        discard DrawStringUtil.getInstance()
+        discard DrawStringUtil.instance
+
 

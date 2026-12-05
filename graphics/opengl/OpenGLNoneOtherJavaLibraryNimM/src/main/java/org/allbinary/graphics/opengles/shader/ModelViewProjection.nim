@@ -24,6 +24,7 @@ type
 proc newModelViewProjection*(): ModelViewProjection
 proc getInstance*(t: typedesc[ModelViewProjection]): ModelViewProjection {.discardable.}
 method get*(this: ModelViewProjection): JArray[float32] {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[ModelViewProjection]): ModelViewProjection =
         ModelViewProjection_instanceSet = true
         ModelViewProjection_instanceValue = newModelViewProjection()
     ModelViewProjection_instanceValue
+
 
 proc initModelViewProjection*(this: ModelViewProjection) =
     discard
@@ -47,4 +49,10 @@ proc getInstance*(t: typedesc[ModelViewProjection]): ModelViewProjection {.disca
 
 method get*(this: ModelViewProjection): JArray[float32] {.base, discardable.} =
         return NullUtil.getInstance().NULL_FLOAT_ARRAY
+
+when defined(jStaticCheck):
+    proc jStaticCheckModelViewProjection() {.used.} =
+        discard ModelViewProjection.getInstance()
+        discard ModelViewProjection.instance
+
 

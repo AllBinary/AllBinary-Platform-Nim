@@ -1,112 +1,130 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    ImageTypes* = ref object of JObject
+        vector*: BasicArrayList
+
+proc newImageTypes*(): ImageTypes
+proc newImageTypes*(node: Node): ImageTypes
+proc initImageTypes*(this: ImageTypes)
+proc initImageTypes*(this: ImageTypes, node: Node)
+proc valueOf*(t: typedesc[ImageTypes], anyType: JArray[JObject]): ImageTypes {.discardable.}
+method getVector*(this: ImageTypes): BasicArrayList {.base, discardable.}
+method toXmlNode*(this: ImageTypes, document: Document): Node {.base, discardable.}
+method toString*(this: ImageTypes): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/input/media/image/InputImageType as InputImageTypeModule
+export InputImageTypeModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputData as ImageActionScriptOutputDataModule
+export ImageActionScriptOutputDataModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsImageTypes(this: ImageTypes) =
+    this.vector = newBasicArrayListD()
+    discard
 
-class ImageTypes:
+proc initImageTypes*(this: ImageTypes) =
+        this.initFieldsImageTypes()
+        discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.vector: BasicArrayList = BasicArrayListD()
+proc newImageTypes*(): ImageTypes =
+    result = ImageTypes()
+    initImageTypes(result)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initImageTypes*(this: ImageTypes, node: Node) =
+        this.initFieldsImageTypes()
+        var nodeList: NodeList = node.getChildNodes()
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var childNode: Node = nodeList.item(index)
+                if childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPE) == 0:
+                    var nextImageTypeString: string = DomNodeHelper.getTextNodeValue(childNode)
+                    this.getVector().add(InputImageType.getInstance(nextImageTypeString))
+                    discard
+                else:
+                    raise newJException("Exception", "ImageTypes Unknown Node")
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-    
+proc newImageTypes*(node: Node): ImageTypes =
+    result = ImageTypes()
+    initImageTypes(result, node)
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.input.media.image.InputImageType import InputImageType
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        self._init_fields()
-        nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
-            childNode: Node = nodeList.item(index)
-            if childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPE) == 0:
-                nextImageTypeString: str = DomNodeHelper.getTextNodeValue(childNode)
-                self.getVector().add(InputImageType.getInstance(nextImageTypeString))
-            else:
-                raise Exception("ImageTypes Unknown Node")
-    
-
-    @staticmethod
-    def valueOf(anyType: list[object]) -> ImageTypes:
-        from org.allbinary.input.media.image.InputImageType import InputImageType
-        imageTypes: ImageTypes = ImageTypes()
-        for index in range(0, len(anyType)):
-            imageType: InputImageType = InputImageType.getInstance(anyType[index])
-            imageTypes.getVector().add(imageType)
+proc valueOf*(t: typedesc[ImageTypes], anyType: JArray[JObject]): ImageTypes {.discardable.} =
+        var imageTypes: ImageTypes = newImageTypes()
+        block:
+            var index: int32 = 0
+            while index < anyType.length:
+                defer: index = index +% 1
+                var imageType: InputImageType = InputImageType.getInstance(jstr(anyType[index]))
+                imageTypes.getVector().add(imageType)
         return imageTypes
-    
 
-    def getVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.vector
-    
+method getVector*(this: ImageTypes): BasicArrayList {.base, discardable.} =
+        return this.vector
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.input.media.image.InputImageType import InputImageType
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        newNode: Node = document.createElement(ImageActionScriptOutputData.TYPES)
-        size: int = self.vector.size()
-        for index in range(0, size):
-            imageType: InputImageType = self.vector.get(index)
-            newNode.appendChild(ModDomHelper.createTextNode(document, ImageActionScriptOutputData.TYPE, imageType.getName()))
+method toXmlNode*(this: ImageTypes, document: Document): Node {.base, discardable.} =
+        let newNode: Node = document.createElement(ImageActionScriptOutputData.TYPES)
+        let size: int32 = this.vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var imageType: InputImageType = InputImageType(JObject(this.vector.get(index)))
+                newNode.appendChild(ModDomHelper.createTextNode(document, ImageActionScriptOutputData.TYPE, imageType.getName()))
         return newNode
-    
 
-    def toString(self) -> str:
-        from org.allbinary.input.media.image.InputImageType import InputImageType
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method toString*(this: ImageTypes): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("ImageTypes: ")
-        size: int = self.vector.size()
-        for index in range(0, size):
-            imageType: InputImageType = self.vector.get(index)
-            stringBuffer.append(imageType.getName())
-            if index < size - 1:
-                stringBuffer.append(", ")
-        return str(stringBuffer)
+        let size: int32 = this.vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var imageType: InputImageType = InputImageType(JObject(this.vector.get(index)))
+                stringBuffer.append(imageType.getName())
+                if index < size -% 1:
+                    stringBuffer.append(", ")
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.input.media.image.InputImageType import InputImageType
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+when defined(jStaticCheck):
+    proc jStaticCheckImageTypes() {.used.} =
+        discard ImageTypes.valueOf(default(JArray[JObject]))
 
 

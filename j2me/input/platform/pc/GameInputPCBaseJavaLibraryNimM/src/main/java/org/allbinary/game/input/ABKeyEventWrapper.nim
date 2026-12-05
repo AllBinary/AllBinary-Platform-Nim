@@ -215,6 +215,7 @@ type
 proc newABKeyEventWrapper*(): ABKeyEventWrapper
 proc getInstance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper {.discardable.}
 
+
 var ABKeyEventWrapper_instanceValue: ABKeyEventWrapper
 var ABKeyEventWrapper_instanceSet = false
 proc instance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper =
@@ -222,6 +223,7 @@ proc instance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper =
         ABKeyEventWrapper_instanceSet = true
         ABKeyEventWrapper_instanceValue = newABKeyEventWrapper()
     ABKeyEventWrapper_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsABKeyEventWrapper(this: ABKeyEventWrapper) =
@@ -425,4 +427,10 @@ proc newABKeyEventWrapper*(): ABKeyEventWrapper =
 
 proc getInstance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper {.discardable.} =
         return ABKeyEventWrapper.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckABKeyEventWrapper() {.used.} =
+        discard ABKeyEventWrapper.getInstance()
+        discard ABKeyEventWrapper.instance
+
 

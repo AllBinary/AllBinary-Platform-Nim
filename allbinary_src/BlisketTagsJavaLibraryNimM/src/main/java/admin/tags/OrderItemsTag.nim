@@ -1,98 +1,124 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    OrderItemsTag* = ref object of TableTag
+        logUtilOfOrderItemsTag*: LogUtil
+        status*: string
+
+proc newOrderItemsTag*(): OrderItemsTag
+proc initOrderItemsTag*(this: OrderItemsTag)
+method setStatus*(this: OrderItemsTag, value: string)
+method setOrderStatus*(this: OrderItemsTag): string {.discardable.}
+method doStartTag*(this: OrderItemsTag): int32 {.discardable.}
+
+import admin/taghelpers/OrderItemsHelperFactory as OrderItemsHelperFactoryModule
+export OrderItemsHelperFactoryModule
+import admin/taghelpers/OrderItemsRequestHelperFactory as OrderItemsRequestHelperFactoryModule
+export OrderItemsRequestHelperFactoryModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class OrderItemsTag(TableTag):
+# Java field initializers run after the base initializer
+proc initFieldsOrderItemsTag(this: OrderItemsTag) =
+    this.logUtilOfOrderItemsTag = LogUtil.getInstance()
+    this.status = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.status: str = None
-    
+proc initOrderItemsTag*(this: OrderItemsTag) =
+        initTableTag(this)
+        this.initFieldsOrderItemsTag()
+        this.setTagHelperFactory(newOrderItemsHelperFactory())
+        this.setTagRequestHelperFactory(newOrderItemsRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.OrderItemsHelperFactory import OrderItemsHelperFactory
-        from admin.taghelpers.OrderItemsRequestHelperFactory import OrderItemsRequestHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(OrderItemsHelperFactory())
-        self.setTagRequestHelperFactory(OrderItemsRequestHelperFactory())
-    
+proc newOrderItemsTag*(): OrderItemsTag =
+    result = OrderItemsTag()
+    initOrderItemsTag(result)
 
-    def setStatus(self, value: str) -> None:
-        self.status = value
-    
+method setStatus*(this: OrderItemsTag, value: string) =
+        this.status = value
 
-    # throws LicensingException
-    def setOrderStatus(self) -> str:
-        from admin.taghelpers.OrderItemsRequestHelperFactory import OrderItemsRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method setOrderStatus*(this: OrderItemsTag): string {.discardable.} =
         try:
-            anyType: object = OrderItemsRequestHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            if self.status is None:
-                helperClass: type = type(anyType)
-                method: Method = helperClass.getMethod("setOrderStatus", None)
-                result: str = method.invoke(anyType, None)
-                return result
+            var anyType: JObject = newOrderItemsRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            if (jIsNil(this.status)):
+                var helperClass: string = jClassName(anyType)
+                var `method`: Method = helperClass.getMethod("setOrderStatus", nil)
+                var jresult: string = jstr(`method`.invoke(anyType, nil))
+                return jresult
             else:
-                helperClass: type = type(anyType)
-                methodParams: list[type] = [type(self.status)]
-                method: Method = helperClass.getMethod("setOrderStatus", methodParams)
-                methodArgs: list[object] = [self.status]
-                result: str = method.invoke(anyType, methodArgs)
-                return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to set Order status to: " + self.status
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setOrderStatus()", e)
-            return error
-    
+                var helperClass: string = jClassName(anyType)
+                var methodParams: JArray[string] = newJArrayFrom[string]([jClassName(this.status)])
+                var `method`: Method = helperClass.getMethod("setOrderStatus", methodParams)
+                var methodArgs: JArray[JObject] = newJArrayFromRefs[JObject](this.status)
+                var jresult: string = jstr(`method`.invoke(anyType, methodArgs))
+                return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = jstr("Failed to set Order status to: ") & jstr(this.status)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfOrderItemsTag.put(this.commonStrings.EXCEPTION, this, "setOrderStatus()", e)
+                return error
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: OrderItemsTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                if self.getCommand() is not None:
-                    self.getPropertiesHashMap().put(OrderHistoryData.STATUS, self.status)
-                    if self.getCommand().compareTo(OrderHistoryData.SETSTATUS) == 0:
-                        self.pageContext.getOut().print_(self.setOrderStatus())
+            if this.isEnabled():
+                if (not jIsNil(this.getCommand())):
+                    this.getPropertiesHashMap().put(OrderHistoryData.STATUS, this.status)
+                    if this.getCommand().compareTo(OrderHistoryData.SETSTATUS) == 0:
+                        this.pageContext.getOut().print(this.setOrderStatus())
+                        discard
                     else:
-                        return super().doStartTag()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.OrderItemsHelperFactory import OrderItemsHelperFactory
-# from admin.taghelpers.OrderItemsRequestHelperFactory import OrderItemsRequestHelperFactory
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                        return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
 
+when declared(newOrderItemsTagHook0):
+    newOrderItemsTagHook0 = proc (): TableTag = newOrderItemsTag()
 

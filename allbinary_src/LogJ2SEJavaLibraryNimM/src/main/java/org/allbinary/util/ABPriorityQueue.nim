@@ -26,8 +26,9 @@ type
 proc newABPriorityQueue*(): ABPriorityQueue
 
 
+
 proc initABPriorityQueue*(this: ABPriorityQueue) =
-    initPriorityQueue(this)
+    when declared(initPriorityQueue): initPriorityQueue(this)
 
 proc newABPriorityQueue*(): ABPriorityQueue =
     result = ABPriorityQueue()

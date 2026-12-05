@@ -1,87 +1,104 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Long as LongModule
+export LongModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatisticsInterface as StoreFrontInventoryStatisticsInterfaceModule
+export StoreFrontInventoryStatisticsInterfaceModule
 
-from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
+type
+    StoreFrontInventoryStatistics* = ref object of StoreFrontInventoryStatisticsInterface
+        totalNumberOfItems*: int64
+        totalInventorySaleValueMoney*: Money
+
+proc newStoreFrontInventoryStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontInventoryStatistics
+proc initStoreFrontInventoryStatistics*(this: StoreFrontInventoryStatistics, storeFrontInterface: StoreFrontInterface)
+method getNumber*(this: StoreFrontInventoryStatistics): int64 {.discardable.}
+method getTotal*(this: StoreFrontInventoryStatistics): Money {.discardable.}
+method toHashMap*(this: StoreFrontInventoryStatistics): HashMap {.discardable.}
+method toVector*(this: StoreFrontInventoryStatistics): BasicArrayList {.discardable.}
+method getKey*(this: StoreFrontInventoryStatistics): JObject {.discardable.}
+
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityInterface as InventoryEntityInterfaceModule
+export InventoryEntityInterfaceModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatisticsData as StoreFrontInventoryStatisticsDataModule
+export StoreFrontInventoryStatisticsDataModule
 
 
-class StoreFrontInventoryStatistics(StoreFrontInventoryStatisticsInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.totalNumberOfItems: int = 0
-        self.totalInventorySaleValueMoney: Money = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontInventoryStatistics(this: StoreFrontInventoryStatistics) =
+    this.totalNumberOfItems = 0
     
+    discard
 
-    def __init__(self, storeFrontInterface: StoreFrontInterface) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface import InventoryEntityInterface
-        self._init_fields()
-        self.totalInventorySaleValueMoney = Money()
-        inventoryEntityInterface: InventoryEntityInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-        itemVector: BasicArrayList = inventoryEntityInterface.getItems(storeFrontInterface)
-        size: int = itemVector.size()
-        for index in range(0, size):
-            itemInterface: ItemInterface = itemVector.get(index)
-            numberInStock: int = int(str(itemInterface.getNumber()))
-            self.totalNumberOfItems = self.totalNumberOfItems + numberInStock
-            itemPriceMoney: Money = itemInterface.getPrice()
-            itemPriceMoney.multiply(numberInStock)
-            self.totalInventorySaleValueMoney.add(str(itemPriceMoney))
-    
+proc initStoreFrontInventoryStatistics*(this: StoreFrontInventoryStatistics, storeFrontInterface: StoreFrontInterface) =
+        this.initFieldsStoreFrontInventoryStatistics()
+        this.totalInventorySaleValueMoney = newMoney()
+        var inventoryEntityInterface: InventoryEntityInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+        var itemVector: BasicArrayList = inventoryEntityInterface.getItems(storeFrontInterface)
+        let size: int32 = itemVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var itemInterface: ItemInterface = ItemInterface(JObject(itemVector.get(index)))
+                var numberInStock: int32 = jValueOfInt(itemInterface.getNumber()).intValue()
+                this.totalNumberOfItems = this.totalNumberOfItems +% int64(numberInStock)
+                var itemPriceMoney: Money = itemInterface.getPrice()
+                itemPriceMoney.multiply(numberInStock)
+                this.totalInventorySaleValueMoney.add(itemPriceMoney.toString())
 
-    def getNumber(self) -> int:
-        return int(self.totalNumberOfItems)
-    
+proc newStoreFrontInventoryStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontInventoryStatistics =
+    result = StoreFrontInventoryStatistics()
+    initStoreFrontInventoryStatistics(result, storeFrontInterface)
 
-    def getTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.totalInventorySaleValueMoney
-    
+method getNumber*(this: StoreFrontInventoryStatistics): int64 {.discardable.} =
+        return this.totalNumberOfItems
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsData import StoreFrontInventoryStatisticsData
-        from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsData import StoreFrontInventoryStatisticsData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(StoreFrontInventoryStatisticsData.getInstance().NUMBEROFITEMS, str(self.getNumber()))
-        hashMap.put(StoreFrontInventoryStatisticsData.getInstance().TOTALVALUE, str(self.getTotal()))
+method getTotal*(this: StoreFrontInventoryStatistics): Money {.discardable.} =
+        return this.totalInventorySaleValueMoney
+
+method toHashMap*(this: StoreFrontInventoryStatistics): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(StoreFrontInventoryStatisticsData.getInstance().NUMBEROFITEMS, this.getNumber().toString())
+        hashMap.put(StoreFrontInventoryStatisticsData.getInstance().TOTALVALUE, this.getTotal().toString())
         return hashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return None
-    
+method toVector*(this: StoreFrontInventoryStatistics): BasicArrayList {.discardable.} =
+        return nil
 
-    def getKey(self) -> object:
-        return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface import InventoryEntityInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-
+method getKey*(this: StoreFrontInventoryStatistics): JObject {.discardable.} =
+        return nil
 

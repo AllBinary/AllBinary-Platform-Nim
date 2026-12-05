@@ -27,6 +27,7 @@ proc newDatabaseEncoder*(): DatabaseEncoder
 proc initDatabaseEncoder*(this: DatabaseEncoder)
 proc encode*(t: typedesc[DatabaseEncoder], value: JArray[int8]): string {.discardable.}
 proc decode*(t: typedesc[DatabaseEncoder], value: string): JArray[int8] {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
@@ -92,4 +93,10 @@ proc decode*(t: typedesc[DatabaseEncoder], value: string): JArray[int8] {.discar
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             PreLogUtil.putSE(commonStrings.EXCEPTION, "DatabaseEncoder", "decode", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
+
+when defined(jStaticCheck):
+    proc jStaticCheckDatabaseEncoder() {.used.} =
+        discard DatabaseEncoder.encode(default(JArray[int8]))
+        discard DatabaseEncoder.decode(default(string))
+
 

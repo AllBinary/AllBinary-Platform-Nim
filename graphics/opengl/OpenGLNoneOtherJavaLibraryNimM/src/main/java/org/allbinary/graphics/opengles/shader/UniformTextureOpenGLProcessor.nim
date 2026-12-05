@@ -32,8 +32,10 @@ proc initUniformTextureOpenGLProcessor*(this: UniformTextureOpenGLProcessor, sha
 method process*(this: UniformTextureOpenGLProcessor, gl: GL10, unused: JObject, index: int32)
 
 
+
 proc initUniformTextureOpenGLProcessor*(this: UniformTextureOpenGLProcessor, shaderComposite: ShaderComposite, handleIndex: int32) =
         initOpenGLObject3dProcessor(this)
+        discard
         discard
 
 proc newUniformTextureOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformTextureOpenGLProcessor =

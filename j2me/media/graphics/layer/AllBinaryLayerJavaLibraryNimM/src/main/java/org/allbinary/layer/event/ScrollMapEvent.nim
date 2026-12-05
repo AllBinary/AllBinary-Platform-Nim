@@ -34,6 +34,7 @@ method getDy*(this: ScrollMapEvent): int32 {.base, discardable.}
 method setDxDy*(this: ScrollMapEvent, dx: int32, dy: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsScrollMapEvent(this: ScrollMapEvent) =
     this.dx = 0

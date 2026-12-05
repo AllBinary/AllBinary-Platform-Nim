@@ -1,49 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/visual/transform/info/TransformInfoFactoryInterface as TransformInfoFactoryInterfaceModule
+export TransformInfoFactoryInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface import TransformInfoFactoryInterface
+type
+    TransformInfoHttpStoreFactory* = ref object of TransformInfoFactoryInterface
+
+proc newTransformInfoHttpStoreFactory*(): TransformInfoHttpStoreFactory
+proc initTransformInfoHttpStoreFactory*(this: TransformInfoHttpStoreFactory)
+proc getInstance*(t: typedesc[TransformInfoHttpStoreFactory]): TransformInfoHttpStoreFactory {.discardable.}
+method getInstance*(this: TransformInfoHttpStoreFactory, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.discardable.}
+
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpStore as TransformInfoHttpStoreModule
+export TransformInfoHttpStoreModule
+
+var TransformInfoHttpStoreFactory_instanceValue: TransformInfoHttpStoreFactory
+var TransformInfoHttpStoreFactory_instanceSet = false
+proc instance*(t: typedesc[TransformInfoHttpStoreFactory]): TransformInfoHttpStoreFactory =
+    if not TransformInfoHttpStoreFactory_instanceSet:
+        TransformInfoHttpStoreFactory_instanceSet = true
+        TransformInfoHttpStoreFactory_instanceValue = newTransformInfoHttpStoreFactory()
+    TransformInfoHttpStoreFactory_instanceValue
 
 
-class TransformInfoHttpStoreFactory(TransformInfoFactoryInterface):
-    instance: TransformInfoHttpStoreFactory = None
-    
-
-    @staticmethod
-    def getInstance() -> TransformInfoHttpStoreFactory:
+proc getInstance*(t: typedesc[TransformInfoHttpStoreFactory]): TransformInfoHttpStoreFactory {.discardable.} =
         return TransformInfoHttpStoreFactory.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initTransformInfoHttpStoreFactory*(this: TransformInfoHttpStoreFactory) =
+        discard
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpStore import TransformInfoHttpStore
-        from java.util.HashMap import HashMap
-        return TransformInfoHttpStore(databaseHashMap, propertiesHashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
+proc newTransformInfoHttpStoreFactory*(): TransformInfoHttpStoreFactory =
+    result = TransformInfoHttpStoreFactory()
+    initTransformInfoHttpStoreFactory(result)
 
+method getInstance*(this: TransformInfoHttpStoreFactory, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.discardable.} =
+        return newTransformInfoHttpStore(databaseHashMap, propertiesHashMap, pageContext)
 
-def _TransformInfoHttpStoreFactory_instance() -> object:
-    return TransformInfoHttpStoreFactory()
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoHttpStoreFactory() {.used.} =
+        discard TransformInfoHttpStoreFactory.getInstance()
+        discard TransformInfoHttpStoreFactory.instance
 
-lazy_static(TransformInfoHttpStoreFactory, "instance", _TransformInfoHttpStoreFactory_instance)
 

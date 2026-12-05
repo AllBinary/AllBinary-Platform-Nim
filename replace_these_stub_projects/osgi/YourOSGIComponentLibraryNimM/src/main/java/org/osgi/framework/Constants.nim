@@ -1,20 +1,28 @@
 # Generated Code Do Not Modify
 # package org.osgi.framework
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    Constants* = ref object of JObject
+
+proc newConstants*(): Constants = Constants()
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+
+var Constants_BUNDLE_SYMBOLICNAMEValue: string
+var Constants_BUNDLE_SYMBOLICNAMESet = false
+proc BUNDLE_SYMBOLICNAME*(t: typedesc[Constants]): string =
+    if not Constants_BUNDLE_SYMBOLICNAMESet:
+        Constants_BUNDLE_SYMBOLICNAMESet = true
+        Constants_BUNDLE_SYMBOLICNAMEValue = StringUtil.getInstance().EMPTY_STRING
+    Constants_BUNDLE_SYMBOLICNAMEValue
 
 
-# Java interface
-class Constants:
-    BUNDLE_SYMBOLICNAME: str = None
-# from org.allbinary.logic.string.StringUtil import StringUtil
+when defined(jStaticCheck):
+    proc jStaticCheckConstants() {.used.} =
+        discard Constants.BUNDLE_SYMBOLICNAME
 
-
-def _Constants_BUNDLE_SYMBOLICNAME() -> object:
-    from org.allbinary.logic.string.StringUtil import StringUtil
-    return StringUtil.getInstance().EMPTY_STRING
-
-lazy_static(Constants, "BUNDLE_SYMBOLICNAME", _Constants_BUNDLE_SYMBOLICNAME)
 

@@ -71,6 +71,12 @@ method startTask*(this: ImageThreadPool, task: Runnable) =
 method completedTask*(this: ImageThreadPool, task: Runnable) =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageThreadPool() {.used.} =
+        discard ImageThreadPool.getInstance()
+        discard ImageThreadPool.instance
+
+
 when declared(newImageThreadPoolHook3):
     newImageThreadPoolHook3 = proc (poolName: string, numThreads: int32, priority: int32): ThreadPool = newImageThreadPool(poolName, numThreads, priority)
 

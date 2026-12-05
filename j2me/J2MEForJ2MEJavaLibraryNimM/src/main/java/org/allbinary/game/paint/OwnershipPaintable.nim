@@ -53,6 +53,7 @@ method updateMeasurement*(this: OwnershipPaintable, graphics: Graphics)
 method setBasicColorP*(this: OwnershipPaintable, basicColor: BasicColor)
 method getBasicColorP*(this: OwnershipPaintable): BasicColor {.base, discardable.}
 method paint*(this: OwnershipPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -107,6 +108,11 @@ method paint*(this: OwnershipPaintable, graphics: Graphics) =
         let halfWidth: int32 = this.displayInfo.getLastHalfWidth()
         let height: int32 = this.displayInfo.getLastHeight()
         graphics.drawString(this.COPYRIGHT, halfWidth -% this.beginWidth, height -% this.COPYRIGHT_Y, this.anchor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckOwnershipPaintable() {.used.} =
+        discard OwnershipPaintable.getInstance()
+
 
 when declared(newOwnershipPaintableHook0):
     newOwnershipPaintableHook0 = proc (): Paintable = newOwnershipPaintable()

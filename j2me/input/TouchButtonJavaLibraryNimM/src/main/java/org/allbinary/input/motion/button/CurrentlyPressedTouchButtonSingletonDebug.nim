@@ -49,6 +49,7 @@ method removeAt*(this: CurrentlyPressedTouchButtonSingletonDebug, index: int32):
 method remove*(this: CurrentlyPressedTouchButtonSingletonDebug, touchButtonInput: TouchButtonInput): bool {.discardable.}
 method add*(this: CurrentlyPressedTouchButtonSingletonDebug, touchButtonInput: TouchButtonInput)
 method toString*(this: CurrentlyPressedTouchButtonSingletonDebug): string {.discardable.}
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -65,6 +66,7 @@ proc instanceC*(t: typedesc[CurrentlyPressedTouchButtonSingletonDebug]): Current
         CurrentlyPressedTouchButtonSingletonDebug_instanceCSet = true
         CurrentlyPressedTouchButtonSingletonDebug_instanceCValue = newCurrentlyPressedTouchButtonSingletonDebug()
     CurrentlyPressedTouchButtonSingletonDebug_instanceCValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCurrentlyPressedTouchButtonSingletonDebug(this: CurrentlyPressedTouchButtonSingletonDebug) =
@@ -143,6 +145,12 @@ method add*(this: CurrentlyPressedTouchButtonSingletonDebug, touchButtonInput: T
 
 method toString*(this: CurrentlyPressedTouchButtonSingletonDebug): string {.discardable.} =
         return this.string
+
+when defined(jStaticCheck):
+    proc jStaticCheckCurrentlyPressedTouchButtonSingletonDebug() {.used.} =
+        discard CurrentlyPressedTouchButtonSingletonDebug.getInstance()
+        discard CurrentlyPressedTouchButtonSingletonDebug.instanceC
+
 
 when declared(newCurrentlyPressedTouchButtonSingletonDebugHook0):
     newCurrentlyPressedTouchButtonSingletonDebugHook0 = proc (): CurrentlyPressedTouchButtonSingleton = newCurrentlyPressedTouchButtonSingletonDebug()

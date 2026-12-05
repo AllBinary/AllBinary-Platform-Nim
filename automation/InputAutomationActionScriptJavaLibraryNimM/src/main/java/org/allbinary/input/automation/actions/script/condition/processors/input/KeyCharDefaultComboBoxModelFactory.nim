@@ -1,45 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Character as CharacterModule
+export CharacterModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/DefaultComboBoxModel as DefaultComboBoxModelModule
+export DefaultComboBoxModelModule
+
+type
+    KeyCharDefaultComboBoxModelFactory* = ref object of JObject
+
+proc newKeyCharDefaultComboBoxModelFactory*(): KeyCharDefaultComboBoxModelFactory
+proc initKeyCharDefaultComboBoxModelFactory*(this: KeyCharDefaultComboBoxModelFactory)
+proc getInstance*(t: typedesc[KeyCharDefaultComboBoxModelFactory]): DefaultComboBoxModel {.discardable.}
+
+import abbot/tester/KeyStrokeMap as KeyStrokeMapModule
+export KeyStrokeMapModule
+import org/allbinary/input/KeySingletonFactory as KeySingletonFactoryModule
+export KeySingletonFactoryModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/KeyStroke as KeyStrokeModule
+export KeyStrokeModule
 
 
+proc initKeyCharDefaultComboBoxModelFactory*(this: KeyCharDefaultComboBoxModelFactory) =
+        discard
+        discard
 
-class KeyCharDefaultComboBoxModelFactory:
-    
+proc newKeyCharDefaultComboBoxModelFactory*(): KeyCharDefaultComboBoxModelFactory =
+    result = KeyCharDefaultComboBoxModelFactory()
+    initKeyCharDefaultComboBoxModelFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def getInstance() -> DefaultComboBoxModel:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.DefaultComboBoxModel import DefaultComboBoxModel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.KeyStroke import KeyStroke
-        from abbot.tester.KeyStrokeMap import KeyStrokeMap
-        from org.allbinary.input.KeySingletonFactory import KeySingletonFactory
-        defaultComboBoxModel: DefaultComboBoxModel = DefaultComboBoxModel()
-        keyArray: list[int] = KeySingletonFactory.getArray()
-        for index in range(0, len(keyArray)):
-            nextKey: int = keyArray[index]
-            keyStroke: KeyStroke = KeyStroke.getKeyStroke(int(nextKey), 0)
-            keyChar: str = KeyStrokeMap.getChar(keyStroke)
-            defaultComboBoxModel.addElement(str(keyChar))
+proc getInstance*(t: typedesc[KeyCharDefaultComboBoxModelFactory]): DefaultComboBoxModel {.discardable.} =
+        var defaultComboBoxModel: DefaultComboBoxModel = newDefaultComboBoxModel()
+        var keyArray: JArray[int32] = KeySingletonFactory.getArray()
+        block:
+            var index: int32 = 0
+            while index < keyArray.length:
+                defer: index = index +% 1
+                var nextKey: int32 = keyArray[index]
+                var keyStroke: KeyStroke = KeyStroke.getKeyStroke(nextKey.intValue(), 0)
+                var keyChar: uint16 = KeyStrokeMap.getChar(keyStroke)
+                defaultComboBoxModel.addElement(jstr(keyChar))
         return defaultComboBoxModel
-# from javax.swing import *
-# from abbot.tester.KeyStrokeMap import KeyStrokeMap
-# from org.allbinary.input.KeySingletonFactory import KeySingletonFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckKeyCharDefaultComboBoxModelFactory() {.used.} =
+        discard KeyCharDefaultComboBoxModelFactory.getInstance()
 
 

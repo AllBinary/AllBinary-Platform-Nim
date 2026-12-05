@@ -27,6 +27,7 @@ type
 proc newSWTProcessorUtil*(): SWTProcessorUtil
 proc getInstance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil {.discardable.}
 
+
 var SWTProcessorUtil_instanceValue: SWTProcessorUtil
 var SWTProcessorUtil_instanceSet = false
 proc instance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil =
         SWTProcessorUtil_instanceSet = true
         SWTProcessorUtil_instanceValue = newSWTProcessorUtil()
     SWTProcessorUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSWTProcessorUtil(this: SWTProcessorUtil) =
@@ -49,4 +51,10 @@ proc newSWTProcessorUtil*(): SWTProcessorUtil =
 
 proc getInstance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil {.discardable.} =
         return SWTProcessorUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckSWTProcessorUtil() {.used.} =
+        discard SWTProcessorUtil.getInstance()
+        discard SWTProcessorUtil.instance
+
 

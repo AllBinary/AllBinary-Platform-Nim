@@ -1,33 +1,44 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-# 
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-# 
-# Created By: Travis Berthelot 
-#  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+  
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+  
+  Created By: Travis Berthelot 
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/graphics/Bitmap as BitmapModule
+export BitmapModule
+
+type
+    OpenGLBitmapConfig* = ref object of JObject
+        bitmapConfig*: Config
+
+proc newOpenGLBitmapConfig*(bitmapConfig: Config): OpenGLBitmapConfig
+proc initOpenGLBitmapConfig*(this: OpenGLBitmapConfig, bitmapConfig: Config)
 
 
 
-class OpenGLBitmapConfig:
-
-    def _init_fields(self) -> None:
-        from android.graphics.Bitmap import Bitmap
-        self.bitmapConfig: Config = None
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLBitmapConfig(this: OpenGLBitmapConfig) =
     
+    discard
 
-    def __init__(self, bitmapConfig: Config) -> None:
-        from android.graphics.Bitmap import Bitmap
-        self._init_fields()
-        self.bitmapConfig = bitmapConfig
-# from android.graphics.Bitmap import Bitmap
+proc initOpenGLBitmapConfig*(this: OpenGLBitmapConfig, bitmapConfig: Config) =
+        this.initFieldsOpenGLBitmapConfig()
+        this.bitmapConfig = bitmapConfig
 
+proc newOpenGLBitmapConfig*(bitmapConfig: Config): OpenGLBitmapConfig =
+    result = OpenGLBitmapConfig()
+    initOpenGLBitmapConfig(result, bitmapConfig)
 

@@ -25,6 +25,7 @@ type
 
 proc newTickableLayerManager*(): TickableLayerManager
 proc initTickableLayerManager*(this: TickableLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

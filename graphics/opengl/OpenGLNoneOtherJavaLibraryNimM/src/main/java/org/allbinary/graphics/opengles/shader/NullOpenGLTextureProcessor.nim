@@ -26,6 +26,7 @@ type
 proc newNullOpenGLTextureProcessor*(): NullOpenGLTextureProcessor
 proc getInstance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor {.discardable.}
 
+
 var NullOpenGLTextureProcessor_instanceValue: OpenGLObject3dProcessor
 var NullOpenGLTextureProcessor_instanceSet = false
 proc instance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor
         NullOpenGLTextureProcessor_instanceSet = true
         NullOpenGLTextureProcessor_instanceValue = newOpenGLObject3dProcessor()
     NullOpenGLTextureProcessor_instanceValue
+
 
 proc initNullOpenGLTextureProcessor*(this: NullOpenGLTextureProcessor) =
     discard
@@ -43,4 +45,10 @@ proc newNullOpenGLTextureProcessor*(): NullOpenGLTextureProcessor =
 
 proc getInstance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor {.discardable.} =
         return NullOpenGLTextureProcessor.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullOpenGLTextureProcessor() {.used.} =
+        discard NullOpenGLTextureProcessor.getInstance()
+        discard NullOpenGLTextureProcessor.instance
+
 

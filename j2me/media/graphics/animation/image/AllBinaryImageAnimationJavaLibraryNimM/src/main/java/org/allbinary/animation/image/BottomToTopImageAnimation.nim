@@ -39,6 +39,7 @@ method previousFrame*(this: BottomToTopImageAnimation)
 method setFrame*(this: BottomToTopImageAnimation, index: int32)
 method update*(this: BottomToTopImageAnimation) {.base.}
 method paintXY*(this: BottomToTopImageAnimation, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/graphics/Anchor as AnchorModule

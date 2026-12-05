@@ -48,3 +48,9 @@ proc getInstance*(t: typedesc[BaseImageLoadingProcessor]): BaseImageLoadingProce
 method runTask*(this: BaseImageLoadingProcessor) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckBaseImageLoadingProcessor() {.used.} =
+        discard BaseImageLoadingProcessor.getInstance()
+        discard BaseImageLoadingProcessor.instance
+
+

@@ -1,216 +1,198 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/CategoryFactoryInterface as CategoryFactoryInterfaceModule
+export CategoryFactoryInterfaceModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/data/tree/category/CategoryModifierTree as CategoryModifierTreeModule
+export CategoryModifierTreeModule
+import org/allbinary/data/tree/category/CategoryLoaderInterface as CategoryLoaderInterfaceModule
+export CategoryLoaderInterfaceModule
 
-import threading
-from org.allbinary.data.tree.category.CategoryModifierTree import CategoryModifierTree
-from org.allbinary.data.tree.category.CategoryLoaderInterface import CategoryLoaderInterface
+type
+    CategoryLoader* = ref object of CategoryModifierTree
+        logUtilOfCategoryLoader*: LogUtil
+
+converter jAsCategoryLoaderInterface*(value: CategoryLoader): CategoryLoaderInterface = cast[CategoryLoaderInterface](value)
+converter jAsCategoryModifierTreeInterface*(value: CategoryLoader): CategoryModifierTreeInterface = cast[CategoryModifierTreeInterface](value)
+proc newCategoryLoader*(categoryFactoryInterface: CategoryFactoryInterface): CategoryLoader
+proc initCategoryLoader*(this: CategoryLoader, categoryFactoryInterface: CategoryFactoryInterface)
+method getDoc*(this: CategoryLoader, categoryInterface: CategoryInterface): Document {.base, discardable.}
+method get*(this: CategoryLoader, categoryInterface: CategoryInterface): CategoryInterface {.base, discardable.}
+method get*(this: CategoryLoader, document: Document): CategoryInterface {.base, discardable.}
+method getAll*(this: CategoryLoader, categoryInterface: CategoryInterface): CategoryInterface {.base, discardable.}
+method getAll*(this: CategoryLoader, document: Document): CategoryInterface {.base, discardable.}
+method getAll*(this: CategoryLoader, parentCategoryInterface: CategoryInterface, categoryNodeList: NodeList): CategoryInterface {.base, discardable.}
+method addProperties*(this: CategoryLoader, loadedCategoryInterface: CategoryInterface, categoryNodeList: NodeList): CategoryInterface {.base, discardable.}
+
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/allbinary/business/category/properties/CategoryProperties as CategoryPropertiesModule
+export CategoryPropertiesModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/logic/control/crypt/file/CryptFileReader as CryptFileReaderModule
+export CryptFileReaderModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CategoryLoader(CategoryModifierTree, CategoryLoaderInterface):
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsCategoryLoader(this: CategoryLoader) =
+    this.logUtilOfCategoryLoader = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initCategoryLoader*(this: CategoryLoader, categoryFactoryInterface: CategoryFactoryInterface) =
+        initCategoryModifierTree(this, categoryFactoryInterface)
+        this.initFieldsCategoryLoader()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtilOfCategoryLoader.putF(this.commonStrings.START, this, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)")
 
-    def __init__(self, categoryFactoryInterface: CategoryFactoryInterface) -> None:
-        from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-        super().__init__(categoryFactoryInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF(self.commonStrings.START, self, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)")
-    
+proc newCategoryLoader*(categoryFactoryInterface: CategoryFactoryInterface): CategoryLoader =
+    result = CategoryLoader()
+    initCategoryLoader(result, categoryFactoryInterface)
 
-    def getDoc(self, categoryInterface: CategoryInterface) -> Document:
-        with self._lock:
-            return self._getDoc_unlocked(categoryInterface)
-
-    def _getDoc_unlocked(self, categoryInterface: CategoryInterface) -> Document:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.w3c.dom.Document import Document
+method getDoc*(this: CategoryLoader, categoryInterface: CategoryInterface): Document {.base, discardable.} =
         try:
-            if categoryInterface.getProperties().getPath(categoryInterface.getHierarchy()) is not None:
+            if (not jIsNil(categoryInterface.getProperties().getPath(categoryInterface.getHierarchy()))):
                 if categoryInterface.getHierarchy().getLevel() == 1:
-                    rootAbFile: AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getRootFilePath())
-                    if not rootAbFile.isDirectory():
+                    var rootAbFile: AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getRootFilePath())
+                    if (not rootAbFile.isDirectory()):
                         rootAbFile.mkdirs()
-                        if not rootAbFile.isDirectory():
-                            raise Exception("Could Not Create Directory")
-                        self.save(categoryInterface)
-                fileAbPath: AbPath = categoryInterface.getFilePath()
-                cryptFileReader: CryptFileReader = CryptFileReader(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
-                document: Document = DomDocumentHelper.create(cryptFileReader.get(fileAbPath))
+                        if (not rootAbFile.isDirectory()):
+                            raise newJException("Exception", "Could Not Create Directory")
+                        this.save(categoryInterface)
+                var fileAbPath: AbPath = categoryInterface.getFilePath()
+                var cryptFileReader: CryptFileReader = newCryptFileReader(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
+                var document: Document = DomDocumentHelper.create(cryptFileReader.get(fileAbPath))
                 return document
             else:
-                raise Exception("Null Category")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
+                raise newJException("Exception", "Null Category")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 try:
                     categoryInterface.log()
-                except Exception as e2:
-                    self.logUtil.put("Could Not Log Category", self, "getDoc", e)
-                self.logUtil.put(self.commonStrings.FAILURE, self, "getDoc", e)
-            return None
-    
+                except CatchableError as jcaught:
+                    let e2 = jToException(jcaught)
+                    this.logUtilOfCategoryLoader.put("Could Not Log Category", this, "getDoc", e)
+                this.logUtilOfCategoryLoader.put(this.commonStrings.FAILURE, this, "getDoc", e)
+            return nil
 
-    def get(self, categoryInterface: CategoryInterface) -> CategoryInterface:
-        with self._lock:
-            return self._get_unlocked(categoryInterface)
-
-    def _get_unlocked(self, categoryInterface: CategoryInterface) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method get*(this: CategoryLoader, categoryInterface: CategoryInterface): CategoryInterface {.base, discardable.} =
         try:
-            document: Document = self.getDoc(categoryInterface)
-            categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes())
-            return self.addProperties(categoryInterface, categoryNode.getChildNodes())
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-    
+            var document: Document = this.getDoc(categoryInterface)
+            var categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes())
+            return this.addProperties(categoryInterface, categoryNode.getChildNodes())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def get(self, document: Document) -> CategoryInterface:
-        with self._lock:
-            return self._get_unlocked(document)
-
-    def _get_unlocked(self, document: Document) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method get*(this: CategoryLoader, document: Document): CategoryInterface {.base, discardable.} =
         try:
-            categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes())
-            loadedCategoryInterface: CategoryInterface = self.categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
-            return self.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-    
+            var categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes())
+            var loadedCategoryInterface: CategoryInterface = this.categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
+            return this.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
-    def getAll(self, categoryInterface: CategoryInterface) -> CategoryInterface:
-        with self._lock:
-            return self._getAll_unlocked(categoryInterface)
-
-    def _getAll_unlocked(self, categoryInterface: CategoryInterface) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.w3c.dom.Document import Document
+method getAll*(this: CategoryLoader, categoryInterface: CategoryInterface): CategoryInterface {.base, discardable.} =
         try:
-            document: Document = self.getDoc(categoryInterface)
-            return self.getAll(document)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-    
+            var document: Document = this.getDoc(categoryInterface)
+            return this.getAll(document)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getAll(self, document: Document) -> CategoryInterface:
-        with self._lock:
-            return self._getAll_unlocked(document)
-
-    def _getAll_unlocked(self, document: Document) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method getAll*(this: CategoryLoader, document: Document): CategoryInterface {.base, discardable.} =
         try:
-            categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes())
-            loadedCategoryInterface: CategoryInterface = self.categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
-            return self.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-    
+            var categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes())
+            var loadedCategoryInterface: CategoryInterface = this.categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
+            return this.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getAll(self, parentCategoryInterface: CategoryInterface, categoryNodeList: NodeList) -> CategoryInterface:
-        with self._lock:
-            return self._getAll_unlocked(parentCategoryInterface, categoryNodeList)
-
-    def _getAll_unlocked(self, parentCategoryInterface: CategoryInterface, categoryNodeList: NodeList) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
+method getAll*(this: CategoryLoader, parentCategoryInterface: CategoryInterface, categoryNodeList: NodeList): CategoryInterface {.base, discardable.} =
         try:
-            if categoryNodeList is not None:
-                for index in range(0, categoryNodeList.getLength()):
-                    categoryNode: Node = categoryNodeList.item(index)
-                    if categoryNode is not None and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
-                        categoryInterface: CategoryInterface = self.categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
-                        parentCategoryInterface.addChild(categoryInterface)
+            if (not jIsNil(categoryNodeList)):
+                block:
+                    var index: int32 = 0
+                    while index < categoryNodeList.getLength():
+                        defer: index = index +% 1
+                        var categoryNode: Node = categoryNodeList.item(index)
+                        if (not jIsNil(categoryNode)) and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
+                            var categoryInterface: CategoryInterface = CategoryInterface(JObject(this.categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)))
+                            parentCategoryInterface.addChild(categoryInterface)
             return parentCategoryInterface
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
-    def addProperties(self, loadedCategoryInterface: CategoryInterface, categoryNodeList: NodeList) -> CategoryInterface:
-        with self._lock:
-            return self._addProperties_unlocked(loadedCategoryInterface, categoryNodeList)
-
-    def _addProperties_unlocked(self, loadedCategoryInterface: CategoryInterface, categoryNodeList: NodeList) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.business.category.properties.CategoryProperties import CategoryProperties
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
+method addProperties*(this: CategoryLoader, loadedCategoryInterface: CategoryInterface, categoryNodeList: NodeList): CategoryInterface {.base, discardable.} =
         try:
-            if categoryNodeList is not None:
-                for index in range(0, categoryNodeList.getLength()):
-                    categoryNode: Node = categoryNodeList.item(index)
-                    if categoryNode is not None and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
-                        categoryPropertiesInterface: CategoryPropertiesInterface = CategoryProperties(categoryNode)
-                        loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
+            if (not jIsNil(categoryNodeList)):
+                block:
+                    var index: int32 = 0
+                    while index < categoryNodeList.getLength():
+                        defer: index = index +% 1
+                        var categoryNode: Node = categoryNodeList.item(index)
+                        if (not jIsNil(categoryNode)) and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
+                            var categoryPropertiesInterface: CategoryPropertiesInterface = CategoryPropertiesInterface(JObject(newCategoryProperties(categoryNode)))
+                            loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
             return loadedCategoryInterface
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-# from org.allbinary.business.category.properties.CategoryProperties import CategoryProperties
-# from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
+when declared(newCategoryLoaderHook1):
+    newCategoryLoaderHook1 = proc (categoryFactoryInterface: CategoryFactoryInterface): CategoryModifierTree = newCategoryLoader(categoryFactoryInterface)
 

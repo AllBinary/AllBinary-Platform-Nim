@@ -1,46 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+
+type
+    TransformStoreDocumentFactory* = ref object of JObject
+
+proc newTransformStoreDocumentFactory*(): TransformStoreDocumentFactory
+proc initTransformStoreDocumentFactory*(this: TransformStoreDocumentFactory)
+proc getInstance*(t: typedesc[TransformStoreDocumentFactory], pageContext: PageContext, weblisketSession: WeblisketSession): TransformDocumentInterface {.discardable.}
+proc getInstance*(t: typedesc[TransformStoreDocumentFactory], searchRequest: SearchRequest): TransformDocumentInterface {.discardable.}
+
+import org/allbinary/logic/visual/transform/data/TransformStoreDocument as TransformStoreDocumentModule
+export TransformStoreDocumentModule
 
 
+proc initTransformStoreDocumentFactory*(this: TransformStoreDocumentFactory) =
+        discard
+        discard
 
-class TransformStoreDocumentFactory:
-    
+proc newTransformStoreDocumentFactory*(): TransformStoreDocumentFactory =
+    result = TransformStoreDocumentFactory()
+    initTransformStoreDocumentFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
+proc getInstance*(t: typedesc[TransformStoreDocumentFactory], pageContext: PageContext, weblisketSession: WeblisketSession): TransformDocumentInterface {.discardable.} =
+        return TransformDocumentInterface(JObject(newTransformStoreDocument(pageContext, weblisketSession)))
 
-    # throws Exception
-    @staticmethod
-    def getInstance(pageContext: PageContext, weblisketSession: WeblisketSession) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformStoreDocument import TransformStoreDocument
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        return TransformStoreDocument(pageContext, weblisketSession)
-    
+proc getInstance*(t: typedesc[TransformStoreDocumentFactory], searchRequest: SearchRequest): TransformDocumentInterface {.discardable.} =
+        return TransformDocumentInterface(JObject(newTransformStoreDocument(searchRequest)))
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(searchRequest: SearchRequest) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformStoreDocument import TransformStoreDocument
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        return TransformStoreDocument(searchRequest)
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
+when defined(jStaticCheck):
+    proc jStaticCheckTransformStoreDocumentFactory() {.used.} =
+        discard TransformStoreDocumentFactory.getInstance(default(PageContext), default(WeblisketSession))
+        discard TransformStoreDocumentFactory.getInstance(default(SearchRequest))
 
 

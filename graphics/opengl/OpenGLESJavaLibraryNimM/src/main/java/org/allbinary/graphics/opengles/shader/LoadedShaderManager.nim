@@ -46,3 +46,9 @@ proc newLoadedShaderManager*(): LoadedShaderManager =
 proc getInstance*(t: typedesc[LoadedShaderManager]): ShaderManager {.discardable.} =
         return LoadedShaderManager.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckLoadedShaderManager() {.used.} =
+        discard LoadedShaderManager.getInstance()
+        discard LoadedShaderManager.instance
+
+

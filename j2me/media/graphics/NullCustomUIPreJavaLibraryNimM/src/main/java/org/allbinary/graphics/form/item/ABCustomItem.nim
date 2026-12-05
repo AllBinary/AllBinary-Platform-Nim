@@ -29,6 +29,7 @@ method setValue*(this: ABCustomItem, value: float32) {.base.}
 method getMinimumWidth*(this: ABCustomItem): int32 {.base, discardable.}
 method getMinimumHeight*(this: ABCustomItem): int32 {.base, discardable.}
 method preMeasurement*(this: ABCustomItem, graphics: Graphics) {.base.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -46,6 +47,7 @@ proc NULL_CUSTOM_ITEM*(t: typedesc[ABCustomItem]): JObject =
 proc `NULL_CUSTOM_ITEM=`*(t: typedesc[ABCustomItem], value: JObject) =
     ABCustomItem_NULL_CUSTOM_ITEMSet = true
     ABCustomItem_NULL_CUSTOM_ITEMValue = value
+
 
 proc getNullInstance*(t: typedesc[ABCustomItem]): ABCustomItem {.discardable.} =
         if ABCustomItem.NULL_CUSTOM_ITEM == NullUtil.getInstance().NULL_OBJECT:
@@ -98,4 +100,10 @@ method getMinimumHeight*(this: ABCustomItem): int32 {.base, discardable.} =
 
 method preMeasurement*(this: ABCustomItem, graphics: Graphics) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckABCustomItem() {.used.} =
+        discard ABCustomItem.getNullInstance()
+        discard ABCustomItem.NULL_CUSTOM_ITEM
+
 

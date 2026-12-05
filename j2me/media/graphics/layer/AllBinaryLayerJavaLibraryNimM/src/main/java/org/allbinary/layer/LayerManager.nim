@@ -46,6 +46,7 @@ method getLayerAt*(this: LayerManager, index: int32): Layer {.base, discardable.
 method getSize*(this: LayerManager): int32 {.base, discardable.}
 method cleanup*(this: LayerManager) {.base.}
 method paint*(this: LayerManager, g: Graphics, x: int32, y: int32) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -112,8 +113,8 @@ method appendAt*(this: LayerManager, layerInterface: AllBinaryLayer, index: int3
 method remove*(this: LayerManager, layerInterface: AllBinaryLayer) {.base.} =
         block:
             this.layerManagerLogging.remove(layerInterface)
-            let `result`: bool = this.list.remove(layerInterface)
-            this.layerManagerLogging.removeResult(this, layerInterface, `result`)
+            let jresult: bool = this.list.remove(layerInterface)
+            this.layerManagerLogging.removeResult(this, layerInterface, jresult)
 
 method getLayerAt*(this: LayerManager, index: int32): Layer {.base, discardable.} =
         return Layer(JObject(this.list.objectArray[index]))

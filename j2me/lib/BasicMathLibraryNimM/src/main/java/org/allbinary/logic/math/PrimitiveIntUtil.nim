@@ -25,6 +25,7 @@ proc newPrimitiveIntUtil*(): PrimitiveIntUtil
 proc initPrimitiveIntUtil*(this: PrimitiveIntUtil)
 proc getArrayInstance*(t: typedesc[PrimitiveIntUtil]): JArray[int32] {.discardable.}
 proc getTwoDimensionalArrayInstance*(t: typedesc[PrimitiveIntUtil]): JArray[JArray[int32]] {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -42,4 +43,10 @@ proc getArrayInstance*(t: typedesc[PrimitiveIntUtil]): JArray[int32] {.discardab
 
 proc getTwoDimensionalArrayInstance*(t: typedesc[PrimitiveIntUtil]): JArray[JArray[int32]] {.discardable.} =
         return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
+
+when defined(jStaticCheck):
+    proc jStaticCheckPrimitiveIntUtil() {.used.} =
+        discard PrimitiveIntUtil.getArrayInstance()
+        discard PrimitiveIntUtil.getTwoDimensionalArrayInstance()
+
 

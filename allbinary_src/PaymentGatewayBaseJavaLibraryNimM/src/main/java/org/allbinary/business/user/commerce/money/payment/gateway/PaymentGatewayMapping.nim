@@ -1,50 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface as PaymentGatewayInterfaceModule
+export PaymentGatewayInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    PaymentGatewayMapping* = ref object of TableMappingInterface
+        paymentGatewayInterface*: PaymentGatewayInterface
+
+proc newPaymentGatewayMapping*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayMapping
+proc initPaymentGatewayMapping*(this: PaymentGatewayMapping, paymentGatewayInterface: PaymentGatewayInterface)
+method toHashMap*(this: PaymentGatewayMapping): HashMap {.discardable.}
+method toVector*(this: PaymentGatewayMapping): BasicArrayList {.discardable.}
+method getKey*(this: PaymentGatewayMapping): JObject {.discardable.}
 
 
-class PaymentGatewayMapping(TableMappingInterface):
 
-    def _init_fields(self) -> None:
-        self.paymentGatewayInterface: PaymentGatewayInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentGatewayMapping(this: PaymentGatewayMapping) =
     
+    discard
 
-    def __init__(self, paymentGatewayInterface: PaymentGatewayInterface) -> None:
-        self._init_fields()
-        self.paymentGatewayInterface = paymentGatewayInterface
-    
+proc initPaymentGatewayMapping*(this: PaymentGatewayMapping, paymentGatewayInterface: PaymentGatewayInterface) =
+        this.initFieldsPaymentGatewayMapping()
+        this.paymentGatewayInterface = paymentGatewayInterface
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.paymentGatewayInterface.toHashMap(False)
-    
+proc newPaymentGatewayMapping*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayMapping =
+    result = PaymentGatewayMapping()
+    initPaymentGatewayMapping(result, paymentGatewayInterface)
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.paymentGatewayInterface.toVector(False)
-    
+method toHashMap*(this: PaymentGatewayMapping): HashMap {.discardable.} =
+        return this.paymentGatewayInterface.toHashMap(false)
 
-    # throws Exception
-    def getKey(self) -> object:
-        return self.paymentGatewayInterface.getKey()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method toVector*(this: PaymentGatewayMapping): BasicArrayList {.discardable.} =
+        return this.paymentGatewayInterface.toVector(false)
 
+method getKey*(this: PaymentGatewayMapping): JObject {.discardable.} =
+        return JObject(JObject(this.paymentGatewayInterface.getKey()))
 

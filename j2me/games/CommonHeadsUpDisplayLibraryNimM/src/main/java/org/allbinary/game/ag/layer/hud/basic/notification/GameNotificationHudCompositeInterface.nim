@@ -23,6 +23,9 @@ export GameNotificationHudModule
 type
     GameNotificationHudCompositeInterface* = ref object of JObject
 
+proc newGameNotificationHudCompositeInterface*(): GameNotificationHudCompositeInterface = GameNotificationHudCompositeInterface()
+
+
 
 method getGameNotificationHud*(this: GameNotificationHudCompositeInterface): GameNotificationHud {.base, discardable.} =
         raise newJException("AbstractMethodError", "getGameNotificationHud")

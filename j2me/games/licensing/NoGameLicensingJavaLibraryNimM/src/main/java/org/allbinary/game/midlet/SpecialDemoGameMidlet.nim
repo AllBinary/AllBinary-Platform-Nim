@@ -35,6 +35,7 @@ proc newSpecialDemoGameMidlet*(clientInformationFactory: ClientInformationFactor
 proc initSpecialDemoGameMidlet*(this: SpecialDemoGameMidlet, clientInformationFactory: ClientInformationFactory, licenseLoadingType: LicenseLoadingType, demoSetupFactory: LicensedDemoSetupFactory, licenseCheckRunnableFactory: LicenseCheckRunnableFactory)
 method initView*(this: SpecialDemoGameMidlet) {.base.}
 method preInit*(this: SpecialDemoGameMidlet)
+
 import org/allbinary/logic/system/security/licensing/LicenseServerInitFileUtil as LicenseServerInitFileUtilModule
 export LicenseServerInitFileUtilModule
 

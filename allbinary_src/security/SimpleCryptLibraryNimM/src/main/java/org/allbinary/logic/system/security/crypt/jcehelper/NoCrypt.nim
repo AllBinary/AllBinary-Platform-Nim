@@ -28,6 +28,7 @@ method encrypt*(this: NoCrypt, array: JArray[int8]): JArray[int8] {.discardable.
 method decrypt*(this: NoCrypt, array: JArray[int8]): JArray[int8] {.discardable.}
 
 
+
 proc initNoCrypt*(this: NoCrypt) =
     discard
 

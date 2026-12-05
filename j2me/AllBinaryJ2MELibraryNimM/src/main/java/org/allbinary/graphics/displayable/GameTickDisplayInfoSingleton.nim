@@ -36,6 +36,7 @@ method getLastHeight*(this: GameTickDisplayInfoSingleton): int32 {.base, discard
 method getLastHalfWidth*(this: GameTickDisplayInfoSingleton): int32 {.base, discardable.}
 method getLastHalfHeight*(this: GameTickDisplayInfoSingleton): int32 {.base, discardable.}
 
+
 var GameTickDisplayInfoSingleton_instanceValue: GameTickDisplayInfoSingleton
 var GameTickDisplayInfoSingleton_instanceSet = false
 proc instance*(t: typedesc[GameTickDisplayInfoSingleton]): GameTickDisplayInfoSingleton =
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[GameTickDisplayInfoSingleton]): GameTickDisplayInfoSi
         GameTickDisplayInfoSingleton_instanceSet = true
         GameTickDisplayInfoSingleton_instanceValue = newGameTickDisplayInfoSingleton()
     GameTickDisplayInfoSingleton_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameTickDisplayInfoSingleton(this: GameTickDisplayInfoSingleton) =
@@ -80,4 +82,10 @@ method getLastHalfWidth*(this: GameTickDisplayInfoSingleton): int32 {.base, disc
 
 method getLastHalfHeight*(this: GameTickDisplayInfoSingleton): int32 {.base, discardable.} =
         return this.lastHalfHeight
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameTickDisplayInfoSingleton() {.used.} =
+        discard GameTickDisplayInfoSingleton.getInstance()
+        discard GameTickDisplayInfoSingleton.instance
+
 

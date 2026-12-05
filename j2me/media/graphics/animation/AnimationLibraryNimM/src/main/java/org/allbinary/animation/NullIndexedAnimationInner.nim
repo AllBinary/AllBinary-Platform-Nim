@@ -28,6 +28,7 @@ type
 proc newNullIndexedAnimationInner*(): NullIndexedAnimationInner
 proc initNullIndexedAnimationInner*(this: NullIndexedAnimationInner)
 method paintXY*(this: NullIndexedAnimationInner, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/animation/IndexedAnimationBehavior as IndexedAnimationBehaviorModule
 export IndexedAnimationBehaviorModule
 

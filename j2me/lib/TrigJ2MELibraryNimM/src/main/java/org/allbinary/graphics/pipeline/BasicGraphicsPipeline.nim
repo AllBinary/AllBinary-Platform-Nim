@@ -38,6 +38,7 @@ method rotateToAngle*(this: BasicGraphicsPipeline, angle: Angle) {.base.}
 method rotate*(this: BasicGraphicsPipeline, angle: int32) {.base.}
 method mirror*(this: BasicGraphicsPipeline, width: int32) {.base.}
 method getMatrix*(this: BasicGraphicsPipeline): BasicArrayList {.base, discardable.}
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule
@@ -78,6 +79,7 @@ method translate*(this: BasicGraphicsPipeline, x: int32, y: int32) {.base.} =
                 secondPoint = GPoint(JObject(this.pointBasicArrayList.objectArray[index]))
                 if secondPoint.getX() != 1000:
                     newBasicArrayList.add(pointFactory.createXY(secondPoint.getX() +% x, secondPoint.getY() +% y))
+                    discard
                 else:
                     newBasicArrayList.add(secondPoint)
         this.pointBasicArrayList = newBasicArrayList
@@ -109,6 +111,7 @@ method rotate*(this: BasicGraphicsPipeline, angle: int32) {.base.} =
                     secondY = (int64(secondPoint.getX()) *% sin) +% (int64(secondPoint.getY()) *% cos)
                     point = pointFactory.createXY(jToInt32(secondX) div 10000, jToInt32(secondY) div 10000)
                     newBasicArrayList.add(point)
+                    discard
                 else:
                     newBasicArrayList.add(secondPoint)
         this.pointBasicArrayList = newBasicArrayList
@@ -130,10 +133,12 @@ method mirror*(this: BasicGraphicsPipeline, width: int32) {.base.} =
                     newX = 0
                     if secondPoint.getX() > halfWidth:
                         newX = halfWidth -% (secondPoint.getX() -% halfWidth)
+                        discard
                     else:
                         newX = halfWidth +% (halfWidth -% secondPoint.getX())
                     point = pointFactory.createXY(newX, secondPoint.getY())
                     newBasicArrayList.add(point)
+                    discard
                 else:
                     newBasicArrayList.add(secondPoint)
         this.pointBasicArrayList = newBasicArrayList

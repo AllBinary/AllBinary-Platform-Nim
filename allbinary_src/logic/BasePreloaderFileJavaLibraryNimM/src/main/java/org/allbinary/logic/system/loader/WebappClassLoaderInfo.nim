@@ -27,6 +27,7 @@ proc newWebappClassLoaderInfo*(): WebappClassLoaderInfo
 proc initWebappClassLoaderInfo*(this: WebappClassLoaderInfo)
 proc setLoader*(t: typedesc[WebappClassLoaderInfo], classLoader: ClassLoader)
 proc getLoader*(t: typedesc[WebappClassLoaderInfo]): ClassLoader {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -41,6 +42,7 @@ proc `classLoader=`*(t: typedesc[WebappClassLoaderInfo], value: JObject) =
     WebappClassLoaderInfo_classLoaderSet = true
     WebappClassLoaderInfo_classLoaderValue = value
 
+
 proc initWebappClassLoaderInfo*(this: WebappClassLoaderInfo) =
         discard
         discard
@@ -54,4 +56,11 @@ proc setLoader*(t: typedesc[WebappClassLoaderInfo], classLoader: ClassLoader) =
 
 proc getLoader*(t: typedesc[WebappClassLoaderInfo]): ClassLoader {.discardable.} =
         return ClassLoader(JObject(WebappClassLoaderInfo.classLoader))
+
+when defined(jStaticCheck):
+    proc jStaticCheckWebappClassLoaderInfo() {.used.} =
+        WebappClassLoaderInfo.setLoader(default(ClassLoader))
+        discard WebappClassLoaderInfo.getLoader()
+        discard WebappClassLoaderInfo.classLoader
+
 

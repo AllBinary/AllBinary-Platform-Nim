@@ -28,6 +28,7 @@ proc newImageRotationUtil*(): ImageRotationUtil
 proc initImageRotationUtil*(this: ImageRotationUtil)
 proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
 method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
 
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
         ImageRotationUtil_instanceSet = true
         ImageRotationUtil_instanceValue = newImageRotationUtil()
     ImageRotationUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsImageRotationUtil(this: ImageRotationUtil) =
@@ -57,4 +59,10 @@ proc newImageRotationUtil*(): ImageRotationUtil =
 
 method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.} =
         return originalImage
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageRotationUtil() {.used.} =
+        discard ImageRotationUtil.getInstance()
+        discard ImageRotationUtil.instance
+
 

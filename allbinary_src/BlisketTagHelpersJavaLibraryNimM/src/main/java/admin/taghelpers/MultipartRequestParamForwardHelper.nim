@@ -1,109 +1,130 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/http/request/RequestMapInterface as RequestMapInterfaceModule
+export RequestMapInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/HelperTag as HelperTagModule
+export HelperTagModule
+
+type
+    MultipartRequestParamForwardHelper* = ref object of JObject
+        logUtil*: LogUtil
+        pageContext*: PageContext
+        requestMapInterface*: RequestMapInterface
+        page*: string
+        command*: string
+        paramVector*: BasicArrayList
+
+proc newMultipartRequestParamForwardHelper*(parentHelperTag: HelperTag, page: string, command: string, paramVector: BasicArrayList, pageContext: PageContext): MultipartRequestParamForwardHelper
+proc initMultipartRequestParamForwardHelper*(this: MultipartRequestParamForwardHelper, parentHelperTag: HelperTag, page: string, command: string, paramVector: BasicArrayList, pageContext: PageContext)
+method forward*(this: MultipartRequestParamForwardHelper) {.base.}
+method getParams*(this: MultipartRequestParamForwardHelper): string {.base, discardable.}
+method shouldForward*(this: MultipartRequestParamForwardHelper): bool {.base, discardable.}
+
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import admin/taghelpers/InventoryItemViewParentTagHelper as InventoryItemViewParentTagHelperModule
+export InventoryItemViewParentTagHelperModule
 
 
-
-class MultipartRequestParamForwardHelper:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.http.request.RequestMapInterface import RequestMapInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.pageContext: PageContext = None
-        self.requestMapInterface: RequestMapInterface = None
-        self.page: str = None
-        self.command: str = None
-        self.paramVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsMultipartRequestParamForwardHelper(this: MultipartRequestParamForwardHelper) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, parentHelperTag: HelperTag, page: str, command: str, paramVector: BasicArrayList, pageContext: PageContext) -> None:
-        from admin.taghelpers.InventoryItemViewParentTagHelper import InventoryItemViewParentTagHelper
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from tags.HelperTag import HelperTag
-        self._init_fields()
-        self.pageContext = pageContext
-        self.page = page
-        self.command = command
-        self.paramVector = paramVector
-        self.requestMapInterface = InventoryItemViewParentTagHelper.getInstance().getRequestMapInterface(parentHelperTag)
     
+    
+    
+    
+    discard
 
-    # throws Exception
-    def forward(self) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc initMultipartRequestParamForwardHelper*(this: MultipartRequestParamForwardHelper, parentHelperTag: HelperTag, page: string, command: string, paramVector: BasicArrayList, pageContext: PageContext) =
+        this.initFieldsMultipartRequestParamForwardHelper()
+        this.pageContext = pageContext
+        this.page = page
+        this.command = command
+        this.paramVector = paramVector
+        this.requestMapInterface = InventoryItemViewParentTagHelper.getInstance().getRequestMapInterface(parentHelperTag)
+
+proc newMultipartRequestParamForwardHelper*(parentHelperTag: HelperTag, page: string, command: string, paramVector: BasicArrayList, pageContext: PageContext): MultipartRequestParamForwardHelper =
+    result = MultipartRequestParamForwardHelper()
+    initMultipartRequestParamForwardHelper(result, parentHelperTag, page, command, paramVector, pageContext)
+
+method forward*(this: MultipartRequestParamForwardHelper) {.base.} =
         try:
-            if self.shouldForward():
-                params: str = self.getParams()
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.page)
+            if this.shouldForward():
+                var params: string = this.getParams()
+                var stringBuffer: StringMaker = newStringMaker()
+                stringBuffer.append(this.page)
                 stringBuffer.append(params)
-                self.pageContext.forward(str(stringBuffer))
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, "forward()", e)
-    
+                this.pageContext.forward(stringBuffer.toString())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, "forward()", e)
 
-    def getParams(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        commonSeps: CommonSeps = CommonSeps.getInstance()
-        AMP: str = commonSeps.AMPERSAND
-        QUESTION: str = commonSeps.QUESTION
-        EQUALS: str = commonSeps.EQUALS
-        hashMap: HashMap = self.requestMapInterface.getRequestHashMap()
-        stringBuffer: StringMaker = StringMaker()
-        size: int = self.paramVector.size()
-        for index in range(0, size):
-            key: str = self.paramVector.get(index)
-            value: str = hashMap.get(key)
-            if index != 0:
-                stringBuffer.append(AMP)
-            else:
-                stringBuffer.append(QUESTION)
-            stringBuffer.append(key)
-            stringBuffer.append(EQUALS)
-            stringBuffer.append(value)
-        return str(stringBuffer)
-    
+method getParams*(this: MultipartRequestParamForwardHelper): string {.base, discardable.} =
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
+        let AMP: string = commonSeps.AMPERSAND
+        let QUESTION: string = commonSeps.QUESTION
+        let EQUALS: string = commonSeps.EQUALS
+        let hashMap: HashMap = this.requestMapInterface.getRequestHashMap()
+        var stringBuffer: StringMaker = newStringMaker()
+        var size: int32 = this.paramVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var key: string = jstr(this.paramVector.get(index))
+                var value: string = jstr(hashMap.get(key))
+                if index != 0:
+                    stringBuffer.append(AMP)
+                    discard
+                else:
+                    stringBuffer.append(QUESTION)
+                stringBuffer.append(key)
+                stringBuffer.append(EQUALS)
+                stringBuffer.append(value)
+        return stringBuffer.toString()
 
-    def shouldForward(self) -> bool:
-        from java.util.HashMap import HashMap
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        hashMap: HashMap = self.requestMapInterface.getRequestHashMap()
-        requestCommand: str = hashMap.get(self.GLOBALS2.ADMINCOMMAND)
-        if StringValidationUtil.getInstance().isEmpty(self.command) or (not StringValidationUtil.getInstance().isEmpty(requestCommand) and ((self.command > requestCommand) - (self.command < requestCommand)) == 0):
-            return True
-        return False
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.logic.communication.http.request.RequestMapInterface import RequestMapInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from tags.HelperTag import HelperTag
-
+method shouldForward*(this: MultipartRequestParamForwardHelper): bool {.base, discardable.} =
+        let hashMap: HashMap = this.requestMapInterface.getRequestHashMap()
+        var requestCommand: string = jstr(hashMap.get(GLOBALS2.ADMINCOMMAND))
+        if StringValidationUtil.getInstance().isEmpty(this.command) or ((not StringValidationUtil.getInstance().isEmpty(requestCommand)) and jCompareTo(this.command, requestCommand) == 0):
+            return true
+        return false
 

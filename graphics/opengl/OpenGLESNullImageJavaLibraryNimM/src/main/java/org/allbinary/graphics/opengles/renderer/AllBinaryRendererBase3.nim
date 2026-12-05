@@ -31,6 +31,7 @@ type
 proc newAllBinaryRendererBase3*(): AllBinaryRendererBase3
 method update*(this: AllBinaryRendererBase3, gl: GL10) {.base.}
 method add*(this: AllBinaryRendererBase3, image: Image) {.base.}
+
 import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
 export OpenGLESImageModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

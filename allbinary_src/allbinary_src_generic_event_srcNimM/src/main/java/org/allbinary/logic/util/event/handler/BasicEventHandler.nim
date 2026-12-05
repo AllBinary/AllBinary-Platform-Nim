@@ -44,6 +44,15 @@ method removeListener*(this: BasicEventHandler, eventListenerInterface: EventLis
 method fireEvent*(this: BasicEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: BasicEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) {.base.}
 method getEventListenerInterfaceListP*(this: BasicEventHandler): BasicArrayList {.base, discardable.}
+
+var BasicEventHandler_PERFORMANCE_MESSAGEValue: string
+var BasicEventHandler_PERFORMANCE_MESSAGESet = false
+proc PERFORMANCE_MESSAGE*(t: typedesc[BasicEventHandler]): string =
+    if not BasicEventHandler_PERFORMANCE_MESSAGESet:
+        BasicEventHandler_PERFORMANCE_MESSAGESet = true
+        BasicEventHandler_PERFORMANCE_MESSAGEValue = "Use Custom onEvent Methods for needed optimization"
+    BasicEventHandler_PERFORMANCE_MESSAGEValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -55,13 +64,6 @@ export CommonStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
-var BasicEventHandler_PERFORMANCE_MESSAGEValue: string
-var BasicEventHandler_PERFORMANCE_MESSAGESet = false
-proc PERFORMANCE_MESSAGE*(t: typedesc[BasicEventHandler]): string =
-    if not BasicEventHandler_PERFORMANCE_MESSAGESet:
-        BasicEventHandler_PERFORMANCE_MESSAGESet = true
-        BasicEventHandler_PERFORMANCE_MESSAGEValue = "Use Custom onEvent Methods for needed optimization"
-    BasicEventHandler_PERFORMANCE_MESSAGEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicEventHandler(this: BasicEventHandler) =

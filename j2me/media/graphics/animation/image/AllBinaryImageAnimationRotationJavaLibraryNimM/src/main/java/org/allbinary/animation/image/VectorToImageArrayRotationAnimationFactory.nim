@@ -43,6 +43,7 @@ method init*(this: VectorToImageArrayRotationAnimationFactory) {.base.}
 method getInstance*(this: VectorToImageArrayRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getAngleIncrement*(this: VectorToImageArrayRotationAnimationFactory): int32 {.base, discardable.}
 method setInitialScale*(this: VectorToImageArrayRotationAnimationFactory, scaleProperties: ScaleProperties)
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/animation/VectorAnimation as VectorAnimationModule

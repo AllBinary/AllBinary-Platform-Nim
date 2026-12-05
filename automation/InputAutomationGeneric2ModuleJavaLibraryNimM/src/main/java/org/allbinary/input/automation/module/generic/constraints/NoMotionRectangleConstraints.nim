@@ -1,39 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.constraints
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/input/automation/module/MotionRectangleConstraints as MotionRectangleConstraintsModule
+export MotionRectangleConstraintsModule
+import org/allbinary/input/automation/module/generic/constraints/Rectangle as RectangleModule
+export RectangleModule
 
-from org.allbinary.input.automation.module.MotionRectangleConstraints import MotionRectangleConstraints
+type
+    NoMotionRectangleConstraints* = ref object of MotionRectangleConstraints
+
+proc newNoMotionRectangleConstraints*(): NoMotionRectangleConstraints
+proc initNoMotionRectangleConstraints*(this: NoMotionRectangleConstraints)
+method isValid*(this: NoMotionRectangleConstraints, frame: int64, bufferedImage: BufferedImage, rectangle: Rectangle): bool {.discardable.}
+
+import org/allbinary/input/automation/module/generic/constraints/Dimension as DimensionModule
+export DimensionModule
 
 
-class NoMotionRectangleConstraints(MotionRectangleConstraints):
-    
+proc initNoMotionRectangleConstraints*(this: NoMotionRectangleConstraints) =
+        initMotionRectangleConstraints(this)
+        this.setMinDimension(newDimension(0, 0))
+        this.setMinArea(0)
+        this.setMaxDimension(newDimension(Integer.MAX_VALUE, Integer.MAX_VALUE))
+        this.setMaxMotionRectangles(Integer.MAX_VALUE)
 
-    def __init__(self) -> None:
-        from org.allbinary.input.automation.module.generic.constraints.Dimension import Dimension
-        from org.allbinary.input.automation.module.generic.constraints.Dimension import Dimension
-        super().__init__()
-        self.setMinDimension(Dimension(0, 0))
-        self.setMinArea(0)
-        self.setMaxDimension(Dimension(2147483647, 2147483647))
-        self.setMaxMotionRectangles(2147483647)
-    
+proc newNoMotionRectangleConstraints*(): NoMotionRectangleConstraints =
+    result = NoMotionRectangleConstraints()
+    initNoMotionRectangleConstraints(result)
 
-    def isValid(self, frame: int, bufferedImage: BufferedImage, rectangle: Rectangle) -> bool:
-        return True
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
+method isValid*(this: NoMotionRectangleConstraints, frame: int64, bufferedImage: BufferedImage, rectangle: Rectangle): bool {.discardable.} =
+        return true
 
+when declared(newNoMotionRectangleConstraintsHook0):
+    newNoMotionRectangleConstraintsHook0 = proc (): MotionRectangleConstraints = newNoMotionRectangleConstraints()
 

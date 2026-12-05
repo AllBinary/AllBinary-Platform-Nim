@@ -46,6 +46,12 @@ proc newOpenGLVUtil*(): OpenGLVUtil =
 proc getInstance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil {.discardable.} =
         return OpenGLVUtil.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLVUtil() {.used.} =
+        discard OpenGLVUtil.getInstance()
+        discard OpenGLVUtil.instance
+
+
 when declared(newOpenGLVUtilHook0):
     newOpenGLVUtilHook0 = proc (): OpenGLVUtilBase = newOpenGLVUtil()
 

@@ -1,101 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.store
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/CategoryAbstractFactory as CategoryAbstractFactoryModule
+export CategoryAbstractFactoryModule
+import org/allbinary/business/category/CategoryFactoryInterface as CategoryFactoryInterfaceModule
+export CategoryFactoryInterfaceModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.business.category.CategoryAbstractFactory import CategoryAbstractFactory
-from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
+type
+    StoreCategoryFactory* = ref object of CategoryAbstractFactory
+        logUtilOfStoreCategoryFactory*: LogUtil
+        transformInfoInterface*: TransformInfoInterface
+
+converter jAsCategoryFactoryInterface*(value: StoreCategoryFactory): CategoryFactoryInterface = cast[CategoryFactoryInterface](value)
+proc newStoreCategoryFactory*(transformInfoInterface: TransformInfoInterface): StoreCategoryFactory
+proc initStoreCategoryFactory*(this: StoreCategoryFactory, transformInfoInterface: TransformInfoInterface)
+method getRootInstance*(this: StoreCategoryFactory): CategoryInterface {.discardable.}
+method getRootInstance*(this: StoreCategoryFactory, categoryPath: AbPath): CategoryInterface {.discardable.}
+method getRootInstanceFromNode*(this: StoreCategoryFactory, node: Node): CategoryInterface {.discardable.}
+
+import org/allbinary/business/category/Category as CategoryModule
+export CategoryModule
+import org/allbinary/business/category/CategoryUtil as CategoryUtilModule
+export CategoryUtilModule
+import org/allbinary/business/category/properties/CategoryPropertiesFactoryInterface as CategoryPropertiesFactoryInterfaceModule
+export CategoryPropertiesFactoryInterfaceModule
+import org/allbinary/business/category/properties/root/store/RootStoreCategoryPropertiesFactory as RootStoreCategoryPropertiesFactoryModule
+export RootStoreCategoryPropertiesFactoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StoreCategoryFactory(CategoryAbstractFactory, CategoryFactoryInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.transformInfoInterface: TransformInfoInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreCategoryFactory(this: StoreCategoryFactory) =
+    this.logUtilOfStoreCategoryFactory = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF(self.commonStrings.START, self, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
-        self.transformInfoInterface = transformInfoInterface
-    
+proc initStoreCategoryFactory*(this: StoreCategoryFactory, transformInfoInterface: TransformInfoInterface) =
+        initCategoryAbstractFactory(this)
+        this.initFieldsStoreCategoryFactory()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtilOfStoreCategoryFactory.putF(this.commonStrings.START, this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
+        this.transformInfoInterface = transformInfoInterface
 
-    def getRootInstance(self) -> CategoryInterface:
-        from org.allbinary.business.category.Category import Category
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-        from org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory import RootStoreCategoryPropertiesFactory
+proc newStoreCategoryFactory*(transformInfoInterface: TransformInfoInterface): StoreCategoryFactory =
+    result = StoreCategoryFactory()
+    initStoreCategoryFactory(result, transformInfoInterface)
+
+method getRootInstance*(this: StoreCategoryFactory): CategoryInterface {.discardable.} =
         try:
-            categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = RootStoreCategoryPropertiesFactory(self.transformInfoInterface)
-            return Category(categoryPropertiesFactoryInterface)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getInstance(String, int)", e)
-            return None
-    
+            var categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = CategoryPropertiesFactoryInterface(JObject(newRootStoreCategoryPropertiesFactory(this.transformInfoInterface)))
+            return CategoryInterface(JObject(newCategory(categoryPropertiesFactoryInterface)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtilOfStoreCategoryFactory.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e)
+            return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getRootInstance(self, categoryPath: AbPath) -> CategoryInterface:
-        from org.allbinary.business.category.Category import Category
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.business.category.CategoryUtil import CategoryUtil
-        from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-        from org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory import RootStoreCategoryPropertiesFactory
-        from org.allbinary.logic.io.path.AbPath import AbPath
+method getRootInstance*(this: StoreCategoryFactory, categoryPath: AbPath): CategoryInterface {.discardable.} =
         try:
-            level: int = CategoryUtil.getPathLevel(categoryPath)
-            categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = RootStoreCategoryPropertiesFactory(self.transformInfoInterface, categoryPath)
-            return Category(categoryPropertiesFactoryInterface, level)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getInstance(String, int)", e)
-            return None
-    
+            var level: int32 = CategoryUtil.getPathLevel(categoryPath)
+            var categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = CategoryPropertiesFactoryInterface(JObject(newRootStoreCategoryPropertiesFactory(this.transformInfoInterface, categoryPath)))
+            return CategoryInterface(JObject(newCategory(categoryPropertiesFactoryInterface, level)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtilOfStoreCategoryFactory.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e)
+            return nil
 
-    def getRootInstanceFromNode(self, node: Node) -> CategoryInterface:
-        from org.allbinary.business.category.Category import Category
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.business.category.CategoryUtil import CategoryUtil
-        from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-        from org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory import RootStoreCategoryPropertiesFactory
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Node import Node
+method getRootInstanceFromNode*(this: StoreCategoryFactory, node: Node): CategoryInterface {.discardable.} =
         try:
-            categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = RootStoreCategoryPropertiesFactory(self.transformInfoInterface, node)
-            categoryPath: AbPath = AbPath(CategoryUtil.getNameFromNode(node), StringUtil.getInstance().EMPTY_STRING)
-            level: int = CategoryUtil.getPathLevel(categoryPath)
-            return Category(categoryPropertiesFactoryInterface, level)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getInstance(String, int)", e)
-            return None
-# from org.allbinary.business.category.Category import Category
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-# from org.allbinary.business.category.CategoryUtil import CategoryUtil
-# from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-# from org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory import RootStoreCategoryPropertiesFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Node import Node
+            var categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = CategoryPropertiesFactoryInterface(JObject(newRootStoreCategoryPropertiesFactory(this.transformInfoInterface, node)))
+            var categoryPath: AbPath = newAbPath(CategoryUtil.getNameFromNode(node), StringUtil.getInstance().EMPTY_STRING)
+            var level: int32 = CategoryUtil.getPathLevel(categoryPath)
+            return CategoryInterface(JObject(newCategory(categoryPropertiesFactoryInterface, level)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtilOfStoreCategoryFactory.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e)
+            return nil
 
+when declared(newStoreCategoryFactoryHook1):
+    newStoreCategoryFactoryHook1 = proc (transformInfoInterface: TransformInfoInterface): CategoryAbstractFactory = newStoreCategoryFactory(transformInfoInterface)
 

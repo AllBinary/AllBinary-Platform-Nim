@@ -21,4 +21,7 @@ import allbinary_java
 type
     PickupableInterface* = ref object of JObject
 
+proc newPickupableInterface*(): PickupableInterface = PickupableInterface()
+
+
 

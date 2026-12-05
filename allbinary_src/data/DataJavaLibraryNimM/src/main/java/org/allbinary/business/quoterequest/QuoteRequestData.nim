@@ -1,46 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.quoterequest
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    QuoteRequestData* = ref object of JObject
+        ID*: string
+        PROJECT_INFO*: string
+        CUSTOMER_COMMENTS*: string
+        BUDGET*: string
+        TIMEFRAME*: string
+        COMMENTS*: string
+
+proc newQuoteRequestData*(): QuoteRequestData
+proc initQuoteRequestData*(this: QuoteRequestData)
+proc getInstance*(t: typedesc[QuoteRequestData]): QuoteRequestData {.discardable.}
 
 
-class QuoteRequestData:
-    instance: QuoteRequestData = None
+var QuoteRequestData_instanceValue: QuoteRequestData
+var QuoteRequestData_instanceSet = false
+proc instance*(t: typedesc[QuoteRequestData]): QuoteRequestData =
+    if not QuoteRequestData_instanceSet:
+        QuoteRequestData_instanceSet = true
+        QuoteRequestData_instanceValue = newQuoteRequestData()
+    QuoteRequestData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.ID: str = "QUOTEREQUEST_ID"
-        self.PROJECT_INFO: str = "QUOTEREQUEST_PROJECT_INFO"
-        self.CUSTOMER_COMMENTS: str = "QUOTEREQUEST_CUSTOMER_COMMENTS"
-        self.BUDGET: str = "QUOTEREQUEST_BUDGET"
-        self.TIMEFRAME: str = "QUOTEREQUEST_TIMEFRAME"
-        self.COMMENTS: str = "QUOTEREQUEST_COMMENTS"
-    
 
-    @staticmethod
-    def getInstance() -> QuoteRequestData:
+# Java field initializers run after the base initializer
+proc initFieldsQuoteRequestData(this: QuoteRequestData) =
+    this.ID = "QUOTEREQUEST_ID"
+    this.PROJECT_INFO = "QUOTEREQUEST_PROJECT_INFO"
+    this.CUSTOMER_COMMENTS = "QUOTEREQUEST_CUSTOMER_COMMENTS"
+    this.BUDGET = "QUOTEREQUEST_BUDGET"
+    this.TIMEFRAME = "QUOTEREQUEST_TIMEFRAME"
+    this.COMMENTS = "QUOTEREQUEST_COMMENTS"
+    discard
+
+proc getInstance*(t: typedesc[QuoteRequestData]): QuoteRequestData {.discardable.} =
         return QuoteRequestData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initQuoteRequestData*(this: QuoteRequestData) =
+        this.initFieldsQuoteRequestData()
+        discard
 
+proc newQuoteRequestData*(): QuoteRequestData =
+    result = QuoteRequestData()
+    initQuoteRequestData(result)
 
-def _QuoteRequestData_instance() -> object:
-    return QuoteRequestData()
+when defined(jStaticCheck):
+    proc jStaticCheckQuoteRequestData() {.used.} =
+        discard QuoteRequestData.getInstance()
+        discard QuoteRequestData.instance
 
-lazy_static(QuoteRequestData, "instance", _QuoteRequestData_instance)
 

@@ -44,6 +44,7 @@ method getColumnOneHeading*(this: HighScores): string {.base, discardable.}
 method getColumnTwoHeading*(this: HighScores): string {.base, discardable.}
 method isBestScore*(this: HighScores, newHighScore: HighScore): bool {.discardable.}
 method toString*(this: HighScores): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule

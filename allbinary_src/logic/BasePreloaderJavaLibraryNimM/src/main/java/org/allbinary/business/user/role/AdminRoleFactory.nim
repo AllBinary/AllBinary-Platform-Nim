@@ -48,6 +48,7 @@ method getWebManagementRoles*(this: AdminRoleFactory): BasicArrayList {.base, di
 method getShippingManagementRoles*(this: AdminRoleFactory): BasicArrayList {.base, discardable.}
 method getAdjusterManagementRoles*(this: AdminRoleFactory): BasicArrayList {.base, discardable.}
 method getOrderManagementRoles*(this: AdminRoleFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/business/user/role/BasicUserRoleFactory as BasicUserRoleFactoryModule
@@ -60,6 +61,7 @@ proc instance*(t: typedesc[AdminRoleFactory]): AdminRoleFactory =
         AdminRoleFactory_instanceSet = true
         AdminRoleFactory_instanceValue = newAdminRoleFactory()
     AdminRoleFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAdminRoleFactory(this: AdminRoleFactory) =
@@ -154,4 +156,10 @@ method getAdjusterManagementRoles*(this: AdminRoleFactory): BasicArrayList {.bas
 
 method getOrderManagementRoles*(this: AdminRoleFactory): BasicArrayList {.base, discardable.} =
         return this.orderManagementRoles
+
+when defined(jStaticCheck):
+    proc jStaticCheckAdminRoleFactory() {.used.} =
+        discard AdminRoleFactory.getInstance()
+        discard AdminRoleFactory.instance
+
 

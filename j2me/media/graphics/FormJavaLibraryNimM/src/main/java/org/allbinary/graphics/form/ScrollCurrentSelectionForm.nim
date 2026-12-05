@@ -66,6 +66,7 @@ method getDiffX*(this: ScrollCurrentSelectionForm, item: ABCustomItem): int32 {.
 method getDx*(this: ScrollCurrentSelectionForm): int32 {.discardable.}
 method getDy*(this: ScrollCurrentSelectionForm): int32 {.discardable.}
 method paint*(this: ScrollCurrentSelectionForm, graphics: Graphics)
+
 import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
 export UpdateMyFontProcessorModule
 import org/allbinary/graphics/form/FormTypeFactory as FormTypeFactoryModule
@@ -111,12 +112,15 @@ method init*(this: ScrollCurrentSelectionForm, rectangle: Rectangle, formType: F
         if (jSame(formType, formTypeFactory.TEMP_HORIZONTAL_FORM)):
             this.processor = newTempHorizontalFormProcessor(this)
             this.preItemIndexDx = newTempHorizontalItemIndexDx(this)
+            discard
         elif (jSame(formType, formTypeFactory.HORIZONTAL_FORM)):
             this.processor = newHorizontalFormProcessor(this)
             this.preItemIndexDx = newHorizontalItemIndexDx(this)
+            discard
         elif (jSame(formType, formTypeFactory.VERTICAL_CENTER_FORM)):
             this.processor = newVerticalFormProcessor(this)
             this.preItemIndexDx = newVerticalItemIndexDx(this)
+            discard
         elif (jSame(formType, formTypeFactory.NULL_FORM_TYPE)):
             discard
         else:
@@ -139,7 +143,7 @@ method processHorizontalForm*(this: ScrollCurrentSelectionForm) {.base.} =
             while index < size:
                 defer: index = index +% 1
                 item = this.get(index)
-                totalWidth = totalWidth +% item.getMinimumWidth() +% this.border
+                totalWidth = totalWidth +% (item.getMinimumWidth() +% this.border)
         this.dx = this.x +% (ashr(this.rectangle.getWidth(), 1)) -% (ashr(totalWidth, 1))
         this.dy = this.y +% (ashr(this.rectangle.getHeight(), 1))
         if this.moveForSmallScreen:
@@ -158,7 +162,7 @@ method processVerticalForm*(this: ScrollCurrentSelectionForm) {.base.} =
                 item2 = this.get(index)
                 if this.maxWidth < item2.getMinimumWidth():
                     this.maxWidth = item2.getMinimumWidth()
-                totalHeight = totalHeight +% item2.getMinimumHeight() +% this.border
+                totalHeight = totalHeight +% (item2.getMinimumHeight() +% this.border)
         this.dx = ((this.rectangle.getWidth() -% this.maxWidth) div 2)
         if this.size() > 0:
             this.dy = this.y +% ((this.rectangle.getHeight() -% totalHeight) div 2)
@@ -205,6 +209,7 @@ method paint*(this: ScrollCurrentSelectionForm, graphics: Graphics) =
                     if index == this.getSelectedIndex():
                         delta = this.paintItem(graphics, index, item, deltaX +% diffX, deltaY)
                         this.paintable.paint(graphics, index, deltaX +% diffX, deltaY)
+                        discard
                     else:
                         delta = this.paintUnselectedItem(graphics, index, item, deltaX +% diffX, deltaY)
                         this.paintable.paint(graphics, index, deltaX +% diffX, deltaY)
@@ -212,8 +217,10 @@ method paint*(this: ScrollCurrentSelectionForm, graphics: Graphics) =
                         discard
                     elif (jSame(this.formType, formTypeFactory.HORIZONTAL_FORM)):
                         deltaX = delta
+                        discard
                     elif (jSame(this.formType, formTypeFactory.VERTICAL_CENTER_FORM)):
                         deltaY = delta
+                        discard
                     else:
                         raise newJException("Exception", formTypeFactory.UNK)
         except CatchableError as jcaught:

@@ -30,6 +30,7 @@ method getName*(this: SoftwareInformation): string {.base, discardable.}
 method getVersion*(this: SoftwareInformation): string {.base, discardable.}
 method toShortString*(this: SoftwareInformation): string {.base, discardable.}
 method toString*(this: SoftwareInformation): string {.discardable.}
+
 import org/allbinary/KotlinUtil as KotlinUtilModule
 export KotlinUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

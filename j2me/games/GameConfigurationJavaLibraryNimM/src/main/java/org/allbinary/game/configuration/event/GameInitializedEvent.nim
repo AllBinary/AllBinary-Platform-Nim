@@ -33,6 +33,7 @@ method setLevel*(this: GameInitializedEvent, level: int32) {.base.}
 method getLevel*(this: GameInitializedEvent): int32 {.base, discardable.}
 method setResourceLoadingLevel*(this: GameInitializedEvent, resourceLoadingLevel: ResourceLoadingLevel) {.base.}
 method getResourceLoadingLevel*(this: GameInitializedEvent): ResourceLoadingLevel {.base, discardable.}
+
 import org/allbinary/game/resource/ResourceLoadingLevelFactory as ResourceLoadingLevelFactoryModule
 export ResourceLoadingLevelFactoryModule
 

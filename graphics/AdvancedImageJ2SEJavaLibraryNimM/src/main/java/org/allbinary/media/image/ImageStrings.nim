@@ -1,41 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageStrings* = ref object of JObject
+        PNG*: string
+        PNG_EXTENSION*: string
+
+proc newImageStrings*(): ImageStrings
+proc getInstance*(t: typedesc[ImageStrings]): ImageStrings {.discardable.}
 
 
-class ImageStrings:
-    instance: ImageStrings = None
+var ImageStrings_instanceValue: ImageStrings
+var ImageStrings_instanceSet = false
+proc instance*(t: typedesc[ImageStrings]): ImageStrings =
+    if not ImageStrings_instanceSet:
+        ImageStrings_instanceSet = true
+        ImageStrings_instanceValue = newImageStrings()
+    ImageStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        self.PNG: str = "PNG"
-        self.PNG_EXTENSION: str = ".png"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsImageStrings(this: ImageStrings) =
+    this.PNG = "PNG"
+    this.PNG_EXTENSION = ".png"
+    discard
 
-    @staticmethod
-    def getInstance() -> ImageStrings:
+proc initImageStrings*(this: ImageStrings) =
+    this.initFieldsImageStrings()
+
+proc newImageStrings*(): ImageStrings =
+    result = ImageStrings()
+    initImageStrings(result)
+
+proc getInstance*(t: typedesc[ImageStrings]): ImageStrings {.discardable.} =
         return ImageStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageStrings() {.used.} =
+        discard ImageStrings.getInstance()
+        discard ImageStrings.instance
 
-def _ImageStrings_instance() -> object:
-    return ImageStrings()
-
-lazy_static(ImageStrings, "instance", _ImageStrings_instance)
 

@@ -1,57 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+
+type
+    CategoryFactoryInterface* = ref object of JObject
+
+proc newCategoryFactoryInterface*(): CategoryFactoryInterface = CategoryFactoryInterface()
 
 
 
-# Java interface
-class CategoryFactoryInterface:
-    
+method getRootInstance*(this: CategoryFactoryInterface): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRootInstance")
 
-    def getRootInstance(self) -> CategoryInterface:
-        raise NotImplementedError()
-    
+method getRootInstance*(this: CategoryFactoryInterface, categoryPath: AbPath): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRootInstance")
 
-    # Java overloaded method: Python keeps the last definition
-    def getRootInstance(self, categoryPath: AbPath) -> CategoryInterface:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getRootInstanceFromNode*(this: CategoryFactoryInterface, node: Node): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRootInstanceFromNode")
 
-    def getRootInstanceFromNode(self, node: Node) -> CategoryInterface:
-        from org.w3c.dom.Node import Node
-        raise NotImplementedError()
-    
+method getInstance*(this: CategoryFactoryInterface, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, name: string): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInstance")
 
-    def getInstance(self, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, name: str) -> CategoryInterface:
-        raise NotImplementedError()
-    
+method getInstance*(this: CategoryFactoryInterface, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, node: Node): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInstance")
 
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, node: Node) -> CategoryInterface:
-        from org.w3c.dom.Node import Node
-        raise NotImplementedError()
-    
-
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap) -> CategoryInterface:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.w3c.dom.Node import Node
-
+method getInstance*(this: CategoryFactoryInterface, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInstance")
 

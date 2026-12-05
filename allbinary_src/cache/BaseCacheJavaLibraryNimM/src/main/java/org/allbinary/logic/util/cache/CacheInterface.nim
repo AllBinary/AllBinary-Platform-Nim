@@ -23,6 +23,9 @@ export CacheableInterfaceModule
 type
     CacheInterface* = ref object of JObject
 
+proc newCacheInterface*(): CacheInterface = CacheInterface()
+
+
 
 method add*(this: CacheInterface, cacheableInterface: CacheableInterface) {.base.} =
         raise newJException("AbstractMethodError", "add")

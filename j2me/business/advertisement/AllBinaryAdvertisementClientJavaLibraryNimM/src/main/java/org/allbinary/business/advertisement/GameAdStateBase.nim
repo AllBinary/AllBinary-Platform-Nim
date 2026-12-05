@@ -57,6 +57,7 @@ method isOkayToShowPageAd*(this: GameAdStateBase): bool {.base, discardable.}
 method setOkayToShowAds*(this: GameAdStateBase, okayToShowAds: bool) {.base.}
 method isOkayToShowAds*(this: GameAdStateBase): bool {.base, discardable.}
 method isEnabled*(this: GameAdStateBase): bool {.base, discardable.}
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule

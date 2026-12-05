@@ -31,6 +31,7 @@ method setForward*(this: BasicAccelerationProperties, forward: int32) {.base.}
 method getForward*(this: BasicAccelerationProperties): int32 {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBasicAccelerationProperties(this: BasicAccelerationProperties) =
     this.forward = 0

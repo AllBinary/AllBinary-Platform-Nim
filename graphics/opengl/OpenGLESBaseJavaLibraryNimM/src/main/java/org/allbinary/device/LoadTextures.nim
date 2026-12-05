@@ -27,6 +27,7 @@ proc newLoadTextures*(): LoadTextures
 method load*(this: LoadTextures, gl: GL10) {.base.}
 
 
+
 proc initLoadTextures*(this: LoadTextures) =
     discard
 

@@ -32,6 +32,7 @@ proc initTopULayerBounds*(this: TopULayerBounds, rectangle: Rectangle)
 method visit*(this: TopULayerBounds, boundsVisitorInterface: BoundsVisitorInterface)
 
 
+
 proc initTopULayerBounds*(this: TopULayerBounds, rectangle: Rectangle) =
         initLayerBounds(this, rectangle)
 

@@ -1,183 +1,218 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/event/InputEvent as InputEventModule
+export InputEventModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/BasicProfileActionScriptInput as BasicProfileActionScriptInputModule
+export BasicProfileActionScriptInputModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputInterface as MouseActionScriptInputInterfaceModule
+export MouseActionScriptInputInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/Point as PointModule
+export PointModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputJPanel as MouseActionScriptInputJPanelModule
+export MouseActionScriptInputJPanelModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput import BasicProfileActionScriptInput
-from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputInterface import MouseActionScriptInputInterface
+type
+    MouseActionScriptInput* = ref object of BasicProfileActionScriptInput
+        logUtilOfMouseActionScriptInput*: LogUtil
+        point*: Point
+        buttons*: int32
+        mouseActionScriptInputJPanel*: MouseActionScriptInputJPanel
+
+converter jAsMouseActionScriptInputInterface*(value: MouseActionScriptInput): MouseActionScriptInputInterface = cast[MouseActionScriptInputInterface](value)
+converter jAsProfileActionScriptInputInterface*(value: MouseActionScriptInput): ProfileActionScriptInputInterface = cast[ProfileActionScriptInputInterface](value)
+converter jAsProfileActionScriptProcessorInterface*(value: MouseActionScriptInput): ProfileActionScriptProcessorInterface = cast[ProfileActionScriptProcessorInterface](value)
+converter jAsCustomTreeNodeInterface*(value: MouseActionScriptInput): CustomTreeNodeInterface = cast[CustomTreeNodeInterface](value)
+converter jAsMutableTreeNode*(value: MouseActionScriptInput): MutableTreeNode = cast[MutableTreeNode](value)
+converter jAsDomNodeInterface*(value: MouseActionScriptInput): DomNodeInterface = cast[DomNodeInterface](value)
+converter jAsProfileActionScriptItemInterface*(value: MouseActionScriptInput): ProfileActionScriptItemInterface = cast[ProfileActionScriptItemInterface](value)
+proc newMouseActionScriptInput*(node: Node): MouseActionScriptInput
+proc newMouseActionScriptInput*(): MouseActionScriptInput
+proc initMouseActionScriptInput*(this: MouseActionScriptInput, node: Node)
+proc initMouseActionScriptInput*(this: MouseActionScriptInput)
+method setPoint*(this: MouseActionScriptInput, point: Point)
+method getPoint*(this: MouseActionScriptInput): Point {.discardable.}
+method getButtonClicks*(this: MouseActionScriptInput): int32 {.discardable.}
+method setButtonClicks*(this: MouseActionScriptInput, buttons: int32)
+method showDialog*(this: MouseActionScriptInput)
+method toHashMap*(this: MouseActionScriptInput): HashMap {.discardable.}
+method toXmlNode*(this: MouseActionScriptInput, document: Document): Node {.discardable.}
+method process*(this: MouseActionScriptInput, frame: int64)
+method log*(this: MouseActionScriptInput)
+
+var MouseActionScriptInput_NAMEValue: string
+var MouseActionScriptInput_NAMESet = false
+proc NAME*(t: typedesc[MouseActionScriptInput]): string =
+    if not MouseActionScriptInput_NAMESet:
+        MouseActionScriptInput_NAMESet = true
+        MouseActionScriptInput_NAMEValue = "Mouse"
+    MouseActionScriptInput_NAMEValue
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputData as MouseActionScriptInputDataModule
+export MouseActionScriptInputDataModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseInputAutomationProcessor as MouseInputAutomationProcessorModule
+export MouseInputAutomationProcessorModule
 
 
-class MouseActionScriptInput(BasicProfileActionScriptInput, MouseActionScriptInputInterface):
-    NAME: str = "Mouse"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.point: Point = None
-        self.buttons: int = 0
-        self.mouseActionScriptInputJPanel: MouseActionScriptInputJPanel = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
+# Java field initializers run after the base initializer
+proc initFieldsMouseActionScriptInput(this: MouseActionScriptInput) =
+    this.logUtilOfMouseActionScriptInput = LogUtil.getInstance()
     
+    this.buttons = 0
+    
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.Point import Point
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.Point import Point
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel import MouseActionScriptInputJPanel
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__(MouseActionScriptInput.NAME, node)
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.point = Point()
-        actionNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.NAME, node.getChildNodes())
-        if actionNode is not None:
-            nodeList: NodeList = actionNode.getChildNodes()
-            for index in range(0, nodeList.getLength()):
-                childNode: Node = nodeList.item(index)
-                if childNode.getNodeName().compareTo(MouseActionScriptInputData.BUTTONS) == 0:
-                    buttons: str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.setButtonClicks(int(str(buttons)))
-                elif childNode.getNodeName().compareTo(MouseActionScriptInputData.MOVE) == 0:
-                    mouseXNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_X, childNode.getChildNodes())
-                    mouseXString: str = DomNodeHelper.getTextNodeValue(mouseXNode)
-                    mouseXInteger: int = str(mouseXString)
-                    mouseYNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode.getChildNodes())
-                    mouseYString: str = DomNodeHelper.getTextNodeValue(mouseYNode)
-                    mouseYInteger: int = str(mouseYString)
-                    newPoint: Point = Point(int(mouseXInteger), int(mouseYInteger))
-                    self.setPoint(newPoint)
-                else:
-                    raise Exception("Action Script Input Unknown Node")
+proc initMouseActionScriptInput*(this: MouseActionScriptInput, node: Node) =
+        initBasicProfileActionScriptInput(this, MouseActionScriptInput.NAME, node)
+        this.initFieldsMouseActionScriptInput()
+        this.logUtilOfMouseActionScriptInput.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        this.point = newPoint()
+        var actionNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.NAME, node.getChildNodes())
+        if (not jIsNil(actionNode)):
+            var nodeList: NodeList = actionNode.getChildNodes()
+            block:
+                var index: int32 = 0
+                while index < nodeList.getLength():
+                    defer: index = index +% 1
+                    var childNode: Node = nodeList.item(index)
+                    if childNode.getNodeName().compareTo(MouseActionScriptInputData.BUTTONS) == 0:
+                        var buttons: string = DomNodeHelper.getTextNodeValue(childNode)
+                        this.setButtonClicks(jValueOfInt(buttons).intValue())
+                        discard
+                    elif childNode.getNodeName().compareTo(MouseActionScriptInputData.MOVE) == 0:
+                        var mouseXNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_X, childNode.getChildNodes())
+                        var mouseXString: string = DomNodeHelper.getTextNodeValue(mouseXNode)
+                        var mouseXInteger: int32 = jUnboxInteger(jValueOfInt(mouseXString))
+                        var mouseYNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode.getChildNodes())
+                        var mouseYString: string = DomNodeHelper.getTextNodeValue(mouseYNode)
+                        var mouseYInteger: int32 = jUnboxInteger(jValueOfInt(mouseYString))
+                        var newPoint: Point = newPoint(mouseXInteger.intValue(), mouseYInteger.intValue())
+                        this.setPoint(newPoint)
+                        discard
+                    else:
+                        raise newJException("Exception", "Action Script Input Unknown Node")
         else:
-            raise Exception("Action Script Input Node Null")
-        self.setAllowsChildren(False)
-        self.mouseActionScriptInputJPanel = MouseActionScriptInputJPanel(self)
-    
+            raise newJException("Exception", "Action Script Input Node Null")
+        this.setAllowsChildren(false)
+        this.mouseActionScriptInputJPanel = newMouseActionScriptInputJPanel(this)
 
-    def _constructor0(self) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.Point import Point
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel import MouseActionScriptInputJPanel
-        super().__init__(MouseActionScriptInput.NAME)
-        self._init_fields()
-        self.point = Point()
-        self.setAllowsChildren(False)
-        self.mouseActionScriptInputJPanel = MouseActionScriptInputJPanel(self)
-    
+proc newMouseActionScriptInput*(node: Node): MouseActionScriptInput =
+    result = MouseActionScriptInput()
+    initMouseActionScriptInput(result, node)
 
-    def setPoint(self, point: Point) -> None:
-        self.point = point
-    
+proc initMouseActionScriptInput*(this: MouseActionScriptInput) =
+        initBasicProfileActionScriptInput(this, MouseActionScriptInput.NAME)
+        this.initFieldsMouseActionScriptInput()
+        this.point = newPoint()
+        this.setAllowsChildren(false)
+        this.mouseActionScriptInputJPanel = newMouseActionScriptInputJPanel(this)
 
-    def getPoint(self) -> Point:
-        return self.point
-    
+proc newMouseActionScriptInput*(): MouseActionScriptInput =
+    result = MouseActionScriptInput()
+    initMouseActionScriptInput(result)
 
-    def getButtonClicks(self) -> int:
-        return self.buttons
-    
+method setPoint*(this: MouseActionScriptInput, point: Point) =
+        this.point = point
 
-    def setButtonClicks(self, buttons: int) -> None:
-        self.buttons = buttons
-    
+method getPoint*(this: MouseActionScriptInput): Point {.discardable.} =
+        return this.point
 
-    def showDialog(self) -> None:
-        self.mouseActionScriptInputJPanel.getMouseActionJDialog().setVisible(True)
-    
+method getButtonClicks*(this: MouseActionScriptInput): int32 {.discardable.} =
+        return this.buttons
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(MouseActionScriptInputData.BUTTONS, str(self.getButtonClicks()))
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+method setButtonClicks*(this: MouseActionScriptInput, buttons: int32) =
+        this.buttons = buttons
+
+method showDialog*(this: MouseActionScriptInput) =
+        this.mouseActionScriptInputJPanel.getMouseActionJDialog().setVisible(true)
+
+method toHashMap*(this: MouseActionScriptInput): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(MouseActionScriptInputData.BUTTONS, jstr(this.getButtonClicks()))
+        this.logUtilOfMouseActionScriptInput.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, "toHashMap()")
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData import MouseActionScriptInputData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = super().toXmlNode(document)
-        mouseNode: Node = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.NAME, self.toHashMap())
+method toXmlNode*(this: MouseActionScriptInput, document: Document): Node {.discardable.} =
+        var node: Node = procCall BasicProfileActionScriptInput(this).toXmlNode(document)
+        var mouseNode: Node = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.NAME, this.toHashMap())
         node.appendChild(mouseNode)
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(MouseActionScriptInputData.MOVE_X, str(self.getPoint().x))
-        hashMap.put(MouseActionScriptInputData.MOVE_Y, str(self.getPoint().y))
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(MouseActionScriptInputData.MOVE_X, jstr(this.getPoint().x))
+        hashMap.put(MouseActionScriptInputData.MOVE_Y, jstr(this.getPoint().y))
         mouseNode.appendChild(ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.MOVE, hashMap))
         return node
-    
 
-    # throws Exception
-    def process(self, frame: int) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseInputAutomationProcessor import MouseInputAutomationProcessor
-        MouseInputAutomationProcessor.process(self)
-    
+method process*(this: MouseActionScriptInput, frame: int64) =
+        MouseInputAutomationProcessor.process(this)
 
-    def log(self) -> None:
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        buttonStringBuffer: StringMaker = StringMaker()
+method log*(this: MouseActionScriptInput) =
+        var buttonStringBuffer: StringMaker = newStringMaker()
         buttonStringBuffer.append("1: ")
-        booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-        if (self.getButtonClicks() & InputEvent.BUTTON1_MASK) != 0:
+        let booleanFactory: BooleanFactory = BooleanFactory.getInstance()
+        if (this.getButtonClicks() and InputEvent.BUTTON1_MASK) != 0:
             buttonStringBuffer.append(booleanFactory.TRUE_STRING)
+            discard
         else:
             buttonStringBuffer.append(booleanFactory.FALSE_STRING)
         buttonStringBuffer.append(" 2: ")
-        if (self.getButtonClicks() & InputEvent.BUTTON2_MASK) != 0:
+        if (this.getButtonClicks() and InputEvent.BUTTON2_MASK) != 0:
             buttonStringBuffer.append(booleanFactory.TRUE_STRING)
+            discard
         else:
             buttonStringBuffer.append(booleanFactory.FALSE_STRING)
         buttonStringBuffer.append(" 3: ")
-        if (self.getButtonClicks() & InputEvent.BUTTON3_MASK) != 0:
+        if (this.getButtonClicks() and InputEvent.BUTTON3_MASK) != 0:
             buttonStringBuffer.append(booleanFactory.TRUE_STRING)
+            discard
         else:
             buttonStringBuffer.append(booleanFactory.FALSE_STRING)
-        self.logUtil.putF("Input Type: " + self.getInputRobotInterface().getName() + " Point: " + str(self.getPoint()) + " Buttons Clicked: " + str(buttonStringBuffer), self, "log")
-# from java.awt import *
-# from java.awt.event.InputEvent import InputEvent
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+        this.logUtilOfMouseActionScriptInput.putF(jstr(jstr(jstr(jstr(jstr("Input Type: ") & jstr(this.getInputRobotInterface().getName())) & jstr(" Point: ")) & jstr(this.getPoint())) & jstr(" Buttons Clicked: ")) & jstr(buttonStringBuffer.toString()), this, "log")
 
+when declared(newMouseActionScriptInputHook1):
+    newMouseActionScriptInputHook1 = proc (node: Node): BasicProfileActionScriptInput = newMouseActionScriptInput(node)
+
+when declared(newMouseActionScriptInputHook0):
+    newMouseActionScriptInputHook0 = proc (): BasicProfileActionScriptInput = newMouseActionScriptInput()
 

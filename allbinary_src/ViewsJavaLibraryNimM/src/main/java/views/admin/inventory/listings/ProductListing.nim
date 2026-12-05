@@ -1,286 +1,301 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.inventory.listings
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/HashSet as HashSetModule
+export HashSetModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntity as StoreFrontsEntityModule
+export StoreFrontsEntityModule
+import org/allbinary/data/tables/staticpages/StaticPagesEntity as StaticPagesEntityModule
+export StaticPagesEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import views/admin/inventory/listings/ProductListingInterface as ProductListingInterfaceModule
+export ProductListingInterfaceModule
 
-from views.admin.inventory.listings.ProductListingInterface import ProductListingInterface
+type
+    ProductListing* = ref object of ProductListingInterface
+        logUtil*: LogUtil
+        directory*: Directory
+        basicItemData*: BasicItemData
+        storeFronts*: StoreFrontsEntity
+        staticPages*: StaticPagesEntity
+        inventory*: InventoryEntity
+        searchRequest*: SearchRequest
+        INVENTORY*: string
+
+proc newProductListing*(searchRequest: SearchRequest): ProductListing
+proc initProductListing*(this: ProductListing, searchRequest: SearchRequest)
+method getHashSet*(this: ProductListing, storeFront: StoreFrontInterface): HashSet {.base, discardable.}
+method savePage*(this: ProductListing, file: string, data: string) {.base.}
+method create*(this: ProductListing, keywordData: string, keywordFilenameHashMap: HashMap, vector: BasicArrayList, staticPath: AbPath) {.base.}
+method addStaticPageInfoToDatabase*(this: ProductListing, storeFront: StoreFrontInterface, keywordFilenameHashMap: HashMap) {.base.}
+method generateAll*(this: ProductListing): string {.discardable.}
+method generateAll*(this: ProductListing, storeName: string): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/search/SearchParams as SearchParamsModule
+export SearchParamsModule
+import org/allbinary/logic/io/AbDataOutputStream as AbDataOutputStreamModule
+export AbDataOutputStreamModule
+import org/allbinary/logic/io/DataOutputStreamFactory as DataOutputStreamFactoryModule
+export DataOutputStreamFactoryModule
+import org/allbinary/logic/io/InputOutputTypeData as InputOutputTypeDataModule
+export InputOutputTypeDataModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/SpecialCharacterUtil as SpecialCharacterUtilModule
+export SpecialCharacterUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/logic/string/tokens/UniqueTokens as UniqueTokensModule
+export UniqueTokensModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import views/generic/inventory/InventoryColumnUtil as InventoryColumnUtilModule
+export InventoryColumnUtilModule
+import views/generic/inventory/InventorySearchUtil as InventorySearchUtilModule
+export InventorySearchUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ProductListing(ProductListingInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
-        from org.allbinary.data.tables.staticpages.StaticPagesEntity import StaticPagesEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.directory: Directory = Directory.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.storeFronts: StoreFrontsEntity = None
-        self.staticPages: StaticPagesEntity = None
-        self.inventory: InventoryEntity = None
-        self.searchRequest: SearchRequest = None
-        self.INVENTORY: str = ".InventoryView"
+# Java field initializers run after the base initializer
+proc initFieldsProductListing(this: ProductListing) =
+    this.logUtil = LogUtil.getInstance()
+    this.directory = Directory.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
-
-    def __init__(self, searchRequest: SearchRequest) -> None:
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
-        from org.allbinary.data.tables.staticpages.StaticPagesEntity import StaticPagesEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        self._init_fields()
-        self.searchRequest = searchRequest
-        self.storeFronts = StoreFrontsEntity()
-        self.staticPages = StaticPagesEntity()
-        self.inventory = InventoryEntity()
     
+    
+    
+    this.INVENTORY = ".InventoryView"
+    discard
 
-    # throws Exception
-    def getHashSet(self, storeFront: StoreFrontInterface) -> HashSet:
-        from java.util.HashSet import HashSet
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.tokens.UniqueTokens import UniqueTokens
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from views.generic.inventory.InventoryColumnUtil import InventoryColumnUtil
-        inventoryColumnUtil: InventoryColumnUtil = InventoryColumnUtil.getInstance()
-        keywords: BasicArrayList = inventoryColumnUtil.getColumnWhereLike(self.inventory, storeFront.getCategoryPath(), self.basicItemData.KEYWORDS)
-        subStoreVector: BasicArrayList = storeFront.getSubStores()
-        size: int = subStoreVector.size()
-        for index in range(0, size):
-            subStore: str = subStoreVector.get(index)
-            substoreKeywords: BasicArrayList = inventoryColumnUtil.getColumnWhereLike(self.inventory, str(AbPathData.getInstance().SEPARATOR) + subStore, self.basicItemData.CATEGORY)
-            keywords.addAllList(substoreKeywords)
-        uniqueTokens: UniqueTokens = UniqueTokens()
-        keywordHashSet: HashSet = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
+proc initProductListing*(this: ProductListing, searchRequest: SearchRequest) =
+        this.initFieldsProductListing()
+        this.searchRequest = searchRequest
+        this.storeFronts = newStoreFrontsEntity()
+        this.staticPages = newStaticPagesEntity()
+        this.inventory = newInventoryEntity()
+
+proc newProductListing*(searchRequest: SearchRequest): ProductListing =
+    result = ProductListing()
+    initProductListing(result, searchRequest)
+
+method getHashSet*(this: ProductListing, storeFront: StoreFrontInterface): HashSet {.base, discardable.} =
+        var inventoryColumnUtil: InventoryColumnUtil = InventoryColumnUtil.getInstance()
+        var keywords: BasicArrayList = inventoryColumnUtil.getColumnWhereLike(this.inventory, storeFront.getCategoryPath(), this.basicItemData.KEYWORDS)
+        var subStoreVector: BasicArrayList = storeFront.getSubStores()
+        var size: int32 = subStoreVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var subStore: string = jstr(subStoreVector.get(index))
+                var substoreKeywords: BasicArrayList = inventoryColumnUtil.getColumnWhereLike(this.inventory, jstr(AbPathData.getInstance().SEPARATOR) & jstr(subStore), this.basicItemData.CATEGORY)
+                keywords.addAllList(substoreKeywords)
+        var uniqueTokens: UniqueTokens = newUniqueTokens()
+        var keywordHashSet: HashSet = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
         return keywordHashSet
-    
 
-    # throws Exception
-    def savePage(self, file: str, data: str) -> None:
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-            self.logUtil.putF("Creating File: " + file, self, "generateAll()")
-        newFile: AbFile = AbFile.createAbFile(file)
+method savePage*(this: ProductListing, file: string, data: string) {.base.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
+            this.logUtil.putF(jstr("Creating File: ") & jstr(file), this, "generateAll()")
+        var newFile: AbFile = AbFile.createAbFile(file)
         if newFile.exists():
             newFile.delete()
         newFile.createNewFile()
         if newFile.exists():
-            idOutData: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
+            var idOutData: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
             idOutData.writeBytes(data)
             idOutData.flush()
             StreamUtil.getInstance().close(idOutData)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-                self.logUtil.putF("Wrote Total Bytes: " + str(newFile.length()), self, "generateAll()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
+                this.logUtil.putF(jstr("Wrote Total Bytes: ") & jstr(newFile.length()), this, "generateAll()")
         else:
-            raise Exception("Could Not Create: " + file)
-    
+            raise newJException("Exception", jstr("Could Not Create: ") & jstr(file))
 
-    # throws Exception
-    def create(self, keywordData: str, keywordFilenameHashMap: HashMap, vector: BasicArrayList, staticPath: AbPath) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.control.search.SearchParams import SearchParams
-        from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.SpecialCharacterUtil import SpecialCharacterUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from views.generic.inventory.InventorySearchUtil import InventorySearchUtil
-        stringBuffer: StringMaker = StringMaker()
-        hashMap: HashMap = SpecialCharacterUtil.getHashMap()
+method create*(this: ProductListing, keywordData: string, keywordFilenameHashMap: HashMap, vector: BasicArrayList, staticPath: AbPath) {.base.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        var hashMap: HashMap = SpecialCharacterUtil.getHashMap()
         hashMap.put(CommonSeps.getInstance().SPACE, StringUtil.getInstance().EMPTY_STRING)
-        pageName: str = Replace(hashMap).all(keywordData)
-        searchParams: SearchParams = self.searchRequest.getParams()
-        searchParams.add(self.basicItemData.KEYWORDS, keywordData)
+        var pageName: string = newReplace(hashMap).all(keywordData)
+        var searchParams: SearchParams = this.searchRequest.getParams()
+        searchParams.add(this.basicItemData.KEYWORDS, keywordData)
         searchParams.setStartPage(CommonPhoneStrings.getInstance().ZERO)
-        self.searchRequest.setParams(searchParams)
-        self.searchRequest.setFileBaseName(pageName)
-        abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        inventorySearchUtil: InventorySearchUtil = InventorySearchUtil.getInstance()
-        productListingPages: list[str] = inventorySearchUtil.search(abeClientInformation, self.searchRequest, vector)
-        for index in range(0, len(productListingPages)):
-            if productListingPages[index] is None:
-                break
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-                self.logUtil.putF("Saving Listing: " + str(index), self, "generateAll()")
-            indexStr: str = StringUtil.getInstance().EMPTY_STRING
-            if index > 0:
-                indexStr = str(int(index))
-            keywordFilenameHashMap.put(keywordData, pageName + indexStr)
-            stringBuffer.delete(0, stringBuffer.length())
-            stringBuffer.append(str(staticPath))
-            stringBuffer.append(pageName)
-            stringBuffer.append(indexStr)
-            stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
-            stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT)
-            file: str = str(stringBuffer)
-            if not self.directory.create(staticPath):
-                raise Exception("Could Not Create Directory: " + str(staticPath))
-            self.savePage(file, productListingPages[index])
-    
+        this.searchRequest.setParams(searchParams)
+        this.searchRequest.setFileBaseName(pageName)
+        let abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        let inventorySearchUtil: InventorySearchUtil = InventorySearchUtil.getInstance()
+        var productListingPages: JArray[string] = inventorySearchUtil.search(abeClientInformation, this.searchRequest, vector)
+        block:
+            var index: int32 = 0
+            while index < productListingPages.length:
+                defer: index = index +% 1
+                if (jIsNil(productListingPages[index])):
+                    break
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
+                    this.logUtil.putF(jstr("Saving Listing: ") & jstr(index), this, "generateAll()")
+                var indexStr: string = StringUtil.getInstance().EMPTY_STRING
+                if index > 0:
+                    indexStr = index.toString()
+                keywordFilenameHashMap.put(keywordData, jstr(pageName) & jstr(indexStr))
+                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.append(staticPath.toString())
+                stringBuffer.append(pageName)
+                stringBuffer.append(indexStr)
+                stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
+                stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT)
+                var file: string = stringBuffer.toString()
+                if (not this.directory.create(staticPath)):
+                    raise newJException("Exception", jstr("Could Not Create Directory: ") & jstr(staticPath))
+                this.savePage(file, productListingPages[index])
 
-    def addStaticPageInfoToDatabase(self, storeFront: StoreFrontInterface, keywordFilenameHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        keywordHashSet: Set = keywordFilenameHashMap.keySet()
-        keywordArray: list[object] = keywordHashSet.toArray()
-        size: int = len(keywordArray)
-        for index in range(0, size):
-            insertVector: BasicArrayList = BasicArrayListD()
-            keywordData: str = keywordArray[index]
-            fileName: str = keywordFilenameHashMap.get(keywordData)
-            insertVector.add(storeFront.getName())
-            insertVector.add(keywordData)
-            insertVector.add(fileName)
-            self.staticPages.insert(insertVector)
-    
+method addStaticPageInfoToDatabase*(this: ProductListing, storeFront: StoreFrontInterface, keywordFilenameHashMap: HashMap) {.base.} =
+        var keywordHashSet: Set = keywordFilenameHashMap.keySet()
+        let keywordArray: JArray[JObject] = keywordHashSet.toArray()
+        let size: int32 = keywordArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var insertVector: BasicArrayList = newBasicArrayListD()
+                var keywordData: string = jstr(keywordArray[index])
+                var fileName: string = jstr(keywordFilenameHashMap.get(keywordData))
+                insertVector.add(storeFront.getName())
+                insertVector.add(keywordData)
+                insertVector.add(fileName)
+                this.staticPages.insert(insertVector)
 
-    # throws Exception
-    def generateAll(self) -> str:
-        from java.util.HashMap import HashMap
-        from java.util.HashSet import HashSet
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from views.generic.inventory.InventorySearchUtil import InventorySearchUtil
+method generateAll*(this: ProductListing): string {.discardable.} =
         try:
-            storeFront: StoreFrontInterface = self.searchRequest.getStoreFront()
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.URLGLOBALS.getWebappPath())
+            let storeFront: StoreFrontInterface = this.searchRequest.getStoreFront()
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(URLGLOBALS.getWebappPath())
             stringBuffer.append(storeFront.getName())
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
             stringBuffer.append(storeFront.getStaticPath())
-            staticPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-                self.logUtil.putF("Store Static Pages Path: " + str(staticPath), self, "generateAll()")
-            keywordHashSet: HashSet = self.getHashSet(storeFront)
-            keywordArray: list[object] = keywordHashSet.toArray()
-            size: int = len(keywordArray)
-            keywordFilenameHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            let staticPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
+                this.logUtil.putF(jstr("Store Static Pages Path: ") & jstr(staticPath), this, "generateAll()")
+            let keywordHashSet: HashSet = this.getHashSet(storeFront)
+            let keywordArray: JArray[JObject] = keywordHashSet.toArray()
+            let size: int32 = keywordArray.length
+            var keywordFilenameHashMap: HashMap = StdUtil.getInstance().createHashMap()
             if size == 0:
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append("Products For ")
                 stringBuffer.append(storeFront.getName())
                 stringBuffer.append(" Store Not Found")
-                return str(stringBuffer)
-            inventorySearchUtil: InventorySearchUtil = InventorySearchUtil.getInstance()
-            vector: BasicArrayList = inventorySearchUtil.getBasicItemIdColumn(self.searchRequest)
-            for index in range(0, size):
-                keywordData: str = keywordArray[index]
-                if len(keywordData) > 1:
-                    self.create(keywordData, keywordFilenameHashMap, vector, staticPath)
-            self.addStaticPageInfoToDatabase(storeFront, keywordFilenameHashMap)
+                return stringBuffer.toString()
+            let inventorySearchUtil: InventorySearchUtil = InventorySearchUtil.getInstance()
+            let vector: BasicArrayList = inventorySearchUtil.getBasicItemIdColumn(this.searchRequest)
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var keywordData: string = jstr(keywordArray[index])
+                    if jLength(keywordData) > 1:
+                        this.create(keywordData, keywordFilenameHashMap, vector, staticPath)
+            this.addStaticPageInfoToDatabase(storeFront, keywordFilenameHashMap)
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Static Files Generated Successfully For ")
             stringBuffer.append(storeFront.getName())
             stringBuffer.append(" it used packages ")
             stringBuffer.append(storeFront.getPackageLocation())
-            stringBuffer.append(self.INVENTORY)
-            return str(stringBuffer)
-        except Exception as e:
+            stringBuffer.append(this.INVENTORY)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def generateAll(self, storeName: str) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method generateAll*(this: ProductListing, storeName: string): string {.discardable.} =
+        var storeName = storeName
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if storeName is not None:
-                if ((storeName > self.GLOBALS2.GENERATEALLSTORES) - (storeName < self.GLOBALS2.GENERATEALLSTORES)) != 0:
-                    self.searchRequest.setStoreFront(self.storeFronts.getStoreFrontInterface(storeName))
-                    stringBuffer.append(self.generateAll())
+            var stringBuffer: StringMaker = newStringMaker()
+            if (not jIsNil(storeName)):
+                if jCompareTo(storeName, GLOBALS2.GENERATEALLSTORES) != 0:
+                    this.searchRequest.setStoreFront(this.storeFronts.getStoreFrontInterface(storeName))
+                    stringBuffer.append(this.generateAll())
                     stringBuffer.append("<br />")
+                    discard
                 else:
-                    storeFrontVector: BasicArrayList = self.storeFronts.getStoreFrontNames()
-                    size: int = storeFrontVector.size()
-                    for index in range(0, size):
-                        storeName = storeFrontVector.get(index)
-                        self.searchRequest.setStoreFront(self.storeFronts.getStoreFrontInterface(storeName))
-                        stringBuffer.append(self.generateAll())
-                        stringBuffer.append("<br />")
+                    var storeFrontVector: BasicArrayList = this.storeFronts.getStoreFrontNames()
+                    let size: int32 = storeFrontVector.size()
+                    block:
+                        var index: int32 = 0
+                        while index < size:
+                            defer: index = index +% 1
+                            storeName = jstr(storeFrontVector.get(index))
+                            this.searchRequest.setStoreFront(this.storeFronts.getStoreFrontInterface(storeName))
+                            stringBuffer.append(this.generateAll())
+                            stringBuffer.append("<br />")
             else:
                 return "Generation Failed No Store Specified<br/>"
             stringBuffer.append("All Static Pages Generated<br/>")
-            return str(stringBuffer)
-        except Exception as e:
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-# from java.util.HashMap import HashMap
-# from java.util.HashSet import HashSet
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
-# from org.allbinary.data.tables.staticpages.StaticPagesEntity import StaticPagesEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchParams import SearchParams
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-# from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-# from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.SpecialCharacterUtil import SpecialCharacterUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.logic.string.tokens.UniqueTokens import UniqueTokens
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from views.generic.inventory.InventoryColumnUtil import InventoryColumnUtil
-# from views.generic.inventory.InventorySearchUtil import InventorySearchUtil
-
 

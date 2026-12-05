@@ -27,6 +27,7 @@ proc newImageToRotationImageArrayUtil*(): ImageToRotationImageArrayUtil
 proc initImageToRotationImageArrayUtil*(this: ImageToRotationImageArrayUtil)
 proc getInstance*(t: typedesc[ImageToRotationImageArrayUtil]): ImageToRotationImageArrayUtil {.discardable.}
 method generate*(this: ImageToRotationImageArrayUtil, image: Image, angleIncrement: int32, totalAngle: int32): JArray[Image] {.base, discardable.}
+
 import org/allbinary/media/image/ImageRotationUtil as ImageRotationUtilModule
 export ImageRotationUtilModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[ImageToRotationImageArrayUtil]): ImageToRotationImage
         ImageToRotationImageArrayUtil_instanceSet = true
         ImageToRotationImageArrayUtil_instanceValue = newImageToRotationImageArrayUtil()
     ImageToRotationImageArrayUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[ImageToRotationImageArrayUtil]): ImageToRotationImageArrayUtil {.discardable.} =
         return ImageToRotationImageArrayUtil.instance
@@ -60,4 +62,10 @@ method generate*(this: ImageToRotationImageArrayUtil, image: Image, angleIncreme
                 defer: index = index +% 1
                 imageArray[index] = imageRotationUtil.createRotatedImage(image, index *% angleIncrement)
         return imageArray
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageToRotationImageArrayUtil() {.used.} =
+        discard ImageToRotationImageArrayUtil.getInstance()
+        discard ImageToRotationImageArrayUtil.instance
+
 

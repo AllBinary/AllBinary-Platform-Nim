@@ -33,6 +33,7 @@ method clear*(this: BasicArrayListResetablePool)
 method remove*(this: BasicArrayListResetablePool, key: JObject): CacheableInterface {.discardable.}
 
 
+
 proc initBasicArrayListResetablePool*(this: BasicArrayListResetablePool, cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface) =
         initAbstractArrayListPool(this, cacheableInterfaceFactoryInterface)
 

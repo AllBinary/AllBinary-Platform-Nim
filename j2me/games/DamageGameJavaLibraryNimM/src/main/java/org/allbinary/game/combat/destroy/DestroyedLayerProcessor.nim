@@ -30,6 +30,7 @@ proc initDestroyedLayerProcessor*(this: DestroyedLayerProcessor)
 proc init*(t: typedesc[DestroyedLayerProcessor])
 proc getInstance*(t: typedesc[DestroyedLayerProcessor]): BasicLayerProcessor {.discardable.}
 method process*(this: DestroyedLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/game/combat/destroy/event/DestroyEventCircularStaticPool as DestroyEventCircularStaticPoolModule
 export DestroyEventCircularStaticPoolModule
 import org/allbinary/game/combat/destroy/event/DestroyedEvent as DestroyedEventModule
@@ -43,19 +44,21 @@ export CommonStringsModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 
-var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORValue: BasicLayerProcessor
-var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORSet = false
+var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue: BasicLayerProcessor
+var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet = false
 proc DESTROYED_LAYER_PROCESSORStatic*(t: typedesc[DestroyedLayerProcessor]): BasicLayerProcessor =
-    if not DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORSet:
-        DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORSet = true
-        DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORValue = BasicLayerProcessor.NULL_LAYER_PROCESSOR
-    DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORValue
+    if not DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet:
+        DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet = true
+        DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue = BasicLayerProcessor.NULL_LAYER_PROCESSOR
+    DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue
 proc `DESTROYED_LAYER_PROCESSORStatic=`*(t: typedesc[DestroyedLayerProcessor], value: BasicLayerProcessor) =
-    DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORSet = true
-    DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORValue = value
+    DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet = true
+    DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue = value
+
 
 proc initDestroyedLayerProcessor*(this: DestroyedLayerProcessor) =
         initBasicLayerProcessor(this)
+        discard
         discard
 
 proc newDestroyedLayerProcessor*(): DestroyedLayerProcessor =
@@ -85,9 +88,17 @@ method process*(this: DestroyedLayerProcessor, allBinaryLayerManager: AllBinaryL
                     allBinaryLayerManager.remove(layerInterface)
                     destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer(layerInterface)
                     destroyedEventHandler.fireEvent(destroyedEvent)
+                    discard
                 else:
                     let commonStrings: CommonStrings = CommonStrings.getInstance()
         list.clear()
+
+when defined(jStaticCheck):
+    proc jStaticCheckDestroyedLayerProcessor() {.used.} =
+        DestroyedLayerProcessor.init()
+        discard DestroyedLayerProcessor.getInstance()
+        discard DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSORStatic
+
 
 when declared(newDestroyedLayerProcessorHook0):
     newDestroyedLayerProcessorHook0 = proc (): BasicLayerProcessor = newDestroyedLayerProcessor()

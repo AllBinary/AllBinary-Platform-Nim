@@ -27,6 +27,7 @@ method processEndMotionEvent*(this: MotionRecognizer, x: int32, y: int32, device
 method processDraggedMotionEvent*(this: MotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32) {.base.}
 
 
+
 proc initMotionRecognizer*(this: MotionRecognizer) =
     discard
 

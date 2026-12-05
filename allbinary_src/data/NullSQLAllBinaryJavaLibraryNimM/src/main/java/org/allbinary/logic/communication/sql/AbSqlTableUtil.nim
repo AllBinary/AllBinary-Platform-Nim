@@ -1,79 +1,94 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/installer/Portion as PortionModule
+export PortionModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/sql/SqlStrings as SqlStringsModule
+export SqlStringsModule
+import org/allbinary/logic/communication/sql/AbSqlTable as AbSqlTableModule
+export AbSqlTableModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbSqlTableUtil* = ref object of JObject
+        TABLE_LABEL*: string
+        stringUtil*: StringUtil
+        commonStrings*: CommonStrings
+        commonSeps*: CommonSeps
+        sqlStrings*: SqlStrings
+
+proc newAbSqlTableUtil*(): AbSqlTableUtil
+proc getInstance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil {.discardable.}
+method backupTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable): string {.base, discardable.}
+method restoreTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable, portion: Portion): string {.base, discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+
+var AbSqlTableUtil_instanceValue: AbSqlTableUtil
+var AbSqlTableUtil_instanceSet = false
+proc instance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil =
+    if not AbSqlTableUtil_instanceSet:
+        AbSqlTableUtil_instanceSet = true
+        AbSqlTableUtil_instanceValue = newAbSqlTableUtil()
+    AbSqlTableUtil_instanceValue
 
 
-class AbSqlTableUtil:
-    instance: AbSqlTableUtil = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsAbSqlTableUtil(this: AbSqlTableUtil) =
+    this.TABLE_LABEL = "Table: "
+    this.stringUtil = StringUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.sqlStrings = SqlStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.TABLE_LABEL: str = "Table: "
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.sqlStrings: SqlStrings = SqlStrings.getInstance()
+proc initAbSqlTableUtil*(this: AbSqlTableUtil) =
+    this.initFieldsAbSqlTableUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAbSqlTableUtil*(): AbSqlTableUtil =
+    result = AbSqlTableUtil()
+    initAbSqlTableUtil(result)
 
-    @staticmethod
-    def getInstance() -> AbSqlTableUtil:
+proc getInstance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil {.discardable.} =
         return AbSqlTableUtil.instance
-    
 
-    def backupTable(self, abSqlTable: AbSqlTable) -> str:
-        with self._lock:
-            return self._backupTable_unlocked(abSqlTable)
+method backupTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable): string {.base, discardable.} =
+        let tableName: string = abSqlTable.getTableName()
+        return jstr(jstr(this.TABLE_LABEL) & jstr(tableName)) & jstr(" Backup Failed")
 
-    def _backupTable_unlocked(self, abSqlTable: AbSqlTable) -> str:
-        tableName: str = abSqlTable.getTableName()
-        return self.TABLE_LABEL + tableName + " Backup Failed"
-    
-
-    def restoreTable(self, abSqlTable: AbSqlTable, portion: Portion) -> str:
-        with self._lock:
-            return self._restoreTable_unlocked(abSqlTable, portion)
-
-    def _restoreTable_unlocked(self, abSqlTable: AbSqlTable, portion: Portion) -> str:
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        tableName: str = abSqlTable.getTableName()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.TABLE_LABEL)
+method restoreTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable, portion: Portion): string {.base, discardable.} =
+        let tableName: string = abSqlTable.getTableName()
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.TABLE_LABEL)
         stringBuffer.append(tableName)
         stringBuffer.append(" Restoration Failed")
-        return str(stringBuffer)
-# from org.allbinary.business.installer.Portion import Portion
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
+        return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbSqlTableUtil() {.used.} =
+        discard AbSqlTableUtil.getInstance()
+        discard AbSqlTableUtil.instance
 
-def _AbSqlTableUtil_instance() -> object:
-    return AbSqlTableUtil()
-
-lazy_static(AbSqlTableUtil, "instance", _AbSqlTableUtil_instance)
 

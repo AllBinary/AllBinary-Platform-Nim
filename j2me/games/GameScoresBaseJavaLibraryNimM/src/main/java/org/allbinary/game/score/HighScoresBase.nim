@@ -39,6 +39,7 @@ method fetchHighScoresPreload*(this: HighScoresBase, gameInfo: GameInfo, highSco
 method createHighScoresHelper*(this: HighScoresBase): HighScoresHelperBaseInterface {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsHighScoresBase(this: HighScoresBase) =
     this.commonStrings = CommonStrings.getInstance()

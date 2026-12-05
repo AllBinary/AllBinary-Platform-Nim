@@ -84,6 +84,12 @@ method getHashtable*(this: SimulatedBuildingPropertiesFactory): ABHashtable {.di
 method getTrackingEvent*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): TrackingEvent {.discardable.} =
         return newTrackingEvent(TrackingEventHandler.getInstance())
 
+when defined(jStaticCheck):
+    proc jStaticCheckSimulatedBuildingPropertiesFactory() {.used.} =
+        discard SimulatedBuildingPropertiesFactory.getInstance()
+        discard SimulatedBuildingPropertiesFactory.instanceC
+
+
 when declared(newSimulatedBuildingPropertiesFactoryHook0):
     newSimulatedBuildingPropertiesFactoryHook0 = proc (): BuildingPropertiesFactory = newSimulatedBuildingPropertiesFactory()
 

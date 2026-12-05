@@ -30,6 +30,7 @@ type
 
 proc newBasicNeededTouchButtonsBuilder*(): BasicNeededTouchButtonsBuilder
 method getList*(this: BasicNeededTouchButtonsBuilder): BasicArrayList {.discardable.}
+
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule

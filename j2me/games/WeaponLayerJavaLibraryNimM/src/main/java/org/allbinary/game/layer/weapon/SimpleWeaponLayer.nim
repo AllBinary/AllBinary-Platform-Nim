@@ -36,6 +36,7 @@ type
 proc newSimpleWeaponLayer*(name: string, remoteInfo: RemoteInfo, multiPlayerType: int32, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase): SimpleWeaponLayer
 proc initSimpleWeaponLayer*(this: SimpleWeaponLayer, name: string, remoteInfo: RemoteInfo, multiPlayerType: int32, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase)
 proc createDestroyed*(t: typedesc[SimpleWeaponLayer]): Animation {.discardable.}
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/animation/NullIndexedAnimationFactory as NullIndexedAnimationFactoryModule
@@ -56,6 +57,11 @@ proc initSimpleWeaponLayer*(this: SimpleWeaponLayer, name: string, remoteInfo: R
 proc newSimpleWeaponLayer*(name: string, remoteInfo: RemoteInfo, multiPlayerType: int32, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase): SimpleWeaponLayer =
     result = SimpleWeaponLayer()
     initSimpleWeaponLayer(result, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSimpleWeaponLayer() {.used.} =
+        discard SimpleWeaponLayer.createDestroyed()
+
 
 when declared(newSimpleWeaponLayerHook8):
     newSimpleWeaponLayerHook8 = proc (name: string, remoteInfo: RemoteInfo, multiPlayerType: int32, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase): WeaponLayer = newSimpleWeaponLayer(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)

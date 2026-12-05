@@ -1,64 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/AbstractInputAutomationFactory as AbstractInputAutomationFactoryModule
+export AbstractInputAutomationFactoryModule
+import org/allbinary/thread/RunnableInterface as RunnableInterfaceModule
+export RunnableInterfaceModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.automation.module.AbstractInputAutomationFactory import AbstractInputAutomationFactory
+type
+    GenericModuleFactory* = ref object of AbstractInputAutomationFactory
+
+proc newGenericModuleFactory*(): GenericModuleFactory
+proc initGenericModuleFactory*(this: GenericModuleFactory)
+method getInstance*(this: GenericModuleFactory): RunnableInterface {.discardable.}
+
+import org/allbinary/input/automation/module/InputAutomationActionInterface as InputAutomationActionInterfaceModule
+export InputAutomationActionInterfaceModule
+import org/allbinary/input/automation/module/InputAutomationModuleData as InputAutomationModuleDataModule
+export InputAutomationModuleDataModule
+import org/allbinary/input/automation/module/generic/configuration/GenericModuleConfigurationJPanel as GenericModuleConfigurationJPanelModule
+export GenericModuleConfigurationJPanelModule
+import org/allbinary/input/automation/module/generic/configuration/profile/GenericProfile as GenericProfileModule
+export GenericProfileModule
+import org/allbinary/input/automation/module/generic/constraints/NoImageComparatorConstraints as NoImageComparatorConstraintsModule
+export NoImageComparatorConstraintsModule
+import org/allbinary/input/automation/module/generic/constraints/NoMotionRectangleConstraints as NoMotionRectangleConstraintsModule
+export NoMotionRectangleConstraintsModule
+import org/allbinary/input/automation/module/generic/GenericInputAutomationAction as GenericInputAutomationActionModule
+export GenericInputAutomationActionModule
+import org/allbinary/input/automation/module/generic/GenericInputAutomationWorker as GenericInputAutomationWorkerModule
+export GenericInputAutomationWorkerModule
+
+var GenericModuleFactory_NAMEValue: string
+var GenericModuleFactory_NAMESet = false
+proc NAME*(t: typedesc[GenericModuleFactory]): string =
+    if not GenericModuleFactory_NAMESet:
+        GenericModuleFactory_NAMESet = true
+        GenericModuleFactory_NAMEValue = jstr("Generic") & jstr(InputAutomationModuleData.MODULE_NAME_END)
+    GenericModuleFactory_NAMEValue
+proc `NAME=`*(t: typedesc[GenericModuleFactory], value: string) =
+    GenericModuleFactory_NAMESet = true
+    GenericModuleFactory_NAMEValue = value
 
 
-class GenericModuleFactory(AbstractInputAutomationFactory):
-    NAME: str = None
-    _lock = threading.RLock()
-    
+proc initGenericModuleFactory*(this: GenericModuleFactory) =
+        initAbstractInputAutomationFactory(this, GenericModuleFactory.NAME, newGenericModuleConfigurationJPanel())
 
-    def __init__(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel import GenericModuleConfigurationJPanel
-        super().__init__(GenericModuleFactory.NAME, GenericModuleConfigurationJPanel())
-    
+proc newGenericModuleFactory*(): GenericModuleFactory =
+    result = GenericModuleFactory()
+    initGenericModuleFactory(result)
 
-    # throws Exception
-    def getInstance(self) -> RunnableInterface:
-        with self._lock:
-            return self._getInstance_unlocked()
+method getInstance*(this: GenericModuleFactory): RunnableInterface {.discardable.} =
+        var genericProfile: GenericProfile = (GenericModuleConfigurationJPanel(JObject(this.getConfigurationJPanel()))).getSelectedGenericProfile()
+        var inputAutomationActionInterface: InputAutomationActionInterface = InputAutomationActionInterface(JObject(newGenericInputAutomationAction()))
+        return RunnableInterface(JObject(newGenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, newNoMotionRectangleConstraints(), newNoImageComparatorConstraints())))
 
-    def _getInstance_unlocked(self) -> RunnableInterface:
-        from org.allbinary.input.automation.module.generic.GenericInputAutomationAction import GenericInputAutomationAction
-        from org.allbinary.input.automation.module.generic.GenericInputAutomationWorker import GenericInputAutomationWorker
-        from org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
-        from org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel import GenericModuleConfigurationJPanel
-        from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile import GenericProfile
-        from org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints import NoImageComparatorConstraints
-        from org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints import NoMotionRectangleConstraints
-        from org.allbinary.thread.RunnableInterface import RunnableInterface
-        genericProfile: GenericProfile = (self.getConfigurationJPanel()).getSelectedGenericProfile()
-        inputAutomationActionInterface: InputAutomationActionInterface = GenericInputAutomationAction()
-        return GenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, NoMotionRectangleConstraints(), NoImageComparatorConstraints())
-# from org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
-# from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
-# from org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel import GenericModuleConfigurationJPanel
-# from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile import GenericProfile
-# from org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints import NoImageComparatorConstraints
-# from org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints import NoMotionRectangleConstraints
-# from org.allbinary.thread.RunnableInterface import RunnableInterface
+when defined(jStaticCheck):
+    proc jStaticCheckGenericModuleFactory() {.used.} =
+        discard GenericModuleFactory.NAME
 
 
-def _GenericModuleFactory_NAME() -> object:
-    from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
-    return "Generic" + str(InputAutomationModuleData.MODULE_NAME_END)
-
-lazy_static(GenericModuleFactory, "NAME", _GenericModuleFactory_NAME)
+when declared(newGenericModuleFactoryHook0):
+    newGenericModuleFactoryHook0 = proc (): AbstractInputAutomationFactory = newGenericModuleFactory()
 

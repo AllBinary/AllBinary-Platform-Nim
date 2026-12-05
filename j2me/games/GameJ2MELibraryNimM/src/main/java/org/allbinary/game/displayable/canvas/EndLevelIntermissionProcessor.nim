@@ -31,6 +31,7 @@ proc initEndLevelIntermissionProcessor*(this: EndLevelIntermissionProcessor, gam
 method process*(this: EndLevelIntermissionProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsEndLevelIntermissionProcessor(this: EndLevelIntermissionProcessor) =
     

@@ -40,6 +40,7 @@ type
 proc newTouchMotionGestureFactory*(): TouchMotionGestureFactory
 proc initTouchMotionGestureFactory*(this: TouchMotionGestureFactory)
 proc getInstance*(t: typedesc[TouchMotionGestureFactory]): TouchMotionGestureFactory {.discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -55,6 +56,7 @@ proc instance*(t: typedesc[TouchMotionGestureFactory]): JObject =
 proc `instance=`*(t: typedesc[TouchMotionGestureFactory], value: JObject) =
     TouchMotionGestureFactory_instanceSet = true
     TouchMotionGestureFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTouchMotionGestureFactory(this: TouchMotionGestureFactory) =
@@ -100,4 +102,10 @@ proc initTouchMotionGestureFactory*(this: TouchMotionGestureFactory) =
 proc newTouchMotionGestureFactory*(): TouchMotionGestureFactory =
     result = TouchMotionGestureFactory()
     initTouchMotionGestureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchMotionGestureFactory() {.used.} =
+        discard TouchMotionGestureFactory.getInstance()
+        discard TouchMotionGestureFactory.instance
+
 

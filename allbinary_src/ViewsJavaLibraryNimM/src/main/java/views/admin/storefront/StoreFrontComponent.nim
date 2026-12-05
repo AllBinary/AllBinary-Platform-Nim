@@ -1,55 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    StoreFrontComponent* = ref object of HttpStoreComponentView
+        logUtilOfStoreFrontComponent*: LogUtil
+        newStoreFrontInterface*: StoreFrontInterface
+
+proc newStoreFrontComponent*(transformInfoInterface: TransformInfoInterface): StoreFrontComponent
+proc initStoreFrontComponent*(this: StoreFrontComponent, transformInfoInterface: TransformInfoInterface)
+method view*(this: StoreFrontComponent): string {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFront as StoreFrontModule
+export StoreFrontModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StoreFrontComponent(HttpStoreComponentView):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.newStoreFrontInterface: StoreFrontInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontComponent(this: StoreFrontComponent) =
+    this.logUtilOfStoreFrontComponent = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.newStoreFrontInterface = StoreFront(self.getPageContext().getRequest())
-        if self.newStoreFrontInterface.getName() is None:
-            self.newStoreFrontInterface.setName(self.getWeblisketSession().getStoreName())
-    
+proc initStoreFrontComponent*(this: StoreFrontComponent, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsStoreFrontComponent()
+        this.newStoreFrontInterface = StoreFrontInterface(JObject(newStoreFront(HttpServletRequest(JObject(this.getPageContext().getRequest())))))
+        if (jIsNil(this.newStoreFrontInterface.getName())):
+            this.newStoreFrontInterface.setName(this.getWeblisketSession().getStoreName())
 
-    # throws Exception
-    def view(self) -> str:
+proc newStoreFrontComponent*(transformInfoInterface: TransformInfoInterface): StoreFrontComponent =
+    result = StoreFrontComponent()
+    initStoreFrontComponent(result, transformInfoInterface)
+
+method view*(this: StoreFrontComponent): string {.discardable.} =
         try:
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view", e)
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfStoreFrontComponent.put(this.commonStrings.EXCEPTION, this, "view", e)
             raise e
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
+when declared(newStoreFrontComponentHook1):
+    newStoreFrontComponentHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newStoreFrontComponent(transformInfoInterface)
 

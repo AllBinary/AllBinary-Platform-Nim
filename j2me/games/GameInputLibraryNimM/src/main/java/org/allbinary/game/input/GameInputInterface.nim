@@ -25,6 +25,9 @@ export NamedInterfaceModule
 type
     GameInputInterface* = ref object of NamedInterface
 
+proc newGameInputInterface*(): GameInputInterface = GameInputInterface()
+
+
 
 method processInput*(this: GameInputInterface, layerManager: AllBinaryLayerManager) {.base.} =
         raise newJException("AbstractMethodError", "processInput")

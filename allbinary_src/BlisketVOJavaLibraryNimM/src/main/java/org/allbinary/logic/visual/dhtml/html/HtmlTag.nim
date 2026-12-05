@@ -1,38 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+
+type
+    HtmlTag* = ref object of JObject
+        otherAttributes*: HashMap
+
+proc newHtmlTag*(): HtmlTag
+proc initHtmlTag*(this: HtmlTag)
+method addAttribute*(this: HtmlTag, key: string, value: string) {.base.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
 
 
-
-class HtmlTag:
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        self.otherAttributes: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlTag(this: HtmlTag) =
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        self._init_fields()
-        self.otherAttributes = StdUtil.getInstance().createHashMap()
-    
+proc initHtmlTag*(this: HtmlTag) =
+        this.initFieldsHtmlTag()
+        this.otherAttributes = StdUtil.getInstance().createHashMap()
 
-    def addAttribute(self, key: str, value: str) -> None:
-        self.otherAttributes.put(key, value)
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
+proc newHtmlTag*(): HtmlTag =
+    result = HtmlTag()
+    initHtmlTag(result)
 
+method addAttribute*(this: HtmlTag, key: string, value: string) {.base.} =
+        this.otherAttributes.put(key, value)
 

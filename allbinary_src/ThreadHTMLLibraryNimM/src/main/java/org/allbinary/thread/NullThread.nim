@@ -24,18 +24,20 @@ type
     NullThread* = ref object of JObject
 
 proc newNullThread*(): NullThread
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/thread/NullRunnable as NullRunnableModule
 export NullRunnableModule
 
-var NullThread_NULL_THREADValue: JThread
-var NullThread_NULL_THREADSet = false
+var NullThread_NULL_THREADStaticValue: JThread
+var NullThread_NULL_THREADStaticSet = false
 proc NULL_THREADStatic*(t: typedesc[NullThread]): JThread =
-    if not NullThread_NULL_THREADSet:
-        NullThread_NULL_THREADSet = true
-        NullThread_NULL_THREADValue = newJThread(NullRunnable.getInstance(), StringUtil.getInstance().EMPTY_STRING)
-    NullThread_NULL_THREADValue
+    if not NullThread_NULL_THREADStaticSet:
+        NullThread_NULL_THREADStaticSet = true
+        NullThread_NULL_THREADStaticValue = newJThread(NullRunnable.getInstance(), StringUtil.getInstance().EMPTY_STRING)
+    NullThread_NULL_THREADStaticValue
+
 
 proc initNullThread*(this: NullThread) =
     discard
@@ -43,4 +45,9 @@ proc initNullThread*(this: NullThread) =
 proc newNullThread*(): NullThread =
     result = NullThread()
     initNullThread(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullThread() {.used.} =
+        discard NullThread.NULL_THREADStatic
+
 

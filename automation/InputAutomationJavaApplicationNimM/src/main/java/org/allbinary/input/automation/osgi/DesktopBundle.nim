@@ -1,56 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/Bundle as BundleModule
+export BundleModule
+
+type
+    DesktopBundle* = ref object of JObject
+        bundle*: Bundle
+
+proc newDesktopBundle*(): DesktopBundle
+proc initDesktopBundle*(this: DesktopBundle)
+method start*(this: DesktopBundle) {.base.}
+
+var DesktopBundle_DESKTOP_SYMBOLIC_NAMEValue: string
+var DesktopBundle_DESKTOP_SYMBOLIC_NAMESet = false
+proc DESKTOP_SYMBOLIC_NAMEPrivate*(t: typedesc[DesktopBundle]): string =
+    if not DesktopBundle_DESKTOP_SYMBOLIC_NAMESet:
+        DesktopBundle_DESKTOP_SYMBOLIC_NAMESet = true
+        DesktopBundle_DESKTOP_SYMBOLIC_NAMEValue = "org.knopflerfish.bundle.desktop"
+    DesktopBundle_DESKTOP_SYMBOLIC_NAMEValue
+
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import bundle/input/automation/InputAutomationBundleActivator as InputAutomationBundleActivatorModule
+export InputAutomationBundleActivatorModule
+import org/allbinary/gui/dialog/BasicTextJDialog as BasicTextJDialogModule
+export BasicTextJDialogModule
+import org/allbinary/input/automation/osgi/JDialog as JDialogModule
+export JDialogModule
 
 
-
-class DesktopBundle:
-    DESKTOP_SYMBOLIC_NAME: str = "org.knopflerfish.bundle.desktop"
-
-    def _init_fields(self) -> None:
-        from org.osgi.framework.Bundle import Bundle
-        self.bundle: Bundle = None
+# Java field initializers run after the base initializer
+proc initFieldsDesktopBundle(this: DesktopBundle) =
     
+    discard
 
-    def __init__(self) -> None:
-        from org.osgi.framework.Bundle import Bundle
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
-        from org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
-        self._init_fields()
-        bundleContext: BundleContext = InputAutomationBundleActivator.getBundleContext()
-        if bundleContext is not None:
-            bundleArray: list[Bundle] = bundleContext.getBundles()
-            for index in range(0, len(bundleArray)):
-                bundle: Bundle = bundleArray[index]
-                symbolicName: str = bundle.getSymbolicName()
-                if ((symbolicName > DesktopBundle.DESKTOP_SYMBOLIC_NAME) - (symbolicName < DesktopBundle.DESKTOP_SYMBOLIC_NAME)) == 0:
-                    self.bundle = bundle
+proc initDesktopBundle*(this: DesktopBundle) =
+        this.initFieldsDesktopBundle()
+        var bundleContext: BundleContext = InputAutomationBundleActivator.getBundleContext()
+        if (not jIsNil(bundleContext)):
+            var bundleArray: JArray[Bundle] = bundleContext.getBundles()
+            block:
+                var index: int32 = 0
+                while index < bundleArray.length:
+                    defer: index = index +% 1
+                    var bundle: Bundle = bundleArray[index]
+                    var symbolicName: string = bundle.getSymbolicName()
+                    if jCompareTo(symbolicName, DesktopBundle.DESKTOP_SYMBOLIC_NAMEPrivate) == 0:
+                        this.bundle = bundle
         else:
-            textJDialog: JDialog = BasicTextJDialog("BundlContext is Null")
-            textJDialog.setVisible(True)
-    
+            var textJDialog: JDialog = newBasicTextJDialog("BundlContext is Null")
+            textJDialog.setVisible(true)
 
-    # throws Exception
-    def start(self) -> None:
-        self.bundle.start()
-# from javax.swing import *
-# from org.osgi.framework.Bundle import Bundle
-# from org.osgi.framework.BundleContext import BundleContext
-# from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
-# from org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
+proc newDesktopBundle*(): DesktopBundle =
+    result = DesktopBundle()
+    initDesktopBundle(result)
 
+method start*(this: DesktopBundle) {.base.} =
+        this.bundle.start()
 

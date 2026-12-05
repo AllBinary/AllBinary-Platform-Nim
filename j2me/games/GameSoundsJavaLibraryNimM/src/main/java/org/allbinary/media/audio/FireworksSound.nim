@@ -30,6 +30,7 @@ proc newFireworksSound*(): FireworksSound
 proc initFireworksSound*(this: FireworksSound)
 proc getInstance*(t: typedesc[FireworksSound]): Sound {.discardable.}
 
+
 var FireworksSound_soundInterfaceValue: Sound
 var FireworksSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[FireworksSound]): Sound =
@@ -41,6 +42,7 @@ proc `soundInterface=`*(t: typedesc[FireworksSound], value: Sound) =
     FireworksSound_soundInterfaceSet = true
     FireworksSound_soundInterfaceValue = value
 
+
 proc initFireworksSound*(this: FireworksSound) =
         initCompositeSound(this, "resource:/wav/fireworks.wav")
 
@@ -50,6 +52,12 @@ proc newFireworksSound*(): FireworksSound =
 
 proc getInstance*(t: typedesc[FireworksSound]): Sound {.discardable.} =
         return FireworksSound.soundInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckFireworksSound() {.used.} =
+        discard FireworksSound.getInstance()
+        discard FireworksSound.soundInterface
+
 
 when declared(newFireworksSoundHook0):
     newFireworksSoundHook0 = proc (): CompositeSound = newFireworksSound()

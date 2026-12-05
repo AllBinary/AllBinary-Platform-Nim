@@ -21,6 +21,9 @@ import allbinary_java
 type
     CpuInterface* = ref object of JObject
 
+proc newCpuInterface*(): CpuInterface = CpuInterface()
+
+
 
 method getProcessor*(this: CpuInterface): string {.base, discardable.} =
         raise newJException("AbstractMethodError", "getProcessor")

@@ -1,86 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.servlet
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-# from javax.servlet.http.HttpServlet import HttpServlet
+type
+    CloudImageServlet* = ref object of HttpServlet
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newCloudImageServlet*(): CloudImageServlet
+method processRequest*(this: CloudImageServlet, request: HttpServletRequest, response: HttpServletResponse)
+method doGet*(this: CloudImageServlet, request: HttpServletRequest, response: HttpServletResponse)
+method doPost*(this: CloudImageServlet, request: HttpServletRequest, response: HttpServletResponse)
+method getServletInfo*(this: CloudImageServlet): string {.discardable.}
+
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/io/CloudStreamUtil as CloudStreamUtilModule
+export CloudStreamUtilModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/servlet/BlisketServletUtil as BlisketServletUtilModule
+export BlisketServletUtilModule
 
 
-class CloudImageServlet(HttpServlet):
+# Java field initializers run after the base initializer
+proc initFieldsCloudImageServlet(this: CloudImageServlet) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+proc initCloudImageServlet*(this: CloudImageServlet) =
+    when declared(initHttpServlet): initHttpServlet(this)
+    this.initFieldsCloudImageServlet()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newCloudImageServlet*(): CloudImageServlet =
+    result = CloudImageServlet()
+    initCloudImageServlet(result)
 
-    # throws ServletException, IOException
-    def processRequest(self, request: HttpServletRequest, response: HttpServletResponse) -> None:
-        from org.allbinary.servlet.BlisketServletUtil import BlisketServletUtil
-        from java.io.InputStream import InputStream
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.CloudStreamUtil import CloudStreamUtil
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        inputStream: InputStream = None
+method processRequest*(this: CloudImageServlet, request: HttpServletRequest, response: HttpServletResponse) =
+        var inputStream: InputStream = nil
         try:
             BlisketServletUtil.getInstance().init(request)
-            requestURI: str = request.getRequestURI()
-            file: AbFile = AbFile.createAbFile(str(self.URLGLOBALS.getWebappPath()) + requestURI)
+            let requestURI: string = request.getRequestURI()
+            let file: AbFile = AbFile.createAbFile(jstr(URLGLOBALS.getWebappPath()) & jstr(requestURI))
             inputStream = CloudStreamUtil.getInstance().getFile(file)
-            outputStream: ByteArrayOutputStream = ByteArrayOutputStream(8000)
-            byteArray: list[int] = StreamUtil.getInstance().getByteArray(inputStream, outputStream, [0] * (16384))
+            let outputStream: ByteArrayOutputStream = newByteArrayOutputStream(8000)
+            let byteArray: JArray[int8] = StreamUtil.getInstance().getByteArray(inputStream, outputStream, newJArray[int8](16384, default(int8)))
             response.setContentType("image/jpeg;charset=utf-8")
             response.getOutputStream().write(byteArray)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "processRequest()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "processRequest()", e)
         finally:
             StreamUtil.getInstance().close(response.getOutputStream())
-            if not StreamUtil.getInstance().close(inputStream):
+            if (not StreamUtil.getInstance().close(inputStream)):
                 response.sendError(HttpServletResponse.SC_NOT_FOUND)
-    
 
-    # throws ServletException, IOException
-    def doGet(self, request: HttpServletRequest, response: HttpServletResponse) -> None:
-        self.processRequest(request, response)
-    
+method doGet*(this: CloudImageServlet, request: HttpServletRequest, response: HttpServletResponse) =
+        this.processRequest(request, response)
 
-    # throws ServletException, IOException
-    def doPost(self, request: HttpServletRequest, response: HttpServletResponse) -> None:
-        self.processRequest(request, response)
-    
+method doPost*(this: CloudImageServlet, request: HttpServletRequest, response: HttpServletResponse) =
+        this.processRequest(request, response)
 
-    def getServletInfo(self) -> str:
+method getServletInfo*(this: CloudImageServlet): string {.discardable.} =
         return "Serves Up Cloud Image"
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.IOException import IOException
-# from java.io.InputStream import InputStream
-# from javax.servlet.ServletException import ServletException
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.http.HttpServletResponse import HttpServletResponse
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.CloudStreamUtil import CloudStreamUtil
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when declared(newCloudImageServletHook0):
+    newCloudImageServletHook0 = proc (): HttpServlet = newCloudImageServlet()
 

@@ -1,118 +1,135 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/Closeable as CloseableModule
+export CloseableModule
+import java/io/FileReader as FileReaderModule
+export FileReaderModule
+import java/io/LineNumberReader as LineNumberReaderModule
+export LineNumberReaderModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/hardware/HardwareInterface as HardwareInterfaceModule
+export HardwareInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from org.allbinary.logic.system.hardware.HardwareInterface import HardwareInterface
+type
+    AndroidHardware* = ref object of HardwareInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        componentInterfaceVector*: BasicArrayList
+        PROC_BUS_INPUT_DIRECTORY*: string
+        DEVICES*: string
+        MINHARDWARE*: int32
+
+proc newAndroidHardware*(): AndroidHardware
+proc initAndroidHardware*(this: AndroidHardware)
+method init*(this: AndroidHardware, filePath: string) {.base.}
+method get*(this: AndroidHardware, filePath: string): LineNumberReader {.base, discardable.}
+method getComponent*(this: AndroidHardware, index: int32): HardwareComponentInterface {.discardable.}
+method toString*(this: AndroidHardware): string {.discardable.}
+method compareTo*(this: AndroidHardware, hardwareInterface: HardwareInterface): bool {.discardable.}
+method difference*(this: AndroidHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.}
+
+import org/allbinary/logic/io/NullCloseable as NullCloseableModule
+export NullCloseableModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/hardware/components/android/UnknownHardware as UnknownHardwareModule
+export UnknownHardwareModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class AndroidHardware(HardwareInterface):
+# Java field initializers run after the base initializer
+proc initFieldsAndroidHardware(this: AndroidHardware) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.componentInterfaceVector = newBasicArrayListD()
+    this.PROC_BUS_INPUT_DIRECTORY = "/proc/bus/input/"
+    this.DEVICES = jstr(this.PROC_BUS_INPUT_DIRECTORY) & jstr("devices/")
+    this.MINHARDWARE = 3
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.componentInterfaceVector: BasicArrayList = BasicArrayListD()
-        self.PROC_BUS_INPUT_DIRECTORY: str = "/proc/bus/input/"
-        self.DEVICES: str = self.PROC_BUS_INPUT_DIRECTORY + "devices/"
-        self.MINHARDWARE: int = 3
-    
+proc initAndroidHardware*(this: AndroidHardware) =
+        this.initFieldsAndroidHardware()
+        this.init(this.DEVICES)
+        let size: int32 = this.componentInterfaceVector.size()
+        if size < this.MINHARDWARE:
+            raise newJException("Exception", "Not Enough Data For A Valid License On Linux")
 
-    def __init__(self) -> None:
-        self._init_fields()
-        self.init(self.DEVICES)
-        size: int = self.componentInterfaceVector.size()
-        if size < self.MINHARDWARE:
-            raise Exception("Not Enough Data For A Valid License On Linux")
-    
+proc newAndroidHardware*(): AndroidHardware =
+    result = AndroidHardware()
+    initAndroidHardware(result)
 
-    # throws Exception
-    def init(self, filePath: str) -> None:
-        from java.io.Closeable import Closeable
-        from org.allbinary.logic.io.NullCloseable import NullCloseable
-        lineNumberReader: Closeable = NullCloseable.NULL_CLOSEABLE
+method init*(this: AndroidHardware, filePath: string) {.base.} =
+        var lineNumberReader: Closeable = NullCloseable.NULL_CLOSEABLEStatic
         try:
-            lineNumberReader = self.get(filePath)
-        except Exception as e:
-            self.logUtil.put("Hardware Data: " + str(self), self, self.commonStrings.INIT, e)
+            lineNumberReader = this.get(filePath)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(jstr("Hardware Data: ") & jstr(this.toString()), this, this.commonStrings.INIT, e)
             raise e
         finally:
-            if lineNumberReader is not None:
+            if (not jIsNil(lineNumberReader)):
                 lineNumberReader.close()
-    
 
-    # throws Exception
-    def get(self, filePath: str) -> LineNumberReader:
-        from org.allbinary.logic.system.hardware.components.android.UnknownHardware import UnknownHardware
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.componentInterfaceVector = BasicArrayListD()
-        pciFile: FileReader = FileReader(filePath)
-        lineNumberReader: LineNumberReader = LineNumberReader(pciFile)
-        self.logUtil.putF("File Found", self, self.commonStrings.CONSTRUCTOR)
-        nextLine: str = lineNumberReader.readLine()
-        while nextLine is not None:
+method get*(this: AndroidHardware, filePath: string): LineNumberReader {.base, discardable.} =
+        this.componentInterfaceVector = newBasicArrayListD()
+        let pciFile: FileReader = newFileReader(filePath)
+        let lineNumberReader: LineNumberReader = newLineNumberReader(pciFile)
+        this.logUtil.putF("File Found", this, this.commonStrings.CONSTRUCTOR)
+        var nextLine: string = lineNumberReader.readLine()
+        while (not jIsNil(nextLine)):
             nextLine = lineNumberReader.readLine()
-            self.componentInterfaceVector.add(UnknownHardware(nextLine))
+            this.componentInterfaceVector.add(newUnknownHardware(nextLine))
         return lineNumberReader
-    
 
-    def getComponent(self, index: int) -> HardwareComponentInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-        return self.componentInterfaceVector.get(index)
-    
+method getComponent*(this: AndroidHardware, index: int32): HardwareComponentInterface {.discardable.} =
+        return HardwareComponentInterface(JObject(this.componentInterfaceVector.get(index)))
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuilder: StringMaker = StringMaker()
-        size: int = self.componentInterfaceVector.size()
-        for index in range(0, size):
-            componentInterface: HardwareComponentInterface = self.componentInterfaceVector.get(index)
-            stringBuilder.append(str(componentInterface))
-            stringBuilder.append(CommonSeps.getInstance().NEW_LINE)
-        return str(stringBuilder)
+method toString*(this: AndroidHardware): string {.discardable.} =
+        let stringBuilder: StringMaker = newStringMaker()
+        let size: int32 = this.componentInterfaceVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var componentInterface: HardwareComponentInterface = HardwareComponentInterface(JObject(this.componentInterfaceVector.get(index)))
+                stringBuilder.append(componentInterface.toString())
+                stringBuilder.append(CommonSeps.getInstance().NEW_LINE)
+        return stringBuilder.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method compareTo*(this: AndroidHardware, hardwareInterface: HardwareInterface): bool {.discardable.} =
+        return true
 
-    def compareTo(self, hardwareInterface: HardwareInterface) -> bool:
-        return True
-    
-
-    def difference(self, hardwareInterface: HardwareInterface) -> ABHashtable[object, object]:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
+method difference*(this: AndroidHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.} =
         return StdUtil.getInstance().NULL_TABLE
-# from java.io.Closeable import Closeable
-# from java.io.FileReader import FileReader
-# from java.io.LineNumberReader import LineNumberReader
-# from org.allbinary.logic.io.NullCloseable import NullCloseable
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.hardware.components.android.UnknownHardware import UnknownHardware
-# from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
 

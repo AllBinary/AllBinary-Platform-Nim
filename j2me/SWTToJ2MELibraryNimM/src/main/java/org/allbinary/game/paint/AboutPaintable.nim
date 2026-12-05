@@ -51,8 +51,8 @@ method updateMeasurement*(this: AboutPaintable, graphics: Graphics)
 method getPaintableArrayInstance*(this: AboutPaintable): JArray[Paintable] {.base, discardable.}
 method paint*(this: AboutPaintable, graphics: Graphics)
 
-import javax/microedition/lcdui/Font as FontModule
-export FontModule
+import javax/microedition/lcdui/Font as JQ_javax_microedition_lcdui_FontModule
+export JQ_javax_microedition_lcdui_FontModule
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
 import org/allbinary/graphics/displayable/CanvasStrings as CanvasStringsModule
@@ -92,7 +92,7 @@ proc newAboutPaintable*(info: JArray[string], developers: JArray[string]): About
     initAboutPaintable(result, info, developers)
 
 method updateMeasurement*(this: AboutPaintable, graphics: Graphics) =
-        let font: Font = graphics.getFont()
+        let font: JQ_javax_microedition_lcdui_FontModule.Font = graphics.getFont()
         this.charHeight = font.getHeight()
         this.aboutBeginWidth = (ashr(font.stringWidth(this.ABOUT), 1))
         let infoSize: int32 = this.info.length
@@ -128,6 +128,11 @@ method paint*(this: AboutPaintable, graphics: Graphics) =
             while index < size:
                 defer: index = index +% 1
                 graphics.drawString(this.developers[index], halfWidth -% this.developersBeginWidth[index], (5 +% infoSize +% index) *% this.charHeight, this.anchor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAboutPaintable() {.used.} =
+        discard AboutPaintable.getInstance(default(JArray[string]), default(JArray[string]))
+
 
 when declared(newAboutPaintableHook2):
     newAboutPaintableHook2 = proc (info: JArray[string], developers: JArray[string]): Paintable = newAboutPaintable(info, developers)

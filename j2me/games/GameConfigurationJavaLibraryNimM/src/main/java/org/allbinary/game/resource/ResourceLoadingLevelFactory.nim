@@ -36,6 +36,7 @@ proc newResourceLoadingLevelFactory*(): ResourceLoadingLevelFactory
 proc getInstance*(t: typedesc[ResourceLoadingLevelFactory]): ResourceLoadingLevelFactory {.discardable.}
 method getLevelString*(this: ResourceLoadingLevelFactory, level: int32): string {.base, discardable.}
 
+
 var ResourceLoadingLevelFactory_instanceValue: ResourceLoadingLevelFactory
 var ResourceLoadingLevelFactory_instanceSet = false
 proc instance*(t: typedesc[ResourceLoadingLevelFactory]): ResourceLoadingLevelFactory =
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[ResourceLoadingLevelFactory]): ResourceLoadingLevelFa
         ResourceLoadingLevelFactory_instanceSet = true
         ResourceLoadingLevelFactory_instanceValue = newResourceLoadingLevelFactory()
     ResourceLoadingLevelFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsResourceLoadingLevelFactory(this: ResourceLoadingLevelFactory) =
@@ -73,4 +75,10 @@ method getLevelString*(this: ResourceLoadingLevelFactory, level: int32): string 
                 if level == this.RESOURCE_LOADING_LEVEL_ARRAY[index].getLevel():
                     return this.RESOURCE_LOADING_LEVEL_ARRAY[index].getName()
         return jstr(level)
+
+when defined(jStaticCheck):
+    proc jStaticCheckResourceLoadingLevelFactory() {.used.} =
+        discard ResourceLoadingLevelFactory.getInstance()
+        discard ResourceLoadingLevelFactory.instance
+
 

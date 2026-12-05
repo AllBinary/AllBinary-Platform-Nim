@@ -1,82 +1,100 @@
 # Generated Code Do Not Modify
 # package org.apache.commons.fileupload
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/apache/commons/fileupload/FileItemStream as FileItemStreamModule
+export FileItemStreamModule
+import org/apache/commons/fileupload/FileItem as FileItemModule
+export FileItemModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileItemUtil* = ref object of JObject
+        logUtil*: LogUtil
+        DEFAULT_CHARSET*: string
+
+proc newFileItemUtil*(): FileItemUtil
+proc getInstance*(t: typedesc[FileItemUtil]): FileItemUtil {.discardable.}
+method getString*(this: FileItemUtil, byteArray: JArray[int8]): string {.base, discardable.}
+method getString*(this: FileItemUtil, fileItem: FileItemStream): string {.base, discardable.}
+method getBytes*(this: FileItemUtil, fileItem: FileItemStream): JArray[int8] {.base, discardable.}
+method write*(this: FileItemUtil, fileItem: FileItem, file: AbFile) {.base.}
+
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
+export AbFileNativeUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+
+var FileItemUtil_instanceValue: FileItemUtil
+var FileItemUtil_instanceSet = false
+proc instance*(t: typedesc[FileItemUtil]): FileItemUtil =
+    if not FileItemUtil_instanceSet:
+        FileItemUtil_instanceSet = true
+        FileItemUtil_instanceValue = newFileItemUtil()
+    FileItemUtil_instanceValue
 
 
-class FileItemUtil:
-    instance: FileItemUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsFileItemUtil(this: FileItemUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.DEFAULT_CHARSET = "ISO-8859-1"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.DEFAULT_CHARSET: str = "ISO-8859-1"
+proc initFileItemUtil*(this: FileItemUtil) =
+    this.initFieldsFileItemUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newFileItemUtil*(): FileItemUtil =
+    result = FileItemUtil()
+    initFileItemUtil(result)
 
-    @staticmethod
-    def getInstance() -> FileItemUtil:
+proc getInstance*(t: typedesc[FileItemUtil]): FileItemUtil {.discardable.} =
         return FileItemUtil.instance
-    
 
-    # throws Exception
-    def getString(self, byteArray: list[int]) -> str:
-        return bytes(byteArray, self.DEFAULT_CHARSET).decode()
-    
+method getString*(this: FileItemUtil, byteArray: JArray[int8]): string {.base, discardable.} =
+        return jFromChars(byteArray, this.DEFAULT_CHARSET)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getString(self, fileItem: FileItemStream) -> str:
-        return str(self.getBytes(fileItem), self.DEFAULT_CHARSET)
-    
+method getString*(this: FileItemUtil, fileItem: FileItemStream): string {.base, discardable.} =
+        return jFromChars(this.getBytes(fileItem), this.DEFAULT_CHARSET)
 
-    # throws Exception
-    def getBytes(self, fileItem: FileItemStream) -> list[int]:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        streamUtil: StreamUtil = StreamUtil.getInstance()
-        inputStream: InputStream = None
-        outputStream: ByteArrayOutputStream = None
+method getBytes*(this: FileItemUtil, fileItem: FileItemStream): JArray[int8] {.base, discardable.} =
+        let streamUtil: StreamUtil = StreamUtil.getInstance()
+        var inputStream: InputStream = nil
+        var outputStream: ByteArrayOutputStream = nil
         try:
             inputStream = fileItem.openStream()
-            outputStream = ByteArrayOutputStream()
+            outputStream = newByteArrayOutputStream()
             if fileItem.isFormField():
-                self.logUtil.putF("FileItemStream FieldName: " + str(fileItem.getFieldName()), self, "write()")
+                this.logUtil.putF(jstr("FileItemStream FieldName: ") & jstr(fileItem.getFieldName()), this, "write()")
+                discard
             else:
-                stringBuffer: StringMaker = StringMaker()
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Uploaded File FieldName: ")
                 stringBuffer.append(fileItem.getFieldName())
                 stringBuffer.append(" name = ")
                 stringBuffer.append(fileItem.getName())
-                self.logUtil.putF(str(stringBuffer), self, "write()")
-            outputStream = streamUtil.get(inputStream, outputStream, [0] * (16384))
+                this.logUtil.putF(stringBuffer.toString(), this, "write()")
+            outputStream = ByteArrayOutputStream(JObject(streamUtil.get(inputStream, outputStream, newJArray[int8](16384, default(int8)))))
             return outputStream.toByteArray()
         finally:
             streamUtil.close(outputStream)
             streamUtil.close(inputStream)
-    
 
-    # throws Exception
-    def write(self, fileItem: FileItem, file: AbFile) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
+method write*(this: FileItemUtil, fileItem: FileItem, file: AbFile) {.base.} =
         fileItem.write(AbFileNativeUtil.get(file))
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.InputStream import InputStream
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileItemUtil() {.used.} =
+        discard FileItemUtil.getInstance()
+        discard FileItemUtil.instance
 
-def _FileItemUtil_instance() -> object:
-    return FileItemUtil()
-
-lazy_static(FileItemUtil, "instance", _FileItemUtil_instance)
 

@@ -22,6 +22,7 @@ type
     Anchor* = ref object of JObject
 
 proc newAnchor*(): Anchor
+
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 
@@ -36,10 +37,16 @@ proc `TOP_LEFT=`*(t: typedesc[Anchor], value: int32) =
     Anchor_TOP_LEFTSet = true
     Anchor_TOP_LEFTValue = value
 
+
 proc initAnchor*(this: Anchor) =
     discard
 
 proc newAnchor*(): Anchor =
     result = Anchor()
     initAnchor(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnchor() {.used.} =
+        discard Anchor.TOP_LEFT
+
 

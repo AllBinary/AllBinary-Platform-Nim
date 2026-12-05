@@ -1,192 +1,200 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
-
-from org.allbinary.business.context.AbContext import AbContext
-from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/AbContext as AbContextModule
+export AbContextModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
 
 #Hack class should not exist
-class TransformInfoBasic(AbContext, TransformInfoHttpInterface):
+type
+    TransformInfoBasic* = ref object of AbContext
+        storeFrontInterface*: StoreFrontInterface
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        self.storeFrontInterface: StoreFrontInterface = None
+converter jAsTransformInfoHttpInterface*(value: TransformInfoBasic): TransformInfoHttpInterface = cast[TransformInfoHttpInterface](value)
+converter jAsTransformInfoInterface*(value: TransformInfoBasic): TransformInfoInterface = cast[TransformInfoInterface](value)
+converter jAsTableMappingInterface*(value: TransformInfoBasic): TableMappingInterface = cast[TableMappingInterface](value)
+proc newTransformInfoBasic*(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoBasic
+proc initTransformInfoBasic*(this: TransformInfoBasic, storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext)
+method getStoreName*(this: TransformInfoBasic): string {.base, discardable.}
+method log*(this: TransformInfoBasic): string {.base, discardable.}
+method override*(this: TransformInfoBasic, hashMap: HashMap) {.base.}
+method getName*(this: TransformInfoBasic): string {.base, discardable.}
+method getObjectFile*(this: TransformInfoBasic): string {.base, discardable.}
+method getObject*(this: TransformInfoBasic): JObject {.base, discardable.}
+method getObjectConfigInterface*(this: TransformInfoBasic): TransformInfoObjectConfigInterface {.base, discardable.}
+method setObjectConfigInterface*(this: TransformInfoBasic, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface) {.base.}
+method getTemplateFilePath*(this: TransformInfoBasic): AbPath {.base, discardable.}
+method getTemplateFile*(this: TransformInfoBasic): string {.base, discardable.}
+method getTemplate*(this: TransformInfoBasic): string {.base, discardable.}
+method getDataFilePath*(this: TransformInfoBasic): AbPath {.base, discardable.}
+method getDataFile*(this: TransformInfoBasic): string {.base, discardable.}
+method getDataDocument*(this: TransformInfoBasic): Document {.base, discardable.}
+method setName*(this: TransformInfoBasic, value: string) {.base.}
+method setStoreName*(this: TransformInfoBasic, value: string) {.base.}
+method setObjectFile*(this: TransformInfoBasic, value: string) {.base.}
+method setObject*(this: TransformInfoBasic, anyType: JObject) {.base.}
+method setObjectConfigFile*(this: TransformInfoBasic, value: string) {.base.}
+method setTemplateFile*(this: TransformInfoBasic, value: string) {.base.}
+method setTemplate*(this: TransformInfoBasic, value: string) {.base.}
+method setDataFile*(this: TransformInfoBasic, value: string) {.base.}
+method setData*(this: TransformInfoBasic, value: string) {.base.}
+method setChild*(this: TransformInfoBasic) {.base.}
+method isChild*(this: TransformInfoBasic): bool {.base, discardable.}
+method getImportUriPath*(this: TransformInfoBasic): string {.base, discardable.}
+method setImportUriPath*(this: TransformInfoBasic, importUriPath: string) {.base.}
+method getKey*(this: TransformInfoBasic): JObject {.base, discardable.}
+method toVector*(this: TransformInfoBasic): BasicArrayList {.base, discardable.}
+method toHashMap*(this: TransformInfoBasic): HashMap {.base, discardable.}
+method getWeblisketSession*(this: TransformInfoBasic): WeblisketSessionInterface {.discardable.}
+method getPageContext*(this: TransformInfoBasic): PageContext {.discardable.}
+method getPropertiesHashMap*(this: TransformInfoBasic): HashMap {.discardable.}
+
+
+
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoBasic(this: TransformInfoBasic) =
     
+    discard
 
-    def __init__(self, storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        super().__init__(propertiesHashMap, pageContext)
-        self._init_fields()
-        self.storeFrontInterface = storeFrontInterface
-    
+proc initTransformInfoBasic*(this: TransformInfoBasic, storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initAbContext(this, propertiesHashMap, pageContext)
+        this.initFieldsTransformInfoBasic()
+        this.storeFrontInterface = storeFrontInterface
 
-    def getStoreName(self) -> str:
-        return self.storeFrontInterface.getName()
-    
+proc newTransformInfoBasic*(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoBasic =
+    result = TransformInfoBasic()
+    initTransformInfoBasic(result, storeFrontInterface, propertiesHashMap, pageContext)
 
-    def log(self) -> str:
-        return self.commonStrings.NOT_IMPLEMENTED
-    
+method getStoreName*(this: TransformInfoBasic): string {.base, discardable.} =
+        return this.storeFrontInterface.getName()
 
-    def override(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        pass
-    
+method log*(this: TransformInfoBasic): string {.base, discardable.} =
+        return this.commonStrings.NOT_IMPLEMENTED
 
-    def getName(self) -> str:
-        return None
-    
+method override*(this: TransformInfoBasic, hashMap: HashMap) {.base.} =
+        discard
 
-    def getObjectFile(self) -> str:
-        return None
-    
+method getName*(this: TransformInfoBasic): string {.base, discardable.} =
+        return ""
 
-    def getObject(self) -> object:
-        return None
-    
+method getObjectFile*(this: TransformInfoBasic): string {.base, discardable.} =
+        return ""
 
-    def getObjectConfigInterface(self) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        return None
-    
+method getObject*(this: TransformInfoBasic): JObject {.base, discardable.} =
+        return nil
 
-    def setObjectConfigInterface(self, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        pass
-    
+method getObjectConfigInterface*(this: TransformInfoBasic): TransformInfoObjectConfigInterface {.base, discardable.} =
+        return nil
 
-    def getTemplateFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return None
-    
+method setObjectConfigInterface*(this: TransformInfoBasic, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface) {.base.} =
+        discard
 
-    def getTemplateFile(self) -> str:
-        return None
-    
+method getTemplateFilePath*(this: TransformInfoBasic): AbPath {.base, discardable.} =
+        return nil
 
-    def getTemplate(self) -> str:
-        return None
-    
+method getTemplateFile*(this: TransformInfoBasic): string {.base, discardable.} =
+        return ""
 
-    def getDataFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return None
-    
+method getTemplate*(this: TransformInfoBasic): string {.base, discardable.} =
+        return ""
 
-    def getDataFile(self) -> str:
-        return None
-    
+method getDataFilePath*(this: TransformInfoBasic): AbPath {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getDataDocument(self) -> Document:
-        from org.w3c.dom.Document import Document
-        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
-    
+method getDataFile*(this: TransformInfoBasic): string {.base, discardable.} =
+        return ""
 
-    def setName(self, value: str) -> None:
-        pass
-    
+method getDataDocument*(this: TransformInfoBasic): Document {.base, discardable.} =
+        raise newJException("Exception", this.commonStrings.NOT_IMPLEMENTED)
 
-    def setStoreName(self, value: str) -> None:
-        pass
-    
+method setName*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def setObjectFile(self, value: str) -> None:
-        pass
-    
+method setStoreName*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def setObject(self, anyType: object) -> None:
-        pass
-    
+method setObjectFile*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def setObjectConfigFile(self, value: str) -> None:
-        pass
-    
+method setObject*(this: TransformInfoBasic, anyType: JObject) {.base.} =
+        discard
 
-    def setTemplateFile(self, value: str) -> None:
-        pass
-    
+method setObjectConfigFile*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def setTemplate(self, value: str) -> None:
-        pass
-    
+method setTemplateFile*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def setDataFile(self, value: str) -> None:
-        pass
-    
+method setTemplate*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def setData(self, value: str) -> None:
-        pass
-    
+method setDataFile*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def setChild(self) -> None:
-        pass
-    
+method setData*(this: TransformInfoBasic, value: string) {.base.} =
+        discard
 
-    def isChild(self) -> bool:
-        return True
-    
+method setChild*(this: TransformInfoBasic) {.base.} =
+        discard
 
-    def getImportUriPath(self) -> str:
-        return None
-    
+method isChild*(this: TransformInfoBasic): bool {.base, discardable.} =
+        return true
 
-    def setImportUriPath(self, importUriPath: str) -> None:
-        pass
-    
+method getImportUriPath*(this: TransformInfoBasic): string {.base, discardable.} =
+        return ""
 
-    # throws Exception
-    def getKey(self) -> object:
-        return None
-    
+method setImportUriPath*(this: TransformInfoBasic, importUriPath: string) {.base.} =
+        discard
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return None
-    
+method getKey*(this: TransformInfoBasic): JObject {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return None
-    
+method toVector*(this: TransformInfoBasic): BasicArrayList {.base, discardable.} =
+        return nil
 
-    def getWeblisketSession(self) -> WeblisketSessionInterface:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        return super().getWeblisketSession()
-    
+method toHashMap*(this: TransformInfoBasic): HashMap {.base, discardable.} =
+        return nil
 
-    def getPageContext(self) -> PageContext:
-        return super().getPageContext()
-    
+method getWeblisketSession*(this: TransformInfoBasic): WeblisketSessionInterface {.discardable.} =
+        return procCall AbContext(this).getWeblisketSession()
 
-    def getPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return super().getPropertiesHashMap()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-# from org.w3c.dom.Document import Document
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method getPageContext*(this: TransformInfoBasic): PageContext {.discardable.} =
+        return procCall AbContext(this).getPageContext()
 
+method getPropertiesHashMap*(this: TransformInfoBasic): HashMap {.discardable.} =
+        return procCall AbContext(this).getPropertiesHashMap()
+
+when declared(newTransformInfoBasicHook3):
+    newTransformInfoBasicHook3 = proc (storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): AbContext = newTransformInfoBasic(storeFrontInterface, propertiesHashMap, pageContext)
 

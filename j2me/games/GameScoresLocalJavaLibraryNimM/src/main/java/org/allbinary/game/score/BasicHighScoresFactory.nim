@@ -36,6 +36,7 @@ method fetchHighScores*(this: BasicHighScoresFactory, gameInfo: GameInfo, highSc
 method fetchHighScoresPreload*(this: BasicHighScoresFactory, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener, preload: bool)
 method createHighScoresHelper*(this: BasicHighScoresFactory): HighScoresHelperBaseInterface {.discardable.}
 proc loaded*(t: typedesc[BasicHighScoresFactory], index2: int32): bool {.discardable.}
+
 import org/allbinary/game/score/RecordStoreHighScores as RecordStoreHighScoresModule
 export RecordStoreHighScoresModule
 import org/allbinary/game/score/ScoreComparator as ScoreComparatorModule
@@ -83,6 +84,11 @@ proc loaded*(t: typedesc[BasicHighScoresFactory], index2: int32): bool {.discard
         if index2 >= 0:
             return true
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicHighScoresFactory() {.used.} =
+        discard BasicHighScoresFactory.loaded(default(int32))
+
 
 when declared(newBasicHighScoresFactoryHook2):
     newBasicHighScoresFactoryHook2 = proc (abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation): HighScoresBase = newBasicHighScoresFactory(abeClientInformation, softwareInformation)

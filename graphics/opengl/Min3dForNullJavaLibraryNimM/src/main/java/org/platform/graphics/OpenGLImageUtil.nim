@@ -32,6 +32,12 @@ proc newOpenGLImageUtil*(): OpenGLImageUtil =
 proc getInstance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil {.discardable.} =
         return OpenGLImageUtil.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLImageUtil() {.used.} =
+        discard OpenGLImageUtil.getInstance()
+        discard OpenGLImageUtil.instance
+
+
 when declared(newOpenGLImageUtilHook0):
     newOpenGLImageUtilHook0 = proc (): OpenGLImageUtilBase = newOpenGLImageUtil()
 

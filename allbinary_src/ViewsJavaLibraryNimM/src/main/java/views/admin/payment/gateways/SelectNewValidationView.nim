@@ -1,75 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.payment.gateways
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    SelectNewValidationView* = ref object of HttpStoreComponentView
+
+converter jAsValidationComponentInterface*(value: SelectNewValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: SelectNewValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: SelectNewValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: SelectNewValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: SelectNewValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newSelectNewValidationView*(transformInfoInterface: TransformInfoInterface): SelectNewValidationView
+proc initSelectNewValidationView*(this: SelectNewValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: SelectNewValidationView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: SelectNewValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: SelectNewValidationView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: SelectNewValidationView): string {.base, discardable.}
+method toXmlDoc*(this: SelectNewValidationView): Document {.discardable.}
+method toXmlNode*(this: SelectNewValidationView, document: Document): Node {.base, discardable.}
+method view*(this: SelectNewValidationView): string {.discardable.}
+method getTransformInfoInterface*(this: SelectNewValidationView): TransformInfoInterface {.discardable.}
+
+import views/admin/payment/gateways/SelectNewView as SelectNewViewModule
+export SelectNewViewModule
 
 
-class SelectNewValidationView(HttpStoreComponentView, ValidationComponentInterface):
-    
+proc initSelectNewValidationView*(this: SelectNewValidationView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-    
+proc newSelectNewValidationView*(transformInfoInterface: TransformInfoInterface): SelectNewValidationView =
+    result = SelectNewValidationView()
+    initSelectNewValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        return True
-    
+method isValid*(this: SelectNewValidationView): bool {.base, discardable.} =
+        return true
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: SelectNewValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: SelectNewValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def validationInfo(self) -> str:
-        raise Exception("validationInfo")
-    
+method validationInfo*(this: SelectNewValidationView): string {.base, discardable.} =
+        raise newJException("Exception", "validationInfo")
 
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toXmlDoc*(this: SelectNewValidationView): Document {.discardable.} =
+        return nil
 
-    def toXmlNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toXmlNode*(this: SelectNewValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def view(self) -> str:
-        from views.admin.payment.gateways.SelectNewView import SelectNewView
-        return SelectNewView(self.getTransformInfoInterface()).view()
-    
+method view*(this: SelectNewValidationView): string {.discardable.} =
+        return newSelectNewView(this.getTransformInfoInterface()).view()
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: SelectNewValidationView): TransformInfoInterface {.discardable.} =
+        return procCall HttpStoreComponentView(this).getTransformInfoInterface()
 
+when declared(newSelectNewValidationViewHook1):
+    newSelectNewValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newSelectNewValidationView(transformInfoInterface)
 

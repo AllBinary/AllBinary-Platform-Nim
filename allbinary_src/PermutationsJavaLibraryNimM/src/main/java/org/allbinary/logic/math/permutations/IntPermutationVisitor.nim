@@ -20,6 +20,7 @@ proc initIntPermutationVisitor*(this: IntPermutationVisitor, data: JArray[int32]
 method visit*(this: IntPermutationVisitor, anyType: JObject): JObject {.discardable.}
 method print*(this: IntPermutationVisitor, data: JArray[int32]) {.base.}
 method print*(this: IntPermutationVisitor, data: JArray[int32], stringBuilder: StringMaker) {.base.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/string/CommonSeps as CommonSepsModule

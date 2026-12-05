@@ -1,43 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LogConfigData* = ref object of JObject
+        NAME*: string
+        DESCRIPTION*: string
+        FILE*: string
+
+proc newLogConfigData*(): LogConfigData
+proc initLogConfigData*(this: LogConfigData)
+proc getInstance*(t: typedesc[LogConfigData]): LogConfigData {.discardable.}
 
 
-class LogConfigData:
-    instance: LogConfigData = None
+var LogConfigData_instanceValue: LogConfigData
+var LogConfigData_instanceSet = false
+proc instance*(t: typedesc[LogConfigData]): LogConfigData =
+    if not LogConfigData_instanceSet:
+        LogConfigData_instanceSet = true
+        LogConfigData_instanceValue = newLogConfigData()
+    LogConfigData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "LOG_CONFIG_NAME"
-        self.DESCRIPTION: str = "LOG_CONFIG_DESCRIPTION"
-        self.FILE: str = "LOG_CONFIG_FILE"
-    
 
-    @staticmethod
-    def getInstance() -> LogConfigData:
+# Java field initializers run after the base initializer
+proc initFieldsLogConfigData(this: LogConfigData) =
+    this.NAME = "LOG_CONFIG_NAME"
+    this.DESCRIPTION = "LOG_CONFIG_DESCRIPTION"
+    this.FILE = "LOG_CONFIG_FILE"
+    discard
+
+proc getInstance*(t: typedesc[LogConfigData]): LogConfigData {.discardable.} =
         return LogConfigData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initLogConfigData*(this: LogConfigData) =
+        this.initFieldsLogConfigData()
+        discard
 
+proc newLogConfigData*(): LogConfigData =
+    result = LogConfigData()
+    initLogConfigData(result)
 
-def _LogConfigData_instance() -> object:
-    return LogConfigData()
+when defined(jStaticCheck):
+    proc jStaticCheckLogConfigData() {.used.} =
+        discard LogConfigData.getInstance()
+        discard LogConfigData.instance
 
-lazy_static(LogConfigData, "instance", _LogConfigData_instance)
 

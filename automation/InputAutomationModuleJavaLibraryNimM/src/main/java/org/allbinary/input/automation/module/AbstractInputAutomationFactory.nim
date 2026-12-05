@@ -1,68 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/net/URL as URLModule
+export URLModule
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import org/allbinary/input/automation/module/JPanel as JPanelModule
+export JPanelModule
 
-from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
+type
+    AbstractInputAutomationFactory* = ref object of InputAutomationModuleFactoryInterface
+        name*: string
+        jPanel*: JPanel
+        helpSet*: HelpSet
+
+proc newAbstractInputAutomationFactory*(name: string, jPanel: JPanel, helpSet: HelpSet): AbstractInputAutomationFactory
+proc newAbstractInputAutomationFactory*(name: string, jPanel: JPanel): AbstractInputAutomationFactory
+proc initAbstractInputAutomationFactory*(this: AbstractInputAutomationFactory, name: string, jPanel: JPanel, helpSet: HelpSet)
+proc initAbstractInputAutomationFactory*(this: AbstractInputAutomationFactory, name: string, jPanel: JPanel)
+method getName*(this: AbstractInputAutomationFactory): string {.discardable.}
+method getConfigurationJPanel*(this: AbstractInputAutomationFactory): JPanel {.discardable.}
+method getHelpSet*(this: AbstractInputAutomationFactory): HelpSet {.discardable.}
+
+import org/allbinary/logic/java/help/JavaHelpUtil as JavaHelpUtilModule
+export JavaHelpUtilModule
 
 
-class AbstractInputAutomationFactory(InputAutomationModuleFactoryInterface):
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.jPanel: JPanel = None
-        self.helpSet: HelpSet = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsAbstractInputAutomationFactory(this: AbstractInputAutomationFactory) =
     
-
-    def _constructor3(self, name: str, jPanel: JPanel, helpSet: HelpSet) -> None:
-        super().__init__()
-        self._init_fields()
-        self.name = name
-        self.jPanel = jPanel
-        self.helpSet = helpSet
     
-
-    def _constructor2(self, name: str, jPanel: JPanel) -> None:
-        from org.allbinary.logic.java.help.JavaHelpUtil import JavaHelpUtil
-        super().__init__()
-        self._init_fields()
-        self.name = name
-        self.jPanel = jPanel
-        url: URL = type(self).getResource("/help/Help.hs")
-        self.helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
     
+    discard
 
-    def getName(self) -> str:
-        return self.name
-    
+proc initAbstractInputAutomationFactory*(this: AbstractInputAutomationFactory, name: string, jPanel: JPanel, helpSet: HelpSet) =
+        initInputAutomationModuleFactoryInterface(this)
+        this.initFieldsAbstractInputAutomationFactory()
+        this.name = name
+        this.jPanel = jPanel
+        this.helpSet = helpSet
 
-    def getConfigurationJPanel(self) -> JPanel:
-        return self.jPanel
-    
+proc newAbstractInputAutomationFactory*(name: string, jPanel: JPanel, helpSet: HelpSet): AbstractInputAutomationFactory =
+    result = AbstractInputAutomationFactory()
+    initAbstractInputAutomationFactory(result, name, jPanel, helpSet)
 
-    def getHelpSet(self) -> HelpSet:
-        return self.helpSet
-# from java.net.URL import URL
-# from javax.help.HelpSet import HelpSet
-# from javax.swing import *
-# from org.allbinary.logic.java.help.JavaHelpUtil import JavaHelpUtil
+proc initAbstractInputAutomationFactory*(this: AbstractInputAutomationFactory, name: string, jPanel: JPanel) =
+        initInputAutomationModuleFactoryInterface(this)
+        this.initFieldsAbstractInputAutomationFactory()
+        this.name = name
+        this.jPanel = jPanel
+        var url: URL = jClassName(this).getResource("/help/Help.hs")
+        this.helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
 
+proc newAbstractInputAutomationFactory*(name: string, jPanel: JPanel): AbstractInputAutomationFactory =
+    result = AbstractInputAutomationFactory()
+    initAbstractInputAutomationFactory(result, name, jPanel)
+
+method getName*(this: AbstractInputAutomationFactory): string {.discardable.} =
+        return this.name
+
+method getConfigurationJPanel*(this: AbstractInputAutomationFactory): JPanel {.discardable.} =
+        return this.jPanel
+
+method getHelpSet*(this: AbstractInputAutomationFactory): HelpSet {.discardable.} =
+        return this.helpSet
+
+when declared(newAbstractInputAutomationFactoryHook3):
+    newAbstractInputAutomationFactoryHook3 = proc (name: string, jPanel: JPanel, helpSet: HelpSet): InputAutomationModuleFactoryInterface = newAbstractInputAutomationFactory(name, jPanel, helpSet)
+
+when declared(newAbstractInputAutomationFactoryHook2):
+    newAbstractInputAutomationFactoryHook2 = proc (name: string, jPanel: JPanel): InputAutomationModuleFactoryInterface = newAbstractInputAutomationFactory(name, jPanel)
 

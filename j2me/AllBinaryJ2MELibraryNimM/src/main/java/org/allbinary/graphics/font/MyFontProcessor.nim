@@ -31,6 +31,7 @@ proc defaultStringWidth*(t: typedesc[MyFontProcessor], font: Font, size: int32):
 proc getInstance*(t: typedesc[MyFontProcessor]): MyFontProcessor {.discardable.}
 method process*(this: MyFontProcessor, graphics: Graphics) {.base.}
 
+
 var MyFontProcessor_instanceValue: MyFontProcessor
 var MyFontProcessor_instanceSet = false
 proc instance*(t: typedesc[MyFontProcessor]): MyFontProcessor =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[MyFontProcessor]): MyFontProcessor =
         MyFontProcessor_instanceSet = true
         MyFontProcessor_instanceValue = newMyFontProcessor()
     MyFontProcessor_instanceValue
+
 
 proc initMyFontProcessor*(this: MyFontProcessor) =
     discard
@@ -57,4 +59,12 @@ proc getInstance*(t: typedesc[MyFontProcessor]): MyFontProcessor {.discardable.}
 
 method process*(this: MyFontProcessor, graphics: Graphics) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckMyFontProcessor() {.used.} =
+        discard MyFontProcessor.defaultCharWidth(default(Font))
+        discard MyFontProcessor.defaultStringWidth(default(Font), default(int32))
+        discard MyFontProcessor.getInstance()
+        discard MyFontProcessor.instance
+
 

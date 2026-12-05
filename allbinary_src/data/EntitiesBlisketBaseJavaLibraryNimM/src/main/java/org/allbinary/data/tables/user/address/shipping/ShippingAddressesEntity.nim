@@ -1,32 +1,48 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.address.shipping
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/user/address/StreetAddressesEntity as StreetAddressesEntityModule
+export StreetAddressesEntityModule
 
-from org.allbinary.data.tables.user.address.StreetAddressesEntity import StreetAddressesEntity
+type
+    ShippingAddressesEntity* = ref object of StreetAddressesEntity
+        TABLENAME*: string
+
+proc newShippingAddressesEntity*(userName: string): ShippingAddressesEntity
+proc initShippingAddressesEntity*(this: ShippingAddressesEntity, userName: string)
 
 
-class ShippingAddressesEntity(StreetAddressesEntity):
 
-    def _init_fields(self) -> None:
-        self.TABLENAME: str = "shipping"
-    
+# Java field initializers run after the base initializer
+proc initFieldsShippingAddressesEntity(this: ShippingAddressesEntity) =
+    this.TABLENAME = "shipping"
+    discard
 
-    def __init__(self, userName: str) -> None:
-        super().__init__(userName)
-        self._init_fields()
-        self.setTableName(self.TABLENAME)
+proc initShippingAddressesEntity*(this: ShippingAddressesEntity, userName: string) =
+        initStreetAddressesEntity(this, userName)
+        this.initFieldsShippingAddressesEntity()
+        this.setTableName(this.TABLENAME)
 
+proc newShippingAddressesEntity*(userName: string): ShippingAddressesEntity =
+    result = ShippingAddressesEntity()
+    initShippingAddressesEntity(result, userName)
+
+when declared(newShippingAddressesEntityHook1):
+    newShippingAddressesEntityHook1 = proc (userName: string): StreetAddressesEntity = newShippingAddressesEntity(userName)
 

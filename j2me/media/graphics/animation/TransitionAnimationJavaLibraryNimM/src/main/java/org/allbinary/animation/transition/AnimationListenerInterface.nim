@@ -21,6 +21,9 @@ import allbinary_java
 type
     AnimationListenerInterface* = ref object of JObject
 
+proc newAnimationListenerInterface*(): AnimationListenerInterface = AnimationListenerInterface()
+
+
 
 method onPlatformAnimationStart*(this: AnimationListenerInterface) {.base.} =
         raise newJException("AbstractMethodError", "onPlatformAnimationStart")

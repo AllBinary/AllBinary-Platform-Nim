@@ -1,204 +1,220 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoFactoryInterface as TransformInfoFactoryInterfaceModule
+export TransformInfoFactoryInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactoryBase as TransformInfoObjectConfigAndManipulatorFactoryBaseModule
+export TransformInfoObjectConfigAndManipulatorFactoryBaseModule
+import org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGeneratorFactoryInterface as TransformInfoObjectConfigGeneratorFactoryInterfaceModule
+export TransformInfoObjectConfigGeneratorFactoryInterfaceModule
+import org/allbinary/data/tables/transform/info/TransformInfoEntityInterface as TransformInfoEntityInterfaceModule
+export TransformInfoEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.transform.info.TransformInfoEntityInterface import TransformInfoEntityInterface
+type
+    TransformInfoEntity* = ref object of AbSqlBean
+        logUtilOfTransformInfoEntity*: LogUtil
+        tableNameOfTransformInfoEntity*: string
+        abeClientInformation*: AbeClientInformationInterface
+        transformInfoFactoryInterface*: TransformInfoFactoryInterface
+        transformInfoObjectConfigAndManipulatorFactoryInterface*: TransformInfoObjectConfigAndManipulatorFactoryBase
+        transformInfoObjectConfigGeneratorFactoryInterface*: TransformInfoObjectConfigGeneratorFactoryInterface
+
+converter jAsTransformInfoEntityInterface*(value: TransformInfoEntity): TransformInfoEntityInterface = cast[TransformInfoEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: TransformInfoEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newTransformInfoEntity*(transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface): TransformInfoEntity
+proc initTransformInfoEntity*(this: TransformInfoEntity, transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface)
+method insert*(this: TransformInfoEntity, values: BasicArrayList)
+method delete*(this: TransformInfoEntity, value: string) {.base.}
+method get*(this: TransformInfoEntity, name: string, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.base, discardable.}
+method getObjectConfigs*(this: TransformInfoEntity, storeName: string): BasicArrayList {.base, discardable.}
+method getNames*(this: TransformInfoEntity, storeName: string): BasicArrayList {.base, discardable.}
+method createTableStatement*(this: TransformInfoEntity): string {.base, discardable.}
+method createTable*(this: TransformInfoEntity): string {.base, discardable.}
+method update*(this: TransformInfoEntity, updatedValues: HashMap) {.base.}
+method dropTable*(this: TransformInfoEntity): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/crypt/Encoder as EncoderModule
+export EncoderModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransformInfoEntity(AbSqlBean, TransformInfoEntityInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface import TransformInfoFactoryInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
-        from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface import TransformInfoObjectConfigGeneratorFactoryInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "transforminfo"
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.transformInfoFactoryInterface: TransformInfoFactoryInterface = None
-        self.transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase = None
-        self.transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoEntity(this: TransformInfoEntity) =
+    this.logUtilOfTransformInfoEntity = LogUtil.getInstance()
+    this.tableNameOfTransformInfoEntity = "transforminfo"
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
-
-    def __init__(self, transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        from org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface import TransformInfoFactoryInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
-        from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface import TransformInfoObjectConfigGeneratorFactoryInterface
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-        self.transformInfoObjectConfigGeneratorFactoryInterface = transformInfoObjectConfigGeneratorFactoryInterface
-        self.transformInfoObjectConfigAndManipulatorFactoryInterface = transformInfoObjectConfigAndManipulatorFactoryInterface
-        self.transformInfoFactoryInterface = transformInfoFactoryInterface
     
+    
+    discard
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc initTransformInfoEntity*(this: TransformInfoEntity, transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsTransformInfoEntity()
+        this.setTableName(this.tableNameOfTransformInfoEntity)
+        this.transformInfoObjectConfigGeneratorFactoryInterface = transformInfoObjectConfigGeneratorFactoryInterface
+        this.transformInfoObjectConfigAndManipulatorFactoryInterface = transformInfoObjectConfigAndManipulatorFactoryInterface
+        this.transformInfoFactoryInterface = transformInfoFactoryInterface
+
+proc newTransformInfoEntity*(transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface): TransformInfoEntity =
+    result = TransformInfoEntity()
+    initTransformInfoEntity(result, transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface)
+
+method insert*(this: TransformInfoEntity, values: BasicArrayList) =
         try:
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransformInfoEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransformInfoEntity.put(this.commonStrings.FAILURE, this, this.INSERT, e)
 
-    def delete(self, value: str) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
+method delete*(this: TransformInfoEntity, value: string) {.base.} =
         try:
-            super().deleteWhere(TransformInfoData.getInstance().NAME, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(TransformInfoData.getInstance().NAME, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransformInfoEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransformInfoEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
-    # throws Exception
-    def get(self, name: str, propertiesHashMap: HashMap, pageContext: PageContext) -> TransformInfoInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.control.crypt.Encoder import Encoder
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+method get*(this: TransformInfoEntity, name: string, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.base, discardable.} =
+        var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(transformInfoData.NAME, name)
-        hashMap: HashMap = super().getRow(keysAndValues)
-        if hashMap is not None:
-            anyType: object = hashMap.get(transformInfoData.OBJECTCONFIG)
-            if anyType is not None:
-                string: str = anyType
-                hashMap.put(transformInfoData.OBJECTCONFIG, str(Encoder.decode(string)))
-            objectData: object = hashMap.get(transformInfoData.DATA)
-            if objectData is not None:
-                string: str = objectData
-                hashMap.put(transformInfoData.DATA, str(Encoder.decode(string)))
-            return self.transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext)
+        var hashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        if (not jIsNil(hashMap)):
+            var anyType: JObject = hashMap.get(transformInfoData.OBJECTCONFIG)
+            if (not jIsNil(anyType)):
+                var string: string = jstr(anyType)
+                hashMap.put(transformInfoData.OBJECTCONFIG, jNewString(Encoder.decode(string)))
+            var objectData: JObject = hashMap.get(transformInfoData.DATA)
+            if (not jIsNil(objectData)):
+                var string: string = jstr(objectData)
+                hashMap.put(transformInfoData.DATA, jNewString(Encoder.decode(string)))
+            return this.transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext)
         else:
-            return None
-    
+            return nil
 
-    # throws Exception
-    def getObjectConfigs(self, storeName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.control.crypt.Encoder import Encoder
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        objectConfigVector: BasicArrayList = BasicArrayListD()
-        objectConfigColumnVector: BasicArrayList = self.getColumnWhere(TransformInfoData.getInstance().OBJECTCONFIG, StoreFrontData.getInstance().NAME, storeName)
-        size: int = objectConfigColumnVector.size()
-        for i in range(0, size):
-            objectConfigString: str = objectConfigColumnVector.get(i)
-            objectConfigString = str(Encoder.decode(objectConfigString))
-            objectConfigVector.add(self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(self.abeClientInformation, self, DomDocumentHelper.create(objectConfigString)))
+method getObjectConfigs*(this: TransformInfoEntity, storeName: string): BasicArrayList {.base, discardable.} =
+        var objectConfigVector: BasicArrayList = newBasicArrayListD()
+        var objectConfigColumnVector: BasicArrayList = this.getColumnWhere(TransformInfoData.getInstance().OBJECTCONFIG, StoreFrontData.getInstance().NAME, storeName)
+        var size: int32 = objectConfigColumnVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var objectConfigString: string = jstr(objectConfigColumnVector.get(i))
+                objectConfigString = jNewString(Encoder.decode(objectConfigString))
+                objectConfigVector.add(this.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(this.abeClientInformation, TransformInfoInterface(JObject(this)), DomDocumentHelper.create(objectConfigString)))
         return objectConfigVector
-    
 
-    # throws Exception
-    def getNames(self, storeName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        viewNameVector: BasicArrayList = BasicArrayListD()
-        columnVector: BasicArrayList = self.getColumnWhere(TransformInfoData.getInstance().NAME, StoreFrontData.getInstance().NAME, storeName)
-        size: int = columnVector.size()
-        for i in range(0, size):
-            viewNameString: str = columnVector.get(i)
-            viewNameVector.add(viewNameString)
+method getNames*(this: TransformInfoEntity, storeName: string): BasicArrayList {.base, discardable.} =
+        var viewNameVector: BasicArrayList = newBasicArrayListD()
+        var columnVector: BasicArrayList = this.getColumnWhere(TransformInfoData.getInstance().NAME, StoreFrontData.getInstance().NAME, storeName)
+        var size: int32 = columnVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var viewNameString: string = jstr(columnVector.get(i))
+                viewNameVector.add(viewNameString)
         return viewNameVector
-    
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.START)
+method createTableStatement*(this: TransformInfoEntity): string {.base, discardable.} =
+        var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE)
+        stringBuffer.append(this.tableNameOfTransformInfoEntity)
+        stringBuffer.append(this.sqlStrings.START)
         stringBuffer.append(transformInfoData.NAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(StoreFrontData.getInstance().NAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(transformInfoData.OBJECTFILENAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(transformInfoData.OBJECT)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(transformInfoData.OBJECTCONFIGFILENAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(transformInfoData.OBJECTCONFIG)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(transformInfoData.TEMPLATEFILENAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(transformInfoData.TEMPLATE)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(transformInfoData.DATAFILENAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(transformInfoData.DATA)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().LASTMODIFIED)
         stringBuffer.append(EntryData.getInstance().TIMECREATED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.sqlStrings.PRIMARY_KEY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlStrings.PRIMARY_KEY)
         stringBuffer.append(transformInfoData.NAME)
-        stringBuffer.append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: TransformInfoEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        super().updateWhere(TransformInfoData.getInstance().NAME, updatedValues.get(TransformInfoData.getInstance().NAME), updatedValues)
-    
+method update*(this: TransformInfoEntity, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(TransformInfoData.getInstance().NAME, jstr(updatedValues.get(TransformInfoData.getInstance().NAME)), updatedValues))
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.Encoder import Encoder
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface import TransformInfoFactoryInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
-# from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface import TransformInfoObjectConfigGeneratorFactoryInterface
+method dropTable*(this: TransformInfoEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
+when declared(newTransformInfoEntityHook3):
+    newTransformInfoEntityHook3 = proc (transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface): AbSqlBean = newTransformInfoEntity(transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface)
 

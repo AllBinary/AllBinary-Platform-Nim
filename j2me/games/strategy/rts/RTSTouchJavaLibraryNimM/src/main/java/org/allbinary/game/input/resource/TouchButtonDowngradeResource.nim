@@ -47,6 +47,12 @@ proc newTouchButtonDowngradeResource*(): TouchButtonDowngradeResource =
     result = TouchButtonDowngradeResource()
     initTouchButtonDowngradeResource(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonDowngradeResource() {.used.} =
+        discard TouchButtonDowngradeResource.getInstance()
+        discard TouchButtonDowngradeResource.instance
+
+
 when declared(newTouchButtonDowngradeResourceHook0):
     newTouchButtonDowngradeResourceHook0 = proc (): TouchButtonResource = newTouchButtonDowngradeResource()
 

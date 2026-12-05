@@ -31,6 +31,7 @@ method init*(this: PointFactory) {.base.}
 method createXY*(this: PointFactory, x: int32, y: int32): GPoint {.base, discardable.}
 method createXYZ*(this: PointFactory, x: int32, y: int32, z: int32): GPoint {.base, discardable.}
 
+
 var PointFactory_instanceValue: PointFactory
 var PointFactory_instanceSet = false
 proc instance*(t: typedesc[PointFactory]): PointFactory =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[PointFactory]): PointFactory =
         PointFactory_instanceSet = true
         PointFactory_instanceValue = newPointFactory()
     PointFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPointFactory(this: PointFactory) =
@@ -63,4 +65,10 @@ method createXY*(this: PointFactory, x: int32, y: int32): GPoint {.base, discard
 
 method createXYZ*(this: PointFactory, x: int32, y: int32, z: int32): GPoint {.base, discardable.} =
         return newGPoint(x, y, z)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPointFactory() {.used.} =
+        discard PointFactory.getInstance()
+        discard PointFactory.instance
+
 

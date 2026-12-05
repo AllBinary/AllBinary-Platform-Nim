@@ -1,187 +1,213 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InstallerInfo* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newInstallerInfo*(): InstallerInfo
+proc initInstallerInfo*(this: InstallerInfo)
+method write*(this: InstallerInfo) {.base.}
+method read*(this: InstallerInfo) {.base.}
+proc setHasRead*(t: typedesc[InstallerInfo], value: bool)
+method setUserName*(this: InstallerInfo, userName: string) {.base.}
+method setPassword*(this: InstallerInfo, password: string) {.base.}
+method updateIfNeeded*(this: InstallerInfo) {.base.}
+method getUserName*(this: InstallerInfo): string {.base, discardable.}
+method getPassword*(this: InstallerInfo): string {.base, discardable.}
+method isValid*(this: InstallerInfo, userName: string, password: string): bool {.base, discardable.}
+
+var InstallerInfo_INITFILENAMEValue: string
+var InstallerInfo_INITFILENAMESet = false
+proc INITFILENAME*(t: typedesc[InstallerInfo]): string =
+    if not InstallerInfo_INITFILENAMESet:
+        InstallerInfo_INITFILENAMESet = true
+        InstallerInfo_INITFILENAMEValue = "installerdata.dat"
+    InstallerInfo_INITFILENAMEValue
+
+var InstallerInfo_hasReadValue: bool
+var InstallerInfo_hasReadSet = false
+proc hasRead*(t: typedesc[InstallerInfo]): bool =
+    if not InstallerInfo_hasReadSet:
+        InstallerInfo_hasReadSet = true
+        InstallerInfo_hasReadValue = false
+    InstallerInfo_hasReadValue
+proc `hasRead=`*(t: typedesc[InstallerInfo], value: bool) =
+    InstallerInfo_hasReadSet = true
+    InstallerInfo_hasReadValue = value
+
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/io/AbDataInputStream as AbDataInputStreamModule
+export AbDataInputStreamModule
+import org/allbinary/logic/io/AbDataOutputStream as AbDataOutputStreamModule
+export AbDataOutputStreamModule
+import org/allbinary/logic/io/AbFileLocalInputStream as AbFileLocalInputStreamModule
+export AbFileLocalInputStreamModule
+import org/allbinary/logic/io/DataOutputStreamFactory as DataOutputStreamFactoryModule
+export DataOutputStreamFactoryModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/system/security/crypt/DatabaseEncoder as DatabaseEncoderModule
+export DatabaseEncoderModule
+import org/allbinary/logic/system/security/crypt/WeakCrypt as WeakCryptModule
+export WeakCryptModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var InstallerInfo_instanceValue: InstallerInfo
+var InstallerInfo_instanceSet = false
+proc instance*(t: typedesc[InstallerInfo]): InstallerInfo =
+    if not InstallerInfo_instanceSet:
+        InstallerInfo_instanceSet = true
+        InstallerInfo_instanceValue = newInstallerInfo()
+    InstallerInfo_instanceValue
+
+var InstallerInfo_PACKAGEValue: string
+var InstallerInfo_PACKAGESet = false
+proc PACKAGE*(t: typedesc[InstallerInfo]): string =
+    if not InstallerInfo_PACKAGESet:
+        InstallerInfo_PACKAGESet = true
+        InstallerInfo_PACKAGEValue = PATH_GLOBALS.getInstance().INIT_PATH
+    InstallerInfo_PACKAGEValue
+
+var InstallerInfo_userNameValue: string
+var InstallerInfo_userNameSet = false
+proc userName*(t: typedesc[InstallerInfo]): string =
+    if not InstallerInfo_userNameSet:
+        InstallerInfo_userNameSet = true
+        InstallerInfo_userNameValue = StringUtil.getInstance().EMPTY_STRING
+    InstallerInfo_userNameValue
+proc `userName=`*(t: typedesc[InstallerInfo], value: string) =
+    InstallerInfo_userNameSet = true
+    InstallerInfo_userNameValue = value
+
+var InstallerInfo_passwordValue: string
+var InstallerInfo_passwordSet = false
+proc password*(t: typedesc[InstallerInfo]): string =
+    if not InstallerInfo_passwordSet:
+        InstallerInfo_passwordSet = true
+        InstallerInfo_passwordValue = StringUtil.getInstance().EMPTY_STRING
+    InstallerInfo_passwordValue
+proc `password=`*(t: typedesc[InstallerInfo], value: string) =
+    InstallerInfo_passwordSet = true
+    InstallerInfo_passwordValue = value
 
 
-class InstallerInfo:
-    instance: InstallerInfo = None
-    INITFILENAME: str = "installerdata.dat"
-    PACKAGE: str = None
-    userName: str = None
-    password: str = None
-    hasRead: bool = False
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsInstallerInfo(this: InstallerInfo) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initInstallerInfo*(this: InstallerInfo) =
+        this.initFieldsInstallerInfo()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newInstallerInfo*(): InstallerInfo =
+    result = InstallerInfo()
+    initInstallerInfo(result)
 
-    # throws Exception
-    def write(self) -> None:
-        with self._lock:
-            return self._write_unlocked()
-
-    def _write_unlocked(self) -> None:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
-        from org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
-        FILEABPATH: AbPath = AbPath(self.URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME)
+method write*(this: InstallerInfo) {.base.} =
+        var FILEABPATH: AbPath = newAbPath(jstr(URLGLOBALS.getMainPath()) & jstr(InstallerInfo.PACKAGE), InstallerInfo.INITFILENAME)
         try:
-            newFile: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+            var newFile: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
             newFile.createNewFile()
-            dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
-            cryptedUserName: list[int] = WeakCrypt(1).encrypt(self.getUserName()).getBytes()
-            cryptedPassword: list[int] = WeakCrypt(2).encrypt(self.getPassword()).getBytes()
+            var dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
+            var cryptedUserName: JArray[int8] = newWeakCrypt(1).encrypt(this.getUserName()).getBytes()
+            var cryptedPassword: JArray[int8] = newWeakCrypt(2).encrypt(this.getPassword()).getBytes()
             dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName))
             dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPassword))
-            InstallerInfo.hasRead = False
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                self.logUtil.putF("Failed", self, "write")
+            InstallerInfo.hasRead = false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                this.logUtil.putF("Failed", this, "write")
             raise e
-    
 
-    # throws Exception
-    def read(self) -> None:
-        with self._lock:
-            return self._read_unlocked()
-
-    def _read_unlocked(self) -> None:
-        from org.allbinary.business.init.FILEABPATH import FILEABPATH
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.AbDataInputStream import AbDataInputStream
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
-        from org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
-        FILEABPATH: AbPath = AbPath(self.URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME)
+method read*(this: InstallerInfo) {.base.} =
+        var FILEABPATH: AbPath = newAbPath(jstr(URLGLOBALS.getMainPath()) & jstr(InstallerInfo.PACKAGE), InstallerInfo.INITFILENAME)
         try:
-            file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+            var file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
             if file.isFile():
-                iFile: AbFileLocalInputStream = AbFileLocalInputStream(file)
-                iData: AbDataInputStream = AbDataInputStream(iFile)
-                decryptedUserName: str = str(DatabaseEncoder.decode(iData.readUTF()))
-                decryptedPassword: str = str(DatabaseEncoder.decode(iData.readUTF()))
-                self.setUserName(WeakCrypt(1).decrypt(decryptedUserName))
-                self.setPassword(WeakCrypt(2).decrypt(decryptedPassword))
+                var iFile: AbFileLocalInputStream = newAbFileLocalInputStream(file)
+                var iData: AbDataInputStream = newAbDataInputStream(iFile)
+                var decryptedUserName: string = jNewString(DatabaseEncoder.decode(iData.readUTF()))
+                var decryptedPassword: string = jNewString(DatabaseEncoder.decode(iData.readUTF()))
+                this.setUserName(newWeakCrypt(1).decrypt(decryptedUserName))
+                this.setPassword(newWeakCrypt(2).decrypt(decryptedPassword))
+                discard
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADER):
-                    self.logUtil.putF("Not a File - Failed Loading: " + str(FILEABPATH), self, "read")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                self.logUtil.putF("Failed", self, "read")
-    
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
+                    this.logUtil.putF(jstr("Not a File - Failed Loading: ") & jstr(FILEABPATH.toString()), this, "read")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                this.logUtil.putF("Failed", this, "read")
 
-    @staticmethod
-    def setHasRead(value: bool) -> None:
-        with InstallerInfo._lock:
-            return InstallerInfo._setHasRead_unlocked(value)
-
-    @staticmethod
-    def _setHasRead_unlocked(value: bool) -> None:
+proc setHasRead*(t: typedesc[InstallerInfo], value: bool) =
         InstallerInfo.hasRead = value
-    
 
-    def setUserName(self, userName: str) -> None:
+method setUserName*(this: InstallerInfo, userName: string) {.base.} =
         InstallerInfo.userName = userName
-    
 
-    def setPassword(self, password: str) -> None:
+method setPassword*(this: InstallerInfo, password: string) {.base.} =
         InstallerInfo.password = password
-    
 
-    # throws Exception
-    def updateIfNeeded(self) -> None:
-        with self._lock:
-            return self._updateIfNeeded_unlocked()
+method updateIfNeeded*(this: InstallerInfo) {.base.} =
+        if (not InstallerInfo.hasRead):
+            InstallerInfo.hasRead = true
+            this.read()
+            if (jIsNil(InstallerInfo.userName)) or (jIsNil(InstallerInfo.password)):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
+                    this.logUtil.putF("Failed", this, "updateIfNeeded")
 
-    def _updateIfNeeded_unlocked(self) -> None:
-        if not InstallerInfo.hasRead:
-            InstallerInfo.hasRead = True
-            self.read()
-            if InstallerInfo.userName is None or InstallerInfo.password is None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADER):
-                    self.logUtil.putF("Failed", self, "updateIfNeeded")
-    
-
-    # throws Exception
-    def getUserName(self) -> str:
-        self.updateIfNeeded()
+method getUserName*(this: InstallerInfo): string {.base, discardable.} =
+        this.updateIfNeeded()
         return InstallerInfo.userName
-    
 
-    # throws Exception
-    def getPassword(self) -> str:
-        self.updateIfNeeded()
+method getPassword*(this: InstallerInfo): string {.base, discardable.} =
+        this.updateIfNeeded()
         return InstallerInfo.password
-    
 
-    # throws Exception
-    def isValid(self, userName: str, password: str) -> bool:
-        self.updateIfNeeded()
-        if self.userName is not None and ((self.userName > userName) - (self.userName < userName)) == 0 and self.password is not None and ((self.password > password) - (self.password < password)) == 0:
-            return True
-        return False
-# from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.AbDataInputStream import AbDataInputStream
-# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-# from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-# from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
-# from org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
+method isValid*(this: InstallerInfo, userName: string, password: string): bool {.base, discardable.} =
+        this.updateIfNeeded()
+        if (not jIsNil(InstallerInfo.userName)) and jCompareTo(InstallerInfo.userName, userName) == 0 and (not jIsNil(InstallerInfo.password)) and jCompareTo(InstallerInfo.password, password) == 0:
+            return true
+        return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckInstallerInfo() {.used.} =
+        InstallerInfo.setHasRead(default(bool))
+        discard InstallerInfo.instance
+        discard InstallerInfo.PACKAGE
+        discard InstallerInfo.userName
+        discard InstallerInfo.password
 
-def _InstallerInfo_instance() -> object:
-    return InstallerInfo()
-
-lazy_static(InstallerInfo, "instance", _InstallerInfo_instance)
-
-def _InstallerInfo_PACKAGE() -> object:
-    from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-    return self.PATH_GLOBALS.getInstance().INIT_PATH
-
-lazy_static(InstallerInfo, "PACKAGE", _InstallerInfo_PACKAGE)
-
-def _InstallerInfo_userName() -> object:
-    from org.allbinary.logic.string.StringUtil import StringUtil
-    return StringUtil.getInstance().EMPTY_STRING
-
-lazy_static(InstallerInfo, "userName", _InstallerInfo_userName)
-
-def _InstallerInfo_password() -> object:
-    from org.allbinary.logic.string.StringUtil import StringUtil
-    return StringUtil.getInstance().EMPTY_STRING
-
-lazy_static(InstallerInfo, "password", _InstallerInfo_password)
 

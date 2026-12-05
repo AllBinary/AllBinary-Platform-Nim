@@ -1,27 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    EchoResponseTypeTwoData* = ref object of JObject
+
+proc newEchoResponseTypeTwoData*(): EchoResponseTypeTwoData
+proc initEchoResponseTypeTwoData*(this: EchoResponseTypeTwoData)
+
+var EchoResponseTypeTwoData_NAMEValue: string
+var EchoResponseTypeTwoData_NAMESet = false
+proc NAME*(t: typedesc[EchoResponseTypeTwoData]): string =
+    if not EchoResponseTypeTwoData_NAMESet:
+        EchoResponseTypeTwoData_NAMESet = true
+        EchoResponseTypeTwoData_NAMEValue = "ECHOTYPE2"
+    EchoResponseTypeTwoData_NAMEValue
+proc `NAME=`*(t: typedesc[EchoResponseTypeTwoData], value: string) =
+    EchoResponseTypeTwoData_NAMESet = true
+    EchoResponseTypeTwoData_NAMEValue = value
 
 
 
-class EchoResponseTypeTwoData:
-    NAME: str = "ECHOTYPE2"
-    
+proc initEchoResponseTypeTwoData*(this: EchoResponseTypeTwoData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newEchoResponseTypeTwoData*(): EchoResponseTypeTwoData =
+    result = EchoResponseTypeTwoData()
+    initEchoResponseTypeTwoData(result)
 

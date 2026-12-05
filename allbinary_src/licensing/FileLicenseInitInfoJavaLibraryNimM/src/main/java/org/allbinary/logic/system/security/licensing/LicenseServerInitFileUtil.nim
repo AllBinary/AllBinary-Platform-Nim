@@ -17,6 +17,7 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
 import java/io/OutputStream as OutputStreamModule
@@ -35,6 +36,7 @@ type
 proc newLicenseServerInitFileUtil*(): LicenseServerInitFileUtil
 method init*(this: LicenseServerInitFileUtil) {.base.}
 method write*(this: LicenseServerInitFileUtil) {.base.}
+
 import org/allbinary/business/init/LicenseInitInfoUtil as LicenseInitInfoUtilModule
 export LicenseInitInfoUtilModule
 import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
@@ -71,6 +73,7 @@ method init*(this: LicenseServerInitFileUtil) {.base.} =
             LicenseInitInfoUtil.getInstance().setFilePath(StringUtil.getInstance().EMPTY_STRING)
             if FileFactory.getInstance().isFile(filePath):
                 this.logUtil.putF("Using Existing License File", this, this.commonStrings.INIT)
+                discard
             else:
                 this.write()
         except CatchableError as jcaught:

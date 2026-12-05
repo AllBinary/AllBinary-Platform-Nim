@@ -25,6 +25,9 @@ export AnimationModule
 type
     ProceduralAnimationInterfaceFactoryInterface* = ref object of BasicAnimationInterfaceFactoryInterface
 
+proc newProceduralAnimationInterfaceFactoryInterface*(): ProceduralAnimationInterfaceFactoryInterface = ProceduralAnimationInterfaceFactoryInterface()
+
+
 
 method getInstanceAnimation*(this: ProceduralAnimationInterfaceFactoryInterface, animationInterface: Animation): Animation {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstanceAnimation")

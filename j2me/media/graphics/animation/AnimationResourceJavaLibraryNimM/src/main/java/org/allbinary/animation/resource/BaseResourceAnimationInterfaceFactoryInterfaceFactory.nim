@@ -61,6 +61,7 @@ method getRectangleHashtable*(this: BaseResourceAnimationInterfaceFactoryInterfa
 method getRectangleArrayOfArraysHashtable*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory): ABHashtable {.base, discardable.}
 method setInitialized*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory, initialized: bool) {.base.}
 method isInitialized*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory): bool {.base, discardable.}
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/game/resource/ResourceLoadingLevelFactory as ResourceLoadingLevelFactoryModule
@@ -112,13 +113,13 @@ method add*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory, resourc
         this.hashtable.put(resource, animationInterfaceFactoryInterface)
 
 method getBasicAnimationInterfaceFactoryInstance*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory, resource: string): BasicAnimationInterfaceFactoryInterface {.discardable.} =
-        let basicAnimationInterfaceFactoryInterfaceCanBeNull: JObject = this.hashtable.get(resource)
+        let basicAnimationInterfaceFactoryInterfaceCanBeNull: JObject = JObject(JObject(this.hashtable.get(resource)))
         if (jIsNil(basicAnimationInterfaceFactoryInterfaceCanBeNull)):
             return NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY
         return BasicAnimationInterfaceFactoryInterface(JObject(basicAnimationInterfaceFactoryInterfaceCanBeNull))
 
 method getRectangle*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory, resource: string): Rectangle {.discardable.} =
-        let rectangleCanBeNull: JObject = this.rectangleHashtable.get(resource)
+        let rectangleCanBeNull: JObject = JObject(JObject(this.rectangleHashtable.get(resource)))
         if (jIsNil(rectangleCanBeNull)):
             return RectangleFactory.SINGLETON
         return Rectangle(JObject(rectangleCanBeNull))
@@ -127,7 +128,7 @@ method addRectangle*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory
         this.rectangleHashtable.put(resource, rectangle)
 
 method getRectangleArrayOfArrays*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory, resource: string): JArray[JArray[Rectangle]] {.discardable.} =
-        var valueCanBeNull: JObject = this.rectangleArrayOfArraysHashtable.get(resource)
+        var valueCanBeNull: JObject = JObject(JObject(this.rectangleArrayOfArraysHashtable.get(resource)))
         if (not jIsNil(valueCanBeNull)):
             let rectangleArrayOfArrays: JArray[JArray[Rectangle]] = JArray[JArray[Rectangle]](valueCanBeNull)
             return rectangleArrayOfArrays

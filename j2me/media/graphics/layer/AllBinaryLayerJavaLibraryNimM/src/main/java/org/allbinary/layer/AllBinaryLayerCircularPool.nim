@@ -28,12 +28,14 @@ type
 proc newAllBinaryLayerCircularPool*(): AllBinaryLayerCircularPool
 proc initAllBinaryLayerCircularPool*(this: AllBinaryLayerCircularPool)
 method initAllBinaryLayerCircularPool*(this: AllBinaryLayerCircularPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32) {.base.}
+
 import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule
 export CircularIndexUtilModule
 
 
 proc initAllBinaryLayerCircularPool*(this: AllBinaryLayerCircularPool) =
         initBaseCircularPool(this)
+        discard
         discard
 
 proc newAllBinaryLayerCircularPool*(): AllBinaryLayerCircularPool =

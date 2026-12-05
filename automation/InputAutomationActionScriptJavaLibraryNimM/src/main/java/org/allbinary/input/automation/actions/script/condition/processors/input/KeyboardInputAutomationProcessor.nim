@@ -1,68 +1,94 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/KeyboardActionScriptInputInterface as KeyboardActionScriptInputInterfaceModule
+export KeyboardActionScriptInputInterfaceModule
 
-import time
-import threading
+type
+    KeyboardInputAutomationProcessor* = ref object of JObject
+
+proc newKeyboardInputAutomationProcessor*(): KeyboardInputAutomationProcessor
+proc initKeyboardInputAutomationProcessor*(this: KeyboardInputAutomationProcessor)
+proc process*(t: typedesc[KeyboardInputAutomationProcessor], keyActionScriptInputInterface: KeyboardActionScriptInputInterface)
+
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
 
 
-class KeyboardInputAutomationProcessor:
-    
+proc initKeyboardInputAutomationProcessor*(this: KeyboardInputAutomationProcessor) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newKeyboardInputAutomationProcessor*(): KeyboardInputAutomationProcessor =
+    result = KeyboardInputAutomationProcessor()
+    initKeyboardInputAutomationProcessor(result)
 
-    # throws Exception
-    @staticmethod
-    def process(keyActionScriptInputInterface: KeyboardActionScriptInputInterface) -> None:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(str(CommonLabels.getInstance().START) + str(keyActionScriptInputInterface), "KeyInputAutomationProcessor", commonStrings.PROCESS)
-        inputRobotInterface: InputRobotInterface = keyActionScriptInputInterface.getInputRobotInterface()
-        integer: list[int] = keyActionScriptInputInterface.getKeyArray()
+proc process*(t: typedesc[KeyboardInputAutomationProcessor], keyActionScriptInputInterface: KeyboardActionScriptInputInterface) =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        logUtil.putF(jstr(CommonLabels.getInstance().START) & jstr(keyActionScriptInputInterface.toString()), "KeyInputAutomationProcessor", commonStrings.PROCESS)
+        var inputRobotInterface: InputRobotInterface = keyActionScriptInputInterface.getInputRobotInterface()
+        var integer: JArray[int32] = keyActionScriptInputInterface.getKeyArray()
         if keyActionScriptInputInterface.getDelayBetweenKeys() == 0:
-            for index in range(0, len(keyActionScriptInputInterface.getKeyArray())):
-                if keyActionScriptInputInterface.isPress():
-                    inputRobotInterface.keyPress(integer[index])
-            time.sleep((keyActionScriptInputInterface.getTime()) / 1000)
-            for index in range(len(keyActionScriptInputInterface.getKeyArray()) - 1, 0 - 1, -1):
-                if keyActionScriptInputInterface.isRelease():
-                    inputRobotInterface.keyRelease(integer[index])
+            block:
+                var index: int32 = 0
+                while index < keyActionScriptInputInterface.getKeyArray().length:
+                    defer: index = index +% 1
+                    if keyActionScriptInputInterface.isPress():
+                        inputRobotInterface.keyPress(integer[index])
+            JThread.sleep(keyActionScriptInputInterface.getTime())
+            block:
+                var index: int32 = keyActionScriptInputInterface.getKeyArray().length -% 1
+                while index >= 0:
+                    defer: index = index -% 1
+                    if keyActionScriptInputInterface.isRelease():
+                        inputRobotInterface.keyRelease(integer[index])
         else:
-            for index in range(0, len(keyActionScriptInputInterface.getKeyArray())):
-                if keyActionScriptInputInterface.isPress():
-                    inputRobotInterface.keyPress(integer[index])
-                time.sleep((keyActionScriptInputInterface.getTime()) / 1000)
-                if keyActionScriptInputInterface.isRelease():
-                    inputRobotInterface.keyRelease(integer[index])
-                timeHelper: TimeDelayHelper = TimeDelayHelper(keyActionScriptInputInterface.getDelayBetweenKeys())
-                toLong: int = 0
-                while not timeHelper.isTimeTNT() or toLong > 6000:
-                    toLong += 1
-                    time.sleep((50) / 1000)
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+            block:
+                var index: int32 = 0
+                while index < keyActionScriptInputInterface.getKeyArray().length:
+                    defer: index = index +% 1
+                    if keyActionScriptInputInterface.isPress():
+                        inputRobotInterface.keyPress(integer[index])
+                    JThread.sleep(keyActionScriptInputInterface.getTime())
+                    if keyActionScriptInputInterface.isRelease():
+                        inputRobotInterface.keyRelease(integer[index])
+                    var timeHelper: TimeDelayHelper = newTimeDelayHelper(keyActionScriptInputInterface.getDelayBetweenKeys())
+                    var toLong: int32 = 0
+                    while (not timeHelper.isTimeTNT()) or toLong > 6000:
+                        toLong = toLong +% 1
+                        JThread.sleep(50)
+
+when defined(jStaticCheck):
+    proc jStaticCheckKeyboardInputAutomationProcessor() {.used.} =
+        KeyboardInputAutomationProcessor.process(default(KeyboardActionScriptInputInterface))
 
 

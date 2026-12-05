@@ -26,6 +26,7 @@ proc newOpenGLBitmapConfig*(bitmapConfig: JObject): OpenGLBitmapConfig
 proc initOpenGLBitmapConfig*(this: OpenGLBitmapConfig, bitmapConfig: JObject)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLBitmapConfig(this: OpenGLBitmapConfig) =
     

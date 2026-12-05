@@ -49,6 +49,15 @@ method toString*(this: AbPath): string {.discardable.}
 method toFileSystemString*(this: AbPath): string {.base, discardable.}
 method getPath*(this: AbPath): string {.base, discardable.}
 method setPath*(this: AbPath, path: string) {.base.}
+
+var AbPath_NETWORK_SEPValue: string
+var AbPath_NETWORK_SEPSet = false
+proc NETWORK_SEPPrivate*(t: typedesc[AbPath]): string =
+    if not AbPath_NETWORK_SEPSet:
+        AbPath_NETWORK_SEPSet = true
+        AbPath_NETWORK_SEPValue = ":/"
+    AbPath_NETWORK_SEPValue
+
 import org/allbinary/logic/io/file/FilePathData as FilePathDataModule
 export FilePathDataModule
 import org/allbinary/logic/io/file/FilePathUtil as FilePathUtilModule
@@ -60,13 +69,6 @@ export StringUtilModule
 import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
 export StringValidationUtilModule
 
-var AbPath_NETWORK_SEPValue: string
-var AbPath_NETWORK_SEPSet = false
-proc NETWORK_SEP*(t: typedesc[AbPath]): string =
-    if not AbPath_NETWORK_SEPSet:
-        AbPath_NETWORK_SEPSet = true
-        AbPath_NETWORK_SEPValue = ":/"
-    AbPath_NETWORK_SEPValue
 
 # Java field initializers run after the base initializer
 proc initFieldsAbPath(this: AbPath) =
@@ -96,6 +98,7 @@ proc initAbPath*(this: AbPath, aPath: string, name: string) =
             this.schema = this.getSchema(aPath)
             this.nameP = name
             this.path = this.abPathUtil.adjustEnd(this.abPathUtil.adjust(this.getPathFromPath(aPath)))
+            discard
         else:
             this.init()
             if (not stringValidationUtil.isEmpty(name)):
@@ -126,6 +129,7 @@ method getPathFromPath*(this: AbPath, aPath: string): string {.base, discardable
         var tempPath: string = aPath
         if (not this.hasSchema()):
             tempPath = this.abPathUtil.adjustStart(tempPath)
+            discard
         else:
             var beginIndex: int32 = jIndexOf(tempPath, this.commonSeps.COLON)
             if beginIndex >= 0:
@@ -148,7 +152,7 @@ method toString*(this: AbPath): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
         if this.hasSchema():
             stringBuffer.append(this.schema)
-            stringBuffer.append(AbPath.NETWORK_SEP)
+            stringBuffer.append(AbPath.NETWORK_SEPPrivate)
         stringBuffer.append(this.getPath())
         stringBuffer.append(this.nameP)
         return stringBuffer.toString()
@@ -171,4 +175,9 @@ method getPath*(this: AbPath): string {.base, discardable.} =
 
 method setPath*(this: AbPath, path: string) {.base.} =
         this.path = path
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbPath() {.used.} =
+        discard AbPath.createAbPath()
+
 

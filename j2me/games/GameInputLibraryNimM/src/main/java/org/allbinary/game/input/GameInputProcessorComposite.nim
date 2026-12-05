@@ -32,6 +32,7 @@ proc newGameInputProcessorComposite*(name: string, gameInputProcessorInterface: 
 proc initGameInputProcessorComposite*(this: GameInputProcessorComposite, name: string, gameInputProcessorInterface: GameInputProcessorInterface)
 method update*(this: GameInputProcessorComposite)
 method toString*(this: GameInputProcessorComposite): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule

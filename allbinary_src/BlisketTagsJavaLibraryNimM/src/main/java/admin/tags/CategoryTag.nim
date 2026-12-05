@@ -1,117 +1,143 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    CategoryTag* = ref object of TableTag
+        logUtilOfCategoryTag*: LogUtil
+        xsl*: string
+
+proc newCategoryTag*(): CategoryTag
+proc initCategoryTag*(this: CategoryTag)
+method setXsl*(this: CategoryTag, value: string)
+method viewCategory*(this: CategoryTag): string {.discardable.}
+method viewCategories*(this: CategoryTag): string {.discardable.}
+method doStartTag*(this: CategoryTag): int32 {.discardable.}
+
+import admin/taghelpers/CategoryHelperFactory as CategoryHelperFactoryModule
+export CategoryHelperFactoryModule
+import admin/taghelpers/CategoryRequestHelperFactory as CategoryRequestHelperFactoryModule
+export CategoryRequestHelperFactoryModule
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CategoryTag(TableTag):
+# Java field initializers run after the base initializer
+proc initFieldsCategoryTag(this: CategoryTag) =
+    this.logUtilOfCategoryTag = LogUtil.getInstance()
+    this.xsl = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.xsl: str = None
-    
+proc initCategoryTag*(this: CategoryTag) =
+        initTableTag(this)
+        this.initFieldsCategoryTag()
+        this.setTagHelperFactory(newCategoryHelperFactory())
+        this.setTagRequestHelperFactory(newCategoryRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.CategoryHelperFactory import CategoryHelperFactory
-        from admin.taghelpers.CategoryRequestHelperFactory import CategoryRequestHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(CategoryHelperFactory())
-        self.setTagRequestHelperFactory(CategoryRequestHelperFactory())
-    
+proc newCategoryTag*(): CategoryTag =
+    result = CategoryTag()
+    initCategoryTag(result)
 
-    def setXsl(self, value: str) -> None:
-        self.xsl = value
-    
+method setXsl*(this: CategoryTag, value: string) =
+        this.xsl = value
 
-    # throws LicensingException
-    def viewCategory(self) -> str:
-        from admin.taghelpers.CategoryRequestHelperFactory import CategoryRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method viewCategory*(this: CategoryTag): string {.discardable.} =
         try:
-            anyType: object = CategoryRequestHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod("viewCategory", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to view a Category"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "viewCategory()", e)
-            return error
-    
+            var anyType: JObject = newCategoryRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod("viewCategory", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to view a Category"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfCategoryTag.put(this.commonStrings.EXCEPTION, this, "viewCategory()", e)
+                return error
 
-    # throws LicensingException
-    def viewCategories(self) -> str:
-        from admin.taghelpers.CategoryRequestHelperFactory import CategoryRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method viewCategories*(this: CategoryTag): string {.discardable.} =
         try:
-            anyType: object = CategoryRequestHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod("viewCategories", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to view a Categories"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "viewCategories()", e)
-            return error
-    
+            var anyType: JObject = newCategoryRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod("viewCategories", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to view a Categories"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfCategoryTag.put(this.commonStrings.EXCEPTION, this, "viewCategories()", e)
+                return error
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
+method doStartTag*(this: CategoryTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                if self.getCommand() is not None:
-                    self.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, self.xsl)
-                    if self.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0:
-                        output: str = self.viewCategory()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output)
-                    elif self.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0:
-                        output: str = self.viewCategories()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output)
+            if this.isEnabled():
+                if (not jIsNil(this.getCommand())):
+                    this.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, this.xsl)
+                    if this.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0:
+                        var output: string = this.viewCategory()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(output)
+                    elif this.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0:
+                        var output: string = this.viewCategories()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(output)
                     else:
-                        return super().doStartTag()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.CategoryHelperFactory import CategoryHelperFactory
-# from admin.taghelpers.CategoryRequestHelperFactory import CategoryRequestHelperFactory
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
+                        return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
 
+when declared(newCategoryTagHook0):
+    newCategoryTagHook0 = proc (): TableTag = newCategoryTag()
 

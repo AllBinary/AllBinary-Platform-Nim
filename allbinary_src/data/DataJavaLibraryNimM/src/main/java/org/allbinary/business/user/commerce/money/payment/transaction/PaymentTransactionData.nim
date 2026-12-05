@@ -1,27 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    PaymentTransactionData* = ref object of JObject
+
+proc newPaymentTransactionData*(): PaymentTransactionData
+proc initPaymentTransactionData*(this: PaymentTransactionData)
+
+var PaymentTransactionData_NAMEValue: string
+var PaymentTransactionData_NAMESet = false
+proc NAME*(t: typedesc[PaymentTransactionData]): string =
+    if not PaymentTransactionData_NAMESet:
+        PaymentTransactionData_NAMESet = true
+        PaymentTransactionData_NAMEValue = "PAYMENTTRANSACTION_NAME"
+    PaymentTransactionData_NAMEValue
+proc `NAME=`*(t: typedesc[PaymentTransactionData], value: string) =
+    PaymentTransactionData_NAMESet = true
+    PaymentTransactionData_NAMEValue = value
 
 
 
-class PaymentTransactionData:
-    NAME: str = "PAYMENTTRANSACTION_NAME"
-    
+proc initPaymentTransactionData*(this: PaymentTransactionData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newPaymentTransactionData*(): PaymentTransactionData =
+    result = PaymentTransactionData()
+    initPaymentTransactionData(result)
 

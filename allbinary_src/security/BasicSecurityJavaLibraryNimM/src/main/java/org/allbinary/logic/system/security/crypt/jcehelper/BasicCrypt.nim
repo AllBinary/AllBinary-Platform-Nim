@@ -32,6 +32,7 @@ proc initBasicCrypt*(this: BasicCrypt, keyAsString: string)
 method encrypt*(this: BasicCrypt, array: JArray[int8]): JArray[int8] {.discardable.}
 method decrypt*(this: BasicCrypt, array: JArray[int8]): JArray[int8] {.discardable.}
 method mutilate*(this: BasicCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/NullUtil as NullUtilModule

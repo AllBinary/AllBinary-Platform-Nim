@@ -30,6 +30,7 @@ type
 proc newCollidableAlwaysPickupNeverCollideBehavior*(): CollidableAlwaysPickupNeverCollideBehavior
 proc initCollidableAlwaysPickupNeverCollideBehavior*(this: CollidableAlwaysPickupNeverCollideBehavior)
 method getCollisionTypeWith*(this: CollidableAlwaysPickupNeverCollideBehavior, layerInterface: AllBinaryLayer): CollisionType {.discardable.}
+
 import org/allbinary/game/collision/CollisionTypeFactory as CollisionTypeFactoryModule
 export CollisionTypeFactoryModule
 

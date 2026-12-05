@@ -52,6 +52,7 @@ method setImageArray*(this: ImageArrayBaseRotationAnimation, imageArray: JArray[
 method paintXY*(this: ImageArrayBaseRotationAnimation, graphics: Graphics, x: int32, y: int32)
 method close*(this: ImageArrayBaseRotationAnimation) {.base.}
 method finalize*(this: ImageArrayBaseRotationAnimation)
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/DisposalUtil as DisposalUtilModule

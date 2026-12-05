@@ -29,6 +29,7 @@ proc newTouchButtonsPaintableFactory*(): TouchButtonsPaintableFactory
 proc getInstance*(t: typedesc[TouchButtonsPaintableFactory], basicColor: BasicColor): Paintable {.discardable.}
 
 
+
 proc initTouchButtonsPaintableFactory*(this: TouchButtonsPaintableFactory) =
     discard
 
@@ -38,4 +39,9 @@ proc newTouchButtonsPaintableFactory*(): TouchButtonsPaintableFactory =
 
 proc getInstance*(t: typedesc[TouchButtonsPaintableFactory], basicColor: BasicColor): Paintable {.discardable.} =
         return newPaintable()
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonsPaintableFactory() {.used.} =
+        discard TouchButtonsPaintableFactory.getInstance(default(BasicColor))
+
 

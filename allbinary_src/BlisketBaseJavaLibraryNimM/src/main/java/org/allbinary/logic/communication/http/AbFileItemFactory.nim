@@ -1,27 +1,40 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/apache/commons/fileupload/DefaultFileItemFactory as DefaultFileItemFactoryModule
+export DefaultFileItemFactoryModule
 
-from org.apache.commons.fileupload.DefaultFileItemFactory import DefaultFileItemFactory
+type
+    AbFileItemFactory* = ref object of DefaultFileItemFactory
+
+proc newAbFileItemFactory*(): AbFileItemFactory
+proc initAbFileItemFactory*(this: AbFileItemFactory)
 
 
-class AbFileItemFactory(DefaultFileItemFactory):
-    
 
-    def __init__(self) -> None:
-        super().__init__()
+proc initAbFileItemFactory*(this: AbFileItemFactory) =
+        when declared(initDefaultFileItemFactory): initDefaultFileItemFactory(this)
 
+proc newAbFileItemFactory*(): AbFileItemFactory =
+    result = AbFileItemFactory()
+    initAbFileItemFactory(result)
+
+when declared(newAbFileItemFactoryHook0):
+    newAbFileItemFactoryHook0 = proc (): DefaultFileItemFactory = newAbFileItemFactory()
 

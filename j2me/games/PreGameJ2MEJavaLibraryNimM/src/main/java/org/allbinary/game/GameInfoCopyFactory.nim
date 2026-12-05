@@ -28,6 +28,7 @@ proc getInstanceMaxLevel*(t: typedesc[GameInfoCopyFactory], gameInfo: GameInfo, 
 proc getInstance*(t: typedesc[GameInfoCopyFactory], gameInfo: GameInfo): GameInfo {.discardable.}
 
 
+
 proc initGameInfoCopyFactory*(this: GameInfoCopyFactory) =
     discard
 
@@ -40,4 +41,10 @@ proc getInstanceMaxLevel*(t: typedesc[GameInfoCopyFactory], gameInfo: GameInfo, 
 
 proc getInstance*(t: typedesc[GameInfoCopyFactory], gameInfo: GameInfo): GameInfo {.discardable.} =
         return newGameInfo(gameInfo.getGameType(), gameInfo.getGameMode(), gameInfo.getPlayerType(), gameInfo.getHighestLevel(), gameInfo.getCurrentLevel())
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInfoCopyFactory() {.used.} =
+        discard GameInfoCopyFactory.getInstanceMaxLevel(default(GameInfo), default(int32))
+        discard GameInfoCopyFactory.getInstance(default(GameInfo))
+
 

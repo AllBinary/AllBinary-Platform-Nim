@@ -1,63 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.payment
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    PaymentProcessorComponent* = ref object of HttpStoreComponentView
+        logUtilOfPaymentProcessorComponent*: LogUtil
+
+proc newPaymentProcessorComponent*(transformInfoInterface: TransformInfoInterface): PaymentProcessorComponent
+proc initPaymentProcessorComponent*(this: PaymentProcessorComponent, transformInfoInterface: TransformInfoInterface)
+method addDomNodeInterfaces*(this: PaymentProcessorComponent) {.base.}
+method view*(this: PaymentProcessorComponent): string {.discardable.}
+
+import org/allbinary/business/user/commerce/money/payment/gateway/processor/PaymentProcessorInterface as PaymentProcessorInterfaceModule
+export PaymentProcessorInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/gateway/processor/PaymentProcessorInterfaceFactory as PaymentProcessorInterfaceFactoryModule
+export PaymentProcessorInterfaceFactoryModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PaymentProcessorComponent(HttpStoreComponentView):
+# Java field initializers run after the base initializer
+proc initFieldsPaymentProcessorComponent(this: PaymentProcessorComponent) =
+    this.logUtilOfPaymentProcessorComponent = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initPaymentProcessorComponent*(this: PaymentProcessorComponent, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsPaymentProcessorComponent()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newPaymentProcessorComponent*(transformInfoInterface: TransformInfoInterface): PaymentProcessorComponent =
+    result = PaymentProcessorComponent()
+    initPaymentProcessorComponent(result, transformInfoInterface)
 
-    # throws Exception
-    def addDomNodeInterfaces(self) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterface import PaymentProcessorInterface
-        from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactory import PaymentProcessorInterfaceFactory
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        paymentProcessorInterface: PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance().getInstance(self.getTransformInfoInterface())
+method addDomNodeInterfaces*(this: PaymentProcessorComponent) {.base.} =
+        var paymentProcessorInterface: PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance().getInstance(this.getTransformInfoInterface())
         paymentProcessorInterface.process()
-        httpTransformInfoInterface: TransformInfoHttpInterface = self.getTransformInfoInterface()
+        var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.getTransformInfoInterface()))
         httpTransformInfoInterface.getWeblisketSession().removeBasket()
-        self.addDomNodeInterface(paymentProcessorInterface)
-    
+        this.addDomNodeInterface(DomNodeInterface(JObject(paymentProcessorInterface)))
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: PaymentProcessorComponent): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfPaymentProcessorComponent.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterface import PaymentProcessorInterface
-# from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactory import PaymentProcessorInterfaceFactory
-# from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
+when declared(newPaymentProcessorComponentHook1):
+    newPaymentProcessorComponentHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newPaymentProcessorComponent(transformInfoInterface)
 

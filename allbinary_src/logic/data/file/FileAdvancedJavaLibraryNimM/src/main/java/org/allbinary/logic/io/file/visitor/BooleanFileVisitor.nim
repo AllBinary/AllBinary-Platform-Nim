@@ -1,76 +1,87 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.visitor
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/util/visitor/VisitorInterface as VisitorInterfaceModule
+export VisitorInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
+type
+    BooleanFileVisitor* = ref object of VisitorInterface
+        commonStrings*: CommonStrings
+        filterStringBasicArrayList*: BasicArrayList
+
+proc newBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): BooleanFileVisitor
+proc initBooleanFileVisitor*(this: BooleanFileVisitor, filterStringBasicArrayList: BasicArrayList)
+method visit*(this: BooleanFileVisitor, anyType: JObject): JObject {.discardable.}
+method visit*(this: BooleanFileVisitor, file: AbFile): bool {.discardable.}
+method getFilterStringBasicArrayList*(this: BooleanFileVisitor): BasicArrayList {.base, discardable.}
+method setFilterStringBasicArrayList*(this: BooleanFileVisitor, filterStringBasicArrayList: BasicArrayList) {.base.}
+method visit*(this: BooleanFileVisitor, file: AbFile, fileNameString: string): bool {.base, discardable.}
+
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
 
 
-class BooleanFileVisitor(VisitorInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.filterStringBasicArrayList: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsBooleanFileVisitor(this: BooleanFileVisitor) =
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self, filterStringBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        self.setFilterStringBasicArrayList(filterStringBasicArrayList)
-        PreLogUtil.put("Filter BasicArrayList: " + str(self.getFilterStringBasicArrayList()), self, self.commonStrings.CONSTRUCTOR)
-    
+proc initBooleanFileVisitor*(this: BooleanFileVisitor, filterStringBasicArrayList: BasicArrayList) =
+        this.initFieldsBooleanFileVisitor()
+        this.setFilterStringBasicArrayList(filterStringBasicArrayList)
+        PreLogUtil.put(jstr("Filter BasicArrayList: ") & jstr(this.getFilterStringBasicArrayList().toString()), this, this.commonStrings.CONSTRUCTOR)
 
-    def visit(self, anyType: object) -> object:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        return self.visit(anyType)
-    
+proc newBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): BooleanFileVisitor =
+    result = BooleanFileVisitor()
+    initBooleanFileVisitor(result, filterStringBasicArrayList)
 
-    # Java overloaded method: Python keeps the last definition
-    def visit(self, file: AbFile) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        list_: BasicArrayList = self.getFilterStringBasicArrayList()
-        size: int = list_.size()
-        nextFileFilterString: str = None
-        for index in range(0, size):
-            nextFileFilterString = list_.get(index)
-            if self.visit(file, nextFileFilterString):
-                return True
-        return False
-    
+method visit*(this: BooleanFileVisitor, anyType: JObject): JObject {.discardable.} =
+        return JObject(JObject(this.visit(AbFile(JObject(anyType)))))
 
-    def getFilterStringBasicArrayList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.filterStringBasicArrayList
-    
+method visit*(this: BooleanFileVisitor, file: AbFile): bool {.discardable.} =
+        let list: BasicArrayList = this.getFilterStringBasicArrayList()
+        let size: int32 = list.size()
+        var nextFileFilterString: string = ""
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                nextFileFilterString = jstr(list.get(index))
+                if this.visit(file, nextFileFilterString).booleanValue():
+                    return true
+        return false
 
-    def setFilterStringBasicArrayList(self, filterStringBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.filterStringBasicArrayList = filterStringBasicArrayList
-    
+method getFilterStringBasicArrayList*(this: BooleanFileVisitor): BasicArrayList {.base, discardable.} =
+        return this.filterStringBasicArrayList
 
-    # Java overloaded method: Python keeps the last definition
-    def visit(self, file: AbFile, fileNameString: str) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        return False
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method setFilterStringBasicArrayList*(this: BooleanFileVisitor, filterStringBasicArrayList: BasicArrayList) {.base.} =
+        this.filterStringBasicArrayList = filterStringBasicArrayList
 
+method visit*(this: BooleanFileVisitor, file: AbFile, fileNameString: string): bool {.base, discardable.} =
+        return false
 

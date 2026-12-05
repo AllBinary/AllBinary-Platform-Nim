@@ -1,38 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init.db
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DbInitInfo as DbInitInfoModule
+export DbInitInfoModule
 
-from org.allbinary.business.init.db.DbInitInfo import DbInitInfo
+type
+    StaticPagesDbInitInfo* = ref object of DbInitInfo
+
+proc newStaticPagesDbInitInfo*(): StaticPagesDbInitInfo
+proc newStaticPagesDbInitInfo*(read: bool): StaticPagesDbInitInfo
+proc initStaticPagesDbInitInfo*(this: StaticPagesDbInitInfo)
+proc initStaticPagesDbInitInfo*(this: StaticPagesDbInitInfo, read: bool)
+
+var StaticPagesDbInitInfo_INITFILEValue: string
+var StaticPagesDbInitInfo_INITFILESet = false
+proc INITFILE*(t: typedesc[StaticPagesDbInitInfo]): string =
+    if not StaticPagesDbInitInfo_INITFILESet:
+        StaticPagesDbInitInfo_INITFILESet = true
+        StaticPagesDbInitInfo_INITFILEValue = "staticpagesbinitdata.dat"
+    StaticPagesDbInitInfo_INITFILEValue
 
 
-class StaticPagesDbInitInfo(DbInitInfo):
-    INITFILE: str = "staticpagesbinitdata.dat"
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initStaticPagesDbInitInfo*(this: StaticPagesDbInitInfo) =
+        initDbInitInfo(this, StaticPagesDbInitInfo.INITFILE, true)
 
-    def _constructor0(self) -> None:
-        super().__init__(StaticPagesDbInitInfo.INITFILE, True)
-    
+proc newStaticPagesDbInitInfo*(): StaticPagesDbInitInfo =
+    result = StaticPagesDbInitInfo()
+    initStaticPagesDbInitInfo(result)
 
-    def _constructor1(self, read: bool) -> None:
-        super().__init__(StaticPagesDbInitInfo.INITFILE, read)
+proc initStaticPagesDbInitInfo*(this: StaticPagesDbInitInfo, read: bool) =
+        initDbInitInfo(this, StaticPagesDbInitInfo.INITFILE, read)
 
+proc newStaticPagesDbInitInfo*(read: bool): StaticPagesDbInitInfo =
+    result = StaticPagesDbInitInfo()
+    initStaticPagesDbInitInfo(result, read)
+
+when declared(newStaticPagesDbInitInfoHook0):
+    newStaticPagesDbInitInfoHook0 = proc (): DbInitInfo = newStaticPagesDbInitInfo()
+
+when declared(newStaticPagesDbInitInfoHook1):
+    newStaticPagesDbInitInfoHook1 = proc (read: bool): DbInitInfo = newStaticPagesDbInitInfo(read)
 

@@ -120,3 +120,9 @@ method noRotation*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: Path
 method notOnPath*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSLayerLogHelper() {.used.} =
+        discard RTSLayerLogHelper.getInstance()
+        discard RTSLayerLogHelper.instance
+
+

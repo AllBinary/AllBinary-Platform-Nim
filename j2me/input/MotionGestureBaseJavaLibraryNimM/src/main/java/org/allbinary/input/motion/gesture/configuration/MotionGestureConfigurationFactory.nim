@@ -27,6 +27,7 @@ proc newMotionGestureConfigurationFactory*(): MotionGestureConfigurationFactory
 proc initMotionGestureConfigurationFactory*(this: MotionGestureConfigurationFactory)
 proc getInstance*(t: typedesc[MotionGestureConfigurationFactory]): MotionGestureConfiguration {.discardable.}
 
+
 var MotionGestureConfigurationFactory_configValue: MotionGestureConfiguration
 var MotionGestureConfigurationFactory_configSet = false
 proc config*(t: typedesc[MotionGestureConfigurationFactory]): MotionGestureConfiguration =
@@ -38,6 +39,7 @@ proc `config=`*(t: typedesc[MotionGestureConfigurationFactory], value: MotionGes
     MotionGestureConfigurationFactory_configSet = true
     MotionGestureConfigurationFactory_configValue = value
 
+
 proc initMotionGestureConfigurationFactory*(this: MotionGestureConfigurationFactory) =
         discard
         discard
@@ -48,4 +50,10 @@ proc newMotionGestureConfigurationFactory*(): MotionGestureConfigurationFactory 
 
 proc getInstance*(t: typedesc[MotionGestureConfigurationFactory]): MotionGestureConfiguration {.discardable.} =
         return MotionGestureConfigurationFactory.config
+
+when defined(jStaticCheck):
+    proc jStaticCheckMotionGestureConfigurationFactory() {.used.} =
+        discard MotionGestureConfigurationFactory.getInstance()
+        discard MotionGestureConfigurationFactory.config
+
 

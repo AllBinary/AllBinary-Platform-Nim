@@ -35,6 +35,7 @@ proc newSensorFeatureFactory*(): SensorFeatureFactory
 proc initSensorFeatureFactory*(this: SensorFeatureFactory)
 proc getInstance*(t: typedesc[SensorFeatureFactory]): SensorFeatureFactory {.discardable.}
 
+
 var SensorFeatureFactory_instanceValue: SensorFeatureFactory
 var SensorFeatureFactory_instanceSet = false
 proc instance*(t: typedesc[SensorFeatureFactory]): SensorFeatureFactory =
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[SensorFeatureFactory]): SensorFeatureFactory =
         SensorFeatureFactory_instanceSet = true
         SensorFeatureFactory_instanceValue = newSensorFeatureFactory()
     SensorFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSensorFeatureFactory(this: SensorFeatureFactory) =
@@ -65,4 +67,10 @@ proc initSensorFeatureFactory*(this: SensorFeatureFactory) =
 proc newSensorFeatureFactory*(): SensorFeatureFactory =
     result = SensorFeatureFactory()
     initSensorFeatureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSensorFeatureFactory() {.used.} =
+        discard SensorFeatureFactory.getInstance()
+        discard SensorFeatureFactory.instance
+
 

@@ -32,6 +32,7 @@ proc newPaintableLayerComposite*(paintableArray: JArray[Layer]): PaintableLayerC
 proc initPaintableLayerComposite*(this: PaintableLayerComposite, paintableArray: JArray[Layer])
 method paint*(this: PaintableLayerComposite, graphics: Graphics)
 method paintThreed*(this: PaintableLayerComposite, graphics: Graphics)
+
 import org/allbinary/graphics/paint/PaintableInterface as PaintableInterfaceModule
 export PaintableInterfaceModule
 

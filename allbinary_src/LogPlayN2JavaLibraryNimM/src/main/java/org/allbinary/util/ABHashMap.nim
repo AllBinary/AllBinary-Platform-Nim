@@ -1,89 +1,99 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Map as MapModule
+export MapModule
+import java/util/Set as SetModule
+export SetModule
 
-from java.util.HashMap import HashMap
+type
+    ABHashMap* = ref object of HashMap
+
+proc newABHashMap*(): ABHashMap
+method size*(this: ABHashMap): int32 {.discardable.}
+method isEmpty*(this: ABHashMap): bool {.discardable.}
+method get*(this: ABHashMap, key: JObject): JObject {.discardable.}
+method containsKey*(this: ABHashMap, key: JObject): bool {.discardable.}
+method put*(this: ABHashMap, key: JObject, value: JObject): JObject {.discardable.}
+method putAll*(this: ABHashMap, map: Map)
+method remove*(this: ABHashMap, key: JObject): JObject {.discardable.}
+method clear*(this: ABHashMap)
+method containsValue*(this: ABHashMap, value: JObject): bool {.discardable.}
+method keySet*(this: ABHashMap): Set {.discardable.}
+method entrySet*(this: ABHashMap): Set {.discardable.}
+method getOrDefault*(this: ABHashMap, key: JObject, defaultValue: JObject): JObject {.discardable.}
+method putIfAbsent*(this: ABHashMap, key: JObject, value: JObject): JObject {.discardable.}
+method clone*(this: ABHashMap): JObject {.discardable.}
 
 
-class ABHashMap(HashMap):
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initABHashMap*(this: ABHashMap) =
+    when declared(initHashMap): initHashMap(this)
 
-    def size(self) -> int:
-        return super().size()
-    
+proc newABHashMap*(): ABHashMap =
+    result = ABHashMap()
+    initABHashMap(result)
 
-    def isEmpty(self) -> bool:
-        return super().isEmpty()
-    
+method size*(this: ABHashMap): int32 {.discardable.} =
+        return procCall HashMap(this).size()
 
-    def get(self, key: object) -> V:
-        return super().get(key)
-    
+method isEmpty*(this: ABHashMap): bool {.discardable.} =
+        return procCall HashMap(this).isEmpty()
 
-    def containsKey(self, key: object) -> bool:
-        return super().containsKey(key)
-    
+method get*(this: ABHashMap, key: JObject): JObject {.discardable.} =
+        return procCall HashMap(this).get(key)
 
-    def put(self, key: K, value: V) -> V:
-        return super().put(key, value)
-    
+method containsKey*(this: ABHashMap, key: JObject): bool {.discardable.} =
+        return procCall HashMap(this).containsKey(key)
 
-    def putAll(self, map: Map[object, object]) -> None:
-        from java.util.Map import Map
-        super().putAll(map)
-    
+method put*(this: ABHashMap, key: JObject, value: JObject): JObject {.discardable.} =
+        return procCall HashMap(this).put(key, value)
 
-    def remove(self, key: object) -> V:
-        return super().remove(key)
-    
+method putAll*(this: ABHashMap, map: Map) =
+        jSuperStatement(procCall HashMap(this).putAll(map))
 
-    def clear(self) -> None:
-        super().clear()
-    
+method remove*(this: ABHashMap, key: JObject): JObject {.discardable.} =
+        return procCall HashMap(this).remove(key)
 
-    def containsValue(self, value: object) -> bool:
-        return super().containsValue(value)
-    
+method clear*(this: ABHashMap) =
+        jSuperStatement(procCall HashMap(this).clear())
 
-    def keySet(self) -> Set[K]:
-        from java.util.Set import Set
-        return super().keySet()
-    
+method containsValue*(this: ABHashMap, value: JObject): bool {.discardable.} =
+        return procCall HashMap(this).containsValue(value)
 
-    def entrySet(self) -> Set[Entry[K, V]]:
-        from java.util.Map import Map
-        from java.util.Set import Set
-        return super().entrySet()
-    
+method keySet*(this: ABHashMap): Set {.discardable.} =
+        return procCall HashMap(this).keySet()
 
-    def getOrDefault(self, key: object, defaultValue: V) -> V:
-        return super().getOrDefault(key, defaultValue)
-    
+method entrySet*(this: ABHashMap): Set {.discardable.} =
+        return procCall HashMap(this).entrySet()
 
-    def putIfAbsent(self, key: K, value: V) -> V:
-        return super().putIfAbsent(key, value)
-    
+method getOrDefault*(this: ABHashMap, key: JObject, defaultValue: JObject): JObject {.discardable.} =
+        return procCall HashMap(this).getOrDefault(key, defaultValue)
 
-    def clone(self) -> object:
-        return super().clone()
-# from java.util.Map import Map
-# from java.util.Set import Set
-# from jsinterop.annotations.JsType import JsType
+method putIfAbsent*(this: ABHashMap, key: JObject, value: JObject): JObject {.discardable.} =
+        return procCall HashMap(this).putIfAbsent(key, value)
 
+method clone*(this: ABHashMap): JObject {.discardable.} =
+        return procCall HashMap(this).clone()
+
+when declared(newABHashMapHook0):
+    newABHashMapHook0 = proc (): HashMap = newABHashMap()
 

@@ -1,96 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.search
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/control/search/SearchParams as SearchParamsModule
+export SearchParamsModule
+
+type
+    TableSearchRequest* = ref object of JObject
+        xslFile*: string
+        pageName*: string
+        contentType*: string
+        keywords*: string
+        searchParams*: SearchParams
+
+proc newTableSearchRequest*(keywords: string, searchParams: SearchParams, xslFile: string, contentType: string): TableSearchRequest
+proc initTableSearchRequest*(this: TableSearchRequest, keywords: string, searchParams: SearchParams, xslFile: string, contentType: string)
+method setKeywords*(this: TableSearchRequest, value: string) {.base.}
+method setParams*(this: TableSearchRequest, searchParams: SearchParams) {.base.}
+method setXslFile*(this: TableSearchRequest, value: string) {.base.}
+method setFileBaseName*(this: TableSearchRequest, value: string) {.base.}
+method setContentType*(this: TableSearchRequest, value: string) {.base.}
+method getKeywords*(this: TableSearchRequest): string {.base, discardable.}
+method getParams*(this: TableSearchRequest): SearchParams {.base, discardable.}
+method getXslFile*(this: TableSearchRequest): string {.base, discardable.}
+method getFileBaseName*(this: TableSearchRequest): string {.base, discardable.}
+method getContentType*(this: TableSearchRequest): string {.base, discardable.}
+method getFileBaseNameNode*(this: TableSearchRequest, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
 
 
-
-class TableSearchRequest:
-
-    def _init_fields(self) -> None:
-        self.xslFile: str = None
-        self.pageName: str = None
-        self.contentType: str = None
-        self.keywords: str = None
-        self.searchParams: SearchParams = None
+# Java field initializers run after the base initializer
+proc initFieldsTableSearchRequest(this: TableSearchRequest) =
     
-
-    def __init__(self, keywords: str, searchParams: SearchParams, xslFile: str, contentType: str) -> None:
-        self._init_fields()
-        self.keywords = keywords
-        self.searchParams = searchParams
-        self.xslFile = xslFile
-        self.pageName = self.pageName
-        self.contentType = contentType
     
-
-    def setKeywords(self, value: str) -> None:
-        self.keywords = value
     
-
-    def setParams(self, searchParams: SearchParams) -> None:
-        self.searchParams = searchParams
     
-
-    def setXslFile(self, value: str) -> None:
-        self.xslFile = value
     
+    discard
 
-    def setFileBaseName(self, value: str) -> None:
-        self.pageName = value
-    
+proc initTableSearchRequest*(this: TableSearchRequest, keywords: string, searchParams: SearchParams, xslFile: string, contentType: string) =
+        this.initFieldsTableSearchRequest()
+        this.keywords = keywords
+        this.searchParams = searchParams
+        this.xslFile = xslFile
+        this.pageName = this.pageName
+        this.contentType = contentType
 
-    def setContentType(self, value: str) -> None:
-        self.contentType = value
-    
+proc newTableSearchRequest*(keywords: string, searchParams: SearchParams, xslFile: string, contentType: string): TableSearchRequest =
+    result = TableSearchRequest()
+    initTableSearchRequest(result, keywords, searchParams, xslFile, contentType)
 
-    def getKeywords(self) -> str:
-        return self.keywords
-    
+method setKeywords*(this: TableSearchRequest, value: string) {.base.} =
+        this.keywords = value
 
-    def getParams(self) -> SearchParams:
-        return self.searchParams
-    
+method setParams*(this: TableSearchRequest, searchParams: SearchParams) {.base.} =
+        this.searchParams = searchParams
 
-    # throws Exception
-    def getXslFile(self) -> str:
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        path: str = str(self.URLGLOBALS.getMainPath() + self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + self.xslFile
+method setXslFile*(this: TableSearchRequest, value: string) {.base.} =
+        this.xslFile = value
+
+method setFileBaseName*(this: TableSearchRequest, value: string) {.base.} =
+        this.pageName = value
+
+method setContentType*(this: TableSearchRequest, value: string) {.base.} =
+        this.contentType = value
+
+method getKeywords*(this: TableSearchRequest): string {.base, discardable.} =
+        return this.keywords
+
+method getParams*(this: TableSearchRequest): SearchParams {.base, discardable.} =
+        return this.searchParams
+
+method getXslFile*(this: TableSearchRequest): string {.base, discardable.} =
+        var path: string = jstr(jstr(URLGLOBALS.getMainPath()) & jstr(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)) & jstr(this.xslFile)
         return path
-    
 
-    def getFileBaseName(self) -> str:
-        return self.pageName
-    
+method getFileBaseName*(this: TableSearchRequest): string {.base, discardable.} =
+        return this.pageName
 
-    def getContentType(self) -> str:
-        return self.contentType
-    
+method getContentType*(this: TableSearchRequest): string {.base, discardable.} =
+        return this.contentType
 
-    # throws Exception
-    def getFileBaseNameNode(self, document: Document) -> Node:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self.getFileBaseName())
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method getFileBaseNameNode*(this: TableSearchRequest, document: Document): Node {.base, discardable.} =
+        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, this.getFileBaseName())
 

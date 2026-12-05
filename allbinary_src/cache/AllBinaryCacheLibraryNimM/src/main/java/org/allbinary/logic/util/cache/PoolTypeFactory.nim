@@ -12,6 +12,7 @@ type
 
 proc newPoolTypeFactory*(): PoolTypeFactory
 proc getInstance*(t: typedesc[PoolTypeFactory]): PoolTypeFactory {.discardable.}
+
 import org/allbinary/logic/util/cache/CacheTypeFactory as CacheTypeFactoryModule
 export CacheTypeFactoryModule
 
@@ -22,6 +23,7 @@ proc instance*(t: typedesc[PoolTypeFactory]): PoolTypeFactory =
         PoolTypeFactory_instanceSet = true
         PoolTypeFactory_instanceValue = newPoolTypeFactory()
     PoolTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPoolTypeFactory(this: PoolTypeFactory) =
@@ -37,4 +39,10 @@ proc newPoolTypeFactory*(): PoolTypeFactory =
 
 proc getInstance*(t: typedesc[PoolTypeFactory]): PoolTypeFactory {.discardable.} =
         return PoolTypeFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckPoolTypeFactory() {.used.} =
+        discard PoolTypeFactory.getInstance()
+        discard PoolTypeFactory.instance
+
 

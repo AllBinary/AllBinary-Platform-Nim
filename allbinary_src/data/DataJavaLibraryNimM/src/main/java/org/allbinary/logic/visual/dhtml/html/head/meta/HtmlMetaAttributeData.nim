@@ -1,51 +1,56 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.head.meta
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    HtmlMetaAttributeData* = ref object of JObject
+        id*: int32
+        name*: string
+
+proc newHtmlMetaAttributeData*(id: int32, value: string): HtmlMetaAttributeData
+proc initHtmlMetaAttributeData*(this: HtmlMetaAttributeData, id: int32, value: string)
+method equals*(this: HtmlMetaAttributeData, htmlMetaAttributeData: HtmlMetaAttributeData): bool {.discardable.}
+method toString*(this: HtmlMetaAttributeData): string {.discardable.}
 
 
 
-class HtmlMetaAttributeData:
-
-    def _init_fields(self) -> None:
-        self.id: int = None
-        self.name: str = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlMetaAttributeData(this: HtmlMetaAttributeData) =
     
-
-    def __init__(self, id: int, value: str) -> None:
-        self._init_fields()
-        self.name = value
-        self.id = id
     
+    discard
 
-    def equals(self, htmlMetaAttributeData: HtmlMetaAttributeData) -> bool:
-        if htmlMetaAttributeData.id == self.id:
-            return True
+proc initHtmlMetaAttributeData*(this: HtmlMetaAttributeData, id: int32, value: string) =
+        this.initFieldsHtmlMetaAttributeData()
+        this.name = value
+        this.id = id
+
+proc newHtmlMetaAttributeData*(id: int32, value: string): HtmlMetaAttributeData =
+    result = HtmlMetaAttributeData()
+    initHtmlMetaAttributeData(result, id, value)
+
+method equals*(this: HtmlMetaAttributeData, htmlMetaAttributeData: HtmlMetaAttributeData): bool {.discardable.} =
+        if htmlMetaAttributeData.id == this.id:
+            return true
         else:
-            return False
+            return false
 
-    def __eq__(self, other: object) -> bool:
-        return self.equals(other)
-
-    __hash__ = object.__hash__
-    
-
-    def toString(self) -> str:
-        return self.name
-
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: HtmlMetaAttributeData): string {.discardable.} =
+        return this.name
 

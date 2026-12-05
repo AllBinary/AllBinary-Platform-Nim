@@ -30,6 +30,7 @@ proc newSelectSound*(): SelectSound
 proc initSelectSound*(this: SelectSound)
 proc getInstance*(t: typedesc[SelectSound]): Sound {.discardable.}
 
+
 var SelectSound_soundInterfaceValue: Sound
 var SelectSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[SelectSound]): Sound =
@@ -41,6 +42,7 @@ proc `soundInterface=`*(t: typedesc[SelectSound], value: Sound) =
     SelectSound_soundInterfaceSet = true
     SelectSound_soundInterfaceValue = value
 
+
 proc initSelectSound*(this: SelectSound) =
         initCompositeSound(this, "resource:/wav/select.wav")
 
@@ -50,6 +52,12 @@ proc newSelectSound*(): SelectSound =
 
 proc getInstance*(t: typedesc[SelectSound]): Sound {.discardable.} =
         return SelectSound.soundInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckSelectSound() {.used.} =
+        discard SelectSound.getInstance()
+        discard SelectSound.soundInterface
+
 
 when declared(newSelectSoundHook0):
     newSelectSoundHook0 = proc (): CompositeSound = newSelectSound()

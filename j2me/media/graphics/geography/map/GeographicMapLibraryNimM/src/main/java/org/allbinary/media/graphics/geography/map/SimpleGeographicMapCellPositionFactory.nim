@@ -50,3 +50,8 @@ proc newSimpleGeographicMapCellPositionFactory*(): SimpleGeographicMapCellPositi
 method getInstance*(this: SimpleGeographicMapCellPositionFactory, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.} =
         return newGeographicMapCellPosition(i_column, i_row, columns, rows, width, height)
 
+when defined(jStaticCheck):
+    proc jStaticCheckSimpleGeographicMapCellPositionFactory() {.used.} =
+        discard SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+
+

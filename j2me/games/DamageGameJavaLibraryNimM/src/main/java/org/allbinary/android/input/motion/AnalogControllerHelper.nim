@@ -37,6 +37,7 @@ method right*(this: AnalogControllerHelper, collidableDestroyableDamageableLayer
 method left*(this: AnalogControllerHelper, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer, xAnalogValue: int32) {.base.}
 method up*(this: AnalogControllerHelper, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer, xAnalogValue: int32) {.base.}
 method down*(this: AnalogControllerHelper, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer, xAnalogValue: int32) {.base.}
+
 import org/allbinary/android/input/motion/AnalogControllerConfigurationFactory as AnalogControllerConfigurationFactoryModule
 export AnalogControllerConfigurationFactoryModule
 

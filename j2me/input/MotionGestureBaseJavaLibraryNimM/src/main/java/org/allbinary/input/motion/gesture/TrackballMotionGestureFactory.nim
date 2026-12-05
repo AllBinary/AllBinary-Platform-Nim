@@ -30,6 +30,7 @@ type
 proc newTrackballMotionGestureFactory*(): TrackballMotionGestureFactory
 proc initTrackballMotionGestureFactory*(this: TrackballMotionGestureFactory)
 proc getInstance*(t: typedesc[TrackballMotionGestureFactory]): TrackballMotionGestureFactory {.discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[TrackballMotionGestureFactory]): JObject =
 proc `instance=`*(t: typedesc[TrackballMotionGestureFactory], value: JObject) =
     TrackballMotionGestureFactory_instanceSet = true
     TrackballMotionGestureFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTrackballMotionGestureFactory(this: TrackballMotionGestureFactory) =
@@ -70,4 +72,10 @@ proc initTrackballMotionGestureFactory*(this: TrackballMotionGestureFactory) =
 proc newTrackballMotionGestureFactory*(): TrackballMotionGestureFactory =
     result = TrackballMotionGestureFactory()
     initTrackballMotionGestureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTrackballMotionGestureFactory() {.used.} =
+        discard TrackballMotionGestureFactory.getInstance()
+        discard TrackballMotionGestureFactory.instance
+
 

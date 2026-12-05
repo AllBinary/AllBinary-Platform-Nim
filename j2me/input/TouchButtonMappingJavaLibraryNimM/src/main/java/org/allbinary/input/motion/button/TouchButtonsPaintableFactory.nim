@@ -27,6 +27,7 @@ type
 
 proc newTouchButtonsPaintableFactory*(): TouchButtonsPaintableFactory
 proc getInstance*(t: typedesc[TouchButtonsPaintableFactory], basicColor: BasicColor): Paintable {.discardable.}
+
 import org/allbinary/input/motion/button/TouchButtonsPaintable as TouchButtonsPaintableModule
 export TouchButtonsPaintableModule
 
@@ -40,4 +41,9 @@ proc newTouchButtonsPaintableFactory*(): TouchButtonsPaintableFactory =
 
 proc getInstance*(t: typedesc[TouchButtonsPaintableFactory], basicColor: BasicColor): Paintable {.discardable.} =
         return newTouchButtonsPaintable(basicColor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonsPaintableFactory() {.used.} =
+        discard TouchButtonsPaintableFactory.getInstance(default(BasicColor))
+
 

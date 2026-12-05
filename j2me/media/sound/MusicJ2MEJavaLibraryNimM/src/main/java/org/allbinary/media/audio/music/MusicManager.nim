@@ -1,205 +1,204 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio.music
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import javax/microedition/media/PlayerListener as PlayerListenerModule
+export PlayerListenerModule
+import org/allbinary/media/audio/PlayerStateUtil as PlayerStateUtilModule
+export PlayerStateUtilModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/time/GameTickTimeDelayHelper as GameTickTimeDelayHelperModule
+export GameTickTimeDelayHelperModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
+export BasicArrayListUtilModule
+import org/allbinary/media/audio/music/MusicManagerPlayerListener as MusicManagerPlayerListenerModule
+export MusicManagerPlayerListenerModule
 
-import time
-import threading
-from javax.microedition.media.PlayerListener import PlayerListener
+type
+    MusicManager* = ref object of JObject
+        commonStrings*: CommonStrings
+        commonSeps*: CommonSeps
+        basicArrayListUtil*: BasicArrayListUtil
+        gameTickTimeDelayHelper*: GameTickTimeDelayHelper
+        playerStateUtil*: PlayerStateUtil
+        timeDelayHelper*: TimeDelayHelper
+        playerListener*: PlayerListener
+        PLAY*: string
+        SONG*: string
+        NEXT_SONG*: string
+        STOPPING*: string
+        ENDING*: string
+        WAITING_FOR_MEDIA_TO_END*: string
+        ALREADY_PLAYING*: string
+        ALREADY_ENDED*: string
+        songList*: BasicArrayList
+        currentSongSound*: Sound
+        nextSongSound*: Sound
+        reset*: bool
+        noDuration*: bool
+        stopped*: bool
+
+proc newMusicManager*(musicServiceClass: string, songList: BasicArrayList): MusicManager
+proc initMusicManager*(this: MusicManager, musicServiceClass: string, songList: BasicArrayList)
+method startNewSong*(this: MusicManager) {.base.}
+method nextSong*(this: MusicManager, nextSongSound: Sound, leftVolume: int32, rightVolume: int32) {.base.}
+method reset*(this: MusicManager) {.base.}
+method process*(this: MusicManager) {.base.}
+method waitForStateChange*(this: MusicManager, endingCurrentSongSound: Sound, startingCurrentSongSound: Sound) {.base.}
+method stop*(this: MusicManager) {.base.}
+
+import javax/microedition/media/Player as PlayerModule
+export PlayerModule
+import org/allbinary/AvianUtil as AvianUtilModule
+export AvianUtilModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/media/audio/NoSound as NoSoundModule
+export NoSoundModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule
+export GameTickTimeDelayHelperFactoryModule
 
 
-class MusicManager:
-    #Handle Media ending for Avian
-    class MusicManagerPlayerListener(PlayerListener):
-
-        def _init_fields(self) -> None:
-            self.musicManager: MusicManager = None
-        
-
-        def __init__(self, musicManager: MusicManager) -> None:
-            self._init_fields()
-            self.musicManager = musicManager
-        
-
-        def playerUpdate(self, player: Player, event: str, eventData: object) -> None:
-            from javax.microedition.media.Player import Player
-            from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-            PreLogUtil.put(event, self, self.musicManager.commonStrings.PROCESS)
-            if event == PlayerListener.END_OF_MEDIA or event == PlayerListener.STOPPED or event == PlayerListener.CLOSED:
-                self.musicManager.reset()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.media.audio.NoSound import NoSound
-        from org.allbinary.media.audio.PlayerStateUtil import PlayerStateUtil
-        from org.allbinary.media.audio.Sound import Sound
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.time.GameTickTimeDelayHelper import GameTickTimeDelayHelper
-        from org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
-        self.gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
-        self.playerStateUtil: PlayerStateUtil = PlayerStateUtil.getInstance()
-        self.timeDelayHelper: TimeDelayHelper = TimeDelayHelper(0)
-        self.playerListener: PlayerListener = MusicManagerPlayerListener(self)
-        self.PLAY: str = "Play "
-        self.SONG: str = " for: "
-        self.NEXT_SONG: str = str(CommonLabels.getInstance().NEXT) + " Song: "
-        self.STOPPING: str = "Stopping Current Song: "
-        self.ENDING: str = "Ending Current Song: "
-        self.WAITING_FOR_MEDIA_TO_END: str = "Waiting for media to end"
-        self.ALREADY_PLAYING: str = "Already Playing: "
-        self.ALREADY_ENDED: str = "Last Song already ended: "
-        self.songList: BasicArrayList = None
-        self.currentSongSound: Sound = NoSound.getInstance()
-        self.nextSongSound: Sound = NoSound.getInstance()
-        self.reset: bool = False
-        self.noDuration: bool = False
-        self.stopped: bool = True
+# Java field initializers run after the base initializer
+proc initFieldsMusicManager(this: MusicManager) =
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance()
+    this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
+    this.playerStateUtil = PlayerStateUtil.getInstance()
+    this.timeDelayHelper = newTimeDelayHelper(0)
+    this.playerListener = newMusicManagerPlayerListener(this, this)
+    this.PLAY = "Play "
+    this.SONG = " for: "
+    this.NEXT_SONG = jstr(CommonLabels.getInstance().NEXT) & jstr(" Song: ")
+    this.STOPPING = "Stopping Current Song: "
+    this.ENDING = "Ending Current Song: "
+    this.WAITING_FOR_MEDIA_TO_END = "Waiting for media to end"
+    this.ALREADY_PLAYING = "Already Playing: "
+    this.ALREADY_ENDED = "Last Song already ended: "
     
+    this.currentSongSound = NoSound.getInstance()
+    this.nextSongSound = NoSound.getInstance()
+    this.reset = false
+    this.noDuration = false
+    this.stopped = true
+    discard
 
-    def __init__(self, musicServiceClass: type, songList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        self.songList = songList
-    
+proc initMusicManager*(this: MusicManager, musicServiceClass: string, songList: BasicArrayList) =
+        this.initFieldsMusicManager()
+        this.songList = songList
 
-    def startNewSong(self) -> None:
-        from org.allbinary.media.audio.NoSound import NoSound
-        from org.allbinary.media.audio.Sound import Sound
-        if self.nextSongSound == NoSound.getInstance():
-            randomSongSound: Sound = self.basicArrayListUtil.getRandom(self.songList)
-            self.nextSong(randomSongSound, 0, 0)
-        self.process()
-    
+proc newMusicManager*(musicServiceClass: string, songList: BasicArrayList): MusicManager =
+    result = MusicManager()
+    initMusicManager(result, musicServiceClass, songList)
 
-    def nextSong(self, nextSongSound: Sound, leftVolume: int, rightVolume: int) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.audio.Sound import Sound
-        PreLogUtil.put(str(StringMaker().append(self.NEXT_SONG).append(nextSongSound.getResource())), self, self.commonStrings.PROCESS)
-        self.nextSongSound = nextSongSound
-        self.reset()
-        self.stopped = False
-    
+method startNewSong*(this: MusicManager) {.base.} =
+        if (jSame(this.nextSongSound, NoSound.getInstance())):
+            let randomSongSound: Sound = Sound(JObject(this.basicArrayListUtil.getRandom(this.songList)))
+            this.nextSong(randomSongSound, 0, 0)
+        this.process()
 
-    def reset(self) -> None:
-        self.reset = True
-    
+method nextSong*(this: MusicManager, nextSongSound: Sound, leftVolume: int32, rightVolume: int32) {.base.} =
+        PreLogUtil.put(newStringMaker().append(this.NEXT_SONG).append(nextSongSound.getResource()).toString(), this, this.commonStrings.PROCESS)
+        this.nextSongSound = nextSongSound
+        this.reset()
+        this.stopped = false
 
-    def process(self) -> None:
-        from javax.microedition.media.Player import Player
-        from org.allbinary.AvianUtil import AvianUtil
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.audio.NoSound import NoSound
-        from org.allbinary.media.audio.Sound import Sound
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+method reset*(this: MusicManager) {.base.} =
+        this.reset = true
+
+method process*(this: MusicManager) {.base.} =
         try:
-            if self.stopped:
+            if this.stopped:
                 return
-            if self.songList.size() == 0:
+            if this.songList.size() == 0:
                 return
-            if (self.timeDelayHelper.isTime(self.gameTickTimeDelayHelper.startTime) and not self.noDuration) or self.reset:
-                self.reset = False
-                self.noDuration = False
-                endingCurrentSongSound: Sound = self.currentSongSound
-                nextSongSound: Sound = self.nextSongSound
-                self.nextSongSound = NoSound.getInstance()
-                if nextSongSound == NoSound.getInstance():
-                    self.currentSongSound = BasicArrayListUtil.getInstance().getRandom(self.songList)
+            if (this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime) and (not this.noDuration)) or this.reset:
+                this.reset = false
+                this.noDuration = false
+                let endingCurrentSongSound: Sound = this.currentSongSound
+                let nextSongSound: Sound = this.nextSongSound
+                this.nextSongSound = NoSound.getInstance()
+                if (jSame(nextSongSound, NoSound.getInstance())):
+                    this.currentSongSound = Sound(JObject(BasicArrayListUtil.getInstance().getRandom(this.songList)))
+                    discard
                 else:
-                    self.currentSongSound = nextSongSound
-                startingCurrentSongSound: Sound = self.currentSongSound
-                duration: int = int(self.currentSongSound.getDuration())
-                self.timeDelayHelper.delay = duration
-                if duration <= 0:
-                    NO_DURATION_FOR: str = "No Duration for: "
-                    PreLogUtil.put(str(StringMaker().append(NO_DURATION_FOR).append(self.currentSongSound.getResource())), self, self.commonStrings.PROCESS)
-                    self.currentSongSound.getPlayerP().addPlayerListener(self.playerListener)
-                    self.noDuration = True
-                if endingCurrentSongSound != NoSound.getInstance():
+                    this.currentSongSound = nextSongSound
+                let startingCurrentSongSound: Sound = this.currentSongSound
+                let duration: int64 = int64(this.currentSongSound.getDuration())
+                this.timeDelayHelper.delay = jToInt32(duration)
+                if duration <= 0'i64:
+                    let NO_DURATION_FOR: string = "No Duration for: "
+                    PreLogUtil.put(newStringMaker().append(NO_DURATION_FOR).append(this.currentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS)
+                    this.currentSongSound.getPlayerP().addPlayerListener(this.playerListener)
+                    this.noDuration = true
+                if (not jSame(endingCurrentSongSound, NoSound.getInstance())):
                     if endingCurrentSongSound == startingCurrentSongSound and endingCurrentSongSound.getPlayerP().getState() == Player.STARTED:
-                        PreLogUtil.put(str(StringMaker().append(self.ALREADY_PLAYING).append(endingCurrentSongSound.getResource())), self, self.commonStrings.PROCESS)
-                        PreLogUtil.put(str(StringMaker().append(self.STOPPING).append(endingCurrentSongSound.getResource()).append(self.SONG).appendlong(duration)), self, self.commonStrings.PROCESS)
+                        PreLogUtil.put(newStringMaker().append(this.ALREADY_PLAYING).append(endingCurrentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS)
+                        PreLogUtil.put(newStringMaker().append(this.STOPPING).append(endingCurrentSongSound.getResource()).append(this.SONG).appendlong(duration).toString(), this, this.commonStrings.PROCESS)
                         endingCurrentSongSound.getPlayerP().stop()
-                        self.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound)
+                        this.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound)
+                        discard
                     else:
                         if endingCurrentSongSound.getPlayerP().getState() == Player.STARTED:
-                            PreLogUtil.put(str(StringMaker().append(self.STOPPING).append(endingCurrentSongSound.getResource()).append(self.SONG).appendlong(duration)), self, self.commonStrings.PROCESS)
+                            PreLogUtil.put(newStringMaker().append(this.STOPPING).append(endingCurrentSongSound.getResource()).append(this.SONG).appendlong(duration).toString(), this, this.commonStrings.PROCESS)
                             endingCurrentSongSound.getPlayerP().stop()
-                            self.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound)
+                            this.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound)
+                            discard
                         else:
-                            PreLogUtil.put(str(StringMaker().append(self.ALREADY_ENDED).append(self.PLAY).append(startingCurrentSongSound.getResource())), self, self.commonStrings.PROCESS)
+                            PreLogUtil.put(newStringMaker().append(this.ALREADY_ENDED).append(this.PLAY).append(startingCurrentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS)
                             if AvianUtil.isAvian():
                                 endingCurrentSongSound.getPlayerP().stop()
                                 startingCurrentSongSound.getPlayerP().stop()
                             startingCurrentSongSound.getPlayerP().start()
                 else:
-                    PreLogUtil.put(str(StringMaker().append(self.PLAY).append(self.currentSongSound.getResource()).append(self.SONG).appendlong(duration)), self, self.commonStrings.PROCESS)
-                    self.currentSongSound.getPlayerP().start()
-        except Exception as e:
-            resource: str = StringUtil.getInstance().EMPTY_STRING
-            if self.currentSongSound != NoSound.getInstance():
-                resource = self.currentSongSound.getResource()
-            PreLogUtil.putOE(str(self.commonStrings.EXCEPTION_LABEL) + resource, self, self.commonStrings.PROCESS, e)
-    
+                    PreLogUtil.put(newStringMaker().append(this.PLAY).append(this.currentSongSound.getResource()).append(this.SONG).appendlong(duration).toString(), this, this.commonStrings.PROCESS)
+                    this.currentSongSound.getPlayerP().start()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var resource: string = StringUtil.getInstance().EMPTY_STRING
+            if (not jSame(this.currentSongSound, NoSound.getInstance())):
+                resource = this.currentSongSound.getResource()
+            PreLogUtil.putOE(jstr(this.commonStrings.EXCEPTION_LABEL) & jstr(resource), this, this.commonStrings.PROCESS, e)
 
-    # throws Exception
-    def waitForStateChange(self, endingCurrentSongSound: Sound, startingCurrentSongSound: Sound) -> None:
-        from javax.microedition.media.Player import Player
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.audio.Sound import Sound
+method waitForStateChange*(this: MusicManager, endingCurrentSongSound: Sound, startingCurrentSongSound: Sound) {.base.} =
         while endingCurrentSongSound.getPlayerP().getState() == Player.STARTED:
-            PreLogUtil.put(self.WAITING_FOR_MEDIA_TO_END, self, self.commonStrings.PROCESS)
-            time.sleep((100) / 1000)
-        PreLogUtil.put(str(StringMaker().append(self.playerStateUtil.convert(endingCurrentSongSound.getPlayerP().getState())).append(self.commonSeps.SPACE).append(self.PLAY).append(startingCurrentSongSound.getResource())), self, self.commonStrings.PROCESS)
+            PreLogUtil.put(this.WAITING_FOR_MEDIA_TO_END, this, this.commonStrings.PROCESS)
+            JThread.sleep(100)
+        PreLogUtil.put(newStringMaker().append(this.playerStateUtil.convert(endingCurrentSongSound.getPlayerP().getState())).append(this.commonSeps.SPACE).append(this.PLAY).append(startingCurrentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS)
         startingCurrentSongSound.getPlayerP().start()
-    
 
-    # throws Exception
-    def stop(self) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.audio.NoSound import NoSound
-        from org.allbinary.media.audio.Sound import Sound
+method stop*(this: MusicManager) {.base.} =
         try:
-            currentSongSound: Sound = self.currentSongSound
-            if currentSongSound != NoSound.getInstance():
-                self.stopped = True
-                PreLogUtil.put(str(StringMaker().append(self.ENDING).append(currentSongSound.getResource())), self, self.commonStrings.PROCESS)
+            let currentSongSound: Sound = this.currentSongSound
+            if (not jSame(currentSongSound, NoSound.getInstance())):
+                this.stopped = true
+                PreLogUtil.put(newStringMaker().append(this.ENDING).append(currentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS)
                 currentSongSound.getPlayerP().stop()
-            self.timeDelayHelper.setStartTime(0)
-            PreLogUtil.put(str(StringMaker().append(self.commonStrings.END).append(StringUtil.getInstance().toString(currentSongSound))), self, self.commonStrings.END)
-        except Exception as e:
-            resource: str = StringUtil.getInstance().EMPTY_STRING
-            if currentSongSound != NoSound.getInstance():
-                resource = currentSongSound.getResource()
-            PreLogUtil.putOE(str(self.commonStrings.EXCEPTION_LABEL) + resource, self, self.commonStrings.END, e)
-# from org.allbinary.thread.ARunnable import ARunnable
-# from javax.microedition.media.Player import Player
-# from org.allbinary.AvianUtil import AvianUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.audio.NoSound import NoSound
-# from org.allbinary.media.audio.PlayerStateUtil import PlayerStateUtil
-# from org.allbinary.media.audio.Sound import Sound
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.GameTickTimeDelayHelper import GameTickTimeDelayHelper
-# from org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-
+            this.timeDelayHelper.setStartTime(0)
+            PreLogUtil.put(newStringMaker().append(this.commonStrings.END).append(StringUtil.getInstance().toString(currentSongSound)).toString(), this, this.commonStrings.END)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var resource: string = StringUtil.getInstance().EMPTY_STRING
+            if (not jSame(this.currentSongSound, NoSound.getInstance())):
+                resource = this.currentSongSound.getResource()
+            PreLogUtil.putOE(jstr(this.commonStrings.EXCEPTION_LABEL) & jstr(resource), this, this.commonStrings.END, e)
 

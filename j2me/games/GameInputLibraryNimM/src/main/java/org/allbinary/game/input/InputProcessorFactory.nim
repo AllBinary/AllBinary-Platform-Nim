@@ -28,6 +28,7 @@ proc newInputProcessorFactory*(): InputProcessorFactory
 proc getInstance*(t: typedesc[InputProcessorFactory]): InputProcessorFactory {.discardable.}
 method getInputProcessor*(this: InputProcessorFactory): InputProcessor {.base, discardable.}
 
+
 var InputProcessorFactory_instanceValue: InputProcessorFactory
 var InputProcessorFactory_instanceSet = false
 proc instance*(t: typedesc[InputProcessorFactory]): InputProcessorFactory =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[InputProcessorFactory]): InputProcessorFactory =
         InputProcessorFactory_instanceSet = true
         InputProcessorFactory_instanceValue = newInputProcessorFactory()
     InputProcessorFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInputProcessorFactory(this: InputProcessorFactory) =
@@ -53,4 +55,10 @@ proc getInstance*(t: typedesc[InputProcessorFactory]): InputProcessorFactory {.d
 
 method getInputProcessor*(this: InputProcessorFactory): InputProcessor {.base, discardable.} =
         return this.inputProcessor
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputProcessorFactory() {.used.} =
+        discard InputProcessorFactory.getInstance()
+        discard InputProcessorFactory.instance
+
 

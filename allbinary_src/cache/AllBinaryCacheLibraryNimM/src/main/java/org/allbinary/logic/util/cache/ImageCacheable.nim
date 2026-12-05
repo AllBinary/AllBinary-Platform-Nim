@@ -26,6 +26,7 @@ proc newImageCacheable*(name: string, anyType: JObject): ImageCacheable
 proc initImageCacheable*(this: ImageCacheable, name: string, anyType: JObject)
 method getKey*(this: ImageCacheable): JObject {.base, discardable.}
 method toString*(this: ImageCacheable): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

@@ -1,52 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ProfileActionScriptOutputInterface as ProfileActionScriptOutputInterfaceModule
+export ProfileActionScriptOutputInterfaceModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageTypes as ImageTypesModule
+export ImageTypesModule
 
-from org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputInterface import ProfileActionScriptOutputInterface
+type
+    ImageActionScriptOutputInterface* = ref object of ProfileActionScriptOutputInterface
+
+proc newImageActionScriptOutputInterface*(): ImageActionScriptOutputInterface = ImageActionScriptOutputInterface()
 
 
-# Java interface
-class ImageActionScriptOutputInterface(ProfileActionScriptOutputInterface):
-    
 
-    def getImageTypes(self) -> ImageTypes:
-        raise NotImplementedError()
-    
+method getImageTypes*(this: ImageActionScriptOutputInterface): ImageTypes {.discardable.} =
+        raise newJException("AbstractMethodError", "getImageTypes")
 
-    def setImageTypes(self, imageTypes: ImageTypes) -> None:
-        raise NotImplementedError()
-    
+method setImageTypes*(this: ImageActionScriptOutputInterface, imageTypes: ImageTypes) =
+        raise newJException("AbstractMethodError", "setImageTypes")
 
-    def isSaved(self) -> bool:
-        raise NotImplementedError()
-    
+method isSaved*(this: ImageActionScriptOutputInterface): bool {.discardable.} =
+        raise newJException("AbstractMethodError", "isSaved")
 
-    def setSaved(self, saved: bool) -> None:
-        raise NotImplementedError()
-    
+method setSaved*(this: ImageActionScriptOutputInterface, saved: bool) =
+        raise newJException("AbstractMethodError", "setSaved")
 
-    def isDisplay(self) -> bool:
-        raise NotImplementedError()
-    
+method isDisplay*(this: ImageActionScriptOutputInterface): bool {.discardable.} =
+        raise newJException("AbstractMethodError", "isDisplay")
 
-    def setDisplay(self, display: bool) -> None:
-        raise NotImplementedError()
-    
+method setDisplay*(this: ImageActionScriptOutputInterface, display: bool) =
+        raise newJException("AbstractMethodError", "setDisplay")
 
-    def log(self) -> None:
-        raise NotImplementedError()
-
+method log*(this: ImageActionScriptOutputInterface) =
+        raise newJException("AbstractMethodError", "log")
 

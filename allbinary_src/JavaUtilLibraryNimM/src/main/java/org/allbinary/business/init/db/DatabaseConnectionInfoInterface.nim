@@ -1,95 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init.db
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    DatabaseConnectionInfoInterface* = ref object of JObject
+
+proc newDatabaseConnectionInfoInterface*(): DatabaseConnectionInfoInterface = DatabaseConnectionInfoInterface()
 
 
 
-# Java interface
-class DatabaseConnectionInfoInterface:
-    
+method getUrl*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUrl")
 
-    def getUrl(self) -> str:
-        raise NotImplementedError()
-    
+method getJdbcDriver*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getJdbcDriver")
 
-    def getJdbcDriver(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getUserName*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserName")
 
-    def getUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getPassword*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPassword")
 
-    def getPassword(self) -> str:
-        raise NotImplementedError()
-    
+method getHost*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHost")
 
-    def getHost(self) -> str:
-        raise NotImplementedError()
-    
+method getSchema*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSchema")
 
-    def getSchema(self) -> str:
-        raise NotImplementedError()
-    
+method getServer*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getServer")
 
-    def getServer(self) -> str:
-        raise NotImplementedError()
-    
+method getPort*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPort")
 
-    def getPort(self) -> str:
-        raise NotImplementedError()
-    
+method setJdbcDriver*(this: DatabaseConnectionInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setJdbcDriver")
 
-    def setJdbcDriver(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setName*(this: DatabaseConnectionInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
 
-    def setName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setUserName*(this: DatabaseConnectionInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setUserName")
 
-    def setUserName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPassword*(this: DatabaseConnectionInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPassword")
 
-    def setPassword(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSchema*(this: DatabaseConnectionInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSchema")
 
-    def setSchema(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setServer*(this: DatabaseConnectionInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setServer")
 
-    def setServer(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPort*(this: DatabaseConnectionInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPort")
 
-    def setPort(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method getUserNameKey*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserNameKey")
 
-    def getUserNameKey(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getPasswordKey(self) -> str:
-        raise NotImplementedError()
-
+method getPasswordKey*(this: DatabaseConnectionInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPasswordKey")
 

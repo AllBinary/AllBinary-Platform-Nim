@@ -40,6 +40,7 @@ proc newBasicCryptUtil*(): BasicCryptUtil
 proc getInstance*(t: typedesc[BasicCryptUtil]): BasicCryptUtil {.discardable.}
 method getDecryptedInputStream*(this: BasicCryptUtil, inputStream: InputStream, cryptInterface: CryptInterface): InputStream {.base, discardable.}
 
+
 var BasicCryptUtil_instanceValue: BasicCryptUtil
 var BasicCryptUtil_instanceSet = false
 proc instance*(t: typedesc[BasicCryptUtil]): BasicCryptUtil =
@@ -47,6 +48,7 @@ proc instance*(t: typedesc[BasicCryptUtil]): BasicCryptUtil =
         BasicCryptUtil_instanceSet = true
         BasicCryptUtil_instanceValue = newBasicCryptUtil()
     BasicCryptUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicCryptUtil(this: BasicCryptUtil) =
@@ -79,4 +81,10 @@ method getDecryptedInputStream*(this: BasicCryptUtil, inputStream: InputStream, 
         if index > 0:
             decryptedString = jSubstring(decryptedString, index)
         return newByteArrayInputStream(this.tsUtil.getByteArray(decryptedString))
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicCryptUtil() {.used.} =
+        discard BasicCryptUtil.getInstance()
+        discard BasicCryptUtil.instance
+
 

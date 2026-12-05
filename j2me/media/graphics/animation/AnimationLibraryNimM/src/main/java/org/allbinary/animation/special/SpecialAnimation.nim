@@ -42,19 +42,21 @@ method isComplete*(this: SpecialAnimation): bool {.discardable.}
 method open*(this: SpecialAnimation) {.base.}
 method close*(this: SpecialAnimation) {.base.}
 method process*(this: SpecialAnimation) {.base.}
+
 import org/allbinary/animation/IndexedAnimationBehavior as IndexedAnimationBehaviorModule
 export IndexedAnimationBehaviorModule
 
 var SpecialAnimation_NULL_SPECIAL_ANIMATIONValue: SpecialAnimation
 var SpecialAnimation_NULL_SPECIAL_ANIMATIONSet = false
-proc NULL_SPECIAL_ANIMATION*(t: typedesc[SpecialAnimation]): SpecialAnimation =
+proc NULL_SPECIAL_ANIMATIONPrivate*(t: typedesc[SpecialAnimation]): SpecialAnimation =
     if not SpecialAnimation_NULL_SPECIAL_ANIMATIONSet:
         SpecialAnimation_NULL_SPECIAL_ANIMATIONSet = true
         SpecialAnimation_NULL_SPECIAL_ANIMATIONValue = newSpecialAnimation(newIndexedAnimationBehavior(1, 250))
     SpecialAnimation_NULL_SPECIAL_ANIMATIONValue
 
+
 proc getInstance*(t: typedesc[SpecialAnimation]): SpecialAnimation {.discardable.} =
-        return SpecialAnimation.NULL_SPECIAL_ANIMATION
+        return SpecialAnimation.NULL_SPECIAL_ANIMATIONPrivate
 
 proc initSpecialAnimation*(this: SpecialAnimation, animationBehavior: AnimationBehavior) =
         initIndexedAnimation(this, animationBehavior)
@@ -81,6 +83,12 @@ method close*(this: SpecialAnimation) {.base.} =
 
 method process*(this: SpecialAnimation) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckSpecialAnimation() {.used.} =
+        discard SpecialAnimation.getInstance()
+        discard SpecialAnimation.NULL_SPECIAL_ANIMATIONPrivate
+
 
 when declared(newSpecialAnimationHook1):
     newSpecialAnimationHook1 = proc (animationBehavior: AnimationBehavior): IndexedAnimation = newSpecialAnimation(animationBehavior)

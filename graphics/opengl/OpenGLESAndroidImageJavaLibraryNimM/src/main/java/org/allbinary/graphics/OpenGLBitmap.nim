@@ -1,43 +1,56 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/graphics/Bitmap as BitmapModule
+export BitmapModule
+import org/allbinary/platform/graphics/PlatformBitmapBase as PlatformBitmapBaseModule
+export PlatformBitmapBaseModule
 
-from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
+type
+    OpenGLBitmap* = ref object of PlatformBitmapBase
+        bitmap*: Bitmap
+
+proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap
+proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject)
+method getPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.}
+method setPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.}
+method getWidth*(this: OpenGLBitmap): int32 {.discardable.}
+method getHeight*(this: OpenGLBitmap): int32 {.discardable.}
+method recycle*(this: OpenGLBitmap) {.base.}
 
 
-class OpenGLBitmap(PlatformBitmapBase):
 
-    def _init_fields(self) -> None:
-        from android.graphics.Bitmap import Bitmap
-        self.bitmap: Bitmap = None
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLBitmap(this: OpenGLBitmap) =
     
+    discard
 
-    def __init__(self, bitmap: object) -> None:
-        from android.graphics.Bitmap import Bitmap
-        super().__init__()
-        self._init_fields()
-        self.bitmap = bitmap
-    
+proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject) =
+        initPlatformBitmapBase(this)
+        this.initFieldsOpenGLBitmap()
+        this.bitmap = Bitmap(JObject(bitmap))
 
-    def getPixels(self, pixels: list[int], offset: int, stride: int, x: int, y: int, width: int, height: int) -> None:
-        self.bitmap.getPixels(pixels, offset, stride, x, y, width, height)
-    
+proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap =
+    result = OpenGLBitmap()
+    initOpenGLBitmap(result, bitmap)
 
-    def setPixels(self, pixels: list[int], offset: int, stride: int, x: int, y: int, width: int, height: int) -> None:
-        self.bitmap.setPixels(pixels, offset, stride, x, y, width, height)
-    
+method getPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.} =
+        this.bitmap.getPixels(pixels, offset, stride, x, y, width, height)
 
-    def getWidth(self) -> int:
-        return self.bitmap.getWidth()
-    
+method setPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.} =
+        this.bitmap.setPixels(pixels, offset, stride, x, y, width, height)
 
-    def getHeight(self) -> int:
-        return self.bitmap.getHeight()
-    
+method getWidth*(this: OpenGLBitmap): int32 {.discardable.} =
+        return this.bitmap.getWidth()
 
-    def recycle(self) -> None:
-        self.bitmap.recycle()
-# from android.graphics.Bitmap import Bitmap
+method getHeight*(this: OpenGLBitmap): int32 {.discardable.} =
+        return this.bitmap.getHeight()
 
+method recycle*(this: OpenGLBitmap) {.base.} =
+        this.bitmap.recycle()
+
+when declared(newOpenGLBitmapHook1):
+    newOpenGLBitmapHook1 = proc (bitmap: JObject): PlatformBitmapBase = newOpenGLBitmap(bitmap)
 

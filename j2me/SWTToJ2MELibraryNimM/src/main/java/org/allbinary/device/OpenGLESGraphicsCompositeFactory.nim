@@ -60,3 +60,9 @@ method set*(this: OpenGLESGraphicsCompositeFactory, openGLESGraphicsFactory: Ope
 method get*(this: OpenGLESGraphicsCompositeFactory): OpenGLESGraphicsFactory {.base, discardable.} =
         return this.openGLESGraphicsFactory
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESGraphicsCompositeFactory() {.used.} =
+        discard OpenGLESGraphicsCompositeFactory.getInstance()
+        discard OpenGLESGraphicsCompositeFactory.instance
+
+

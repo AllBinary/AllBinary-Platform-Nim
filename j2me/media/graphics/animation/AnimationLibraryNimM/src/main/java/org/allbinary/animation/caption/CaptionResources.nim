@@ -31,6 +31,8 @@ proc RESOURCE*(t: typedesc[CaptionResources]): string =
         CaptionResources_RESOURCEValue = "/character_message_bubbled_box.png"
     CaptionResources_RESOURCEValue
 
+
+
 proc initCaptionResources*(this: CaptionResources) =
     discard
 

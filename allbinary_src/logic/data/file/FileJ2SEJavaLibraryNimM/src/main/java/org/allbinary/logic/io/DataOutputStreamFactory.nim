@@ -29,6 +29,7 @@ proc newDataOutputStreamFactory*(): DataOutputStreamFactory
 proc getInstance*(t: typedesc[DataOutputStreamFactory]): DataOutputStreamFactory {.discardable.}
 method getInstanceForAbFile*(this: DataOutputStreamFactory, file: AbFile): AbDataOutputStream {.base, discardable.}
 method getInstance*(this: DataOutputStreamFactory, filePath: string, fileName: string): AbDataOutputStream {.base, discardable.}
+
 import org/allbinary/logic/io/AbFileOutputStream as AbFileOutputStreamModule
 export AbFileOutputStreamModule
 import org/allbinary/logic/io/FileStreamFactory as FileStreamFactoryModule
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[DataOutputStreamFactory]): DataOutputStreamFactory =
         DataOutputStreamFactory_instanceSet = true
         DataOutputStreamFactory_instanceValue = newDataOutputStreamFactory()
     DataOutputStreamFactory_instanceValue
+
 
 proc initDataOutputStreamFactory*(this: DataOutputStreamFactory) =
     discard
@@ -62,4 +64,10 @@ method getInstance*(this: DataOutputStreamFactory, filePath: string, fileName: s
         let fileOutputStream: AbFileOutputStream = fileStreamFactory.getFileOutputStreamInstance(filePath, fileName)
         var idOutData: AbDataOutputStream = newAbDataOutputStream(fileOutputStream)
         return idOutData
+
+when defined(jStaticCheck):
+    proc jStaticCheckDataOutputStreamFactory() {.used.} =
+        discard DataOutputStreamFactory.getInstance()
+        discard DataOutputStreamFactory.instance
+
 

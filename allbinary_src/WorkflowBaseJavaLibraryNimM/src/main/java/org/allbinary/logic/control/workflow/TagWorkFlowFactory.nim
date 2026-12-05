@@ -1,94 +1,120 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.workflow
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/control/workflow/WorkFlowInterface as WorkFlowInterfaceModule
+export WorkFlowInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TagWorkFlowFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newTagWorkFlowFactory*(): TagWorkFlowFactory
+proc initTagWorkFlowFactory*(this: TagWorkFlowFactory)
+proc getInstance*(t: typedesc[TagWorkFlowFactory]): TagWorkFlowFactory {.discardable.}
+method getInstance*(this: TagWorkFlowFactory, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext): WorkFlowInterface {.base, discardable.}
+
+import org/allbinary/business/DynamicObjectData as DynamicObjectDataModule
+export DynamicObjectDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/loader/AbeFactory as AbeFactoryModule
+export AbeFactoryModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var TagWorkFlowFactory_instanceValue: TagWorkFlowFactory
+var TagWorkFlowFactory_instanceSet = false
+proc instance*(t: typedesc[TagWorkFlowFactory]): TagWorkFlowFactory =
+    if not TagWorkFlowFactory_instanceSet:
+        TagWorkFlowFactory_instanceSet = true
+        TagWorkFlowFactory_instanceValue = newTagWorkFlowFactory()
+    TagWorkFlowFactory_instanceValue
 
 
-class TagWorkFlowFactory:
-    instance: TagWorkFlowFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsTagWorkFlowFactory(this: TagWorkFlowFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> TagWorkFlowFactory:
+proc getInstance*(t: typedesc[TagWorkFlowFactory]): TagWorkFlowFactory {.discardable.} =
         return TagWorkFlowFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTagWorkFlowFactory*(this: TagWorkFlowFactory) =
+        this.initFieldsTagWorkFlowFactory()
+        discard
 
-    # throws Exception, LicensingException
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext) -> WorkFlowInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.DynamicObjectData import DynamicObjectData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newTagWorkFlowFactory*(): TagWorkFlowFactory =
+    result = TagWorkFlowFactory()
+    initTagWorkFlowFactory(result)
+
+method getInstance*(this: TagWorkFlowFactory, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext): WorkFlowInterface {.base, discardable.} =
         try:
-            workFlowClassName: str = propertiesHashMap.get(DynamicObjectData.NAME)
-            params: list[object] = [None] * (2)
-            classes: list[type] = [None] * (2)
-            classes[0] = type(propertiesHashMap)
+            let workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+            let params: JArray[JObject] = newJArray[JObject](2, default(JObject))
+            let classes: JArray[string] = newJArray[system.string](2, "")
+            classes[0] = jClassName(propertiesHashMap)
             classes[1] = AbeFactory.getInstance().getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[0] = propertiesHashMap
-            params[1] = pageContext
-            return AbeFactory.getInstance().getInstance(abeClientInformation, workFlowClassName, classes, params)
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                workFlowClassName: str = propertiesHashMap.get(DynamicObjectData.NAME)
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append("Failed To Get Instance: ")
-                stringBuffer.append(workFlowClassName)
-                stringBuffer.append("->")
-                stringBuffer.append(type(TagWorkFlowFactory.instance).__module__ + "." + type(TagWorkFlowFactory.instance).__qualname__)
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(str(stringBuffer), self, commonStrings.GET_INSTANCE, e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                workFlowClassName: str = propertiesHashMap.get(DynamicObjectData.NAME)
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append("Failed To Get Instance: ")
-                stringBuffer.append(workFlowClassName)
-                stringBuffer.append("->")
-                stringBuffer.append(type(TagWorkFlowFactory.instance).__module__ + "." + type(TagWorkFlowFactory.instance).__qualname__)
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(str(stringBuffer), self, commonStrings.GET_INSTANCE, e)
-            raise e
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.DynamicObjectData import DynamicObjectData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.string.CommonStrings import CommonStrings
+            params[0] = JObject(JObject(propertiesHashMap))
+            params[1] = JObject(JObject(pageContext))
+            return WorkFlowInterface(JObject(AbeFactory.getInstance().getInstance(abeClientInformation, workFlowClassName, classes, params)))
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    let workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+                    let stringBuffer: StringMaker = newStringMaker()
+                    stringBuffer.append("Failed To Get Instance: ")
+                    stringBuffer.append(workFlowClassName)
+                    stringBuffer.append("->")
+                    stringBuffer.append(jClassName(TagWorkFlowFactory.instance))
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()
+                    this.logUtil.put(stringBuffer.toString(), this, commonStrings.GET_INSTANCE, e)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    let workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+                    let stringBuffer: StringMaker = newStringMaker()
+                    stringBuffer.append("Failed To Get Instance: ")
+                    stringBuffer.append(workFlowClassName)
+                    stringBuffer.append("->")
+                    stringBuffer.append(jClassName(TagWorkFlowFactory.instance))
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()
+                    this.logUtil.put(stringBuffer.toString(), this, commonStrings.GET_INSTANCE, e)
+                raise e
 
+when defined(jStaticCheck):
+    proc jStaticCheckTagWorkFlowFactory() {.used.} =
+        discard TagWorkFlowFactory.getInstance()
+        discard TagWorkFlowFactory.instance
 
-def _TagWorkFlowFactory_instance() -> object:
-    return TagWorkFlowFactory()
-
-lazy_static(TagWorkFlowFactory, "instance", _TagWorkFlowFactory_instance)
 

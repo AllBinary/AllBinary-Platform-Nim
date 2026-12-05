@@ -180,3 +180,9 @@ method set*(this: OpenGLUtil, gl: GL10) {.base.} =
                 image = OpenGLESImage(JObject(this.list.get(index2)))
                 image.set(gl)
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLUtil() {.used.} =
+        discard OpenGLUtil.getInstance()
+        discard OpenGLUtil.instance
+
+

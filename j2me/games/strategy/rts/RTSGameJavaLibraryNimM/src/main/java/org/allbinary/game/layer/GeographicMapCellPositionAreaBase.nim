@@ -64,3 +64,8 @@ method getSurroundingGeographicMapCellPositionList*(this: GeographicMapCellPosit
 method update*(this: GeographicMapCellPositionAreaBase, geographicMapInterface: BasicGeographicMap) =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapCellPositionAreaBase() {.used.} =
+        discard GeographicMapCellPositionAreaBase.NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE
+
+

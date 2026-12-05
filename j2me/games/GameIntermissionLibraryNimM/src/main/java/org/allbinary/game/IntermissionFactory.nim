@@ -29,6 +29,7 @@ type
 
 proc newIntermissionFactory*(): IntermissionFactory
 proc getInstance*(t: typedesc[IntermissionFactory]): IntermissionFactory {.discardable.}
+
 import org/allbinary/game/state/GameStateFactory as GameStateFactoryModule
 export GameStateFactoryModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[IntermissionFactory]): IntermissionFactory =
         IntermissionFactory_instanceSet = true
         IntermissionFactory_instanceValue = newIntermissionFactory()
     IntermissionFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsIntermissionFactory(this: IntermissionFactory) =
@@ -57,4 +59,10 @@ proc newIntermissionFactory*(): IntermissionFactory =
 
 proc getInstance*(t: typedesc[IntermissionFactory]): IntermissionFactory {.discardable.} =
         return IntermissionFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckIntermissionFactory() {.used.} =
+        discard IntermissionFactory.getInstance()
+        discard IntermissionFactory.instance
+
 

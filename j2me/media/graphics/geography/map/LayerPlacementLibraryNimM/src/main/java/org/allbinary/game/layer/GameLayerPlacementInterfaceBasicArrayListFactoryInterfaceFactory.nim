@@ -23,6 +23,9 @@ export LayerPlacementInterfaceBasicArrayListFactoryInterfaceModule
 type
     GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory* = ref object of JObject
 
+proc newGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory*(): GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory()
+
+
 
 method getInstance*(this: GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, level: int32): LayerPlacementInterfaceBasicArrayListFactoryInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

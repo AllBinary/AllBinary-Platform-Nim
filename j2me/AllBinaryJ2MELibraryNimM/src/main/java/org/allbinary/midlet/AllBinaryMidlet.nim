@@ -62,6 +62,7 @@ method setStartStateHashtable*(this: AllBinaryMidlet, hashtable: ABHashtable) {.
 method getStartStateHashtable*(this: AllBinaryMidlet): ABHashtable {.base, discardable.}
 method getCurrentStateHashtable*(this: AllBinaryMidlet): ABHashtable {.base, discardable.}
 method commandAction*(this: AllBinaryMidlet, command: Command, displayable: Displayable)
+
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
 export NullCanvasModule
 import javax/microedition/midlet/MIDletStateChangeException as MIDletStateChangeExceptionModule
@@ -95,6 +96,7 @@ proc NULL_ALLBINARY_MIDLET*(t: typedesc[AllBinaryMidlet]): JObject =
 proc `NULL_ALLBINARY_MIDLET=`*(t: typedesc[AllBinaryMidlet], value: JObject) =
     AllBinaryMidlet_NULL_ALLBINARY_MIDLETSet = true
     AllBinaryMidlet_NULL_ALLBINARY_MIDLETValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinaryMidlet(this: AllBinaryMidlet) =
@@ -175,6 +177,12 @@ method getCurrentStateHashtable*(this: AllBinaryMidlet): ABHashtable {.base, dis
 
 method commandAction*(this: AllBinaryMidlet, command: Command, displayable: Displayable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMidlet() {.used.} =
+        discard AllBinaryMidlet.getNullInstance()
+        discard AllBinaryMidlet.NULL_ALLBINARY_MIDLET
+
 
 when declared(newAllBinaryMidletHook0):
     newAllBinaryMidletHook0 = proc (): MIDlet = newAllBinaryMidlet()

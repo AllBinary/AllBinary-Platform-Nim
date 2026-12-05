@@ -11,6 +11,7 @@ type
 
 proc newAppNameLicensingAdConfiguration*(): AppNameLicensingAdConfiguration
 proc initAppNameLicensingAdConfiguration*(this: AppNameLicensingAdConfiguration)
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

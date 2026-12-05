@@ -27,6 +27,7 @@ proc newDemoSetup*(): DemoSetup
 method init*(this: DemoSetup, gameMidlet: GameMidlet) {.base.}
 
 
+
 proc initDemoSetup*(this: DemoSetup) =
     discard
 

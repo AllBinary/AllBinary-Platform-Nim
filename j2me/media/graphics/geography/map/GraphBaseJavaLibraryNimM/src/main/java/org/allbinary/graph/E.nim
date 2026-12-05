@@ -10,6 +10,7 @@ type
 proc newE*(): E
 method newInstance*(this: E): E {.base, discardable.}
 
+
 var E_eValue: E
 var E_eSet = false
 proc e*(t: typedesc[E]): E =
@@ -17,6 +18,7 @@ proc e*(t: typedesc[E]): E =
         E_eSet = true
         E_eValue = newE()
     E_eValue
+
 
 proc initE*(this: E) =
     discard
@@ -27,4 +29,9 @@ proc newE*(): E =
 
 method newInstance*(this: E): E {.base, discardable.} =
         return E.e
+
+when defined(jStaticCheck):
+    proc jStaticCheckE() {.used.} =
+        discard E.e
+
 

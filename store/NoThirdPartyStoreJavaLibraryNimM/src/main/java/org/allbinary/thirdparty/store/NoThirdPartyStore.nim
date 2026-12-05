@@ -28,6 +28,7 @@ type
 proc newNoThirdPartyStore*(): NoThirdPartyStore
 proc initNoThirdPartyStore*(this: NoThirdPartyStore)
 method authorize*(this: NoThirdPartyStore, clientInformationInterface: AbeClientInformationInterface)
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

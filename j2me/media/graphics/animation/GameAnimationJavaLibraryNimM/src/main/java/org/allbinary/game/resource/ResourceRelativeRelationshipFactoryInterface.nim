@@ -27,6 +27,9 @@ export BasicArrayListModule
 type
     ResourceRelativeRelationshipFactoryInterface* = ref object of GameFeatureControlledInterface
 
+proc newResourceRelativeRelationshipFactoryInterface*(): ResourceRelativeRelationshipFactoryInterface = ResourceRelativeRelationshipFactoryInterface()
+
+
 
 method getResourceRelativeRelationshipList*(this: ResourceRelativeRelationshipFactoryInterface, resource: string): BasicArrayList {.base, discardable.} =
         raise newJException("AbstractMethodError", "getResourceRelativeRelationshipList")

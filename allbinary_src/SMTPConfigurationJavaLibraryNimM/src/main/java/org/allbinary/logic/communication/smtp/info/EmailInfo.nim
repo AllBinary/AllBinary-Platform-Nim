@@ -1,80 +1,96 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/info/BasicEmailInfo as BasicEmailInfoModule
+export BasicEmailInfoModule
+
+type
+    EmailInfo* = ref object of JObject
+        logUtil*: LogUtil
+        basicEmailInfo*: BasicEmailInfo
+        htmlAttachment*: string
+        contentBase*: string
+
+proc newEmailInfo*(basicEmailInfo: BasicEmailInfo): EmailInfo
+proc newEmailInfo*(basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string): EmailInfo
+proc initEmailInfo*(this: EmailInfo, basicEmailInfo: BasicEmailInfo)
+proc initEmailInfo*(this: EmailInfo, basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string)
+method init*(this: EmailInfo, basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string) {.base.}
+method getBasicEmailInfo*(this: EmailInfo): BasicEmailInfo {.base, discardable.}
+method getHtmlAttachment*(this: EmailInfo): string {.base, discardable.}
+method getContentBase*(this: EmailInfo): string {.base, discardable.}
+method toString*(this: EmailInfo): string {.discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class EmailInfo:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicEmailInfo: BasicEmailInfo = None
-        self.htmlAttachment: str = None
-        self.contentBase: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsEmailInfo(this: EmailInfo) =
+    this.logUtil = LogUtil.getInstance()
     
+    this.htmlAttachment = ""
+    this.contentBase = ""
+    discard
 
-    def _constructor1(self, basicEmailInfo: BasicEmailInfo) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-        self.init(basicEmailInfo, None, None)
-    
+proc initEmailInfo*(this: EmailInfo, basicEmailInfo: BasicEmailInfo) =
+        this.initFieldsEmailInfo()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
+        this.init(basicEmailInfo, nil, nil)
 
-    def _constructor3(self, basicEmailInfo: BasicEmailInfo, htmlAttachment: str, contentBase: str) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-        self.init(basicEmailInfo, None, None)
-    
+proc newEmailInfo*(basicEmailInfo: BasicEmailInfo): EmailInfo =
+    result = EmailInfo()
+    initEmailInfo(result, basicEmailInfo)
 
-    def init(self, basicEmailInfo: BasicEmailInfo, htmlAttachment: str, contentBase: str) -> None:
-        self.basicEmailInfo = basicEmailInfo
-        self.htmlAttachment = htmlAttachment
-        self.contentBase = contentBase
-    
+proc initEmailInfo*(this: EmailInfo, basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string) =
+        this.initFieldsEmailInfo()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
+        this.init(basicEmailInfo, nil, nil)
 
-    def getBasicEmailInfo(self) -> BasicEmailInfo:
-        return self.basicEmailInfo
-    
+proc newEmailInfo*(basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string): EmailInfo =
+    result = EmailInfo()
+    initEmailInfo(result, basicEmailInfo, htmlAttachment, contentBase)
 
-    def getHtmlAttachment(self) -> str:
-        return self.htmlAttachment
-    
+method init*(this: EmailInfo, basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string) {.base.} =
+        this.basicEmailInfo = basicEmailInfo
+        this.htmlAttachment = htmlAttachment
+        this.contentBase = contentBase
 
-    def getContentBase(self) -> str:
-        return self.contentBase
-    
+method getBasicEmailInfo*(this: EmailInfo): BasicEmailInfo {.base, discardable.} =
+        return this.basicEmailInfo
 
-    def toString(self) -> str:
-        return "Email Info: \n " + str(self.getBasicEmailInfo())
+method getHtmlAttachment*(this: EmailInfo): string {.base, discardable.} =
+        return this.htmlAttachment
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method getContentBase*(this: EmailInfo): string {.base, discardable.} =
+        return this.contentBase
 
+method toString*(this: EmailInfo): string {.discardable.} =
+        return jstr("Email Info: \n ") & jstr(this.getBasicEmailInfo().toString())
 

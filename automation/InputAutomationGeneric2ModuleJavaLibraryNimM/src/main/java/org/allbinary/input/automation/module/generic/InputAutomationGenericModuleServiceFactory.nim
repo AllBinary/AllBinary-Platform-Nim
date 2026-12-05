@@ -1,54 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/osgi/InputAutomationModuleServiceFactory as InputAutomationModuleServiceFactoryModule
+export InputAutomationModuleServiceFactoryModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceFactory import InputAutomationModuleServiceFactory
+type
+    InputAutomationGenericModuleServiceFactory* = ref object of InputAutomationModuleServiceFactory
+        logUtilOfInputAutomationGenericModuleServiceFactory*: LogUtil
+
+proc newInputAutomationGenericModuleServiceFactory*(): InputAutomationGenericModuleServiceFactory
+proc initInputAutomationGenericModuleServiceFactory*(this: InputAutomationGenericModuleServiceFactory)
+proc getInstance*(t: typedesc[InputAutomationGenericModuleServiceFactory]): InputAutomationGenericModuleServiceFactory {.discardable.}
+
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import org/allbinary/input/automation/module/generic/GenericModuleFactory as GenericModuleFactoryModule
+export GenericModuleFactoryModule
+
+var InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue: InputAutomationGenericModuleServiceFactory
+var InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet = false
+proc inputAutomationGenericModuleServiceFactory*(t: typedesc[InputAutomationGenericModuleServiceFactory]): InputAutomationGenericModuleServiceFactory =
+    if not InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet:
+        InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet = true
+        InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue = newInputAutomationGenericModuleServiceFactory()
+    InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue
+proc `inputAutomationGenericModuleServiceFactory=`*(t: typedesc[InputAutomationGenericModuleServiceFactory], value: InputAutomationGenericModuleServiceFactory) =
+    InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet = true
+    InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue = value
 
 
-class InputAutomationGenericModuleServiceFactory(InputAutomationModuleServiceFactory):
-    inputAutomationGenericModuleServiceFactory: InputAutomationGenericModuleServiceFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationGenericModuleServiceFactory(this: InputAutomationGenericModuleServiceFactory) =
+    this.logUtilOfInputAutomationGenericModuleServiceFactory = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    def __init__(self) -> None:
-        from org.allbinary.input.automation.module.generic.GenericModuleFactory import GenericModuleFactory
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        super().__init__()
-        self._init_fields()
+proc initInputAutomationGenericModuleServiceFactory*(this: InputAutomationGenericModuleServiceFactory) =
+        initInputAutomationModuleServiceFactory(this)
+        this.initFieldsInputAutomationGenericModuleServiceFactory()
         try:
-            inputAutomationModuleInterfaceArray: list[InputAutomationModuleFactoryInterface] = [None] * (1)
-            inputAutomationModuleInterfaceArray[0] = GenericModuleFactory()
-            self.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-    
+            var inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface] = newJArray[InputAutomationModuleFactoryInterface](1, default(InputAutomationModuleFactoryInterface))
+            inputAutomationModuleInterfaceArray[0] = newGenericModuleFactory()
+            this.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfInputAutomationGenericModuleServiceFactory.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
-    @staticmethod
-    def getInstance() -> InputAutomationGenericModuleServiceFactory:
+proc newInputAutomationGenericModuleServiceFactory*(): InputAutomationGenericModuleServiceFactory =
+    result = InputAutomationGenericModuleServiceFactory()
+    initInputAutomationGenericModuleServiceFactory(result)
+
+proc getInstance*(t: typedesc[InputAutomationGenericModuleServiceFactory]): InputAutomationGenericModuleServiceFactory {.discardable.} =
         return InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationGenericModuleServiceFactory() {.used.} =
+        discard InputAutomationGenericModuleServiceFactory.getInstance()
+        discard InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory
 
 
-def _InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactory() -> object:
-    return InputAutomationGenericModuleServiceFactory()
-
-lazy_static(InputAutomationGenericModuleServiceFactory, "inputAutomationGenericModuleServiceFactory", _InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactory)
+when declared(newInputAutomationGenericModuleServiceFactoryHook0):
+    newInputAutomationGenericModuleServiceFactoryHook0 = proc (): InputAutomationModuleServiceFactory = newInputAutomationGenericModuleServiceFactory()
 

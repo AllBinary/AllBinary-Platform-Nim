@@ -1,77 +1,87 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/smtp/info/EmailInfo as EmailInfoModule
+export EmailInfoModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/smtp/EmailInterface as EmailInterfaceModule
+export EmailInterfaceModule
+import org/allbinary/logic/communication/smtp/AbEmail as AbEmailModule
+export AbEmailModule
+import org/allbinary/logic/communication/smtp/Email as EmailModule
+export EmailModule
 
-from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
+type
+    BasicEmail* = ref object of EmailInterface
+        email*: AbEmail
+
+proc newBasicEmail*(emailInfo: EmailInfo, to: string): BasicEmail
+proc initBasicEmail*(this: BasicEmail, emailInfo: EmailInfo, to: string)
+method getEmail*(this: BasicEmail): Email {.base, discardable.}
+method getMimeMessage*(this: BasicEmail): MimeMessage {.discardable.}
+method getDebugInfo*(this: BasicEmail): string {.discardable.}
+method log*(this: BasicEmail): string {.discardable.}
+method toHashMap*(this: BasicEmail): HashMap {.base, discardable.}
+method toXmlNode*(this: BasicEmail, document: Document): Node {.discardable.}
+method toXmlDoc*(this: BasicEmail): Document {.base, discardable.}
+
+import org/allbinary/logic/communication/smtp/info/BasicEmailInfo as BasicEmailInfoModule
+export BasicEmailInfoModule
 
 
-class BasicEmail(EmailInterface):
-
-    def _init_fields(self) -> None:
-        self.email: AbEmail = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicEmail(this: BasicEmail) =
     
+    discard
 
-    def __init__(self, emailInfo: EmailInfo, to: str) -> None:
-        from org.allbinary.logic.communication.smtp.AbEmail import AbEmail
-        from org.allbinary.logic.communication.smtp.info.BasicEmailInfo import BasicEmailInfo
-        from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-        self._init_fields()
-        basicEmailInfo: BasicEmailInfo = emailInfo.getBasicEmailInfo()
-        self.email = AbEmail(basicEmailInfo.getEmailServerConfigurationInterface().getSmtpServer(), basicEmailInfo.getEmailServerConfigurationInterface().getAccountName(), to, basicEmailInfo.getSubject(), basicEmailInfo.getTextBody(), emailInfo.getHtmlAttachment(), emailInfo.getContentBase())
-    
+proc initBasicEmail*(this: BasicEmail, emailInfo: EmailInfo, to: string) =
+        this.initFieldsBasicEmail()
+        var basicEmailInfo: BasicEmailInfo = emailInfo.getBasicEmailInfo()
+        this.email = newAbEmail(basicEmailInfo.getEmailServerConfigurationInterface().getSmtpServer(), basicEmailInfo.getEmailServerConfigurationInterface().getAccountName(), to, basicEmailInfo.getSubject(), basicEmailInfo.getTextBody(), emailInfo.getHtmlAttachment(), emailInfo.getContentBase())
 
-    def getEmail(self) -> Email:
-        return self.email.getEmail()
-    
+proc newBasicEmail*(emailInfo: EmailInfo, to: string): BasicEmail =
+    result = BasicEmail()
+    initBasicEmail(result, emailInfo, to)
 
-    def getMimeMessage(self) -> MimeMessage:
-        return self.email.getMimeMessage()
-    
+method getEmail*(this: BasicEmail): Email {.base, discardable.} =
+        return Email(JObject(this.email.getEmail()))
 
-    def getDebugInfo(self) -> str:
-        return self.email.getDebugInfo()
-    
+method getMimeMessage*(this: BasicEmail): MimeMessage {.discardable.} =
+        return this.email.getMimeMessage()
 
-    # throws Exception
-    def log(self) -> str:
-        return self.email.log()
-    
+method getDebugInfo*(this: BasicEmail): string {.discardable.} =
+        return this.email.getDebugInfo()
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.email.toHashMap()
-    
+method log*(this: BasicEmail): string {.discardable.} =
+        return this.email.log()
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return self.email.toXmlNode(document)
-    
+method toHashMap*(this: BasicEmail): HashMap {.base, discardable.} =
+        return this.email.toHashMap()
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return self.email.toXmlDoc()
-# from java.util.HashMap import HashMap
-# from javax.mail.internet.MimeMessage import MimeMessage
-# from org.allbinary.logic.communication.smtp.info.BasicEmailInfo import BasicEmailInfo
-# from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toXmlNode*(this: BasicEmail, document: Document): Node {.discardable.} =
+        return this.email.toXmlNode(document)
 
+method toXmlDoc*(this: BasicEmail): Document {.base, discardable.} =
+        return this.email.toXmlDoc()
 

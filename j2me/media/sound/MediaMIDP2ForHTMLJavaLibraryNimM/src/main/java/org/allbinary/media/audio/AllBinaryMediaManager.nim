@@ -108,3 +108,14 @@ proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
             Manager.playTone(frequency, time, volume)
 
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManager() {.used.} =
+        discard AllBinaryMediaManager.isMuted()
+        AllBinaryMediaManager.setMuted(default(bool))
+        discard AllBinaryMediaManager.update()
+        AllBinaryMediaManager.init(default(SoundsFactoryInterface))
+        AllBinaryMediaManager.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManager.createPlayer(default(string))
+        AllBinaryMediaManager.playTone(default(int32), default(int32), default(int32))
+
+

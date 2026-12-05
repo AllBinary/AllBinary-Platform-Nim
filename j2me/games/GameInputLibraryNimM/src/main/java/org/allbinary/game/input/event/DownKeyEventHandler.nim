@@ -37,6 +37,7 @@ method removeAllListeners*(this: DownKeyEventHandler)
 method removeListenerSingleThreaded*(this: DownKeyEventHandler, eventListenerInterface: EventListenerInterface)
 method removeListener*(this: DownKeyEventHandler, eventListenerInterface: EventListenerInterface)
 
+
 var DownKeyEventHandler_instanceValue: DownKeyEventHandler
 var DownKeyEventHandler_instanceSet = false
 proc instance*(t: typedesc[DownKeyEventHandler]): DownKeyEventHandler =
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[DownKeyEventHandler]): DownKeyEventHandler =
         DownKeyEventHandler_instanceSet = true
         DownKeyEventHandler_instanceValue = newDownKeyEventHandler()
     DownKeyEventHandler_instanceValue
+
 var DownKeyEventHandler_instanceArrayValue: JArray[DownKeyEventHandlerBase]
 var DownKeyEventHandler_instanceArraySet = false
 proc instanceArray*(t: typedesc[DownKeyEventHandler]): JArray[DownKeyEventHandlerBase] =
@@ -51,6 +53,7 @@ proc instanceArray*(t: typedesc[DownKeyEventHandler]): JArray[DownKeyEventHandle
         DownKeyEventHandler_instanceArraySet = true
         DownKeyEventHandler_instanceArrayValue = newJArrayFromRefs[DownKeyEventHandlerBase](newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase())
     DownKeyEventHandler_instanceArrayValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDownKeyEventHandler(this: DownKeyEventHandler) =
@@ -99,6 +102,13 @@ method removeListener*(this: DownKeyEventHandler, eventListenerInterface: EventL
             while index >= 0:
                 defer: index = index -% 1
                 DownKeyEventHandler.instanceArray[index].removeListener(eventListenerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDownKeyEventHandler() {.used.} =
+        discard DownKeyEventHandler.getInstance()
+        discard DownKeyEventHandler.instance
+        discard DownKeyEventHandler.instanceArray
+
 
 when declared(newDownKeyEventHandlerHook0):
     newDownKeyEventHandlerHook0 = proc (): DownKeyEventHandlerBase = newDownKeyEventHandler()

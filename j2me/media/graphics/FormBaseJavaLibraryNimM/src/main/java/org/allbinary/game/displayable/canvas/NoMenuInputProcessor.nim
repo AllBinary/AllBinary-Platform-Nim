@@ -33,6 +33,7 @@ proc getInstance*(t: typedesc[NoMenuInputProcessor]): NoMenuInputProcessor {.dis
 method onDownGameKeyEvent*(this: NoMenuInputProcessor, gameKeyEvent: GameKeyEvent)
 method onUpGameKeyEvent*(this: NoMenuInputProcessor, gameKeyEvent: GameKeyEvent)
 method onMotionGestureEvent*(this: NoMenuInputProcessor, motionGestureEvent: MotionGestureEvent)
+
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
 export NullCanvasModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
@@ -45,6 +46,7 @@ proc SINGLETON*(t: typedesc[NoMenuInputProcessor]): NoMenuInputProcessor =
         NoMenuInputProcessor_SINGLETONSet = true
         NoMenuInputProcessor_SINGLETONValue = newNoMenuInputProcessor()
     NoMenuInputProcessor_SINGLETONValue
+
 
 proc getInstance*(t: typedesc[NoMenuInputProcessor]): NoMenuInputProcessor {.discardable.} =
         return NoMenuInputProcessor.SINGLETON
@@ -64,6 +66,12 @@ method onUpGameKeyEvent*(this: NoMenuInputProcessor, gameKeyEvent: GameKeyEvent)
 
 method onMotionGestureEvent*(this: NoMenuInputProcessor, motionGestureEvent: MotionGestureEvent) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoMenuInputProcessor() {.used.} =
+        discard NoMenuInputProcessor.getInstance()
+        discard NoMenuInputProcessor.SINGLETON
+
 
 when declared(newNoMenuInputProcessorHook0):
     newNoMenuInputProcessorHook0 = proc (): BasicMenuInputProcessor = newNoMenuInputProcessor()

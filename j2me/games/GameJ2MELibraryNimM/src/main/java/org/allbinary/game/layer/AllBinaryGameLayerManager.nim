@@ -51,6 +51,7 @@ method setGameInfo*(this: AllBinaryGameLayerManager, gameInfo: GameInfo) {.base.
 method setLayerProcessorList*(this: AllBinaryGameLayerManager, list: BasicArrayList) {.base.}
 method setPlayerGameInputCompositeInterface*(this: AllBinaryGameLayerManager, playerGameInputCompositeInterface: PlayerGameInputCompositeInterface) {.base.}
 method getPlayerGameInputCompositeInterface*(this: AllBinaryGameLayerManager): PlayerGameInputCompositeInterface {.base, discardable.}
+
 import org/allbinary/game/input/NullPlayerGameInputComposite as NullPlayerGameInputCompositeModule
 export NullPlayerGameInputCompositeModule
 import org/allbinary/graphics/ItemColorFactory as ItemColorFactoryModule
@@ -74,6 +75,7 @@ proc NULL_ALLBINARY_LAYER_MANAGER*(t: typedesc[AllBinaryGameLayerManager]): JObj
 proc `NULL_ALLBINARY_LAYER_MANAGER=`*(t: typedesc[AllBinaryGameLayerManager], value: JObject) =
     AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERSet = true
     AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERValue = value
+
 var AllBinaryGameLayerManager_IDValue: int32
 var AllBinaryGameLayerManager_IDSet = false
 proc ID*(t: typedesc[AllBinaryGameLayerManager]): int32 =
@@ -81,6 +83,7 @@ proc ID*(t: typedesc[AllBinaryGameLayerManager]): int32 =
         AllBinaryGameLayerManager_IDSet = true
         AllBinaryGameLayerManager_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(22)
     AllBinaryGameLayerManager_IDValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinaryGameLayerManager(this: AllBinaryGameLayerManager) =
@@ -150,6 +153,13 @@ method setPlayerGameInputCompositeInterface*(this: AllBinaryGameLayerManager, pl
 
 method getPlayerGameInputCompositeInterface*(this: AllBinaryGameLayerManager): PlayerGameInputCompositeInterface {.base, discardable.} =
         return this.playerGameInputCompositeInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryGameLayerManager() {.used.} =
+        discard AllBinaryGameLayerManager.getNullInstance()
+        discard AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER
+        discard AllBinaryGameLayerManager.ID
+
 
 when declared(newAllBinaryGameLayerManagerHook3):
     newAllBinaryGameLayerManagerHook3 = proc (backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor, gameInfo: GameInfo): AllBinaryLayerManager = newAllBinaryGameLayerManager(backgroundBasicColor, foregroundBasicColor, gameInfo)

@@ -1,77 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.server
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationInterface as EmailServerConfigurationInterfaceModule
+export EmailServerConfigurationInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    EmailServerConfigurationView* = ref object of DomNodeInterface
+        emailServerConfigurationInterface*: EmailServerConfigurationInterface
+
+proc newEmailServerConfigurationView*(node: Node): EmailServerConfigurationView
+proc newEmailServerConfigurationView*(emailServerConfigurationInterface: EmailServerConfigurationInterface): EmailServerConfigurationView
+proc initEmailServerConfigurationView*(this: EmailServerConfigurationView, node: Node)
+proc initEmailServerConfigurationView*(this: EmailServerConfigurationView, emailServerConfigurationInterface: EmailServerConfigurationInterface)
+method getEmailConfigurationInterface*(this: EmailServerConfigurationView): EmailServerConfigurationInterface {.base, discardable.}
+method toXmlNode*(this: EmailServerConfigurationView, document: Document): Node {.discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationData as EmailServerConfigurationDataModule
+export EmailServerConfigurationDataModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfiguration as EmailServerConfigurationModule
+export EmailServerConfigurationModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationMapping as EmailServerConfigurationMappingModule
+export EmailServerConfigurationMappingModule
 
 
-class EmailServerConfigurationView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        self.emailServerConfigurationInterface: EmailServerConfigurationInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsEmailServerConfigurationView(this: EmailServerConfigurationView) =
     
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration import EmailServerConfiguration
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        self._init_fields()
-        childNodeList: NodeList = node.getChildNodes()
-        server: str = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.SERVER, childNodeList)
-        accountName: str = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.ACCOUNT, childNodeList)
-        password: str = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.PASSWORD, childNodeList)
-        self.emailServerConfigurationInterface = EmailServerConfiguration(accountName, password, server)
-    
+proc initEmailServerConfigurationView*(this: EmailServerConfigurationView, node: Node) =
+        this.initFieldsEmailServerConfigurationView()
+        var childNodeList: NodeList = node.getChildNodes()
+        var server: string = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.SERVER, childNodeList)
+        var accountName: string = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.ACCOUNT, childNodeList)
+        var password: string = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.PASSWORD, childNodeList)
+        this.emailServerConfigurationInterface = EmailServerConfigurationInterface(JObject(newEmailServerConfiguration(accountName, password, server)))
 
-    def _constructor1(self, emailServerConfigurationInterface: EmailServerConfigurationInterface) -> None:
-        self._init_fields()
-        self.emailServerConfigurationInterface = emailServerConfigurationInterface
-    
+proc newEmailServerConfigurationView*(node: Node): EmailServerConfigurationView =
+    result = EmailServerConfigurationView()
+    initEmailServerConfigurationView(result, node)
 
-    def getEmailConfigurationInterface(self) -> EmailServerConfigurationInterface:
-        return self.emailServerConfigurationInterface
-    
+proc initEmailServerConfigurationView*(this: EmailServerConfigurationView, emailServerConfigurationInterface: EmailServerConfigurationInterface) =
+        this.initFieldsEmailServerConfigurationView()
+        this.emailServerConfigurationInterface = emailServerConfigurationInterface
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationMapping import EmailServerConfigurationMapping
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        emailConfigurationMapping: EmailServerConfigurationMapping = EmailServerConfigurationMapping(self.emailServerConfigurationInterface)
-        hashMap: HashMap = emailConfigurationMapping.toHashMap()
-        node: Node = ModDomHelper.createNodeWithValueNodes(document, EmailServerConfigurationData.NAME, hashMap)
+proc newEmailServerConfigurationView*(emailServerConfigurationInterface: EmailServerConfigurationInterface): EmailServerConfigurationView =
+    result = EmailServerConfigurationView()
+    initEmailServerConfigurationView(result, emailServerConfigurationInterface)
+
+method getEmailConfigurationInterface*(this: EmailServerConfigurationView): EmailServerConfigurationInterface {.base, discardable.} =
+        return this.emailServerConfigurationInterface
+
+method toXmlNode*(this: EmailServerConfigurationView, document: Document): Node {.discardable.} =
+        var emailConfigurationMapping: EmailServerConfigurationMapping = newEmailServerConfigurationMapping(this.emailServerConfigurationInterface)
+        var hashMap: HashMap = emailConfigurationMapping.toHashMap()
+        var node: Node = ModDomHelper.createNodeWithValueNodes(document, EmailServerConfigurationData.NAME, hashMap)
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-
 

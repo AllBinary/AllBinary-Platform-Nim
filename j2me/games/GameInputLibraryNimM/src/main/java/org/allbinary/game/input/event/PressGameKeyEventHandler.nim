@@ -40,6 +40,7 @@ method removeAllListeners*(this: PressGameKeyEventHandler)
 method removeListener*(this: PressGameKeyEventHandler, eventListenerInterface: EventListenerInterface)
 method fireEvent*(this: PressGameKeyEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: PressGameKeyEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
 export EventStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -56,6 +57,7 @@ proc instance*(t: typedesc[PressGameKeyEventHandler]): PressGameKeyEventHandler 
         PressGameKeyEventHandler_instanceSet = true
         PressGameKeyEventHandler_instanceValue = newPressGameKeyEventHandler()
     PressGameKeyEventHandler_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPressGameKeyEventHandler(this: PressGameKeyEventHandler) =
@@ -101,6 +103,12 @@ method fireEvent*(this: PressGameKeyEventHandler, eventObject: AllBinaryEventObj
 method process*(this: PressGameKeyEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let pressGameKeyEventListenerInterface: PressGameKeyEventListenerInterface = (PressGameKeyEventListenerInterface(JObject(eventListenerInterface)))
         pressGameKeyEventListenerInterface.onPressGameKeyEvent(GameKeyEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckPressGameKeyEventHandler() {.used.} =
+        discard PressGameKeyEventHandler.getInstance()
+        discard PressGameKeyEventHandler.instance
+
 
 when declared(newPressGameKeyEventHandlerHook0):
     newPressGameKeyEventHandlerHook0 = proc (): BasicEventHandler = newPressGameKeyEventHandler()

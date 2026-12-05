@@ -27,6 +27,7 @@ proc newGameFeature*(name: string): GameFeature
 proc initGameFeature*(this: GameFeature, name: string)
 
 
+
 proc initGameFeature*(this: GameFeature, name: string) =
         initFeature(this, name)
 

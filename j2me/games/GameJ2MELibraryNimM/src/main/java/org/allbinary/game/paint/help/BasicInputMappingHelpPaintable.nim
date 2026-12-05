@@ -39,6 +39,7 @@ proc newBasicInputMappingHelpPaintable*(gameInputMappingArray: JArray[GameInputM
 proc initBasicInputMappingHelpPaintable*(this: BasicInputMappingHelpPaintable, gameInputMappingArray: JArray[GameInputMapping], basicColor: BasicColor)
 method update*(this: BasicInputMappingHelpPaintable, selectedGameKey: GameKey, selectedInput: Input) {.base.}
 method get*(this: BasicInputMappingHelpPaintable, keyList: BasicArrayList): string {.base, discardable.}
+
 import org/allbinary/game/input/GameKeyFactory as GameKeyFactoryModule
 export GameKeyFactoryModule
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
@@ -74,7 +75,7 @@ method update*(this: BasicInputMappingHelpPaintable, selectedGameKey: GameKey, s
         let EQUAL: string = " = "
         let stringMaker: StringMaker = newStringMaker()
         let size: int32 = this.gameInputMappingArray.length
-        let keyInfo: JArray[string] = newJArray[string](size, default(string))
+        let keyInfo: JArray[string] = newJArray[system.string](size, "")
         var gameInputMapping: GameInputMapping = nil
         var gameKey: GameKey = nil
         var list: BasicArrayList = nil
@@ -104,10 +105,12 @@ method get*(this: BasicInputMappingHelpPaintable, keyList: BasicArrayList): stri
                 if index +% 1 < keyList.size():
                     if keyList.size() == 2:
                         stringBuffer.append(commonSeps.SPACE).append(AND)
+                        discard
                     else:
                         if index +% 2 == keyList.size():
                             stringBuffer.append(commonSeps.COMMA_SEP)
                             stringBuffer.append(AND)
+                            discard
                         else:
                             stringBuffer.append(commonSeps.COMMA_SEP)
         return stringBuffer.toString()

@@ -29,6 +29,7 @@ proc initCountedPickedUpLayerInterfaceFactoryPool*(this: CountedPickedUpLayerInt
 method getList*(this: CountedPickedUpLayerInterfaceFactoryPool): BasicArrayList {.base, discardable.}
 proc getInstance*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool]): CountedPickedUpLayerInterfaceFactoryPool {.discardable.}
 proc init*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool])
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -42,6 +43,7 @@ proc SINGLETON*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool]): CountedP
 proc `SINGLETON=`*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool], value: CountedPickedUpLayerInterfaceFactoryPool) =
     CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet = true
     CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCountedPickedUpLayerInterfaceFactoryPool(this: CountedPickedUpLayerInterfaceFactoryPool) =
@@ -64,4 +66,11 @@ proc getInstance*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool]): Counte
 
 proc init*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool]) =
         CountedPickedUpLayerInterfaceFactoryPool.SINGLETON = newCountedPickedUpLayerInterfaceFactoryPool()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCountedPickedUpLayerInterfaceFactoryPool() {.used.} =
+        discard CountedPickedUpLayerInterfaceFactoryPool.getInstance()
+        CountedPickedUpLayerInterfaceFactoryPool.init()
+        discard CountedPickedUpLayerInterfaceFactoryPool.SINGLETON
+
 

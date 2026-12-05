@@ -30,6 +30,7 @@ proc newColorChangeEvent*(anyType: JObject): ColorChangeEvent
 proc initColorChangeEvent*(this: ColorChangeEvent, anyType: JObject)
 method setBasicColorP*(this: ColorChangeEvent, basicColor: BasicColor) {.base.}
 method getBasicColorP*(this: ColorChangeEvent): BasicColor {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

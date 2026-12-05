@@ -29,6 +29,7 @@ proc newOpenGLImageSpecificFactory*(): OpenGLImageSpecificFactory
 proc getInstance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFactory {.discardable.}
 method setImageFactory*(this: OpenGLImageSpecificFactory, imageFactory: OpenGLImageFactory) {.base.}
 method getImageFactory*(this: OpenGLImageSpecificFactory): OpenGLImageFactory {.base, discardable.}
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFact
         OpenGLImageSpecificFactory_instanceSet = true
         OpenGLImageSpecificFactory_instanceValue = newOpenGLImageSpecificFactory()
     OpenGLImageSpecificFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLImageSpecificFactory(this: OpenGLImageSpecificFactory) =
@@ -66,4 +68,10 @@ method setImageFactory*(this: OpenGLImageSpecificFactory, imageFactory: OpenGLIm
 
 method getImageFactory*(this: OpenGLImageSpecificFactory): OpenGLImageFactory {.base, discardable.} =
         return this.imageFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLImageSpecificFactory() {.used.} =
+        discard OpenGLImageSpecificFactory.getInstance()
+        discard OpenGLImageSpecificFactory.instance
+
 

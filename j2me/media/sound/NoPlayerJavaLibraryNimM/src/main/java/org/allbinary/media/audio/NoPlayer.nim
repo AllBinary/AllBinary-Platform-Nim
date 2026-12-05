@@ -31,21 +31,24 @@ method close*(this: NoPlayer)
 method getContentType*(this: NoPlayer): string {.discardable.}
 method getControl*(this: NoPlayer, controlType: string): Control {.discardable.}
 method getControls*(this: NoPlayer): JArray[Control] {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/media/audio/NullControl as NullControlModule
 export NullControlModule
 
-var NoPlayer_NO_PLAYERValue: NoPlayer
-var NoPlayer_NO_PLAYERSet = false
+var NoPlayer_NO_PLAYERStaticValue: NoPlayer
+var NoPlayer_NO_PLAYERStaticSet = false
 proc NO_PLAYERStatic*(t: typedesc[NoPlayer]): NoPlayer =
-    if not NoPlayer_NO_PLAYERSet:
-        NoPlayer_NO_PLAYERSet = true
-        NoPlayer_NO_PLAYERValue = newNoPlayer()
-    NoPlayer_NO_PLAYERValue
+    if not NoPlayer_NO_PLAYERStaticSet:
+        NoPlayer_NO_PLAYERStaticSet = true
+        NoPlayer_NO_PLAYERStaticValue = newNoPlayer()
+    NoPlayer_NO_PLAYERStaticValue
+
 
 proc initNoPlayer*(this: NoPlayer) =
         initBasicPlayer(this)
+        discard
         discard
 
 proc newNoPlayer*(): NoPlayer =
@@ -63,6 +66,11 @@ method getControl*(this: NoPlayer, controlType: string): Control {.discardable.}
 
 method getControls*(this: NoPlayer): JArray[Control] {.discardable.} =
         return newJArray[Control](0, default(Control))
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoPlayer() {.used.} =
+        discard NoPlayer.NO_PLAYERStatic
+
 
 when declared(newNoPlayerHook0):
     newNoPlayerHook0 = proc (): BasicPlayer = newNoPlayer()

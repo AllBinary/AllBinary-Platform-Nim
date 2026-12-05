@@ -50,3 +50,9 @@ proc newPathData*(): PathData =
 proc getInstance*(t: typedesc[PathData]): PathData {.discardable.} =
         return PathData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathData() {.used.} =
+        discard PathData.getInstance()
+        discard PathData.instance
+
+

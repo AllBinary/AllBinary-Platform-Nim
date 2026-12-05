@@ -1,130 +1,149 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/HelperTag as HelperTagModule
+export HelperTagModule
 
-from tags.HelperTag import HelperTag
+type
+    ModifyTag* = ref object of HelperTag
+        logUtilOfModifyTag*: LogUtil
+
+proc newModifyTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): ModifyTag
+proc initModifyTag*(this: ModifyTag, tagHelperFactoryInterface: TagHelperFactoryInterface)
+method insert*(this: ModifyTag): string {.discardable.}
+method delete*(this: ModifyTag): string {.discardable.}
+method update*(this: ModifyTag): string {.discardable.}
+method doStartTag*(this: ModifyTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ModifyTag(HelperTag):
+# Java field initializers run after the base initializer
+proc initFieldsModifyTag(this: ModifyTag) =
+    this.logUtilOfModifyTag = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initModifyTag*(this: ModifyTag, tagHelperFactoryInterface: TagHelperFactoryInterface) =
+        initHelperTag(this, tagHelperFactoryInterface)
+        this.initFieldsModifyTag()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtilOfModifyTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
-    def __init__(self, tagHelperFactoryInterface: TagHelperFactoryInterface) -> None:
-        from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-        super().__init__(tagHelperFactoryInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    
+proc newModifyTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): ModifyTag =
+    result = ModifyTag()
+    initModifyTag(result, tagHelperFactoryInterface)
 
-    # throws LicensingException
-    def insert(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method insert*(this: ModifyTag): string {.discardable.} =
         try:
-            helperClass: type = type(self.getHelper())
-            method: Method = helperClass.getMethod("insert", None)
-            result: str = method.invoke(self.getHelper(), None)
-            return result
-        except Exception as e:
-            error: str = "Failed to insert"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
+            var helperClass: string = jClassName(this.getHelper())
+            var `method`: Method = helperClass.getMethod("insert", nil)
+            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to insert"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfModifyTag.put(this.commonStrings.EXCEPTION, this, "insert()", e)
             return error
-    
 
-    # throws LicensingException
-    def delete(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method delete*(this: ModifyTag): string {.discardable.} =
         try:
-            helperClass: type = type(self.getHelper())
-            method: Method = helperClass.getMethod(self.commonStrings.delete, None)
-            result: str = method.invoke(self.getHelper(), None)
-            return result
-        except Exception as e:
-            error: str = "Failed to delete"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+            var helperClass: string = jClassName(this.getHelper())
+            var `method`: Method = helperClass.getMethod(this.commonStrings.delete, nil)
+            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to delete"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfModifyTag.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-    
 
-    # throws LicensingException
-    def update(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method update*(this: ModifyTag): string {.discardable.} =
         try:
-            helperClass: type = type(self.getHelper())
-            method: Method = helperClass.getMethod("update", None)
-            result: str = method.invoke(self.getHelper(), None)
-            return result
-        except Exception as e:
-            error: str = "Failed to update"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+            var helperClass: string = jClassName(this.getHelper())
+            var `method`: Method = helperClass.getMethod("update", nil)
+            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to update"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfModifyTag.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-    
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.string.CommonStrings import CommonStrings
+method doStartTag*(this: ModifyTag): int32 {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                request: HttpServletRequest = self.pageContext.getRequest()
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                var request: HttpServletRequest = HttpServletRequest(JObject(this.pageContext.getRequest()))
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Command: ")
-                stringBuffer.append(self.getCommand())
+                stringBuffer.append(this.getCommand())
                 stringBuffer.append(" Request URI: ")
                 stringBuffer.append(request.getRequestURI())
-                self.logUtil.putF(str(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                pass
-            if self.getCommand() is not None:
-                self.setHelper()
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                if self.getCommand().compareTo(commonStrings.INSERT) == 0:
-                    output: str = self.insert()
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                        self.pageContext.getOut().print_(output + "<br />")
-                elif self.getCommand().compareTo(commonStrings.DELETE) == 0:
-                    output: str = self.delete()
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                        self.pageContext.getOut().print_(output + "<br />")
-                elif self.getCommand().compareTo(commonStrings.UPDATE) == 0:
-                    output: str = self.update()
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                        self.pageContext.getOut().print_(output + "<br />")
-            return self.EVAL_BODY_INCLUDE
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.string.CommonStrings import CommonStrings
+                this.logUtilOfModifyTag.putF(stringBuffer.toString(), this, this.tagStrings.DO_START_TAG)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                discard
+            if (not jIsNil(this.getCommand())):
+                this.setHelper()
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                if this.getCommand().compareTo(commonStrings.INSERT) == 0:
+                    var output: string = this.insert()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                        this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                elif this.getCommand().compareTo(commonStrings.DELETE) == 0:
+                    var output: string = this.delete()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                        this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                elif this.getCommand().compareTo(commonStrings.UPDATE) == 0:
+                    var output: string = this.update()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                        this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+            return this.EVAL_BODY_INCLUDE
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return HelperTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return HelperTag.SKIP_BODY
 
+when declared(newModifyTagHook1):
+    newModifyTagHook1 = proc (tagHelperFactoryInterface: TagHelperFactoryInterface): HelperTag = newModifyTag(tagHelperFactoryInterface)
 

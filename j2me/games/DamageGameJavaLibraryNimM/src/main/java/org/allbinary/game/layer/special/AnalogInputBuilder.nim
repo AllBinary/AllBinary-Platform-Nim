@@ -29,6 +29,7 @@ proc newAnalogInputBuilder*(): AnalogInputBuilder
 proc getInstance*(t: typedesc[AnalogInputBuilder]): AnalogInputBuilder {.discardable.}
 method disable*(this: AnalogInputBuilder, inputProcessorArray: JArray[GameInputProcessor], collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer) {.base.}
 method enable*(this: AnalogInputBuilder, inputProcessorArray: JArray[GameInputProcessor], collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer) {.base.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/layer/special/SpecialUpGameInputProcessor as SpecialUpGameInputProcessorModule
@@ -64,6 +65,7 @@ proc instance*(t: typedesc[AnalogInputBuilder]): AnalogInputBuilder =
         AnalogInputBuilder_instanceValue = newAnalogInputBuilder()
     AnalogInputBuilder_instanceValue
 
+
 proc initAnalogInputBuilder*(this: AnalogInputBuilder) =
     discard
 
@@ -89,4 +91,10 @@ method enable*(this: AnalogInputBuilder, inputProcessorArray: JArray[GameInputPr
         inputProcessorArray[Canvas.LEFT] = newSpecialAnalogLeftGameInputProcessor(collidableDestroyableDamageableLayer)
         inputProcessorArray[Canvas.KEY_NUM0] = newSpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
         inputProcessorArray[Canvas.KEY_NUM5] = newSpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnalogInputBuilder() {.used.} =
+        discard AnalogInputBuilder.getInstance()
+        discard AnalogInputBuilder.instance
+
 

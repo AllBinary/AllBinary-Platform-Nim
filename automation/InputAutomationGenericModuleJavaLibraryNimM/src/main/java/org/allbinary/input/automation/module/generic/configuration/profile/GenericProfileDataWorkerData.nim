@@ -1,27 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    GenericProfileDataWorkerData* = ref object of JObject
+
+proc newGenericProfileDataWorkerData*(): GenericProfileDataWorkerData
+proc initGenericProfileDataWorkerData*(this: GenericProfileDataWorkerData)
+
+var GenericProfileDataWorkerData_NAMEValue: string
+var GenericProfileDataWorkerData_NAMESet = false
+proc NAME*(t: typedesc[GenericProfileDataWorkerData]): string =
+    if not GenericProfileDataWorkerData_NAMESet:
+        GenericProfileDataWorkerData_NAMESet = true
+        GenericProfileDataWorkerData_NAMEValue = "GENERIC_PROFILE_DATA_WORKER_NAME"
+    GenericProfileDataWorkerData_NAMEValue
+proc `NAME=`*(t: typedesc[GenericProfileDataWorkerData], value: string) =
+    GenericProfileDataWorkerData_NAMESet = true
+    GenericProfileDataWorkerData_NAMEValue = value
 
 
 
-class GenericProfileDataWorkerData:
-    NAME: str = "GENERIC_PROFILE_DATA_WORKER_NAME"
-    
+proc initGenericProfileDataWorkerData*(this: GenericProfileDataWorkerData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newGenericProfileDataWorkerData*(): GenericProfileDataWorkerData =
+    result = GenericProfileDataWorkerData()
+    initGenericProfileDataWorkerData(result)
 

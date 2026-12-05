@@ -1,162 +1,153 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio.music
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import android/app/Service as ServiceModule
+export ServiceModule
+import android/content/Intent as IntentModule
+export IntentModule
+import android/media/MediaPlayer as MediaPlayerModule
+export MediaPlayerModule
+import android/os/IBinder as IBinderModule
+export IBinderModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStateStrings as CommonStateStringsModule
+export CommonStateStringsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/audio/music/MusicRunnable as MusicRunnableModule
+export MusicRunnableModule
 
-import time
-import gc
-import threading
-from android.app.Service import Service
-from org.allbinary.thread.ARunnable import ARunnable
+type
+    BaseMusicService* = ref object of Service
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        commonStateStrings*: CommonStateStrings
+        ALREADY_PLAYING*: string
+        WAITING_FOR_MUSIC_TO_END*: string
+        player*: MediaPlayer
+        songId*: int32
+        leftVolume*: int32
+        rightVolume*: int32
+
+proc newBaseMusicService*(): BaseMusicService
+method onBind*(this: BaseMusicService, intent: Intent): IBinder {.discardable.}
+method onCreate*(this: BaseMusicService)
+method onDestroy*(this: BaseMusicService)
+method pause*(this: BaseMusicService)
+method resume*(this: BaseMusicService)
+method start*(this: BaseMusicService)
+method onStart*(this: BaseMusicService, intent: Intent, startid: int32)
+method onStartCommand*(this: BaseMusicService, intent: Intent, flags: int32, startId: int32): int32 {.discardable.}
+method onStartCommandIntent*(this: BaseMusicService, intent: Intent)
+
+import org/allbinary/android/NullAndroidCanvas as NullAndroidCanvasModule
+export NullAndroidCanvasModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/thread/ARunnable as ARunnableModule
+export ARunnableModule
+import org/allbinary/media/audio/music/MusicStrings as MusicStringsModule
+export MusicStringsModule
 
 
-class BaseMusicService(Service):
+# Java field initializers run after the base initializer
+proc initFieldsBaseMusicService(this: BaseMusicService) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonStateStrings = CommonStateStrings.getInstance()
+    this.ALREADY_PLAYING = "This is one song per music service"
+    this.WAITING_FOR_MUSIC_TO_END = "Waiting for music to end"
+    this.player = NullAndroidCanvas.NULL_MEDIA_PLAYER
+    this.songId = -1
+    this.leftVolume = -1
+    this.rightVolume = -1
+    discard
 
-    def _init_fields(self) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStateStrings import CommonStateStrings
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonStateStrings: CommonStateStrings = CommonStateStrings.getInstance()
-        self.ALREADY_PLAYING: str = "This is one song per music service"
-        self.WAITING_FOR_MUSIC_TO_END: str = "Waiting for music to end"
-        self.player: MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER
-        self.songId: int = -1
-        self.leftVolume: int = -1
-        self.rightVolume: int = -1
+proc initBaseMusicService*(this: BaseMusicService) =
+    when declared(initService): initService(this)
+    this.initFieldsBaseMusicService()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newBaseMusicService*(): BaseMusicService =
+    result = BaseMusicService()
+    initBaseMusicService(result)
 
-    def onBind(self, intent: Intent) -> IBinder:
-        from android.content.Intent import Intent
-        from android.os.IBinder import IBinder
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.BIND)
-        return None
-    
+method onBind*(this: BaseMusicService, intent: Intent): IBinder {.discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.BIND)
+        return nil
 
-    def onCreate(self) -> None:
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.CREATE)
-    
+method onCreate*(this: BaseMusicService) =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.CREATE)
 
-    def onDestroy(self) -> None:
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.DESTROY)
-        if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.PAUSE)
-            self.player.stop()
-            self.player.reset()
-            self.player.release()
-    
+method onDestroy*(this: BaseMusicService) =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.DESTROY)
+        if (not jSame(this.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.PAUSE)
+            this.player.stop()
+            this.player.reset()
+            this.player.release()
 
-    def pause(self) -> None:
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.PAUSE)
-            self.player.pause()
-    
+method pause*(this: BaseMusicService) =
+        if (not jSame(this.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.PAUSE)
+            this.player.pause()
 
-    def resume(self) -> None:
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER and not self.player.isPlaying():
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.RESUME)
-            self.player.start()
-    
+method resume*(this: BaseMusicService) =
+        if (not jSame(this.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and (not this.player.isPlaying()):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.RESUME)
+            this.player.start()
 
-    def start(self) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        self.player = MediaPlayer.create(self, self.songId)
-        self.player.setVolume((float(self.leftVolume)) / 100.0, (float(self.rightVolume)) / 100.0)
-        self.player.setLooping(False)
-        self.player.start()
-    
+method start*(this: BaseMusicService) =
+        this.player = MediaPlayer.create(this, this.songId)
+        this.player.setVolume((float32(this.leftVolume)) / 100.0'f32, (float32(this.rightVolume)) / 100.0'f32)
+        this.player.setLooping(false)
+        this.player.start()
 
-    def onStart(self, intent: Intent, startid: int) -> None:
-        from android.content.Intent import Intent
-        self.onStartCommandIntent(intent)
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.START)
-    
+method onStart*(this: BaseMusicService, intent: Intent, startid: int32) =
+        this.onStartCommandIntent(intent)
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.START)
 
-    def onStartCommand(self, intent: Intent, flags: int, startId: int) -> int:
-        from android.content.Intent import Intent
-        self.onStartCommandIntent(intent)
+method onStartCommand*(this: BaseMusicService, intent: Intent, flags: int32, startId: int32): int32 {.discardable.} =
+        this.onStartCommandIntent(intent)
         return Service.START_STICKY
-    
 
-    def onStartCommandIntent(self, intent: Intent) -> None:
-        from org.allbinary.media.audio.music.MusicStrings import MusicStrings
-        from android.content.Intent import Intent
-        from android.media.MediaPlayer import MediaPlayer
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.string.CommonStateStrings import CommonStateStrings
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStateStrings.ON_START_COMMAND)
-        musicStrings: MusicStrings = MusicStrings.getInstance()
-        if intent is not None:
-            command: int = intent.getIntExtra(self.commonStateStrings.ON_START_COMMAND, -1)
-            self.logUtil.putF(CommonLabels.getInstance().COMMAND_LABEL + command, self, self.commonStateStrings.ON_START_COMMAND)
+method onStartCommandIntent*(this: BaseMusicService, intent: Intent) =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.ON_START_COMMAND)
+        let musicStrings: MusicStrings = MusicStrings.getInstance()
+        if (not jIsNil(intent)):
+            let command: int32 = intent.getIntExtra(this.commonStateStrings.ON_START_COMMAND, -1)
+            this.logUtil.putF(jstr(CommonLabels.getInstance().COMMAND_LABEL) & jstr(command), this, this.commonStateStrings.ON_START_COMMAND)
             if command == 1:
-                self.pause()
+                this.pause()
                 return
             elif command == 2:
-                self.resume()
+                this.resume()
                 return
             else:
-                self.songId = intent.getIntExtra(musicStrings.SONG_EXTRA, -1)
-                self.leftVolume = intent.getIntExtra(musicStrings.LEFT_VOLUME, -1)
-                self.rightVolume = intent.getIntExtra(musicStrings.RIGHT_VOLUME, -1)
+                this.songId = intent.getIntExtra(musicStrings.SONG_EXTRA, -1)
+                this.leftVolume = intent.getIntExtra(musicStrings.LEFT_VOLUME, -1)
+                this.rightVolume = intent.getIntExtra(musicStrings.RIGHT_VOLUME, -1)
         else:
-            raise RuntimeError("Started service without intent")
-        if self.songId != -1:
-            gc.collect()
-            if self.player != NullAndroidCanvas.NULL_MEDIA_PLAYER and self.player.isPlaying():
-                player: MediaPlayer = self.player
-                self.logUtil.putF(self.ALREADY_PLAYING, self, self.commonStateStrings.ON_START_COMMAND)
-                class MusicRunnable(ARunnable):
-
-                    def _init_fields(self) -> None:
-                        self.baseMusicService: BaseMusicService = None
-                    
-
-                    def __init__(self, baseMusicService: BaseMusicService) -> None:
-                        super().__init__()
-                        self._init_fields()
-                        self.baseMusicService = baseMusicService
-                    
-
-                    def run(self) -> None:
-                        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-                        from org.allbinary.string.CommonStateStrings import CommonStateStrings
-                        from org.allbinary.string.CommonStrings import CommonStrings
-                        logUtil: LogUtil = LogUtil.getInstance()
-                        commonStrings: CommonStrings = CommonStrings.getInstance()
-                        commonStateStrings: CommonStateStrings = CommonStateStrings.getInstance()
-                        try:
-                            while self.player.isPlaying():
-                                logUtil.putF(self.baseMusicService.WAITING_FOR_MUSIC_TO_END, self, commonStateStrings.ON_START_COMMAND)
-                                time.sleep((1200) / 1000)
-                            self.baseMusicService.onStartCommandIntent(self.intent)
-                        except Exception as e:
-                            logUtil.put(commonStrings.EXCEPTION, self, commonStateStrings.ON_START_COMMAND, e)
-                runnable: object = MusicRunnable(self)
-                thread: threading.Thread = threading.Thread(target=runnable.run)
+            raise newJException("RuntimeException", "Started service without intent")
+        if this.songId != -1:
+            System.gc()
+            if (not jSame(this.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and this.player.isPlaying():
+                let player: MediaPlayer = this.player
+                this.logUtil.putF(this.ALREADY_PLAYING, this, this.commonStateStrings.ON_START_COMMAND)
+                let runnable: Runnable = newMusicRunnable(this, player, intent)
+                let thread: JThread = newJThread(runnable)
                 thread.start()
                 return
-            self.start()
-# from android.content.Intent import Intent
-# from android.media.MediaPlayer import MediaPlayer
-# from android.os.IBinder import IBinder
-# from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStateStrings import CommonStateStrings
-# from org.allbinary.string.CommonStrings import CommonStrings
+            this.start()
 
+when declared(newBaseMusicServiceHook0):
+    newBaseMusicServiceHook0 = proc (): Service = newBaseMusicService()
 

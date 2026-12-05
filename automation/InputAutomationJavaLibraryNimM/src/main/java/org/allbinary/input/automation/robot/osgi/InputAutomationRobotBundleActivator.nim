@@ -1,140 +1,151 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.robot.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/BundleActivator as BundleActivatorModule
+export BundleActivatorModule
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/osgi/framework/ServiceFactory as ServiceFactoryModule
+export ServiceFactoryModule
+import bundle/input/automation/robot/InputAutomationRobotChangeListener as InputAutomationRobotChangeListenerModule
+export InputAutomationRobotChangeListenerModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from org.osgi.framework.BundleActivator import BundleActivator
+type
+    InputAutomationRobotBundleActivator* = ref object of BundleActivator
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        inputRobotInterface*: JArray[InputRobotInterface]
+        serviceFactory*: ServiceFactory
+
+proc newInputAutomationRobotBundleActivator*(): InputAutomationRobotBundleActivator
+proc initInputAutomationRobotBundleActivator*(this: InputAutomationRobotBundleActivator)
+method init*(this: InputAutomationRobotBundleActivator) {.base.}
+method registerAsService*(this: InputAutomationRobotBundleActivator, bundleContext: BundleContext) {.base.}
+method getInputAutomationRobotChangeListener*(this: InputAutomationRobotBundleActivator, context: BundleContext): InputAutomationRobotChangeListener {.base, discardable.}
+method addRobots*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.}
+method removeRobots*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.}
+method start*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.}
+method stop*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.}
+method getServiceFactory*(this: InputAutomationRobotBundleActivator): JObject {.base, discardable.}
+method setServiceFactory*(this: InputAutomationRobotBundleActivator, serviceObject: ServiceFactory) {.base.}
+method getInputRobotInterface*(this: InputAutomationRobotBundleActivator): JArray[InputRobotInterface] {.base, discardable.}
+method setInputRobotInterface*(this: InputAutomationRobotBundleActivator, inputRobotInterface: JArray[InputRobotInterface]) {.base.}
+
+import org/osgi/framework/ServiceReference as ServiceReferenceModule
+export ServiceReferenceModule
+import bundle/input/automation/robot/InputAutomationRobotServiceInterface as InputAutomationRobotServiceInterfaceModule
+export InputAutomationRobotServiceInterfaceModule
+import org/allbinary/osgi/OSGIActivatorUtil as OSGIActivatorUtilModule
+export OSGIActivatorUtilModule
+import org/allbinary/input/automation/robot/osgi/InputAutomationRobotUtil as InputAutomationRobotUtilModule
+export InputAutomationRobotUtilModule
+import org/allbinary/input/automation/robot/osgi/InputAutomationRobotChangeEvent as InputAutomationRobotChangeEventModule
+export InputAutomationRobotChangeEventModule
 
 
-class InputAutomationRobotBundleActivator(BundleActivator):
-
-    def _init_fields(self) -> None:
-        from org.osgi.framework.ServiceFactory import ServiceFactory
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.inputRobotInterface: list[InputRobotInterface] = None
-        self.serviceFactory: ServiceFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationRobotBundleActivator(this: InputAutomationRobotBundleActivator) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self) -> None:
-        self._init_fields()
-        self.init()
     
+    discard
 
-    # throws Exception
-    def init(self) -> None:
-        raise RuntimeError()
-    
+proc initInputAutomationRobotBundleActivator*(this: InputAutomationRobotBundleActivator) =
+        this.initFieldsInputAutomationRobotBundleActivator()
+        this.init()
 
-    # throws Exception
-    def registerAsService(self, bundleContext: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.robot.InputAutomationRobotServiceInterface import InputAutomationRobotServiceInterface
-        from org.allbinary.osgi.OSGIActivatorUtil import OSGIActivatorUtil
-        OSGIActivatorUtil.registerAsService(bundleContext, self.getServiceFactory(), InputAutomationRobotServiceInterface.getName())
-    
+proc newInputAutomationRobotBundleActivator*(): InputAutomationRobotBundleActivator =
+    result = InputAutomationRobotBundleActivator()
+    initInputAutomationRobotBundleActivator(result)
 
-    # throws Exception
-    def getInputAutomationRobotChangeListener(self, context: BundleContext) -> InputAutomationRobotChangeListener:
-        from org.osgi.framework.BundleContext import BundleContext
-        from org.osgi.framework.ServiceReference import ServiceReference
-        from bundle.input.automation.robot.InputAutomationRobotChangeListener import InputAutomationRobotChangeListener
-        serviceReference: ServiceReference = context.getServiceReference(InputAutomationRobotChangeListener.getName())
-        if serviceReference is not None:
-            inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = context.getService(serviceReference)
-            if inputAutomationRobotChangeListener is None:
-                raise Exception("No Service For ServiceReference")
+method init*(this: InputAutomationRobotBundleActivator) {.base.} =
+        raise newJException("RuntimeException", "")
+
+method registerAsService*(this: InputAutomationRobotBundleActivator, bundleContext: BundleContext) {.base.} =
+        OSGIActivatorUtil.registerAsService(bundleContext, this.getServiceFactory(), "InputAutomationRobotServiceInterface".getName())
+
+method getInputAutomationRobotChangeListener*(this: InputAutomationRobotBundleActivator, context: BundleContext): InputAutomationRobotChangeListener {.base, discardable.} =
+        var serviceReference: ServiceReference = context.getServiceReference("InputAutomationRobotChangeListener".getName())
+        if (not jIsNil(serviceReference)):
+            var inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = InputAutomationRobotChangeListener(JObject(context.getService(serviceReference)))
+            if (jIsNil(inputAutomationRobotChangeListener)):
+                raise newJException("Exception", "No Service For ServiceReference")
             return inputAutomationRobotChangeListener
         else:
-            self.logUtil.putF("No ServiceReference: " + InputAutomationRobotChangeListener.getName(), self, "getInputAutomationRobotChangeListener")
-            return None
-    
+            this.logUtil.putF(jstr("No ServiceReference: ") & jstr("InputAutomationRobotChangeListener".getName()), this, "getInputAutomationRobotChangeListener")
+            return nil
 
-    def addRobots(self, context: BundleContext) -> None:
-        from org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil import InputAutomationRobotUtil
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.robot.InputAutomationRobotChangeListener import InputAutomationRobotChangeListener
+method addRobots*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "addRobots")
-            inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = self.getInputAutomationRobotChangeListener(context)
-            if inputAutomationRobotChangeListener is not None:
-                for index in range(0, len(self.getInputRobotInterface())):
-                    inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(self.getInputRobotInterface()[index])
-                    inputAutomationRobotChangeListener.onAdd(inputAutomationRobotChangeEvent)
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION, self, "addModules")
-    
+            this.logUtil.putF(this.commonStrings.START, this, "addRobots")
+            var inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = this.getInputAutomationRobotChangeListener(context)
+            if (not jIsNil(inputAutomationRobotChangeListener)):
+                block:
+                    var index: int32 = 0
+                    while index < this.getInputRobotInterface().length:
+                        defer: index = index +% 1
+                        var inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(this.getInputRobotInterface()[index])
+                        inputAutomationRobotChangeListener.onAdd(inputAutomationRobotChangeEvent)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(this.commonStrings.EXCEPTION, this, "addModules")
 
-    def removeRobots(self, context: BundleContext) -> None:
-        from org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil import InputAutomationRobotUtil
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.robot.InputAutomationRobotChangeListener import InputAutomationRobotChangeListener
+method removeRobots*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "removeRobots")
-            inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = self.getInputAutomationRobotChangeListener(context)
-            if inputAutomationRobotChangeListener is not None:
-                for index in range(0, len(self.getInputRobotInterface())):
-                    inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(self.getInputRobotInterface()[index])
-                    inputAutomationRobotChangeListener.onRemove(inputAutomationRobotChangeEvent)
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION, self, "removeRobots")
-    
+            this.logUtil.putF(this.commonStrings.START, this, "removeRobots")
+            var inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = this.getInputAutomationRobotChangeListener(context)
+            if (not jIsNil(inputAutomationRobotChangeListener)):
+                block:
+                    var index: int32 = 0
+                    while index < this.getInputRobotInterface().length:
+                        defer: index = index +% 1
+                        var inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(this.getInputRobotInterface()[index])
+                        inputAutomationRobotChangeListener.onRemove(inputAutomationRobotChangeEvent)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(this.commonStrings.EXCEPTION, this, "removeRobots")
 
-    # throws Exception
-    def start(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.START)
-        self.addRobots(context)
-        self.registerAsService(context)
-    
+method start*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START)
+        this.addRobots(context)
+        this.registerAsService(context)
 
-    # throws Exception
-    def stop(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        self.logUtil.putF("Stop", self, self.commonStrings.START)
-        self.removeRobots(context)
-    
+method stop*(this: InputAutomationRobotBundleActivator, context: BundleContext) {.base.} =
+        this.logUtil.putF("Stop", this, this.commonStrings.START)
+        this.removeRobots(context)
 
-    def getServiceFactory(self) -> object:
-        return self.serviceFactory
-    
+method getServiceFactory*(this: InputAutomationRobotBundleActivator): JObject {.base, discardable.} =
+        return this.serviceFactory
 
-    def setServiceFactory(self, serviceObject: ServiceFactory) -> None:
-        from org.osgi.framework.ServiceFactory import ServiceFactory
-        self.serviceFactory = serviceObject
-    
+method setServiceFactory*(this: InputAutomationRobotBundleActivator, serviceObject: ServiceFactory) {.base.} =
+        this.serviceFactory = serviceObject
 
-    def getInputRobotInterface(self) -> list[InputRobotInterface]:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        return self.inputRobotInterface
-    
+method getInputRobotInterface*(this: InputAutomationRobotBundleActivator): JArray[InputRobotInterface] {.base, discardable.} =
+        return this.inputRobotInterface
 
-    def setInputRobotInterface(self, inputRobotInterface: list[InputRobotInterface]) -> None:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        self.inputRobotInterface = inputRobotInterface
-# from org.osgi.framework.BundleContext import BundleContext
-# from org.osgi.framework.ServiceFactory import ServiceFactory
-# from org.osgi.framework.ServiceReference import ServiceReference
-# from bundle.input.automation.robot.InputAutomationRobotChangeListener import InputAutomationRobotChangeListener
-# from bundle.input.automation.robot.InputAutomationRobotServiceInterface import InputAutomationRobotServiceInterface
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.osgi.OSGIActivatorUtil import OSGIActivatorUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method setInputRobotInterface*(this: InputAutomationRobotBundleActivator, inputRobotInterface: JArray[InputRobotInterface]) {.base.} =
+        this.inputRobotInterface = inputRobotInterface
 

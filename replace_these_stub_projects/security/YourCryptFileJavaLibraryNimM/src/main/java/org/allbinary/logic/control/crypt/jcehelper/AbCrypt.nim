@@ -1,38 +1,48 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.crypt.jcehelper
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    AbCrypt* = ref object of JObject
+
+proc newAbCrypt*(algorithm: string, key: string): AbCrypt
+proc initAbCrypt*(this: AbCrypt, algorithm: string, key: string)
+method encrypt*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.}
+method decrypt*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.}
+method mutilate*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.}
 
 
 
-class AbCrypt:
-    
+proc initAbCrypt*(this: AbCrypt, algorithm: string, key: string) =
+        discard
+        discard
 
-    def __init__(self, algorithm: str, key: str) -> None:
-        pass
-    
+proc newAbCrypt*(algorithm: string, key: string): AbCrypt =
+    result = AbCrypt()
+    initAbCrypt(result, algorithm, key)
 
-    def encrypt(self, array: list[int]) -> list[int]:
-        return None
-    
+method encrypt*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.} =
+        return nil
 
-    def decrypt(self, array: list[int]) -> list[int]:
-        return None
-    
+method decrypt*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.} =
+        return nil
 
-    def mutilate(self, array: list[int]) -> list[int]:
-        return None
-
+method mutilate*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.} =
+        return nil
 

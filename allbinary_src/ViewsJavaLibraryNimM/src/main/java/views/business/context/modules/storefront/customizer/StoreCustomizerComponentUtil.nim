@@ -1,91 +1,112 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StoreCustomizerComponentUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newStoreCustomizerComponentUtil*(): StoreCustomizerComponentUtil
+proc initStoreCustomizerComponentUtil*(this: StoreCustomizerComponentUtil)
+proc getInstance*(t: typedesc[StoreCustomizerComponentUtil]): StoreCustomizerComponentUtil {.discardable.}
+method generate*(this: StoreCustomizerComponentUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): string {.base, discardable.}
+method generate*(this: StoreCustomizerComponentUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, allViewsToBeModifiedVector: BasicArrayList) {.base.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/visual/transform/generator/TransformGeneratorUtil as TransformGeneratorUtilModule
+export TransformGeneratorUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfo as TransformInfoModule
+export TransformInfoModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/business/context/modules/storefront/customizer/CustomizerUtil as CustomizerUtilModule
+export CustomizerUtilModule
+
+var StoreCustomizerComponentUtil_instanceValue: StoreCustomizerComponentUtil
+var StoreCustomizerComponentUtil_instanceSet = false
+proc instance*(t: typedesc[StoreCustomizerComponentUtil]): StoreCustomizerComponentUtil =
+    if not StoreCustomizerComponentUtil_instanceSet:
+        StoreCustomizerComponentUtil_instanceSet = true
+        StoreCustomizerComponentUtil_instanceValue = newStoreCustomizerComponentUtil()
+    StoreCustomizerComponentUtil_instanceValue
 
 
-class StoreCustomizerComponentUtil:
-    instance: StoreCustomizerComponentUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreCustomizerComponentUtil(this: StoreCustomizerComponentUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> StoreCustomizerComponentUtil:
+proc getInstance*(t: typedesc[StoreCustomizerComponentUtil]): StoreCustomizerComponentUtil {.discardable.} =
         return StoreCustomizerComponentUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initStoreCustomizerComponentUtil*(this: StoreCustomizerComponentUtil) =
+        this.initFieldsStoreCustomizerComponentUtil()
+        discard
 
-    # throws Exception
-    def generate(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> str:
-        from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Generating Modified Views For: " + transformInfoInterface.getName(), self, "generateModifiedViews()")
-        customizerUtil: CustomizerUtil = CustomizerUtil.getInstance()
-        allCustomizedViews: BasicArrayList = customizerUtil.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
-        size: int = allCustomizedViews.size()
-        for index in range(0, size):
-            nextTransformInfoInterface: TransformInfo = allCustomizedViews.get(index)
-            allViewsToBeModified: BasicArrayList = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.getName(), self, "generateModifiedViews()")
-            self.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
+proc newStoreCustomizerComponentUtil*(): StoreCustomizerComponentUtil =
+    result = StoreCustomizerComponentUtil()
+    initStoreCustomizerComponentUtil(result)
+
+method generate*(this: StoreCustomizerComponentUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): string {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Generating Modified Views For: ") & jstr(transformInfoInterface.getName()), this, "generateModifiedViews()")
+        let customizerUtil: CustomizerUtil = CustomizerUtil.getInstance()
+        var allCustomizedViews: BasicArrayList = customizerUtil.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
+        let size: int32 = allCustomizedViews.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var nextTransformInfoInterface: TransformInfo = TransformInfo(JObject(allCustomizedViews.get(index)))
+                var allViewsToBeModified: BasicArrayList = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtil.putF(jstr("View or component that was modified by a Customizer: ") & jstr(nextTransformInfoInterface.getName()), this, "generateModifiedViews()")
+                this.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
         return StringUtil.getInstance().EMPTY_STRING
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def generate(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, allViewsToBeModifiedVector: BasicArrayList) -> None:
-        from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil import TransformGeneratorUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        customizerUtil: CustomizerUtil = CustomizerUtil.getInstance()
-        size: int = allViewsToBeModifiedVector.size()
-        for index in range(0, size):
-            nextTransformInfoInterface: TransformInfo = allViewsToBeModifiedVector.get(index)
-            specifiedTransformInfoInterface: TransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Retrieved: " + specifiedTransformInfoInterface.getName(), self, "generateModifiedViews()")
-            TransformGeneratorUtil.getInstance().generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil import TransformGeneratorUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+method generate*(this: StoreCustomizerComponentUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, allViewsToBeModifiedVector: BasicArrayList) {.base.} =
+        let customizerUtil: CustomizerUtil = CustomizerUtil.getInstance()
+        let size: int32 = allViewsToBeModifiedVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var nextTransformInfoInterface: TransformInfo = TransformInfo(JObject(allViewsToBeModifiedVector.get(index)))
+                var specifiedTransformInfoInterface: TransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtil.putF(jstr("Retrieved: ") & jstr(specifiedTransformInfoInterface.getName()), this, "generateModifiedViews()")
+                TransformGeneratorUtil.getInstance().generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface)
 
+when defined(jStaticCheck):
+    proc jStaticCheckStoreCustomizerComponentUtil() {.used.} =
+        discard StoreCustomizerComponentUtil.getInstance()
+        discard StoreCustomizerComponentUtil.instance
 
-def _StoreCustomizerComponentUtil_instance() -> object:
-    return StoreCustomizerComponentUtil()
-
-lazy_static(StoreCustomizerComponentUtil, "instance", _StoreCustomizerComponentUtil_instance)
 

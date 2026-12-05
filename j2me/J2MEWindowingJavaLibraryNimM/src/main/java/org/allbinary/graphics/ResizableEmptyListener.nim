@@ -27,6 +27,7 @@ proc newResizableEmptyListener*(): ResizableEmptyListener
 method onResizable*(this: ResizableEmptyListener, isResizable: bool)
 
 
+
 proc initResizableEmptyListener*(this: ResizableEmptyListener) =
     discard
 

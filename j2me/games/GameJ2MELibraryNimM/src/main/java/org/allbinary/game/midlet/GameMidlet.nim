@@ -147,6 +147,7 @@ method getLoadGameForm*(this: GameMidlet): CommandForm {.base, discardable.}
 method setResized*(this: GameMidlet, resized: bool) {.base.}
 method isResized*(this: GameMidlet): bool {.base, discardable.}
 method isDemoLoading*(this: GameMidlet): bool {.base, discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
@@ -347,6 +348,7 @@ method pauseAppBackground*(this: GameMidlet, background: bool) {.base.} =
         this.logUtil.putF(this.commonStrings.START, this, this.PAUSE_APP_BACKGROUND)
         if (not jSame(this.allbinaryGameCanvasRunnableInterface, NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic)):
             this.allbinaryGameCanvasRunnableInterface.pause()
+            discard
         else:
             this.logUtil.putF("<<<<<< Null", this, this.PAUSE_APP_BACKGROUND)
         AllBinarySensorManager.getInstance().shutdown()
@@ -362,6 +364,7 @@ method unPauseAppBackground*(this: GameMidlet, background: bool) {.base.} =
         let gameCanvasRunnableInterface: GameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface
         if (not jSame(gameCanvasRunnableInterface, NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic)):
             gameCanvasRunnableInterface.unPause()
+            discard
         else:
             this.logUtil.putF("<<<<<< Null", this, this.UN_PAUSE_APP_BACKGROUND)
 
@@ -384,6 +387,7 @@ method destroyApp*(this: GameMidlet, unconditional: bool) =
                 this.stopGameCanvasRunnableInterface()
                 this.setGameCanvasRunnableInterface(NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic)
                 this.mediaShutdown()
+                discard
             else:
                 this.logUtil.putF("Midlet Managment Error: Midlet Should Only Be Destroyed Once", this, METHOD_NAME)
             jSuperStatement(procCall ProgressMidlet(this).destroyApp(true))
@@ -403,10 +407,12 @@ method startApp*(this: GameMidlet) =
             if (jSame(gameCanvasRunnableInterface, NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic)):
                 this.gameMidletStateFactory.setCurrentGameState(this.gameStateFactory.NO_GAME_STATE)
                 this.setDemo()
+                discard
             else:
                 this.logUtil.putF("GameCanvasRunnableInterface is available", this, START_APP)
                 if (jSame(gameCanvasRunnableInterface, this.getCurrentDisplayable())):
                     this.unPauseAppBackground(false)
+                    discard
                 else:
                     this.logUtil.putF("GameCanvasRunnableInterface is not current displayable", this, START_APP)
         except CatchableError as jcaught:
@@ -431,22 +437,27 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 if (not jSame(this.getDisplay().getCurrent(), gameCanvasRunnableInterface)) and allbinaryGameCanvasRunnableInterface.getType() != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic.getType():
                     this.setDisplay(Displayable(JObject(gameCanvasRunnableInterface)))
                 this.unPauseAppBackground(false)
+                discard
             elif (jSame(command, gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)):
                 let menuListener: MenuListener = MenuListener(JObject(displayable))
                 menuListener.close()
                 this.setDisplay(Displayable(JObject(gameCanvasRunnableInterface)))
                 this.unPauseAppBackground(false)
+                discard
             elif (jSame(command, gameCommandsFactory.EXIT_COMMAND)):
                 if GameMidletEventHandler.getInstance().getEventListenerInterfaceListP().size() == 0:
                     this.exitProgress(true)
                 GameMidletEventHandler.getInstance().fireEvent(newDemoGameMidletEvent(this, DemoGameMidletStateFactory.getInstance().NONE))
+                discard
             elif (jSame(command, gameCommandsFactory.EXIT_WITHOUT_PROGRESS_COMMAND)):
                 this.exitProgress(false)
+                discard
             elif (jSame(command, gameCommandsFactory.START_COMMAND)) or (jSame(command, gameCommandsFactory.RESTART_COMMAND)) or (jSame(command, gameCommandsFactory.CONTINUE_COMMAND)):
                 if this.gameMidletStateFactory.getCurrentGameState() != this.gameStateFactory.PLAYING_GAME_STATE or (jSame(command, gameCommandsFactory.RESTART_COMMAND)):
                     if this.gameStartTimeHelper.isTimeTNT():
                         if (jSame(command, gameCommandsFactory.START_COMMAND)) and this.isDemoLoading():
                             this.logUtil.putF("Trying to Start Game Before Loading Complete", this, this.midletStrings.COMMAND_ACTION)
+                            discard
                         else:
                             this.startedBefore = true
                             this.createGame()
@@ -461,6 +472,7 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 let lockableFeature: LockableFeature = LockableFeature(JObject(list.get(0)))
                 if list.size() > 0 and (not inApplicationPurchaseFactory.isPurchased(lockableFeature)):
                     inApplicationPurchaseFactory.purchase(lockableFeature)
+                    discard
                 else:
                     TextNotificationUtil.getInstance().fireSuccess("Already Purchased")
             elif (jSame(command, gameCommandsFactory.QUIT_COMMAND)):
@@ -473,21 +485,26 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                     this.setDemo()
             elif (jSame(command, this.myCommandsFactory.RESUME_COMMAND)):
                 this.unPauseAppBackground(false)
+                discard
             elif (jSame(command, this.myCommandsFactory.PAUSE_COMMAND)):
                 this.pauseAppBackground(false)
+                discard
             elif (jSame(command, this.myCommandsFactory.SET_DISPLAYABLE)):
                 this.pauseAppBackground(false)
                 this.setDisplay(displayable)
+                discard
             elif (jSame(command, gameCommandsFactory.SET_MENU_DISPLAYABLE)):
                 this.pauseAppBackground(false)
                 let menuListener: MenuListener = MenuListener(JObject(displayable))
                 menuListener.open()
                 this.setDisplay(displayable)
+                discard
             elif (jSame(command, gameCommandsFactory.START_TRACE)):
                 this.debugInterface.start()
                 let gameCanvas: AllBinaryGameCanvas = AllBinaryGameCanvas(JObject(allbinaryGameCanvasRunnableInterface))
                 gameCanvas.addCommand(gameCommandsFactory.STOP_TRACE)
                 gameCanvas.removeCommand(gameCommandsFactory.START_TRACE)
+                discard
             elif (jSame(command, gameCommandsFactory.STOP_TRACE)):
                 this.pauseAppBackground(false)
                 this.debugInterface.stop()
@@ -495,6 +512,7 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 let gameCanvas: AllBinaryGameCanvas = AllBinaryGameCanvas(JObject(allbinaryGameCanvasRunnableInterface))
                 gameCanvas.addCommand(gameCommandsFactory.START_TRACE)
                 gameCanvas.removeCommand(gameCommandsFactory.STOP_TRACE)
+                discard
             elif (jSame(command, gameCommandsFactory.DEFAULT_OPTIONS)):
                 let tempDisplayable: Displayable = displayable
                 if (tempDisplayable of GameOptionsForm):
@@ -505,6 +523,7 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                     var gameInputMappingCanvas: GameInputMappingCanvas = GameInputMappingCanvas(JObject(tempDisplayable))
                     gameInputMappingCanvas.update()
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getInputMappingInstructionsCanvas())
+                discard
             elif HighScoreCommandsFactory.getInstance().isHighScoreCommand(command):
                 let tempDisplayable: Displayable = displayable
                 if (tempDisplayable of HighScoresCanvas):
@@ -512,14 +531,17 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                     highScoresCanvas.updateCommand(command)
             elif (jSame(command, HighScoreCommands.getInstance().DISPLAY)):
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.createHighScoresCanvas())
+                discard
             elif (jSame(command, GameInputMappingInstructionsCanvas.CLOSE)):
                 let menuListener: MenuListener = MenuListener(JObject(displayable))
                 menuListener.close()
                 this.commandAction(GameInputMappingCanvas.DISPLAY, NullCanvas.NULL_CANVASStatic)
+                discard
             elif (jSame(command, GameInputMappingCanvas.DISPLAY)):
                 if J2MEUtil.isHTML():
                     this.pauseAppBackground(false)
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getInputMappingCanvas())
+                discard
             elif (jSame(command, GameInputMappingCanvas.DEFAULT)):
                 let tempDisplayable: Displayable = displayable
                 if (tempDisplayable of GameInputMappingCanvas):
@@ -535,9 +557,11 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 let inGameOptionsForm: CommandForm = inGameOptionsFormFactory.get()
                 inGameOptionsForm.setItemStateListener(allbinaryGameCanvasRunnableInterface)
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm)
+                discard
             elif (jSame(command, InGameOptionsForm.DEFAULT)):
                 let inGameOptionsForm: InGameOptionsForm = InGameOptionsForm(JObject(InGameOptionsFormFactory.getInstance().get()))
                 GameFeatureFormUtil.getInstance().setDefault(inGameOptionsForm)
+                discard
             elif (jSame(command, gameCommandsFactory.DISPLAY_OPTIONS)):
                 AllBinaryMediaManager.setMuted(true)
                 this.stopAll()
@@ -546,6 +570,7 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 ResizableListenerHandler.getInstance().fireEvent(true)
                 this.setResized(false)
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getGameOptionsForm())
+                discard
             elif (jSame(command, gameCommandsFactory.CLOSE_OPTIONS)):
                 ResizableListenerHandler.getInstance().fireEvent(false)
                 this.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
@@ -559,6 +584,7 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 if this.isResized() or this.fullScreenUtil.isScreenChange(this.isFullScreen):
                     this.updateFullScreen()
                 AllBinaryMediaManager.setMuted(false)
+                discard
             elif (jSame(command, gameCommandsFactory.DISPLAY_LOAD_FORM)):
                 this.pauseAppBackground(false)
                 let keyValuePersistance: KeyValuePersistance = GamePersistanceSingleton.getInstance()
@@ -567,9 +593,11 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 if this.getLoadGameForm() == CommandForm.getNullCommandForm():
                     let layerManager: AllBinaryGameLayerManager = this.createGameLayerManager()
                     this.setLoadGameForm(newLoadGameForm(this, "Load Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor()))
+                    discard
                 else:
                     this.getLoadGameForm().update()
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getLoadGameForm())
+                discard
             elif (jSame(command, gameCommandsFactory.LOAD_FILE)):
                 let loadGameForm: LoadGameForm = LoadGameForm(JObject(this.getLoadGameForm()))
                 let index: int32 = loadGameForm.getSelectedId()
@@ -595,6 +623,7 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                 this.pauseAppBackground(false)
                 keyValuePersistance.save(this.abeClientInformation, this.getCurrentStateHashtable())
                 this.unPauseAppBackground(false)
+                discard
             elif (jSame(command, HighScoreUtil.SUBMIT_TEXTBOX_COMMAND)):
                 this.logUtil.putF("Submitted Score", this, this.COMMAND_ACTION)
                 if (displayable of HighScoreTextBox):
@@ -602,18 +631,23 @@ method commandAction*(this: GameMidlet, command: Command, displayable: Displayab
                     highScoreTextBox.submitted = true
                 allbinaryGameCanvasRunnableInterface.setHighScoreSubmitted(true)
                 this.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
+                discard
             elif (jSame(command, gameCommandsFactory.DISPLAY_ABOUT)):
                 this.aboutCommandProcessor.process(this, gameCommandsFactory.SET_MENU_DISPLAYABLE, this.getAboutCanvas())
+                discard
             elif (jSame(command, gameCommandsFactory.OPEN_WEB_URL)):
                 this.webCommandProcessor.process(this, gameCommandsFactory.OPEN_WEB_URL, NullCanvas.NULL_CANVASStatic)
+                discard
             elif (jSame(command, gameCommandsFactory.TOGGLE_KEYBOARD)):
                 let virtualKeyboardEventHandler: VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
                 virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.SHOW_EVENT)
+                discard
             elif this.tsUtil.compareTo(command.getLabel(), gameCommandsFactory.TOGGLE_FULLSCREEN.getLabel()) == 0:
                 let mainFeatureFactory: MainFeatureFactory = MainFeatureFactory.getInstance()
                 let isFullScreen: bool = this.features.isFeature(mainFeatureFactory.FULL_SCREEN)
                 if isFullScreen:
                     this.features.removeDefault(mainFeatureFactory.FULL_SCREEN)
+                    discard
                 else:
                     this.features.addDefault(mainFeatureFactory.FULL_SCREEN)
                 this.updateFullScreen()
@@ -665,12 +699,14 @@ method stopGameCanvasRunnableInterface*(this: GameMidlet) {.base.} =
         if (not jSame(gameCanvasRunnableInterface, NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic)):
             this.logUtil.putF(newStringMaker().append("Set Running False: ").append(gameCanvasRunnableInterface.toString()).toString(), this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
             gameCanvasRunnableInterface.setRunning(false)
+            discard
         else:
             this.logUtil.putF("StopGame - Could Not Stop", this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
         ThreadUtil.getInstance().join(this.thread)
         let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
         if this.features.isFeature(MainFeatureFactory.getInstance().LOAD_ALL):
             progressCanvas.addNormalPortion(50, "Stopped Game Runnable")
+            discard
         else:
             progressCanvas.addNormalPortion(50, "Stopped Main Runnable")
         this.logUtil.putF(this.commonStrings.END, this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)

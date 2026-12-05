@@ -25,13 +25,16 @@ export RunnableModule
 type
     RunnableInterface* = ref object of Runnable
 
+proc newRunnableInterface*(): RunnableInterface = RunnableInterface()
 
-method isRunning*(this: RunnableInterface): bool {.base, discardable.} =
+
+
+method isRunning*(this: RunnableInterface): bool {.discardable.} =
         raise newJException("AbstractMethodError", "isRunning")
 
-method setRunning*(this: RunnableInterface, isRunning: bool) {.base.} =
+method setRunning*(this: RunnableInterface, isRunning: bool) =
         raise newJException("AbstractMethodError", "setRunning")
 
-method setThread*(this: RunnableInterface, thread: JThread) {.base.} =
+method setThread*(this: RunnableInterface, thread: JThread) =
         raise newJException("AbstractMethodError", "setThread")
 

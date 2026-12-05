@@ -41,6 +41,7 @@ type
 proc newRemoteHighScoresProcessor*(): RemoteHighScoresProcessor
 proc initRemoteHighScoresProcessor*(this: RemoteHighScoresProcessor)
 method process*(this: RemoteHighScoresProcessor, remoteHighScores: RemoteHighScores, abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo)
+
 import org/allbinary/game/GameInfoData as GameInfoDataModule
 export GameInfoDataModule
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule

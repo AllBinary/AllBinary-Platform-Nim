@@ -23,6 +23,9 @@ export CollidableBaseBehaviorModule
 type
     CollidableBaseBehaviorFactoryInterface* = ref object of JObject
 
+proc newCollidableBaseBehaviorFactoryInterface*(): CollidableBaseBehaviorFactoryInterface = CollidableBaseBehaviorFactoryInterface()
+
+
 
 method createBehavior*(this: CollidableBaseBehaviorFactoryInterface): CollidableBaseBehavior {.base, discardable.} =
         raise newJException("AbstractMethodError", "createBehavior")

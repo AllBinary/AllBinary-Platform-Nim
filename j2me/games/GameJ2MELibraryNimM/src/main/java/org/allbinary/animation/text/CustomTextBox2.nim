@@ -33,6 +33,7 @@ proc newCustomTextBox2*(cmdListener: CommandListener, label: string, text: strin
 proc initCustomTextBox2*(this: CustomTextBox2, cmdListener: CommandListener, label: string, text: string, maxSize: int32, constraints: int32, font: Font, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
 
 
+
 proc initCustomTextBox2*(this: CustomTextBox2, cmdListener: CommandListener, label: string, text: string, maxSize: int32, constraints: int32, font: Font, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) =
         initCustomTextBox(this, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
         this.getTextFieldItem().setFocus(true)

@@ -32,3 +32,9 @@ proc newNullOpenGLProcessorFactory*(): NullOpenGLProcessorFactory =
 proc getInstance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor {.discardable.} =
         return NullOpenGLProcessorFactory.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullOpenGLProcessorFactory() {.used.} =
+        discard NullOpenGLProcessorFactory.getInstance()
+        discard NullOpenGLProcessorFactory.instance
+
+

@@ -1,51 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ParentInventoryTagHelper* = ref object of JObject
+
+proc newParentInventoryTagHelper*(): ParentInventoryTagHelper
+proc getInstance*(t: typedesc[ParentInventoryTagHelper]): ParentInventoryTagHelper {.discardable.}
+method isValid*(this: ParentInventoryTagHelper, tagClass: JObject, parentTag: Tag) {.base.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import tags/HelperTag as HelperTagModule
+export HelperTagModule
+
+var ParentInventoryTagHelper_instanceValue: ParentInventoryTagHelper
+var ParentInventoryTagHelper_instanceSet = false
+proc instance*(t: typedesc[ParentInventoryTagHelper]): ParentInventoryTagHelper =
+    if not ParentInventoryTagHelper_instanceSet:
+        ParentInventoryTagHelper_instanceSet = true
+        ParentInventoryTagHelper_instanceValue = newParentInventoryTagHelper()
+    ParentInventoryTagHelper_instanceValue
 
 
-class ParentInventoryTagHelper:
-    instance: ParentInventoryTagHelper = None
-    
+proc initParentInventoryTagHelper*(this: ParentInventoryTagHelper) =
+    discard
 
-    @staticmethod
-    def getInstance() -> ParentInventoryTagHelper:
+proc newParentInventoryTagHelper*(): ParentInventoryTagHelper =
+    result = ParentInventoryTagHelper()
+    initParentInventoryTagHelper(result)
+
+proc getInstance*(t: typedesc[ParentInventoryTagHelper]): ParentInventoryTagHelper {.discardable.} =
         return ParentInventoryTagHelper.instance
-    
 
-    # throws Exception
-    def isValid(self, tagClass: object, parentTag: Tag) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if parentTag is None:
-            raise Exception("Must have parent tag.")
-        elif not (isinstance(parentTag, HelperTag)):
-            stringBuffer: StringMaker = StringMaker()
+method isValid*(this: ParentInventoryTagHelper, tagClass: JObject, parentTag: Tag) {.base.} =
+        if (jIsNil(parentTag)):
+            raise newJException("Exception", "Must have parent tag.")
+        elif (not ((parentTag of HelperTag))):
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Must have at least a ")
             stringBuffer.append("tags.HelperTag")
             stringBuffer.append(" as parent")
             stringBuffer.append("and not: ")
-            stringBuffer.append(type(parentTag).__module__ + "." + type(parentTag).__qualname__)
-            raise Exception(str(stringBuffer))
-# from javax.servlet.jsp.tagext.Tag import Tag
-# from org.allbinary.logic.string.StringMaker import StringMaker
+            stringBuffer.append(jClassName(parentTag))
+            raise newJException("Exception", stringBuffer.toString())
 
+when defined(jStaticCheck):
+    proc jStaticCheckParentInventoryTagHelper() {.used.} =
+        discard ParentInventoryTagHelper.getInstance()
+        discard ParentInventoryTagHelper.instance
 
-def _ParentInventoryTagHelper_instance() -> object:
-    return ParentInventoryTagHelper()
-
-lazy_static(ParentInventoryTagHelper, "instance", _ParentInventoryTagHelper_instance)
 

@@ -35,6 +35,7 @@ proc initScrollSelectionFormTempHorizontalPaintable*(this: ScrollSelectionFormTe
 method paint*(this: ScrollSelectionFormTempHorizontalPaintable, graphics: Graphics, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsScrollSelectionFormTempHorizontalPaintable(this: ScrollSelectionFormTempHorizontalPaintable) =
     

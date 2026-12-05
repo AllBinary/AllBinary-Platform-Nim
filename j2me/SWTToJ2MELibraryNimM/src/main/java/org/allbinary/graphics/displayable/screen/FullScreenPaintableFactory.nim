@@ -54,3 +54,9 @@ proc newFullScreenPaintableFactory*(): FullScreenPaintableFactory =
 proc getInstance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFactory {.discardable.} =
         return FullScreenPaintableFactory.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckFullScreenPaintableFactory() {.used.} =
+        discard FullScreenPaintableFactory.getInstance()
+        discard FullScreenPaintableFactory.instance
+
+

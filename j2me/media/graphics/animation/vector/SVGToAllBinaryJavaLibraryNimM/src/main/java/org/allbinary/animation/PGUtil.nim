@@ -53,3 +53,9 @@ method flattenCubicBezier*(this: PGUtil, x0: int32, y0: int32, x1: int32, y1: in
                     outY[count[0]] = y
                     count[0] = count[0] +% 1
 
+when defined(jStaticCheck):
+    proc jStaticCheckPGUtil() {.used.} =
+        discard PGUtil.getInstance()
+        discard PGUtil.instance
+
+

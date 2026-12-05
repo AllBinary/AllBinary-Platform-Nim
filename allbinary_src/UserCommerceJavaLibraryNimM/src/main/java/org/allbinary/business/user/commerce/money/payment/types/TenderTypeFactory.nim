@@ -1,43 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/payment/types/TenderType as TenderTypeModule
+export TenderTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TenderTypeFactory* = ref object of JObject
+        CREDITCARD*: TenderType
+        CHECK*: TenderType
+        ACH*: TenderType
+
+proc newTenderTypeFactory*(): TenderTypeFactory
+proc getInstance*(t: typedesc[TenderTypeFactory]): TenderTypeFactory {.discardable.}
 
 
-class TenderTypeFactory:
-    instance: TenderTypeFactory = None
+var TenderTypeFactory_instanceValue: TenderTypeFactory
+var TenderTypeFactory_instanceSet = false
+proc instance*(t: typedesc[TenderTypeFactory]): TenderTypeFactory =
+    if not TenderTypeFactory_instanceSet:
+        TenderTypeFactory_instanceSet = true
+        TenderTypeFactory_instanceValue = newTenderTypeFactory()
+    TenderTypeFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.CREDITCARD: TenderType = TenderType("Credit Card")
-        self.CHECK: TenderType = TenderType("Check")
-        self.ACH: TenderType = TenderType("Ach")
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsTenderTypeFactory(this: TenderTypeFactory) =
+    this.CREDITCARD = newTenderType("Credit Card")
+    this.CHECK = newTenderType("Check")
+    this.ACH = newTenderType("Ach")
+    discard
 
-    @staticmethod
-    def getInstance() -> TenderTypeFactory:
+proc initTenderTypeFactory*(this: TenderTypeFactory) =
+    this.initFieldsTenderTypeFactory()
+
+proc newTenderTypeFactory*(): TenderTypeFactory =
+    result = TenderTypeFactory()
+    initTenderTypeFactory(result)
+
+proc getInstance*(t: typedesc[TenderTypeFactory]): TenderTypeFactory {.discardable.} =
         return TenderTypeFactory.instance
-from org.allbinary.business.user.commerce.money.payment.types.TenderType import TenderType
 
+when defined(jStaticCheck):
+    proc jStaticCheckTenderTypeFactory() {.used.} =
+        discard TenderTypeFactory.getInstance()
+        discard TenderTypeFactory.instance
 
-def _TenderTypeFactory_instance() -> object:
-    return TenderTypeFactory()
-
-lazy_static(TenderTypeFactory, "instance", _TenderTypeFactory_instance)
 

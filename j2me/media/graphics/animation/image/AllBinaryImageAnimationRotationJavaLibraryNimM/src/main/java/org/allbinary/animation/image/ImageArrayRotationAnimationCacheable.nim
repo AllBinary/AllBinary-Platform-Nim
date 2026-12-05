@@ -32,6 +32,7 @@ proc newImageArrayRotationAnimationCacheable*(anyType: JObject, animationBehavio
 proc initImageArrayRotationAnimationCacheable*(this: ImageArrayRotationAnimationCacheable, anyType: JObject, animationBehavior: AnimationBehavior)
 method getKey*(this: ImageArrayRotationAnimationCacheable): JObject {.discardable.}
 method toString*(this: ImageArrayRotationAnimationCacheable): string {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

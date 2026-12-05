@@ -35,6 +35,7 @@ method loop*(this: GameTickTimeDelayHelper) {.base.}
 method getTimeFromStart*(this: GameTickTimeDelayHelper): int64 {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameTickTimeDelayHelper(this: GameTickTimeDelayHelper) =
     this.timeDelta = 0
@@ -58,6 +59,7 @@ method setStartTime*(this: GameTickTimeDelayHelper): int64 {.base, discardable.}
 method loop*(this: GameTickTimeDelayHelper) {.base.} =
         if this.lastStartTime == Long.MIN_VALUE:
             this.timeDelta = 0'i64
+            discard
         else:
             this.timeDelta = jCurrentTimeMillis() -% this.lastStartTime
 

@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[FrameUtil]): FrameUtil {.discardable.}
 method getFrameForAngle*(this: FrameUtil, angle: int16, angleIncrement: int32): int32 {.base, discardable.}
 method getFrameAngle*(this: FrameUtil, frame: int32, angleIncrement: int32): int32 {.base, discardable.}
 method adjustAngleToFrameAngle*(this: FrameUtil, currentAngle: int32): int32 {.base, discardable.}
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[FrameUtil]): FrameUtil =
         FrameUtil_instanceSet = true
         FrameUtil_instanceValue = newFrameUtil()
     FrameUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[FrameUtil]): FrameUtil {.discardable.} =
         return FrameUtil.instance
@@ -68,4 +70,10 @@ method adjustAngleToFrameAngle*(this: FrameUtil, currentAngle: int32): int32 {.b
             while currentAngle < 0:
                 currentAngle = (currentAngle +% int32(angleFactory.TOTAL_ANGLE))
         return currentAngle
+
+when defined(jStaticCheck):
+    proc jStaticCheckFrameUtil() {.used.} =
+        discard FrameUtil.getInstance()
+        discard FrameUtil.instance
+
 

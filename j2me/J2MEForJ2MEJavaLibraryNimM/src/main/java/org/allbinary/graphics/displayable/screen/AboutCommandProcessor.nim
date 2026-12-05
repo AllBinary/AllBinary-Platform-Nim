@@ -31,6 +31,7 @@ proc newAboutCommandProcessor*(): AboutCommandProcessor
 proc getInstance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor {.discardable.}
 method process*(this: AboutCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.}
 
+
 var AboutCommandProcessor_instanceValue: AboutCommandProcessor
 var AboutCommandProcessor_instanceSet = false
 proc instance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor =
         AboutCommandProcessor_instanceSet = true
         AboutCommandProcessor_instanceValue = newAboutCommandProcessor()
     AboutCommandProcessor_instanceValue
+
 
 proc initAboutCommandProcessor*(this: AboutCommandProcessor) =
     discard
@@ -51,4 +53,10 @@ proc getInstance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor {.d
 
 method process*(this: AboutCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.} =
         midletCommandListener.commandAction(command, canvas)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAboutCommandProcessor() {.used.} =
+        discard AboutCommandProcessor.getInstance()
+        discard AboutCommandProcessor.instance
+
 

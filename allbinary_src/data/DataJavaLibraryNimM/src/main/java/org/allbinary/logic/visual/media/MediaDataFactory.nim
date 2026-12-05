@@ -1,60 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.media
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/media/MediaData as MediaDataModule
+export MediaDataModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MediaDataFactory* = ref object of JObject
+        AVI*: MediaData
+        BMP*: MediaData
+        CEL*: MediaData
+        FITS*: MediaData
+        FLI*: MediaData
+        GBR*: MediaData
+        GIF*: MediaData
+        GIH*: MediaData
+        JPG*: MediaData
+        PIX*: MediaData
+        PNG*: MediaData
+        PNM*: MediaData
+        PSD*: MediaData
+        PSP*: MediaData
+        PS*: MediaData
+        SGI*: MediaData
+        SWF*: MediaData
+        TGA*: MediaData
+        TIFF*: MediaData
+        WMF*: MediaData
+
+proc newMediaDataFactory*(): MediaDataFactory
+proc getInstance*(t: typedesc[MediaDataFactory]): MediaDataFactory {.discardable.}
 
 
-class MediaDataFactory:
-    instance: MediaDataFactory = None
+var MediaDataFactory_instanceValue: MediaDataFactory
+var MediaDataFactory_instanceSet = false
+proc instance*(t: typedesc[MediaDataFactory]): MediaDataFactory =
+    if not MediaDataFactory_instanceSet:
+        MediaDataFactory_instanceSet = true
+        MediaDataFactory_instanceValue = newMediaDataFactory()
+    MediaDataFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.AVI: MediaData = MediaData("avi")
-        self.BMP: MediaData = MediaData("bmp")
-        self.CEL: MediaData = MediaData("cel")
-        self.FITS: MediaData = MediaData("fits")
-        self.FLI: MediaData = MediaData("fli")
-        self.GBR: MediaData = MediaData("gbr")
-        self.GIF: MediaData = MediaData("gif")
-        self.GIH: MediaData = MediaData("gih")
-        self.JPG: MediaData = MediaData("jpg")
-        self.PIX: MediaData = MediaData("pix")
-        self.PNG: MediaData = MediaData("png")
-        self.PNM: MediaData = MediaData("pnm")
-        self.PSD: MediaData = MediaData("psd")
-        self.PSP: MediaData = MediaData("psp")
-        self.PS: MediaData = MediaData("ps")
-        self.SGI: MediaData = MediaData("SGI")
-        self.SWF: MediaData = MediaData("swf")
-        self.TGA: MediaData = MediaData("tga")
-        self.TIFF: MediaData = MediaData("tiff")
-        self.WMF: MediaData = MediaData("wmf")
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsMediaDataFactory(this: MediaDataFactory) =
+    this.AVI = newMediaData("avi")
+    this.BMP = newMediaData("bmp")
+    this.CEL = newMediaData("cel")
+    this.FITS = newMediaData("fits")
+    this.FLI = newMediaData("fli")
+    this.GBR = newMediaData("gbr")
+    this.GIF = newMediaData("gif")
+    this.GIH = newMediaData("gih")
+    this.JPG = newMediaData("jpg")
+    this.PIX = newMediaData("pix")
+    this.PNG = newMediaData("png")
+    this.PNM = newMediaData("pnm")
+    this.PSD = newMediaData("psd")
+    this.PSP = newMediaData("psp")
+    this.PS = newMediaData("ps")
+    this.SGI = newMediaData("SGI")
+    this.SWF = newMediaData("swf")
+    this.TGA = newMediaData("tga")
+    this.TIFF = newMediaData("tiff")
+    this.WMF = newMediaData("wmf")
+    discard
 
-    @staticmethod
-    def getInstance() -> MediaDataFactory:
+proc initMediaDataFactory*(this: MediaDataFactory) =
+    this.initFieldsMediaDataFactory()
+
+proc newMediaDataFactory*(): MediaDataFactory =
+    result = MediaDataFactory()
+    initMediaDataFactory(result)
+
+proc getInstance*(t: typedesc[MediaDataFactory]): MediaDataFactory {.discardable.} =
         return MediaDataFactory.instance
-from org.allbinary.logic.visual.media.MediaData import MediaData
 
+when defined(jStaticCheck):
+    proc jStaticCheckMediaDataFactory() {.used.} =
+        discard MediaDataFactory.getInstance()
+        discard MediaDataFactory.instance
 
-def _MediaDataFactory_instance() -> object:
-    return MediaDataFactory()
-
-lazy_static(MediaDataFactory, "instance", _MediaDataFactory_instance)
 

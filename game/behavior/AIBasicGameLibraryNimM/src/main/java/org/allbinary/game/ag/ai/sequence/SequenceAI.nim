@@ -41,6 +41,15 @@ method setIndex*(this: SequenceAI, index: int32) {.base.}
 method getSelectedArtificialIntelligenceInterface*(this: SequenceAI): ArtificialIntelligenceInterface {.base, discardable.}
 method getName*(this: SequenceAI): string {.discardable.}
 method toString*(this: SequenceAI): string {.discardable.}
+
+var SequenceAI_SEQUENCE_AIValue: string
+var SequenceAI_SEQUENCE_AISet = false
+proc SEQUENCE_AIPrivate*(t: typedesc[SequenceAI]): string =
+    if not SequenceAI_SEQUENCE_AISet:
+        SequenceAI_SEQUENCE_AISet = true
+        SequenceAI_SEQUENCE_AIValue = "Sequence AI"
+    SequenceAI_SEQUENCE_AIValue
+
 import org/allbinary/ai/ArtificialIntelligence as ArtificialIntelligenceModule
 export ArtificialIntelligenceModule
 import org/allbinary/ai/ArtificialIntelligenceTransitionInterface as ArtificialIntelligenceTransitionInterfaceModule
@@ -50,13 +59,6 @@ export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
-var SequenceAI_SEQUENCE_AIValue: string
-var SequenceAI_SEQUENCE_AISet = false
-proc SEQUENCE_AIStatic*(t: typedesc[SequenceAI]): string =
-    if not SequenceAI_SEQUENCE_AISet:
-        SequenceAI_SEQUENCE_AISet = true
-        SequenceAI_SEQUENCE_AIValue = "Sequence AI"
-    SequenceAI_SEQUENCE_AIValue
 
 # Java field initializers run after the base initializer
 proc initFieldsSequenceAI(this: SequenceAI) =
@@ -91,7 +93,7 @@ method getSelectedArtificialIntelligenceInterface*(this: SequenceAI): Artificial
         return this.getArtificialIntelligenceInterface()[this.index]
 
 method getName*(this: SequenceAI): string {.discardable.} =
-        return SequenceAI.SEQUENCE_AIStatic
+        return SequenceAI.SEQUENCE_AIPrivate
 
 method toString*(this: SequenceAI): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()

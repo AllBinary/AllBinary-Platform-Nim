@@ -38,6 +38,7 @@ proc initStartIntermissionProcessor*(this: StartIntermissionProcessor, gameCanva
 method process*(this: StartIntermissionProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsStartIntermissionProcessor(this: StartIntermissionProcessor) =
     this.logUtil = LogUtil.getInstance()

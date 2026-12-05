@@ -120,3 +120,9 @@ method getAllSurroundingAt*(this: CellPositionsUtil, geographicMapInterface: Bas
                     reusableSurroundingList.add(geographicMapCellPosition)
         return reusableSurroundingList
 
+when defined(jStaticCheck):
+    proc jStaticCheckCellPositionsUtil() {.used.} =
+        discard CellPositionsUtil.getInstance()
+        discard CellPositionsUtil.instance
+
+

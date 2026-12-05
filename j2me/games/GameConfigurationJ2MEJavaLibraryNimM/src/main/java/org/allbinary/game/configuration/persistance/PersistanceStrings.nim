@@ -35,6 +35,7 @@ type
 proc newPersistanceStrings*(): PersistanceStrings
 proc getInstance*(t: typedesc[PersistanceStrings]): PersistanceStrings {.discardable.}
 
+
 var PersistanceStrings_instanceValue: PersistanceStrings
 var PersistanceStrings_instanceSet = false
 proc instance*(t: typedesc[PersistanceStrings]): PersistanceStrings =
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[PersistanceStrings]): PersistanceStrings =
         PersistanceStrings_instanceSet = true
         PersistanceStrings_instanceValue = newPersistanceStrings()
     PersistanceStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPersistanceStrings(this: PersistanceStrings) =
@@ -67,4 +69,10 @@ proc newPersistanceStrings*(): PersistanceStrings =
 
 proc getInstance*(t: typedesc[PersistanceStrings]): PersistanceStrings {.discardable.} =
         return PersistanceStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckPersistanceStrings() {.used.} =
+        discard PersistanceStrings.getInstance()
+        discard PersistanceStrings.instance
+
 

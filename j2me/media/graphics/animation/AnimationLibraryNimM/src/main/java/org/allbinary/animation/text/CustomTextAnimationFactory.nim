@@ -51,6 +51,7 @@ method getInstance*(this: CustomTextAnimationFactory, instanceId: int32): Animat
 method setInitialScale*(this: CustomTextAnimationFactory, scaleProperties: ScaleProperties)
 method getWidth*(this: CustomTextAnimationFactory): int32 {.base, discardable.}
 method getHeight*(this: CustomTextAnimationFactory): int32 {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/animation/text/CustomTextAnimation as CustomTextAnimationModule
@@ -95,6 +96,7 @@ method getInstance*(this: CustomTextAnimationFactory, instanceId: int32): Animat
         var customTextAnimation: CustomTextAnimation = nil
         if this.dx != 0 or this.dy != 0:
             customTextAnimation = newAdjustCustomTextAnimation(this.text, this.scaleProperties.scaleHeight, this.dx, this.dy, this.animationBehaviorFactory.getOrCreateInstance())
+            discard
         else:
             customTextAnimation = newCustomTextAnimation(this.text, this.scaleProperties.scaleHeight, this.animationBehaviorFactory.getOrCreateInstance())
         customTextAnimation.setBasicColorP(this.basicColor)
@@ -108,4 +110,9 @@ method getWidth*(this: CustomTextAnimationFactory): int32 {.base, discardable.} 
 
 method getHeight*(this: CustomTextAnimationFactory): int32 {.base, discardable.} =
         return this.font.getHeight()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCustomTextAnimationFactory() {.used.} =
+        discard CustomTextAnimationFactory.createDXY(default(string), default(int32), default(int32), default(int32), default(AnimationBehaviorFactory))
+
 

@@ -95,14 +95,16 @@ method paintDebug*(this: AllBinaryJ2METiledLayer, graphics: Graphics) {.base.} =
         block:
             var rowIndex: int32 = firstRow
             while rowIndex < totalRows:
-                defer: rowIndex = rowIndex +% 1
-                defer: y = y +% tileHeight
+                defer:
+                    rowIndex = rowIndex +% 1
+                    y = y +% tileHeight
                 x = x0
                 block:
                     var columnIndex: int32 = firstColumn
                     while columnIndex < totalColumns:
-                        defer: columnIndex = columnIndex +% 1
-                        defer: x = x +% tileWidth
+                        defer:
+                            columnIndex = columnIndex +% 1
+                            x = x +% tileWidth
                         tile = this.tiledLayerP.getCell(columnIndex, rowIndex)
                         if tile < 0:
                             tile = this.tiledLayerP.getAnimatedTile(tile)

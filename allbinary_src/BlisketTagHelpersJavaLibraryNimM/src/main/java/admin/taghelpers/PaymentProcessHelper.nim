@@ -1,48 +1,61 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import views/admin/payment/PaymentProcessorComponent as PaymentProcessorComponentModule
+export PaymentProcessorComponentModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    PaymentProcessHelper* = ref object of TagHelper
+        paymentProcessorComponent*: PaymentProcessorComponent
+
+proc newPaymentProcessHelper*(propertiesHashMap: HashMap, pageContext: PageContext): PaymentProcessHelper
+proc initPaymentProcessHelper*(this: PaymentProcessHelper, propertiesHashMap: HashMap, pageContext: PageContext)
+method process*(this: PaymentProcessHelper): string {.base, discardable.}
+
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpFactory as TransformInfoHttpFactoryModule
+export TransformInfoHttpFactoryModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
 
 
-class PaymentProcessHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from views.admin.payment.PaymentProcessorComponent import PaymentProcessorComponent
-        self.paymentProcessorComponent: PaymentProcessorComponent = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentProcessHelper(this: PaymentProcessHelper) =
     
+    discard
 
-    def __init__(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory import TransformInfoHttpFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from views.admin.payment.PaymentProcessorComponent import PaymentProcessorComponent
-        super().__init__()
-        self._init_fields()
-        transformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext)
-        self.paymentProcessorComponent = PaymentProcessorComponent(transformInfoInterface)
-    
+proc initPaymentProcessHelper*(this: PaymentProcessHelper, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsPaymentProcessHelper()
+        var transformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext)))
+        this.paymentProcessorComponent = newPaymentProcessorComponent(transformInfoInterface)
 
-    # throws Exception
-    def process(self) -> str:
-        return self.paymentProcessorComponent.view()
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory import TransformInfoHttpFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from views.admin.payment.PaymentProcessorComponent import PaymentProcessorComponent
+proc newPaymentProcessHelper*(propertiesHashMap: HashMap, pageContext: PageContext): PaymentProcessHelper =
+    result = PaymentProcessHelper()
+    initPaymentProcessHelper(result, propertiesHashMap, pageContext)
 
+method process*(this: PaymentProcessHelper): string {.base, discardable.} =
+        return this.paymentProcessorComponent.view()
+
+when declared(newPaymentProcessHelperHook2):
+    newPaymentProcessHelperHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): TagHelper = newPaymentProcessHelper(propertiesHashMap, pageContext)
 

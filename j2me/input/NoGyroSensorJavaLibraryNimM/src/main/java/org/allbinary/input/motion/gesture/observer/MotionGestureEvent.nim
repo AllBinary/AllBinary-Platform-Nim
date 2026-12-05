@@ -44,6 +44,23 @@ method getCurrentPoint*(this: MotionGestureEvent): GPoint {.base, discardable.}
 method setCurrentPoint*(this: MotionGestureEvent, currentPoint: GPoint) {.base.}
 method toString*(this: MotionGestureEvent): string {.discardable.}
 method getId*(this: MotionGestureEvent): int32 {.base, discardable.}
+
+var MotionGestureEvent_PREVIOUSValue: string
+var MotionGestureEvent_PREVIOUSSet = false
+proc PREVIOUS*(t: typedesc[MotionGestureEvent]): string =
+    if not MotionGestureEvent_PREVIOUSSet:
+        MotionGestureEvent_PREVIOUSSet = true
+        MotionGestureEvent_PREVIOUSValue = " Previous: "
+    MotionGestureEvent_PREVIOUSValue
+
+var MotionGestureEvent_HASHCODEValue: string
+var MotionGestureEvent_HASHCODESet = false
+proc HASHCODE*(t: typedesc[MotionGestureEvent]): string =
+    if not MotionGestureEvent_HASHCODESet:
+        MotionGestureEvent_HASHCODESet = true
+        MotionGestureEvent_HASHCODEValue = " hashcode: "
+    MotionGestureEvent_HASHCODEValue
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -55,20 +72,6 @@ export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
-var MotionGestureEvent_PREVIOUSValue: string
-var MotionGestureEvent_PREVIOUSSet = false
-proc PREVIOUS*(t: typedesc[MotionGestureEvent]): string =
-    if not MotionGestureEvent_PREVIOUSSet:
-        MotionGestureEvent_PREVIOUSSet = true
-        MotionGestureEvent_PREVIOUSValue = " Previous: "
-    MotionGestureEvent_PREVIOUSValue
-var MotionGestureEvent_HASHCODEValue: string
-var MotionGestureEvent_HASHCODESet = false
-proc HASHCODE*(t: typedesc[MotionGestureEvent]): string =
-    if not MotionGestureEvent_HASHCODESet:
-        MotionGestureEvent_HASHCODESet = true
-        MotionGestureEvent_HASHCODEValue = " hashcode: "
-    MotionGestureEvent_HASHCODEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsMotionGestureEvent(this: MotionGestureEvent) =

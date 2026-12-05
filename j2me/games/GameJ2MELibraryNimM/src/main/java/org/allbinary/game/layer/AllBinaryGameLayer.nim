@@ -74,6 +74,7 @@ method paintFirst*(this: AllBinaryGameLayer, graphics: Graphics) {.base.}
 method paintDebug*(this: AllBinaryGameLayer, graphics: Graphics) {.base.}
 method setWidth*(this: AllBinaryGameLayer, width: int32) {.base.}
 method setHeight*(this: AllBinaryGameLayer, height: int32) {.base.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
@@ -138,6 +139,7 @@ method onViewPositionChangeEvent*(this: AllBinaryGameLayer) {.base.} =
 method onChangeEvent*(this: AllBinaryGameLayer, layerManagerEvent: ViewPositionEvent) =
         if GameLayerUtil.isOnScreen(this):
             this.setVisible(true)
+            discard
         else:
             this.setVisible(false)
 
@@ -158,6 +160,11 @@ method setWidth*(this: AllBinaryGameLayer, width: int32) {.base.} =
 method setHeight*(this: AllBinaryGameLayer, height: int32) {.base.} =
         jSuperStatement(procCall AllBinaryLayer(this).setLayerHeight(height))
         this.setHalfHeight(ashr(height, 1))
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryGameLayer() {.used.} =
+        discard AllBinaryGameLayer.createPaintable()
+
 
 when declared(newAllBinaryGameLayerHook3):
     newAllBinaryGameLayerHook3 = proc (name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase): AllBinaryLayer = newAllBinaryGameLayer(name, layerInfo, viewPosition)

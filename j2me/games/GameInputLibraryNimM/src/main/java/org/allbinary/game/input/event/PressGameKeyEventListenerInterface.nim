@@ -25,6 +25,9 @@ export GameKeyEventModule
 type
     PressGameKeyEventListenerInterface* = ref object of EventListenerInterface
 
+proc newPressGameKeyEventListenerInterface*(): PressGameKeyEventListenerInterface = PressGameKeyEventListenerInterface()
+
+
 
 method onPressGameKeyEvent*(this: PressGameKeyEventListenerInterface, gameKeyEvent: GameKeyEvent) {.base.} =
         raise newJException("AbstractMethodError", "onPressGameKeyEvent")

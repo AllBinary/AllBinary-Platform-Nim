@@ -1,93 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationInterface as UserEmailConfigurationInterfaceModule
+export UserEmailConfigurationInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    UserEmailConfigurationView* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        userEmailConfigurationInterface*: UserEmailConfigurationInterface
+
+proc newUserEmailConfigurationView*(node: Node): UserEmailConfigurationView
+proc newUserEmailConfigurationView*(userEmailConfigurationInterface: UserEmailConfigurationInterface): UserEmailConfigurationView
+proc initUserEmailConfigurationView*(this: UserEmailConfigurationView, node: Node)
+proc initUserEmailConfigurationView*(this: UserEmailConfigurationView, userEmailConfigurationInterface: UserEmailConfigurationInterface)
+method getEmailConfigurationInterface*(this: UserEmailConfigurationView): UserEmailConfigurationInterface {.base, discardable.}
+method toXmlNode*(this: UserEmailConfigurationView, document: Document): Node {.discardable.}
+
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationData as UserEmailEventsConfigurationDataModule
+export UserEmailEventsConfigurationDataModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationInterface as UserEmailEventsConfigurationInterfaceModule
+export UserEmailEventsConfigurationInterfaceModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationView as UserEmailEventsConfigurationViewModule
+export UserEmailEventsConfigurationViewModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfiguration as UserEmailConfigurationModule
+export UserEmailConfigurationModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationMapping as UserEmailConfigurationMappingModule
+export UserEmailConfigurationMappingModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationData as UserEmailConfigurationDataModule
+export UserEmailConfigurationDataModule
 
 
-class UserEmailConfigurationView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.userEmailConfigurationInterface: UserEmailConfigurationInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailConfigurationView(this: UserEmailConfigurationView) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration import UserEmailConfiguration
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationData import UserEmailEventsConfigurationData
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationView import UserEmailEventsConfigurationView
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
-        self.userEmailConfigurationInterface = UserEmailConfiguration()
-        childNodeList: NodeList = node.getChildNodes()
-        userEmailEventsConfigurationNode: Node = DomSearchHelper.getNodeNoThrow(UserEmailEventsConfigurationData.NAME, childNodeList)
-        userEmailEventsConfigurationView: UserEmailEventsConfigurationView = UserEmailEventsConfigurationView(userEmailEventsConfigurationNode)
-        self.userEmailConfigurationInterface.setUserEmailEventsConfigurationInterface(userEmailEventsConfigurationView.getUserEmailEventsConfigurationInterface())
-    
+proc initUserEmailConfigurationView*(this: UserEmailConfigurationView, node: Node) =
+        this.initFieldsUserEmailConfigurationView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
+        this.userEmailConfigurationInterface = UserEmailConfigurationInterface(JObject(newUserEmailConfiguration()))
+        var childNodeList: NodeList = node.getChildNodes()
+        var userEmailEventsConfigurationNode: Node = DomSearchHelper.getNodeNoThrow(UserEmailEventsConfigurationData.NAME, childNodeList)
+        var userEmailEventsConfigurationView: UserEmailEventsConfigurationView = newUserEmailEventsConfigurationView(userEmailEventsConfigurationNode)
+        this.userEmailConfigurationInterface.setUserEmailEventsConfigurationInterface(userEmailEventsConfigurationView.getUserEmailEventsConfigurationInterface())
 
-    def _constructor1(self, userEmailConfigurationInterface: UserEmailConfigurationInterface) -> None:
-        self._init_fields()
-        self.userEmailConfigurationInterface = userEmailConfigurationInterface
-    
+proc newUserEmailConfigurationView*(node: Node): UserEmailConfigurationView =
+    result = UserEmailConfigurationView()
+    initUserEmailConfigurationView(result, node)
 
-    def getEmailConfigurationInterface(self) -> UserEmailConfigurationInterface:
-        return self.userEmailConfigurationInterface
-    
+proc initUserEmailConfigurationView*(this: UserEmailConfigurationView, userEmailConfigurationInterface: UserEmailConfigurationInterface) =
+        this.initFieldsUserEmailConfigurationView()
+        this.userEmailConfigurationInterface = userEmailConfigurationInterface
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationMapping import UserEmailConfigurationMapping
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationData import UserEmailConfigurationData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationView import UserEmailEventsConfigurationView
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        emailConfigurationMapping: UserEmailConfigurationMapping = UserEmailConfigurationMapping(self.userEmailConfigurationInterface)
-        hashMap: HashMap = emailConfigurationMapping.toHashMap()
-        node: Node = ModDomHelper.createNameValueNodes(document, UserEmailConfigurationData.NAME, hashMap)
-        userEmailConfigurationInterface: UserEmailConfigurationInterface = self.getEmailConfigurationInterface()
-        userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface = userEmailConfigurationInterface.getUserEmailEventsConfigurationInterface()
-        userEmailEventsConfigurationView: UserEmailEventsConfigurationView = UserEmailEventsConfigurationView(userEmailEventsConfigurationInterface)
+proc newUserEmailConfigurationView*(userEmailConfigurationInterface: UserEmailConfigurationInterface): UserEmailConfigurationView =
+    result = UserEmailConfigurationView()
+    initUserEmailConfigurationView(result, userEmailConfigurationInterface)
+
+method getEmailConfigurationInterface*(this: UserEmailConfigurationView): UserEmailConfigurationInterface {.base, discardable.} =
+        return this.userEmailConfigurationInterface
+
+method toXmlNode*(this: UserEmailConfigurationView, document: Document): Node {.discardable.} =
+        var emailConfigurationMapping: UserEmailConfigurationMapping = newUserEmailConfigurationMapping(this.userEmailConfigurationInterface)
+        var hashMap: HashMap = emailConfigurationMapping.toHashMap()
+        var node: Node = ModDomHelper.createNameValueNodes(document, UserEmailConfigurationData.NAME, hashMap)
+        var userEmailConfigurationInterface: UserEmailConfigurationInterface = this.getEmailConfigurationInterface()
+        var userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface = userEmailConfigurationInterface.getUserEmailEventsConfigurationInterface()
+        var userEmailEventsConfigurationView: UserEmailEventsConfigurationView = newUserEmailEventsConfigurationView(userEmailEventsConfigurationInterface)
         node.appendChild(userEmailEventsConfigurationView.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationData import UserEmailEventsConfigurationData
-# from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
-# from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationView import UserEmailEventsConfigurationView
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-
 

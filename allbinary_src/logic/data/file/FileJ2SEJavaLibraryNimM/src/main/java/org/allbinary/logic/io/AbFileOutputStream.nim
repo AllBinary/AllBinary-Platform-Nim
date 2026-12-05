@@ -35,6 +35,7 @@ proc createFromFilePath*(t: typedesc[AbFileOutputStream], name: string): AbFileO
 proc createFromFilePathAppend*(t: typedesc[AbFileOutputStream], name: string, append: bool): AbFileOutputStream {.discardable.}
 
 
+
 proc createFromAbFile*(t: typedesc[AbFileOutputStream], file: AbFile): AbFileOutputStream {.discardable.} =
         return newAbFileOutputStream(file.getPath(), false)
 
@@ -53,6 +54,14 @@ proc initAbFileOutputStream*(this: AbFileOutputStream, name: string, append: boo
 proc newAbFileOutputStream*(name: string, append: bool): AbFileOutputStream =
     result = AbFileOutputStream()
     initAbFileOutputStream(result, name, append)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbFileOutputStream() {.used.} =
+        discard AbFileOutputStream.createFromAbFile(default(AbFile))
+        discard AbFileOutputStream.createFromAbFileAppend(default(AbFile), default(bool))
+        discard AbFileOutputStream.createFromFilePath(default(string))
+        discard AbFileOutputStream.createFromFilePathAppend(default(string), default(bool))
+
 
 when declared(newAbFileOutputStreamHook2):
     newAbFileOutputStreamHook2 = proc (name: string, append: bool): FileOutputStream = newAbFileOutputStream(name, append)

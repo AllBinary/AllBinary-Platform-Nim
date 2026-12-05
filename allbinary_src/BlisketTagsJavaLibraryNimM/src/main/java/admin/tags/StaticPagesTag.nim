@@ -1,117 +1,143 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    StaticPagesTag* = ref object of TableTag
+        logUtilOfStaticPagesTag*: LogUtil
+        xslFile*: string
+
+proc newStaticPagesTag*(): StaticPagesTag
+proc initStaticPagesTag*(this: StaticPagesTag)
+method setXsl*(this: StaticPagesTag, value: string)
+method generateStaticPages*(this: StaticPagesTag): string {.discardable.}
+method makePublic*(this: StaticPagesTag): string {.discardable.}
+method doStartTag*(this: StaticPagesTag): int32 {.discardable.}
+
+import admin/taghelpers/StaticPagesHelperFactory as StaticPagesHelperFactoryModule
+export StaticPagesHelperFactoryModule
+import admin/taghelpers/StaticPagesRequestHelperFactory as StaticPagesRequestHelperFactoryModule
+export StaticPagesRequestHelperFactoryModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StaticPagesTag(TableTag):
+# Java field initializers run after the base initializer
+proc initFieldsStaticPagesTag(this: StaticPagesTag) =
+    this.logUtilOfStaticPagesTag = LogUtil.getInstance()
+    this.xslFile = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.xslFile: str = None
-    
+proc initStaticPagesTag*(this: StaticPagesTag) =
+        initTableTag(this)
+        this.initFieldsStaticPagesTag()
+        this.setTagHelperFactory(newStaticPagesHelperFactory())
+        this.setTagRequestHelperFactory(newStaticPagesRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.StaticPagesHelperFactory import StaticPagesHelperFactory
-        from admin.taghelpers.StaticPagesRequestHelperFactory import StaticPagesRequestHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(StaticPagesHelperFactory())
-        self.setTagRequestHelperFactory(StaticPagesRequestHelperFactory())
-    
+proc newStaticPagesTag*(): StaticPagesTag =
+    result = StaticPagesTag()
+    initStaticPagesTag(result)
 
-    def setXsl(self, value: str) -> None:
-        self.xslFile = value
-    
+method setXsl*(this: StaticPagesTag, value: string) =
+        this.xslFile = value
 
-    # throws LicensingException
-    def generateStaticPages(self) -> str:
-        from admin.taghelpers.StaticPagesRequestHelperFactory import StaticPagesRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method generateStaticPages*(this: StaticPagesTag): string {.discardable.} =
         try:
-            anyType: object = StaticPagesRequestHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod("generateStaticPages", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to generate staticpages table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateStaticPages()", e)
-            return error
-    
+            var anyType: JObject = newStaticPagesRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod("generateStaticPages", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to generate staticpages table"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfStaticPagesTag.put(this.commonStrings.EXCEPTION, this, "generateStaticPages()", e)
+                return error
 
-    # throws LicensingException
-    def makePublic(self) -> str:
-        from admin.taghelpers.StaticPagesRequestHelperFactory import StaticPagesRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method makePublic*(this: StaticPagesTag): string {.discardable.} =
         try:
-            anyType: object = StaticPagesRequestHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod("makePublic", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to makePublic"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "makePublic()", e)
-            return error
-    
+            var anyType: JObject = newStaticPagesRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod("makePublic", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to makePublic"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfStaticPagesTag.put(this.commonStrings.EXCEPTION, this, "makePublic()", e)
+                return error
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
+method doStartTag*(this: StaticPagesTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                if self.getCommand() is not None:
-                    if self.getCommand().compareTo(SearchData.GENERATESTATICPAGES) == 0:
-                        self.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, self.xslFile)
-                        output: str = self.generateStaticPages()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output)
-                    elif self.getCommand().compareTo(SearchData.MAKEPUBLIC) == 0:
-                        output: str = self.makePublic()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output)
+            if this.isEnabled():
+                if (not jIsNil(this.getCommand())):
+                    if this.getCommand().compareTo(SearchData.GENERATESTATICPAGES) == 0:
+                        this.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, this.xslFile)
+                        let output: string = this.generateStaticPages()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(output)
+                    elif this.getCommand().compareTo(SearchData.MAKEPUBLIC) == 0:
+                        let output: string = this.makePublic()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(output)
                     else:
-                        return super().doStartTag()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.StaticPagesHelperFactory import StaticPagesHelperFactory
-# from admin.taghelpers.StaticPagesRequestHelperFactory import StaticPagesRequestHelperFactory
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchData import SearchData
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
+                        return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
 
+when declared(newStaticPagesTagHook0):
+    newStaticPagesTagHook0 = proc (): TableTag = newStaticPagesTag()
 

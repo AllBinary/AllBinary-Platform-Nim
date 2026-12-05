@@ -1,70 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.content
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Command as CommandModule
+export CommandModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/content/Intent as IntentModule
+export IntentModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CommandUriAction* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        hashtable*: ABHashtable
+
+proc newCommandUriAction*(): CommandUriAction
+proc getInstance*(t: typedesc[CommandUriAction]): CommandUriAction {.discardable.}
+method add*(this: CommandUriAction, command: Command, url: string) {.base.}
+method process*(this: CommandUriAction, command: Command) {.base.}
+method getIntent*(this: CommandUriAction, command: Command): Intent {.base, discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+
+var CommandUriAction_instanceValue: CommandUriAction
+var CommandUriAction_instanceSet = false
+proc instance*(t: typedesc[CommandUriAction]): CommandUriAction =
+    if not CommandUriAction_instanceSet:
+        CommandUriAction_instanceSet = true
+        CommandUriAction_instanceValue = newCommandUriAction()
+    CommandUriAction_instanceValue
 
 
-class CommandUriAction:
-    instance: CommandUriAction = None
+# Java field initializers run after the base initializer
+proc initFieldsCommandUriAction(this: CommandUriAction) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.hashtable = StdUtil.getInstance().createHashtable()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
+proc initCommandUriAction*(this: CommandUriAction) =
+    this.initFieldsCommandUriAction()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newCommandUriAction*(): CommandUriAction =
+    result = CommandUriAction()
+    initCommandUriAction(result)
 
-    @staticmethod
-    def getInstance() -> CommandUriAction:
+proc getInstance*(t: typedesc[CommandUriAction]): CommandUriAction {.discardable.} =
         return CommandUriAction.instance
-    
 
-    def add(self, command: Command, url: str) -> None:
-        from javax.microedition.lcdui.Command import Command
-        self.hashtable.put(command, url)
-    
+method add*(this: CommandUriAction, command: Command, url: string) {.base.} =
+        this.hashtable.put(command, url)
 
-    def process(self, command: Command) -> None:
-        from javax.microedition.lcdui.Command import Command
+method process*(this: CommandUriAction, command: Command) {.base.} =
         try:
-            pass
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-    
+            discard
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
 
-    def getIntent(self, command: Command) -> Intent:
-        from javax.microedition.lcdui.Command import Command
-        url: str = self.hashtable.get(command)
-        return self.intent
-# from javax.microedition.lcdui.Command import Command
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
+method getIntent*(this: CommandUriAction, command: Command): Intent {.base, discardable.} =
+        var url: string = jstr(this.hashtable.get(command))
+        return this.intent
 
+when defined(jStaticCheck):
+    proc jStaticCheckCommandUriAction() {.used.} =
+        discard CommandUriAction.getInstance()
+        discard CommandUriAction.instance
 
-def _CommandUriAction_instance() -> object:
-    return CommandUriAction()
-
-lazy_static(CommandUriAction, "instance", _CommandUriAction_instance)
 

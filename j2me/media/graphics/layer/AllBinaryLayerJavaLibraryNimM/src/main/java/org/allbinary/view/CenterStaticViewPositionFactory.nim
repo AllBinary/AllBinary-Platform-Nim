@@ -26,6 +26,7 @@ type
 proc newCenterStaticViewPositionFactory*(): CenterStaticViewPositionFactory
 proc initCenterStaticViewPositionFactory*(this: CenterStaticViewPositionFactory)
 method getInstance*(this: CenterStaticViewPositionFactory, z: int32): ViewPositionBase {.base, discardable.}
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/view/StaticViewPosition as StaticViewPositionModule

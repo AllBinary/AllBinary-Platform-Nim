@@ -1,62 +1,80 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
+export PlatformBitmapBaseFactoryModule
+import org/allbinary/platform/graphics/PlatformBitmapBase as PlatformBitmapBaseModule
+export PlatformBitmapBaseModule
+import org/allbinary/graphics/OpenGLBitmapConfig as OpenGLBitmapConfigModule
+export OpenGLBitmapConfigModule
+import org/allbinary/graphics/OpenGLBitmap as OpenGLBitmapModule
+export OpenGLBitmapModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
+type
+    OpenGLBitmapFactory* = ref object of PlatformBitmapBaseFactory
+        ARGB_8888*: OpenGLBitmapConfig
+
+proc newOpenGLBitmapFactory*(): OpenGLBitmapFactory
+proc getInstance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory {.discardable.}
+method createBitmap*(this: OpenGLBitmapFactory, width: int32, height: int32, config: OpenGLBitmapConfig): OpenGLBitmap {.base, discardable.}
+method decodeStream*(this: OpenGLBitmapFactory, inputStream: InputStream): OpenGLBitmap {.base, discardable.}
+method createBitmap*(this: OpenGLBitmapFactory, image: Image): PlatformBitmapBase {.discardable.}
+
+import android/graphics/Bitmap as BitmapModule
+export BitmapModule
+import android/graphics/BitmapFactory as BitmapFactoryModule
+export BitmapFactoryModule
+import org/microemu/android/device/AndroidImageInterface as AndroidImageInterfaceModule
+export AndroidImageInterfaceModule
+
+var OpenGLBitmapFactory_instanceValue: OpenGLBitmapFactory
+var OpenGLBitmapFactory_instanceSet = false
+proc instance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory =
+    if not OpenGLBitmapFactory_instanceSet:
+        OpenGLBitmapFactory_instanceSet = true
+        OpenGLBitmapFactory_instanceValue = newOpenGLBitmapFactory()
+    OpenGLBitmapFactory_instanceValue
 
 
-class OpenGLBitmapFactory(PlatformBitmapBaseFactory):
-    instance: OpenGLBitmapFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLBitmapFactory(this: OpenGLBitmapFactory) =
+    this.ARGB_8888 = newOpenGLBitmapConfig(Bitmap.Config.ARGB_8888)
+    discard
 
-    def _init_fields(self) -> None:
-        from android.graphics.Bitmap import Bitmap
-        self.ARGB_8888: OpenGLBitmapConfig = OpenGLBitmapConfig(Bitmap.Config.ARGB_8888)
+proc initOpenGLBitmapFactory*(this: OpenGLBitmapFactory) =
+    initPlatformBitmapBaseFactory(this)
+    this.initFieldsOpenGLBitmapFactory()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newOpenGLBitmapFactory*(): OpenGLBitmapFactory =
+    result = OpenGLBitmapFactory()
+    initOpenGLBitmapFactory(result)
 
-    @staticmethod
-    def getInstance() -> OpenGLBitmapFactory:
+proc getInstance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory {.discardable.} =
         return OpenGLBitmapFactory.instance
-    
 
-    def createBitmap(self, width: int, height: int, config: OpenGLBitmapConfig) -> OpenGLBitmap:
-        from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-        from android.graphics.Bitmap import Bitmap
-        return OpenGLBitmap(Bitmap.createBitmap(width, height, config.bitmapConfig))
-    
+method createBitmap*(this: OpenGLBitmapFactory, width: int32, height: int32, config: OpenGLBitmapConfig): OpenGLBitmap {.base, discardable.} =
+        return newOpenGLBitmap(Bitmap.createBitmap(width, height, config.bitmapConfig))
 
-    # throws IOException
-    def decodeStream(self, inputStream: InputStream) -> OpenGLBitmap:
-        from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-        from java.io.InputStream import InputStream
-        from android.graphics.BitmapFactory import BitmapFactory
-        return OpenGLBitmap(BitmapFactory.decodeStream(inputStream))
-    
+method decodeStream*(this: OpenGLBitmapFactory, inputStream: InputStream): OpenGLBitmap {.base, discardable.} =
+        return newOpenGLBitmap(BitmapFactory.decodeStream(inputStream))
 
-    # Java overloaded method: Python keeps the last definition
-    def createBitmap(self, image: Image) -> PlatformBitmapBase:
-        from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
-        from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
-        return OpenGLBitmap((image).getBitmap())
-# from java.io.InputStream import InputStream
-# from javax.microedition.lcdui.Image import Image
-# from android.graphics.Bitmap import Bitmap
-# from android.graphics.BitmapFactory import BitmapFactory
-# from java.io.IOException import IOException
-# from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
-# from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
-from org.allbinary.graphics.OpenGLBitmapConfig import OpenGLBitmapConfig
+method createBitmap*(this: OpenGLBitmapFactory, image: Image): PlatformBitmapBase {.discardable.} =
+        return newOpenGLBitmap((AndroidImageInterface(JObject(image))).getBitmap())
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLBitmapFactory() {.used.} =
+        discard OpenGLBitmapFactory.getInstance()
+        discard OpenGLBitmapFactory.instance
 
 
-def _OpenGLBitmapFactory_instance() -> object:
-    return OpenGLBitmapFactory()
-
-lazy_static(OpenGLBitmapFactory, "instance", _OpenGLBitmapFactory_instance)
+when declared(newOpenGLBitmapFactoryHook0):
+    newOpenGLBitmapFactoryHook0 = proc (): PlatformBitmapBaseFactory = newOpenGLBitmapFactory()
 

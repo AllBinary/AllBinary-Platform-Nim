@@ -1,60 +1,87 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/media/image/ImageProcessorInput as ImageProcessorInputModule
+export ImageProcessorInputModule
+import org/allbinary/media/image/ImageProcessedVisitor as ImageProcessedVisitorModule
+export ImageProcessedVisitorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CanvasExpandUtil* = ref object of JObject
+        logUtil*: LogUtil
+        stringUtil*: StringUtil
+
+proc newCanvasExpandUtil*(): CanvasExpandUtil
+proc getInstance*(t: typedesc[CanvasExpandUtil]): CanvasExpandUtil {.discardable.}
+method process*(this: CanvasExpandUtil, imageProcessorInput: ImageProcessorInput, increaseX: int32, increaseY: int32, visitor: ImageProcessedVisitor) {.base.}
+
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
+
+var CanvasExpandUtil_instanceValue: CanvasExpandUtil
+var CanvasExpandUtil_instanceSet = false
+proc instance*(t: typedesc[CanvasExpandUtil]): CanvasExpandUtil =
+    if not CanvasExpandUtil_instanceSet:
+        CanvasExpandUtil_instanceSet = true
+        CanvasExpandUtil_instanceValue = newCanvasExpandUtil()
+    CanvasExpandUtil_instanceValue
 
 
-class CanvasExpandUtil:
-    instance: CanvasExpandUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsCanvasExpandUtil(this: CanvasExpandUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.stringUtil = StringUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.stringUtil: StringUtil = StringUtil.getInstance()
+proc initCanvasExpandUtil*(this: CanvasExpandUtil) =
+    this.initFieldsCanvasExpandUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newCanvasExpandUtil*(): CanvasExpandUtil =
+    result = CanvasExpandUtil()
+    initCanvasExpandUtil(result)
 
-    @staticmethod
-    def getInstance() -> CanvasExpandUtil:
+proc getInstance*(t: typedesc[CanvasExpandUtil]): CanvasExpandUtil {.discardable.} =
         return CanvasExpandUtil.instance
-    
 
-    # throws Exception
-    def process(self, imageProcessorInput: ImageProcessorInput, increaseX: int, increaseY: int, visitor: ImageProcessedVisitor) -> None:
-        from org.allbinary.media.image.ImageUtil import ImageUtil
-        imageUtil: ImageUtil = ImageUtil.getInstance()
-        bufferedImageArray: list[BufferedImage] = imageProcessorInput.getBufferedImageArray()
-        subBufferedImageArray: list[BufferedImage] = [None] * (len(bufferedImageArray))
-        size: int = len(bufferedImageArray)
-        bufferedImage: BufferedImage = None
-        for index in range(0, size):
-            bufferedImage = bufferedImageArray[index]
-            subBufferedImageArray[index] = imageUtil.createBufferedImage(bufferedImage, bufferedImage.getWidth() + increaseX, bufferedImage.getHeight() + increaseY, False)
-            visitor.visit(subBufferedImageArray[index], self.stringUtil.EMPTY_STRING, index)
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method process*(this: CanvasExpandUtil, imageProcessorInput: ImageProcessorInput, increaseX: int32, increaseY: int32, visitor: ImageProcessedVisitor) {.base.} =
+        let imageUtil: ImageUtil = ImageUtil.getInstance()
+        let bufferedImageArray: JArray[BufferedImage] = imageProcessorInput.getBufferedImageArray()
+        let subBufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](bufferedImageArray.length, default(BufferedImage))
+        let size: int32 = bufferedImageArray.length
+        var bufferedImage: BufferedImage = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                bufferedImage = bufferedImageArray[index]
+                subBufferedImageArray[index] = imageUtil.createBufferedImage(bufferedImage, bufferedImage.getWidth() +% increaseX, bufferedImage.getHeight() +% increaseY, false)
+                visitor.visit(subBufferedImageArray[index], this.stringUtil.EMPTY_STRING, index)
 
+when defined(jStaticCheck):
+    proc jStaticCheckCanvasExpandUtil() {.used.} =
+        discard CanvasExpandUtil.getInstance()
+        discard CanvasExpandUtil.instance
 
-def _CanvasExpandUtil_instance() -> object:
-    return CanvasExpandUtil()
-
-lazy_static(CanvasExpandUtil, "instance", _CanvasExpandUtil_instance)
 

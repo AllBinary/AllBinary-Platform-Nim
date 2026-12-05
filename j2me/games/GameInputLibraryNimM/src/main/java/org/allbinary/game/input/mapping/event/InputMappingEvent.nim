@@ -32,6 +32,7 @@ method setInputToGameKeyMapping*(this: InputMappingEvent, inputToGameKeyMapping:
 method getInputToGameKeyMapping*(this: InputMappingEvent): InputToGameKeyMapping {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsInputMappingEvent(this: InputMappingEvent) =
     this.inputToGameKeyMapping = InputToGameKeyMapping.getNullInstance()

@@ -7,4 +7,7 @@ import allbinary_java
 type
     ABChoiceItemInterface* = ref object of JObject
 
+proc newABChoiceItemInterface*(): ABChoiceItemInterface = ABChoiceItemInterface()
+
+
 

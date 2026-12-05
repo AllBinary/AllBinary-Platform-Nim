@@ -1,116 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/Enumeration as EnumerationModule
+export EnumerationModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/http/request/AbeHttpRequestInfoData as AbeHttpRequestInfoDataModule
+export AbeHttpRequestInfoDataModule
+
+type
+    AbeHttpRequestInfo* = ref object of JObject
+        NAME*: string
+        abeHttpRequestInfoData*: AbeHttpRequestInfoData
+        commonSeps*: CommonSeps
+        httpUserAgent*: string
+        remoteAddress*: string
+        remoteHost*: string
+        remoteHostByAddr*: string
+        remotePort*: string
+        requestedFilePath*: string
+
+proc newAbeHttpRequestInfo*(hashMap: HashMap): AbeHttpRequestInfo
+proc newAbeHttpRequestInfo*(httpServletRequest: HttpServletRequest): AbeHttpRequestInfo
+proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, hashMap: HashMap)
+proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, httpServletRequest: HttpServletRequest)
+method toHashMap*(this: AbeHttpRequestInfo): HashMap {.base, discardable.}
+method toVector*(this: AbeHttpRequestInfo): BasicArrayList {.base, discardable.}
+method toString*(this: AbeHttpRequestInfo): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-
-class AbeHttpRequestInfo:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.NAME: str = "AbeHttpRequestInfo"
-        self.abeHttpRequestInfoData: AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.httpUserAgent: str = None
-        self.remoteAddress: str = None
-        self.remoteHost: str = None
-        self.remoteHostByAddr: str = None
-        self.remotePort: str = None
-        self.requestedFilePath: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsAbeHttpRequestInfo(this: AbeHttpRequestInfo) =
+    this.NAME = "AbeHttpRequestInfo"
+    this.abeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
     
-
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self._init_fields()
-        stringUtil: StringUtil = StringUtil.getInstance()
-        self.httpUserAgent = stringUtil.getNonNull(hashMap.get(self.abeHttpRequestInfoData.HTTP_USER_AGENT))
-        self.remoteAddress = stringUtil.getNonNull(hashMap.get(self.abeHttpRequestInfoData.REMOTE_ADDRESS))
-        self.remoteHost = stringUtil.getNonNull(hashMap.get(self.abeHttpRequestInfoData.REMOTE_HOST))
-        self.remoteHostByAddr = stringUtil.getNonNull(hashMap.get(self.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS))
-        self.remotePort = stringUtil.getNonNull(hashMap.get(self.abeHttpRequestInfoData.REMOTE_PORT))
-        self.requestedFilePath = stringUtil.getNonNull(hashMap.get(self.abeHttpRequestInfoData.REQUEST_FILE_PATH))
     
+    
+    
+    
+    
+    discard
 
-    def _constructor1(self, httpServletRequest: HttpServletRequest) -> None:
-        from java.util.Enumeration import Enumeration
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self._init_fields()
-        stringUtil: StringUtil = StringUtil.getInstance()
-        self.httpUserAgent = stringUtil.EMPTY_STRING
-        enumuration: Enumeration = httpServletRequest.getHeaderNames()
+proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, hashMap: HashMap) =
+        this.initFieldsAbeHttpRequestInfo()
+        var stringUtil: StringUtil = StringUtil.getInstance()
+        this.httpUserAgent = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.HTTP_USER_AGENT)))
+        this.remoteAddress = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_ADDRESS)))
+        this.remoteHost = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_HOST)))
+        this.remoteHostByAddr = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS)))
+        this.remotePort = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_PORT)))
+        this.requestedFilePath = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REQUEST_FILE_PATH)))
+
+proc newAbeHttpRequestInfo*(hashMap: HashMap): AbeHttpRequestInfo =
+    result = AbeHttpRequestInfo()
+    initAbeHttpRequestInfo(result, hashMap)
+
+proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, httpServletRequest: HttpServletRequest) =
+        this.initFieldsAbeHttpRequestInfo()
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        this.httpUserAgent = stringUtil.EMPTY_STRING
+        var enumuration: Enumeration = httpServletRequest.getHeaderNames()
         while enumuration.hasMoreElements():
-            key: str = enumuration.nextElement()
-            value: str = httpServletRequest.getHeader(key)
-            if key.find("user") >= 0:
-                self.httpUserAgent = "key: " + key + " value: " + value
-        self.remoteHostByAddr = stringUtil.EMPTY_STRING
-        self.remoteAddress = httpServletRequest.getRemoteAddr()
-        self.remoteHost = httpServletRequest.getRemoteHost()
-        self.requestedFilePath = httpServletRequest.getServletPath()
-        self.remotePort = str(httpServletRequest.getRemotePort())
-    
+            var key: string = jstr(enumuration.nextElement())
+            var value: string = httpServletRequest.getHeader(key)
+            if jIndexOf(key, "user") >= 0:
+                this.httpUserAgent = jstr(jstr(jstr("key: ") & jstr(key)) & jstr(" value: ")) & jstr(value)
+        this.remoteHostByAddr = stringUtil.EMPTY_STRING
+        this.remoteAddress = httpServletRequest.getRemoteAddr()
+        this.remoteHost = httpServletRequest.getRemoteHost()
+        this.requestedFilePath = httpServletRequest.getServletPath()
+        this.remotePort = jstr(httpServletRequest.getRemotePort())
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(self.abeHttpRequestInfoData.HTTP_USER_AGENT, self.httpUserAgent)
-        hashMap.put(self.abeHttpRequestInfoData.REMOTE_ADDRESS, self.remoteAddress)
-        hashMap.put(self.abeHttpRequestInfoData.REMOTE_HOST, self.remoteHost)
-        hashMap.put(self.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS, self.remoteHostByAddr)
-        hashMap.put(self.abeHttpRequestInfoData.REMOTE_PORT, self.remotePort)
-        hashMap.put(self.abeHttpRequestInfoData.REQUEST_FILE_PATH, self.requestedFilePath)
+proc newAbeHttpRequestInfo*(httpServletRequest: HttpServletRequest): AbeHttpRequestInfo =
+    result = AbeHttpRequestInfo()
+    initAbeHttpRequestInfo(result, httpServletRequest)
+
+method toHashMap*(this: AbeHttpRequestInfo): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(this.abeHttpRequestInfoData.HTTP_USER_AGENT, this.httpUserAgent)
+        hashMap.put(this.abeHttpRequestInfoData.REMOTE_ADDRESS, this.remoteAddress)
+        hashMap.put(this.abeHttpRequestInfoData.REMOTE_HOST, this.remoteHost)
+        hashMap.put(this.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS, this.remoteHostByAddr)
+        hashMap.put(this.abeHttpRequestInfoData.REMOTE_PORT, this.remotePort)
+        hashMap.put(this.abeHttpRequestInfoData.REQUEST_FILE_PATH, this.requestedFilePath)
         return hashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        vector: BasicArrayList = BasicArrayListD()
-        vector.add(self.httpUserAgent)
-        vector.add(self.remoteAddress)
-        vector.add(self.remoteHost)
-        vector.add(self.remoteHostByAddr)
-        vector.add(self.remotePort)
-        vector.add(self.requestedFilePath)
+method toVector*(this: AbeHttpRequestInfo): BasicArrayList {.base, discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
+        vector.add(this.httpUserAgent)
+        vector.add(this.remoteAddress)
+        vector.add(this.remoteHost)
+        vector.add(this.remoteHostByAddr)
+        vector.add(this.remotePort)
+        vector.add(this.requestedFilePath)
         return vector
-    
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        return str(StringMaker().append(self.NAME).append(self.commonSeps.COLON_SEP).append(self.abeHttpRequestInfoData.HTTP_USER_AGENT).append(self.commonSeps.COLON_SEP).append(self.httpUserAgent).append(self.commonSeps.SPACE).append(self.abeHttpRequestInfoData.REMOTE_ADDRESS).append(self.commonSeps.COLON_SEP).append(self.remoteAddress).append(self.commonSeps.SPACE).append(self.abeHttpRequestInfoData.REMOTE_HOST).append(self.commonSeps.COLON_SEP).append(self.remoteHost).append(self.commonSeps.SPACE).append(self.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS).append(self.commonSeps.COLON_SEP).append(self.remoteHostByAddr).append(self.commonSeps.SPACE).append(self.abeHttpRequestInfoData.REMOTE_PORT).append(self.commonSeps.COLON_SEP).append(self.remotePort).append(self.commonSeps.SPACE).append(self.abeHttpRequestInfoData.REQUEST_FILE_PATH).append(self.commonSeps.COLON_SEP).append(self.requestedFilePath))
-
-    def __str__(self) -> str:
-        return self.toString()
-# from java.util.Enumeration import Enumeration
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-from org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData import AbeHttpRequestInfoData
-
+method toString*(this: AbeHttpRequestInfo): string {.discardable.} =
+        return newStringMaker().append(this.NAME).append(this.commonSeps.COLON_SEP).append(this.abeHttpRequestInfoData.HTTP_USER_AGENT).append(this.commonSeps.COLON_SEP).append(this.httpUserAgent).append(this.commonSeps.SPACE).append(this.abeHttpRequestInfoData.REMOTE_ADDRESS).append(this.commonSeps.COLON_SEP).append(this.remoteAddress).append(this.commonSeps.SPACE).append(this.abeHttpRequestInfoData.REMOTE_HOST).append(this.commonSeps.COLON_SEP).append(this.remoteHost).append(this.commonSeps.SPACE).append(this.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS).append(this.commonSeps.COLON_SEP).append(this.remoteHostByAddr).append(this.commonSeps.SPACE).append(this.abeHttpRequestInfoData.REMOTE_PORT).append(this.commonSeps.COLON_SEP).append(this.remotePort).append(this.commonSeps.SPACE).append(this.abeHttpRequestInfoData.REQUEST_FILE_PATH).append(this.commonSeps.COLON_SEP).append(this.requestedFilePath).toString()
 

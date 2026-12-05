@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.page
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PageData* = ref object of JObject
+        NAME*: string
+
+proc newPageData*(): PageData
+proc initPageData*(this: PageData)
+proc getInstance*(t: typedesc[PageData]): PageData {.discardable.}
 
 
-class PageData:
-    instance: PageData = None
+var PageData_instanceValue: PageData
+var PageData_instanceSet = false
+proc instance*(t: typedesc[PageData]): PageData =
+    if not PageData_instanceSet:
+        PageData_instanceSet = true
+        PageData_instanceValue = newPageData()
+    PageData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "PAGE_NAME"
-    
 
-    @staticmethod
-    def getInstance() -> PageData:
+# Java field initializers run after the base initializer
+proc initFieldsPageData(this: PageData) =
+    this.NAME = "PAGE_NAME"
+    discard
+
+proc getInstance*(t: typedesc[PageData]): PageData {.discardable.} =
         return PageData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initPageData*(this: PageData) =
+        this.initFieldsPageData()
+        discard
 
+proc newPageData*(): PageData =
+    result = PageData()
+    initPageData(result)
 
-def _PageData_instance() -> object:
-    return PageData()
+when defined(jStaticCheck):
+    proc jStaticCheckPageData() {.used.} =
+        discard PageData.getInstance()
+        discard PageData.instance
 
-lazy_static(PageData, "instance", _PageData_instance)
 

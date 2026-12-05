@@ -1,14 +1,23 @@
 # Generated Code Do Not Modify
 # package org.osgi.framework
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    InvalidSyntaxException* = ref object of JException
+
+proc newInvalidSyntaxException*(): InvalidSyntaxException
 
 
 
-class InvalidSyntaxException(Exception):
+proc initInvalidSyntaxException*(this: InvalidSyntaxException) =
+    when declared(initException): initException(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    pass
+proc newInvalidSyntaxException*(): InvalidSyntaxException =
+    result = InvalidSyntaxException()
+    initInvalidSyntaxException(result)
 
+when declared(newInvalidSyntaxExceptionHook0):
+    newInvalidSyntaxExceptionHook0 = proc (): JException = newInvalidSyntaxException()
 

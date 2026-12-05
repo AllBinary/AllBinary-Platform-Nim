@@ -1,43 +1,63 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.content
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import javax/microedition/lcdui/Command as CommandModule
+export CommandModule
+import android/app/PendingIntent as PendingIntentModule
+export PendingIntentModule
+import android/content/Context as ContextModule
+export ContextModule
+import android/os/Parcelable as ParcelableModule
+export ParcelableModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    NotificationBuilder* = ref object of JObject
+
+proc newNotificationBuilder*(): NotificationBuilder
+method build*(this: NotificationBuilder, context: Context, command: Command, message: string, integer: int32, pendingIntent: PendingIntent): Parcelable {.base, discardable.}
+
+import org/allbinary/android/NullParcelable as NullParcelableModule
+export NullParcelableModule
+
+var NotificationBuilder_NULL_NOTIFICATION_BUILDERValue: NotificationBuilder
+var NotificationBuilder_NULL_NOTIFICATION_BUILDERSet = false
+proc NULL_NOTIFICATION_BUILDER*(t: typedesc[NotificationBuilder]): NotificationBuilder =
+    if not NotificationBuilder_NULL_NOTIFICATION_BUILDERSet:
+        NotificationBuilder_NULL_NOTIFICATION_BUILDERSet = true
+        NotificationBuilder_NULL_NOTIFICATION_BUILDERValue = newNotificationBuilder()
+    NotificationBuilder_NULL_NOTIFICATION_BUILDERValue
 
 
-class NotificationBuilder:
-    NULL_NOTIFICATION_BUILDER: NotificationBuilder = None
-    
+proc initNotificationBuilder*(this: NotificationBuilder) =
+    discard
 
-    def build(self, context: Context, command: Command, message: str, integer: int, pendingIntent: PendingIntent) -> Parcelable:
-        from org.allbinary.android.NullParcelable import NullParcelable
-        from javax.microedition.lcdui.Command import Command
-        from android.app.PendingIntent import PendingIntent
-        from android.content.Context import Context
-        from android.os.Parcelable import Parcelable
-        return NullParcelable.NULL_PARCELABLE
-# from org.allbinary.android.NullParcelable import NullParcelable
-# from javax.microedition.lcdui.Command import Command
-# from android.app.PendingIntent import PendingIntent
-# from android.content.Context import Context
-# from android.os.Parcelable import Parcelable
+proc newNotificationBuilder*(): NotificationBuilder =
+    result = NotificationBuilder()
+    initNotificationBuilder(result)
 
+method build*(this: NotificationBuilder, context: Context, command: Command, message: string, integer: int32, pendingIntent: PendingIntent): Parcelable {.base, discardable.} =
+        return NullParcelable.NULL_PARCELABLEStatic
 
-def _NotificationBuilder_NULL_NOTIFICATION_BUILDER() -> object:
-    return NotificationBuilder()
+when defined(jStaticCheck):
+    proc jStaticCheckNotificationBuilder() {.used.} =
+        discard NotificationBuilder.NULL_NOTIFICATION_BUILDER
 
-lazy_static(NotificationBuilder, "NULL_NOTIFICATION_BUILDER", _NotificationBuilder_NULL_NOTIFICATION_BUILDER)
 

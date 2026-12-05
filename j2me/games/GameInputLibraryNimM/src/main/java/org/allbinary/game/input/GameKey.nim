@@ -26,6 +26,7 @@ type
 proc newGameKey*(key: int32, name: string): GameKey
 proc initGameKey*(this: GameKey, key: int32, name: string)
 method toString*(this: GameKey): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -39,6 +40,7 @@ proc NULL_GAME_KEY*(t: typedesc[GameKey]): GameKey =
         GameKey_NULL_GAME_KEYValue = newGameKey(-1, StringUtil.getInstance().NULL_STRING)
     GameKey_NULL_GAME_KEYValue
 
+
 proc initGameKey*(this: GameKey, key: int32, name: string) =
         initInput(this, key, name)
 
@@ -48,6 +50,11 @@ proc newGameKey*(key: int32, name: string): GameKey =
 
 method toString*(this: GameKey): string {.discardable.} =
         return newStringMaker().append("GameKey ").append(procCall Input(this).toString()).toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKey() {.used.} =
+        discard GameKey.NULL_GAME_KEY
+
 
 when declared(newGameKeyHook2):
     newGameKeyHook2 = proc (key: int32, name: string): Input = newGameKey(key, name)

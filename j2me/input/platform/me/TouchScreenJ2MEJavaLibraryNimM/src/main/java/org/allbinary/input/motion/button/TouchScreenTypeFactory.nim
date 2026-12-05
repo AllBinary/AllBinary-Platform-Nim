@@ -24,6 +24,7 @@ type
 proc newTouchScreenTypeFactory*(): TouchScreenTypeFactory
 proc initTouchScreenTypeFactory*(this: TouchScreenTypeFactory)
 proc getInstance*(t: typedesc[TouchScreenTypeFactory]): TouchScreenTypeFactory {.discardable.}
+
 import org/allbinary/input/motion/button/TouchScreenFactory as TouchScreenFactoryModule
 export TouchScreenFactoryModule
 
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[TouchScreenTypeFactory]): TouchScreenTypeFactory =
         TouchScreenTypeFactory_instanceValue = newTouchScreenTypeFactory()
     TouchScreenTypeFactory_instanceValue
 
+
 proc getInstance*(t: typedesc[TouchScreenTypeFactory]): TouchScreenTypeFactory {.discardable.} =
         return TouchScreenTypeFactory.instance
 
@@ -45,4 +47,10 @@ proc initTouchScreenTypeFactory*(this: TouchScreenTypeFactory) =
 proc newTouchScreenTypeFactory*(): TouchScreenTypeFactory =
     result = TouchScreenTypeFactory()
     initTouchScreenTypeFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchScreenTypeFactory() {.used.} =
+        discard TouchScreenTypeFactory.getInstance()
+        discard TouchScreenTypeFactory.instance
+
 

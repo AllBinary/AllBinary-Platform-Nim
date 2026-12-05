@@ -1,55 +1,121 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/business/user/commerce/money/payment/types/PaymentType as PaymentTypeModule
+export PaymentTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PaymentTypeUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        PAYMENTGATEWAYFILEPATHSTRING*: string
+        SHIPPINGMETHODSFILENAME*: string
+        defaultName*: string
+        paymentTypeVector*: BasicArrayList
+
+proc newPaymentTypeUtil*(): PaymentTypeUtil
+proc initPaymentTypeUtil*(this: PaymentTypeUtil)
+proc getInstance*(t: typedesc[PaymentTypeUtil]): PaymentTypeUtil {.discardable.}
+method add*(this: PaymentTypeUtil, paymentType: PaymentType) {.base.}
+method get*(this: PaymentTypeUtil, paymentTypeString: string): PaymentType {.base, discardable.}
+method initDefault*(this: PaymentTypeUtil, storeName: string) {.base.}
+method getDefault*(this: PaymentTypeUtil, storeName: string): PaymentType {.base, discardable.}
+method isContain*(this: PaymentTypeUtil, paymentType: PaymentType): bool {.base, discardable.}
+method difference*(this: PaymentTypeUtil, a_PaymentTypeVector: BasicArrayList): BasicArrayList {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewaysData as PaymentGatewaysDataModule
+export PaymentGatewaysDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/control/crypt/file/CryptFileReader as CryptFileReaderModule
+export CryptFileReaderModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData as TransformInfoObjectConfigDataModule
+export TransformInfoObjectConfigDataModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var PaymentTypeUtil_instanceValue: PaymentTypeUtil
+var PaymentTypeUtil_instanceSet = false
+proc instance*(t: typedesc[PaymentTypeUtil]): PaymentTypeUtil =
+    if not PaymentTypeUtil_instanceSet:
+        PaymentTypeUtil_instanceSet = true
+        PaymentTypeUtil_instanceValue = newPaymentTypeUtil()
+    PaymentTypeUtil_instanceValue
 
 
-class PaymentTypeUtil:
-    instance: PaymentTypeUtil = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.PAYMENTGATEWAYFILEPATHSTRING: str = None
-        self.SHIPPINGMETHODSFILENAME: str = "paymentGatewayTypes.xml"
-        self.defaultName: str = None
-        self.paymentTypeVector: BasicArrayList = BasicArrayListD()
+# Java field initializers run after the base initializer
+proc initFieldsPaymentTypeUtil(this: PaymentTypeUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    this.SHIPPINGMETHODSFILENAME = "paymentGatewayTypes.xml"
+    this.defaultName = ""
+    this.paymentTypeVector = newBasicArrayListD()
+    discard
 
-    @staticmethod
-    def _static_init() -> None:
-        pass
-    
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerPaymentTypeUtil() =
+        discard
+staticInitializerPaymentTypeUtil()
 
-    @staticmethod
-    def getInstance() -> PaymentTypeUtil:
+
+proc getInstance*(t: typedesc[PaymentTypeUtil]): PaymentTypeUtil {.discardable.} =
         return PaymentTypeUtil.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self._init_fields()
-        stringBuffer: StringMaker = StringMaker()
-        sep: str = AbPathData.getInstance().SEPARATOR
+proc initPaymentTypeUtil*(this: PaymentTypeUtil) =
+        this.initFieldsPaymentTypeUtil()
+        let stringBuffer: StringMaker = newStringMaker()
+        let sep: string = AbPathData.getInstance().SEPARATOR
         stringBuffer.append(sep)
         stringBuffer.append("generic")
         stringBuffer.append(sep)
@@ -63,116 +129,78 @@ class PaymentTypeUtil:
         stringBuffer.append(sep)
         stringBuffer.append("gateway")
         stringBuffer.append(sep)
-        self.PAYMENTGATEWAYFILEPATHSTRING = str(stringBuffer)
-    
+        this.PAYMENTGATEWAYFILEPATHSTRING = stringBuffer.toString()
 
-    def add(self, paymentType: PaymentType) -> None:
-        self.paymentTypeVector.add(paymentType)
-    
+proc newPaymentTypeUtil*(): PaymentTypeUtil =
+    result = PaymentTypeUtil()
+    initPaymentTypeUtil(result)
 
-    # throws Exception
-    def get(self, paymentTypeString: str) -> PaymentType:
-        size: int = self.paymentTypeVector.size()
-        for i in range(0, size):
-            paymentType: PaymentType = self.paymentTypeVector.get(i)
-            if paymentType.getBasicPaymentType().getName().compareTo(paymentTypeString) == 0:
-                return paymentType
-        raise Exception("Unknown PaymentType: " + paymentTypeString)
-    
+method add*(this: PaymentTypeUtil, paymentType: PaymentType) {.base.} =
+        this.paymentTypeVector.add(paymentType)
 
-    # throws Exception
-    def initDefault(self, storeName: str) -> None:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewaysData import PaymentGatewaysData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENT):
-            self.logUtil.putF("initDefault Payment: " + self.defaultName, self, "initDefault")
-        if StringValidationUtil.getInstance().isEmpty(self.defaultName):
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.URLGLOBALS.getMainPath())
-            stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+method get*(this: PaymentTypeUtil, paymentTypeString: string): PaymentType {.base, discardable.} =
+        var size: int32 = this.paymentTypeVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var paymentType: PaymentType = PaymentType(JObject(this.paymentTypeVector.get(i)))
+                if paymentType.getBasicPaymentType().getName().compareTo(paymentTypeString) == 0:
+                    return paymentType
+        raise newJException("Exception", jstr("Unknown PaymentType: ") & jstr(paymentTypeString))
+
+method initDefault*(this: PaymentTypeUtil, storeName: string) {.base.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
+            this.logUtil.putF(jstr("initDefault Payment: ") & jstr(this.defaultName), this, "initDefault")
+        if StringValidationUtil.getInstance().isEmpty(this.defaultName):
+            var stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(URLGLOBALS.getMainPath())
+            stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
             stringBuffer.append(storeName)
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-            stringBuffer.append(self.PAYMENTGATEWAYFILEPATHSTRING)
-            abPath: AbPath = AbPath(str(stringBuffer), self.SHIPPINGMETHODSFILENAME)
-            data: str = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
-            document: Document = DomDocumentHelper.create(data)
-            nodeList: NodeList = document.getElementsByTagName(PaymentGatewaysData.NAME)
-            for index in range(0, nodeList.getLength()):
-                node: Node = nodeList.item(index)
-                defaultPaymentGatewayNode: Node = DomSearchHelper.getNode(EntryData.getInstance().DEFAULT, node.getChildNodes())
-                defaultPaymentGatewayNodeValue: str = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENT):
-                    self.logUtil.putF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, self, "initDefault")
-                if not StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue):
-                    self.defaultName = defaultPaymentGatewayNodeValue
-    
+            stringBuffer.append(this.PAYMENTGATEWAYFILEPATHSTRING)
+            var abPath: AbPath = AbPath(JObject(newAbPath(stringBuffer.toString(), this.SHIPPINGMETHODSFILENAME)))
+            var data: string = newCryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
+            var document: Document = DomDocumentHelper.create(data)
+            var nodeList: NodeList = document.getElementsByTagName(PaymentGatewaysData.NAME)
+            block:
+                var index: int32 = 0
+                while index < nodeList.getLength():
+                    defer: index = index +% 1
+                    var node: Node = nodeList.item(index)
+                    var defaultPaymentGatewayNode: Node = DomSearchHelper.getNode(EntryData.getInstance().DEFAULT, node.getChildNodes())
+                    var defaultPaymentGatewayNodeValue: string = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
+                        this.logUtil.putF(jstr("DefaultPaymentGatewayNodeValue: ") & jstr(defaultPaymentGatewayNodeValue), this, "initDefault")
+                    if (not StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue)):
+                        this.defaultName = defaultPaymentGatewayNodeValue
 
-    # throws Exception
-    def getDefault(self, storeName: str) -> PaymentType:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENT):
-            self.logUtil.putF(self.commonStrings.START, self, "getDefault")
-        self.initDefault(storeName)
-        if not StringValidationUtil.getInstance().isEmpty(self.defaultName):
-            return self.get(self.defaultName)
-        raise Exception("No Default: " + self.defaultName)
-    
+method getDefault*(this: PaymentTypeUtil, storeName: string): PaymentType {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
+            this.logUtil.putF(this.commonStrings.START, this, "getDefault")
+        this.initDefault(storeName)
+        if (not StringValidationUtil.getInstance().isEmpty(this.defaultName)):
+            return this.get(this.defaultName)
+        raise newJException("Exception", jstr("No Default: ") & jstr(this.defaultName))
 
-    def isContain(self, paymentType: PaymentType) -> bool:
-        return self.paymentTypeVector.contains(paymentType)
-    
+method isContain*(this: PaymentTypeUtil, paymentType: PaymentType): bool {.base, discardable.} =
+        return this.paymentTypeVector.contains(paymentType)
 
-    def difference(self, a_PaymentTypeVector: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        diff: BasicArrayList = BasicArrayListD()
-        size: int = self.paymentTypeVector.size()
-        for i in range(0, size):
-            paymentType: PaymentType = self.paymentTypeVector.get(i)
-            if not a_PaymentTypeVector.contains(paymentType):
-                diff.add(paymentType)
+method difference*(this: PaymentTypeUtil, a_PaymentTypeVector: BasicArrayList): BasicArrayList {.base, discardable.} =
+        var diff: BasicArrayList = newBasicArrayListD()
+        var size: int32 = this.paymentTypeVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var paymentType: PaymentType = PaymentType(JObject(this.paymentTypeVector.get(i)))
+                if (not a_PaymentTypeVector.contains(paymentType)):
+                    diff.add(paymentType)
         return diff
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewaysData import PaymentGatewaysData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
 
+when defined(jStaticCheck):
+    proc jStaticCheckPaymentTypeUtil() {.used.} =
+        discard PaymentTypeUtil.getInstance()
+        discard PaymentTypeUtil.instance
 
-def _PaymentTypeUtil_instance() -> object:
-    return PaymentTypeUtil()
-
-lazy_static(PaymentTypeUtil, "instance", _PaymentTypeUtil_instance)
-
-PaymentTypeUtil._static_init()
 

@@ -27,6 +27,7 @@ proc newGyroSensorUpdateProcessor*(): GyroSensorUpdateProcessor
 method process*(this: GyroSensorUpdateProcessor)
 
 
+
 proc initGyroSensorUpdateProcessor*(this: GyroSensorUpdateProcessor) =
     initProcessor(this)
 

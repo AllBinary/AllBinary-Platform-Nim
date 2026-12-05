@@ -39,6 +39,7 @@ proc init*(t: typedesc[Points30kPickedUpLayerInterfaceFactory])
 method getTotal*(this: Points30kPickedUpLayerInterfaceFactory): int32 {.base, discardable.}
 proc getInstance*(t: typedesc[Points30kPickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface {.discardable.}
 method process*(this: Points30kPickedUpLayerInterfaceFactory, sourceLayerInterface: AllBinaryLayer)
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/game/configuration/GameConfigurationUtil as GameConfigurationUtilModule
@@ -65,6 +66,7 @@ proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[Points30kPickedUpLay
     Points30kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
     Points30kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPoints30kPickedUpLayerInterfaceFactory(this: Points30kPickedUpLayerInterfaceFactory) =
     this.pool = newPointsLayerCircularStaticPool(newPointsLayerFactory(GameConfigurationUtil.getInstance().getCompetitionValue() *% 30000), 1)
@@ -89,6 +91,13 @@ proc getInstance*(t: typedesc[Points30kPickedUpLayerInterfaceFactory]): PickedUp
 
 method process*(this: Points30kPickedUpLayerInterfaceFactory, sourceLayerInterface: AllBinaryLayer) =
         this.pool.visit(sourceLayerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPoints30kPickedUpLayerInterfaceFactory() {.used.} =
+        Points30kPickedUpLayerInterfaceFactory.init()
+        discard Points30kPickedUpLayerInterfaceFactory.getInstance()
+        discard Points30kPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
 
 when declared(newPoints30kPickedUpLayerInterfaceFactoryHook0):
     newPoints30kPickedUpLayerInterfaceFactoryHook0 = proc (): PickedUpLayerInterfaceFactory = newPoints30kPickedUpLayerInterfaceFactory()

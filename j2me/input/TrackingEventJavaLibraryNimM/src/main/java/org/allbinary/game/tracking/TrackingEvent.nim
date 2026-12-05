@@ -33,6 +33,7 @@ method getLayerInterface*(this: TrackingEvent): AllBinaryLayer {.base, discardab
 method setLayerInterface*(this: TrackingEvent, layerInterface: AllBinaryLayer) {.base.}
 method setLayerInterfaceForCircularStaticPool*(this: TrackingEvent, layerInterface: AllBinaryLayer) {.base.}
 method toString*(this: TrackingEvent): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/game/tracking/TrackingEventHandler as TrackingEventHandlerModule

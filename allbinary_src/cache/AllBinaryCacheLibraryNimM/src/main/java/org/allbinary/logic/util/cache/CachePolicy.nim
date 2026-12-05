@@ -33,6 +33,7 @@ method setMaxSize*(this: CachePolicy, maxSize: int64) {.base.}
 method getName*(this: CachePolicy): string {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCachePolicy(this: CachePolicy) =
     

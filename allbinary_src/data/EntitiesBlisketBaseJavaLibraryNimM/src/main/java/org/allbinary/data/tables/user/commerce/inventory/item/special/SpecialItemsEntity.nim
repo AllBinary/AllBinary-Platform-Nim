@@ -1,90 +1,116 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.item.special
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/commerce/inventory/item/special/SpecialItemsEntityInterface as SpecialItemsEntityInterfaceModule
+export SpecialItemsEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.commerce.inventory.item.special.SpecialItemsEntityInterface import SpecialItemsEntityInterface
+type
+    SpecialItemsEntity* = ref object of AbSqlBean
+        logUtilOfSpecialItemsEntity*: LogUtil
+        basicItemData*: BasicItemData
+        tableNameOfSpecialItemsEntity*: string
+
+converter jAsSpecialItemsEntityInterface*(value: SpecialItemsEntity): SpecialItemsEntityInterface = cast[SpecialItemsEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: SpecialItemsEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newSpecialItemsEntity*(): SpecialItemsEntity
+proc initSpecialItemsEntity*(this: SpecialItemsEntity)
+method insert*(this: SpecialItemsEntity, values: BasicArrayList)
+method delete*(this: SpecialItemsEntity, value: string) {.base.}
+method createTableStatement*(this: SpecialItemsEntity): string {.base, discardable.}
+method createTable*(this: SpecialItemsEntity): string {.base, discardable.}
+method update*(this: SpecialItemsEntity, updatedValues: HashMap) {.base.}
+method dropTable*(this: SpecialItemsEntity): string {.discardable.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/InventoryDbInitInfo as InventoryDbInitInfoModule
+export InventoryDbInitInfoModule
+import org/allbinary/business/user/commerce/inventory/item/special/SpecialItemData as SpecialItemDataModule
+export SpecialItemDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class SpecialItemsEntity(AbSqlBean, SpecialItemsEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsSpecialItemsEntity(this: SpecialItemsEntity) =
+    this.logUtilOfSpecialItemsEntity = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
+    this.tableNameOfSpecialItemsEntity = "specialitems"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.tableName: str = "specialitems"
-    
+proc initSpecialItemsEntity*(this: SpecialItemsEntity) =
+        initAbSqlBean(this, newInventoryDbInitInfo())
+        this.initFieldsSpecialItemsEntity()
+        this.setTableName(this.tableNameOfSpecialItemsEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-        super().__init__(InventoryDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newSpecialItemsEntity*(): SpecialItemsEntity =
+    result = SpecialItemsEntity()
+    initSpecialItemsEntity(result)
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method insert*(this: SpecialItemsEntity, values: BasicArrayList) =
         try:
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfSpecialItemsEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfSpecialItemsEntity.put(this.commonStrings.FAILURE, this, this.INSERT, e)
 
-    def delete(self, value: str) -> None:
+method delete*(this: SpecialItemsEntity, value: string) {.base.} =
         try:
-            super().deleteWhere(self.basicItemData.ID, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.ID, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfSpecialItemsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfSpecialItemsEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.item.special.SpecialItemData import SpecialItemData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(self.basicItemData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.basicItemData.NUMBER).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(SpecialItemData.START_TIME).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(SpecialItemData.END_TIME).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.basicItemData.PRICE).append(" DECIMAL (11,2) NOT NULL,").append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.basicItemData.ID).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: SpecialItemsEntity): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(this.tableNameOfSpecialItemsEntity).append(this.sqlStrings.START).append(this.basicItemData.ID).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.basicItemData.NUMBER).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().ENABLE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(SpecialItemData.START_TIME).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(SpecialItemData.END_TIME).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.basicItemData.PRICE).append(" DECIMAL (11,2) NOT NULL,").append(EntryData.getInstance().TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().LASTMODIFIED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(this.basicItemData.ID).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: SpecialItemsEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().updateWhere(self.basicItemData.ID, updatedValues.get(self.basicItemData.ID), updatedValues)
-    
+method update*(this: SpecialItemsEntity, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.ID, jstr(updatedValues.get(this.basicItemData.ID)), updatedValues))
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.special.SpecialItemData import SpecialItemData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method dropTable*(this: SpecialItemsEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
+when declared(newSpecialItemsEntityHook0):
+    newSpecialItemsEntityHook0 = proc (): AbSqlBean = newSpecialItemsEntity()
 

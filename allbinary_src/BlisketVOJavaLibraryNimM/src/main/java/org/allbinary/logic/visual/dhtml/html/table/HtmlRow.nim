@@ -1,85 +1,111 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.table
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/visual/dhtml/html/HtmlTag as HtmlTagModule
+export HtmlTagModule
+import org/allbinary/logic/visual/dhtml/html/table/HtmlCell as HtmlCellModule
+export HtmlCellModule
 
-from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
+type
+    HtmlRow* = ref object of HtmlTag
+        END*: string
+        START*: string
+        ENDTAG*: string
+        numberOfColumns*: int32
+        before*: string
+        after*: string
+        htmlCellsVector*: BasicArrayList
+
+proc newHtmlRow*(before: string, after: string): HtmlRow
+proc initHtmlRow*(this: HtmlRow, before: string, after: string)
+method addCell*(this: HtmlRow, htmlCell: HtmlCell) {.base.}
+method getNumberOfColumns*(this: HtmlRow): int32 {.base, discardable.}
+method toString*(this: HtmlRow): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class HtmlRow(HtmlTag):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.END: str = ">"
-        self.START: str = "<tr "
-        self.ENDTAG: str = "</tr>"
-        self.numberOfColumns: int = 0
-        self.before: str = None
-        self.after: str = None
-        self.htmlCellsVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlRow(this: HtmlRow) =
+    this.END = ">"
+    this.START = "<tr "
+    this.ENDTAG = "</tr>"
+    this.numberOfColumns = 0
     
-
-    def __init__(self, before: str, after: str) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        super().__init__()
-        self._init_fields()
-        self.before = str(before)
-        self.after = str(after)
-        self.htmlCellsVector = BasicArrayListD()
     
-
-    def addCell(self, htmlCell: HtmlCell) -> None:
-        self.htmlCellsVector.add(htmlCell)
-        self.numberOfColumns += 1
     
+    discard
 
-    def getNumberOfColumns(self) -> int:
-        return self.numberOfColumns
-    
+proc initHtmlRow*(this: HtmlRow, before: string, after: string) =
+        initHtmlTag(this)
+        this.initFieldsHtmlRow()
+        this.before = jNewString(before)
+        this.after = jNewString(after)
+        this.htmlCellsVector = newBasicArrayListD()
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        result: str = stringUtil.EMPTY_STRING
-        attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
-        attributeSize: int = len(attributeKeys)
-        cellSize: int = self.htmlCellsVector.size()
-        result = self.before
-        result += self.START
-        result += " "
-        for i in range(0, attributeSize):
-            key: str = attributeKeys[i]
-            value: str = self.otherAttributes.get(key)
-            if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                result += key
-                result += "=\""
-                result += value
-                result += "\" "
-        result += self.END
-        for i in range(0, cellSize):
-            result += str(self.htmlCellsVector.get(i))
-            result += " "
-        result += self.ENDTAG
-        result += self.after
-        return result
+proc newHtmlRow*(before: string, after: string): HtmlRow =
+    result = HtmlRow()
+    initHtmlRow(result, before, after)
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method addCell*(this: HtmlRow, htmlCell: HtmlCell) {.base.} =
+        this.htmlCellsVector.add(htmlCell)
+        this.numberOfColumns = this.numberOfColumns +% 1
 
+method getNumberOfColumns*(this: HtmlRow): int32 {.base, discardable.} =
+        return this.numberOfColumns
+
+method toString*(this: HtmlRow): string {.discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var jresult: string = stringUtil.EMPTY_STRING
+        var attributeKeys: JArray[JObject] = this.otherAttributes.keySet().toArray()
+        var attributeSize: int32 = attributeKeys.length
+        var cellSize: int32 = this.htmlCellsVector.size()
+        jresult = this.before
+        jresult = jresult & jstr(this.START)
+        jresult = jresult & jstr(" ")
+        block:
+            var i: int32 = 0
+            while i < attributeSize:
+                defer: i = i +% 1
+                var key: string = jstr(attributeKeys[i])
+                var value: string = jstr(this.otherAttributes.get(key))
+                if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
+                    jresult = jresult & jstr(key)
+                    jresult = jresult & jstr("=\"")
+                    jresult = jresult & jstr(value)
+                    jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.END)
+        block:
+            var i: int32 = 0
+            while i < cellSize:
+                defer: i = i +% 1
+                jresult = jresult & jstr(this.htmlCellsVector.get(i).toString())
+                jresult = jresult & jstr(" ")
+        jresult = jresult & jstr(this.ENDTAG)
+        jresult = jresult & jstr(this.after)
+        return jresult
+
+when declared(newHtmlRowHook2):
+    newHtmlRowHook2 = proc (before: string, after: string): HtmlTag = newHtmlRow(before, after)
 

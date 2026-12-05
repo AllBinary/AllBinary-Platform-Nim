@@ -1,285 +1,350 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.orderhistory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-import datetime
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    DateRangeOrderHistoryView* = ref object of HttpStoreComponentView
+        logUtilOfDateRangeOrderHistoryView*: LogUtil
+        VIEWALLORDERS*: string
+        VIEWORDERSINLASTHOUR*: string
+        VIEWORDERSINLASTDAY*: string
+        VIEWORDERSINLASTWEEK*: string
+        VIEWORDERSINLAST30DAYS*: string
+        request*: HttpServletRequest
+        shipped*: string
+        partiallyShipped*: string
+        processing*: string
+        preprocessing*: string
+        cancelled*: string
+        dateType*: string
+        toDate*: string
+        fromDate*: string
+        fromYear*: string
+        fromMonth*: string
+        fromDay*: string
+        fromHour*: string
+        toYear*: string
+        toMonth*: string
+        toDay*: string
+        toHour*: string
+        command*: string
+        ON*: string
+        MAXLEN*: int32
+
+converter jAsValidationComponentInterface*(value: DateRangeOrderHistoryView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: DateRangeOrderHistoryView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: DateRangeOrderHistoryView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: DateRangeOrderHistoryView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: DateRangeOrderHistoryView): ValidationInterface = cast[ValidationInterface](value)
+converter jAsDomNodeInterface*(value: DateRangeOrderHistoryView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newDateRangeOrderHistoryView*(transformInfoInterface: TransformInfoInterface): DateRangeOrderHistoryView
+proc initDateRangeOrderHistoryView*(this: DateRangeOrderHistoryView, transformInfoInterface: TransformInfoInterface)
+method getFormData*(this: DateRangeOrderHistoryView) {.base.}
+method addDomNodeInterfaces*(this: DateRangeOrderHistoryView) {.base.}
+method view*(this: DateRangeOrderHistoryView): string {.discardable.}
+method toXmlNode*(this: DateRangeOrderHistoryView, document: Document): Node {.base, discardable.}
+method isValid*(this: DateRangeOrderHistoryView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: DateRangeOrderHistoryView): Document {.base, discardable.}
+method toValidationInfoNode*(this: DateRangeOrderHistoryView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: DateRangeOrderHistoryView): string {.base, discardable.}
+method getTransformInfoInterface*(this: DateRangeOrderHistoryView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/inventory/order/OrderData as OrderDataModule
+export OrderDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistory as OrderHistoryModule
+export OrderHistoryModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory as OrderHistoryEntityFactoryModule
+export OrderHistoryEntityFactoryModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/time/TimeUtil as TimeUtilModule
+export TimeUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class DateRangeOrderHistoryView(HttpStoreComponentView, ValidationComponentInterface, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.VIEWALLORDERS: str = "View All"
-        self.VIEWORDERSINLASTHOUR: str = "Last Hour"
-        self.VIEWORDERSINLASTDAY: str = "Last Day"
-        self.VIEWORDERSINLASTWEEK: str = "Last Week"
-        self.VIEWORDERSINLAST30DAYS: str = "30 Days"
-        self.request: HttpServletRequest = None
-        self.shipped: str = None
-        self.partiallyShipped: str = None
-        self.processing: str = None
-        self.preprocessing: str = None
-        self.cancelled: str = None
-        self.dateType: str = None
-        self.toDate: str = None
-        self.fromDate: str = None
-        self.fromYear: str = None
-        self.fromMonth: str = None
-        self.fromDay: str = None
-        self.fromHour: str = None
-        self.toYear: str = None
-        self.toMonth: str = None
-        self.toDay: str = None
-        self.toHour: str = None
-        self.command: str = None
-        self.ON: str = "on"
-        self.MAXLEN: int = 15
+# Java field initializers run after the base initializer
+proc initFieldsDateRangeOrderHistoryView(this: DateRangeOrderHistoryView) =
+    this.logUtilOfDateRangeOrderHistoryView = LogUtil.getInstance()
+    this.VIEWALLORDERS = "View All"
+    this.VIEWORDERSINLASTHOUR = "Last Hour"
+    this.VIEWORDERSINLASTDAY = "Last Day"
+    this.VIEWORDERSINLASTWEEK = "Last Week"
+    this.VIEWORDERSINLAST30DAYS = "30 Days"
     
+    this.shipped = ""
+    this.partiallyShipped = ""
+    this.processing = ""
+    this.preprocessing = ""
+    this.cancelled = ""
+    this.dateType = ""
+    this.toDate = ""
+    this.fromDate = ""
+    this.fromYear = ""
+    this.fromMonth = ""
+    this.fromDay = ""
+    this.fromHour = ""
+    this.toYear = ""
+    this.toMonth = ""
+    this.toDay = ""
+    this.toHour = ""
+    this.command = ""
+    this.ON = "on"
+    this.MAXLEN = 15
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.request = self.getPageContext().getRequest()
-        self.getFormData()
-    
+proc initDateRangeOrderHistoryView*(this: DateRangeOrderHistoryView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsDateRangeOrderHistoryView()
+        this.request = HttpServletRequest(JObject(this.getPageContext().getRequest()))
+        this.getFormData()
 
-    def getFormData(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        self.dateType = self.request.getParameter(OrderHistoryData.DATETYPE)
-        self.preprocessing = self.request.getParameter(OrderHistoryData.PREPROCESSINGNAME)
-        self.shipped = self.request.getParameter(OrderHistoryData.SHIPPEDNAME)
-        self.partiallyShipped = self.request.getParameter(OrderHistoryData.PARTIALLYSHIPPEDNAME)
-        self.processing = self.request.getParameter(OrderHistoryData.PROCESSINGNAME)
-        self.cancelled = self.request.getParameter(OrderHistoryData.CANCELLEDNAME)
-        self.fromYear = self.request.getParameter(OrderHistoryData.FROMYEAR)
-        self.fromMonth = self.request.getParameter(OrderHistoryData.FROMMONTH)
-        self.fromDay = self.request.getParameter(OrderHistoryData.FROMDAY)
-        self.fromHour = self.request.getParameter(OrderHistoryData.FROMHOUR)
-        self.toYear = self.request.getParameter(OrderHistoryData.TOYEAR)
-        self.toMonth = self.request.getParameter(OrderHistoryData.TOMONTH)
-        self.toDay = self.request.getParameter(OrderHistoryData.TODAY)
-        self.toHour = self.request.getParameter(OrderHistoryData.TOHOUR)
-        self.command = self.request.getParameter(self.GLOBALS2.ADMINCOMMAND)
-    
+proc newDateRangeOrderHistoryView*(transformInfoInterface: TransformInfoInterface): DateRangeOrderHistoryView =
+    result = DateRangeOrderHistoryView()
+    initDateRangeOrderHistoryView(result, transformInfoInterface)
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method getFormData*(this: DateRangeOrderHistoryView) {.base.} =
+        this.dateType = this.request.getParameter(OrderHistoryData.DATETYPE)
+        this.preprocessing = this.request.getParameter(OrderHistoryData.PREPROCESSINGNAME)
+        this.shipped = this.request.getParameter(OrderHistoryData.SHIPPEDNAME)
+        this.partiallyShipped = this.request.getParameter(OrderHistoryData.PARTIALLYSHIPPEDNAME)
+        this.processing = this.request.getParameter(OrderHistoryData.PROCESSINGNAME)
+        this.cancelled = this.request.getParameter(OrderHistoryData.CANCELLEDNAME)
+        this.fromYear = this.request.getParameter(OrderHistoryData.FROMYEAR)
+        this.fromMonth = this.request.getParameter(OrderHistoryData.FROMMONTH)
+        this.fromDay = this.request.getParameter(OrderHistoryData.FROMDAY)
+        this.fromHour = this.request.getParameter(OrderHistoryData.FROMHOUR)
+        this.toYear = this.request.getParameter(OrderHistoryData.TOYEAR)
+        this.toMonth = this.request.getParameter(OrderHistoryData.TOMONTH)
+        this.toDay = this.request.getParameter(OrderHistoryData.TODAY)
+        this.toHour = this.request.getParameter(OrderHistoryData.TOHOUR)
+        this.command = this.request.getParameter(GLOBALS2.ADMINCOMMAND)
 
-    # throws Exception
-    def view(self) -> str:
+method addDomNodeInterfaces*(this: DateRangeOrderHistoryView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
+
+method view*(this: DateRangeOrderHistoryView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfDateRangeOrderHistoryView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method toXmlNode*(this: DateRangeOrderHistoryView, document: Document): Node {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Attempt to View orders in (fromDate=")
-                stringBuffer.append(self.fromDate)
+                stringBuffer.append(this.fromDate)
                 stringBuffer.append(",toDate=")
-                stringBuffer.append(self.toDate)
+                stringBuffer.append(this.toDate)
                 stringBuffer.append(") and status")
-                self.logUtil.putF(str(stringBuffer), self, "view")
-            node: Node = document.createElement(OrderData.ORDERS)
-            if self.preprocessing is not None and ((self.preprocessing > self.ON) - (self.preprocessing < self.ON)) == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Adding Preprocessing Orders", self, "toXmlNode")
-                orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PREPROCESSING, self.fromDate, self.toDate)
-                size: int = orderHistoryVector.size()
-                for index in range(0, size):
-                    orderHistory: OrderHistory = orderHistoryVector.get(index)
-                    node.appendChild(orderHistory.toXmlNode(document))
-            if self.shipped is not None and ((self.shipped > self.ON) - (self.shipped < self.ON)) == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Adding Shipped Orders", self, "toXmlNode")
-                orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.SHIPPED, self.fromDate, self.toDate)
-                size: int = orderHistoryVector.size()
-                for index in range(0, size):
-                    orderHistory: OrderHistory = orderHistoryVector.get(index)
-                    node.appendChild(orderHistory.toXmlNode(document))
-            if self.partiallyShipped is not None and ((self.partiallyShipped > self.ON) - (self.partiallyShipped < self.ON)) == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Adding Partially Shipped Orders", self, "toDomNode")
-                orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PARTIALLYSHIPPED, self.fromDate, self.toDate)
-                size: int = orderHistoryVector.size()
-                for index in range(0, size):
-                    orderHistory: OrderHistory = orderHistoryVector.get(index)
-                    node.appendChild(orderHistory.toXmlNode(document))
-            if self.processing is not None and ((self.processing > self.ON) - (self.processing < self.ON)) == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Adding Processing Orders", self, "toXmlNode")
-                orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PROCESSING, self.fromDate, self.toDate)
-                size: int = orderHistoryVector.size()
-                for index in range(0, size):
-                    orderHistory: OrderHistory = orderHistoryVector.get(index)
-                    node.appendChild(orderHistory.toXmlNode(document))
-            if self.cancelled is not None and ((self.cancelled > self.ON) - (self.cancelled < self.ON)) == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Adding Cancelled Orders", self, "view")
-                orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.CANCELLED, self.fromDate, self.toDate)
-                size: int = orderHistoryVector.size()
-                for index in range(0, size):
-                    orderHistory: OrderHistory = orderHistoryVector.get(index)
-                    node.appendChild(orderHistory.toXmlNode(document))
+                this.logUtilOfDateRangeOrderHistoryView.putF(stringBuffer.toString(), this, "view")
+            var node: Node = document.createElement(OrderData.ORDERS)
+            if (not jIsNil(this.preprocessing)) and jCompareTo(this.preprocessing, this.ON) == 0:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfDateRangeOrderHistoryView.putF("Adding Preprocessing Orders", this, "toXmlNode")
+                var orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PREPROCESSING, this.fromDate, this.toDate)
+                let size: int32 = orderHistoryVector.size()
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var orderHistory: OrderHistory = OrderHistory(JObject(orderHistoryVector.get(index)))
+                        node.appendChild(orderHistory.toXmlNode(document))
+            if (not jIsNil(this.shipped)) and jCompareTo(this.shipped, this.ON) == 0:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfDateRangeOrderHistoryView.putF("Adding Shipped Orders", this, "toXmlNode")
+                var orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.SHIPPED, this.fromDate, this.toDate)
+                let size: int32 = orderHistoryVector.size()
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var orderHistory: OrderHistory = OrderHistory(JObject(orderHistoryVector.get(index)))
+                        node.appendChild(orderHistory.toXmlNode(document))
+            if (not jIsNil(this.partiallyShipped)) and jCompareTo(this.partiallyShipped, this.ON) == 0:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfDateRangeOrderHistoryView.putF("Adding Partially Shipped Orders", this, "toDomNode")
+                var orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PARTIALLYSHIPPED, this.fromDate, this.toDate)
+                let size: int32 = orderHistoryVector.size()
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var orderHistory: OrderHistory = OrderHistory(JObject(orderHistoryVector.get(index)))
+                        node.appendChild(orderHistory.toXmlNode(document))
+            if (not jIsNil(this.processing)) and jCompareTo(this.processing, this.ON) == 0:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfDateRangeOrderHistoryView.putF("Adding Processing Orders", this, "toXmlNode")
+                var orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PROCESSING, this.fromDate, this.toDate)
+                let size: int32 = orderHistoryVector.size()
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var orderHistory: OrderHistory = OrderHistory(JObject(orderHistoryVector.get(index)))
+                        node.appendChild(orderHistory.toXmlNode(document))
+            if (not jIsNil(this.cancelled)) and jCompareTo(this.cancelled, this.ON) == 0:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfDateRangeOrderHistoryView.putF("Adding Cancelled Orders", this, "view")
+                var orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.CANCELLED, this.fromDate, this.toDate)
+                let size: int32 = orderHistoryVector.size()
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var orderHistory: OrderHistory = OrderHistory(JObject(orderHistoryVector.get(index)))
+                        node.appendChild(orderHistory.toXmlNode(document))
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING))
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING))
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED))
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED))
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, self.GLOBALS2.VIEWNAME, self.GLOBALS2.VIEW))
+            node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW))
             return node
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtilOfDateRangeOrderHistoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
+            return nil
 
-    def isValid(self) -> bool:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.time.TimeUtil import TimeUtil
+method isValid*(this: DateRangeOrderHistoryView): bool {.base, discardable.} =
         try:
-            isValid: bool = True
-            if self.dateType is None or (((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) != 0 and ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) != 0):
-                isValid = False
-            if self.dateType is not None:
-                if ((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) == 0:
-                    calendar: datetime.datetime = datetime.datetime.now()
-                    currentTime: int = calendar.getTimeInMillis()
-                    rangeDate: str = StringUtil.getInstance().EMPTY_STRING
-                    if ((self.command > self.VIEWORDERSINLASTHOUR) - (self.command < self.VIEWORDERSINLASTHOUR)) == 0:
-                        oneHour: int = 60 * 60 * 1000
-                        rangeDate = str(int(oneHour))
-                    elif ((self.command > self.VIEWORDERSINLASTDAY) - (self.command < self.VIEWORDERSINLASTDAY)) == 0:
-                        oneDay: int = 24 * 60 * 60 * 1000
-                        rangeDate = str(int(oneDay))
-                    elif ((self.command > self.VIEWORDERSINLASTWEEK) - (self.command < self.VIEWORDERSINLASTWEEK)) == 0:
-                        oneWeek: int = 7 * 24 * 60 * 60 * 1000
-                        rangeDate = str(int(oneWeek))
-                    elif ((self.command > self.VIEWORDERSINLAST30DAYS) - (self.command < self.VIEWORDERSINLAST30DAYS)) == 0:
-                        thirtyDays: int = 30 * 24 * 60 * 60 * 1000
-                        rangeDate = str(int(thirtyDays))
-                    elif ((self.command > self.VIEWALLORDERS) - (self.command < self.VIEWALLORDERS)) == 0:
-                        rangeDate = str(int(currentTime))
-                    rangeDateLong: int = int(int(rangeDate))
-                    self.fromDate = str(int(currentTime - rangeDateLong))
-                    time: str = str(str(int(currentTime)))
-                    self.toDate = time
-                elif ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) == 0:
-                    calendar: datetime.datetime = datetime.datetime.now()
-                    TimeUtil.getInstance().setCalendar(calendar, self.fromYear, self.fromMonth, self.fromDay, self.fromHour)
-                    self.fromDate = str(int(calendar.getTimeInMillis()))
-                    TimeUtil.getInstance().setCalendar(calendar, self.toYear, self.toMonth, self.toDay, self.toHour)
-                    self.toDate = str(int(calendar.getTimeInMillis()))
-                if StringValidationUtil.getInstance().isEmpty(self.toDate) or len(self.toDate) > self.MAXLEN:
-                    isValid = False
-                if StringValidationUtil.getInstance().isEmpty(self.fromDate) or len(self.fromDate) > self.MAXLEN:
-                    isValid = False
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                stringBuffer: StringMaker = StringMaker()
+            var isValid: bool = true
+            if (jIsNil(this.dateType)) or (jCompareTo(this.dateType, OrderHistoryData.TYPELONG) != 0 and jCompareTo(this.dateType, OrderHistoryData.TYPECAESAR) != 0):
+                isValid = false
+            if (not jIsNil(this.dateType)):
+                if jCompareTo(this.dateType, OrderHistoryData.TYPELONG) == 0:
+                    var calendar: Calendar = Calendar.getInstance()
+                    var currentTime: int64 = calendar.getTimeInMillis()
+                    var rangeDate: string = StringUtil.getInstance().EMPTY_STRING
+                    if jCompareTo(this.command, this.VIEWORDERSINLASTHOUR) == 0:
+                        var oneHour: int64 = 60'i64 *% 60'i64 *% 1000'i64
+                        rangeDate = oneHour.toString()
+                        discard
+                    elif jCompareTo(this.command, this.VIEWORDERSINLASTDAY) == 0:
+                        var oneDay: int64 = 24'i64 *% 60'i64 *% 60'i64 *% 1000'i64
+                        rangeDate = oneDay.toString()
+                        discard
+                    elif jCompareTo(this.command, this.VIEWORDERSINLASTWEEK) == 0:
+                        var oneWeek: int64 = 7'i64 *% 24'i64 *% 60'i64 *% 60'i64 *% 1000'i64
+                        rangeDate = oneWeek.toString()
+                        discard
+                    elif jCompareTo(this.command, this.VIEWORDERSINLAST30DAYS) == 0:
+                        var thirtyDays: int64 = 30'i64 *% 24'i64 *% 60'i64 *% 60'i64 *% 1000'i64
+                        rangeDate = thirtyDays.toString()
+                        discard
+                    elif jCompareTo(this.command, this.VIEWALLORDERS) == 0:
+                        rangeDate = currentTime.toString()
+                    var rangeDateLong: int64 = jParseLong(rangeDate).longValue()
+                    this.fromDate = currentTime -% rangeDateLong.toString()
+                    var time: string = jNewString(currentTime.toString())
+                    this.toDate = time
+                    discard
+                elif jCompareTo(this.dateType, OrderHistoryData.TYPECAESAR) == 0:
+                    var calendar: Calendar = Calendar.getInstance()
+                    TimeUtil.getInstance().setCalendar(calendar, this.fromYear, this.fromMonth, this.fromDay, this.fromHour)
+                    this.fromDate = calendar.getTimeInMillis().toString()
+                    TimeUtil.getInstance().setCalendar(calendar, this.toYear, this.toMonth, this.toDay, this.toHour)
+                    this.toDate = calendar.getTimeInMillis().toString()
+                if StringValidationUtil.getInstance().isEmpty(this.toDate) or jLength(this.toDate) > this.MAXLEN:
+                    isValid = false
+                if StringValidationUtil.getInstance().isEmpty(this.fromDate) or jLength(this.fromDate) > this.MAXLEN:
+                    isValid = false
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Attempt to View orders in (fromDate=")
-                stringBuffer.append(self.fromDate)
+                stringBuffer.append(this.fromDate)
                 stringBuffer.append(",toDate=")
-                stringBuffer.append(self.toDate)
+                stringBuffer.append(this.toDate)
                 stringBuffer.append(")")
-                self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
+                this.logUtilOfDateRangeOrderHistoryView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.put("Exception in validation", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfDateRangeOrderHistoryView.put("Exception in validation", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: DateRangeOrderHistoryView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: DateRangeOrderHistoryView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def validationInfo(self) -> str:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method validationInfo*(this: DateRangeOrderHistoryView): string {.base, discardable.} =
         try:
-            result: StringMaker = StringMaker()
-            if self.dateType is None or (((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) != 0 and ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) != 0):
-                result.append("DATETYPE not recognized")
-            if StringValidationUtil.getInstance().isEmpty(self.toDate) or len(self.toDate) > self.MAXLEN:
-                result.append("Invalid To Date")
-            if StringValidationUtil.getInstance().isEmpty(self.fromDate) or len(self.fromDate) > self.MAXLEN:
-                result.append("Invalid From Date")
-            return str(result)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var jresult: StringMaker = newStringMaker()
+            if (jIsNil(this.dateType)) or (jCompareTo(this.dateType, OrderHistoryData.TYPELONG) != 0 and jCompareTo(this.dateType, OrderHistoryData.TYPECAESAR) != 0):
+                jresult.append("DATETYPE not recognized")
+            if StringValidationUtil.getInstance().isEmpty(this.toDate) or jLength(this.toDate) > this.MAXLEN:
+                jresult.append("Invalid To Date")
+            if StringValidationUtil.getInstance().isEmpty(this.fromDate) or jLength(this.fromDate) > this.MAXLEN:
+                jresult.append("Invalid From Date")
+            return jresult.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfDateRangeOrderHistoryView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from java.util.Calendar import Calendar
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.time.TimeUtil import TimeUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: DateRangeOrderHistoryView): TransformInfoInterface {.discardable.} =
+        return procCall HttpStoreComponentView(this).getTransformInfoInterface()
 
+when declared(newDateRangeOrderHistoryViewHook1):
+    newDateRangeOrderHistoryViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newDateRangeOrderHistoryView(transformInfoInterface)
 

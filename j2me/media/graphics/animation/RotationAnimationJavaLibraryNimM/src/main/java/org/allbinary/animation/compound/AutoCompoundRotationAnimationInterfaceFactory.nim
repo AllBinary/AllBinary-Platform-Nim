@@ -33,6 +33,7 @@ proc newAutoCompoundRotationAnimationInterfaceFactory*(basicAnimationInterfaceFa
 proc initAutoCompoundRotationAnimationInterfaceFactory*(this: AutoCompoundRotationAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray: JArray[AnimationInterfaceFactoryInterface], animationBehaviorFactory: AnimationBehaviorFactory)
 method createArray*(this: AutoCompoundRotationAnimationInterfaceFactory, size: int32): JArray[Animation] {.discardable.}
 method createAnimation*(this: AutoCompoundRotationAnimationInterfaceFactory, animationInterfaceArray: JArray[Animation]): Animation {.discardable.}
+
 import org/allbinary/animation/RotationAnimation as RotationAnimationModule
 export RotationAnimationModule
 import org/allbinary/animation/compound/AutoCompoundRotationAnimation as AutoCompoundRotationAnimationModule

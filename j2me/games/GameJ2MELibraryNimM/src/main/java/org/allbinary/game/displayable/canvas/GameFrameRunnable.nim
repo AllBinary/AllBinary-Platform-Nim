@@ -38,6 +38,7 @@ type
 proc newGameFrameRunnable*(allBinaryGameCanvas: AllBinaryGameCanvas): GameFrameRunnable
 proc initGameFrameRunnable*(this: GameFrameRunnable, allBinaryGameCanvas: AllBinaryGameCanvas)
 method run*(this: GameFrameRunnable)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule

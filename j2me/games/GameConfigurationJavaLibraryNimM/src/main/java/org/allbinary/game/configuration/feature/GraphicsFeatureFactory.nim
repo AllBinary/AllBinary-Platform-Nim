@@ -35,6 +35,7 @@ type
 proc newGraphicsFeatureFactory*(): GraphicsFeatureFactory
 proc initGraphicsFeatureFactory*(this: GraphicsFeatureFactory)
 proc getInstance*(t: typedesc[GraphicsFeatureFactory]): GraphicsFeatureFactory {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[GraphicsFeatureFactory]): GraphicsFeatureFactory =
         GraphicsFeatureFactory_instanceSet = true
         GraphicsFeatureFactory_instanceValue = newGraphicsFeatureFactory()
     GraphicsFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGraphicsFeatureFactory(this: GraphicsFeatureFactory) =
@@ -69,4 +71,10 @@ proc initGraphicsFeatureFactory*(this: GraphicsFeatureFactory) =
 proc newGraphicsFeatureFactory*(): GraphicsFeatureFactory =
     result = GraphicsFeatureFactory()
     initGraphicsFeatureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGraphicsFeatureFactory() {.used.} =
+        discard GraphicsFeatureFactory.getInstance()
+        discard GraphicsFeatureFactory.instance
+
 

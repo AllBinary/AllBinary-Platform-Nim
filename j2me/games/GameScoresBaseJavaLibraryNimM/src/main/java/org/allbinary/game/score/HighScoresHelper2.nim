@@ -34,6 +34,7 @@ method setSelectedHighScores*(this: HighScoresHelper2, selectedHighScores: HighS
 method getSelectedHighScores*(this: HighScoresHelper2): HighScores {.discardable.}
 method setHighScoresArray*(this: HighScoresHelper2, highScoresArrayP: JArray[HighScores])
 method selectHighScores*(this: HighScoresHelper2)
+
 import org/allbinary/game/score/NullHighScoresSingletonFactory as NullHighScoresSingletonFactoryModule
 export NullHighScoresSingletonFactoryModule
 

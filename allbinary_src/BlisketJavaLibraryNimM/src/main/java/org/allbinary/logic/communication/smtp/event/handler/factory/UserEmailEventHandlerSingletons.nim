@@ -1,89 +1,110 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.event.handler.factory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventNameData as UserEmailEventNameDataModule
+export UserEmailEventNameDataModule
+import org/allbinary/logic/communication/smtp/event/handler/UserEmailEventHandler as UserEmailEventHandlerModule
+export UserEmailEventHandlerModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    UserEmailEventHandlerSingletons* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        userEmailEventHandlerHashMap*: HashMap
+
+proc newUserEmailEventHandlerSingletons*(): UserEmailEventHandlerSingletons
+proc initUserEmailEventHandlerSingletons*(this: UserEmailEventHandlerSingletons)
+proc getInstance*(t: typedesc[UserEmailEventHandlerSingletons]): UserEmailEventHandlerSingletons {.discardable.}
+method getInstance*(this: UserEmailEventHandlerSingletons, abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userInterface: UserInterface): UserEmailEventHandler {.base, discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/smtp/event/handler/EmailEventHandlerUtil as EmailEventHandlerUtilModule
+export EmailEventHandlerUtilModule
+import org/allbinary/logic/communication/smtp/event/modules/log/LogUserEmailEventListenerModule as LogUserEmailEventListenerModuleModule
+export LogUserEmailEventListenerModuleModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var UserEmailEventHandlerSingletons_instanceValue: UserEmailEventHandlerSingletons
+var UserEmailEventHandlerSingletons_instanceSet = false
+proc instance*(t: typedesc[UserEmailEventHandlerSingletons]): UserEmailEventHandlerSingletons =
+    if not UserEmailEventHandlerSingletons_instanceSet:
+        UserEmailEventHandlerSingletons_instanceSet = true
+        UserEmailEventHandlerSingletons_instanceValue = newUserEmailEventHandlerSingletons()
+    UserEmailEventHandlerSingletons_instanceValue
 
 
-class UserEmailEventHandlerSingletons:
-    instance: UserEmailEventHandlerSingletons = None
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailEventHandlerSingletons(this: UserEmailEventHandlerSingletons) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.userEmailEventHandlerHashMap = StdUtil.getInstance().createHashMap()
+    discard
 
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.userEmailEventHandlerHashMap: HashMap = StdUtil.getInstance().createHashMap()
-    
-
-    @staticmethod
-    def getInstance() -> UserEmailEventHandlerSingletons:
+proc getInstance*(t: typedesc[UserEmailEventHandlerSingletons]): UserEmailEventHandlerSingletons {.discardable.} =
         return UserEmailEventHandlerSingletons.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    
+proc initUserEmailEventHandlerSingletons*(this: UserEmailEventHandlerSingletons) =
+        this.initFieldsUserEmailEventHandlerSingletons()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userInterface: UserInterface) -> UserEmailEventHandler:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-        from org.allbinary.logic.communication.smtp.event.handler.EmailEventHandlerUtil import EmailEventHandlerUtil
-        from org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler import UserEmailEventHandler
-        from org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule import LogUserEmailEventListenerModule
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.GET_INSTANCE)
-        userEmailEventHandler: UserEmailEventHandler = self.userEmailEventHandlerHashMap.get(userEmailEventNameData)
-        if userEmailEventHandler is None:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Creating New Named UserEmailEventHandler", self, self.commonStrings.GET_INSTANCE)
-            newUserEmailEventHandler: UserEmailEventHandler = UserEmailEventHandler()
-            vector: BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)
+proc newUserEmailEventHandlerSingletons*(): UserEmailEventHandlerSingletons =
+    result = UserEmailEventHandlerSingletons()
+    initUserEmailEventHandlerSingletons(result)
+
+method getInstance*(this: UserEmailEventHandlerSingletons, abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userInterface: UserInterface): UserEmailEventHandler {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.GET_INSTANCE)
+        var userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandler(JObject(this.userEmailEventHandlerHashMap.get(userEmailEventNameData)))
+        if (jIsNil(userEmailEventHandler)):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                this.logUtil.putF("Creating New Named UserEmailEventHandler", this, this.commonStrings.GET_INSTANCE)
+            var newUserEmailEventHandler: UserEmailEventHandler = newUserEmailEventHandler()
+            var vector: BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)
             newUserEmailEventHandler.addListener(vector)
-            newUserEmailEventHandler.addListener(LogUserEmailEventListenerModule())
-            self.userEmailEventHandlerHashMap.put(userEmailEventNameData, newUserEmailEventHandler)
+            newUserEmailEventHandler.addListener(newLogUserEmailEventListenerModule())
+            this.userEmailEventHandlerHashMap.put(userEmailEventNameData, newUserEmailEventHandler)
             return newUserEmailEventHandler
         else:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Returning existing UserEmailEventHandler", self, self.commonStrings.GET_INSTANCE)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                this.logUtil.putF("Returning existing UserEmailEventHandler", this, this.commonStrings.GET_INSTANCE)
             return userEmailEventHandler
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-# from org.allbinary.logic.communication.smtp.event.handler.EmailEventHandlerUtil import EmailEventHandlerUtil
-# from org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler import UserEmailEventHandler
-# from org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule import LogUserEmailEventListenerModule
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckUserEmailEventHandlerSingletons() {.used.} =
+        discard UserEmailEventHandlerSingletons.getInstance()
+        discard UserEmailEventHandlerSingletons.instance
 
-def _UserEmailEventHandlerSingletons_instance() -> object:
-    return UserEmailEventHandlerSingletons()
-
-lazy_static(UserEmailEventHandlerSingletons, "instance", _UserEmailEventHandlerSingletons_instance)
 

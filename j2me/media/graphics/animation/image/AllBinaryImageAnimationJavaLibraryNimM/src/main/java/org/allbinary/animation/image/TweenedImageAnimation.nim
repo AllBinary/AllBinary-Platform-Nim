@@ -50,6 +50,7 @@ method getSequence*(this: TweenedImageAnimation): JArray[int32] {.discardable.}
 method paintXY*(this: TweenedImageAnimation, graphics: Graphics, x: int32, y: int32)
 method close*(this: TweenedImageAnimation) {.base.}
 method finalize*(this: TweenedImageAnimation)
+
 import org/allbinary/DisposalUtil as DisposalUtilModule
 export DisposalUtilModule
 import org/allbinary/graphics/Anchor as AnchorModule

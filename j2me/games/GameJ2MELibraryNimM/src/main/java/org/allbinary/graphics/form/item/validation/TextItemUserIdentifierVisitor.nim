@@ -30,6 +30,7 @@ proc newTextItemUserIdentifierVisitor*(): TextItemUserIdentifierVisitor
 proc initTextItemUserIdentifierVisitor*(this: TextItemUserIdentifierVisitor)
 method visit*(this: TextItemUserIdentifierVisitor, anyType: JObject): JObject {.discardable.}
 method isLetter*(this: TextItemUserIdentifierVisitor, charValue: uint16): bool {.base, discardable.}
+
 import org/allbinary/game/input/TextNotificationUtil as TextNotificationUtilModule
 export TextNotificationUtilModule
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule

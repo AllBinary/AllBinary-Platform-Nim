@@ -1,59 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.cache
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/util/cache/CacheableInterface as CacheableInterfaceModule
+export CacheableInterfaceModule
+import org/allbinary/media/image/cache/BufferedImageInfo as BufferedImageInfoModule
+export BufferedImageInfoModule
 
-from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+type
+    BufferedImageCacheable* = ref object of CacheableInterface
+        key*: BufferedImageInfo
+        bufferedImage*: BufferedImage
+
+proc newBufferedImageCacheable*(key: BufferedImageInfo): BufferedImageCacheable
+proc initBufferedImageCacheable*(this: BufferedImageCacheable, key: BufferedImageInfo)
+method getKey*(this: BufferedImageCacheable): JObject {.discardable.}
+method getBufferedImage*(this: BufferedImageCacheable): BufferedImage {.base, discardable.}
+method setBufferedImage*(this: BufferedImageCacheable, bufferedImage: BufferedImage) {.base.}
+method toString*(this: BufferedImageCacheable): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class BufferedImageCacheable(CacheableInterface):
-
-    def _init_fields(self) -> None:
-        self.key: BufferedImageInfo = None
-        self.bufferedImage: BufferedImage = None
+# Java field initializers run after the base initializer
+proc initFieldsBufferedImageCacheable(this: BufferedImageCacheable) =
     
-
-    def __init__(self, key: BufferedImageInfo) -> None:
-        self._init_fields()
-        self.key = key
-        self.setBufferedImage(BufferedImage(key.getWidth(), key.getHeight(), key.getType()))
     
+    discard
 
-    def getKey(self) -> object:
-        return self.key
-    
+proc initBufferedImageCacheable*(this: BufferedImageCacheable, key: BufferedImageInfo) =
+        this.initFieldsBufferedImageCacheable()
+        this.key = key
+        this.setBufferedImage(newBufferedImage(key.getWidth(), key.getHeight(), key.getType()))
 
-    def getBufferedImage(self) -> BufferedImage:
-        return self.bufferedImage
-    
+proc newBufferedImageCacheable*(key: BufferedImageInfo): BufferedImageCacheable =
+    result = BufferedImageCacheable()
+    initBufferedImageCacheable(result, key)
 
-    def setBufferedImage(self, bufferedImage: BufferedImage) -> None:
-        self.bufferedImage = bufferedImage
-    
+method getKey*(this: BufferedImageCacheable): JObject {.discardable.} =
+        return this.key
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(type(self).__module__ + "." + type(self).__qualname__)
+method getBufferedImage*(this: BufferedImageCacheable): BufferedImage {.base, discardable.} =
+        return this.bufferedImage
+
+method setBufferedImage*(this: BufferedImageCacheable, bufferedImage: BufferedImage) {.base.} =
+        this.bufferedImage = bufferedImage
+
+method toString*(this: BufferedImageCacheable): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(jClassName(this))
         stringBuffer.append(" ")
-        stringBuffer.append(str(self.getKey()))
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.logic.string.StringMaker import StringMaker
-
+        stringBuffer.append(this.getKey().toString())
+        return stringBuffer.toString()
 

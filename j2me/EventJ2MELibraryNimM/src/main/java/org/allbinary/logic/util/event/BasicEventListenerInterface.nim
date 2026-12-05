@@ -23,4 +23,7 @@ export EventListenerInterfaceModule
 type
     BasicEventListenerInterface* = ref object of EventListenerInterface
 
+proc newBasicEventListenerInterface*(): BasicEventListenerInterface = BasicEventListenerInterface()
+
+
 

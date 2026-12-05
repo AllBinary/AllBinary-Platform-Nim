@@ -25,6 +25,7 @@ proc newAvianUtil*(): AvianUtil
 proc isAvian*(t: typedesc[AvianUtil]): bool {.discardable.}
 
 
+
 proc initAvianUtil*(this: AvianUtil) =
     discard
 
@@ -34,4 +35,9 @@ proc newAvianUtil*(): AvianUtil =
 
 proc isAvian*(t: typedesc[AvianUtil]): bool {.discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckAvianUtil() {.used.} =
+        discard AvianUtil.isAvian()
+
 

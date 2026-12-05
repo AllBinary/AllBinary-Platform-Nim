@@ -1,68 +1,78 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.ftp.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/communication/ftp/configuration/FtpConfigurationInterface as FtpConfigurationInterfaceModule
+export FtpConfigurationInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    FtpConfigurationMapping* = ref object of TableMappingInterface
+        ftpConfigurationInterface*: FtpConfigurationInterface
+
+proc newFtpConfigurationMapping*(ftpConfigurationInterface: FtpConfigurationInterface): FtpConfigurationMapping
+proc initFtpConfigurationMapping*(this: FtpConfigurationMapping, ftpConfigurationInterface: FtpConfigurationInterface)
+method toHashMap*(this: FtpConfigurationMapping): HashMap {.discardable.}
+method getKey*(this: FtpConfigurationMapping): JObject {.discardable.}
+method toVector*(this: FtpConfigurationMapping): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/ftp/configuration/FtpConfigurationData as FtpConfigurationDataModule
+export FtpConfigurationDataModule
 
 
-class FtpConfigurationMapping(TableMappingInterface):
-
-    def _init_fields(self) -> None:
-        self.ftpConfigurationInterface: FtpConfigurationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsFtpConfigurationMapping(this: FtpConfigurationMapping) =
     
+    discard
 
-    def __init__(self, ftpConfigurationInterface: FtpConfigurationInterface) -> None:
-        self._init_fields()
-        self.ftpConfigurationInterface = ftpConfigurationInterface
-    
+proc initFtpConfigurationMapping*(this: FtpConfigurationMapping, ftpConfigurationInterface: FtpConfigurationInterface) =
+        this.initFieldsFtpConfigurationMapping()
+        this.ftpConfigurationInterface = ftpConfigurationInterface
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(FtpConfigurationData.SERVER, self.ftpConfigurationInterface.getServer())
-        hashMap.put(FtpConfigurationData.USERNAME, self.ftpConfigurationInterface.getUserName())
-        hashMap.put(FtpConfigurationData.PASSWORD, self.ftpConfigurationInterface.getPassword())
-        hashMap.put(FtpConfigurationData.PATH, self.ftpConfigurationInterface.getPath())
+proc newFtpConfigurationMapping*(ftpConfigurationInterface: FtpConfigurationInterface): FtpConfigurationMapping =
+    result = FtpConfigurationMapping()
+    initFtpConfigurationMapping(result, ftpConfigurationInterface)
+
+method toHashMap*(this: FtpConfigurationMapping): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(FtpConfigurationData.SERVER, this.ftpConfigurationInterface.getServer())
+        hashMap.put(FtpConfigurationData.USERNAME, this.ftpConfigurationInterface.getUserName())
+        hashMap.put(FtpConfigurationData.PASSWORD, this.ftpConfigurationInterface.getPassword())
+        hashMap.put(FtpConfigurationData.PATH, this.ftpConfigurationInterface.getPath())
         return hashMap
-    
 
-    # throws Exception
-    def getKey(self) -> object:
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
+method getKey*(this: FtpConfigurationMapping): JObject {.discardable.} =
         return FtpConfigurationData.NAME
-    
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        vector: BasicArrayList = BasicArrayListD()
-        vector.add(self.ftpConfigurationInterface.getServer())
-        vector.add(self.ftpConfigurationInterface.getUserName())
-        vector.add(self.ftpConfigurationInterface.getPassword())
-        vector.add(self.ftpConfigurationInterface.getPath())
+method toVector*(this: FtpConfigurationMapping): BasicArrayList {.discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
+        vector.add(this.ftpConfigurationInterface.getServer())
+        vector.add(this.ftpConfigurationInterface.getUserName())
+        vector.add(this.ftpConfigurationInterface.getPassword())
+        vector.add(this.ftpConfigurationInterface.getPath())
         return vector
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-
 

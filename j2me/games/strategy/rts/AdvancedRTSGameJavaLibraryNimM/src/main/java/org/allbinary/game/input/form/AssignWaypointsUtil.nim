@@ -95,3 +95,9 @@ method set*(this: AssignWaypointsUtil, unitLayer: UnitLayer, ownerAdvancedRTSGam
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, "set", e)
 
+when defined(jStaticCheck):
+    proc jStaticCheckAssignWaypointsUtil() {.used.} =
+        discard AssignWaypointsUtil.getInstance()
+        discard AssignWaypointsUtil.instance
+
+

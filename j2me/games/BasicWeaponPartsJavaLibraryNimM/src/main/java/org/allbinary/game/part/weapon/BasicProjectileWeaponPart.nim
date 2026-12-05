@@ -42,6 +42,7 @@ proc newBasicProjectileWeaponPart*(animationInterface: Animation, sourceLayerInt
 proc initBasicProjectileWeaponPart*(this: BasicProjectileWeaponPart, animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship)
 proc createBasicProjectileWeaponPart*(t: typedesc[BasicProjectileWeaponPart], animationInterface: Animation, weaponLayerCircularStaticPool: WeaponLayerCircularPool): BasicProjectileWeaponPart {.discardable.}
 method processScore*(this: BasicProjectileWeaponPart, allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface)
+
 import org/allbinary/game/layer/weapon/WeaponLayer as WeaponLayerModule
 export WeaponLayerModule
 import org/allbinary/game/score/NoScoreable as NoScoreableModule
@@ -68,6 +69,11 @@ proc newBasicProjectileWeaponPart*(animationInterface: Animation, sourceLayerInt
 method processScore*(this: BasicProjectileWeaponPart, allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface) =
         let weaponLayer: WeaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship.getX(), this.relativeRelationship.getY(), this.relativeRelationship.getZ(), int32(angle), int32(otherAngle), weaponProperties, scoreableInterface)
         allbinaryLayerManager.append(weaponLayer)
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicProjectileWeaponPart() {.used.} =
+        discard BasicProjectileWeaponPart.createBasicProjectileWeaponPart(default(Animation), default(WeaponLayerCircularPool))
+
 
 when declared(newBasicProjectileWeaponPartHook6):
     newBasicProjectileWeaponPartHook6 = proc (animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): BasicWeaponPart = newBasicProjectileWeaponPart(animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, weaponProperties, scoreableInterface, relativeRelationship)

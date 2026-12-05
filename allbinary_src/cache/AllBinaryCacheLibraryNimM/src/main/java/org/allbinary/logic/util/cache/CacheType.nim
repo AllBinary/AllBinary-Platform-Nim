@@ -28,6 +28,7 @@ proc initCacheType*(this: CacheType, vendor: string, `type`: string)
 method getVendor*(this: CacheType): string {.base, discardable.}
 method getType*(this: CacheType): string {.base, discardable.}
 method toString*(this: CacheType): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

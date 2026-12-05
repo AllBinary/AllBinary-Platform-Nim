@@ -26,6 +26,7 @@ type
 proc newCompositeSound*(resource: string): CompositeSound
 proc initCompositeSound*(this: CompositeSound, resource: string)
 method init*(this: CompositeSound)
+
 import org/allbinary/media/audio/PlayerComposite as PlayerCompositeModule
 export PlayerCompositeModule
 import org/allbinary/media/audio/AllBinaryMediaManager as AllBinaryMediaManagerModule

@@ -103,6 +103,12 @@ method buildingLeft*(this: RTSLayer2SelectedLogHelper, pathFindingLayerInterface
 method buildingRight*(this: RTSLayer2SelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
         this.logUtil.putF(newStringMaker().append(pathFindingLayerInterface.getName()).append(" Building Right").toString(), this, this.BUILDING_CHASE)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSLayer2SelectedLogHelper() {.used.} =
+        discard RTSLayer2SelectedLogHelper.getInstance()
+        discard RTSLayer2SelectedLogHelper.instanceC
+
+
 when declared(newRTSLayer2SelectedLogHelperHook0):
     newRTSLayer2SelectedLogHelperHook0 = proc (): RTSLayer2LogHelper = newRTSLayer2SelectedLogHelper()
 

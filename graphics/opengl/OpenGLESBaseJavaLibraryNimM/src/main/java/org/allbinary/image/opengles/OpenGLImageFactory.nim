@@ -30,6 +30,7 @@ type
 proc newOpenGLImageFactory*(): OpenGLImageFactory
 method getInstance*(this: OpenGLImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.base, discardable.}
 
+
 var OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYValue: OpenGLImageFactory
 var OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYSet = false
 proc NULL_OPENGL_IMAGE_FACTORY*(t: typedesc[OpenGLImageFactory]): OpenGLImageFactory =
@@ -41,6 +42,7 @@ proc `NULL_OPENGL_IMAGE_FACTORY=`*(t: typedesc[OpenGLImageFactory], value: OpenG
     OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYSet = true
     OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYValue = value
 
+
 proc initOpenGLImageFactory*(this: OpenGLImageFactory) =
     discard
 
@@ -50,4 +52,9 @@ proc newOpenGLImageFactory*(): OpenGLImageFactory =
 
 method getInstance*(this: OpenGLImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.base, discardable.} =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLImageFactory() {.used.} =
+        discard OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY
+
 

@@ -30,6 +30,7 @@ proc newSWTProcessor*(): SWTProcessor
 proc initSWTProcessor*(this: SWTProcessor)
 proc getInstance*(t: typedesc[SWTProcessor]): SWTProcessor {.discardable.}
 method process*(this: SWTProcessor, display: Display) {.base.}
+
 import org/allbinary/thread/NullRunnable as NullRunnableModule
 export NullRunnableModule
 
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[SWTProcessor]): SWTProcessor =
         SWTProcessor_instanceSet = true
         SWTProcessor_instanceValue = newSWTProcessor()
     SWTProcessor_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSWTProcessor(this: SWTProcessor) =
@@ -59,4 +61,10 @@ proc newSWTProcessor*(): SWTProcessor =
 
 method process*(this: SWTProcessor, display: Display) {.base.} =
         display.sleep()
+
+when defined(jStaticCheck):
+    proc jStaticCheckSWTProcessor() {.used.} =
+        discard SWTProcessor.getInstance()
+        discard SWTProcessor.instance
+
 

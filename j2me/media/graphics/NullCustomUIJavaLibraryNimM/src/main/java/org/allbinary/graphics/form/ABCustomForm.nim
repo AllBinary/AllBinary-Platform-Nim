@@ -36,6 +36,7 @@ method get*(this: ABCustomForm, itemNum: int32): ABCustomItem {.base, discardabl
 method getWidth*(this: ABCustomForm): int32 {.base, discardable.}
 method paint*(this: ABCustomForm, graphics: Graphics) {.base.}
 method getTitle*(this: ABCustomForm): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

@@ -33,6 +33,7 @@ type
 proc newEndGameProcessor*(gameCanvas: AllBinaryGameCanvas): EndGameProcessor
 proc initEndGameProcessor*(this: EndGameProcessor, gameCanvas: AllBinaryGameCanvas)
 method process*(this: EndGameProcessor)
+
 import org/allbinary/game/score/HighScores as HighScoresModule
 export HighScoresModule
 import org/allbinary/game/score/HighScoresHelperBase as HighScoresHelperBaseModule

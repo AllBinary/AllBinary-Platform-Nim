@@ -25,6 +25,9 @@ export LocationPaintableInterfaceModule
 type
     AnimationInterface* = ref object of LocationPaintableInterface
 
+proc newAnimationInterface*(): AnimationInterface = AnimationInterface()
+
+
 
 method nextFrame*(this: AnimationInterface) {.base.} =
         raise newJException("AbstractMethodError", "nextFrame")

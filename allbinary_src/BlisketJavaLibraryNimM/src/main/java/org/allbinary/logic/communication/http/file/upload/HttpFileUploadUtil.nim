@@ -1,63 +1,88 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.file.upload
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/apache/commons/fileupload/FileItem as FileItemModule
+export FileItemModule
+import org/apache/commons/fileupload/FileItemStream as FileItemStreamModule
+export FileItemStreamModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HttpFileUploadUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newHttpFileUploadUtil*(): HttpFileUploadUtil
+proc initHttpFileUploadUtil*(this: HttpFileUploadUtil)
+proc getInstance*(t: typedesc[HttpFileUploadUtil]): HttpFileUploadUtil {.discardable.}
+method isValid*(this: HttpFileUploadUtil, anyType: JObject): bool {.base, discardable.}
+proc log*(t: typedesc[HttpFileUploadUtil], fileItem: FileItemStream)
+proc log*(t: typedesc[HttpFileUploadUtil], fileItem: FileItem)
+
+import org/allbinary/logic/java/anyType/clazz/ClassUtil as ClassUtilModule
+export ClassUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var HttpFileUploadUtil_instanceValue: HttpFileUploadUtil
+var HttpFileUploadUtil_instanceSet = false
+proc instance*(t: typedesc[HttpFileUploadUtil]): HttpFileUploadUtil =
+    if not HttpFileUploadUtil_instanceSet:
+        HttpFileUploadUtil_instanceSet = true
+        HttpFileUploadUtil_instanceValue = newHttpFileUploadUtil()
+    HttpFileUploadUtil_instanceValue
 
 
-class HttpFileUploadUtil:
-    instance: HttpFileUploadUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsHttpFileUploadUtil(this: HttpFileUploadUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> HttpFileUploadUtil:
+proc getInstance*(t: typedesc[HttpFileUploadUtil]): HttpFileUploadUtil {.discardable.} =
         return HttpFileUploadUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initHttpFileUploadUtil*(this: HttpFileUploadUtil) =
+        this.initFieldsHttpFileUploadUtil()
+        discard
 
-    # throws Exception
-    def isValid(self, anyType: object) -> bool:
-        from org.allbinary.logic.java.anyType.clazz.ClassUtil import ClassUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.apache.commons.fileupload.FileItem import FileItem
-        if anyType is not None and not (isinstance(anyType, str)):
-            if isinstance(anyType, FileItem):
-                return True
+proc newHttpFileUploadUtil*(): HttpFileUploadUtil =
+    result = HttpFileUploadUtil()
+    initHttpFileUploadUtil(result)
+
+method isValid*(this: HttpFileUploadUtil, anyType: JObject): bool {.base, discardable.} =
+        if (not jIsNil(anyType)) and (not ((anyType of JBoxedString))):
+            if (anyType of FileItem):
+                return true
             else:
-                raise Exception("Object Not Instance Of FileItem but is: " + str(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
-        return False
-    
+                raise newJException("Exception", jstr("Object Not Instance Of FileItem but is: ") & jstr(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
+        return false
 
-    # throws Exception
-    @staticmethod
-    def log(fileItem: FileItemStream) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.apache.commons.fileupload.FileItemStream import FileItemStream
-        logUtil: LogUtil = LogUtil.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        commonSeps: CommonSeps = CommonSeps.getInstance()
+proc log*(t: typedesc[HttpFileUploadUtil], fileItem: FileItemStream) =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
         stringBuffer.append("FileItem Log:")
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append("Content Type:")
@@ -71,20 +96,13 @@ class HttpFileUploadUtil:
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append("Size:")
         stringBuffer.append(" Not Calculated Yet")
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTP):
-            logUtil.putF(str(stringBuffer), HttpFileUploadUtil.getInstance(), "log()")
-    
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP):
+            logUtil.putF(stringBuffer.toString(), HttpFileUploadUtil.getInstance(), "log()")
 
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def log(fileItem: FileItem) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.apache.commons.fileupload.FileItem import FileItem
-        logUtil: LogUtil = LogUtil.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        commonSeps: CommonSeps = CommonSeps.getInstance()
+proc log*(t: typedesc[HttpFileUploadUtil], fileItem: FileItem) =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
         stringBuffer.append("FileItem Log:")
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append("Content Type:")
@@ -97,19 +115,15 @@ class HttpFileUploadUtil:
         stringBuffer.append(fileItem.getName())
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append("Size:")
-        stringBuffer.appendlong(int(fileItem.getSize()))
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            logUtil.putF(str(stringBuffer), HttpFileUploadUtil.getInstance(), "log()")
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.anyType.clazz.ClassUtil import ClassUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.apache.commons.fileupload.FileItem import FileItem
-# from org.apache.commons.fileupload.FileItemStream import FileItemStream
+        stringBuffer.appendlong(int64(fileItem.getSize()))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+            logUtil.putF(stringBuffer.toString(), HttpFileUploadUtil.getInstance(), "log()")
 
+when defined(jStaticCheck):
+    proc jStaticCheckHttpFileUploadUtil() {.used.} =
+        discard HttpFileUploadUtil.getInstance()
+        HttpFileUploadUtil.log(default(FileItemStream))
+        HttpFileUploadUtil.log(default(FileItem))
+        discard HttpFileUploadUtil.instance
 
-def _HttpFileUploadUtil_instance() -> object:
-    return HttpFileUploadUtil()
-
-lazy_static(HttpFileUploadUtil, "instance", _HttpFileUploadUtil_instance)
 

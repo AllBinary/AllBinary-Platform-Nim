@@ -26,6 +26,7 @@ proc newAndroidInfoFactory*(): AndroidInfoFactory
 proc getInstance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory {.discardable.}
 method getVersion*(this: AndroidInfoFactory): int32 {.base, discardable.}
 
+
 var AndroidInfoFactory_instanceValue: AndroidInfoFactory
 var AndroidInfoFactory_instanceSet = false
 proc instance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory =
         AndroidInfoFactory_instanceSet = true
         AndroidInfoFactory_instanceValue = newAndroidInfoFactory()
     AndroidInfoFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAndroidInfoFactory(this: AndroidInfoFactory) =
@@ -51,4 +53,10 @@ proc getInstance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory {.discard
 
 method getVersion*(this: AndroidInfoFactory): int32 {.base, discardable.} =
         return this.version
+
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidInfoFactory() {.used.} =
+        discard AndroidInfoFactory.getInstance()
+        discard AndroidInfoFactory.instance
+
 

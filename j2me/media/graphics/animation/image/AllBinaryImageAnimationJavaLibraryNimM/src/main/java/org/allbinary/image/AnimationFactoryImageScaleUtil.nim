@@ -32,6 +32,7 @@ proc newAnimationFactoryImageScaleUtil*(): AnimationFactoryImageScaleUtil
 proc getInstance*(t: typedesc[AnimationFactoryImageScaleUtil]): AnimationFactoryImageScaleUtil {.discardable.}
 method createImage*(this: AnimationFactoryImageScaleUtil, image: Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Image {.base, discardable.}
 method processAdjust*(this: AnimationFactoryImageScaleUtil, baseImageAnimationFactory: BaseImageAnimationFactory) {.base.}
+
 import org/allbinary/animation/image/AnimationFactoryInitializationVisitor as AnimationFactoryInitializationVisitorModule
 export AnimationFactoryInitializationVisitorModule
 import org/allbinary/media/ScaleProperties as ScalePropertiesModule
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[AnimationFactoryImageScaleUtil]): AnimationFactoryIma
         AnimationFactoryImageScaleUtil_instanceSet = true
         AnimationFactoryImageScaleUtil_instanceValue = newAnimationFactoryImageScaleUtil()
     AnimationFactoryImageScaleUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAnimationFactoryImageScaleUtil(this: AnimationFactoryImageScaleUtil) =
@@ -67,9 +69,10 @@ method createImage*(this: AnimationFactoryImageScaleUtil, image: Image, width: i
             let scaleY: float32 = (float32(scaleHeight)) / (float32(height))
             if (scaleX == 1.0'f32 and scaleY == 1.0'f32) or (scaleX == 0.0'f32 or scaleY == 0.0'f32):
                 scaledImage = image
+                discard
             else:
-                let scaledWidth: int32 = jToInt32(float64((scaleX * float32(width))))
-                let scaledHeight: int32 = jToInt32(float64((scaleY * float32(height))))
+                let scaledWidth: int32 = jToInt32(float64((scaleX * float32(float32(width)))))
+                let scaledHeight: int32 = jToInt32(float64((scaleY * float32(float32(height)))))
                 scaledImage = this.imageScaleUtil.scale(image, scaledWidth, scaledHeight)
         else:
             scaledImage = image
@@ -84,8 +87,14 @@ method processAdjust*(this: AnimationFactoryImageScaleUtil, baseImageAnimationFa
             if (scaleX == 1.0'f32 and scaleY == 1.0'f32) or (scaleX == 0.0'f32 or scaleY == 0.0'f32):
                 discard
             else:
-                animationFactoryInitializationVisitor.dx = jToInt32(float64((float32(animationFactoryInitializationVisitor.originalDx) * scaleX)))
-                animationFactoryInitializationVisitor.dy = jToInt32(float64((float32(animationFactoryInitializationVisitor.originalDy) * scaleY)))
+                animationFactoryInitializationVisitor.dx = jToInt32(float64((float32(float32(animationFactoryInitializationVisitor.originalDx)) * scaleX)))
+                animationFactoryInitializationVisitor.dy = jToInt32(float64((float32(float32(animationFactoryInitializationVisitor.originalDy)) * scaleY)))
         else:
             discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnimationFactoryImageScaleUtil() {.used.} =
+        discard AnimationFactoryImageScaleUtil.getInstance()
+        discard AnimationFactoryImageScaleUtil.instance
+
 

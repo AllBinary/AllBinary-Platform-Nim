@@ -29,6 +29,7 @@ proc newArtificialIntelligenceFactory*(): ArtificialIntelligenceFactory
 method getInstance*(this: ArtificialIntelligenceFactory, anyType: JObject): ArtificialIntelligence {.discardable.}
 
 
+
 proc initArtificialIntelligenceFactory*(this: ArtificialIntelligenceFactory) =
     discard
 

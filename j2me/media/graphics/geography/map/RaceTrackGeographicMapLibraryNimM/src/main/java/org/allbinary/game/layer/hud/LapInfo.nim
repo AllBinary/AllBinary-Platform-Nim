@@ -85,3 +85,8 @@ method toString*(this: LapInfo): string {.discardable.} =
         stringBuffer.appendint(this.getTotalLaps())
         return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckLapInfo() {.used.} =
+        discard LapInfo.NULL_LAP_INFO
+
+

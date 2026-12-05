@@ -1,50 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/actions/script/condition/processors/BasicProfileActionScriptProcessor as BasicProfileActionScriptProcessorModule
+export BasicProfileActionScriptProcessorModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ProfileActionScriptOutputInterface as ProfileActionScriptOutputInterfaceModule
+export ProfileActionScriptOutputInterfaceModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor import BasicProfileActionScriptProcessor
-from org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputInterface import ProfileActionScriptOutputInterface
+type
+    BasicProfileActionScriptOutput* = ref object of BasicProfileActionScriptProcessor
+
+converter jAsProfileActionScriptOutputInterface*(value: BasicProfileActionScriptOutput): ProfileActionScriptOutputInterface = cast[ProfileActionScriptOutputInterface](value)
+converter jAsProfileActionScriptProcessorInterface*(value: BasicProfileActionScriptOutput): ProfileActionScriptProcessorInterface = cast[ProfileActionScriptProcessorInterface](value)
+converter jAsCustomTreeNodeInterface*(value: BasicProfileActionScriptOutput): CustomTreeNodeInterface = cast[CustomTreeNodeInterface](value)
+converter jAsMutableTreeNode*(value: BasicProfileActionScriptOutput): MutableTreeNode = cast[MutableTreeNode](value)
+converter jAsDomNodeInterface*(value: BasicProfileActionScriptOutput): DomNodeInterface = cast[DomNodeInterface](value)
+converter jAsProfileActionScriptItemInterface*(value: BasicProfileActionScriptOutput): ProfileActionScriptItemInterface = cast[ProfileActionScriptItemInterface](value)
+proc newBasicProfileActionScriptOutput*(label: string, node: Node): BasicProfileActionScriptOutput
+proc newBasicProfileActionScriptOutput*(label: string): BasicProfileActionScriptOutput
+proc initBasicProfileActionScriptOutput*(this: BasicProfileActionScriptOutput, label: string, node: Node)
+proc initBasicProfileActionScriptOutput*(this: BasicProfileActionScriptOutput, label: string)
+method toXmlNode*(this: BasicProfileActionScriptOutput, document: Document): Node {.discardable.}
+
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/GenericProfileActionScriptOutputData as GenericProfileActionScriptOutputDataModule
+export GenericProfileActionScriptOutputDataModule
 
 
-class BasicProfileActionScriptOutput(BasicProfileActionScriptProcessor, ProfileActionScriptOutputInterface):
+proc initBasicProfileActionScriptOutput*(this: BasicProfileActionScriptOutput, label: string, node: Node) =
+        initBasicProfileActionScriptProcessor(this, label, node)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc newBasicProfileActionScriptOutput*(label: string, node: Node): BasicProfileActionScriptOutput =
+    result = BasicProfileActionScriptOutput()
+    initBasicProfileActionScriptOutput(result, label, node)
 
-    def _constructor2(self, label: str, node: Node) -> None:
-        from org.w3c.dom.Node import Node
-        super().__init__(label, node)
-    
+proc initBasicProfileActionScriptOutput*(this: BasicProfileActionScriptOutput, label: string) =
+        initBasicProfileActionScriptProcessor(this, label)
 
-    def _constructor1(self, label: str) -> None:
-        super().__init__(label)
-    
+proc newBasicProfileActionScriptOutput*(label: string): BasicProfileActionScriptOutput =
+    result = BasicProfileActionScriptOutput()
+    initBasicProfileActionScriptOutput(result, label)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData import GenericProfileActionScriptOutputData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(GenericProfileActionScriptOutputData.NAME)
+method toXmlNode*(this: BasicProfileActionScriptOutput, document: Document): Node {.discardable.} =
+        var node: Node = document.createElement(GenericProfileActionScriptOutputData.NAME)
         return node
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newBasicProfileActionScriptOutputHook2):
+    newBasicProfileActionScriptOutputHook2 = proc (label: string, node: Node): BasicProfileActionScriptProcessor = newBasicProfileActionScriptOutput(label, node)
+
+when declared(newBasicProfileActionScriptOutputHook1):
+    newBasicProfileActionScriptOutputHook1 = proc (label: string): BasicProfileActionScriptProcessor = newBasicProfileActionScriptOutput(label)
 

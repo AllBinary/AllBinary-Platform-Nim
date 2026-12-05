@@ -1,43 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    TransformInfoInterfaceView* = ref object of DomNodeInterface
+        transformInfoInterface*: TransformInfoInterface
+
+proc newTransformInfoInterfaceView*(transformInfoInterface: TransformInfoInterface): TransformInfoInterfaceView
+proc initTransformInfoInterfaceView*(this: TransformInfoInterfaceView, transformInfoInterface: TransformInfoInterface)
+method toXmlNode*(this: TransformInfoInterfaceView, document: Document): Node {.discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
 
 
-class TransformInfoInterfaceView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        self.transformInfoInterface: TransformInfoInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoInterfaceView(this: TransformInfoInterfaceView) =
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
-    
+proc initTransformInfoInterfaceView*(this: TransformInfoInterfaceView, transformInfoInterface: TransformInfoInterface) =
+        this.initFieldsTransformInfoInterfaceView()
+        this.transformInfoInterface = transformInfoInterface
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, TransformInfoData.getInstance().NAME, self.transformInfoInterface.toHashMap())
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+proc newTransformInfoInterfaceView*(transformInfoInterface: TransformInfoInterface): TransformInfoInterfaceView =
+    result = TransformInfoInterfaceView()
+    initTransformInfoInterfaceView(result, transformInfoInterface)
 
+method toXmlNode*(this: TransformInfoInterfaceView, document: Document): Node {.discardable.} =
+        return ModDomHelper.createNameValueNodes(document, TransformInfoData.getInstance().NAME, this.transformInfoInterface.toHashMap())
 

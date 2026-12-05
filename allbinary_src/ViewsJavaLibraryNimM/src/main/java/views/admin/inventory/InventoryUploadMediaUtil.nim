@@ -1,119 +1,162 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayInputStream as ByteArrayInputStreamModule
+export ByteArrayInputStreamModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/media/MediaData as MediaDataModule
+export MediaDataModule
+import org/allbinary/logic/visual/media/MediaUtil as MediaUtilModule
+export MediaUtilModule
+
+type
+    InventoryUploadMediaUtil* = ref object of JObject
+        logUtil*: LogUtil
+        mediaUtil*: MediaUtil
+        LARGEWIDTH*: int32
+        LARGEHEIGHT*: int32
+        MEDIUMWIDTH*: int32
+        MEDIUMHEIGHT*: int32
+        SMALLWIDTH*: int32
+        SMALLHEIGHT*: int32
+        SMALL*: string
+        MEDIUM*: string
+        LARGE*: string
+        storeFrontInterface*: StoreFrontInterface
+        itemInterface*: ItemInterface
+
+proc newInventoryUploadMediaUtil*(storeFrontInterface: StoreFrontInterface, itemInterface: ItemInterface): InventoryUploadMediaUtil
+proc initInventoryUploadMediaUtil*(this: InventoryUploadMediaUtil, storeFrontInterface: StoreFrontInterface, itemInterface: ItemInterface)
+method saveFiles*(this: InventoryUploadMediaUtil, byteArray: JArray[int8], fileName: string, mediaData: MediaData): ItemInterface {.base, discardable.}
+method setFileNames*(this: InventoryUploadMediaUtil, fileName: string) {.base.}
+
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/http/file/upload/media/UploadMediaSingleton as UploadMediaSingletonModule
+export UploadMediaSingletonModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/FileUtil as FileUtilModule
+export FileUtilModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/media/MediaTypeData as MediaTypeDataModule
+export MediaTypeDataModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class InventoryUploadMediaUtil:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.media.MediaUtil import MediaUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.mediaUtil: MediaUtil = MediaUtil.getInstance()
-        self.LARGEWIDTH: int = 1024
-        self.LARGEHEIGHT: int = 1024
-        self.MEDIUMWIDTH: int = 256
-        self.MEDIUMHEIGHT: int = 256
-        self.SMALLWIDTH: int = 128
-        self.SMALLHEIGHT: int = 128
-        self.SMALL: str = "Small"
-        self.MEDIUM: str = "Medium"
-        self.LARGE: str = "Large"
-        self.storeFrontInterface: StoreFrontInterface = None
-        self.itemInterface: ItemInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsInventoryUploadMediaUtil(this: InventoryUploadMediaUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.mediaUtil = MediaUtil.getInstance()
+    this.LARGEWIDTH = 1024
+    this.LARGEHEIGHT = 1024
+    this.MEDIUMWIDTH = 256
+    this.MEDIUMHEIGHT = 256
+    this.SMALLWIDTH = 128
+    this.SMALLHEIGHT = 128
+    this.SMALL = "Small"
+    this.MEDIUM = "Medium"
+    this.LARGE = "Large"
     
-
-    def __init__(self, storeFrontInterface: StoreFrontInterface, itemInterface: ItemInterface) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        self._init_fields()
-        self.storeFrontInterface = storeFrontInterface
-        self.itemInterface = itemInterface
     
+    discard
 
-    # throws Exception
-    def saveFiles(self, byteArray: list[int], fileName: str, mediaData: MediaData) -> ItemInterface:
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton import UploadMediaSingleton
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.media.MediaData import MediaData
-        from org.allbinary.logic.visual.media.MediaTypeData import MediaTypeData
-        from org.allbinary.string.CommonStrings import CommonStrings
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("Start FileName: " + fileName, self, "saveFiles()")
+proc initInventoryUploadMediaUtil*(this: InventoryUploadMediaUtil, storeFrontInterface: StoreFrontInterface, itemInterface: ItemInterface) =
+        this.initFieldsInventoryUploadMediaUtil()
+        this.storeFrontInterface = storeFrontInterface
+        this.itemInterface = itemInterface
+
+proc newInventoryUploadMediaUtil*(storeFrontInterface: StoreFrontInterface, itemInterface: ItemInterface): InventoryUploadMediaUtil =
+    result = InventoryUploadMediaUtil()
+    initInventoryUploadMediaUtil(result, storeFrontInterface, itemInterface)
+
+method saveFiles*(this: InventoryUploadMediaUtil, byteArray: JArray[int8], fileName: string, mediaData: MediaData): ItemInterface {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtil.putF(jstr("Start FileName: ") & jstr(fileName), this, "saveFiles()")
         if StringValidationUtil.getInstance().isEmpty(fileName):
-            raise Exception("Image File Name Was Null")
-        fileUtil: FileUtil = FileUtil.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getWebappPath())
-        stringBuffer.append(self.storeFrontInterface.getCurrentHostNamePath())
-        stringBuffer.append(self.itemInterface.getCategory())
-        fullPath: str = str(stringBuffer)
-        imageDirectoryFile: AbFile = AbFile.createAbFile(fullPath)
-        if not imageDirectoryFile.isDirectory():
-            raise Exception("Unable to save file to non existant directory")
+            raise newJException("Exception", "Image File Name Was Null")
+        var fileUtil: FileUtil = FileUtil.getInstance()
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getWebappPath())
+        stringBuffer.append(this.storeFrontInterface.getCurrentHostNamePath())
+        stringBuffer.append(this.itemInterface.getCategory())
+        var fullPath: string = stringBuffer.toString()
+        var imageDirectoryFile: AbFile = AbFile.createAbFile(fullPath)
+        if (not imageDirectoryFile.isDirectory()):
+            raise newJException("Exception", "Unable to save file to non existant directory")
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
         stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
         stringBuffer.append(mediaData.getName())
-        originalImageFile: AbFile = AbFile.createAbFile(str(stringBuffer))
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("Saving Original Image: " + str(originalImageFile), self, "saveFiles()")
+        var originalImageFile: AbFile = AbFile.createAbFile(stringBuffer.toString())
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtil.putF(jstr("Saving Original Image: ") & jstr(originalImageFile), this, "saveFiles()")
         originalImageFile.createNewFile()
-        fileUtil.write(ByteArrayInputStream(byteArray), originalImageFile)
-        uploadMedia: UploadMediaSingleton = UploadMediaSingleton.getInstance()
-        isMediaSupported: bool = uploadMedia.isWriterSupported(mediaData.getName()) or uploadMedia.isReaderSupported(mediaData.getName())
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
+        fileUtil.write(newByteArrayInputStream(byteArray), originalImageFile)
+        var uploadMedia: UploadMediaSingleton = UploadMediaSingleton.getInstance()
+        var isMediaSupported: bool = uploadMedia.isWriterSupported(mediaData.getName()) or uploadMedia.isReaderSupported(mediaData.getName())
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Is Image Type: ")
             stringBuffer.append(mediaData.getName())
             stringBuffer.append(" supported: ")
             stringBuffer.appendboolean(isMediaSupported)
-            self.logUtil.putF(str(stringBuffer), self, "saveFiles()")
-        defaultMediaData: MediaData = MediaData.getDefault()
-        self.setFileNames(fileName)
+            this.logUtil.putF(stringBuffer.toString(), this, "saveFiles()")
+        var defaultMediaData: MediaData = MediaData.getDefault()
+        this.setFileNames(fileName)
         if isMediaSupported:
-            isMediaResizable: bool = uploadMedia.isWriterMedia(mediaData.getName(), MediaTypeData.getInstance().RESIZABLE_MEDIA)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
+            var isMediaResizable: bool = uploadMedia.isWriterMedia(mediaData.getName(), MediaTypeData.getInstance().RESIZABLE_MEDIA)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append("Is ")
-                stringBuffer.append(str(mediaData))
+                stringBuffer.append(mediaData.toString())
                 stringBuffer.append(" Image Resize Supported:")
                 stringBuffer.appendboolean(uploadMedia.isSupported(mediaData.getName()))
                 stringBuffer.append(" WriterMedia: ")
                 stringBuffer.appendboolean(isMediaResizable)
-                self.logUtil.putF(str(stringBuffer), self, "saveFiles()")
+                this.logUtil.putF(stringBuffer.toString(), this, "saveFiles()")
             if isMediaResizable:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-                    self.logUtil.putF("Saving Small Image: " + str(self.itemInterface.getSmallImage()), self, "saveFiles()")
-                self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getSmallImage(), fullPath, mediaData, self.SMALLWIDTH, self.SMALLHEIGHT)
-                self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getMediumImage(), fullPath, mediaData, self.MEDIUMWIDTH, self.MEDIUMHEIGHT)
-                self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getLargeImage(), fullPath, mediaData, self.LARGEWIDTH, self.LARGEHEIGHT)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+                    this.logUtil.putF(jstr("Saving Small Image: ") & jstr(this.itemInterface.getSmallImage()), this, "saveFiles()")
+                this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getSmallImage(), fullPath, mediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
+                this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getMediumImage(), fullPath, mediaData, this.MEDIUMWIDTH, this.MEDIUMHEIGHT)
+                this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getLargeImage(), fullPath, mediaData, this.LARGEWIDTH, this.LARGEHEIGHT)
+                discard
             else:
-                isConvertable: bool = mediaData.isConvertableTo(defaultMediaData)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
+                var isConvertable: bool = mediaData.isConvertableTo(defaultMediaData)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Converting: ")
                     stringBuffer.append(defaultMediaData.getName())
@@ -121,70 +164,51 @@ class InventoryUploadMediaUtil:
                     stringBuffer.append(mediaData.getName())
                     stringBuffer.append(" if Convertable is it: ")
                     stringBuffer.appendboolean(isConvertable)
-                    self.logUtil.putF(str(stringBuffer), self, "saveFiles()")
+                    this.logUtil.putF(stringBuffer.toString(), this, "saveFiles()")
                 if isConvertable:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-                        self.logUtil.putF("Saving Small Image: " + str(self.itemInterface.getSmallImage()), self, "saveFiles()")
-                    self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getSmallImage(), fullPath, defaultMediaData, self.SMALLWIDTH, self.SMALLHEIGHT)
-                    self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getMediumImage(), fullPath, defaultMediaData, self.MEDIUMWIDTH, self.MEDIUMHEIGHT)
-                    self.mediaUtil.saveImageFile(originalImageFile, self.itemInterface.getLargeImage(), fullPath, defaultMediaData, self.LARGEWIDTH, self.LARGEHEIGHT)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+                        this.logUtil.putF(jstr("Saving Small Image: ") & jstr(this.itemInterface.getSmallImage()), this, "saveFiles()")
+                    this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getSmallImage(), fullPath, defaultMediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
+                    this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getMediumImage(), fullPath, defaultMediaData, this.MEDIUMWIDTH, this.MEDIUMHEIGHT)
+                    this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getLargeImage(), fullPath, defaultMediaData, this.LARGEWIDTH, this.LARGEHEIGHT)
+                    discard
                 else:
-                    smallImageFile: AbFile = AbFile.createAbFile(self.itemInterface.getSmallImage())
+                    var smallImageFile: AbFile = AbFile.createAbFile(this.itemInterface.getSmallImage())
                     smallImageFile.createNewFile()
-                    fileUtil.write(ByteArrayInputStream(byteArray), smallImageFile)
-                    mediumImageFile: AbFile = AbFile.createAbFile(self.itemInterface.getMediumImage())
+                    fileUtil.write(newByteArrayInputStream(byteArray), smallImageFile)
+                    var mediumImageFile: AbFile = AbFile.createAbFile(this.itemInterface.getMediumImage())
                     smallImageFile.createNewFile()
-                    fileUtil.write(ByteArrayInputStream(byteArray), mediumImageFile)
-                    largeImageFile: AbFile = AbFile.createAbFile(self.itemInterface.getSmallImage())
+                    fileUtil.write(newByteArrayInputStream(byteArray), mediumImageFile)
+                    var largeImageFile: AbFile = AbFile.createAbFile(this.itemInterface.getSmallImage())
                     largeImageFile.createNewFile()
-                    fileUtil.write(ByteArrayInputStream(byteArray), largeImageFile)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.END, self, "saveFiles()")
-        return self.itemInterface
-    
+                    fileUtil.write(newByteArrayInputStream(byteArray), largeImageFile)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.END, this, "saveFiles()")
+        return this.itemInterface
 
-    def setFileNames(self, fileName: str) -> None:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.media.MediaData import MediaData
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.itemInterface.getId())
+method setFileNames*(this: InventoryUploadMediaUtil, fileName: string) {.base.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.itemInterface.getId())
         stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
         stringBuffer.append(MediaData.getDefault().getName())
-        END: str = str(stringBuffer)
+        var END: string = stringBuffer.toString()
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(fileName)
-        stringBuffer.append(self.SMALL)
+        stringBuffer.append(this.SMALL)
         stringBuffer.append(END)
-        newImageFileName: str = str(stringBuffer)
-        self.itemInterface.setSmallImage(newImageFileName)
+        var newImageFileName: string = stringBuffer.toString()
+        this.itemInterface.setSmallImage(newImageFileName)
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(fileName)
-        stringBuffer.append(self.MEDIUM)
+        stringBuffer.append(this.MEDIUM)
         stringBuffer.append(END)
-        newImageFileName = str(stringBuffer)
-        self.itemInterface.setMediumImage(newImageFileName)
+        newImageFileName = stringBuffer.toString()
+        this.itemInterface.setMediumImage(newImageFileName)
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(fileName)
-        stringBuffer.append(self.LARGE)
+        stringBuffer.append(this.LARGE)
         stringBuffer.append(END)
-        newImageFileName = str(stringBuffer)
-        self.itemInterface.setLargeImage(newImageFileName)
-# from java.io.ByteArrayInputStream import ByteArrayInputStream
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton import UploadMediaSingleton
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileUtil import FileUtil
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.media.MediaData import MediaData
-# from org.allbinary.logic.visual.media.MediaTypeData import MediaTypeData
-# from org.allbinary.logic.visual.media.MediaUtil import MediaUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+        newImageFileName = stringBuffer.toString()
+        this.itemInterface.setLargeImage(newImageFileName)
 

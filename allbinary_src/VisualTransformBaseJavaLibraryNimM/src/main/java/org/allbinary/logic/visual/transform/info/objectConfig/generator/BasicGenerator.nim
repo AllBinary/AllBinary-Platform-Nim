@@ -1,39 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGenerator as TransformInfoObjectConfigGeneratorModule
+export TransformInfoObjectConfigGeneratorModule
 
-from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator import TransformInfoObjectConfigGenerator
+type
+    BasicGenerator* = ref object of TransformInfoObjectConfigGenerator
+        logUtil*: LogUtil
+
+proc newBasicGenerator*(): BasicGenerator
+proc initBasicGenerator*(this: BasicGenerator)
+method process*(this: BasicGenerator, input: string): string {.discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasicGenerator(TransformInfoObjectConfigGenerator):
+# Java field initializers run after the base initializer
+proc initFieldsBasicGenerator(this: BasicGenerator) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initBasicGenerator*(this: BasicGenerator) =
+        initTransformInfoObjectConfigGenerator(this)
+        this.initFieldsBasicGenerator()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newBasicGenerator*(): BasicGenerator =
+    result = BasicGenerator()
+    initBasicGenerator(result)
 
-    def process(self, input: str) -> str:
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Processing", self, self.commonStrings.PROCESS)
+method process*(this: BasicGenerator, input: string): string {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF("Processing", this, this.commonStrings.PROCESS)
         return input
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when declared(newBasicGeneratorHook0):
+    newBasicGeneratorHook0 = proc (): TransformInfoObjectConfigGenerator = newBasicGenerator()
 

@@ -12,6 +12,7 @@ type
 proc newCustomScreen*(): CustomScreen
 
 
+
 proc initCustomScreen*(this: CustomScreen) =
     initCustomDisplayable(this)
 

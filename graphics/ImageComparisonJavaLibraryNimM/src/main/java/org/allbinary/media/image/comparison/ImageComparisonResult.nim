@@ -1,129 +1,153 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/comparison/pixel/PixelDelta as PixelDeltaModule
+export PixelDeltaModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    ImageComparisonResult* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        bufferedImages*: JArray[BufferedImage]
+        name*: string
+        isSameHeight*: bool
+        isSameWidth*: bool
+        imageHeight*: int32
+        imageWidth*: int32
+        nonMatchingPixelVector*: BasicArrayList
+        frameOne*: int64
+        frameTwo*: int64
+        pixelsThatMatch*: int32
+        pixelsIgnored*: int32
+        tolerance*: int32
+        matchingPercent*: float32
+
+proc newImageComparisonResult*(name: string, bufferedImage: BufferedImage, bufferedImage2: BufferedImage, frameOne: int64, frameTwo: int64, tolerance: int32): ImageComparisonResult
+proc initImageComparisonResult*(this: ImageComparisonResult, name: string, bufferedImage: BufferedImage, bufferedImage2: BufferedImage, frameOne: int64, frameTwo: int64, tolerance: int32)
+method getMatchingPercent*(this: ImageComparisonResult): float32 {.base, discardable.}
+method add*(this: ImageComparisonResult, pixel: PixelDelta) {.base.}
+method getNonMatchingPixelVector*(this: ImageComparisonResult): BasicArrayList {.base, discardable.}
+method toString*(this: ImageComparisonResult): string {.discardable.}
+method getBufferedImages*(this: ImageComparisonResult): JArray[BufferedImage] {.base, discardable.}
+method getTolerance*(this: ImageComparisonResult): int32 {.base, discardable.}
+method setTolerance*(this: ImageComparisonResult, tolerance: int32) {.base.}
+method getFrameOne*(this: ImageComparisonResult): int64 {.base, discardable.}
+method getFrameTwo*(this: ImageComparisonResult): int64 {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
 
 
-
-class ImageComparisonResult:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.bufferedImages: list[BufferedImage] = [None] * (2)
-        self.name: str = None
-        self.isSameHeight: bool = False
-        self.isSameWidth: bool = False
-        self.imageHeight: int = None
-        self.imageWidth: int = None
-        self.nonMatchingPixelVector: BasicArrayList = None
-        self.frameOne: int = None
-        self.frameTwo: int = None
-        self.pixelsThatMatch: int = 0
-        self.pixelsIgnored: int = 0
-        self.tolerance: int = 0
-        self.matchingPercent: float = float(-1)
+# Java field initializers run after the base initializer
+proc initFieldsImageComparisonResult(this: ImageComparisonResult) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.bufferedImages = newJArray[BufferedImage](2, default(BufferedImage))
     
+    this.isSameHeight = false
+    this.isSameWidth = false
+    
+    
+    
+    
+    
+    this.pixelsThatMatch = 0
+    this.pixelsIgnored = 0
+    this.tolerance = 0
+    this.matchingPercent = float32(-1)
+    discard
 
-    def __init__(self, name: str, bufferedImage: BufferedImage, bufferedImage2: BufferedImage, frameOne: int, frameTwo: int, tolerance: int) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.media.image.ImageUtil import ImageUtil
-        self._init_fields()
-        self.name = name
-        self.nonMatchingPixelVector = BasicArrayListD()
-        self.bufferedImages[0] = bufferedImage
-        self.bufferedImages[1] = bufferedImage2
-        self.frameOne = frameOne
-        self.frameTwo = frameTwo
-        self.setTolerance(0)
-        imageHeight: int = bufferedImage.getHeight()
-        imageWidth: int = bufferedImage.getWidth()
+proc initImageComparisonResult*(this: ImageComparisonResult, name: string, bufferedImage: BufferedImage, bufferedImage2: BufferedImage, frameOne: int64, frameTwo: int64, tolerance: int32) =
+        this.initFieldsImageComparisonResult()
+        this.name = name
+        this.nonMatchingPixelVector = newBasicArrayListD()
+        this.bufferedImages[0] = bufferedImage
+        this.bufferedImages[1] = bufferedImage2
+        this.frameOne = frameOne
+        this.frameTwo = frameTwo
+        this.setTolerance(0)
+        var imageHeight: int32 = bufferedImage.getHeight()
+        var imageWidth: int32 = bufferedImage.getWidth()
         if bufferedImage.getHeight() != bufferedImage2.getHeight():
-            self.isSameHeight = False
+            this.isSameHeight = false
             if imageHeight > bufferedImage2.getHeight():
                 imageHeight = bufferedImage2.getHeight()
         else:
-            self.isSameHeight = True
+            this.isSameHeight = true
         if bufferedImage.getWidth() != bufferedImage2.getWidth():
-            self.isSameWidth = False
+            this.isSameWidth = false
             if imageWidth > bufferedImage2.getWidth():
                 imageWidth = bufferedImage2.getWidth()
         else:
-            self.isSameWidth = True
-        self.imageWidth = imageWidth
-        self.imageHeight = imageHeight
-        if not self.isSameWidth or not self.isSameHeight:
-            imageUtil: ImageUtil = ImageUtil.getInstance()
-            self.logUtil.putF("Images were not the same size? Most likely a resolution change.", self, self.commonStrings.CONSTRUCTOR)
-            self.logUtil.putF("1: " + imageUtil.toString(bufferedImage), self, self.commonStrings.CONSTRUCTOR)
-            self.logUtil.putF("2: " + imageUtil.toString(bufferedImage2), self, self.commonStrings.CONSTRUCTOR)
-    
+            this.isSameWidth = true
+        this.imageWidth = imageWidth
+        this.imageHeight = imageHeight
+        if (not this.isSameWidth) or (not this.isSameHeight):
+            let imageUtil: ImageUtil = ImageUtil.getInstance()
+            this.logUtil.putF("Images were not the same size? Most likely a resolution change.", this, this.commonStrings.CONSTRUCTOR)
+            this.logUtil.putF(jstr("1: ") & jstr(imageUtil.toString(bufferedImage)), this, this.commonStrings.CONSTRUCTOR)
+            this.logUtil.putF(jstr("2: ") & jstr(imageUtil.toString(bufferedImage2)), this, this.commonStrings.CONSTRUCTOR)
 
-    def getMatchingPercent(self) -> float:
-        if self.matchingPercent == float(-1):
-            self.matchingPercent = float(self.pixelsThatMatch) / float((self.imageWidth * self.imageHeight))
-        return self.matchingPercent
-    
+proc newImageComparisonResult*(name: string, bufferedImage: BufferedImage, bufferedImage2: BufferedImage, frameOne: int64, frameTwo: int64, tolerance: int32): ImageComparisonResult =
+    result = ImageComparisonResult()
+    initImageComparisonResult(result, name, bufferedImage, bufferedImage2, frameOne, frameTwo, tolerance)
 
-    def add(self, pixel: PixelDelta) -> None:
-        from org.allbinary.media.image.comparison.pixel.PixelDelta import PixelDelta
-        self.nonMatchingPixelVector.add(pixel)
-    
+method getMatchingPercent*(this: ImageComparisonResult): float32 {.base, discardable.} =
+        if this.matchingPercent == float32(-1):
+            this.matchingPercent = float32(this.pixelsThatMatch) / float32(float32((this.imageWidth *% this.imageHeight)))
+        return this.matchingPercent
 
-    def getNonMatchingPixelVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.nonMatchingPixelVector
-    
+method add*(this: ImageComparisonResult, pixel: PixelDelta) {.base.} =
+        this.nonMatchingPixelVector.add(pixel)
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        return str(StringMaker().append("ImageComparisonInfo: ").append(self.name).append(" Number Of Matching Pixels: ").appendint(self.pixelsThatMatch).append("\nNumber Of Non-Matching Pixels: ").appendint(self.getNonMatchingPixelVector().size()).append("\nNumber Of Pixels Ignored: ").appendint(self.pixelsIgnored).append("\nMatching Percentage: ").appendfloat(self.getMatchingPercent()))
+method getNonMatchingPixelVector*(this: ImageComparisonResult): BasicArrayList {.base, discardable.} =
+        return this.nonMatchingPixelVector
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method toString*(this: ImageComparisonResult): string {.discardable.} =
+        return newStringMaker().append("ImageComparisonInfo: ").append(this.name).append(" Number Of Matching Pixels: ").appendint(this.pixelsThatMatch).append("\nNumber Of Non-Matching Pixels: ").appendint(this.getNonMatchingPixelVector().size()).append("\nNumber Of Pixels Ignored: ").appendint(this.pixelsIgnored).append("\nMatching Percentage: ").appendfloat(this.getMatchingPercent()).toString()
 
-    def getBufferedImages(self) -> list[BufferedImage]:
-        return self.bufferedImages
-    
+method getBufferedImages*(this: ImageComparisonResult): JArray[BufferedImage] {.base, discardable.} =
+        return this.bufferedImages
 
-    def getTolerance(self) -> int:
-        return self.tolerance
-    
+method getTolerance*(this: ImageComparisonResult): int32 {.base, discardable.} =
+        return this.tolerance
 
-    def setTolerance(self, tolerance: int) -> None:
-        self.tolerance = tolerance
-    
+method setTolerance*(this: ImageComparisonResult, tolerance: int32) {.base.} =
+        this.tolerance = tolerance
 
-    def getFrameOne(self) -> int:
-        return self.frameOne
-    
+method getFrameOne*(this: ImageComparisonResult): int64 {.base, discardable.} =
+        return this.frameOne
 
-    def getFrameTwo(self) -> int:
-        return self.frameTwo
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.image.ImageUtil import ImageUtil
-# from org.allbinary.media.image.comparison.pixel.PixelDelta import PixelDelta
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method getFrameTwo*(this: ImageComparisonResult): int64 {.base, discardable.} =
+        return this.frameTwo
 

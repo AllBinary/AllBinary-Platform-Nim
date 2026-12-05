@@ -1,47 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.shipping.modules
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/business/user/commerce/shipping/modules/ShippingInterface as ShippingInterfaceModule
+export ShippingInterfaceModule
 
-from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
+type
+    FedExShippingModule* = ref object of ShippingInterface
+        name*: string
+        description*: string
+
+proc newFedExShippingModule*(): FedExShippingModule
+proc initFedExShippingModule*(this: FedExShippingModule)
+method getCost*(this: FedExShippingModule, order: OrderInterface): Money {.discardable.}
+method getDescription*(this: FedExShippingModule): string {.discardable.}
+method getName*(this: FedExShippingModule): string {.discardable.}
 
 
-class FedExShippingModule(ShippingInterface):
 
-    def _init_fields(self) -> None:
-        self.name: str = "FedEx"
-        self.description: str = "Fast Mail"
-    
+# Java field initializers run after the base initializer
+proc initFieldsFedExShippingModule(this: FedExShippingModule) =
+    this.name = "FedEx"
+    this.description = "Fast Mail"
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initFedExShippingModule*(this: FedExShippingModule) =
+        this.initFieldsFedExShippingModule()
+        discard
 
-    def getCost(self, order: OrderInterface) -> Money:
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return Money()
-    
+proc newFedExShippingModule*(): FedExShippingModule =
+    result = FedExShippingModule()
+    initFedExShippingModule(result)
 
-    def getDescription(self) -> str:
-        return self.description
-    
+method getCost*(this: FedExShippingModule, order: OrderInterface): Money {.discardable.} =
+        return newMoney()
 
-    def getName(self) -> str:
-        return self.name
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
+method getDescription*(this: FedExShippingModule): string {.discardable.} =
+        return this.description
 
+method getName*(this: FedExShippingModule): string {.discardable.} =
+        return this.name
 

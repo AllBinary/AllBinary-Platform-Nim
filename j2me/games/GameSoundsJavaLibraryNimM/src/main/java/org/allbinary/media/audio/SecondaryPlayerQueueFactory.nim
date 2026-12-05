@@ -26,6 +26,7 @@ type
 proc newSecondaryPlayerQueueFactory*(): SecondaryPlayerQueueFactory
 proc getInstance*(t: typedesc[SecondaryPlayerQueueFactory]): PlayerQueue {.discardable.}
 
+
 var SecondaryPlayerQueueFactory_SINGLETONValue: PlayerQueue
 var SecondaryPlayerQueueFactory_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[SecondaryPlayerQueueFactory]): PlayerQueue =
@@ -33,6 +34,7 @@ proc SINGLETON*(t: typedesc[SecondaryPlayerQueueFactory]): PlayerQueue =
         SecondaryPlayerQueueFactory_SINGLETONSet = true
         SecondaryPlayerQueueFactory_SINGLETONValue = newPlayerQueue(4)
     SecondaryPlayerQueueFactory_SINGLETONValue
+
 
 proc initSecondaryPlayerQueueFactory*(this: SecondaryPlayerQueueFactory) =
     discard
@@ -43,4 +45,10 @@ proc newSecondaryPlayerQueueFactory*(): SecondaryPlayerQueueFactory =
 
 proc getInstance*(t: typedesc[SecondaryPlayerQueueFactory]): PlayerQueue {.discardable.} =
         return SecondaryPlayerQueueFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckSecondaryPlayerQueueFactory() {.used.} =
+        discard SecondaryPlayerQueueFactory.getInstance()
+        discard SecondaryPlayerQueueFactory.SINGLETON
+
 

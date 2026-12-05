@@ -1,51 +1,70 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import javax/microedition/lcdui/game/Sprite as SpriteModule
+export SpriteModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/game/layer/SpriteFactoryInterface as SpriteFactoryInterfaceModule
+export SpriteFactoryInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.SpriteFactoryInterface import SpriteFactoryInterface
+type
+    SpriteFactory* = ref object of SpriteFactoryInterface
+        logUtil*: LogUtil
+
+proc newSpriteFactory*(): SpriteFactory
+proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.}
+method createSprite*(this: SpriteFactory, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.}
 
 
-class SpriteFactory(SpriteFactoryInterface):
-    instance: SpriteFactory = None
+var SpriteFactory_instanceValue: SpriteFactory
+var SpriteFactory_instanceSet = false
+proc instance*(t: typedesc[SpriteFactory]): SpriteFactory =
+    if not SpriteFactory_instanceSet:
+        SpriteFactory_instanceSet = true
+        SpriteFactory_instanceValue = newSpriteFactory()
+    SpriteFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsSpriteFactory(this: SpriteFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    @staticmethod
-    def getInstance() -> SpriteFactory:
+proc initSpriteFactory*(this: SpriteFactory) =
+    this.initFieldsSpriteFactory()
+
+proc newSpriteFactory*(): SpriteFactory =
+    result = SpriteFactory()
+    initSpriteFactory(result)
+
+proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.} =
         return SpriteFactory.instance
-    
 
-    def createSprite(self, image: Image, frameWidth: int, frameHeight: int) -> Sprite:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.game.Sprite import Sprite
-        return Sprite(image, frameWidth, frameHeight)
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.game.Sprite import Sprite
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method createSprite*(this: SpriteFactory, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.} =
+        return newSprite(image, frameWidth, frameHeight)
 
+when defined(jStaticCheck):
+    proc jStaticCheckSpriteFactory() {.used.} =
+        discard SpriteFactory.getInstance()
+        discard SpriteFactory.instance
 
-def _SpriteFactory_instance() -> object:
-    return SpriteFactory()
-
-lazy_static(SpriteFactory, "instance", _SpriteFactory_instance)
 

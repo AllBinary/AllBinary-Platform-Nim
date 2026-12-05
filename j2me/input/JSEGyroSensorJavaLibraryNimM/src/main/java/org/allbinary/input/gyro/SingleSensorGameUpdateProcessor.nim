@@ -30,6 +30,7 @@ type
 proc newSingleSensorGameUpdateProcessor*(): SingleSensorGameUpdateProcessor
 method process*(this: SingleSensorGameUpdateProcessor, anyType: JObject)
 method sendNotifications*(this: SingleSensorGameUpdateProcessor, anyType: JObject)
+
 import org/allbinary/input/gyro/AccelerometerSensorUpdateProcessor as AccelerometerSensorUpdateProcessorModule
 export AccelerometerSensorUpdateProcessorModule
 import org/allbinary/input/gyro/GyroSensorUpdateProcessor as GyroSensorUpdateProcessorModule

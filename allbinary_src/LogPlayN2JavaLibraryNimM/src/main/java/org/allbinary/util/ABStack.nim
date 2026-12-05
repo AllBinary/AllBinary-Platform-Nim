@@ -1,51 +1,63 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Stack as StackModule
+export StackModule
 
-from java.util.Stack import Stack
+type
+    ABStack* = ref object of Stack
+
+proc newABStack*(): ABStack
+method push*(this: ABStack, item: JObject): JObject {.discardable.}
+method pop*(this: ABStack): JObject {.discardable.}
+method peek*(this: ABStack): JObject {.discardable.}
+method empty*(this: ABStack): bool {.discardable.}
+method search*(this: ABStack, obj: JObject): int32 {.discardable.}
+method removeElement*(this: ABStack, obj: JObject): bool {.discardable.}
 
 
-class ABStack(Stack):
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initABStack*(this: ABStack) =
+    when declared(initStack): initStack(this)
 
-    def push(self, item: E) -> E:
-        return super().push(item)
-    
+proc newABStack*(): ABStack =
+    result = ABStack()
+    initABStack(result)
 
-    def pop(self) -> E:
-        return super().pop()
-    
+method push*(this: ABStack, item: JObject): JObject {.discardable.} =
+        return procCall Stack(this).push(item)
 
-    def peek(self) -> E:
-        return super().peek()
-    
+method pop*(this: ABStack): JObject {.discardable.} =
+        return procCall Stack(this).pop()
 
-    def empty(self) -> bool:
-        return super().empty()
-    
+method peek*(this: ABStack): JObject {.discardable.} =
+        return procCall Stack(this).peek()
 
-    def search(self, obj: object) -> int:
-        return super().search(obj)
-    
+method empty*(this: ABStack): bool {.discardable.} =
+        return procCall Stack(this).empty()
 
-    def removeElement(self, obj: object) -> bool:
-        return super().removeElement(obj)
-# from jsinterop.annotations.JsType import JsType
+method search*(this: ABStack, obj: JObject): int32 {.discardable.} =
+        return procCall Stack(this).search(obj)
 
+method removeElement*(this: ABStack, obj: JObject): bool {.discardable.} =
+        return procCall Stack(this).removeElement(obj)
+
+when declared(newABStackHook0):
+    newABStackHook0 = proc (): Stack = newABStack()
 

@@ -25,6 +25,7 @@ type
 
 proc newArtificialIntelligenceLayerManager*(): ArtificialIntelligenceLayerManager
 proc initArtificialIntelligenceLayerManager*(this: ArtificialIntelligenceLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

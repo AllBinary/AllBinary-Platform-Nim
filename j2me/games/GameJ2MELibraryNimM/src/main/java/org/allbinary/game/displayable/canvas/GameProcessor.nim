@@ -31,6 +31,7 @@ proc initGameProcessor*(this: GameProcessor, gameCanvas: AllBinaryGameCanvas)
 method process*(this: GameProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameProcessor(this: GameProcessor) =
     

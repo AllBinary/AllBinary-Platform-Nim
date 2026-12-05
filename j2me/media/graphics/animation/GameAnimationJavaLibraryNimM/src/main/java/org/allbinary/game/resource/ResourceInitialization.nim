@@ -26,6 +26,7 @@ type
 proc newResourceInitialization*(): ResourceInitialization
 
 
+
 proc initResourceInitialization*(this: ResourceInitialization) =
     initInit(this)
 

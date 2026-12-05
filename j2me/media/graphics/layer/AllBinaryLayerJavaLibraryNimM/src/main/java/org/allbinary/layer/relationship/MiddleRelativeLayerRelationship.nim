@@ -27,6 +27,7 @@ type
 
 proc newMiddleRelativeLayerRelationship*(layer: AllBinaryLayer): MiddleRelativeLayerRelationship
 proc initMiddleRelativeLayerRelationship*(this: MiddleRelativeLayerRelationship, layer: AllBinaryLayer)
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule

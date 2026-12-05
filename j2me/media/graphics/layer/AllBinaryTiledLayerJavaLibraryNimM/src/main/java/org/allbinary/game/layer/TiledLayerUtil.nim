@@ -86,3 +86,9 @@ method keepOnMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer,
             newY = 0
         return newY
 
+when defined(jStaticCheck):
+    proc jStaticCheckTiledLayerUtil() {.used.} =
+        discard TiledLayerUtil.getInstance()
+        discard TiledLayerUtil.instance
+
+

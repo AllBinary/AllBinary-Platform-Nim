@@ -1,113 +1,131 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import org/allbinary/input/automation/actions/script/JTreeInterface as JTreeInterfaceModule
+export JTreeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
+import java/awt/event/MouseAdapter as MouseAdapterModule
+export MouseAdapterModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScriptJPanel_Anon_initComponents_1 as GenericProfileActionScriptJPanel_Anon_initComponents_1Module
+export GenericProfileActionScriptJPanel_Anon_initComponents_1Module
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScript as GenericProfileActionScriptModule
+export GenericProfileActionScriptModule
 
-from org.allbinary.input.automation.actions.script.JTreeInterface import JTreeInterface
-from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JPanel import JPanel
+type
+    GenericProfileActionScriptJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        defaultMutableTreeNode*: DefaultMutableTreeNode
+        genericProfileActionScript*: GenericProfileActionScript
+        actionScriptJTree*: JTree
+        jScrollPane1*: JScrollPane
+
+converter jAsJTreeInterface*(value: GenericProfileActionScriptJPanel): JTreeInterface = cast[JTreeInterface](value)
+proc newGenericProfileActionScriptJPanel*(): GenericProfileActionScriptJPanel
+proc initGenericProfileActionScriptJPanel*(this: GenericProfileActionScriptJPanel)
+method updateJTree*(this: GenericProfileActionScriptJPanel)
+method getGenericProfileActionScript*(this: GenericProfileActionScriptJPanel): GenericProfileActionScript {.discardable.}
+method setGenericProfileActionScript*(this: GenericProfileActionScriptJPanel, genericProfileActionScript: GenericProfileActionScript)
+method getActionScriptJTree*(this: GenericProfileActionScriptJPanel): JTree {.discardable.}
+method setActionScriptJTree*(this: GenericProfileActionScriptJPanel, actionScriptJTree: JTree)
+method initComponents*(this: GenericProfileActionScriptJPanel)
+method actionScriptJTreeMouseReleased*(this: GenericProfileActionScriptJPanel, evt: MouseEvent)
+method actionScriptJTreeMouseClicked*(this: GenericProfileActionScriptJPanel, evt: MouseEvent)
+
+import org/allbinary/input/automation/actions/script/condition/CustomTreeNodeInterface as CustomTreeNodeInterfaceModule
+export CustomTreeNodeInterfaceModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/JPopupMenu as JPopupMenuModule
+export JPopupMenuModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/JComponent as JComponentModule
+export JComponentModule
 
 
-class GenericProfileActionScriptJPanel(JPanel, JTreeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.defaultMutableTreeNode: DefaultMutableTreeNode = DefaultMutableTreeNode("Root")
-        self.genericProfileActionScript: GenericProfileActionScript = None
-        self.actionScriptJTree: JTree = None
-        self.jScrollPane1: JScrollPane = None
+# Java field initializers run after the base initializer
+proc initFieldsGenericProfileActionScriptJPanel(this: GenericProfileActionScriptJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.defaultMutableTreeNode = newDefaultMutableTreeNode("Root")
     
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.initComponents()
     
-
-    def updateJTree(self) -> None:
-        defaultTreeModel: DefaultTreeModel = DefaultTreeModel(self.getGenericProfileActionScript())
-        self.getActionScriptJTree().setModel(defaultTreeModel)
-        self.repaint()
-        self.logUtil.putF("Updated UI", self, "updateJTree")
     
+    discard
 
-    def getGenericProfileActionScript(self) -> GenericProfileActionScript:
-        return self.genericProfileActionScript
-    
+proc initGenericProfileActionScriptJPanel*(this: GenericProfileActionScriptJPanel) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsGenericProfileActionScriptJPanel()
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        this.initComponents()
 
-    def setGenericProfileActionScript(self, genericProfileActionScript: GenericProfileActionScript) -> None:
-        self.genericProfileActionScript = genericProfileActionScript
-    
+proc newGenericProfileActionScriptJPanel*(): GenericProfileActionScriptJPanel =
+    result = GenericProfileActionScriptJPanel()
+    initGenericProfileActionScriptJPanel(result)
 
-    def getActionScriptJTree(self) -> JTree:
-        return self.actionScriptJTree
-    
+method updateJTree*(this: GenericProfileActionScriptJPanel) =
+        var defaultTreeModel: DefaultTreeModel = newDefaultTreeModel(this.getGenericProfileActionScript())
+        this.getActionScriptJTree().setModel(defaultTreeModel)
+        this.repaint()
+        this.logUtil.putF("Updated UI", this, "updateJTree")
 
-    def setActionScriptJTree(self, actionScriptJTree: JTree) -> None:
-        self.actionScriptJTree = actionScriptJTree
-    
+method getGenericProfileActionScript*(this: GenericProfileActionScriptJPanel): GenericProfileActionScript {.discardable.} =
+        return this.genericProfileActionScript
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JScrollPane import JScrollPane
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JTree import JTree
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GridLayout import GridLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.Dimension import Dimension
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.MouseAdapter import MouseAdapter
-        self.jScrollPane1 = JScrollPane()
-        self.actionScriptJTree = JTree()
-        self.setLayout(GridLayout(1, 0))
-        self.actionScriptJTree.setPreferredSize(Dimension(500, 500))
-        self.actionScriptJTree.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mouseClicked(self, evt: MouseEvent) -> None:
-#                 self.actionScriptJTreeMouseClicked(evt)
-#             
-# 
-#             def mouseReleased(self, evt: MouseEvent) -> None:
-#                 self.actionScriptJTreeMouseReleased(evt)
-))
-        self.jScrollPane1.setViewportView(self.actionScriptJTree)
-        self.add(self.jScrollPane1)
-    
+method setGenericProfileActionScript*(this: GenericProfileActionScriptJPanel, genericProfileActionScript: GenericProfileActionScript) =
+        this.genericProfileActionScript = genericProfileActionScript
 
-    def actionScriptJTreeMouseReleased(self, evt: MouseEvent) -> None:
-        from org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface import CustomTreeNodeInterface
-        button: int = evt.getButton()
+method getActionScriptJTree*(this: GenericProfileActionScriptJPanel): JTree {.discardable.} =
+        return this.actionScriptJTree
+
+method setActionScriptJTree*(this: GenericProfileActionScriptJPanel, actionScriptJTree: JTree) =
+        this.actionScriptJTree = actionScriptJTree
+
+method initComponents*(this: GenericProfileActionScriptJPanel) =
+        this.jScrollPane1 = newJScrollPane()
+        this.actionScriptJTree = newJTree()
+        this.setLayout(newGridLayout(1, 0))
+        this.actionScriptJTree.setPreferredSize(newDimension(500, 500))
+        this.actionScriptJTree.addMouseListener(newGenericProfileActionScriptJPanel_Anon_initComponents_1(this))
+        this.jScrollPane1.setViewportView(this.actionScriptJTree)
+        this.add(this.jScrollPane1)
+
+method actionScriptJTreeMouseReleased*(this: GenericProfileActionScriptJPanel, evt: MouseEvent) =
+        var button: int32 = evt.getButton()
         if button == MouseEvent.BUTTON3:
-            treePath: TreePath = self.getActionScriptJTree().getSelectionPath()
-            if treePath is not None:
-                anyType: object = treePath.getLastPathComponent()
-                if isinstance(anyType, CustomTreeNodeInterface):
-                    customTreeNodeInterface: CustomTreeNodeInterface = anyType
-                    jPopupMenu: JPopupMenu = customTreeNodeInterface.getJPopupMenu()
-                    jPopupMenu.show(evt.getSource(), evt.getX(), evt.getY())
-    
+            var treePath: TreePath = this.getActionScriptJTree().getSelectionPath()
+            if (not jIsNil(treePath)):
+                var anyType: JObject = treePath.getLastPathComponent()
+                if (anyType of CustomTreeNodeInterface):
+                    var customTreeNodeInterface: CustomTreeNodeInterface = CustomTreeNodeInterface(JObject(anyType))
+                    var jPopupMenu: JPopupMenu = customTreeNodeInterface.getJPopupMenu()
+                    jPopupMenu.show(JComponent(JObject(evt.getSource())), evt.getX(), evt.getY())
 
-    def actionScriptJTreeMouseClicked(self, evt: MouseEvent) -> None:
-        pass
-# from java.awt.event.MouseEvent import MouseEvent
-# from javax.swing import *
-# from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
-# from javax.swing.tree.DefaultTreeModel import DefaultTreeModel
-# from javax.swing.tree.TreePath import TreePath
-# from org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface import CustomTreeNodeInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method actionScriptJTreeMouseClicked*(this: GenericProfileActionScriptJPanel, evt: MouseEvent) =
+        discard
 
+when declared(newGenericProfileActionScriptJPanelHook0):
+    newGenericProfileActionScriptJPanelHook0 = proc (): JPanel = newGenericProfileActionScriptJPanel()
 

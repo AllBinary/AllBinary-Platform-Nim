@@ -21,6 +21,9 @@ import allbinary_java
 type
     TimeFiredInterface* = ref object of JObject
 
+proc newTimeFiredInterface*(): TimeFiredInterface = TimeFiredInterface()
+
+
 
 method getLastFireTime*(this: TimeFiredInterface): int64 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getLastFireTime")

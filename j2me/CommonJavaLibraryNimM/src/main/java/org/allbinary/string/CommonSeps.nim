@@ -49,6 +49,7 @@ type
 
 proc newCommonSeps*(): CommonSeps
 proc getInstance*(t: typedesc[CommonSeps]): CommonSeps {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
@@ -59,6 +60,7 @@ proc instance*(t: typedesc[CommonSeps]): CommonSeps =
         CommonSeps_instanceSet = true
         CommonSeps_instanceValue = newCommonSeps()
     CommonSeps_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommonSeps(this: CommonSeps) =
@@ -99,4 +101,10 @@ proc newCommonSeps*(): CommonSeps =
 
 proc getInstance*(t: typedesc[CommonSeps]): CommonSeps {.discardable.} =
         return CommonSeps.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommonSeps() {.used.} =
+        discard CommonSeps.getInstance()
+        discard CommonSeps.instance
+
 

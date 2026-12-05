@@ -35,6 +35,7 @@ method initMenu*(this: InGameMenuBehavior, allBinaryGameCanvas: AllBinaryGameCan
 method updateMenu*(this: InGameMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas)
 method popupMenu*(this: InGameMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas)
 method closeMenu*(this: InGameMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas)
+
 import org/allbinary/game/displayable/canvas/GameCanvasNonBotPaintable as GameCanvasNonBotPaintableModule
 export GameCanvasNonBotPaintableModule
 
@@ -45,6 +46,7 @@ proc instanceC*(t: typedesc[InGameMenuBehavior]): InGameMenuBehavior =
         InGameMenuBehavior_instanceCSet = true
         InGameMenuBehavior_instanceCValue = newInGameMenuBehavior()
     InGameMenuBehavior_instanceCValue
+
 
 proc initInGameMenuBehavior*(this: InGameMenuBehavior) =
     initBaseMenuBehavior(this)
@@ -73,6 +75,12 @@ method popupMenu*(this: InGameMenuBehavior, allBinaryGameCanvas: AllBinaryGameCa
 
 method closeMenu*(this: InGameMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) =
         allBinaryGameCanvas.closeMenu2()
+
+when defined(jStaticCheck):
+    proc jStaticCheckInGameMenuBehavior() {.used.} =
+        discard InGameMenuBehavior.getInstance()
+        discard InGameMenuBehavior.instanceC
+
 
 when declared(newInGameMenuBehaviorHook0):
     newInGameMenuBehaviorHook0 = proc (): BaseMenuBehavior = newInGameMenuBehavior()

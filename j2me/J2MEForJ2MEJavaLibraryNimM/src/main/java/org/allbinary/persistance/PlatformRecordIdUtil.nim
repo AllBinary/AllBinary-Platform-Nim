@@ -27,6 +27,7 @@ type
 proc newPlatformRecordIdUtil*(): PlatformRecordIdUtil
 proc getInstance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil {.discardable.}
 method getRecordId*(this: PlatformRecordIdUtil, abeClientInformation: AbeClientInformationInterface, baseRecordId: string): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonSeps as CommonSepsModule
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil =
         PlatformRecordIdUtil_instanceSet = true
         PlatformRecordIdUtil_instanceValue = newPlatformRecordIdUtil()
     PlatformRecordIdUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlatformRecordIdUtil(this: PlatformRecordIdUtil) =
@@ -57,4 +59,10 @@ proc getInstance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil {.dis
 
 method getRecordId*(this: PlatformRecordIdUtil, abeClientInformation: AbeClientInformationInterface, baseRecordId: string): string {.base, discardable.} =
         return newStringMaker().append(abeClientInformation.toShortString()).append(CommonSeps.getInstance().UNDERSCORE).append(this.PLATFORM_SHORT_NAME).append(baseRecordId).toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformRecordIdUtil() {.used.} =
+        discard PlatformRecordIdUtil.getInstance()
+        discard PlatformRecordIdUtil.instance
+
 

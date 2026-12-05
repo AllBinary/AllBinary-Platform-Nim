@@ -1,41 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.osgi.framework
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/NullServiceReference as NullServiceReferenceModule
+export NullServiceReferenceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    NullServiceReferenceFactory* = ref object of JObject
+        NULL_SERVICE_REFERENCE*: NullServiceReference
+
+proc newNullServiceReferenceFactory*(): NullServiceReferenceFactory
+proc getInstance*(t: typedesc[NullServiceReferenceFactory]): NullServiceReferenceFactory {.discardable.}
 
 
-class NullServiceReferenceFactory:
-    instance: NullServiceReferenceFactory = None
+var NullServiceReferenceFactory_instanceValue: NullServiceReferenceFactory
+var NullServiceReferenceFactory_instanceSet = false
+proc instance*(t: typedesc[NullServiceReferenceFactory]): NullServiceReferenceFactory =
+    if not NullServiceReferenceFactory_instanceSet:
+        NullServiceReferenceFactory_instanceSet = true
+        NullServiceReferenceFactory_instanceValue = newNullServiceReferenceFactory()
+    NullServiceReferenceFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NULL_SERVICE_REFERENCE: NullServiceReference = NullServiceReference()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsNullServiceReferenceFactory(this: NullServiceReferenceFactory) =
+    this.NULL_SERVICE_REFERENCE = newNullServiceReference()
+    discard
 
-    @staticmethod
-    def getInstance() -> NullServiceReferenceFactory:
+proc initNullServiceReferenceFactory*(this: NullServiceReferenceFactory) =
+    this.initFieldsNullServiceReferenceFactory()
+
+proc newNullServiceReferenceFactory*(): NullServiceReferenceFactory =
+    result = NullServiceReferenceFactory()
+    initNullServiceReferenceFactory(result)
+
+proc getInstance*(t: typedesc[NullServiceReferenceFactory]): NullServiceReferenceFactory {.discardable.} =
         return NullServiceReferenceFactory.instance
-from org.osgi.framework.NullServiceReference import NullServiceReference
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullServiceReferenceFactory() {.used.} =
+        discard NullServiceReferenceFactory.getInstance()
+        discard NullServiceReferenceFactory.instance
 
-def _NullServiceReferenceFactory_instance() -> object:
-    return NullServiceReferenceFactory()
-
-lazy_static(NullServiceReferenceFactory, "instance", _NullServiceReferenceFactory_instance)
 

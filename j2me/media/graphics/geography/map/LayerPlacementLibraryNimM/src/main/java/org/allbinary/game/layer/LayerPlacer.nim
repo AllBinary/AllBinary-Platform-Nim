@@ -41,6 +41,7 @@ proc initLayerPlacer*(this: LayerPlacer, layerInterfaceVisitor: LayerInterfaceVi
 method processList*(this: LayerPlacer, list: BasicArrayList) {.base.}
 method process*(this: LayerPlacer, layerPlacementInterface: LayerPlacementInterface) {.base.}
 method getPoint*(this: LayerPlacer, layerPlacementInterface: LayerPlacementInterface): GPoint {.base, discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule

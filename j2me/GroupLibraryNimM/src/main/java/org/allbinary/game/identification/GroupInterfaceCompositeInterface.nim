@@ -23,6 +23,9 @@ export GroupModule
 type
     GroupInterfaceCompositeInterface* = ref object of JObject
 
+proc newGroupInterfaceCompositeInterface*(): GroupInterfaceCompositeInterface = GroupInterfaceCompositeInterface()
+
+
 
 method getGroupInterface*(this: GroupInterfaceCompositeInterface): JArray[Group] {.base, discardable.} =
         raise newJException("AbstractMethodError", "getGroupInterface")

@@ -34,6 +34,7 @@ proc newLineAnimationFactory*(basicColor: BasicColor): LineAnimationFactory
 proc initLineAnimationFactory*(this: LineAnimationFactory, basicColor: BasicColor)
 method getInstance*(this: LineAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: LineAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/vector/LineAnimation as LineAnimationModule
 export LineAnimationModule
 

@@ -1,62 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
+export AnimationBehaviorFactoryModule
+import org/allbinary/animation/image/BaseImageAnimationFactory as BaseImageAnimationFactoryModule
+export BaseImageAnimationFactoryModule
 
-from org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
+type
+    AllBinaryScreenRelationalImageAnimationInterfaceFactory* = ref object of BaseImageAnimationFactory
+        lastImage*: Image
+
+proc newAllBinaryScreenRelationalImageAnimationInterfaceFactory*(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryScreenRelationalImageAnimationInterfaceFactory
+proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, image: Image, animationBehaviorFactory: AnimationBehaviorFactory)
+method getInstance*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.}
+
+import javax/microedition/lcdui/NullImage as NullImageModule
+export NullImageModule
+import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
+export GameFeatureImageCacheFactoryModule
+import org/allbinary/graphics/displayable/ScreenRelationalUtil as ScreenRelationalUtilModule
+export ScreenRelationalUtilModule
+import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
+export PrimitiveIntUtilModule
+import org/allbinary/media/image/ImageScaleUtil as ImageScaleUtilModule
+export ImageScaleUtilModule
+import org/microemu/android/device/AndroidImageInterface as AndroidImageInterfaceModule
+export AndroidImageInterfaceModule
+import org/allbinary/animation/image/ImageAnimation as ImageAnimationModule
+export ImageAnimationModule
 
 
-class AllBinaryScreenRelationalImageAnimationInterfaceFactory(BaseImageAnimationFactory):
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryScreenRelationalImageAnimationInterfaceFactory(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory) =
+    this.lastImage = NullImage.NULL_IMAGEStatic
+    discard
 
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        self.lastImage: Image = NullImage.NULL_IMAGE
-    
-
-    def __init__(self, image: Image, animationBehaviorFactory: AnimationBehaviorFactory) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        from org.allbinary.graphics.displayable.ScreenRelationalUtil import ScreenRelationalUtil
-        from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-        from org.allbinary.media.image.ImageScaleUtil import ImageScaleUtil
-        from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
-        super().__init__(image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
-        self._init_fields()
-        if self.lastImage != NullImage.NULL_IMAGE:
-            androidImageInterface: AndroidImageInterface = self.lastImage
+proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, image: Image, animationBehaviorFactory: AnimationBehaviorFactory) =
+        initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
+        this.initFieldsAllBinaryScreenRelationalImageAnimationInterfaceFactory()
+        if (not jSame(this.lastImage, NullImage.NULL_IMAGEStatic)):
+            let androidImageInterface: AndroidImageInterface = AndroidImageInterface(JObject(this.lastImage))
             androidImageInterface.getBitmap().recycle()
-        scale: float = ScreenRelationalUtil.getInstance().getScaleImage(image)
-        self.lastImage = ImageScaleUtil.getInstance().createImage(GameFeatureImageCacheFactory.getInstance(), self.getImage(), scale, scale, False)
-    
+        var scale: float32 = ScreenRelationalUtil.getInstance().getScaleImage(image)
+        this.lastImage = ImageScaleUtil.getInstance().createImage(GameFeatureImageCacheFactory.getInstance(), this.getImage(), scale, scale, false)
 
-    # throws Exception
-    def getInstance(self, instanceId: int) -> Animation:
-        from org.allbinary.animation.image.ImageAnimation import ImageAnimation
-        from org.allbinary.animation.Animation import Animation
-        return ImageAnimation(self.lastImage, self.animationBehaviorFactory.getOrCreateInstance())
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-# from org.allbinary.graphics.displayable.ScreenRelationalUtil import ScreenRelationalUtil
-# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-# from org.allbinary.media.image.ImageScaleUtil import ImageScaleUtil
-# from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
+proc newAllBinaryScreenRelationalImageAnimationInterfaceFactory*(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryScreenRelationalImageAnimationInterfaceFactory =
+    result = AllBinaryScreenRelationalImageAnimationInterfaceFactory()
+    initAllBinaryScreenRelationalImageAnimationInterfaceFactory(result, image, animationBehaviorFactory)
 
+method getInstance*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.} =
+        return newImageAnimation(this.lastImage, this.animationBehaviorFactory.getOrCreateInstance())
+
+when declared(newAllBinaryScreenRelationalImageAnimationInterfaceFactoryHook2):
+    newAllBinaryScreenRelationalImageAnimationInterfaceFactoryHook2 = proc (image: Image, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinaryScreenRelationalImageAnimationInterfaceFactory(image, animationBehaviorFactory)
 

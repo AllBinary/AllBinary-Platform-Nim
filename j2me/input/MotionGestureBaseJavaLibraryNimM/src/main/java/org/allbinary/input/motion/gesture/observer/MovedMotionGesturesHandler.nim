@@ -31,6 +31,7 @@ proc newMovedMotionGesturesHandler*(): MovedMotionGesturesHandler
 proc initMovedMotionGesturesHandler*(this: MovedMotionGesturesHandler)
 proc getInstance*(t: typedesc[MovedMotionGesturesHandler]): MovedMotionGesturesHandler {.discardable.}
 method process*(this: MovedMotionGesturesHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener as BaseMotionGestureEventListenerModule
 export BaseMotionGestureEventListenerModule
 import org/allbinary/input/motion/gesture/observer/MotionGestureEvent as MotionGestureEventModule
@@ -44,11 +45,13 @@ proc SINGLETON*(t: typedesc[MovedMotionGesturesHandler]): MovedMotionGesturesHan
         MovedMotionGesturesHandler_SINGLETONValue = newMovedMotionGesturesHandler()
     MovedMotionGesturesHandler_SINGLETONValue
 
+
 proc getInstance*(t: typedesc[MovedMotionGesturesHandler]): MovedMotionGesturesHandler {.discardable.} =
         return MovedMotionGesturesHandler.SINGLETON
 
 proc initMovedMotionGesturesHandler*(this: MovedMotionGesturesHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newMovedMotionGesturesHandler*(): MovedMotionGesturesHandler =
@@ -58,6 +61,12 @@ proc newMovedMotionGesturesHandler*(): MovedMotionGesturesHandler =
 method process*(this: MovedMotionGesturesHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let baseMotionGestureEventListener: BaseMotionGestureEventListener = BaseMotionGestureEventListener(JObject(eventListenerInterface))
         baseMotionGestureEventListener.onMotionGestureEvent(MotionGestureEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckMovedMotionGesturesHandler() {.used.} =
+        discard MovedMotionGesturesHandler.getInstance()
+        discard MovedMotionGesturesHandler.SINGLETON
+
 
 when declared(newMovedMotionGesturesHandlerHook0):
     newMovedMotionGesturesHandlerHook0 = proc (): BasicEventHandler = newMovedMotionGesturesHandler()

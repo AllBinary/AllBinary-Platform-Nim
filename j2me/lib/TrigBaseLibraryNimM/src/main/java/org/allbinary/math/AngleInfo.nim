@@ -36,6 +36,15 @@ method getAngle*(this: AngleInfo): int16 {.base, discardable.}
 method setAngle*(this: AngleInfo, angle: int16) {.base.}
 method getAngleIncrementInfo*(this: AngleInfo): AngleIncrementInfo {.base, discardable.}
 method toString*(this: AngleInfo): string {.discardable.}
+
+var AngleInfo_ANGLEValue: string
+var AngleInfo_ANGLESet = false
+proc ANGLE*(t: typedesc[AngleInfo]): string =
+    if not AngleInfo_ANGLESet:
+        AngleInfo_ANGLESet = true
+        AngleInfo_ANGLEValue = "Angle: "
+    AngleInfo_ANGLEValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -45,13 +54,6 @@ export CommonSepsModule
 import org/allbinary/math/AngleIncrementInfoFactory as AngleIncrementInfoFactoryModule
 export AngleIncrementInfoFactoryModule
 
-var AngleInfo_ANGLEValue: string
-var AngleInfo_ANGLESet = false
-proc ANGLE*(t: typedesc[AngleInfo]): string =
-    if not AngleInfo_ANGLESet:
-        AngleInfo_ANGLESet = true
-        AngleInfo_ANGLEValue = "Angle: "
-    AngleInfo_ANGLEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsAngleInfo(this: AngleInfo) =
@@ -91,4 +93,9 @@ method toString*(this: AngleInfo): string {.discardable.} =
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(StringUtil.getInstance().toString(this.getAngleIncrementInfo()))
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckAngleInfo() {.used.} =
+        discard AngleInfo.getInstance(default(int16))
+
 

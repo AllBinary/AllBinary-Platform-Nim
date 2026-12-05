@@ -25,6 +25,9 @@ export VirtualKeyboardEventModule
 type
     VirtualKeyboardEventListenerInterface* = ref object of EventListenerInterface
 
+proc newVirtualKeyboardEventListenerInterface*(): VirtualKeyboardEventListenerInterface = VirtualKeyboardEventListenerInterface()
+
+
 
 method onVirtualKeyboardEvent*(this: VirtualKeyboardEventListenerInterface, virtualKeyboardEvent: VirtualKeyboardEvent) {.base.} =
         raise newJException("AbstractMethodError", "onVirtualKeyboardEvent")

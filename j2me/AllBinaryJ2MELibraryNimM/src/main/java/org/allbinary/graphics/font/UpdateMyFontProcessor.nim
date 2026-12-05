@@ -33,6 +33,7 @@ proc initUpdateMyFontProcessor*(this: UpdateMyFontProcessor, keyValueDrawCharArr
 method process*(this: UpdateMyFontProcessor, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUpdateMyFontProcessor(this: UpdateMyFontProcessor) =
     

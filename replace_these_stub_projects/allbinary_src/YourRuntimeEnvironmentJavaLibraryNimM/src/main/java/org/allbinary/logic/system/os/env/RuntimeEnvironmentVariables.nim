@@ -1,160 +1,193 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.env
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Runtime as RuntimeModule
+export RuntimeModule
+import java/io/BufferedReader as BufferedReaderModule
+export BufferedReaderModule
+import java/io/InputStreamReader as InputStreamReaderModule
+export InputStreamReaderModule
+import java/util/Properties as PropertiesModule
+export PropertiesModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-import os
-import platform
+type
+    RuntimeEnvironmentVariables* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newRuntimeEnvironmentVariables*(): RuntimeEnvironmentVariables
+proc initRuntimeEnvironmentVariables*(this: RuntimeEnvironmentVariables)
+method getTest1*(this: RuntimeEnvironmentVariables): string {.base, discardable.}
+method getVariable*(this: RuntimeEnvironmentVariables, `var`: string): string {.base, discardable.}
+method get*(this: RuntimeEnvironmentVariables): Properties {.base, discardable.}
+method getTempDir*(this: RuntimeEnvironmentVariables): string {.base, discardable.}
+method getLibraryPath*(this: RuntimeEnvironmentVariables): string {.base, discardable.}
+method getClassPath*(this: RuntimeEnvironmentVariables): string {.base, discardable.}
+method updateLibraryPath*(this: RuntimeEnvironmentVariables, libPath: string) {.base.}
+method getUserHome*(this: RuntimeEnvironmentVariables): string {.base, discardable.}
+method getUserDir*(this: RuntimeEnvironmentVariables): string {.base, discardable.}
+method set*(this: RuntimeEnvironmentVariables) {.base.}
+method setVariable*(this: RuntimeEnvironmentVariables, `var`: string, val: string) {.base.}
+
+import org/allbinary/logic/system/os/GenericOperatingSystem as GenericOperatingSystemModule
+export GenericOperatingSystemModule
+import org/allbinary/logic/system/os/OperatingSystemFactory as OperatingSystemFactoryModule
+export OperatingSystemFactoryModule
+import org/allbinary/logic/system/os/OperatingSystems as OperatingSystemsModule
+export OperatingSystemsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/system/os/env/Process as ProcessModule
+export ProcessModule
 
 
-class RuntimeEnvironmentVariables:
+# Java field initializers run after the base initializer
+proc initFieldsRuntimeEnvironmentVariables(this: RuntimeEnvironmentVariables) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
+proc initRuntimeEnvironmentVariables*(this: RuntimeEnvironmentVariables) =
+        this.initFieldsRuntimeEnvironmentVariables()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newRuntimeEnvironmentVariables*(): RuntimeEnvironmentVariables =
+    result = RuntimeEnvironmentVariables()
+    initRuntimeEnvironmentVariables(result)
 
-    def getTest1(self) -> str:
-        return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get("java.java.home", os.environ.get(str("java.java.home")))
-    
+method getTest1*(this: RuntimeEnvironmentVariables): string {.base, discardable.} =
+        return System.getProperty("java.java.home")
 
-    def getVariable(self, var: str) -> str:
-        environmentVariables: Properties = self.get()
-        return environmentVariables.getProperty(var)
-    
+method getVariable*(this: RuntimeEnvironmentVariables, `var`: string): string {.base, discardable.} =
+        var environmentVariables: Properties = this.get()
+        return environmentVariables.getProperty(`var`)
 
-    def get(self) -> Properties:
-        from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-        from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
-        from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
+method get*(this: RuntimeEnvironmentVariables): Properties {.base, discardable.} =
         try:
-            process: Process = None
-            environmentVariables: Properties = Properties()
-            operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-            osName: str = operatingSystemInterface.getName()
-            linuxCommand: str = "env"
-            windowsCommand: str = "cmd.exe /c set"
-            solarisCommand: str = linuxCommand
-            operatingSystems: OperatingSystems = OperatingSystems.getInstance()
-            if ((osName > operatingSystems.LINUX) - (osName < operatingSystems.LINUX)) == 0:
-                process = Runtime.getRuntime().exec_(linuxCommand)
-            elif osName.find(operatingSystems.WINDOWS) >= 0:
-                process = Runtime.getRuntime().exec_(windowsCommand)
-            elif ((osName > operatingSystems.SOLARIS) - (osName < operatingSystems.SOLARIS)) == 0:
-                process = Runtime.getRuntime().exec_(solarisCommand)
+            var process: Process = nil
+            var environmentVariables: Properties = newProperties()
+            var operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+            var osName: string = operatingSystemInterface.getName()
+            var linuxCommand: string = "env"
+            var windowsCommand: string = "cmd.exe /c set"
+            var solarisCommand: string = linuxCommand
+            var operatingSystems: OperatingSystems = OperatingSystems.getInstance()
+            if jCompareTo(osName, operatingSystems.LINUX) == 0:
+                process = Runtime.getRuntime().exec(linuxCommand)
+                discard
+            elif jIndexOf(osName, operatingSystems.WINDOWS) >= 0:
+                process = Runtime.getRuntime().exec(windowsCommand)
+                discard
+            elif jCompareTo(osName, operatingSystems.SOLARIS) == 0:
+                process = Runtime.getRuntime().exec(solarisCommand)
+                discard
             else:
-                raise Exception()
-            processInputStreamReader: InputStreamReader = InputStreamReader(process.getInputStream())
-            bufferedReader: BufferedReader = BufferedReader(processInputStreamReader)
-            keyValuePair: str = None
-            while ((keyValuePair := bufferedReader.readLine())) is not None:
-                index: int = keyValuePair.find('=')
-                key: str = keyValuePair[0:index]
-                value: str = keyValuePair[index + 1:]
+                raise newJException("Exception", "")
+            var processInputStreamReader: InputStreamReader = newInputStreamReader(process.getInputStream())
+            var bufferedReader: BufferedReader = newBufferedReader(processInputStreamReader)
+            var keyValuePair: string = ""
+            while (not jIsNil((jAssign(keyValuePair, bufferedReader.readLine())))):
+                var index: int32 = jIndexOf(keyValuePair, uint16(ord('=')))
+                var key: string = jSubstring(keyValuePair, 0, index)
+                var value: string = jSubstring(keyValuePair, index +% 1)
                 environmentVariables.put(key, value)
             return environmentVariables
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "get()", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "get()", e)
+            return nil
 
-    def getTempDir(self) -> str:
+method getTempDir*(this: RuntimeEnvironmentVariables): string {.base, discardable.} =
         try:
-            return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get("java.io.tmpdir", os.environ.get(str("java.io.tmpdir")))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getTempDir()", e)
-            return None
-    
+            return System.getProperty("java.io.tmpdir")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getTempDir()", e)
+            return ""
 
-    def getLibraryPath(self) -> str:
+method getLibraryPath*(this: RuntimeEnvironmentVariables): string {.base, discardable.} =
         try:
-            return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get("java.library.path", os.environ.get(str("java.library.path")))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getLibraryPath()", e)
-            return None
-    
+            return System.getProperty("java.library.path")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getLibraryPath()", e)
+            return ""
 
-    def getClassPath(self) -> str:
+method getClassPath*(this: RuntimeEnvironmentVariables): string {.base, discardable.} =
         try:
-            return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get("java.class.path", os.environ.get(str("java.class.path")))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getClassPath()", e)
-            return None
-    
+            return System.getProperty("java.class.path")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getClassPath()", e)
+            return ""
 
-    def updateLibraryPath(self, libPath: str) -> None:
+method updateLibraryPath*(this: RuntimeEnvironmentVariables, libPath: string) {.base.} =
         try:
-            existingPath: str = self.getLibraryPath()
-            System.setProperty("java.library.path", libPath + ":" + existingPath)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "updateLibraryPath()", e)
-    
+            var existingPath: string = this.getLibraryPath()
+            System.setProperty("java.library.path", jstr(jstr(libPath) & jstr(":")) & jstr(existingPath))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "updateLibraryPath()", e)
 
-    def getUserHome(self) -> str:
+method getUserHome*(this: RuntimeEnvironmentVariables): string {.base, discardable.} =
         try:
-            return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get("user.home", os.environ.get(str("user.home")))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getUserHome()", e)
-            return None
-    
+            return System.getProperty("user.home")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getUserHome()", e)
+            return ""
 
-    def getUserDir(self) -> str:
+method getUserDir*(this: RuntimeEnvironmentVariables): string {.base, discardable.} =
         try:
-            return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get("user.dir", os.environ.get(str("user.dir")))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getUserDir()", e)
-            return None
-    
+            return System.getProperty("user.dir")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getUserDir()", e)
+            return ""
 
-    def set(self) -> None:
+method set*(this: RuntimeEnvironmentVariables) {.base.} =
         try:
-            pass
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "get()", e)
-    
+            discard
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "get()", e)
 
-    def setVariable(self, var: str, val: str) -> None:
-        from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-        from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
-        from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
+method setVariable*(this: RuntimeEnvironmentVariables, `var`: string, val: string) {.base.} =
         try:
-            process: Process = None
-            operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-            operatingSystems: OperatingSystems = OperatingSystems.getInstance()
-            osName: str = operatingSystemInterface.getName()
-            windowsCommand: str = "cmd.exe /c set" + var + "=" + val
-            if ((osName > operatingSystems.LINUX) - (osName < operatingSystems.LINUX)) == 0:
-                raise Exception()
-            elif osName.find(operatingSystems.WINDOWS) >= 0:
-                process = Runtime.getRuntime().exec_(windowsCommand)
-            elif ((osName > operatingSystems.SOLARIS) - (osName < operatingSystems.SOLARIS)) == 0:
-                raise Exception()
+            var process: Process = nil
+            var operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+            var operatingSystems: OperatingSystems = OperatingSystems.getInstance()
+            var osName: string = operatingSystemInterface.getName()
+            var windowsCommand: string = jstr(jstr(jstr("cmd.exe /c set") & jstr(`var`)) & jstr("=")) & jstr(val)
+            if jCompareTo(osName, operatingSystems.LINUX) == 0:
+                raise newJException("Exception", "")
+            elif jIndexOf(osName, operatingSystems.WINDOWS) >= 0:
+                process = Runtime.getRuntime().exec(windowsCommand)
+                discard
+            elif jCompareTo(osName, operatingSystems.SOLARIS) == 0:
+                raise newJException("Exception", "")
             else:
-                raise Exception()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().OSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setVariable()", e)
-# from java.io.BufferedReader import BufferedReader
-# from java.io.InputStreamReader import InputStreamReader
-# from java.util.Properties import Properties
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-# from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
-# from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+                raise newJException("Exception", "")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "setVariable()", e)
 

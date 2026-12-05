@@ -107,6 +107,12 @@ method isPath*(this: RaceTrackGeographicMapCellTypeFactory, cellType: Geographic
             return true
         return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackGeographicMapCellTypeFactory() {.used.} =
+        discard RaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard RaceTrackGeographicMapCellTypeFactory.instanceC
+
+
 when declared(newRaceTrackGeographicMapCellTypeFactoryHook0):
     newRaceTrackGeographicMapCellTypeFactoryHook0 = proc (): GeographicMapCellTypeFactory = newRaceTrackGeographicMapCellTypeFactory()
 

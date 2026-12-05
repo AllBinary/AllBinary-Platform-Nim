@@ -29,6 +29,7 @@ proc newThirdPartyStoreFactory*(): ThirdPartyStoreFactory
 proc initThirdPartyStoreFactory*(this: ThirdPartyStoreFactory)
 proc getInstance*(t: typedesc[ThirdPartyStoreFactory]): ThirdPartyStore {.discardable.}
 
+
 var ThirdPartyStoreFactory_instanceValue: NoThirdPartyStore
 var ThirdPartyStoreFactory_instanceSet = false
 proc instance*(t: typedesc[ThirdPartyStoreFactory]): NoThirdPartyStore =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[ThirdPartyStoreFactory]): NoThirdPartyStore =
         ThirdPartyStoreFactory_instanceSet = true
         ThirdPartyStoreFactory_instanceValue = newNoThirdPartyStore()
     ThirdPartyStoreFactory_instanceValue
+
 
 proc getInstance*(t: typedesc[ThirdPartyStoreFactory]): ThirdPartyStore {.discardable.} =
         return ThirdPartyStoreFactory.instance
@@ -47,4 +49,10 @@ proc initThirdPartyStoreFactory*(this: ThirdPartyStoreFactory) =
 proc newThirdPartyStoreFactory*(): ThirdPartyStoreFactory =
     result = ThirdPartyStoreFactory()
     initThirdPartyStoreFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckThirdPartyStoreFactory() {.used.} =
+        discard ThirdPartyStoreFactory.getInstance()
+        discard ThirdPartyStoreFactory.instance
+
 

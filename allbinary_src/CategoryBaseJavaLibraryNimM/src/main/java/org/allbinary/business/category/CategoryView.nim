@@ -1,77 +1,101 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    CategoryView* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        categoryInterface*: CategoryInterface
+
+proc newCategoryView*(categoryInterface: CategoryInterface): CategoryView
+proc initCategoryView*(this: CategoryView, categoryInterface: CategoryInterface)
+method getCategoryInterface*(this: CategoryView): CategoryInterface {.base, discardable.}
+method toXmlNode*(this: CategoryView, document: Document): Node {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
+import org/allbinary/business/category/properties/CategoryPropertiesView as CategoryPropertiesViewModule
+export CategoryPropertiesViewModule
+import org/allbinary/logic/java/anyType/InterfaceUtil as InterfaceUtilModule
+export InterfaceUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
 
 
-class CategoryView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.categoryInterface: CategoryInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsCategoryView(this: CategoryView) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, categoryInterface: CategoryInterface) -> None:
-        self._init_fields()
-        self.categoryInterface = categoryInterface
-    
+proc initCategoryView*(this: CategoryView, categoryInterface: CategoryInterface) =
+        this.initFieldsCategoryView()
+        this.categoryInterface = categoryInterface
 
-    def getCategoryInterface(self) -> CategoryInterface:
-        return self.categoryInterface
-    
+proc newCategoryView*(categoryInterface: CategoryInterface): CategoryView =
+    result = CategoryView()
+    initCategoryView(result, categoryInterface)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.business.category.properties.CategoryPropertiesView import CategoryPropertiesView
-        from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(CategoryData.getInstance().NAME)
-        childCategoryVector: BasicArrayList = self.categoryInterface.getChildNodes()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("Number Of Children: " + str(childCategoryVector.size()), self, "toXmlNode")
-        size: int = childCategoryVector.size()
-        for i in range(0, size):
-            anyType: object = childCategoryVector.get(i)
-            categoryPropertiesInterface: CategoryPropertiesInterface = None
-            if InterfaceUtil.isImplemented("CategoryPropertiesInterface", anyType):
-                categoryPropertiesInterface = anyType
-            elif InterfaceUtil.isImplemented("CategoryInterface", anyType):
-                categoryInterface: CategoryInterface = anyType
-                categoryPropertiesInterface = categoryInterface.getProperties()
-            else:
-                isImpl: str = InterfaceUtil.viewAll(type(anyType), CommonSeps.getInstance().NEW_LINE)
-                raise Exception("CategoryView found unknown object.\n" + "Show Testing:" + isImpl)
-            childCategoryNode: Node = CategoryPropertiesView(categoryPropertiesInterface).toXmlNode(document)
-            node.appendChild(childCategoryNode)
+method getCategoryInterface*(this: CategoryView): CategoryInterface {.base, discardable.} =
+        return this.categoryInterface
+
+method toXmlNode*(this: CategoryView, document: Document): Node {.discardable.} =
+        var node: Node = document.createElement(CategoryData.getInstance().NAME)
+        var childCategoryVector: BasicArrayList = this.categoryInterface.getChildNodes()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtil.putF(jstr("Number Of Children: ") & jstr(childCategoryVector.size()), this, "toXmlNode")
+        var size: int32 = childCategoryVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var anyType: JObject = childCategoryVector.get(i)
+                var categoryPropertiesInterface: CategoryPropertiesInterface = nil
+                if InterfaceUtil.isImplemented("CategoryPropertiesInterface", anyType):
+                    categoryPropertiesInterface = CategoryPropertiesInterface(JObject(anyType))
+                    discard
+                elif InterfaceUtil.isImplemented("CategoryInterface", anyType):
+                    var categoryInterface: CategoryInterface = CategoryInterface(JObject(anyType))
+                    categoryPropertiesInterface = categoryInterface.getProperties()
+                    discard
+                else:
+                    var isImpl: string = InterfaceUtil.viewAll(jClassName(anyType), CommonSeps.getInstance().NEW_LINE)
+                    raise newJException("Exception", jstr(jstr("CategoryView found unknown object.\n") & jstr("Show Testing:")) & jstr(isImpl))
+                var childCategoryNode: Node = newCategoryPropertiesView(categoryPropertiesInterface).toXmlNode(document)
+                node.appendChild(childCategoryNode)
         return node
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-# from org.allbinary.business.category.properties.CategoryPropertiesView import CategoryPropertiesView
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

@@ -1,134 +1,157 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/ABSystemWrapper as ABSystemWrapperModule
+export ABSystemWrapperModule
+import org/allbinary/image/ImageCacheBase as ImageCacheBaseModule
+export ImageCacheBaseModule
 
-import time
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.image.ImageCacheBase import ImageCacheBase
+type
+    ImageCache* = ref object of ImageCacheBase
+        logUtilOfImageCache*: LogUtil
+        commonStrings*: CommonStrings
+        systemWrapper*: ABSystemWrapper
+        tsUtil*: TsUtil
+
+proc newImageCache*(): ImageCache
+proc initImageCache*(this: ImageCache)
+method get*(this: ImageCache, caller: string, width: int32, height: int32): Image {.discardable.}
+method get*(this: ImageCache, key: JObject): Image {.base, discardable.}
+method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.}
+method createImage*(this: ImageCache, key: JObject, inputStream: InputStream): Image {.base, discardable.}
+method isLazy*(this: ImageCache): bool {.base, discardable.}
+
+import javax/microedition/lcdui/NullImage as NullImageModule
+export NullImageModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/game/gd/resource/GDResources as GDResourcesModule
+export GDResourcesModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/system/Memory as MemoryModule
+export MemoryModule
+
+var ImageCache_NULL_IMAGE_CACHEValue: ImageCache
+var ImageCache_NULL_IMAGE_CACHESet = false
+proc NULL_IMAGE_CACHE*(t: typedesc[ImageCache]): ImageCache =
+    if not ImageCache_NULL_IMAGE_CACHESet:
+        ImageCache_NULL_IMAGE_CACHESet = true
+        ImageCache_NULL_IMAGE_CACHEValue = newImageCache()
+    ImageCache_NULL_IMAGE_CACHEValue
 
 
-class ImageCache(ImageCacheBase):
-    NULL_IMAGE_CACHE: ImageCache = None
+# Java field initializers run after the base initializer
+proc initFieldsImageCache(this: ImageCache) =
+    this.logUtilOfImageCache = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.systemWrapper = ABSystemWrapper.getInstance()
+    this.tsUtil = TsUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.systemWrapper: ABSystemWrapper = ABSystemWrapper.getInstance()
-        self.tsUtil: TsUtil = TsUtil.getInstance()
-    
+proc initImageCache*(this: ImageCache) =
+        initImageCacheBase(this)
+        this.initFieldsImageCache()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newImageCache*(): ImageCache =
+    result = ImageCache()
+    initImageCache(result)
 
-    # throws Exception
-    def get(self, caller: str, width: int, height: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        foundIndex: int = self.getIndexWH(width, height)
-        image: Image = self.getFromAvailable(foundIndex, width, height)
-        if image == NullImage.NULL_IMAGE:
-            self.volume += width * height
-            if self.volume > 32000:
-                self.tsUtil.gc()
-                self.volume = 0
-            image = self.createImage(caller, width, height)
+method get*(this: ImageCache, caller: string, width: int32, height: int32): Image {.discardable.} =
+        var foundIndex: int32 = this.getIndexWH(width, height)
+        var image: Image = this.getFromAvailable(foundIndex, width, height)
+        if (jSame(image, NullImage.NULL_IMAGEStatic)):
+            this.volume = this.volume + (width *% height)
+            if this.volume > 32000:
+                this.tsUtil.gc()
+                this.volume = 0
+            image = this.createImage(caller, width, height)
             if foundIndex == -1:
-                foundIndex = self.nextIndex
-                self.widths[self.nextIndex] = width
-                self.heights[self.nextIndex] = height
-                self.nextIndex += 1
-            self.listOfList[foundIndex].add(image)
+                foundIndex = this.nextIndex
+                this.widths[this.nextIndex] = width
+                this.heights[this.nextIndex] = height
+                this.nextIndex = this.nextIndex +% 1
+            this.listOfList[foundIndex].add(image)
         return image
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def get(self, key: object) -> Image:
-        from java.io.InputStream import InputStream
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.system.Memory import Memory
-        resourceUtil: ResourceUtil = ResourceUtil.getInstance()
-        resourceId: int = resourceUtil.getResourceId(key)
-        image: Image = self.getImage(resourceId)
-        if image == NullImage.NULL_IMAGE:
-            inputStream: InputStream = None
+method get*(this: ImageCache, key: JObject): Image {.base, discardable.} =
+        let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
+        let resourceId: int32 = jUnboxInteger(resourceUtil.getResourceId(jstr(key)))
+        var image: Image = this.getImage(resourceId)
+        if (jSame(image, NullImage.NULL_IMAGEStatic)):
+            let inputStream: InputStream = nil
             try:
-                self.logUtil.putF(Memory.getInfo(), self, self.commonStrings.GET)
-                image = self.createImage(key, inputStream)
-            except Exception as e:
-                self.logUtil.put("Exception: Trying Again After GC", self, self.commonStrings.GET, e)
-                self.logUtil.putF(str(StringMaker().append("InputStream: ").append(str(inputStream))), self, self.commonStrings.GET)
-                self.tsUtil.gc()
-                self.tsUtil.gc()
-                self.logUtil.putF(Memory.getInfo(), self, self.commonStrings.GET)
-                time.sleep((100) / 1000)
-                image = self.createImage(key, inputStream)
-            self.hashtable.put(resourceId, image)
+                this.logUtilOfImageCache.putF(Memory.getInfo(), this, this.commonStrings.GET)
+                image = this.createImage(key, inputStream)
+            except CatchableError as jcaught:
+                let e = jToException(jcaught)
+                this.logUtilOfImageCache.put("Exception: Trying Again After GC", this, this.commonStrings.GET, e)
+                this.logUtilOfImageCache.putF(newStringMaker().append("InputStream: ").append(inputStream.toString()).toString(), this, this.commonStrings.GET)
+                this.tsUtil.gc()
+                this.tsUtil.gc()
+                this.logUtilOfImageCache.putF(Memory.getInfo(), this, this.commonStrings.GET)
+                JThread.sleep(100)
+                image = this.createImage(key, inputStream)
+            this.hashtable.put(resourceId, image)
         return image
-    
 
-    def getIndex(self, key: object) -> int:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.game.gd.resource.GDResources import GDResources
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        gdResources: GDResources = GDResources.getInstance()
-        resourceStringArray: list[str] = gdResources.resourceStringArray
-        size: int = len(resourceStringArray)
-        for index in range(0, size):
-            if resourceStringArray[index] == key:
-                return index
-        self.logUtil.putF(str(StringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key))), self, self.commonStrings.RUN)
-        raise RuntimeError()
-    
+method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.} =
+        let gdResources: GDResources = GDResources.getInstance()
+        let resourceStringArray: JArray[string] = gdResources.resourceStringArray
+        let size: int32 = resourceStringArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                if resourceStringArray[index] == key:
+                    return index
+        this.logUtilOfImageCache.putF(newStringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.RUN)
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def createImage(self, key: object, inputStream: InputStream) -> Image:
-        from java.io.InputStream import InputStream
-        from javax.microedition.lcdui.Image import Image
-        return Image.createImageLater(key, -1, -1)
-    
+method createImage*(this: ImageCache, key: JObject, inputStream: InputStream): Image {.base, discardable.} =
+        return Image.createImageLater(jstr(key), -1, -1)
 
-    def isLazy(self) -> bool:
-        raise RuntimeError()
-# from java.io.InputStream import InputStream
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.game.gd.resource.GDResources import GDResources
-# from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.system.Memory import Memory
+method isLazy*(this: ImageCache): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageCache() {.used.} =
+        discard ImageCache.NULL_IMAGE_CACHE
 
 
-def _ImageCache_NULL_IMAGE_CACHE() -> object:
-    return ImageCache()
-
-lazy_static(ImageCache, "NULL_IMAGE_CACHE", _ImageCache_NULL_IMAGE_CACHE)
+when declared(newImageCacheHook0):
+    newImageCacheHook0 = proc (): ImageCacheBase = newImageCache()
 

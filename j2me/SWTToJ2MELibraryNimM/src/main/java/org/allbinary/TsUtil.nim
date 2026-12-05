@@ -132,3 +132,9 @@ method isItemListener*(this: TsUtil, owner: Displayable): bool {.base, discardab
 method gc*(this: TsUtil) {.base.} =
         System.gc()
 
+when defined(jStaticCheck):
+    proc jStaticCheckTsUtil() {.used.} =
+        discard TsUtil.getInstance()
+        discard TsUtil.instance
+
+

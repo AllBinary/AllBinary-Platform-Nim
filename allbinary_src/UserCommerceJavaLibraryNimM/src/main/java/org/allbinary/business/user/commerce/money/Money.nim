@@ -1,142 +1,159 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Float as FloatModule
+export FloatModule
+
+type
+    Money* = ref object of JObject
+        units*: int64
+        DEFAULT_CURRENCY*: string
+
+proc newMoney*(money: Money): Money
+proc newMoney*(): Money
+proc newMoney*(usDollarStr: string): Money
+proc newMoney*(units: int64): Money
+proc initMoney*(this: Money, money: Money)
+proc initMoney*(this: Money)
+proc initMoney*(this: Money, usDollarStr: string)
+proc initMoney*(this: Money, units: int64)
+method isValid*(this: Money): bool {.base, discardable.}
+method add*(this: Money, moreMoney: Money) {.base.}
+method add*(this: Money, usDollarStr: string) {.base.}
+method subtract*(this: Money, usDollarStr: string) {.base.}
+method multiply*(this: Money, multiplier: float32) {.base.}
+method multiply*(this: Money, multiplier: int32) {.base.}
+method convertUnitsTo*(this: Money, currency: string): string {.base, discardable.}
+method convertUsdToUnits*(this: Money, usDollarStr: string): int64 {.base, discardable.}
+method getUnits*(this: Money): int64 {.base, discardable.}
+method getUnitsLong*(this: Money): int64 {.base, discardable.}
+method toString*(this: Money): string {.discardable.}
+
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
 
 
-
-class Money:
-
-    def _init_fields(self) -> None:
-        self.units: int = None
-        self.DEFAULT_CURRENCY: str = "USD"
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsMoney(this: Money) =
     
+    this.DEFAULT_CURRENCY = "USD"
+    discard
 
-    def _constructor1(self, money: Money) -> None:
-        self._init_fields()
-        self.units = int(money.getUnits())
-    
+proc initMoney*(this: Money, money: Money) =
+        this.initFieldsMoney()
+        this.units = money.getUnits()
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-        self.units = int(0)
-    
+proc newMoney*(money: Money): Money =
+    result = Money()
+    initMoney(result, money)
 
-    def _constructor1(self, usDollarStr: str) -> None:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        self._init_fields()
-        if usDollarStr is not None and StringValidationUtil.getInstance().isNumber(usDollarStr):
-            self.units = int(self.convertUsdToUnits(usDollarStr))
-    
+proc initMoney*(this: Money) =
+        this.initFieldsMoney()
+        this.units = 0
 
-    def _constructor1(self, units: int) -> None:
-        self._init_fields()
-        self.units = int(units)
-    
+proc newMoney*(): Money =
+    result = Money()
+    initMoney(result)
 
-    def isValid(self) -> bool:
-        if self.units is not None and int(self.units) > 0 and int(self.units) < 9223372036854775807:
-            return True
+proc initMoney*(this: Money, usDollarStr: string) =
+        this.initFieldsMoney()
+        if (not jIsNil(usDollarStr)) and StringValidationUtil.getInstance().isNumber(usDollarStr):
+            this.units = this.convertUsdToUnits(usDollarStr)
+
+proc newMoney*(usDollarStr: string): Money =
+    result = Money()
+    initMoney(result, usDollarStr)
+
+proc initMoney*(this: Money, units: int64) =
+        this.initFieldsMoney()
+        this.units = units
+
+proc newMoney*(units: int64): Money =
+    result = Money()
+    initMoney(result, units)
+
+method isValid*(this: Money): bool {.base, discardable.} =
+        if (not jIsNil(this.units)) and this.units.longValue() > 0 and this.units.longValue() < Long.MAX_VALUE:
+            return true
         else:
-            return False
-    
+            return false
 
-    def add(self, moreMoney: Money) -> None:
-        self.add(str(moreMoney))
-    
+method add*(this: Money, moreMoney: Money) {.base.} =
+        this.add(moreMoney.toString())
 
-    # Java overloaded method: Python keeps the last definition
-    def add(self, usDollarStr: str) -> None:
-        self.units = int(int(self.units) + self.convertUsdToUnits(usDollarStr))
-    
+method add*(this: Money, usDollarStr: string) {.base.} =
+        this.units = this.units.longValue() +% this.convertUsdToUnits(usDollarStr)
 
-    def subtract(self, usDollarStr: str) -> None:
-        self.units = int(int(self.units) - self.convertUsdToUnits(usDollarStr))
-    
+method subtract*(this: Money, usDollarStr: string) {.base.} =
+        this.units = this.units.longValue() -% this.convertUsdToUnits(usDollarStr)
 
-    def multiply(self, multiplier: float) -> None:
-        self.units = int(int(float(int(self.units) * float(multiplier))))
-    
+method multiply*(this: Money, multiplier: float32) {.base.} =
+        this.units = this.units.longValue() * multiplier.floatValue().longValue()
 
-    # Java overloaded method: Python keeps the last definition
-    def multiply(self, multiplier: int) -> None:
-        self.units = int(int(self.units) * multiplier)
-    
+method multiply*(this: Money, multiplier: int32) {.base.} =
+        this.units = this.units.longValue() *% multiplier
 
-    def convertUnitsTo(self, currency: str) -> str:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        stringBuffer: StringMaker = StringMaker()
-        if ((currency > self.DEFAULT_CURRENCY) - (currency < self.DEFAULT_CURRENCY)) == 0:
-            dollar: int = int(self.units) / 100
-            cents: int = int(self.units) - (dollar * 100)
-            stringBuffer.append(str(int(dollar)))
+method convertUnitsTo*(this: Money, currency: string): string {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        if jCompareTo(currency, this.DEFAULT_CURRENCY) == 0:
+            var dollar: int64 = this.units.longValue() div 100
+            var cents: int64 = this.units.longValue() -% (dollar *% 100'i64)
+            stringBuffer.append(dollar.toString())
             stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
-            if cents < 10:
+            if cents < 10'i64:
                 stringBuffer.append(CommonPhoneStrings.getInstance().ZERO)
-            stringBuffer.append(str(int(cents)))
-        return str(stringBuffer)
-    
+            stringBuffer.append(cents.toString())
+        return stringBuffer.toString()
 
-    def convertUsdToUnits(self, usDollarStr: str) -> int:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        localUnit: int = 0
-        index: int = usDollarStr.find(AbPathData.getInstance().EXTENSION_SEP)
-        stringUtil: StringUtil = StringUtil.getInstance()
-        dollarStr: str = stringUtil.EMPTY_STRING
-        centsStr: str = stringUtil.EMPTY_STRING
+method convertUsdToUnits*(this: Money, usDollarStr: string): int64 {.base, discardable.} =
+        var localUnit: int64 = 0'i64
+        var index: int32 = jIndexOf(usDollarStr, AbPathData.getInstance().EXTENSION_SEP)
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var dollarStr: string = stringUtil.EMPTY_STRING
+        var centsStr: string = stringUtil.EMPTY_STRING
         if index < 1:
-            dollarStr = str(usDollarStr)
+            dollarStr = jNewString(usDollarStr)
             centsStr = "00"
+            discard
         else:
-            dollarStr = str(usDollarStr[0:index])
-            centsStr = str(usDollarStr[index + 1:])
-        localUnit = int(int(int(int(dollarStr)) * 100))
-        localUnit += int(int(centsStr))
+            dollarStr = jNewString(jSubstring(usDollarStr, 0, index))
+            centsStr = jNewString(jSubstring(usDollarStr, index +% 1))
+        localUnit = jParseLong(dollarStr).longValue() *% 100.longValue()
+        localUnit = localUnit +% jParseLong(centsStr).longValue()
         return localUnit
-    
 
-    def getUnits(self) -> int:
-        return int(self.units)
-    
+method getUnits*(this: Money): int64 {.base, discardable.} =
+        return this.units.longValue()
 
-    def getUnitsLong(self) -> int:
-        return self.units
-    
+method getUnitsLong*(this: Money): int64 {.base, discardable.} =
+        return this.units
 
-    def toString(self) -> str:
-        return str(self.convertUnitsTo(self.DEFAULT_CURRENCY))
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-
+method toString*(this: Money): string {.discardable.} =
+        return jNewString(this.convertUnitsTo(this.DEFAULT_CURRENCY))
 

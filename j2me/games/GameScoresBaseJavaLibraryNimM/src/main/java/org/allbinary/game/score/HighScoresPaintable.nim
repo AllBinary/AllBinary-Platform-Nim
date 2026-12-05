@@ -56,6 +56,7 @@ method paint*(this: HighScoresPaintable, graphics: Graphics)
 method setBasicColorP*(this: HighScoresPaintable, basicColor: BasicColor)
 method getBasicColorP*(this: HighScoresPaintable): BasicColor {.base, discardable.}
 method setHighScores*(this: HighScoresPaintable, highScores: HighScores) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule

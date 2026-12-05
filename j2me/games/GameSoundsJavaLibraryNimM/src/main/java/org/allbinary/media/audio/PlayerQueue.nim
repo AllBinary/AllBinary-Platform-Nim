@@ -36,6 +36,15 @@ method add*(this: PlayerQueue, sound: Sound) {.base.}
 method process*(this: PlayerQueue): bool {.base, discardable.}
 method clear*(this: PlayerQueue) {.base.}
 method toString*(this: PlayerQueue): string {.discardable.}
+
+var PlayerQueue_TOTALValue: string
+var PlayerQueue_TOTALSet = false
+proc TOTAL*(t: typedesc[PlayerQueue]): string =
+    if not PlayerQueue_TOTALSet:
+        PlayerQueue_TOTALSet = true
+        PlayerQueue_TOTALValue = "Sounds In Queue: "
+    PlayerQueue_TOTALValue
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -47,13 +56,6 @@ export BasicArrayListDModule
 import org/allbinary/media/audio/NoSound as NoSoundModule
 export NoSoundModule
 
-var PlayerQueue_TOTALValue: string
-var PlayerQueue_TOTALSet = false
-proc TOTAL*(t: typedesc[PlayerQueue]): string =
-    if not PlayerQueue_TOTALSet:
-        PlayerQueue_TOTALSet = true
-        PlayerQueue_TOTALValue = "Sounds In Queue: "
-    PlayerQueue_TOTALValue
 
 # Java field initializers run after the base initializer
 proc initFieldsPlayerQueue(this: PlayerQueue) =

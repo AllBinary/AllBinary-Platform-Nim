@@ -58,6 +58,7 @@ method addVelocity*(this: BasicVelocityProperties, magnitude: int64, angle: Angl
 method setVelocityi*(this: BasicVelocityProperties, magnitude: int64, angle: int32, otherAngle: int32) {.base.}
 method addVelocityi*(this: BasicVelocityProperties, magnitude: int64, angle: int32, otherAngle: int32)
 method toString*(this: BasicVelocityProperties): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

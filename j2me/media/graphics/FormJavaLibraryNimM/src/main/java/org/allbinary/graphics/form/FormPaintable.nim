@@ -34,6 +34,7 @@ method paint*(this: FormPaintable, graphics: Graphics)
 method getForm*(this: FormPaintable): PaintableForm {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsFormPaintable(this: FormPaintable) =
     

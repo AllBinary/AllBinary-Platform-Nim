@@ -1,53 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.context.module.storefronts
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    StoreFrontsEntityInterface* = ref object of BasicDataTableInterface
+
+proc newStoreFrontsEntityInterface*(): StoreFrontsEntityInterface = StoreFrontsEntityInterface()
 
 
-# Java interface
-class StoreFrontsEntityInterface(BasicDataTableInterface):
-    
 
-    # throws Exception
-    def getStoreFrontInterface(self, name: str) -> StoreFrontInterface:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        raise NotImplementedError()
-    
+method getStoreFrontInterface*(this: StoreFrontsEntityInterface, name: string): StoreFrontInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreFrontInterface")
 
-    def getStoreFrontNames(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getStoreFrontNames*(this: StoreFrontsEntityInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreFrontNames")
 
-    def delete(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method delete*(this: StoreFrontsEntityInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "delete")
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method insert*(this: StoreFrontsEntityInterface, values: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "insert")
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-
+method update*(this: StoreFrontsEntityInterface, updatedValues: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

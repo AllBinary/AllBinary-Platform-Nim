@@ -71,6 +71,18 @@ method setMaxServers*(this: XmlRpcAbeClient, maxServers: int32) {.base.}
 method isIsDone*(this: XmlRpcAbeClient): bool {.base, discardable.}
 method setIsDone*(this: XmlRpcAbeClient, isDone: bool) {.base.}
 method getRemoteMethod*(this: XmlRpcAbeClient): string {.base, discardable.}
+
+var XmlRpcAbeClient_isOnlineValue: bool
+var XmlRpcAbeClient_isOnlineSet = false
+proc isOnline*(t: typedesc[XmlRpcAbeClient]): bool =
+    if not XmlRpcAbeClient_isOnlineSet:
+        XmlRpcAbeClient_isOnlineSet = true
+        XmlRpcAbeClient_isOnlineValue = true
+    XmlRpcAbeClient_isOnlineValue
+proc `isOnline=`*(t: typedesc[XmlRpcAbeClient], value: bool) =
+    XmlRpcAbeClient_isOnlineSet = true
+    XmlRpcAbeClient_isOnlineValue = value
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
@@ -84,16 +96,6 @@ export CommonSepsModule
 import org/apache/xmlrpc/NullXmlRpcHandler as NullXmlRpcHandlerModule
 export NullXmlRpcHandlerModule
 
-var XmlRpcAbeClient_isOnlineValue: bool
-var XmlRpcAbeClient_isOnlineSet = false
-proc isOnline*(t: typedesc[XmlRpcAbeClient]): bool =
-    if not XmlRpcAbeClient_isOnlineSet:
-        XmlRpcAbeClient_isOnlineSet = true
-        XmlRpcAbeClient_isOnlineValue = true
-    XmlRpcAbeClient_isOnlineValue
-proc `isOnline=`*(t: typedesc[XmlRpcAbeClient], value: bool) =
-    XmlRpcAbeClient_isOnlineSet = true
-    XmlRpcAbeClient_isOnlineValue = value
 
 # Java field initializers run after the base initializer
 proc initFieldsXmlRpcAbeClient(this: XmlRpcAbeClient) =
@@ -128,6 +130,7 @@ proc initXmlRpcAbeClient*(this: XmlRpcAbeClient, clientInfo: AbeClientInformatio
         if clientInfo.getNumberOfLicenseServers() > 1:
             this.maxServers = clientInfo.getNumberOfLicenseServers() -% 2
             this.start = this.myRandomFactory.getAbsoluteNextInt(this.maxServers) +% 1
+            discard
         elif clientInfo.getNumberOfLicenseServers() == 1:
             this.maxServers = 0
             this.start = 0
@@ -151,6 +154,7 @@ method get*(this: XmlRpcAbeClient, anyType: JObject): JObject {.base, discardabl
 method tryAnother*(this: XmlRpcAbeClient, anyType: JObject): JObject {.base, discardable.} =
         if this.getServer() < this.getMaxServers():
             this.setServer(this.getServer() +% 1)
+            discard
         else:
             this.setServer(0)
         if this.getServer() != this.getStart() and (not this.isIsDone()):

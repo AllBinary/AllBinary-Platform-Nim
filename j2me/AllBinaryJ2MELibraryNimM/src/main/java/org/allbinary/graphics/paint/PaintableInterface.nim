@@ -23,6 +23,9 @@ export GraphicsModule
 type
     PaintableInterface* = ref object of JObject
 
+proc newPaintableInterface*(): PaintableInterface = PaintableInterface()
+
+
 
 method paint*(this: PaintableInterface, graphics: Graphics) {.base.} =
         raise newJException("AbstractMethodError", "paint")

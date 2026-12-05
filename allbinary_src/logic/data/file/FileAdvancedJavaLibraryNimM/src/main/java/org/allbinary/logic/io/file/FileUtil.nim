@@ -1,542 +1,526 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
-from __future__ import annotations
-
-import os
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import java/io/OutputStream as OutputStreamModule
+export OutputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/io/AbDataOutputStream as AbDataOutputStreamModule
+export AbDataOutputStreamModule
+import org/allbinary/logic/io/AbFileInputStream as AbFileInputStreamModule
+export AbFileInputStreamModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import java/io/File as FileModule
+export FileModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
 
 #data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
-class FileUtil:
-    instance: FileUtil = None
-    _lock = threading.RLock()
+type
+    FileUtil* = ref object of JObject
+        logUtil*: LogUtil
+        directory*: Directory
+        logConfigTypeFactory*: LogConfigTypeFactory
+        commonStrings*: CommonStrings
+        streamUtil*: StreamUtil
+        WRITE_LABEL*: string
+        DATA_LABEL*: string
+        WRITE_METHOD*: string
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.directory: Directory = Directory.getInstance()
-        self.logConfigTypeFactory: LogConfigTypeFactory = LogConfigTypeFactory.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.streamUtil: StreamUtil = StreamUtil.getInstance()
-        self.WRITE_LABEL: str = "Write file: "
-        self.DATA_LABEL: str = " data: "
-        self.WRITE_METHOD: str = "write"
-    
+proc newFileUtil*(): FileUtil
+proc initFileUtil*(this: FileUtil)
+proc getInstance*(t: typedesc[FileUtil]): FileUtil {.discardable.}
+method write*(this: FileUtil, inputStream: InputStream, file: AbFile) {.base.}
+method write*(this: FileUtil, inputStream: InputStream, dataOutputStream: AbDataOutputStream) {.base.}
+method write*(this: FileUtil, inputStream: InputStream, dataOutputStream: AbDataOutputStream, buffer: JArray[int8]) {.base.}
+method copy*(this: FileUtil, dataInputStream: AbFileInputStream, dataOutputStream: AbDataOutputStream) {.base.}
+method fixPath*(this: FileUtil, file: AbFile, path: AbPath, realPath: AbPath, cloud: string): AbPath {.base, discardable.}
+method copyToCloud*(this: FileUtil, file: AbFile, path: AbPath, realPath: AbPath, cloud: string) {.base.}
+method copyToCloud*(this: FileUtil, file: AbFile, path: AbPath, realPath: AbPath, cloud: string, overwriteNewer: bool, overwriteAll: bool) {.base.}
+method copyToCloud*(this: FileUtil, file: AbFile, outFile: AbFile) {.base.}
+method copyToCloud*(this: FileUtil, file: AbFile, outFile: AbFile, overwriteNewer: bool, overwriteAll: bool) {.base.}
+method copyPrepare*(this: FileUtil, fromFile: AbFile, toFile: AbFile, overwriteNewer: bool, overwriteAll: bool): bool {.base, discardable.}
+method copyFile*(this: FileUtil, fromFile: AbFile, toFile: AbFile) {.base.}
+method copyFile*(this: FileUtil, fromFile: AbFile, toFile: AbFile, overwriteNewer: bool, overwriteAll: bool) {.base.}
+proc getNewDirectory*(t: typedesc[FileUtil], fromFile: AbFile): string {.discardable.}
+method copyDirectoryPortion*(this: FileUtil, fromDirectoryAbPath: AbPath, toDirectoryAbPath: AbPath, overwriteNewer: bool, overwriteAll: bool, current: int32, total: int32) {.base.}
+method copyDirectory*(this: FileUtil, fromFile: AbFile, to: AbFile) {.base.}
+method copy*(this: FileUtil, fromAbPath: AbPath, to: AbPath): bool {.base, discardable.}
+method shouldSkip*(this: FileUtil, file: AbFile, skipFiles: JArray[string]): bool {.base, discardable.}
+method write*(this: FileUtil, filePath: string, string: string) {.base.}
+method loadFileAsList*(this: FileUtil, file: AbFile, max: int32, byteArray1: JArray[int8]): BasicArrayList {.base, discardable.}
 
-    @staticmethod
-    def getInstance() -> FileUtil:
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/io/AbFileLocalInputStream as AbFileLocalInputStreamModule
+export AbFileLocalInputStreamModule
+import org/allbinary/logic/io/AbIOSystem as AbIOSystemModule
+export AbIOSystemModule
+import org/allbinary/logic/io/DataOutputStreamFactory as DataOutputStreamFactoryModule
+export DataOutputStreamFactoryModule
+import org/allbinary/logic/io/FileStreamFactory as FileStreamFactoryModule
+export FileStreamFactoryModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/io/file/FilePathData as FilePathDataModule
+export FilePathDataModule
+import org/allbinary/logic/io/file/FileWrapperUtil as FileWrapperUtilModule
+export FileWrapperUtilModule
+import org/allbinary/logic/io/file/FileUtil2 as FileUtil2Module
+export FileUtil2Module
+
+var FileUtil_instanceValue: FileUtil
+var FileUtil_instanceSet = false
+proc instance*(t: typedesc[FileUtil]): FileUtil =
+    if not FileUtil_instanceSet:
+        FileUtil_instanceSet = true
+        FileUtil_instanceValue = newFileUtil()
+    FileUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsFileUtil(this: FileUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.directory = Directory.getInstance()
+    this.logConfigTypeFactory = LogConfigTypeFactory.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.streamUtil = StreamUtil.getInstance()
+    this.WRITE_LABEL = "Write file: "
+    this.DATA_LABEL = " data: "
+    this.WRITE_METHOD = "write"
+    discard
+
+proc getInstance*(t: typedesc[FileUtil]): FileUtil {.discardable.} =
         return FileUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initFileUtil*(this: FileUtil) =
+        this.initFieldsFileUtil()
+        discard
 
-    # throws Exception
-    def write(self, inputStream: InputStream, file: AbFile) -> None:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
-        self.write(inputStream, dataOutputStream)
-    
+proc newFileUtil*(): FileUtil =
+    result = FileUtil()
+    initFileUtil(result)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def write(self, inputStream: InputStream, dataOutputStream: AbDataOutputStream) -> None:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
+method write*(this: FileUtil, inputStream: InputStream, file: AbFile) {.base.} =
+        var dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
+        this.write(inputStream, dataOutputStream)
+
+method write*(this: FileUtil, inputStream: InputStream, dataOutputStream: AbDataOutputStream) {.base.} =
+        var dataOutputStream = dataOutputStream
         try:
-            dataOutputStream = StreamUtil.getInstance().get(inputStream, dataOutputStream, [0] * (16384))
+            dataOutputStream = AbDataOutputStream(JObject(StreamUtil.getInstance().get(inputStream, dataOutputStream, newJArray[int8](16384, default(int8)))))
             dataOutputStream.flush()
         finally:
             StreamUtil.getInstance().close(dataOutputStream)
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def write(self, inputStream: InputStream, dataOutputStream: AbDataOutputStream, buffer: list[int]) -> None:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
+method write*(this: FileUtil, inputStream: InputStream, dataOutputStream: AbDataOutputStream, buffer: JArray[int8]) {.base.} =
+        var dataOutputStream = dataOutputStream
         try:
-            dataOutputStream = StreamUtil.getInstance().get(inputStream, dataOutputStream, buffer)
+            dataOutputStream = AbDataOutputStream(JObject(StreamUtil.getInstance().get(inputStream, dataOutputStream, buffer)))
             dataOutputStream.flush()
         finally:
             StreamUtil.getInstance().close(dataOutputStream)
-    
 
-    # throws Exception
-    def copy(self, dataInputStream: AbFileInputStream, dataOutputStream: AbDataOutputStream) -> None:
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
+method copy*(this: FileUtil, dataInputStream: AbFileInputStream, dataOutputStream: AbDataOutputStream) {.base.} =
+        var dataOutputStream = dataOutputStream
         try:
-            dataOutputStream = StreamUtil.getInstance().get(dataInputStream, dataOutputStream, [0] * (16384))
+            dataOutputStream = AbDataOutputStream(JObject(StreamUtil.getInstance().get(dataInputStream, dataOutputStream, newJArray[int8](16384, default(int8)))))
             dataOutputStream.flush()
         finally:
             StreamUtil.getInstance().close(dataOutputStream)
             StreamUtil.getInstance().close(dataInputStream)
-    
 
-    # throws Exception
-    def fixPath(self, file: AbFile, path: AbPath, realPath: AbPath, cloud: str) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        beginIndex: int = file.getPath().indexOf(cloud) + len(cloud)
-        endIndex: int = file.getPath().indexOf(file.getName())
-        fixedPathString: str = str(realPath.toFileSystemString()) + file.getPath().substring(beginIndex, endIndex)
-        fixedPath: AbPath = AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
-        self.directory.create(fixedPath)
-        string: str = fixedPath.toFileSystemString()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-            self.logUtil.putF(string, self, "fixPath")
-        outPath: AbPath = AbPath(string, file.getName())
+method fixPath*(this: FileUtil, file: AbFile, path: AbPath, realPath: AbPath, cloud: string): AbPath {.base, discardable.} =
+        var beginIndex: int32 = file.getPath().indexOf(cloud) +% jLength(cloud)
+        var endIndex: int32 = file.getPath().indexOf(file.getName())
+        var fixedPathString: string = jstr(realPath.toFileSystemString()) & jstr(jSubstring(file.getPath(), beginIndex, endIndex))
+        var fixedPath: AbPath = newAbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
+        this.directory.create(fixedPath)
+        let string: string = fixedPath.toFileSystemString()
+        if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+            this.logUtil.putF(string, this, "fixPath")
+        var outPath: AbPath = newAbPath(string, file.getName())
         return outPath
-    
 
-    # throws Exception
-    def copyToCloud(self, file: AbFile, path: AbPath, realPath: AbPath, cloud: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.copyToCloud(file, path, realPath, cloud, False, False)
-    
+method copyToCloud*(this: FileUtil, file: AbFile, path: AbPath, realPath: AbPath, cloud: string) {.base.} =
+        this.copyToCloud(file, path, realPath, cloud, false, false)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def copyToCloud(self, file: AbFile, path: AbPath, realPath: AbPath, cloud: str, overwriteNewer: bool, overwriteAll: bool) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method copyToCloud*(this: FileUtil, file: AbFile, path: AbPath, realPath: AbPath, cloud: string, overwriteNewer: bool, overwriteAll: bool) {.base.} =
         try:
-            outPath: AbPath = self.fixPath(file, path, realPath, cloud)
-            outFile: AbFile = AbFile.createAbFileFromAbPath(outPath)
-            if not self.copyPrepare(file, outFile, overwriteNewer, overwriteAll):
+            var outPath: AbPath = this.fixPath(file, path, realPath, cloud)
+            var outFile: AbFile = AbFile.createAbFileFromAbPath(outPath)
+            if (not this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)):
                 return
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                    stringBuffer: StringMaker = StringMaker()
+                if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Out File: ")
                     stringBuffer.append(outFile.getPath())
                     stringBuffer.append(" In File: ")
                     stringBuffer.append(file.getPath())
                     stringBuffer.append(" to cloud.")
-                    self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyToCloud")
-            dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
-            fileInputStream: AbFileInputStream = AbFileLocalInputStream(file)
-            self.copy(fileInputStream, dataOutputStream)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
-                stringBuffer: StringMaker = StringMaker()
+                    this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyToCloud")
+            var dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
+            var fileInputStream: AbFileInputStream = newAbFileLocalInputStream(file)
+            this.copy(fileInputStream, dataOutputStream)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Error Copying File File: ")
-                stringBuffer.append(str(file))
+                stringBuffer.append(file.toString())
                 stringBuffer.append(" to cloud.")
-                self.logUtil.put(str(stringBuffer), FileUtil.getInstance(), "copyToCloud", e)
+                this.logUtil.put(stringBuffer.toString(), FileUtil.getInstance(), "copyToCloud", e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def copyToCloud(self, file: AbFile, outFile: AbFile) -> None:
-        self.copyToCloud(file, outFile, False, False)
-    
+method copyToCloud*(this: FileUtil, file: AbFile, outFile: AbFile) {.base.} =
+        this.copyToCloud(file, outFile, false, false)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def copyToCloud(self, file: AbFile, outFile: AbFile, overwriteNewer: bool, overwriteAll: bool) -> None:
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method copyToCloud*(this: FileUtil, file: AbFile, outFile: AbFile, overwriteNewer: bool, overwriteAll: bool) {.base.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if not self.copyPrepare(file, outFile, overwriteNewer, overwriteAll):
+            var stringBuffer: StringMaker = newStringMaker()
+            if (not this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)):
                 return
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Out File: ")
                     stringBuffer.append(outFile.getPath())
                     stringBuffer.append(" In File: ")
                     stringBuffer.append(file.getPath())
                     stringBuffer.append(" to cloud.")
-                    self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyToCloud")
-            dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
-            fileInputStream: AbFileInputStream = AbFileLocalInputStream(file)
-            self.copy(fileInputStream, dataOutputStream)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
-                stringBuffer: StringMaker = StringMaker()
+                    this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyToCloud")
+            var dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
+            var fileInputStream: AbFileInputStream = newAbFileLocalInputStream(file)
+            this.copy(fileInputStream, dataOutputStream)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Error Copying File File: ")
-                stringBuffer.append(str(file))
+                stringBuffer.append(file.toString())
                 stringBuffer.append(" to cloud.")
-                self.logUtil.put(str(stringBuffer), FileUtil.getInstance(), "copyToCloud", e)
+                this.logUtil.put(stringBuffer.toString(), FileUtil.getInstance(), "copyToCloud", e)
             raise e
-    
 
-    # throws Exception
-    def copyPrepare(self, fromFile: AbFile, toFile: AbFile, overwriteNewer: bool, overwriteAll: bool) -> bool:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
+method copyPrepare*(this: FileUtil, fromFile: AbFile, toFile: AbFile, overwriteNewer: bool, overwriteAll: bool): bool {.base, discardable.} =
         if toFile.exists():
-            stringBuffer: StringMaker = StringMaker()
+            var stringBuffer: StringMaker = newStringMaker()
             if overwriteAll:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Overwriting File: ")
                     stringBuffer.append(toFile.getPath())
-                    self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyFile")
+                    this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyFile")
                 toFile.delete()
                 toFile.createNewFile()
+                discard
             elif toFile.lastModified() < fromFile.lastModified() and overwriteNewer:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Newer by: ")
-                    stringBuffer.appendlong(int(fromFile.lastModified() - toFile.lastModified()))
+                    stringBuffer.appendlong(fromFile.lastModified() -% toFile.lastModified())
                     stringBuffer.append("ms ")
                     stringBuffer.append("Copying File: ")
                     stringBuffer.append(toFile.getPath())
-                    self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyFile")
+                    this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyFile")
                 toFile.delete()
                 toFile.createNewFile()
+                discard
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
+                if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("File Already Exists")
                     if overwriteNewer:
                         stringBuffer.append(" And Is Not Older")
+                        discard
                     else:
                         stringBuffer.append(" And Not A In Overwrite Mode")
                     stringBuffer.append(CommonLabels.getInstance().COLON_SEP)
                     stringBuffer.append(toFile.getPath())
-                    self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyFile")
-                return False
+                    this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyFile")
+                return false
         else:
             toFile.createNewFile()
-        return True
-    
+        return true
 
-    # throws Exception
-    def copyFile(self, fromFile: AbFile, toFile: AbFile) -> None:
-        self.copyFile(fromFile, toFile, False, False)
-    
+method copyFile*(this: FileUtil, fromFile: AbFile, toFile: AbFile) {.base.} =
+        this.copyFile(fromFile, toFile, false, false)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def copyFile(self, fromFile: AbFile, toFile: AbFile, overwriteNewer: bool, overwriteAll: bool) -> None:
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method copyFile*(this: FileUtil, fromFile: AbFile, toFile: AbFile, overwriteNewer: bool, overwriteAll: bool) {.base.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Copying ")
-                stringBuffer.appendlong(fromFile.length())
+                stringBuffer.appendlong(int64(fromFile.length()))
                 stringBuffer.append(" bytes from File: ")
                 stringBuffer.append(fromFile.getPath())
                 stringBuffer.append(" to: ")
                 stringBuffer.append(toFile.getPath())
-                self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyFile")
-            if not self.copyPrepare(fromFile, toFile, overwriteNewer, overwriteAll):
+                this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyFile")
+            if (not this.copyPrepare(fromFile, toFile, overwriteNewer, overwriteAll)):
                 return
-            dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile)
-            fileInputStream: AbFileInputStream = AbFileInputStream.createFromAbFile(fromFile)
-            self.copy(fileInputStream, dataOutputStream)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
-                stringBuffer: StringMaker = StringMaker()
+            var dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile)
+            var fileInputStream: AbFileInputStream = AbFileInputStream.createFromAbFile(fromFile)
+            this.copy(fileInputStream, dataOutputStream)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Error Copying File fromFile: ")
-                stringBuffer.append(str(fromFile))
+                stringBuffer.append(fromFile.toString())
                 stringBuffer.append(" to: ")
-                stringBuffer.append(str(toFile))
-                self.logUtil.put(str(stringBuffer), FileUtil.getInstance(), "copyFile", e)
+                stringBuffer.append(toFile.toString())
+                this.logUtil.put(stringBuffer.toString(), FileUtil.getInstance(), "copyFile", e)
             raise e
-    
 
-    @staticmethod
-    def getNewDirectory(fromFile: AbFile) -> str:
-        from org.allbinary.logic.io.file.FilePathData import FilePathData
-        from org.allbinary.logic.io.AbIOSystem import AbIOSystem
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        newDirectory: str = fromFile.getPath()
-        separatorChar: str = FilePathData.getInstance().PATH_START
+proc getNewDirectory*(t: typedesc[FileUtil], fromFile: AbFile): string {.discardable.} =
+        var newDirectory: string = fromFile.getPath()
+        var separatorChar: string = FilePathData.getInstance().PATH_START
         if AbIOSystem.getInstance().isType("com.vobject.appengine.java.io"):
             separatorChar = AbPathData.getInstance().SEPARATOR
-        lastIndex: int = newDirectory.rfind(separatorChar)
-        if lastIndex >= len(newDirectory):
-            newDirectory = newDirectory[0:len(newDirectory) - 1]
-            lastIndex = newDirectory.rfind(separatorChar)
-        return newDirectory[lastIndex:len(newDirectory)]
-    
+        var lastIndex: int32 = jLastIndexOf(newDirectory, separatorChar)
+        if lastIndex >= jLength(newDirectory):
+            newDirectory = jSubstring(newDirectory, 0, jLength(newDirectory) -% 1)
+            lastIndex = jLastIndexOf(newDirectory, separatorChar)
+        return jSubstring(newDirectory, lastIndex, jLength(newDirectory))
 
-    # throws Exception
-    def copyDirectoryPortion(self, fromDirectoryAbPath: AbPath, toDirectoryAbPath: AbPath, overwriteNewer: bool, overwriteAll: bool, current: int, total: int) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        file: AbFile = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
-        if not file.isDirectory():
-            raise Exception("Not a directory: " + str(file.getPath()))
-        fileList: BasicArrayList = self.directory.search(file, True)
-        size: int = fileList.size()
-        stringBuffer: StringMaker = StringMaker()
+method copyDirectoryPortion*(this: FileUtil, fromDirectoryAbPath: AbPath, toDirectoryAbPath: AbPath, overwriteNewer: bool, overwriteAll: bool, current: int32, total: int32) {.base.} =
+        let file: AbFile = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
+        if (not file.isDirectory()):
+            raise newJException("Exception", jstr("Not a directory: ") & jstr(file.getPath()))
+        let fileList: BasicArrayList = this.directory.search(file, true)
+        let size: int32 = fileList.size()
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("Searched: ")
         stringBuffer.append(file.getPath())
         stringBuffer.append(" Total: ")
         stringBuffer.appendint(size)
-        portion: int = int(size / total) + 1
-        start: int = portion * current
-        end: int = start + portion
-        if end > size:
-            end = size
+        let portion: int32 = size div total +% 1
+        let start: int32 = portion *% current
+        var `end`: int32 = start +% portion
+        if `end` > size:
+            `end` = size
         stringBuffer.append(" Section: ")
         stringBuffer.appendint(start)
         stringBuffer.append(" - ")
-        stringBuffer.appendint(end)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-            self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copySomeFilesToDirectory()")
-        nextFile: AbFile = None
-        for index in range(start, end):
-            nextFile = fileList.get(index)
-            if nextFile.isDirectory():
-                pass
-            else:
-                path: str = AbPath(nextFile.getPath(), StringUtil.getInstance().EMPTY_STRING).getPath()
-                beginIndex: int = fromDirectoryAbPath.getPath().length()
-                if path.indexOf(self.URLGLOBALS.getWebappPath()) < 0:
-                    beginIndex -= AbPath(self.URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath().length()
-                newPath: str = str(toDirectoryAbPath.toFileSystemString()) + path.substring(beginIndex)
-                toFile: AbFile = AbFile.createAbFileFromAbPath(AbPath(newPath, StringUtil.getInstance().EMPTY_STRING))
-                self.copyFile(nextFile, toFile, overwriteNewer, overwriteAll)
-    
+        stringBuffer.appendint(`end`)
+        if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+            this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copySomeFilesToDirectory()")
+        var nextFile: AbFile = nil
+        block:
+            var index: int32 = start
+            while index < `end`:
+                defer: index = index +% 1
+                nextFile = AbFile(JObject(fileList.get(index)))
+                if nextFile.isDirectory():
+                    discard
+                else:
+                    var path: string = newAbPath(nextFile.getPath(), StringUtil.getInstance().EMPTY_STRING).getPath()
+                    var beginIndex: int32 = fromDirectoryAbPath.getPath().length()
+                    if jIndexOf(path, URLGLOBALS.getWebappPath()) < 0:
+                        beginIndex = beginIndex -% newAbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath().length()
+                    var newPath: string = jstr(toDirectoryAbPath.toFileSystemString()) & jstr(jSubstring(path, beginIndex))
+                    var toFile: AbFile = AbFile.createAbFileFromAbPath(newAbPath(newPath, StringUtil.getInstance().EMPTY_STRING))
+                    this.copyFile(nextFile, toFile, overwriteNewer, overwriteAll)
 
-    # throws Exception
-    def copyDirectory(self, fromFile: AbFile, to: AbFile) -> None:
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method copyDirectory*(this: FileUtil, fromFile: AbFile, to: AbFile) {.base.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                let stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Copying Directory from: ")
                 stringBuffer.append(fromFile.getPath())
                 stringBuffer.append(" to: ")
                 stringBuffer.append(to.getPath())
-                self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyDirectory")
-            newDirectory: str = FileUtil.getNewDirectory(fromFile)
-            newDirectoryAbPath: AbPath = AbPath(str(to.getPath() + AbPathData.getInstance().SEPARATOR) + newDirectory, StringUtil.getInstance().EMPTY_STRING)
-            if not self.directory.create(newDirectoryAbPath):
-                raise Exception("Failed to create directory: " + str(newDirectoryAbPath))
-            fileArray: list[AbFile] = FileWrapperUtil.wrapFiles(fromFile.listFiles())
-            size: int = len(fileArray)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                stringBuffer: StringMaker = StringMaker()
+                this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyDirectory")
+            let newDirectory: string = FileUtil.getNewDirectory(fromFile)
+            let newDirectoryAbPath: AbPath = newAbPath(jstr(jstr(to.getPath()) & jstr(AbPathData.getInstance().SEPARATOR)) & jstr(newDirectory), StringUtil.getInstance().EMPTY_STRING)
+            if (not this.directory.create(newDirectoryAbPath)):
+                raise newJException("Exception", jstr("Failed to create directory: ") & jstr(newDirectoryAbPath))
+            let fileArray: JArray[AbFile] = FileWrapperUtil.wrapFiles(fromFile.listFiles())
+            let size: int32 = fileArray.length
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                let stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Copying ")
                 stringBuffer.appendint(size)
                 stringBuffer.append(" files from: ")
                 stringBuffer.append(fromFile.getPath())
                 stringBuffer.append(" to: ")
                 stringBuffer.append(to.getPath())
-                self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyDirectory")
-            file: AbFile = None
-            for index in range(0, size):
-                file = fileArray[index]
-                if file.isFile():
-                    self.copyFile(file, AbFile.createAbFilePathAndName(str(newDirectoryAbPath), file.getName()))
-                elif file.isDirectory():
-                    self.copyDirectory(file, AbFile.createAbFileFromAbPath(newDirectoryAbPath))
-                else:
-                    raise Exception("File Copy Error")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
-                stringBuffer: StringMaker = StringMaker()
+                this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), "copyDirectory")
+            var file: AbFile = nil
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    file = fileArray[index]
+                    if file.isFile():
+                        this.copyFile(file, AbFile.createAbFilePathAndName(newDirectoryAbPath.toString(), file.getName()))
+                        discard
+                    elif file.isDirectory():
+                        this.copyDirectory(file, AbFile.createAbFileFromAbPath(newDirectoryAbPath))
+                        discard
+                    else:
+                        raise newJException("Exception", "File Copy Error")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR):
+                let stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Error Copying Directory fromFile: ")
-                stringBuffer.append(str(fromFile))
+                stringBuffer.append(fromFile.toString())
                 stringBuffer.append(" to: ")
-                stringBuffer.append(str(to))
-                self.logUtil.put(str(stringBuffer), FileUtil.getInstance(), "copyDirectory", e)
+                stringBuffer.append(to.toString())
+                this.logUtil.put(stringBuffer.toString(), FileUtil.getInstance(), "copyDirectory", e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def copy(self, fromAbPath: AbPath, to: AbPath) -> bool:
-        with self._lock:
-            return self._copy_unlocked(fromAbPath, to)
-
-    def _copy_unlocked(self, fromAbPath: AbPath, to: AbPath) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        COPY: str = "copy"
+method copy*(this: FileUtil, fromAbPath: AbPath, to: AbPath): bool {.base, discardable.} =
+        let COPY: string = "copy"
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                let stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Copying AbPaths from: ")
-                stringBuffer.append(str(fromAbPath))
+                stringBuffer.append(fromAbPath.toString())
                 stringBuffer.append(" to: ")
-                stringBuffer.append(str(to))
-                self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), COPY)
-            if fromAbPath is None:
-                raise Exception("Cannot Copy From A Null Location")
-            if to is None:
-                raise Exception("Cannot Copy To A Null Location")
-            fromLocationFile: AbFile = AbFile.createAbFileFromAbPath(fromAbPath)
-            toLocationFile: AbFile = AbFile.createAbFileFromAbPath(to)
+                stringBuffer.append(to.toString())
+                this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), COPY)
+            if (jIsNil(fromAbPath)):
+                raise newJException("Exception", "Cannot Copy From A Null Location")
+            if (jIsNil(to)):
+                raise newJException("Exception", "Cannot Copy To A Null Location")
+            let fromLocationFile: AbFile = AbFile.createAbFileFromAbPath(fromAbPath)
+            let toLocationFile: AbFile = AbFile.createAbFileFromAbPath(to)
             if fromLocationFile.isFile():
                 if toLocationFile.isDirectory():
-                    file: AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
-                    self.copyFile(fromLocationFile, file)
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        stringBuffer: StringMaker = StringMaker()
+                    var file: AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
+                    this.copyFile(fromLocationFile, file)
+                    if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                        var stringBuffer: StringMaker = newStringMaker()
                         stringBuffer.append("Copied file=")
                         stringBuffer.append(fromLocationFile.getName())
                         stringBuffer.append(" from: ")
                         stringBuffer.append(fromLocationFile.getPath())
                         stringBuffer.append(" to: ")
                         stringBuffer.append(toLocationFile.getPath())
-                        self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), COPY)
+                        this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), COPY)
                 else:
-                    self.copyFile(fromLocationFile, toLocationFile)
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        stringBuffer: StringMaker = StringMaker()
+                    this.copyFile(fromLocationFile, toLocationFile)
+                    if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                        var stringBuffer: StringMaker = newStringMaker()
                         stringBuffer.append("Copied file with new name ")
                         stringBuffer.append(" from: ")
                         stringBuffer.append(fromLocationFile.getPath())
                         stringBuffer.append(" to: ")
                         stringBuffer.append(toLocationFile.getPath())
-                        self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), COPY)
+                        this.logUtil.putF(stringBuffer.toString(), FileUtil.getInstance(), COPY)
             elif fromLocationFile.isDirectory() and toLocationFile.isDirectory():
-                if fromAbPath.toFileSystemString().charAt(fromAbPath.toFileSystemString().length() - 1) == os.sep:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
-                    fileArray: list[AbFile] = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
-                    for index in range(0, len(fileArray)):
-                        file: AbFile = fileArray[index]
-                        if file.isFile():
-                            aFile: AbFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
-                            self.copyFile(file, aFile)
-                        elif file.isDirectory():
-                            self.copyDirectory(file, toLocationFile)
-                        else:
-                            raise Exception("File Copy Error")
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copied subdirectories", FileUtil.getInstance(), COPY)
+                if fromAbPath.toFileSystemString().charAt(fromAbPath.toFileSystemString().length() -% 1) == JFile.separatorChar:
+                    if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                        this.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
+                    var fileArray: JArray[AbFile] = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
+                    block:
+                        var index: int32 = 0
+                        while index < fileArray.length:
+                            defer: index = index +% 1
+                            var file: AbFile = fileArray[index]
+                            if file.isFile():
+                                var aFile: AbFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
+                                this.copyFile(file, aFile)
+                                discard
+                            elif file.isDirectory():
+                                this.copyDirectory(file, toLocationFile)
+                                discard
+                            else:
+                                raise newJException("Exception", "File Copy Error")
+                    if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                        this.logUtil.putF("Copied subdirectories", FileUtil.getInstance(), COPY)
                 else:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copyinhg directory", FileUtil.getInstance(), COPY)
-                    self.copyDirectory(fromLocationFile, toLocationFile)
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
-                        self.logUtil.putF("Copied directory", FileUtil.getInstance(), COPY)
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILEERROR):
-                stringBuffer: StringMaker = StringMaker()
+                    if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                        this.logUtil.putF("Copyinhg directory", FileUtil.getInstance(), COPY)
+                    this.copyDirectory(fromLocationFile, toLocationFile)
+                    if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE):
+                        this.logUtil.putF("Copied directory", FileUtil.getInstance(), COPY)
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR):
+                let stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Error Copying fromAbPath: ")
-                stringBuffer.append(str(fromAbPath))
+                stringBuffer.append(fromAbPath.toString())
                 stringBuffer.append(" to: ")
-                stringBuffer.append(str(to))
-                self.logUtil.put(str(stringBuffer), FileUtil.getInstance(), COPY, e)
+                stringBuffer.append(to.toString())
+                this.logUtil.put(stringBuffer.toString(), FileUtil.getInstance(), COPY, e)
             raise e
-    
 
-    def shouldSkip(self, file: AbFile, skipFiles: list[str]) -> bool:
-        size: int = len(skipFiles)
-        skipFile: str = None
-        for index in range(0, size):
-            skipFile = skipFiles[index]
-            if file.getPath().compareTo(skipFile) == 0:
-                return True
-        return False
-    
+method shouldSkip*(this: FileUtil, file: AbFile, skipFiles: JArray[string]): bool {.base, discardable.} =
+        let size: int32 = skipFiles.length
+        var skipFile: string = ""
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                skipFile = skipFiles[index]
+                if file.getPath().compareTo(skipFile) == 0:
+                    return true
+        return false
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def write(self, filePath: str, string: str) -> None:
-        from java.io.OutputStream import OutputStream
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        dataOutputStream: AbDataOutputStream = None
+method write*(this: FileUtil, filePath: string, string: string) {.base.} =
+        var dataOutputStream: AbDataOutputStream = nil
         try:
-            PreLogUtil.put(str(StringMaker().append(self.WRITE_LABEL).append(filePath).append(self.DATA_LABEL).append(string)), self, self.WRITE_METHOD)
-            fileInputStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
-            fileOutputStream: OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath)
-            dataOutputStream = AbDataOutputStream(fileOutputStream)
-            dataOutputStream.write(list(string.encode()), 0, len(string))
+            PreLogUtil.put(newStringMaker().append(this.WRITE_LABEL).append(filePath).append(this.DATA_LABEL).append(string).toString(), this, this.WRITE_METHOD)
+            let fileInputStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
+            let fileOutputStream: OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath)
+            dataOutputStream = newAbDataOutputStream(fileOutputStream)
+            dataOutputStream.write(jGetBytes(string), 0, jLength(string))
             dataOutputStream.flush()
         finally:
             StreamUtil.getInstance().close(dataOutputStream)
-    
 
-    def loadFileAsList(self, file: AbFile, max: int, byteArray1: list[int]) -> BasicArrayList:
-        from org.allbinary.logic.io.file.FileUtil2 import FileUtil2
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method loadFileAsList*(this: FileUtil, file: AbFile, max: int32, byteArray1: JArray[int8]): BasicArrayList {.base, discardable.} =
         return FileUtil2.getInstance().loadFileAsList(file, max, byteArray1)
-# from java.io.InputStream import InputStream
-# from java.io.OutputStream import OutputStream
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-# from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-# from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-# from org.allbinary.logic.io.AbIOSystem import AbIOSystem
-# from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-# from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileUtil() {.used.} =
+        discard FileUtil.getInstance()
+        discard FileUtil.getNewDirectory(default(AbFile))
+        discard FileUtil.instance
 
-def _FileUtil_instance() -> object:
-    return FileUtil()
-
-lazy_static(FileUtil, "instance", _FileUtil_instance)
 

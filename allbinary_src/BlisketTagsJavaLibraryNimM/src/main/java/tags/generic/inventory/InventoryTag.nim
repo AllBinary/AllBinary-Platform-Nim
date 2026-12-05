@@ -1,117 +1,147 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/StoreValidationTransformTag as StoreValidationTransformTagModule
+export StoreValidationTransformTagModule
 
-from tags.StoreValidationTransformTag import StoreValidationTransformTag
+type
+    InventoryTag* = ref object of StoreValidationTransformTag
+        logUtilOfInventoryTag*: LogUtil
+
+proc newInventoryTag*(): InventoryTag
+proc initInventoryTag*(this: InventoryTag)
+method search*(this: InventoryTag)
+method viewSummary*(this: InventoryTag)
+method doStartTag*(this: InventoryTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import taghelpers/InventoryHelperFactory as InventoryHelperFactoryModule
+export InventoryHelperFactoryModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InventoryTag(StoreValidationTransformTag):
+# Java field initializers run after the base initializer
+proc initFieldsInventoryTag(this: InventoryTag) =
+    this.logUtilOfInventoryTag = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initInventoryTag*(this: InventoryTag) =
+        initStoreValidationTransformTag(this)
+        this.initFieldsInventoryTag()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newInventoryTag*(): InventoryTag =
+    result = InventoryTag()
+    initInventoryTag(result)
 
-    # throws LicensingException
-    def search(self) -> None:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from taghelpers.InventoryHelperFactory import InventoryHelperFactory
+method search*(this: InventoryTag) =
         try:
-            anyType: object = InventoryHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("search", None)
-            result: str = method.invoke(anyType, None)
-            self.pageContext.getOut().print_(result)
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to search Inventory by keyword"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "search()", e)
-            try:
-                self.pageContext.getOut().print_(error + "<br>")
-                self.pageContext.getOut().print_("Exception: " + str(e) + "<br>")
-            except Exception as e2:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LICENSINGERROR):
-                    self.logUtil.put("Exception in Exception Handling", self, "search()", e)
-    
+            var anyType: JObject = newInventoryHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("search", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            this.pageContext.getOut().print(jresult)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to search Inventory by keyword"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfInventoryTag.put(this.commonStrings.EXCEPTION, this, "search()", e)
+                try:
+                    this.pageContext.getOut().print(jstr(error) & jstr("<br>"))
+                    this.pageContext.getOut().print(jstr(jstr("Exception: ") & jstr(e)) & jstr("<br>"))
+                except CatchableError as jcaught:
+                    let e2 = jToException(jcaught)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR):
+                        this.logUtilOfInventoryTag.put("Exception in Exception Handling", this, "search()", e)
 
-    # throws LicensingException
-    def viewSummary(self) -> None:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from taghelpers.InventoryHelperFactory import InventoryHelperFactory
+method viewSummary*(this: InventoryTag) =
         try:
-            anyType: object = InventoryHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod("viewSummary", None)
-            result: str = method.invoke(anyType, None)
-            self.pageContext.getOut().print_(result)
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to View Summary"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "viewSummary()", e)
-            try:
-                self.pageContext.getOut().print_(error + "<br>")
-                self.pageContext.getOut().print_("Exception: " + str(e) + "<br>")
-            except Exception as e2:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LICENSINGERROR):
-                    self.logUtil.put("Exception in Exception Handling", self, "viewSummary())", e)
-    
+            var anyType: JObject = newInventoryHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod("viewSummary", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            this.pageContext.getOut().print(jresult)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to View Summary"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfInventoryTag.put(this.commonStrings.EXCEPTION, this, "viewSummary()", e)
+                try:
+                    this.pageContext.getOut().print(jstr(error) & jstr("<br>"))
+                    this.pageContext.getOut().print(jstr(jstr("Exception: ") & jstr(e)) & jstr("<br>"))
+                except CatchableError as jcaught:
+                    let e2 = jToException(jcaught)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR):
+                        this.logUtilOfInventoryTag.put("Exception in Exception Handling", this, "viewSummary())", e)
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: InventoryTag): int32 {.discardable.} =
         try:
-            if self.getCommand() is not None:
-                if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.SEARCH) == 0:
-                    self.setName("Basic Search Inventory View")
-                    self.setObjectFile("views.generic.inventory.AutoSearchValidationInventoryView")
-                    self.search()
-                    return self.EVAL_BODY_INCLUDE
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEWSUMMARY) == 0:
-                    self.setName("Basic Inventory View")
-                    self.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
-                    self.viewSummary()
-                    return self.EVAL_BODY_INCLUDE
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0:
-                    self.setName("Basic Inventory View")
-                    self.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
-                    return super().doStartTag()
+            if (not jIsNil(this.getCommand())):
+                if this.getCommand().compareTo(GLOBALS2.SEARCH) == 0:
+                    this.setName("Basic Search Inventory View")
+                    this.setObjectFile("views.generic.inventory.AutoSearchValidationInventoryView")
+                    this.search()
+                    return StoreValidationTransformTag.EVAL_BODY_INCLUDE
+                elif this.getCommand().compareTo(GLOBALS2.VIEWSUMMARY) == 0:
+                    this.setName("Basic Inventory View")
+                    this.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
+                    this.viewSummary()
+                    return StoreValidationTransformTag.EVAL_BODY_INCLUDE
+                elif this.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                    this.setName("Basic Inventory View")
+                    this.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
+                    return procCall StoreValidationTransformTag(this).doStartTag()
                 else:
-                    raise Exception("No Such View Command: " + str(self.getCommand()))
-            raise Exception("Command Null")
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from taghelpers.InventoryHelperFactory import InventoryHelperFactory
+                    raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
+            raise newJException("Exception", "Command Null")
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return StoreValidationTransformTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return StoreValidationTransformTag.SKIP_BODY
 
+when declared(newInventoryTagHook0):
+    newInventoryTagHook0 = proc (): StoreValidationTransformTag = newInventoryTag()
 

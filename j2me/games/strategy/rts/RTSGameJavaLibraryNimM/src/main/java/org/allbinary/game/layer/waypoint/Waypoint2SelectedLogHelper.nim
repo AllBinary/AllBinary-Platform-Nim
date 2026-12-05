@@ -289,6 +289,12 @@ method addWaypointFromUser*(this: Waypoint2SelectedLogHelper, associatedAdvanced
 method targetMovedSoRetarget*(this: Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) =
         this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" - target moved so retargeting").toString(), this, "turnTo")
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypoint2SelectedLogHelper() {.used.} =
+        discard Waypoint2SelectedLogHelper.getInstance()
+        discard Waypoint2SelectedLogHelper.instanceC
+
+
 when declared(newWaypoint2SelectedLogHelperHook0):
     newWaypoint2SelectedLogHelperHook0 = proc (): Waypoint2LogHelper = newWaypoint2SelectedLogHelper()
 

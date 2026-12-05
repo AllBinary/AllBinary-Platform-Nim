@@ -1,112 +1,131 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory as BasicGeographicMapCellPositionFactoryModule
+export BasicGeographicMapCellPositionFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
+export BasicArrayListUtilModule
+import org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface as PathGeneratorInterfaceModule
+export PathGeneratorInterfaceModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo as PathFindingInfoModule
+export PathFindingInfoModule
 
-from org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface import PathGeneratorInterface
+type
+    StaticPathGenerator* = ref object of PathGeneratorInterface
+        logUtil*: LogUtil
+        basicArrayListUtil*: BasicArrayListUtil
+
+proc newStaticPathGenerator*(): StaticPathGenerator
+proc initStaticPathGenerator*(this: StaticPathGenerator)
+method init*(this: StaticPathGenerator, geographicMapInterface: JObject, totalPaths: int32) {.base.}
+method getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList*(this: StaticPathGenerator, geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory, pathList: BasicArrayList): BasicArrayList {.base, discardable.}
+method createList*(this: StaticPathGenerator, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/graphics/CellPosition as CellPositionModule
+export CellPositionModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/PathData as PathDataModule
+export PathDataModule
+import org/allbinary/media/graphics/geography/pathfinding/PathCacheFactory as PathCacheFactoryModule
+export PathCacheFactoryModule
 
 
-class StaticPathGenerator(PathGeneratorInterface):
+# Java field initializers run after the base initializer
+proc initFieldsStaticPathGenerator(this: StaticPathGenerator) =
+    this.logUtil = LogUtil.getInstance()
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
-    
+proc initStaticPathGenerator*(this: StaticPathGenerator) =
+        this.initFieldsStaticPathGenerator()
+        PreLogUtil.put("Using Static Path Finding", this, CommonStrings.getInstance().CONSTRUCTOR)
 
-    def __init__(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        self._init_fields()
-        PreLogUtil.put("Using Static Path Finding", self, CommonStrings.getInstance().CONSTRUCTOR)
-    
+proc newStaticPathGenerator*(): StaticPathGenerator =
+    result = StaticPathGenerator()
+    initStaticPathGenerator(result)
 
-    # throws Exception
-    def init(self, geographicMapInterface: object, totalPaths: int) -> None:
-        pass
-    
+method init*(this: StaticPathGenerator, geographicMapInterface: JObject, totalPaths: int32) {.base.} =
+        discard
 
-    # throws Exception
-    def getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(self, geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory, pathList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        list_: BasicArrayList = BasicArrayListD()
-        size: int = pathList.size()
-        basicGeographicMapCellPosition: CellPosition = None
-        geographicMapCellPosition: GeographicMapCellPosition = None
-        for index in range(0, size):
-            basicGeographicMapCellPosition = pathList.get(index)
-            geographicMapCellPosition = geographicMapCellPositionFactory.getAt(basicGeographicMapCellPosition.getColumn(), basicGeographicMapCellPosition.getRow())
-            list_.add(geographicMapCellPosition)
-        return list_
-    
+method getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList*(this: StaticPathGenerator, geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory, pathList: BasicArrayList): BasicArrayList {.base, discardable.} =
+        let list: BasicArrayList = newBasicArrayListD()
+        let size: int32 = pathList.size()
+        var basicGeographicMapCellPosition: CellPosition = nil
+        var geographicMapCellPosition: GeographicMapCellPosition = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                basicGeographicMapCellPosition = CellPosition(JObject(pathList.get(index)))
+                geographicMapCellPosition = geographicMapCellPositionFactory.getAt(basicGeographicMapCellPosition.getColumn(), basicGeographicMapCellPosition.getRow())
+                list.add(geographicMapCellPosition)
+        return list
 
-    # throws Exception
-    def createList(self, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory import PathCacheFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.PathData import PathData
-        commonStrings: CommonStrings = CommonStrings.getInstance()
+method createList*(this: StaticPathGenerator, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.discardable.} =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
         try:
-            pathCacheFactory: PathCacheFactory = PathCacheFactory.getInstance()
-            mapIdInteger: int = geographicMapInterface.getAllBinaryTiledLayer().getDataId()
-            list_: BasicArrayList = pathCacheFactory.getOrCreate(mapIdInteger)
-            if list_ == self.basicArrayListUtil.getImmutableInstance():
-                list_ = BasicArrayListD()
-                smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-                geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-                id: int = PathData.getInstance().OFFSET + int(mapIdInteger)
-                basicList: BasicArrayList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id))
-                size: int = basicList.size()
-                pathList: BasicArrayList = None
-                for index in range(0, size):
-                    pathList = self.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, basicList.get(index))
-                    list_.add(pathList)
-                pathCacheFactory.add(mapIdInteger, list_)
+            let pathCacheFactory: PathCacheFactory = PathCacheFactory.getInstance()
+            let mapIdInteger: int32 = jUnboxInteger(geographicMapInterface.getAllBinaryTiledLayer().getDataId())
+            var list: BasicArrayList = pathCacheFactory.getOrCreate(mapIdInteger)
+            if (jSame(list, this.basicArrayListUtil.getImmutableInstance())):
+                list = newBasicArrayListD()
+                let smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+                let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+                let id: int32 = PathData.getInstance().OFFSET +% mapIdInteger.intValue()
+                let basicList: BasicArrayList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id))
+                let size: int32 = basicList.size()
+                var pathList: BasicArrayList = nil
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        pathList = this.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, BasicArrayList(JObject(basicList.get(index))))
+                        list.add(pathList)
+                pathCacheFactory.add(mapIdInteger, list)
                 pathCacheFactory.remove(smallIntegerSingletonFactory.getAt(id))
-            self.logUtil.putF(str(StringMaker().append("Using Cached Path(s): ").append(StringUtil.getInstance().toString(list_))), self, commonStrings.GET_INSTANCE)
-            return list_
-        except Exception as e:
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return BasicArrayListD()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.PathData import PathData
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-
+            this.logUtil.putF(newStringMaker().append("Using Cached Path(s): ").append(StringUtil.getInstance().toString(list)).toString(), this, commonStrings.GET_INSTANCE)
+            return list
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return newBasicArrayListD()
 

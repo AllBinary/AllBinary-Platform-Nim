@@ -33,6 +33,7 @@ method getOwnerLayerInterface*(this: CollisionHelper): AllBinaryLayer {.base, di
 method setOwnerLayerInterface*(this: CollisionHelper, sourceLayerInterface: AllBinaryLayer) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCollisionHelper(this: CollisionHelper) =
     

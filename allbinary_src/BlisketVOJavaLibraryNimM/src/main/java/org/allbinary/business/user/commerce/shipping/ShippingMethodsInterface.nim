@@ -1,43 +1,40 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.shipping
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/shipping/modules/ShippingInterface as ShippingInterfaceModule
+export ShippingInterfaceModule
+
+type
+    ShippingMethodsInterface* = ref object of JObject
+
+proc newShippingMethodsInterface*(): ShippingMethodsInterface = ShippingMethodsInterface()
 
 
 
-# Java interface
-class ShippingMethodsInterface:
-    
+method get*(this: ShippingMethodsInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    def get(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getShippingInterface*(this: ShippingMethodsInterface, name: string): ShippingInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingInterface")
 
-    # throws Exception
-    def getShippingInterface(self, name: str) -> ShippingInterface:
-        from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def getDefault(self) -> ShippingInterface:
-        from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
-
+method getDefault*(this: ShippingMethodsInterface): ShippingInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDefault")
 

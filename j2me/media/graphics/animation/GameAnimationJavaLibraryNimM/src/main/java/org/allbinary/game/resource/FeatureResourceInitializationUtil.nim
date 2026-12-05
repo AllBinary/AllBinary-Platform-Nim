@@ -27,6 +27,7 @@ type
 proc newFeatureResourceInitializationUtil*(): FeatureResourceInitializationUtil
 proc getInstance*(t: typedesc[FeatureResourceInitializationUtil]): FeatureResourceInitializationUtil {.discardable.}
 method init*(this: FeatureResourceInitializationUtil, level: int32) {.base.}
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[FeatureResourceInitializationUtil]): FeatureResourceI
         FeatureResourceInitializationUtil_instanceSet = true
         FeatureResourceInitializationUtil_instanceValue = newFeatureResourceInitializationUtil()
     FeatureResourceInitializationUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFeatureResourceInitializationUtil(this: FeatureResourceInitializationUtil) =
@@ -65,4 +67,10 @@ method init*(this: FeatureResourceInitializationUtil, level: int32) {.base.} =
         var featuredResourceFactory: FeaturedResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
         featuredResourceFactory.init(level)
         FeaturedResourceRelativeRelationshipFactory.getInstance().init(level)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFeatureResourceInitializationUtil() {.used.} =
+        discard FeatureResourceInitializationUtil.getInstance()
+        discard FeatureResourceInitializationUtil.instance
+
 

@@ -94,6 +94,11 @@ method toString*(this: PathFindingNodeCost): string {.discardable.} =
             pathFindingNode = PathFindingNode(JObject(pathFindingNode.parent))
         return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathFindingNodeCost() {.used.} =
+        discard PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY
+
+
 when declared(newPathFindingNodeCostHook3):
     newPathFindingNodeCostHook3 = proc (parent: JObject, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo): PathFindingNode = newPathFindingNodeCost(parent, geographicMapCellPosition, pathFindingNodeCostInfo)
 

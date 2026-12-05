@@ -39,6 +39,7 @@ proc newImageArrayAnimationFactory*(imageArray: JArray[Image], dx: int32, dy: in
 proc initImageArrayAnimationFactory*(this: ImageArrayAnimationFactory, imageArray: JArray[Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: ImageArrayAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: ImageArrayAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/image/ImageArrayAnimation as ImageArrayAnimationModule

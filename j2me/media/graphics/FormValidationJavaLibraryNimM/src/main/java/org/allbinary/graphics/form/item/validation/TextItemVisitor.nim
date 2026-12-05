@@ -26,12 +26,14 @@ type
 proc newTextItemVisitor*(): TextItemVisitor
 proc initTextItemVisitor*(this: TextItemVisitor)
 method visit*(this: TextItemVisitor, anyType: JObject): JObject {.discardable.}
+
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
 export BooleanFactoryModule
 
 
 proc initTextItemVisitor*(this: TextItemVisitor) =
         initVisitor(this)
+        discard
         discard
 
 proc newTextItemVisitor*(): TextItemVisitor =

@@ -1,95 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyValues as CssPropertyValuesModule
+export CssPropertyValuesModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    CssProperty* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        propertyName*: string
+        cssPropertyValues*: CssPropertyValues
+
+proc newCssProperty*(name: string): CssProperty
+proc newCssProperty*(node: Node): CssProperty
+proc initCssProperty*(this: CssProperty, name: string)
+proc initCssProperty*(this: CssProperty, node: Node)
+method getName*(this: CssProperty): string {.base, discardable.}
+method toHashMap*(this: CssProperty): HashMap {.base, discardable.}
+method toXmlNode*(this: CssProperty, document: Document): Node {.discardable.}
+
+import org/allbinary/data/tree/dom/DomData as DomDataModule
+export DomDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyData as CssPropertyDataModule
+export CssPropertyDataModule
 
 
-class CssProperty(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.propertyName: str = None
-        self.cssPropertyValues: CssPropertyValues = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCssProperty(this: CssProperty) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def _constructor1(self, name: str) -> None:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues import CssPropertyValues
-        self._init_fields()
-        self.propertyName = name
-        self.cssPropertyValues = CssPropertyValues()
     
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues import CssPropertyValues
-        from org.allbinary.data.tree.dom.DomData import DomData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        propertyNode: Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())
-        self.propertyName = DomNodeHelper.getTextNodeValue(propertyNode)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().STYLE):
-            self.logUtil.putF("Name: " + self.getName(), self, "CssProperty()")
-        propertyValuesNode: Node = DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node.getChildNodes())
-        self.cssPropertyValues = CssPropertyValues(propertyValuesNode)
-    
+proc initCssProperty*(this: CssProperty, name: string) =
+        this.initFieldsCssProperty()
+        this.propertyName = name
+        this.cssPropertyValues = newCssPropertyValues()
 
-    def getName(self) -> str:
-        return self.propertyName
-    
+proc newCssProperty*(name: string): CssProperty =
+    result = CssProperty()
+    initCssProperty(result, name)
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(CssPropertyData.getInstance().NAME, self.propertyName)
+proc initCssProperty*(this: CssProperty, node: Node) =
+        this.initFieldsCssProperty()
+        var propertyNode: Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())
+        this.propertyName = DomNodeHelper.getTextNodeValue(propertyNode)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE):
+            this.logUtil.putF(jstr("Name: ") & jstr(this.getName()), this, "CssProperty()")
+        var propertyValuesNode: Node = DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node.getChildNodes())
+        this.cssPropertyValues = newCssPropertyValues(propertyValuesNode)
+
+proc newCssProperty*(node: Node): CssProperty =
+    result = CssProperty()
+    initCssProperty(result, node)
+
+method getName*(this: CssProperty): string {.base, discardable.} =
+        return this.propertyName
+
+method toHashMap*(this: CssProperty): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(CssPropertyData.getInstance().NAME, this.propertyName)
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = self.toHashMap()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("CssView HashMap: " + str(hashMap), self, "toXmlNode()")
-        node: Node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, self.propertyName)
-        node.appendChild(self.cssPropertyValues.toXmlNode(document))
+method toXmlNode*(this: CssProperty, document: Document): Node {.discardable.} =
+        var hashMap: HashMap = this.toHashMap()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("CssView HashMap: ") & jstr(hashMap.toString()), this, "toXmlNode()")
+        var node: Node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, this.propertyName)
+        node.appendChild(this.cssPropertyValues.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomData import DomData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

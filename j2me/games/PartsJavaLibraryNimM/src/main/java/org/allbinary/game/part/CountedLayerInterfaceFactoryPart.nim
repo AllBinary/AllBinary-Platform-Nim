@@ -64,6 +64,7 @@ method setXOffset*(this: CountedLayerInterfaceFactoryPart, totalStringWidth: int
 method getTotalString*(this: CountedLayerInterfaceFactoryPart): JArray[uint16] {.base, discardable.}
 method getCountedPickedUpLayerInterfaceFactory*(this: CountedLayerInterfaceFactoryPart): CountedPickedUpLayerInterfaceFactory {.base, discardable.}
 method setCountedPickedUpLayerInterfaceFactory*(this: CountedLayerInterfaceFactoryPart, countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
@@ -80,6 +81,7 @@ proc NULL_COUNTED_LAYER_INTERFACE_FACTORY*(t: typedesc[CountedLayerInterfaceFact
         CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYSet = true
         CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYValue = newCountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY)
     CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCountedLayerInterfaceFactoryPart(this: CountedLayerInterfaceFactoryPart) =
@@ -152,4 +154,9 @@ method getCountedPickedUpLayerInterfaceFactory*(this: CountedLayerInterfaceFacto
 
 method setCountedPickedUpLayerInterfaceFactory*(this: CountedLayerInterfaceFactoryPart, countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory) {.base.} =
         this.countedPickedUpLayerInterfaceFactory = countedPickedUpLayerInterfaceFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckCountedLayerInterfaceFactoryPart() {.used.} =
+        discard CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY
+
 

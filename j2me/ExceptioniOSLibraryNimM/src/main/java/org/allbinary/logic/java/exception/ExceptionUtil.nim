@@ -1,54 +1,74 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.exception
 
-from __future__ import annotations
-
-import traceback
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
 
 #ActualPlatform
-class ExceptionUtil:
-    instance: ExceptionUtil = None
+type
+    ExceptionUtil* = ref object of JObject
+        PRETEND_EXCEPTION*: JException
+        NONE*: string
 
-    def _init_fields(self) -> None:
-        self.PRETEND_EXCEPTION: Exception = Exception("Not Really An Exception")
-        self.NONE: str = "No Stack Trace"
-    
+proc newExceptionUtil*(): ExceptionUtil
+proc initExceptionUtil*(this: ExceptionUtil)
+proc getInstance*(t: typedesc[ExceptionUtil]): ExceptionUtil {.discardable.}
+method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discardable.}
 
-    @staticmethod
-    def getInstance() -> ExceptionUtil:
+
+var ExceptionUtil_instanceValue: ExceptionUtil
+var ExceptionUtil_instanceSet = false
+proc instance*(t: typedesc[ExceptionUtil]): ExceptionUtil =
+    if not ExceptionUtil_instanceSet:
+        ExceptionUtil_instanceSet = true
+        ExceptionUtil_instanceValue = newExceptionUtil()
+    ExceptionUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsExceptionUtil(this: ExceptionUtil) =
+    this.PRETEND_EXCEPTION = newJException("Exception", "Not Really An Exception")
+    this.NONE = "No Stack Trace"
+    discard
+
+proc getInstance*(t: typedesc[ExceptionUtil]): ExceptionUtil {.discardable.} =
         return ExceptionUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initExceptionUtil*(this: ExceptionUtil) =
+        this.initFieldsExceptionUtil()
+        discard
 
-    def getStackTrace(self, e: BaseException) -> str:
-        bs: ByteArrayOutputStream = ByteArrayOutputStream()
-        traceback.print_exception(e)
-        output: str = str(bs)
-        if output is not None:
-            return str(output)
-        return self.NONE
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+proc newExceptionUtil*(): ExceptionUtil =
+    result = ExceptionUtil()
+    initExceptionUtil(result)
 
+method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discardable.} =
+        let bs: ByteArrayOutputStream = newByteArrayOutputStream()
+        e.printStackTrace()
+        let output: string = bs.toString()
+        if (not jIsNil(output)):
+            return jNewString(output)
+        return this.NONE
 
-def _ExceptionUtil_instance() -> object:
-    return ExceptionUtil()
+when defined(jStaticCheck):
+    proc jStaticCheckExceptionUtil() {.used.} =
+        discard ExceptionUtil.getInstance()
+        discard ExceptionUtil.instance
 
-lazy_static(ExceptionUtil, "instance", _ExceptionUtil_instance)
 

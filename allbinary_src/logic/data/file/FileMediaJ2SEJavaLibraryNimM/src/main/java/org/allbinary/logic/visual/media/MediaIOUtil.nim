@@ -1,31 +1,46 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.media
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MediaIOUtil* = ref object of JObject
+
+proc newMediaIOUtil*(): MediaIOUtil
+proc getInstance*(t: typedesc[MediaIOUtil]): MediaIOUtil {.discardable.}
+method getReaderFormatNames*(this: MediaIOUtil): JArray[string] {.base, discardable.}
+method getWriterFormatNames*(this: MediaIOUtil): JArray[string] {.base, discardable.}
 
 
-class MediaIOUtil:
-    instance: MediaIOUtil = None
-    
+var MediaIOUtil_instanceValue: MediaIOUtil
+var MediaIOUtil_instanceSet = false
+proc instance*(t: typedesc[MediaIOUtil]): MediaIOUtil =
+    if not MediaIOUtil_instanceSet:
+        MediaIOUtil_instanceSet = true
+        MediaIOUtil_instanceValue = newMediaIOUtil()
+    MediaIOUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> MediaIOUtil:
+
+proc initMediaIOUtil*(this: MediaIOUtil) =
+    discard
+
+proc newMediaIOUtil*(): MediaIOUtil =
+    result = MediaIOUtil()
+    initMediaIOUtil(result)
+
+proc getInstance*(t: typedesc[MediaIOUtil]): MediaIOUtil {.discardable.} =
         return MediaIOUtil.instance
-    
 
-    def getReaderFormatNames(self) -> list[str]:
+method getReaderFormatNames*(this: MediaIOUtil): JArray[string] {.base, discardable.} =
         return ImageIO.getReaderFormatNames()
-    
 
-    def getWriterFormatNames(self) -> list[str]:
+method getWriterFormatNames*(this: MediaIOUtil): JArray[string] {.base, discardable.} =
         return ImageIO.getWriterFormatNames()
-# from javax.imageio.ImageIO import ImageIO
 
+when defined(jStaticCheck):
+    proc jStaticCheckMediaIOUtil() {.used.} =
+        discard MediaIOUtil.getInstance()
+        discard MediaIOUtil.instance
 
-def _MediaIOUtil_instance() -> object:
-    return MediaIOUtil()
-
-lazy_static(MediaIOUtil, "instance", _MediaIOUtil_instance)
 

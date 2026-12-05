@@ -30,6 +30,7 @@ type
 proc newDemoCanvasBasicStartInputProcessor*(gameKeyEventList: BasicArrayList, gameCanvas: RunnableCanvas): DemoCanvasBasicStartInputProcessor
 proc initDemoCanvasBasicStartInputProcessor*(this: DemoCanvasBasicStartInputProcessor, gameKeyEventList: BasicArrayList, gameCanvas: RunnableCanvas)
 method processInputList*(this: DemoCanvasBasicStartInputProcessor): int32 {.discardable.}
+
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
 export NullCanvasModule
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule

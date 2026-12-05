@@ -25,6 +25,7 @@ type
 
 proc newOptimizedAllBinaryCollisionLayerManager*(): OptimizedAllBinaryCollisionLayerManager
 proc initOptimizedAllBinaryCollisionLayerManager*(this: OptimizedAllBinaryCollisionLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

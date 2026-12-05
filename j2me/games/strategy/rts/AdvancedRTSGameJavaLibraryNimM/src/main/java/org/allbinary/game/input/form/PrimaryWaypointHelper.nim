@@ -66,3 +66,9 @@ method getWaypointLayer*(this: PrimaryWaypointHelper): PathFindingLayerInterface
 method setWaypointLayer*(this: PrimaryWaypointHelper, waypointLayer: WaypointLayer) {.base.} =
         this.waypointLayer = waypointLayer
 
+when defined(jStaticCheck):
+    proc jStaticCheckPrimaryWaypointHelper() {.used.} =
+        discard PrimaryWaypointHelper.getInstance()
+        discard PrimaryWaypointHelper.instance
+
+

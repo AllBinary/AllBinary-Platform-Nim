@@ -25,6 +25,7 @@ type
 
 proc newNormalJ2MEDefaultGameInputMapping*(): NormalJ2MEDefaultGameInputMapping
 proc initNormalJ2MEDefaultGameInputMapping*(this: NormalJ2MEDefaultGameInputMapping)
+
 import org/allbinary/game/configuration/persistance/GamePersistanceStrings as GamePersistanceStringsModule
 export GamePersistanceStringsModule
 import org/allbinary/game/input/mapping/InputToGameKeyMapping as InputToGameKeyMappingModule

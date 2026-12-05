@@ -25,6 +25,7 @@ type
 
 proc newPaintableFactory*(): PaintableFactory
 method getInstance*(this: PaintableFactory): Paintable {.base, discardable.}
+
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
 export NullPaintableModule
 

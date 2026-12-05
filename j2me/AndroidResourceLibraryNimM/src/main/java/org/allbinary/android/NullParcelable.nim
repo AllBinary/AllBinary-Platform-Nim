@@ -1,40 +1,59 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/os/Parcelable as ParcelableModule
+export ParcelableModule
+import android/os/Parcel as ParcelModule
+export ParcelModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from android.os.Parcelable import Parcelable
+type
+    NullParcelable* = ref object of Parcelable
 
-
-class NullParcelable(Parcelable):
-    NULL_PARCELABLE: NullParcelable = None
-    
-
-    def describeContents(self) -> int:
-        raise RuntimeError()
-    
-
-    def writeToParcel(self, dest: Parcel, flags: int) -> None:
-        from android.os.Parcel import Parcel
-        pass
-# from android.os.Parcel import Parcel
+proc newNullParcelable*(): NullParcelable
+method describeContents*(this: NullParcelable): int32 {.discardable.}
+method writeToParcel*(this: NullParcelable, dest: Parcel, flags: int32)
 
 
-def _NullParcelable_NULL_PARCELABLE() -> object:
-    return NullParcelable()
+var NullParcelable_NULL_PARCELABLEStaticValue: NullParcelable
+var NullParcelable_NULL_PARCELABLEStaticSet = false
+proc NULL_PARCELABLEStatic*(t: typedesc[NullParcelable]): NullParcelable =
+    if not NullParcelable_NULL_PARCELABLEStaticSet:
+        NullParcelable_NULL_PARCELABLEStaticSet = true
+        NullParcelable_NULL_PARCELABLEStaticValue = newNullParcelable()
+    NullParcelable_NULL_PARCELABLEStaticValue
 
-lazy_static(NullParcelable, "NULL_PARCELABLE", _NullParcelable_NULL_PARCELABLE)
+
+proc initNullParcelable*(this: NullParcelable) =
+    discard
+
+proc newNullParcelable*(): NullParcelable =
+    result = NullParcelable()
+    initNullParcelable(result)
+
+method describeContents*(this: NullParcelable): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+method writeToParcel*(this: NullParcelable, dest: Parcel, flags: int32) =
+        discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullParcelable() {.used.} =
+        discard NullParcelable.NULL_PARCELABLEStatic
+
 

@@ -29,6 +29,7 @@ type
 
 proc newVectorAnimationFactory*(): VectorAnimationFactory
 method getInstance*(this: VectorAnimationFactory, points: JArray[JArray[JArray[int32]]], basicColor: BasicColor): VectorAnimation {.discardable.}
+
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 

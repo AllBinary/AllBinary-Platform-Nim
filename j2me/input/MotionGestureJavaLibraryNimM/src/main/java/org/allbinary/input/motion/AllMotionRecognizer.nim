@@ -46,8 +46,6 @@ method processDraggedMotionEvent*(this: AllMotionRecognizer, x: int32, y: int32,
 method processMovedMotionEvent*(this: AllMotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32) {.base.}
 method processScrolledMotionEvent*(this: AllMotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32) {.base.}
 method getMotionGestureRecognizer*(this: AllMotionRecognizer): MotionGestureRecognizer {.base, discardable.}
-import org/allbinary/graphics/CustomGPoint as CustomGPointModule
-export CustomGPointModule
 
 var AllMotionRecognizer_indexValue: int32
 var AllMotionRecognizer_indexSet = false
@@ -59,6 +57,10 @@ proc index*(t: typedesc[AllMotionRecognizer]): int32 =
 proc `index=`*(t: typedesc[AllMotionRecognizer], value: int32) =
     AllMotionRecognizer_indexSet = true
     AllMotionRecognizer_indexValue = value
+
+import org/allbinary/graphics/CustomGPoint as CustomGPointModule
+export CustomGPointModule
+
 var AllMotionRecognizer_pointCircularPoolValue: GPointCircularPool
 var AllMotionRecognizer_pointCircularPoolSet = false
 proc pointCircularPool*(t: typedesc[AllMotionRecognizer]): GPointCircularPool =
@@ -66,6 +68,7 @@ proc pointCircularPool*(t: typedesc[AllMotionRecognizer]): GPointCircularPool =
         AllMotionRecognizer_pointCircularPoolSet = true
         AllMotionRecognizer_pointCircularPoolValue = newGPointCircularPool(40)
     AllMotionRecognizer_pointCircularPoolValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllMotionRecognizer(this: AllMotionRecognizer) =
@@ -135,6 +138,11 @@ method processScrolledMotionEvent*(this: AllMotionRecognizer, x: int32, y: int32
 
 method getMotionGestureRecognizer*(this: AllMotionRecognizer): MotionGestureRecognizer {.base, discardable.} =
         return this.motionGestureRecognizer
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllMotionRecognizer() {.used.} =
+        discard AllMotionRecognizer.pointCircularPool
+
 
 when declared(newAllMotionRecognizerHook0):
     newAllMotionRecognizerHook0 = proc (): MotionRecognizer = newAllMotionRecognizer()

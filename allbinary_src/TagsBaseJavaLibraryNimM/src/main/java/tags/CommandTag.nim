@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import tags/CustomTagSupport as CustomTagSupportModule
+export CustomTagSupportModule
+import tags/TagStrings as TagStringsModule
+export TagStringsModule
 
-from tags.CustomTagSupport import CustomTagSupport
+type
+    CommandTag* = ref object of CustomTagSupport
+        tagStringsOfCommandTag*: TagStrings
+        command*: string
+
+proc newCommandTag*(): CommandTag
+proc initCommandTag*(this: CommandTag)
+method setCommand*(this: CommandTag, command: string)
+method getCommand*(this: CommandTag): string {.discardable.}
 
 
-class CommandTag(CustomTagSupport):
 
-    def _init_fields(self) -> None:
-        self.tagStrings: TagStrings = TagStrings.getInstance()
-        self.command: str = None
-    
+# Java field initializers run after the base initializer
+proc initFieldsCommandTag(this: CommandTag) =
+    this.tagStringsOfCommandTag = TagStrings.getInstance()
+    this.command = ""
+    discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initCommandTag*(this: CommandTag) =
+        initCustomTagSupport(this)
+        this.initFieldsCommandTag()
+        discard
 
-    def setCommand(self, command: str) -> None:
-        self.command = command
-    
+proc newCommandTag*(): CommandTag =
+    result = CommandTag()
+    initCommandTag(result)
 
-    def getCommand(self) -> str:
-        return self.command
-from tags.TagStrings import TagStrings
+method setCommand*(this: CommandTag, command: string) =
+        this.command = command
 
+method getCommand*(this: CommandTag): string {.discardable.} =
+        return this.command
+
+when declared(newCommandTagHook0):
+    newCommandTagHook0 = proc (): CustomTagSupport = newCommandTag()
 

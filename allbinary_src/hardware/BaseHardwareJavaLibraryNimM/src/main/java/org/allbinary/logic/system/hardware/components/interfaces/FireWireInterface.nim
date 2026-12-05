@@ -21,4 +21,7 @@ import allbinary_java
 type
     FireWireInterface* = ref object of JObject
 
+proc newFireWireInterface*(): FireWireInterface = FireWireInterface()
+
+
 

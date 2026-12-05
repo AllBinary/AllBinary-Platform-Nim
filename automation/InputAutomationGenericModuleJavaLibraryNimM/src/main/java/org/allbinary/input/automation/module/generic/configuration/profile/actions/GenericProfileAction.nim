@@ -1,107 +1,118 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScript as GenericProfileActionScriptModule
+export GenericProfileActionScriptModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionJPanel as GenericProfileActionJPanelModule
+export GenericProfileActionJPanelModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    GenericProfileAction* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        name*: string
+        genericProfileActionScript*: GenericProfileActionScript
+        genericProfileActionJPanel*: GenericProfileActionJPanel
+
+proc newGenericProfileAction*(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): GenericProfileAction
+proc newGenericProfileAction*(name: string): GenericProfileAction
+proc initGenericProfileAction*(this: GenericProfileAction, genericProfileActionJPanel: GenericProfileActionJPanel, node: Node)
+proc initGenericProfileAction*(this: GenericProfileAction, name: string)
+method getName*(this: GenericProfileAction): string {.base, discardable.}
+method setName*(this: GenericProfileAction, name: string) {.base.}
+method toHashMap*(this: GenericProfileAction): HashMap {.base, discardable.}
+method toXmlNode*(this: GenericProfileAction, document: Document): Node {.discardable.}
+method getGenericProfileActionScript*(this: GenericProfileAction): GenericProfileActionScript {.base, discardable.}
+method setGenericProfileActionScript*(this: GenericProfileAction, genericProfileActionScript: GenericProfileActionScript) {.base.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionData as GenericProfileActionDataModule
+export GenericProfileActionDataModule
 
 
-class GenericProfileAction(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.name: str = None
-        self.genericProfileActionScript: GenericProfileActionScript = None
-        self.genericProfileActionJPanel: GenericProfileActionJPanel = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsGenericProfileAction(this: GenericProfileAction) =
+    this.logUtil = LogUtil.getInstance()
     
+    
+    
+    discard
 
-    def _constructor2(self, genericProfileActionJPanel: GenericProfileActionJPanel, node: Node) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        actionNameNode: Node = DomSearchHelper.getNode(GenericProfileActionData.NAME, node.getChildNodes())
-        if actionNameNode is not None:
-            self.name = DomNodeHelper.getTextNodeValue(actionNameNode)
+proc initGenericProfileAction*(this: GenericProfileAction, genericProfileActionJPanel: GenericProfileActionJPanel, node: Node) =
+        this.initFieldsGenericProfileAction()
+        var actionNameNode: Node = DomSearchHelper.getNode(GenericProfileActionData.NAME, node.getChildNodes())
+        if (not jIsNil(actionNameNode)):
+            this.name = DomNodeHelper.getTextNodeValue(actionNameNode)
+            discard
         else:
-            raise Exception("Profile Action Name Node Null")
-        self.setGenericProfileActionScript(GenericProfileActionScript(self.genericProfileActionJPanel, node))
-    
+            raise newJException("Exception", "Profile Action Name Node Null")
+        this.setGenericProfileActionScript(newGenericProfileActionScript(this.genericProfileActionJPanel, node))
 
-    def _constructor1(self, name: str) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-        self._init_fields()
-        self.name = name
-        self.setGenericProfileActionScript(GenericProfileActionScript(self.genericProfileActionJPanel))
-    
+proc newGenericProfileAction*(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): GenericProfileAction =
+    result = GenericProfileAction()
+    initGenericProfileAction(result, genericProfileActionJPanel, node)
 
-    def getName(self) -> str:
-        return self.name
-    
+proc initGenericProfileAction*(this: GenericProfileAction, name: string) =
+        this.initFieldsGenericProfileAction()
+        this.name = name
+        this.setGenericProfileActionScript(newGenericProfileActionScript(this.genericProfileActionJPanel))
 
-    def setName(self, name: str) -> None:
-        self.name = name
-    
+proc newGenericProfileAction*(name: string): GenericProfileAction =
+    result = GenericProfileAction()
+    initGenericProfileAction(result, name)
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(GenericProfileActionData.NAME, self.name)
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+method getName*(this: GenericProfileAction): string {.base, discardable.} =
+        return this.name
+
+method setName*(this: GenericProfileAction, name: string) {.base.} =
+        this.name = name
+
+method toHashMap*(this: GenericProfileAction): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(GenericProfileActionData.NAME, this.name)
+        this.logUtil.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, "toHashMap()")
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, self.toHashMap())
-        node.appendChild(self.getGenericProfileActionScript().toXmlNode(document))
+method toXmlNode*(this: GenericProfileAction, document: Document): Node {.discardable.} =
+        var node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, this.toHashMap())
+        node.appendChild(this.getGenericProfileActionScript().toXmlNode(document))
         return node
-    
 
-    def getGenericProfileActionScript(self) -> GenericProfileActionScript:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-        return self.genericProfileActionScript
-    
+method getGenericProfileActionScript*(this: GenericProfileAction): GenericProfileActionScript {.base, discardable.} =
+        return this.genericProfileActionScript
 
-    def setGenericProfileActionScript(self, genericProfileActionScript: GenericProfileActionScript) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-        self.genericProfileActionScript = genericProfileActionScript
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method setGenericProfileActionScript*(this: GenericProfileAction, genericProfileActionScript: GenericProfileActionScript) {.base.} =
+        this.genericProfileActionScript = genericProfileActionScript
 

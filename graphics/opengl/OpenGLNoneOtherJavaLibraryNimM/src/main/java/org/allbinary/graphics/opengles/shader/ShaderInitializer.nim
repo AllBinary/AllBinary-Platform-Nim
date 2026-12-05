@@ -32,6 +32,7 @@ proc newShaderInitializer*(): ShaderInitializer
 proc getInstance*(t: typedesc[ShaderInitializer]): ShaderInitializer {.discardable.}
 method init*(this: ShaderInitializer, gl: GL10, shader: JArray[Shader], attributeArray: JArray[string]): int32 {.base, discardable.}
 
+
 var ShaderInitializer_instanceValue: ShaderInitializer
 var ShaderInitializer_instanceSet = false
 proc instance*(t: typedesc[ShaderInitializer]): ShaderInitializer =
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[ShaderInitializer]): ShaderInitializer =
         ShaderInitializer_instanceSet = true
         ShaderInitializer_instanceValue = newShaderInitializer()
     ShaderInitializer_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsShaderInitializer(this: ShaderInitializer) =
@@ -57,4 +59,10 @@ proc getInstance*(t: typedesc[ShaderInitializer]): ShaderInitializer {.discardab
 
 method init*(this: ShaderInitializer, gl: GL10, shader: JArray[Shader], attributeArray: JArray[string]): int32 {.base, discardable.} =
         return -1
+
+when defined(jStaticCheck):
+    proc jStaticCheckShaderInitializer() {.used.} =
+        discard ShaderInitializer.getInstance()
+        discard ShaderInitializer.instance
+
 

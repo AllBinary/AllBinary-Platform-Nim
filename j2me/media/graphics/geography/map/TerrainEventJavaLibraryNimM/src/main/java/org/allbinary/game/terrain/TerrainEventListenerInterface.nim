@@ -25,6 +25,9 @@ export TerrainEventModule
 type
     TerrainEventListenerInterface* = ref object of EventListenerInterface
 
+proc newTerrainEventListenerInterface*(): TerrainEventListenerInterface = TerrainEventListenerInterface()
+
+
 
 method onTerrainEvent*(this: TerrainEventListenerInterface, trackingEvent: TerrainEvent) {.base.} =
         raise newJException("AbstractMethodError", "onTerrainEvent")

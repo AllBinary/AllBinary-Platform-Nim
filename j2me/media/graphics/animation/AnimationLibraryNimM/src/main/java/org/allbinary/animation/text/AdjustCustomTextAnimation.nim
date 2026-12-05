@@ -38,6 +38,7 @@ method setDy*(this: AdjustCustomTextAnimation, dy: int32)
 method paintXY*(this: AdjustCustomTextAnimation, graphics: Graphics, x: int32, y: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAdjustCustomTextAnimation(this: AdjustCustomTextAnimation) =
     

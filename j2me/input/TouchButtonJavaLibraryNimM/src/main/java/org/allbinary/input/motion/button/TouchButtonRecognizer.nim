@@ -47,6 +47,7 @@ proc initTouchButtonRecognizer*(this: TouchButtonRecognizer)
 method processRelease*(this: TouchButtonRecognizer, touchButtonInput: TouchButtonInput, deviceId: int32) {.base.}
 method releaseTouchButtonInput*(this: TouchButtonRecognizer, x: int32, y: int32, deviceId: int32): bool {.base, discardable.}
 method pressTouchButtonInput*(this: TouchButtonRecognizer, x: int32, y: int32, deviceId: int32): bool {.base, discardable.}
+
 import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
 export GameKeyEventModule
 import org/allbinary/graphics/GPoint as GPointModule
@@ -82,6 +83,7 @@ proc initTouchButtonRecognizer*(this: TouchButtonRecognizer) =
         this.initFieldsTouchButtonRecognizer()
         if TouchScreenFactory.getInstance().isMultiTouch():
             this.releaseHelper = newMultitouchReleaseHelper(this)
+            discard
         else:
             this.releaseHelper = newReleaseHelper(this)
 

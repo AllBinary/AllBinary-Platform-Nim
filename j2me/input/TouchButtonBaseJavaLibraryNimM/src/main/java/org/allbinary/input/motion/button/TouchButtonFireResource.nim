@@ -27,6 +27,7 @@ proc newTouchButtonFireResource*(): TouchButtonFireResource
 proc initTouchButtonFireResource*(this: TouchButtonFireResource)
 proc getInstance*(t: typedesc[TouchButtonFireResource]): TouchButtonResource {.discardable.}
 
+
 var TouchButtonFireResource_instanceValue: TouchButtonResource
 var TouchButtonFireResource_instanceSet = false
 proc instance*(t: typedesc[TouchButtonFireResource]): TouchButtonResource =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[TouchButtonFireResource]): TouchButtonResource =
         TouchButtonFireResource_instanceSet = true
         TouchButtonFireResource_instanceValue = newTouchButtonFireResource()
     TouchButtonFireResource_instanceValue
+
 
 proc getInstance*(t: typedesc[TouchButtonFireResource]): TouchButtonResource {.discardable.} =
         return TouchButtonFireResource.instance
@@ -44,6 +46,12 @@ proc initTouchButtonFireResource*(this: TouchButtonFireResource) =
 proc newTouchButtonFireResource*(): TouchButtonFireResource =
     result = TouchButtonFireResource()
     initTouchButtonFireResource(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonFireResource() {.used.} =
+        discard TouchButtonFireResource.getInstance()
+        discard TouchButtonFireResource.instance
+
 
 when declared(newTouchButtonFireResourceHook0):
     newTouchButtonFireResourceHook0 = proc (): TouchButtonResource = newTouchButtonFireResource()

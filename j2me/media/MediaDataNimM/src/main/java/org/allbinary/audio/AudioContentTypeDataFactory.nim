@@ -33,6 +33,7 @@ proc newAudioContentTypeDataFactory*(): AudioContentTypeDataFactory
 proc initAudioContentTypeDataFactory*(this: AudioContentTypeDataFactory)
 proc getInstance*(t: typedesc[AudioContentTypeDataFactory]): AudioContentTypeDataFactory {.discardable.}
 
+
 var AudioContentTypeDataFactory_instanceValue: AudioContentTypeDataFactory
 var AudioContentTypeDataFactory_instanceSet = false
 proc instance*(t: typedesc[AudioContentTypeDataFactory]): AudioContentTypeDataFactory =
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[AudioContentTypeDataFactory]): AudioContentTypeDataFa
         AudioContentTypeDataFactory_instanceSet = true
         AudioContentTypeDataFactory_instanceValue = newAudioContentTypeDataFactory()
     AudioContentTypeDataFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAudioContentTypeDataFactory(this: AudioContentTypeDataFactory) =
@@ -61,4 +63,10 @@ proc initAudioContentTypeDataFactory*(this: AudioContentTypeDataFactory) =
 proc newAudioContentTypeDataFactory*(): AudioContentTypeDataFactory =
     result = AudioContentTypeDataFactory()
     initAudioContentTypeDataFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAudioContentTypeDataFactory() {.used.} =
+        discard AudioContentTypeDataFactory.getInstance()
+        discard AudioContentTypeDataFactory.instance
+
 

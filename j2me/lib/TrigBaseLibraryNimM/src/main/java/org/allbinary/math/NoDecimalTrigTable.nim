@@ -38,6 +38,7 @@ method cos*(this: NoDecimalTrigTable, angle: int32): int64 {.base, discardable.}
 method tan*(this: NoDecimalTrigTable, angle: int32): int64 {.base, discardable.}
 method antiTan*(this: NoDecimalTrigTable, dx: int32, dy: int32): int16 {.base, discardable.}
 method antiTanDebug*(this: NoDecimalTrigTable, screenX: int32, screenY: int32, targetX: int32, targetY: int32): int16 {.base, discardable.}
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -60,6 +61,7 @@ proc instance*(t: typedesc[NoDecimalTrigTable]): NoDecimalTrigTable =
         NoDecimalTrigTable_instanceSet = true
         NoDecimalTrigTable_instanceValue = newNoDecimalTrigTable()
     NoDecimalTrigTable_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNoDecimalTrigTable(this: NoDecimalTrigTable) =
@@ -1265,4 +1267,10 @@ method antiTanDebug*(this: NoDecimalTrigTable, screenX: int32, screenY: int32, t
                         PreLogUtil.put(stringMaker.append(CommonLabels.getInstance().INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().DX_LABEL).appendint(dx[index]).append(PositionStrings.getInstance().DY_LABEL).appendint(dy[index2]).append(TARGET_ANGLE).appendshort(angleOfTarget).append(CommonSeps.getInstance().EQUALS).appendshort(angle.getValue()).toString(), this, METHOD_NAME)
         angleOfTarget = this.antiTan(dx[0], dy[0])
         return angleOfTarget
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoDecimalTrigTable() {.used.} =
+        discard NoDecimalTrigTable.getInstance()
+        discard NoDecimalTrigTable.instance
+
 

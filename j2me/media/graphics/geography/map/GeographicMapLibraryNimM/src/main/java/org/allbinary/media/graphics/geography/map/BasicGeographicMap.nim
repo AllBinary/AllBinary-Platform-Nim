@@ -260,6 +260,11 @@ method getForegroundBasicColor*(this: BasicGeographicMap): BasicColor {.discarda
 method getBackgroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.} =
         return procCall SimpleGeographicMap(this).getBackgroundBasicColor()
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicGeographicMap() {.used.} =
+        discard BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
+
+
 when declared(newBasicGeographicMapHook9):
     newBasicGeographicMapHook9 = proc (id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): SimpleGeographicMap = newBasicGeographicMap(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
 

@@ -31,6 +31,7 @@ proc newOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer*(): Opti
 proc initOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer*(this: OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer)
 method processAt*(this: OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32)
 method isProcessorLayer*(this: OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, layerInterface: AllBinaryLayer): bool {.discardable.}
+
 import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule
 export CollidableCompositeLayerModule
 import org/allbinary/ai/OptimizedArtificialIntelligenceLayerManager as OptimizedArtificialIntelligenceLayerManagerModule

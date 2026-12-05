@@ -1,47 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/logic/util/cache/CacheableInterface as CacheableInterfaceModule
+export CacheableInterfaceModule
+import org/allbinary/graphics/color/Color as ColorModule
+export ColorModule
 
-from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+type
+    ColorCacheable* = ref object of CacheableInterface
+        key*: JObject
+        color*: Color
+
+proc newColorCacheable*(key: JObject): ColorCacheable
+proc initColorCacheable*(this: ColorCacheable, key: JObject)
+method getKey*(this: ColorCacheable): JObject {.discardable.}
+method getColor*(this: ColorCacheable): Color {.base, discardable.}
+method setColor*(this: ColorCacheable, color: Color) {.base.}
 
 
-class ColorCacheable(CacheableInterface):
 
-    def _init_fields(self) -> None:
-        self.key: object = None
-        self.color: Color = None
+# Java field initializers run after the base initializer
+proc initFieldsColorCacheable(this: ColorCacheable) =
     
-
-    def __init__(self, key: object) -> None:
-        from org.allbinary.graphics.color.Color import Color
-        self._init_fields()
-        self.key = key
-        self.color = Color(int((key)))
     
+    discard
 
-    def getKey(self) -> object:
-        return self.key
-    
+proc initColorCacheable*(this: ColorCacheable, key: JObject) =
+        this.initFieldsColorCacheable()
+        this.key = key
+        this.color = newColor((jUnboxInteger(key)).intValue())
 
-    def getColor(self) -> Color:
-        return self.color
-    
+proc newColorCacheable*(key: JObject): ColorCacheable =
+    result = ColorCacheable()
+    initColorCacheable(result, key)
 
-    def setColor(self, color: Color) -> None:
-        self.color = color
-# from java.awt import *
+method getKey*(this: ColorCacheable): JObject {.discardable.} =
+        return this.key
 
+method getColor*(this: ColorCacheable): Color {.base, discardable.} =
+        return this.color
+
+method setColor*(this: ColorCacheable, color: Color) {.base.} =
+        this.color = color
 

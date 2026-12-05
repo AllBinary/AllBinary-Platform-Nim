@@ -28,6 +28,7 @@ type
 
 proc newKeyFactoryInitializer*(): KeyFactoryInitializer
 method init*(this: KeyFactoryInitializer)
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 

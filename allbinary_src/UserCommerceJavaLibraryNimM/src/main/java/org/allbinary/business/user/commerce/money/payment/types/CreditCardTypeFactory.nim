@@ -1,44 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/payment/types/CreditCardType as CreditCardTypeModule
+export CreditCardTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CreditCardTypeFactory* = ref object of JObject
+        VISA*: CreditCardType
+        MASTERCARD*: CreditCardType
+        DISCOVER*: CreditCardType
+        AMERICANEXPRESS*: CreditCardType
+
+proc newCreditCardTypeFactory*(): CreditCardTypeFactory
+proc getInstance*(t: typedesc[CreditCardTypeFactory]): CreditCardTypeFactory {.discardable.}
 
 
-class CreditCardTypeFactory:
-    instance: CreditCardTypeFactory = None
+var CreditCardTypeFactory_instanceValue: CreditCardTypeFactory
+var CreditCardTypeFactory_instanceSet = false
+proc instance*(t: typedesc[CreditCardTypeFactory]): CreditCardTypeFactory =
+    if not CreditCardTypeFactory_instanceSet:
+        CreditCardTypeFactory_instanceSet = true
+        CreditCardTypeFactory_instanceValue = newCreditCardTypeFactory()
+    CreditCardTypeFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.VISA: CreditCardType = CreditCardType("Visa")
-        self.MASTERCARD: CreditCardType = CreditCardType("MasterCard")
-        self.DISCOVER: CreditCardType = CreditCardType("Discover")
-        self.AMERICANEXPRESS: CreditCardType = CreditCardType("AMX")
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsCreditCardTypeFactory(this: CreditCardTypeFactory) =
+    this.VISA = newCreditCardType("Visa")
+    this.MASTERCARD = newCreditCardType("MasterCard")
+    this.DISCOVER = newCreditCardType("Discover")
+    this.AMERICANEXPRESS = newCreditCardType("AMX")
+    discard
 
-    @staticmethod
-    def getInstance() -> CreditCardTypeFactory:
+proc initCreditCardTypeFactory*(this: CreditCardTypeFactory) =
+    this.initFieldsCreditCardTypeFactory()
+
+proc newCreditCardTypeFactory*(): CreditCardTypeFactory =
+    result = CreditCardTypeFactory()
+    initCreditCardTypeFactory(result)
+
+proc getInstance*(t: typedesc[CreditCardTypeFactory]): CreditCardTypeFactory {.discardable.} =
         return CreditCardTypeFactory.instance
-from org.allbinary.business.user.commerce.money.payment.types.CreditCardType import CreditCardType
 
+when defined(jStaticCheck):
+    proc jStaticCheckCreditCardTypeFactory() {.used.} =
+        discard CreditCardTypeFactory.getInstance()
+        discard CreditCardTypeFactory.instance
 
-def _CreditCardTypeFactory_instance() -> object:
-    return CreditCardTypeFactory()
-
-lazy_static(CreditCardTypeFactory, "instance", _CreditCardTypeFactory_instance)
 

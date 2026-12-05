@@ -1,109 +1,121 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
 
-from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JPanel import JPanel
+type
+    ActionScriptItemJPanel* = ref object of JPanel
+        childActionScriptConditionJPanel*: JPanel
+        newActionScriptConditionJPanel*: JPanel
+        newActionScriptInputJPanel*: JPanel
+        removeJPanel*: JPanel
+        scriptItemJPanel*: JPanel
+
+proc newActionScriptItemJPanel*(): ActionScriptItemJPanel
+proc initActionScriptItemJPanel*(this: ActionScriptItemJPanel)
+method getNewActionScriptInputJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.}
+method setNewActionScriptInputJPanel*(this: ActionScriptItemJPanel, newActionScriptInputJPanel: JPanel)
+method getRemoveJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.}
+method setRemoveJPanel*(this: ActionScriptItemJPanel, removeJPanel: JPanel)
+method getScriptItemJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.}
+method setScriptItemJPanel*(this: ActionScriptItemJPanel, scriptItemJPanel: JPanel)
+method getNewActionScriptConditionJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.}
+method setNewActionScriptConditionJPanel*(this: ActionScriptItemJPanel, newActionScriptConditionJPanel: JPanel)
+method getChildActionScriptConditionJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.}
+method setChildActionScriptConditionJPanel*(this: ActionScriptItemJPanel, childActionScriptConditionJPanel: JPanel)
+method initComponents*(this: ActionScriptItemJPanel)
 
 
-class ActionScriptItemJPanel(JPanel):
 
-    def _init_fields(self) -> None:
-        self.childActionScriptConditionJPanel: JPanel = None
-        self.newActionScriptConditionJPanel: JPanel = None
-        self.newActionScriptInputJPanel: JPanel = None
-        self.removeJPanel: JPanel = None
-        self.scriptItemJPanel: JPanel = None
+# Java field initializers run after the base initializer
+proc initFieldsActionScriptItemJPanel(this: ActionScriptItemJPanel) =
     
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
     
-
-    def getNewActionScriptInputJPanel(self) -> JPanel:
-        return self.newActionScriptInputJPanel
     
-
-    def setNewActionScriptInputJPanel(self, newActionScriptInputJPanel: JPanel) -> None:
-        self.newActionScriptInputJPanel = newActionScriptInputJPanel
     
-
-    def getRemoveJPanel(self) -> JPanel:
-        return self.removeJPanel
     
+    discard
 
-    def setRemoveJPanel(self, removeJPanel: JPanel) -> None:
-        self.removeJPanel = removeJPanel
-    
+proc initActionScriptItemJPanel*(this: ActionScriptItemJPanel) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsActionScriptItemJPanel()
+        this.initComponents()
 
-    def getScriptItemJPanel(self) -> JPanel:
-        return self.scriptItemJPanel
-    
+proc newActionScriptItemJPanel*(): ActionScriptItemJPanel =
+    result = ActionScriptItemJPanel()
+    initActionScriptItemJPanel(result)
 
-    def setScriptItemJPanel(self, scriptItemJPanel: JPanel) -> None:
-        self.scriptItemJPanel = scriptItemJPanel
-    
+method getNewActionScriptInputJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.} =
+        return this.newActionScriptInputJPanel
 
-    def getNewActionScriptConditionJPanel(self) -> JPanel:
-        return self.newActionScriptConditionJPanel
-    
+method setNewActionScriptInputJPanel*(this: ActionScriptItemJPanel, newActionScriptInputJPanel: JPanel) =
+        this.newActionScriptInputJPanel = newActionScriptInputJPanel
 
-    def setNewActionScriptConditionJPanel(self, newActionScriptConditionJPanel: JPanel) -> None:
-        self.newActionScriptConditionJPanel = newActionScriptConditionJPanel
-    
+method getRemoveJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.} =
+        return this.removeJPanel
 
-    def getChildActionScriptConditionJPanel(self) -> JPanel:
-        return self.childActionScriptConditionJPanel
-    
+method setRemoveJPanel*(this: ActionScriptItemJPanel, removeJPanel: JPanel) =
+        this.removeJPanel = removeJPanel
 
-    def setChildActionScriptConditionJPanel(self, childActionScriptConditionJPanel: JPanel) -> None:
-        self.childActionScriptConditionJPanel = childActionScriptConditionJPanel
-    
+method getScriptItemJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.} =
+        return this.scriptItemJPanel
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JPanel import JPanel
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JPanel import JPanel
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JPanel import JPanel
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JPanel import JPanel
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JPanel import JPanel
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GridLayout import GridLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GroupLayout import GroupLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GridLayout import GridLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GridLayout import GridLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GridLayout import GridLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.Dimension import Dimension
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GroupLayout import GroupLayout
-        self.newActionScriptInputJPanel = JPanel()
-        self.childActionScriptConditionJPanel = JPanel()
-        self.newActionScriptConditionJPanel = JPanel()
-        self.scriptItemJPanel = JPanel()
-        self.removeJPanel = JPanel()
-        self.newActionScriptInputJPanel.setLayout(GridLayout(1, 0))
-        childActionScriptConditionJPanelLayout: GroupLayout = GroupLayout(self.childActionScriptConditionJPanel)
-        self.childActionScriptConditionJPanel.setLayout(childActionScriptConditionJPanelLayout)
-        childActionScriptConditionJPanelLayout.setHorizontalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 229, Short.MAX_VALUE))
-        childActionScriptConditionJPanelLayout.setVerticalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 8, Short.MAX_VALUE))
-        self.newActionScriptConditionJPanel.setLayout(GridLayout(1, 0))
-        self.scriptItemJPanel.setLayout(GridLayout(1, 1))
-        self.removeJPanel.setLayout(GridLayout(1, 1))
-        self.removeJPanel.setMinimumSize(Dimension(30, 20))
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.scriptItemJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.removeJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)).addComponent(self.newActionScriptInputJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE).addComponent(self.newActionScriptConditionJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE).addComponent(self.childActionScriptConditionJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.scriptItemJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE).addComponent(self.removeJPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.childActionScriptConditionJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.newActionScriptConditionJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.newActionScriptInputJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
+method setScriptItemJPanel*(this: ActionScriptItemJPanel, scriptItemJPanel: JPanel) =
+        this.scriptItemJPanel = scriptItemJPanel
 
+method getNewActionScriptConditionJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.} =
+        return this.newActionScriptConditionJPanel
+
+method setNewActionScriptConditionJPanel*(this: ActionScriptItemJPanel, newActionScriptConditionJPanel: JPanel) =
+        this.newActionScriptConditionJPanel = newActionScriptConditionJPanel
+
+method getChildActionScriptConditionJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.} =
+        return this.childActionScriptConditionJPanel
+
+method setChildActionScriptConditionJPanel*(this: ActionScriptItemJPanel, childActionScriptConditionJPanel: JPanel) =
+        this.childActionScriptConditionJPanel = childActionScriptConditionJPanel
+
+method initComponents*(this: ActionScriptItemJPanel) =
+        this.newActionScriptInputJPanel = newJPanel()
+        this.childActionScriptConditionJPanel = newJPanel()
+        this.newActionScriptConditionJPanel = newJPanel()
+        this.scriptItemJPanel = newJPanel()
+        this.removeJPanel = newJPanel()
+        this.newActionScriptInputJPanel.setLayout(newGridLayout(1, 0))
+        var childActionScriptConditionJPanelLayout: GroupLayout = newGroupLayout(this.childActionScriptConditionJPanel)
+        this.childActionScriptConditionJPanel.setLayout(childActionScriptConditionJPanelLayout)
+        childActionScriptConditionJPanelLayout.setHorizontalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 229, Short.MAX_VALUE))
+        childActionScriptConditionJPanelLayout.setVerticalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 8, Short.MAX_VALUE))
+        this.newActionScriptConditionJPanel.setLayout(newGridLayout(1, 0))
+        this.scriptItemJPanel.setLayout(newGridLayout(1, 1))
+        this.removeJPanel.setLayout(newGridLayout(1, 1))
+        this.removeJPanel.setMinimumSize(newDimension(30, 20))
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.scriptItemJPanel, GroupLayout.PREFERRED_SIZE, 167, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.removeJPanel, GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)).addComponent(this.newActionScriptInputJPanel, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE).addComponent(this.newActionScriptConditionJPanel, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE).addComponent(this.childActionScriptConditionJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.scriptItemJPanel, GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE).addComponent(this.removeJPanel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.childActionScriptConditionJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.newActionScriptConditionJPanel, GroupLayout.PREFERRED_SIZE, 28, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.newActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, 30, GroupLayout.PREFERRED_SIZE)))
+
+when declared(newActionScriptItemJPanelHook0):
+    newActionScriptItemJPanelHook0 = proc (): JPanel = newActionScriptItemJPanel()
 

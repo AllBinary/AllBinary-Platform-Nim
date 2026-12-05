@@ -1,35 +1,37 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    TransformDocumentInterface* = ref object of JObject
+
+proc newTransformDocumentInterface*(): TransformDocumentInterface = TransformDocumentInterface()
 
 
 
-# Java interface
-class TransformDocumentInterface:
-    
+method getBaseNode*(this: TransformDocumentInterface): Node {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getBaseNode")
 
-    def getBaseNode(self) -> Node:
-        from org.w3c.dom.Node import Node
-        raise NotImplementedError()
-    
-
-    def getDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        raise NotImplementedError()
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method getDoc*(this: TransformDocumentInterface): Document {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDoc")
 

@@ -35,6 +35,7 @@ type
 proc newNullUtil*(): NullUtil
 proc getInstance*(t: typedesc[NullUtil]): NullUtil {.discardable.}
 
+
 var NullUtil_instanceValue: NullUtil
 var NullUtil_instanceSet = false
 proc instance*(t: typedesc[NullUtil]): NullUtil =
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[NullUtil]): NullUtil =
         NullUtil_instanceSet = true
         NullUtil_instanceValue = newNullUtil()
     NullUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullUtil(this: NullUtil) =
@@ -66,4 +68,10 @@ proc newNullUtil*(): NullUtil =
 
 proc getInstance*(t: typedesc[NullUtil]): NullUtil {.discardable.} =
         return NullUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullUtil() {.used.} =
+        discard NullUtil.getInstance()
+        discard NullUtil.instance
+
 

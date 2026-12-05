@@ -41,6 +41,7 @@ method createImageFromByteArray*(this: MIDPUtil, imageData: JArray[int8], imageO
 method createImageFromInputStream*(this: MIDPUtil, inputStream: InputStream): Image {.base, discardable.}
 method createPlayerFromInputStream*(this: MIDPUtil, inputStream: InputStream, `type`: string): Player {.base, discardable.}
 method appendItem*(this: MIDPUtil, form: Form, item: Item): int32 {.base, discardable.}
+
 import javax/microedition/media/Manager as ManagerModule
 export ManagerModule
 import javax/microedition/media/MediaException as MediaExceptionModule
@@ -53,6 +54,7 @@ proc instance*(t: typedesc[MIDPUtil]): MIDPUtil =
         MIDPUtil_instanceSet = true
         MIDPUtil_instanceValue = newMIDPUtil()
     MIDPUtil_instanceValue
+
 
 proc initMIDPUtil*(this: MIDPUtil) =
     discard
@@ -78,4 +80,10 @@ method createPlayerFromInputStream*(this: MIDPUtil, inputStream: InputStream, `t
 
 method appendItem*(this: MIDPUtil, form: Form, item: Item): int32 {.base, discardable.} =
         return form.appendItem(item)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMIDPUtil() {.used.} =
+        discard MIDPUtil.getInstance()
+        discard MIDPUtil.instance
+
 

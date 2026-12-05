@@ -38,6 +38,7 @@ type
 proc newDemoRunnable*(demoGameMidlet: DemoGameMidlet): DemoRunnable
 proc initDemoRunnable*(this: DemoRunnable, demoGameMidlet: DemoGameMidlet)
 method run*(this: DemoRunnable)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
 export ProgressCanvasFactoryModule
 import org/allbinary/graphics/displayable/command/MyCommandsFactory as MyCommandsFactoryModule

@@ -23,6 +23,9 @@ export AllBinaryEventObjectModule
 type
     AllBinaryEventObjectFactoryInterface* = ref object of JObject
 
+proc newAllBinaryEventObjectFactoryInterface*(): AllBinaryEventObjectFactoryInterface = AllBinaryEventObjectFactoryInterface()
+
+
 
 method getInstance*(this: AllBinaryEventObjectFactoryInterface): AllBinaryEventObject {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

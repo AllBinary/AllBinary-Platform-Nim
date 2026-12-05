@@ -38,6 +38,7 @@ method isDown*(this: J2MEKeyFactory, input: Input): bool {.base, discardable.}
 method isLeft*(this: J2MEKeyFactory, input: Input): bool {.base, discardable.}
 method isRight*(this: J2MEKeyFactory, input: Input): bool {.base, discardable.}
 method isEnter*(this: J2MEKeyFactory, input: Input): bool {.base, discardable.}
+
 import org/allbinary/game/input/GameKey as GameKeyModule
 export GameKeyModule
 import org/allbinary/game/input/InputFactory as InputFactoryModule
@@ -50,6 +51,7 @@ proc instance*(t: typedesc[J2MEKeyFactory]): J2MEKeyFactory =
         J2MEKeyFactory_instanceSet = true
         J2MEKeyFactory_instanceValue = newJ2MEKeyFactory()
     J2MEKeyFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsJ2MEKeyFactory(this: J2MEKeyFactory) =
@@ -112,4 +114,10 @@ method isEnter*(this: J2MEKeyFactory, input: Input): bool {.base, discardable.} 
         if (jSame(input, this.gameKeyFactory.FIRE)):
             return true
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckJ2MEKeyFactory() {.used.} =
+        discard J2MEKeyFactory.getInstance()
+        discard J2MEKeyFactory.instance
+
 

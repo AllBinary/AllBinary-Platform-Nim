@@ -64,6 +64,7 @@ method paint*(this: StartIntermissionPaintable, graphics: Graphics)
 method update*(this: StartIntermissionPaintable)
 method setBasicColorP*(this: StartIntermissionPaintable, basicColor: BasicColor)
 method getBasicColorP*(this: StartIntermissionPaintable): BasicColor {.base, discardable.}
+
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule

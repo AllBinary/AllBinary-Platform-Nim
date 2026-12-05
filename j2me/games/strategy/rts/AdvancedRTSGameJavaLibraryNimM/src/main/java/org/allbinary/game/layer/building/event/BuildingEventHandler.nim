@@ -65,6 +65,12 @@ method process*(this: BuildingEventHandler, eventObject: AllBinaryEventObject, e
         let buildingEventListenerInterface: BuildingEventListenerInterface = (BuildingEventListenerInterface(JObject(eventListenerInterface)))
         buildingEventListenerInterface.onBuildingEvent(RTSLayerEvent(JObject(eventObject)))
 
+when defined(jStaticCheck):
+    proc jStaticCheckBuildingEventHandler() {.used.} =
+        discard BuildingEventHandler.getInstance()
+        discard BuildingEventHandler.eventHandler
+
+
 when declared(newBuildingEventHandlerHook0):
     newBuildingEventHandlerHook0 = proc (): BasicEventHandler = newBuildingEventHandler()
 

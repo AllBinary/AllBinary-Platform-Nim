@@ -127,7 +127,9 @@ if [ -d "$dependency_dir/src" ]; then
     paths+=(--path:"$(cygpath -w "$short_root/d")")
 fi
 
-output="$("$compiler" check --hints:off --warning:UnusedImport:off "${compiler_flags[@]}" "${paths[@]}" "$(cygpath -w "$aggregate")" 2>&1)"
+# Nim s17: -d:jStaticCheck turns on each module's jStaticCheck<Class> proc (converter): it calls every static method and
+# static field getter, so the bodies of these implicitly generic typedesc procs are checked even when nothing calls them
+output="$("$compiler" check --hints:off --warning:UnusedImport:off -d:jStaticCheck "${compiler_flags[@]}" "${paths[@]}" "$(cygpath -w "$aggregate")" 2>&1)"
 status=$?
 echo "$output"
 if [ "$status" = "0" ]; then

@@ -21,6 +21,9 @@ import allbinary_java
 type
     GameKeyEventSourceInterface* = ref object of JObject
 
+proc newGameKeyEventSourceInterface*(): GameKeyEventSourceInterface = GameKeyEventSourceInterface()
+
+
 
 method getSourceId*(this: GameKeyEventSourceInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getSourceId")

@@ -31,6 +31,7 @@ method keyPressedByDevice*(this: InputProcessor, keyCode: int32, deviceId: int32
 method keyReleasedByDevice*(this: InputProcessor, canvas: Canvas, keyCode: int32, deviceId: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsInputProcessor(this: InputProcessor) =
     this.gameInputStrings = GameInputStrings.getInstance()

@@ -32,6 +32,7 @@ type
 proc newTopToBottomImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory): TopToBottomImageAnimationFactory
 proc initTopToBottomImageAnimationFactory*(this: TopToBottomImageAnimationFactory, image: Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: TopToBottomImageAnimationFactory, instanceId: int32): Animation {.discardable.}
+
 import org/allbinary/animation/image/TopToBottomImageAnimation as TopToBottomImageAnimationModule
 export TopToBottomImageAnimationModule
 

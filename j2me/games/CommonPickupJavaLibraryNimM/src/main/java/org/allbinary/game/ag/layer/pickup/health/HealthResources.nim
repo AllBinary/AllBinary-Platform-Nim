@@ -26,6 +26,7 @@ proc newHealthResources*(): HealthResources
 proc initHealthResources*(this: HealthResources)
 proc getInstance*(t: typedesc[HealthResources]): HealthResources {.discardable.}
 
+
 var HealthResources_SINGLETONValue: HealthResources
 var HealthResources_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[HealthResources]): HealthResources =
@@ -33,6 +34,7 @@ proc SINGLETON*(t: typedesc[HealthResources]): HealthResources =
         HealthResources_SINGLETONSet = true
         HealthResources_SINGLETONValue = newHealthResources()
     HealthResources_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHealthResources(this: HealthResources) =
@@ -49,4 +51,10 @@ proc newHealthResources*(): HealthResources =
 
 proc getInstance*(t: typedesc[HealthResources]): HealthResources {.discardable.} =
         return HealthResources.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckHealthResources() {.used.} =
+        discard HealthResources.getInstance()
+        discard HealthResources.SINGLETON
+
 

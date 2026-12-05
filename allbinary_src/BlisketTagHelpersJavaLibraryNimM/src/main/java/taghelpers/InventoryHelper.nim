@@ -1,120 +1,143 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    InventoryHelper* = ref object of TagHelper
+        logUtil*: LogUtil
+        basicItemData*: BasicItemData
+        weblisketSession*: WeblisketSession
+        response*: HttpServletResponse
+        request*: HttpServletRequest
+        streetAddress*: StreetAddress
+        id*: string
+        searchRequest*: SearchRequest
+
+proc newInventoryHelper*(propertiesHashMap: HashMap, pageContext: PageContext): InventoryHelper
+proc initInventoryHelper*(this: InventoryHelper, propertiesHashMap: HashMap, pageContext: PageContext)
+method getFormData*(this: InventoryHelper) {.base.}
+method viewSummary*(this: InventoryHelper): string {.base, discardable.}
+method search*(this: InventoryHelper): string {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/logic/communication/http/AcceptableResponseGenerator as AcceptableResponseGeneratorModule
+export AcceptableResponseGeneratorModule
+import org/allbinary/logic/control/search/SearchParams as SearchParamsModule
+export SearchParamsModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import views/admin/inventory/listings/InventoryViewFactory as InventoryViewFactoryModule
+export InventoryViewFactoryModule
+import views/admin/inventory/listings/InventoryViewSearchInterface as InventoryViewSearchInterfaceModule
+export InventoryViewSearchInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InventoryHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.weblisketSession: WeblisketSession = None
-        self.response: HttpServletResponse = None
-        self.request: HttpServletRequest = None
-        self.streetAddress: StreetAddress = None
-        self.id: str = None
-        self.searchRequest: SearchRequest = None
+# Java field initializers run after the base initializer
+proc initFieldsInventoryHelper(this: InventoryHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
-
-    def __init__(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.communication.http.AcceptableResponseGenerator import AcceptableResponseGenerator
-        from org.allbinary.logic.control.search.SearchParams import SearchParams
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        super().__init__()
-        self._init_fields()
-        self.response = pageContext.getResponse()
-        self.request = pageContext.getRequest()
-        storeName: str = propertiesHashMap.get(StoreFrontData.getInstance().NAME)
-        xslFile: str = propertiesHashMap.get(TransformInfoData.getInstance().TEMPLATEFILENAME)
-        if storeName is not None:
-            storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(storeName)
-            contentType: str = AcceptableResponseGenerator.getInstance().get(self.request)
-            searchParams: SearchParams = SearchParams(self.request)
-            self.searchRequest = SearchRequest(storeFrontInterface, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
-        self.getFormData()
     
-
-    def getFormData(self) -> None:
-        self.id = self.request.getParameter(self.basicItemData.ID)
     
+    
+    this.id = ""
+    
+    discard
 
-    def viewSummary(self) -> str:
-        from views.admin.inventory.listings.InventoryViewFactory import InventoryViewFactory
-        from views.admin.inventory.listings.InventoryViewSearchInterface import InventoryViewSearchInterface
+proc initInventoryHelper*(this: InventoryHelper, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsInventoryHelper()
+        this.response = HttpServletResponse(JObject(pageContext.getResponse()))
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        var storeName: string = jstr(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
+        var xslFile: string = jstr(propertiesHashMap.get(TransformInfoData.getInstance().TEMPLATEFILENAME))
+        if (not jIsNil(storeName)):
+            var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(storeName)
+            var contentType: string = AcceptableResponseGenerator.getInstance().get(this.request)
+            var searchParams: SearchParams = newSearchParams(this.request)
+            this.searchRequest = newSearchRequest(storeFrontInterface, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
+        this.getFormData()
+
+proc newInventoryHelper*(propertiesHashMap: HashMap, pageContext: PageContext): InventoryHelper =
+    result = InventoryHelper()
+    initInventoryHelper(result, propertiesHashMap, pageContext)
+
+method getFormData*(this: InventoryHelper) {.base.} =
+        this.id = this.request.getParameter(this.basicItemData.ID)
+
+method viewSummary*(this: InventoryHelper): string {.base, discardable.} =
         try:
-            inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(self.searchRequest)
-            result: str = inventoryViewSearchInterface.getProduct(self.id)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF("Successfull Inventory View Summary", self, "viewSummary()")
-            return result
-        except Exception as e:
-            error: str = "Failed to View Summary"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "viewSummary()", e)
-            return error + "<br>" + "Exception: " + str(e) + "<br>"
-    
+            var inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest)
+            var jresult: string = inventoryViewSearchInterface.getProduct(this.id)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF("Successfull Inventory View Summary", this, "viewSummary()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to View Summary"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewSummary()", e)
+            return jstr(jstr(jstr(jstr(error) & jstr("<br>")) & jstr("Exception: ")) & jstr(e)) & jstr("<br>")
 
-    def search(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from views.admin.inventory.listings.InventoryViewFactory import InventoryViewFactory
-        from views.admin.inventory.listings.InventoryViewSearchInterface import InventoryViewSearchInterface
+method search*(this: InventoryHelper): string {.base, discardable.} =
         try:
-            stringUtil: StringUtil = StringUtil.getInstance()
-            keywords: str = self.searchRequest.getParams().get().get(self.basicItemData.KEYWORDS)
-            if keywords is None or ((keywords > stringUtil.EMPTY_STRING) - (keywords < stringUtil.EMPTY_STRING)) == 0:
+            let stringUtil: StringUtil = StringUtil.getInstance()
+            var keywords: string = jstr(this.searchRequest.getParams().get().get(this.basicItemData.KEYWORDS))
+            if (jIsNil(keywords)) or jCompareTo(keywords, stringUtil.EMPTY_STRING) == 0:
                 return "Please enter a keyword in the search field above the Search button."
-            inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(self.searchRequest)
-            result: str = inventoryViewSearchInterface.searchSingleDynamicPage()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF("Successful Inventory Dynamic Search", self, "searchSingleDynamicPage()")
-            return result
-        except Exception as e:
-            error: str = "Failed to search Inventory by keyword"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "searchSingleDynamicPage()", e)
-            return error + "<br>" + "Exception: " + str(e) + "<br>"
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.http.HttpServletResponse import HttpServletResponse
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.logic.communication.http.AcceptableResponseGenerator import AcceptableResponseGenerator
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchParams import SearchParams
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-# from views.admin.inventory.listings.InventoryViewFactory import InventoryViewFactory
-# from views.admin.inventory.listings.InventoryViewSearchInterface import InventoryViewSearchInterface
+            var inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest)
+            var jresult: string = inventoryViewSearchInterface.searchSingleDynamicPage()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF("Successful Inventory Dynamic Search", this, "searchSingleDynamicPage()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to search Inventory by keyword"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "searchSingleDynamicPage()", e)
+            return jstr(jstr(jstr(jstr(error) & jstr("<br>")) & jstr("Exception: ")) & jstr(e)) & jstr("<br>")
 
+when declared(newInventoryHelperHook2):
+    newInventoryHelperHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): TagHelper = newInventoryHelper(propertiesHashMap, pageContext)
 

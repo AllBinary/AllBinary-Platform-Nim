@@ -56,6 +56,12 @@ proc getInstance*(t: typedesc[LinePathRelativeAnimation]): LinePathAnimation {.d
 method paint*(this: LinePathRelativeAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) =
         graphics.drawLine(nextPoint.getX() -% tiledLayer.getXP(), nextPoint.getY() -% tiledLayer.getYP(), point.getX() -% tiledLayer.getXP(), point.getY() -% tiledLayer.getYP())
 
+when defined(jStaticCheck):
+    proc jStaticCheckLinePathRelativeAnimation() {.used.} =
+        discard LinePathRelativeAnimation.getInstance()
+        discard LinePathRelativeAnimation.instanceC
+
+
 when declared(newLinePathRelativeAnimationHook0):
     newLinePathRelativeAnimationHook0 = proc (): LinePathAnimation = newLinePathRelativeAnimation()
 

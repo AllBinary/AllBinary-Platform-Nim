@@ -1,146 +1,173 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/sql/ResultSet as ResultSetModule
+export ResultSetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlTable as AbSqlTableModule
+export AbSqlTableModule
 
-from org.allbinary.logic.communication.sql.AbSqlTable import AbSqlTable
+type
+    AbSqlColumn* = ref object of AbSqlTable
+        logUtilOfAbSqlColumn*: LogUtil
+        LARGEST_INT_VALUE_IN_COLUMN*: string
+        METHOD_GET_LARGETS_INTEGER_IN_COLUMN*: string
+        METHOD_GET_COLUMN*: string
+        METHOD_GET_COLUMN_WHERE*: string
+        INVALID_RESULT*: string
+
+proc newAbSqlColumn*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlColumn
+proc initAbSqlColumn*(this: AbSqlColumn, databaseConnectionInfoInterface: DbConnectionInfo)
+method getLargestIntegerInColumnWhere*(this: AbSqlColumn, columnName: string, key: string, value: string): string {.base, discardable.}
+method getColumn*(this: AbSqlColumn, columnName: string): BasicArrayList {.base, discardable.}
+method getColumnWhere*(this: AbSqlColumn, columnName: string, key: string, value: string): BasicArrayList {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AbSqlColumn(AbSqlTable):
+# Java field initializers run after the base initializer
+proc initFieldsAbSqlColumn(this: AbSqlColumn) =
+    this.logUtilOfAbSqlColumn = LogUtil.getInstance()
+    this.LARGEST_INT_VALUE_IN_COLUMN = "\nLargest Int Value in column: "
+    this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN = "getLargestIntegerInColumn"
+    this.METHOD_GET_COLUMN = "getColumn"
+    this.METHOD_GET_COLUMN_WHERE = "getColumnWhere"
+    this.INVALID_RESULT = "-1"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.LARGEST_INT_VALUE_IN_COLUMN: str = "\nLargest Int Value in column: "
-        self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN: str = "getLargestIntegerInColumn"
-        self.METHOD_GET_COLUMN: str = "getColumn"
-        self.METHOD_GET_COLUMN_WHERE: str = "getColumnWhere"
-        self.INVALID_RESULT: str = "-1"
-    
+proc initAbSqlColumn*(this: AbSqlColumn, databaseConnectionInfoInterface: DbConnectionInfo) =
+        initAbSqlTable(this, databaseConnectionInfoInterface)
+        this.initFieldsAbSqlColumn()
 
-    def __init__(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        super().__init__(databaseConnectionInfoInterface)
-        self._init_fields()
-    
+proc newAbSqlColumn*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlColumn =
+    result = AbSqlColumn()
+    initAbSqlColumn(result, databaseConnectionInfoInterface)
 
-    def getLargestIntegerInColumnWhere(self, columnName: str, key: str, value: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.SELECT)
+method getLargestIntegerInColumnWhere*(this: AbSqlColumn, columnName: string, key: string, value: string): string {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.SELECT)
         stringBuffer.append(columnName)
-        stringBuffer.append(self.sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.WHERE)
+        stringBuffer.append(this.sqlStrings.FROM)
+        stringBuffer.append(this.getTableName())
+        stringBuffer.append(this.sqlStrings.WHERE)
         stringBuffer.append(key)
-        stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+        stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
         stringBuffer.append(value)
-        stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-        sqlStatement: str = str(stringBuffer)
+        stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+        let sqlStatement: string = stringBuffer.toString()
         try:
-            largest: int = 0
-            rset: ResultSet = self.executeSQLStatement(sqlStatement)
+            var largest: int32 = 0
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)
             while rset.next():
-                intValue: int = rset.getInt(columnName)
+                var intValue: int32 = rset.getInt(columnName)
                 if intValue > largest:
                     largest = intValue
-            largestAsString: str = str(int(largest))
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
+            var largestAsString: string = largest.toString()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.sqlStrings.SQL_STATEMENT_LABEL)
+                stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.append(sqlStatement)
-                stringBuffer.append(self.LARGEST_INT_VALUE_IN_COLUMN)
+                stringBuffer.append(this.LARGEST_INT_VALUE_IN_COLUMN)
                 stringBuffer.append(largestAsString)
-                self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN)
+                this.logUtilOfAbSqlColumn.putF(stringBuffer.toString(), this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN)
             return largestAsString
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
-            return self.INVALID_RESULT
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlColumn.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
+            return this.INVALID_RESULT
 
-    def getColumn(self, columnName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        column: BasicArrayList = BasicArrayListD()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.SELECT)
+method getColumn*(this: AbSqlColumn, columnName: string): BasicArrayList {.base, discardable.} =
+        let column: BasicArrayList = newBasicArrayListD()
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.SELECT)
         stringBuffer.append(columnName)
-        stringBuffer.append(self.sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        sqlStatement: str = str(stringBuffer)
+        stringBuffer.append(this.sqlStrings.FROM)
+        stringBuffer.append(this.getTableName())
+        let sqlStatement: string = stringBuffer.toString()
         try:
-            rset: ResultSet = self.executeSQLStatement(sqlStatement)
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)
             while rset.next():
-                field: str = str(rset.getObject(columnName))
+                var field: string = rset.getObject(columnName).toString()
                 column.add(field)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.sqlStrings.SQL_STATEMENT_LABEL)
+                stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.append(sqlStatement)
-                stringBuffer.append(self.sqlStrings.COLUMN_VALUE)
-                stringBuffer.append(str(column))
-                self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET_COLUMN)
+                stringBuffer.append(this.sqlStrings.COLUMN_VALUE)
+                stringBuffer.append(column.toString())
+                this.logUtilOfAbSqlColumn.putF(stringBuffer.toString(), this, this.METHOD_GET_COLUMN)
             return column
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_COLUMN, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlColumn.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_GET_COLUMN, e)
             return column
-    
 
-    def getColumnWhere(self, columnName: str, key: str, value: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.SELECT)
+method getColumnWhere*(this: AbSqlColumn, columnName: string, key: string, value: string): BasicArrayList {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.SELECT)
         stringBuffer.append(columnName)
-        stringBuffer.append(self.sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.WHERE)
+        stringBuffer.append(this.sqlStrings.FROM)
+        stringBuffer.append(this.getTableName())
+        stringBuffer.append(this.sqlStrings.WHERE)
         stringBuffer.append(key)
-        stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+        stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
         stringBuffer.append(value)
-        stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-        sqlStatement: str = str(stringBuffer)
-        column: BasicArrayList = BasicArrayListD()
-        rset: ResultSet = None
-        field: str = None
+        stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+        let sqlStatement: string = stringBuffer.toString()
+        var column: BasicArrayList = newBasicArrayListD()
+        var rset: ResultSet = nil
+        var field: string = ""
         try:
-            rset = self.executeSQLStatement(sqlStatement)
+            rset = this.executeSQLStatement(sqlStatement)
             while rset.next():
-                field = str(rset.getObject(columnName))
+                field = rset.getObject(columnName).toString()
                 column.add(field)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.sqlStrings.SQL_STATEMENT_LABEL)
+                stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.append(sqlStatement)
-                stringBuffer.append(self.sqlStrings.COLUMN_VALUE)
-                stringBuffer.append(str(column))
-                self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET_COLUMN_WHERE)
+                stringBuffer.append(this.sqlStrings.COLUMN_VALUE)
+                stringBuffer.append(column.toString())
+                this.logUtilOfAbSqlColumn.putF(stringBuffer.toString(), this, this.METHOD_GET_COLUMN_WHERE)
             return column
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_COLUMN_WHERE, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlColumn.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_GET_COLUMN_WHERE, e)
             return column
-# from java.sql.ResultSet import ResultSet
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
 
+when declared(newAbSqlColumnHook1):
+    newAbSqlColumnHook1 = proc (databaseConnectionInfoInterface: DbConnectionInfo): AbSqlTable = newAbSqlColumn(databaseConnectionInfoInterface)
 

@@ -36,6 +36,7 @@ proc createW*(t: typedesc[AdjustedCircleAnimation], width: int32, height: int32,
 method initXY*(this: AdjustedCircleAnimation, xAdjustment: int32, yAdjustment: int32) {.base.}
 method init*(this: AdjustedCircleAnimation, innerWidth: int32) {.base.}
 method paintXY*(this: AdjustedCircleAnimation, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/AndroidUtil as AndroidUtilModule
 export AndroidUtilModule
 
@@ -73,6 +74,7 @@ method init*(this: AdjustedCircleAnimation, innerWidth: int32) {.base.} =
             var widthPortion: int32 = (((innerWidth div 3) *% 10) div 7)
             this.xAdjustment = -((ashr(this.width, 1)) -% widthPortion)
             this.yAdjustment = this.xAdjustment
+            discard
         else:
             this.xAdjustment = -((ashr(this.width, 1)) -% innerWidth)
             this.yAdjustment = this.xAdjustment
@@ -80,6 +82,12 @@ method init*(this: AdjustedCircleAnimation, innerWidth: int32) {.base.} =
 method paintXY*(this: AdjustedCircleAnimation, graphics: Graphics, x: int32, y: int32) =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
         graphics.drawArc(x +% this.xAdjustment, y +% this.yAdjustment, this.width, this.height, 0, this.TOTAL_ANGLE)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAdjustedCircleAnimation() {.used.} =
+        discard AdjustedCircleAnimation.createAnimation(default(int32), default(int32), default(int32), default(int32), default(BasicColor))
+        discard AdjustedCircleAnimation.createW(default(int32), default(int32), default(int32), default(BasicColor))
+
 
 when declared(newAdjustedCircleAnimationHook3):
     newAdjustedCircleAnimationHook3 = proc (width: int32, height: int32, basicColor: BasicColor): CircleAnimation = newAdjustedCircleAnimation(width, height, basicColor)

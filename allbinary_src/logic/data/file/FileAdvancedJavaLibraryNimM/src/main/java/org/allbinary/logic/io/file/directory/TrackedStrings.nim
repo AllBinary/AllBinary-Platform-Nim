@@ -1,50 +1,78 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.directory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TrackedStrings* = ref object of JObject
+        TARGET_PATH_WINDOWS*: string
+        TARGET_PATH_UNIX*: string
+        HTML_TEMP*: string
+        APPLICATION*: string
+        APP*: string
+        GIT_COMMAND*: string
+        CHANGE_DIRECTORY_OPTION*: string
+        LIST_FILES_COMMAND*: string
+        ERROR_UNMATCH_OPTION*: string
+        PATHSPEC_SEPARATOR*: string
+        SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE*: string
+
+proc newTrackedStrings*(): TrackedStrings
+proc getInstance*(t: typedesc[TrackedStrings]): TrackedStrings {.discardable.}
 
 
-class TrackedStrings:
-    instance: TrackedStrings = None
+var TrackedStrings_instanceValue: TrackedStrings
+var TrackedStrings_instanceSet = false
+proc instance*(t: typedesc[TrackedStrings]): TrackedStrings =
+    if not TrackedStrings_instanceSet:
+        TrackedStrings_instanceSet = true
+        TrackedStrings_instanceValue = newTrackedStrings()
+    TrackedStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        self.TARGET_PATH_WINDOWS: str = "\\target\\"
-        self.TARGET_PATH_UNIX: str = "/target/"
-        self.HTML_TEMP: str = "HTMLTemp"
-        self.APPLICATION: str = "Application"
-        self.APP: str = "\\app"
-        self.GIT_COMMAND: str = "git"
-        self.CHANGE_DIRECTORY_OPTION: str = "-C"
-        self.LIST_FILES_COMMAND: str = "ls-files"
-        self.ERROR_UNMATCH_OPTION: str = "--error-unmatch"
-        self.PATHSPEC_SEPARATOR: str = "--"
-        self.SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE: str = "-z"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsTrackedStrings(this: TrackedStrings) =
+    this.TARGET_PATH_WINDOWS = "\\target\\"
+    this.TARGET_PATH_UNIX = "/target/"
+    this.HTML_TEMP = "HTMLTemp"
+    this.APPLICATION = "Application"
+    this.APP = "\\app"
+    this.GIT_COMMAND = "git"
+    this.CHANGE_DIRECTORY_OPTION = "-C"
+    this.LIST_FILES_COMMAND = "ls-files"
+    this.ERROR_UNMATCH_OPTION = "--error-unmatch"
+    this.PATHSPEC_SEPARATOR = "--"
+    this.SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE = "-z"
+    discard
 
-    @staticmethod
-    def getInstance() -> TrackedStrings:
+proc initTrackedStrings*(this: TrackedStrings) =
+    this.initFieldsTrackedStrings()
+
+proc newTrackedStrings*(): TrackedStrings =
+    result = TrackedStrings()
+    initTrackedStrings(result)
+
+proc getInstance*(t: typedesc[TrackedStrings]): TrackedStrings {.discardable.} =
         return TrackedStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckTrackedStrings() {.used.} =
+        discard TrackedStrings.getInstance()
+        discard TrackedStrings.instance
 
-def _TrackedStrings_instance() -> object:
-    return TrackedStrings()
-
-lazy_static(TrackedStrings, "instance", _TrackedStrings_instance)
 

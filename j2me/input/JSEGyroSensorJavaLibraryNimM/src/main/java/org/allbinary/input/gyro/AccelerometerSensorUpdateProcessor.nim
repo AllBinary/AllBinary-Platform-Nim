@@ -25,6 +25,7 @@ type
 
 proc newAccelerometerSensorUpdateProcessor*(): AccelerometerSensorUpdateProcessor
 method process*(this: AccelerometerSensorUpdateProcessor)
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/SensorFeatureFactory as SensorFeatureFactoryModule
@@ -48,10 +49,13 @@ method process*(this: AccelerometerSensorUpdateProcessor) =
         var sensorFeatureFactory: SensorFeatureFactory = SensorFeatureFactory.getInstance()
         if Features.getInstance().isFeature(sensorFeatureFactory.ORIENTATION_SENSORS):
             AccelerometerSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(newSingleKeyPressGameKeyFromMotionGestureEventListener())
+            discard
         elif Features.getInstance().isFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS):
             AccelerometerSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(newSingleKeyPressGameKeyFromMotionGestureEventListener())
+            discard
         elif Features.getInstance().isFeature(sensorFeatureFactory.NO_ORIENTATION):
             AccelerometerSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(NoCompleteMotionGestureInputEventListener.getInstance())
+            discard
         else:
             raise newJException("Exception", "Sensor Feature Not Set")
 

@@ -26,6 +26,7 @@ type
 proc newRollRightOrientationInputToGameKeyEventAction*(): RollRightOrientationInputToGameKeyEventAction
 proc initRollRightOrientationInputToGameKeyEventAction*(this: RollRightOrientationInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[RollRightOrientationInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/gyro/OrientationMotionGestureFactory as OrientationMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[RollRightOrientationInputToGameKeyEventAction], va
     RollRightOrientationInputToGameKeyEventAction_instanceSet = true
     RollRightOrientationInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[RollRightOrientationInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if RollRightOrientationInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             RollRightOrientationInputToGameKeyEventAction.instance = newRollRightOrientationInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initRollRightOrientationInputToGameKeyEventAction*(this: RollRightOrientati
 proc newRollRightOrientationInputToGameKeyEventAction*(): RollRightOrientationInputToGameKeyEventAction =
     result = RollRightOrientationInputToGameKeyEventAction()
     initRollRightOrientationInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckRollRightOrientationInputToGameKeyEventAction() {.used.} =
+        discard RollRightOrientationInputToGameKeyEventAction.getInstance()
+        discard RollRightOrientationInputToGameKeyEventAction.instance
+
 
 when declared(newRollRightOrientationInputToGameKeyEventActionHook0):
     newRollRightOrientationInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newRollRightOrientationInputToGameKeyEventAction()

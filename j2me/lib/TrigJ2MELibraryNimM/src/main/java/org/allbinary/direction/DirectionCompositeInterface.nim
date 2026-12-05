@@ -23,6 +23,9 @@ export DirectionModule
 type
     DirectionCompositeInterface* = ref object of JObject
 
+proc newDirectionCompositeInterface*(): DirectionCompositeInterface = DirectionCompositeInterface()
+
+
 
 method getDirection*(this: DirectionCompositeInterface): Direction {.base, discardable.} =
         raise newJException("AbstractMethodError", "getDirection")

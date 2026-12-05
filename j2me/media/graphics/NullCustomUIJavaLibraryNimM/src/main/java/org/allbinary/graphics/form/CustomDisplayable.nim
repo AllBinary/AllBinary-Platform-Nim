@@ -11,6 +11,7 @@ proc newCustomDisplayable*(): CustomDisplayable
 method setTitle*(this: CustomDisplayable, title: string) {.base.}
 
 
+
 proc initCustomDisplayable*(this: CustomDisplayable) =
     discard
 

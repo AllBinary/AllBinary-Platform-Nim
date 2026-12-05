@@ -42,6 +42,7 @@ method getOverScanYPercent*(this: GenericOperatingSystem): int32 {.discardable.}
 method isScalable*(this: GenericOperatingSystem): bool {.discardable.}
 method isAutoHide*(this: GenericOperatingSystem): bool {.discardable.}
 method toString*(this: GenericOperatingSystem): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -70,14 +71,17 @@ proc initGenericOperatingSystem*(this: GenericOperatingSystem) =
         let EMPTY_STRING: string = StringUtil.getInstance().EMPTY_STRING
         if stringValidationUtil.isEmpty(systemProperties.getName()):
             this.osName = EMPTY_STRING
+            discard
         else:
             this.osName = systemProperties.getName()
         if stringValidationUtil.isEmpty(systemProperties.getArch()):
             this.osArch = EMPTY_STRING
+            discard
         else:
             this.osArch = systemProperties.getArch()
         if stringValidationUtil.isEmpty(systemProperties.getVersion()):
             this.osVersion = EMPTY_STRING
+            discard
         else:
             this.osVersion = systemProperties.getVersion()
 

@@ -1,31 +1,33 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.game.skill
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    GameSkillPropertyInterface* = ref object of JObject
+
+proc newGameSkillPropertyInterface*(): GameSkillPropertyInterface = GameSkillPropertyInterface()
 
 
 
-# Java interface
-class GameSkillPropertyInterface:
-    
+method getName*(this: GameSkillPropertyInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getValue(self) -> str:
-        raise NotImplementedError()
-
+method getValue*(this: GameSkillPropertyInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getValue")
 

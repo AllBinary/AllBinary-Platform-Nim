@@ -1,229 +1,218 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InitInfo* = ref object of JObject
+        TESTING*: string
+        MAINPATH*: string
+        TESTHTMLPATH*: string
+        testing*: string
+        mainPath*: AbPath
+        testHtmlPath*: AbPath
+        hasRead*: bool
+
+proc newInitInfo*(): InitInfo
+proc initInitInfo*(this: InitInfo)
+proc getInstance*(t: typedesc[InitInfo]): InitInfo {.discardable.}
+method set*(this: InitInfo) {.base.}
+method set*(this: InitInfo, hashMap: HashMap) {.base.}
+method get*(this: InitInfo) {.base.}
+method setHasRead*(this: InitInfo, value: bool) {.base.}
+method updateIfNeeded*(this: InitInfo) {.base.}
+method isTesting*(this: InitInfo): bool {.base, discardable.}
+method getTesting*(this: InitInfo): string {.base, discardable.}
+method getTestHtmlPath*(this: InitInfo): string {.base, discardable.}
+method getMainPath*(this: InitInfo): string {.base, discardable.}
+method setTesting*(this: InitInfo, value: string) {.base.}
+method setTestHtmlPath*(this: InitInfo, value: AbPath) {.base.}
+method setMainPath*(this: InitInfo, value: AbPath) {.base.}
+method isMainPathValid*(this: InitInfo, abPath: AbPath): bool {.base, discardable.}
+method isTestHtmlPathValid*(this: InitInfo, abPath: AbPath): bool {.base, discardable.}
+method isTestingValid*(this: InitInfo, testing: string): bool {.base, discardable.}
+method toHashMap*(this: InitInfo): HashMap {.base, discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/java/bool/BooleanUtil as BooleanUtilModule
+export BooleanUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/business/init/InitInfoEntity as InitInfoEntityModule
+export InitInfoEntityModule
+import org/allbinary/business/init/InitException as InitExceptionModule
+export InitExceptionModule
+
+var InitInfo_instanceValue: InitInfo
+var InitInfo_instanceSet = false
+proc instance*(t: typedesc[InitInfo]): InitInfo =
+    if not InitInfo_instanceSet:
+        InitInfo_instanceSet = true
+        InitInfo_instanceValue = newInitInfo()
+    InitInfo_instanceValue
 
 
-class InitInfo:
-    instance: InitInfo = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsInitInfo(this: InitInfo) =
+    this.TESTING = "TESTING"
+    this.MAINPATH = "MAINPATH"
+    this.TESTHTMLPATH = "TESTHTMLPATH"
+    this.testing = ""
+    this.mainPath = nil
+    this.testHtmlPath = nil
+    this.hasRead = false
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.TESTING: str = "TESTING"
-        self.MAINPATH: str = "MAINPATH"
-        self.TESTHTMLPATH: str = "TESTHTMLPATH"
-        self.testing: str = None
-        self.mainPath: AbPath = None
-        self.testHtmlPath: AbPath = None
-        self.hasRead: bool = False
-    
-
-    @staticmethod
-    def getInstance() -> InitInfo:
+proc getInstance*(t: typedesc[InitInfo]): InitInfo {.discardable.} =
         return InitInfo.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initInitInfo*(this: InitInfo) =
+        this.initFieldsInitInfo()
+        discard
 
-    # throws InitException
-    def set(self) -> None:
-        with self._lock:
-            return self._set_unlocked()
+proc newInitInfo*(): InitInfo =
+    result = InitInfo()
+    initInitInfo(result)
 
-    def _set_unlocked(self) -> None:
-        from org.allbinary.business.init.InitInfoEntity import InitInfoEntity
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+method set*(this: InitInfo) {.base.} =
         try:
-            initInfoEntity: InitInfoEntity = InitInfoEntity()
+            var initInfoEntity: InitInfoEntity = newInitInfoEntity()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
                 PreLogUtil.put("created entity", "InitInfo", "set()")
-            if not initInfoEntity.is_():
+            if (not initInfoEntity.`is`()):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
                     PreLogUtil.put("adding", "InitInfo", "set()")
                 initInfoEntity.add()
+                discard
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
                     PreLogUtil.put("update", "InitInfo", "set()")
                 initInfoEntity.update()
-            self.hasRead = False
-        except Exception as e:
+            this.hasRead = false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                 PreLogUtil.putOE("error", "InitInfo", "set()", e)
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def set(self, hashMap: HashMap) -> None:
-        with self._lock:
-            return self._set_unlocked(hashMap)
-
-    def _set_unlocked(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method set*(this: InitInfo, hashMap: HashMap) {.base.} =
         try:
-            self.testing = hashMap.get(self.TESTING)
-            self.mainPath = AbPath(hashMap.get(self.MAINPATH), StringUtil.getInstance().EMPTY_STRING)
-            self.testHtmlPath = AbPath(hashMap.get(self.TESTHTMLPATH), StringUtil.getInstance().EMPTY_STRING)
-        except Exception as e:
+            this.testing = jstr(hashMap.get(this.TESTING))
+            this.mainPath = newAbPath(jstr(hashMap.get(this.MAINPATH)), StringUtil.getInstance().EMPTY_STRING)
+            this.testHtmlPath = newAbPath(jstr(hashMap.get(this.TESTHTMLPATH)), StringUtil.getInstance().EMPTY_STRING)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                 PreLogUtil.putOE("error", "InitInfo", "set()", e)
-    
 
-    def get(self) -> None:
-        with self._lock:
-            return self._get_unlocked()
-
-    def _get_unlocked(self) -> None:
-        from org.allbinary.business.init.InitInfoEntity import InitInfoEntity
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+method get*(this: InitInfo) {.base.} =
         try:
-            self.testing = None
-            self.mainPath = None
-            self.testHtmlPath = None
-            initInfoEntity: InitInfoEntity = InitInfoEntity()
+            this.testing = nil
+            this.mainPath = nil
+            this.testHtmlPath = nil
+            var initInfoEntity: InitInfoEntity = newInitInfoEntity()
             initInfoEntity.get()
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                 PreLogUtil.putOE("error", "InitInfo", "set()", e)
             return
-    
 
-    def setHasRead(self, value: bool) -> None:
-        with self._lock:
-            return self._setHasRead_unlocked(value)
+method setHasRead*(this: InitInfo, value: bool) {.base.} =
+        this.hasRead = value
 
-    def _setHasRead_unlocked(self, value: bool) -> None:
-        self.hasRead = value
-    
-
-    def updateIfNeeded(self) -> None:
-        with self._lock:
-            return self._updateIfNeeded_unlocked()
-
-    def _updateIfNeeded_unlocked(self) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+method updateIfNeeded*(this: InitInfo) {.base.} =
         try:
-            if not self.hasRead:
-                self.hasRead = True
-                self.get()
-        except Exception as e:
+            if (not this.hasRead):
+                this.hasRead = true
+                this.get()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                 PreLogUtil.putOE("error", "InitInfo", "updateIfNeeded()", e)
             return
-    
 
-    def isTesting(self) -> bool:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
+method isTesting*(this: InitInfo): bool {.base, discardable.} =
         try:
-            self.updateIfNeeded()
-            return BooleanUtil.getInstance().getFromString(self.testing)
-        except Exception as e:
+            this.updateIfNeeded()
+            return BooleanUtil.getInstance().getFromString(this.testing)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                 PreLogUtil.putOE("error", "InitInfo", "updateIfNeeded()", e)
-            return False
-    
+            return false
 
-    def getTesting(self) -> str:
-        self.updateIfNeeded()
-        return self.testing
-    
+method getTesting*(this: InitInfo): string {.base, discardable.} =
+        this.updateIfNeeded()
+        return this.testing
 
-    def getTestHtmlPath(self) -> str:
-        self.updateIfNeeded()
-        if self.testHtmlPath is not None:
-            return str(self.testHtmlPath)
+method getTestHtmlPath*(this: InitInfo): string {.base, discardable.} =
+        this.updateIfNeeded()
+        if (not jIsNil(this.testHtmlPath)):
+            return this.testHtmlPath.toString()
         else:
-            return None
-    
+            return ""
 
-    def getMainPath(self) -> str:
-        self.updateIfNeeded()
-        if self.mainPath is not None:
-            return str(self.mainPath)
+method getMainPath*(this: InitInfo): string {.base, discardable.} =
+        this.updateIfNeeded()
+        if (not jIsNil(this.mainPath)):
+            return this.mainPath.toString()
         else:
-            return None
-    
+            return ""
 
-    def setTesting(self, value: str) -> None:
-        self.testing = value
-    
+method setTesting*(this: InitInfo, value: string) {.base.} =
+        this.testing = value
 
-    def setTestHtmlPath(self, value: AbPath) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.testHtmlPath = value
-    
+method setTestHtmlPath*(this: InitInfo, value: AbPath) {.base.} =
+        this.testHtmlPath = value
 
-    def setMainPath(self, value: AbPath) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.mainPath = value
-    
+method setMainPath*(this: InitInfo, value: AbPath) {.base.} =
+        this.mainPath = value
 
-    def isMainPathValid(self, abPath: AbPath) -> bool:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return True
-    
+method isMainPathValid*(this: InitInfo, abPath: AbPath): bool {.base, discardable.} =
+        return true
 
-    def isTestHtmlPathValid(self, abPath: AbPath) -> bool:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return True
-    
+method isTestHtmlPathValid*(this: InitInfo, abPath: AbPath): bool {.base, discardable.} =
+        return true
 
-    # throws Exception
-    def isTestingValid(self, testing: str) -> bool:
-        from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
+method isTestingValid*(this: InitInfo, testing: string): bool {.base, discardable.} =
         return BooleanUtil.getInstance().isStringBoolean(testing)
-    
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(self.TESTING, self.getTesting())
-        hashMap.put(self.MAINPATH, self.getMainPath())
-        hashMap.put(self.TESTHTMLPATH, self.getTestHtmlPath())
+method toHashMap*(this: InitInfo): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(this.TESTING, this.getTesting())
+        hashMap.put(this.MAINPATH, this.getMainPath())
+        hashMap.put(this.TESTHTMLPATH, this.getTestHtmlPath())
         return hashMap
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckInitInfo() {.used.} =
+        discard InitInfo.getInstance()
+        discard InitInfo.instance
 
-def _InitInfo_instance() -> object:
-    return InitInfo()
-
-lazy_static(InitInfo, "instance", _InitInfo_instance)
 

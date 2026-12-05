@@ -1,12 +1,13 @@
 # Generated Code Do Not Modify
 # package org.osgi.framework
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
+type
+    ServiceFactory* = ref object of JObject
 
+proc newServiceFactory*(): ServiceFactory = ServiceFactory()
 
-# Java interface
-class ServiceFactory:
-    pass
 
 

@@ -46,3 +46,10 @@ proc isJ2SE*(t: typedesc[J2MEUtil]): bool {.discardable.} =
 proc isHTML*(t: typedesc[J2MEUtil]): bool {.discardable.} =
         return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckJ2MEUtil() {.used.} =
+        discard J2MEUtil.isJ2ME()
+        discard J2MEUtil.isJ2SE()
+        discard J2MEUtil.isHTML()
+
+

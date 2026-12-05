@@ -44,6 +44,7 @@ proc initTrueTypeFontUtilBase*(this: TrueTypeFontUtilBase, scale: int32)
 method getAsTextureSize*(this: TrueTypeFontUtilBase, textureSize: int32): int32 {.base, discardable.}
 method getCellSize*(this: TrueTypeFontUtilBase, cellSize: int32): int32 {.base, discardable.}
 method getYOffset*(this: TrueTypeFontUtilBase): int32 {.base, discardable.}
+
 import org/allbinary/AvianUtil as AvianUtilModule
 export AvianUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -76,6 +77,7 @@ proc initTrueTypeFontUtilBase*(this: TrueTypeFontUtilBase, scale: int32) =
         if AvianUtil.isAvian():
             let shortPatterAsByteArray: JArray[int8] = newJArrayFromInts[int8]([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, jToInt8(-62), jToInt8(-84), jToInt8(-62), jToInt8(-84), 34, jToInt8(-62), jToInt8(-93), jToInt8(-62), jToInt8(-93), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, jToInt8(-62), jToInt8(-82), jToInt8(-62), jToInt8(-82), jToInt8(-62), jToInt8(-87), jToInt8(-62), jToInt8(-87)])
             shortPattern = jNewString(shortPatterAsByteArray)
+            discard
         else:
             let shortPatterAsByteArray: JArray[int8] = newJArrayFromInts[int8]([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, jToInt8(-62), jToInt8(-84), 34, jToInt8(-62), jToInt8(-93), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, jToInt8(-62), jToInt8(-82), jToInt8(-62), jToInt8(-87)])
             shortPattern = jNewString(shortPatterAsByteArray)
@@ -96,12 +98,16 @@ method getAsTextureSize*(this: TrueTypeFontUtilBase, textureSize: int32): int32 
         var textureSize = textureSize
         if textureSize <= 64:
             textureSize = 64
+            discard
         elif textureSize <= 128:
             textureSize = 128
+            discard
         elif textureSize <= 256:
             textureSize = 256
+            discard
         elif textureSize <= 512:
             textureSize = 512
+            discard
         elif textureSize <= 1024:
             textureSize = 1024
         return textureSize
@@ -110,12 +116,16 @@ method getCellSize*(this: TrueTypeFontUtilBase, cellSize: int32): int32 {.base, 
         var cellSize = cellSize
         if cellSize <= 16:
             cellSize = 16
+            discard
         elif cellSize <= 32:
             cellSize = 32
+            discard
         elif cellSize <= 64:
             cellSize = 64
+            discard
         elif cellSize <= 128:
             cellSize = 128
+            discard
         elif cellSize <= 256:
             cellSize = 256
         return cellSize

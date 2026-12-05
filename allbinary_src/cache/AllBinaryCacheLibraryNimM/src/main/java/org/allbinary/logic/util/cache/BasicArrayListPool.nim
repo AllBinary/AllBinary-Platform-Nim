@@ -35,6 +35,7 @@ method clear*(this: BasicArrayListPool)
 method remove*(this: BasicArrayListPool, key: JObject): CacheableInterface {.discardable.}
 method addAll*(this: BasicArrayListPool, usedList: BasicArrayList) {.base.}
 method releaseUsedBackToPool*(this: BasicArrayListPool, usedList: BasicArrayList) {.base.}
+
 import org/allbinary/logic/util/cache/BasicArrayListCacheable as BasicArrayListCacheableModule
 export BasicArrayListCacheableModule
 

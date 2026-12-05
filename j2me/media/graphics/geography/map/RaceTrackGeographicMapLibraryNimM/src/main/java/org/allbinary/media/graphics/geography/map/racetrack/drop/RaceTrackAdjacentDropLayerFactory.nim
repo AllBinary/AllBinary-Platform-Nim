@@ -81,3 +81,9 @@ method getRandomInstance*(this: RaceTrackAdjacentDropLayerFactory): LayerInterfa
 method add*(this: RaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) {.base.} =
         this.list.add(layerInterfaceFactoryInterface)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackAdjacentDropLayerFactory() {.used.} =
+        discard RaceTrackAdjacentDropLayerFactory.getInstance()
+        discard RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY
+
+

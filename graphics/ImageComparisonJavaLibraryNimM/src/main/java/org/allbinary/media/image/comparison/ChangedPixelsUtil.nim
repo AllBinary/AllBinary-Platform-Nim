@@ -1,72 +1,130 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/media/image/cache/BufferedImageCacheable as BufferedImageCacheableModule
+export BufferedImageCacheableModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
 
-import sys
+type
+    ChangedPixelsUtil* = ref object of JObject
+
+proc newChangedPixelsUtil*(): ChangedPixelsUtil
+proc initChangedPixelsUtil*(this: ChangedPixelsUtil)
+proc generateBufferedImageChacheables*(t: typedesc[ChangedPixelsUtil], imageComparisonInfo: ImageComparisonResult): JArray[BufferedImageCacheable] {.discardable.}
+
+var ChangedPixelsUtil_START_XValue: int32
+var ChangedPixelsUtil_START_XSet = false
+proc START_XPrivate*(t: typedesc[ChangedPixelsUtil]): int32 =
+    if not ChangedPixelsUtil_START_XSet:
+        ChangedPixelsUtil_START_XSet = true
+        ChangedPixelsUtil_START_XValue = 0
+    ChangedPixelsUtil_START_XValue
+
+var ChangedPixelsUtil_START_YValue: int32
+var ChangedPixelsUtil_START_YSet = false
+proc START_YPrivate*(t: typedesc[ChangedPixelsUtil]): int32 =
+    if not ChangedPixelsUtil_START_YSet:
+        ChangedPixelsUtil_START_YSet = true
+        ChangedPixelsUtil_START_YValue = 0
+    ChangedPixelsUtil_START_YValue
+
+var ChangedPixelsUtil_OFFSETValue: int32
+var ChangedPixelsUtil_OFFSETSet = false
+proc OFFSET*(t: typedesc[ChangedPixelsUtil]): int32 =
+    if not ChangedPixelsUtil_OFFSETSet:
+        ChangedPixelsUtil_OFFSETSet = true
+        ChangedPixelsUtil_OFFSETValue = 0
+    ChangedPixelsUtil_OFFSETValue
+
+var ChangedPixelsUtil_SCAN_SIZEValue: int32
+var ChangedPixelsUtil_SCAN_SIZESet = false
+proc SCAN_SIZEPrivate*(t: typedesc[ChangedPixelsUtil]): int32 =
+    if not ChangedPixelsUtil_SCAN_SIZESet:
+        ChangedPixelsUtil_SCAN_SIZESet = true
+        ChangedPixelsUtil_SCAN_SIZEValue = 0
+    ChangedPixelsUtil_SCAN_SIZEValue
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/util/cache/PoolInterface as PoolInterfaceModule
+export PoolInterfaceModule
+import org/allbinary/media/image/cache/BufferedImageInfo as BufferedImageInfoModule
+export BufferedImageInfoModule
+import org/allbinary/media/image/cache/BufferedImageInfoFactory as BufferedImageInfoFactoryModule
+export BufferedImageInfoFactoryModule
+import org/allbinary/media/image/cache/BufferedImagePoolSingleton as BufferedImagePoolSingletonModule
+export BufferedImagePoolSingletonModule
+import org/allbinary/media/image/comparison/pixel/PixelDelta as PixelDeltaModule
+export PixelDeltaModule
+
+var ChangedPixelsUtil_CLEAR_INT_ARRAYValue: JArray[int32]
+var ChangedPixelsUtil_CLEAR_INT_ARRAYSet = false
+proc CLEAR_INT_ARRAYPrivate*(t: typedesc[ChangedPixelsUtil]): JArray[int32] =
+    if not ChangedPixelsUtil_CLEAR_INT_ARRAYSet:
+        ChangedPixelsUtil_CLEAR_INT_ARRAYSet = true
+        ChangedPixelsUtil_CLEAR_INT_ARRAYValue = newJArray[int32](1800 * 1600, default(int32))
+    ChangedPixelsUtil_CLEAR_INT_ARRAYValue
 
 
-class ChangedPixelsUtil:
-    START_X: int = 0
-    START_Y: int = 0
-    OFFSET: int = 0
-    SCAN_SIZE: int = 0
-    CLEAR_INT_ARRAY: list[int] = [0] * (1800 * 1600)
-    
+proc initChangedPixelsUtil*(this: ChangedPixelsUtil) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newChangedPixelsUtil*(): ChangedPixelsUtil =
+    result = ChangedPixelsUtil()
+    initChangedPixelsUtil(result)
 
-    # throws Exception
-    @staticmethod
-    def generateBufferedImageChacheables(imageComparisonInfo: ImageComparisonResult) -> list[BufferedImageCacheable]:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.util.cache.PoolInterface import PoolInterface
-        from org.allbinary.media.image.cache.BufferedImageCacheable import BufferedImageCacheable
-        from org.allbinary.media.image.cache.BufferedImageInfo import BufferedImageInfo
-        from org.allbinary.media.image.cache.BufferedImageInfoFactory import BufferedImageInfoFactory
-        from org.allbinary.media.image.cache.BufferedImagePoolSingleton import BufferedImagePoolSingleton
-        from org.allbinary.media.image.comparison.pixel.PixelDelta import PixelDelta
-        bufferedImageCacheables: list[BufferedImageCacheable] = None
-        originalBufferedImage: BufferedImage = imageComparisonInfo.getBufferedImages()[0]
-        bufferedImageCacheables = [None] * (2)
-        bufferedImageInfo: BufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.imageWidth, imageComparisonInfo.imageHeight, originalBufferedImage.getType())
-        poolInterface: PoolInterface = BufferedImagePoolSingleton.getInstance()
-        for index in range(0, len(bufferedImageCacheables)):
-            bufferedImageCacheable: BufferedImageCacheable = poolInterface.remove(bufferedImageInfo)
-            bufferedImageCacheables[index] = bufferedImageCacheable
-            bufferedImageCacheables[index].getBufferedImage().setRGB(ChangedPixelsUtil.START_X, ChangedPixelsUtil.START_Y, bufferedImageInfo.getWidth(), bufferedImageInfo.getHeight(), ChangedPixelsUtil.CLEAR_INT_ARRAY, ChangedPixelsUtil.OFFSET, ChangedPixelsUtil.SCAN_SIZE)
-        vector: BasicArrayList = imageComparisonInfo.getNonMatchingPixelVector()
-        size: int = vector.size()
-        for index in range(0, size):
-            pixelDelta: PixelDelta = vector.get(index)
-            if pixelDelta.getColorDelta() is None:
-                print("ColorDelta", end="")
-                sys.exit(0)
-            bufferedImageCacheables[0].getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb1())
-            bufferedImageCacheables[1].getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb2())
+proc generateBufferedImageChacheables*(t: typedesc[ChangedPixelsUtil], imageComparisonInfo: ImageComparisonResult): JArray[BufferedImageCacheable] {.discardable.} =
+        var bufferedImageCacheables: JArray[BufferedImageCacheable] = nil
+        var originalBufferedImage: BufferedImage = imageComparisonInfo.getBufferedImages()[0]
+        bufferedImageCacheables = newJArray[BufferedImageCacheable](2, default(BufferedImageCacheable))
+        var bufferedImageInfo: BufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.imageWidth, imageComparisonInfo.imageHeight, originalBufferedImage.getType())
+        var poolInterface: PoolInterface = BufferedImagePoolSingleton.getInstance()
+        block:
+            var index: int32 = 0
+            while index < bufferedImageCacheables.length:
+                defer: index = index +% 1
+                var bufferedImageCacheable: BufferedImageCacheable = BufferedImageCacheable(JObject(poolInterface.remove(bufferedImageInfo)))
+                bufferedImageCacheables[index] = bufferedImageCacheable
+                bufferedImageCacheables[index].getBufferedImage().setRGB(ChangedPixelsUtil.START_XPrivate, ChangedPixelsUtil.START_YPrivate, bufferedImageInfo.getWidth(), bufferedImageInfo.getHeight(), ChangedPixelsUtil.CLEAR_INT_ARRAYPrivate, ChangedPixelsUtil.OFFSET, ChangedPixelsUtil.SCAN_SIZEPrivate)
+        let vector: BasicArrayList = imageComparisonInfo.getNonMatchingPixelVector()
+        let size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var pixelDelta: PixelDelta = PixelDelta(JObject(vector.get(index)))
+                if (jIsNil(pixelDelta.getColorDelta())):
+                    echo jstr("ColorDelta")
+                    System.exit(0)
+                bufferedImageCacheables[0].getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb1())
+                bufferedImageCacheables[1].getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb2())
         return bufferedImageCacheables
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.util.cache.PoolInterface import PoolInterface
-# from org.allbinary.media.image.cache.BufferedImageCacheable import BufferedImageCacheable
-# from org.allbinary.media.image.cache.BufferedImageInfo import BufferedImageInfo
-# from org.allbinary.media.image.cache.BufferedImageInfoFactory import BufferedImageInfoFactory
-# from org.allbinary.media.image.cache.BufferedImagePoolSingleton import BufferedImagePoolSingleton
-# from org.allbinary.media.image.comparison.pixel.PixelDelta import PixelDelta
+
+when defined(jStaticCheck):
+    proc jStaticCheckChangedPixelsUtil() {.used.} =
+        discard ChangedPixelsUtil.generateBufferedImageChacheables(default(ImageComparisonResult))
+        discard ChangedPixelsUtil.CLEAR_INT_ARRAYPrivate
 
 

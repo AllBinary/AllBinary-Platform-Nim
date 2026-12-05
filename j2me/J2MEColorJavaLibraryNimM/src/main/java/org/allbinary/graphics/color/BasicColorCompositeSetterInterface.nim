@@ -23,6 +23,9 @@ export BasicColorModule
 type
     BasicColorCompositeSetterInterface* = ref object of JObject
 
+proc newBasicColorCompositeSetterInterface*(): BasicColorCompositeSetterInterface = BasicColorCompositeSetterInterface()
+
+
 
 method setBasicColorP*(this: BasicColorCompositeSetterInterface, basicColor: BasicColor) {.base.} =
         raise newJException("AbstractMethodError", "setBasicColorP")

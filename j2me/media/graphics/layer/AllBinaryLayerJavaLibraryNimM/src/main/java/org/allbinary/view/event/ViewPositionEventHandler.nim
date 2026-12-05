@@ -40,6 +40,7 @@ method removeAllListeners*(this: ViewPositionEventHandler)
 method removeListener*(this: ViewPositionEventHandler, eventListenerInterface: EventListenerInterface)
 method fireEvent*(this: ViewPositionEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: ViewPositionEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
 export EventStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -59,6 +60,7 @@ proc SINGLETON*(t: typedesc[ViewPositionEventHandler]): ViewPositionEventHandler
 proc `SINGLETON=`*(t: typedesc[ViewPositionEventHandler], value: ViewPositionEventHandler) =
     ViewPositionEventHandler_SINGLETONSet = true
     ViewPositionEventHandler_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsViewPositionEventHandler(this: ViewPositionEventHandler) =
@@ -104,6 +106,12 @@ method fireEvent*(this: ViewPositionEventHandler, eventObject: AllBinaryEventObj
 method process*(this: ViewPositionEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let viewPositionEventListenerInterface: ViewPositionEventListenerInterface = (ViewPositionEventListenerInterface(JObject(eventListenerInterface)))
         viewPositionEventListenerInterface.onChangeEvent(ViewPositionEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckViewPositionEventHandler() {.used.} =
+        discard ViewPositionEventHandler.getInstance()
+        discard ViewPositionEventHandler.SINGLETON
+
 
 when declared(newViewPositionEventHandlerHook0):
     newViewPositionEventHandlerHook0 = proc (): BasicEventHandler = newViewPositionEventHandler()

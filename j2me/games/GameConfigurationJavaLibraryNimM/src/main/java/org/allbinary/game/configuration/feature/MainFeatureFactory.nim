@@ -31,6 +31,7 @@ type
 proc newMainFeatureFactory*(): MainFeatureFactory
 proc getInstance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory {.discardable.}
 
+
 var MainFeatureFactory_instanceValue: MainFeatureFactory
 var MainFeatureFactory_instanceSet = false
 proc instance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory =
         MainFeatureFactory_instanceSet = true
         MainFeatureFactory_instanceValue = newMainFeatureFactory()
     MainFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMainFeatureFactory(this: MainFeatureFactory) =
@@ -57,4 +59,10 @@ proc newMainFeatureFactory*(): MainFeatureFactory =
 
 proc getInstance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory {.discardable.} =
         return MainFeatureFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckMainFeatureFactory() {.used.} =
+        discard MainFeatureFactory.getInstance()
+        discard MainFeatureFactory.instance
+
 

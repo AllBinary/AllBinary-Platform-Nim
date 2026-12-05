@@ -1,202 +1,189 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.search
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    SearchParams* = ref object of JObject
+        columnsAndSearchValues*: HashMap
+        order*: string
+        sortBy*: string
+        listLength*: string
+        startPage*: string
+        endPage*: string
+
+proc newSearchParams*(request: HttpServletRequest): SearchParams
+proc initSearchParams*(this: SearchParams, request: HttpServletRequest)
+method add*(this: SearchParams, column: string, value: string) {.base.}
+method setOrder*(this: SearchParams, value: string) {.base.}
+method setSortBy*(this: SearchParams, value: string) {.base.}
+method setLength*(this: SearchParams, value: string) {.base.}
+method setStartPage*(this: SearchParams, value: string) {.base.}
+method setEndPage*(this: SearchParams, value: string) {.base.}
+method get*(this: SearchParams): HashMap {.base, discardable.}
+method getOrder*(this: SearchParams): string {.base, discardable.}
+method getSortBy*(this: SearchParams): string {.base, discardable.}
+method getLength*(this: SearchParams): string {.base, discardable.}
+method getLengthInt*(this: SearchParams): int32 {.base, discardable.}
+method getStartPage*(this: SearchParams): string {.base, discardable.}
+method getEndPage*(this: SearchParams): string {.base, discardable.}
+method getStartPageInt*(this: SearchParams): int32 {.base, discardable.}
+method getEndPageInt*(this: SearchParams): int32 {.base, discardable.}
+method getParamsNode*(this: SearchParams, document: Document): Node {.base, discardable.}
+method getFieldsNode*(this: SearchParams, document: Document): Node {.base, discardable.}
+method getOrderNode*(this: SearchParams, document: Document): Node {.base, discardable.}
+method getSortByNode*(this: SearchParams, document: Document): Node {.base, discardable.}
+method getLengthNode*(this: SearchParams, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/data/tree/dom/ToDomHelper as ToDomHelperModule
+export ToDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
 
 
-
-class SearchParams:
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        self.columnsAndSearchValues: HashMap = None
-        self.order: str = None
-        self.sortBy: str = None
-        self.listLength: str = None
-        self.startPage: str = None
-        self.endPage: str = None
+# Java field initializers run after the base initializer
+proc initFieldsSearchParams(this: SearchParams) =
     
+    this.order = ""
+    this.sortBy = ""
+    this.listLength = ""
+    this.startPage = ""
+    this.endPage = ""
+    discard
 
-    def __init__(self, request: HttpServletRequest) -> None:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.StdUtil import StdUtil
-        self._init_fields()
-        self.columnsAndSearchValues = StdUtil.getInstance().createHashMap()
-        self.setLength(request.getParameter(SearchData.LENGTH))
-        self.setOrder(request.getParameter(SearchData.ORDER))
-        page: str = request.getParameter(SearchData.PAGE)
-        self.setStartPage(page)
-        self.setEndPage(page)
-        self.setSortBy(request.getParameter(SearchData.SORTBY))
-        index: int = 0
-        columnName: str = request.getParameter(str(SearchData.COLUMNNAME) + "[0]")
-        columnValue: str = request.getParameter(str(SearchData.COLUMNVALUE) + "[0]")
-        while columnName is not None:
-            self.add(columnName, columnValue)
-            index += 1
-            columnName = request.getParameter(str(SearchData.COLUMNNAME) + "[" + str(index) + "]")
-            columnValue = request.getParameter(str(SearchData.COLUMNVALUE) + "[" + str(index) + "]")
-    
+proc initSearchParams*(this: SearchParams, request: HttpServletRequest) =
+        this.initFieldsSearchParams()
+        this.columnsAndSearchValues = StdUtil.getInstance().createHashMap()
+        this.setLength(request.getParameter(SearchData.LENGTH))
+        this.setOrder(request.getParameter(SearchData.ORDER))
+        var page: string = request.getParameter(SearchData.PAGE)
+        this.setStartPage(page)
+        this.setEndPage(page)
+        this.setSortBy(request.getParameter(SearchData.SORTBY))
+        var index: int32 = 0
+        var columnName: string = request.getParameter(jstr(SearchData.COLUMNNAME) & jstr("[0]"))
+        var columnValue: string = request.getParameter(jstr(SearchData.COLUMNVALUE) & jstr("[0]"))
+        while (not jIsNil(columnName)):
+            this.add(columnName, columnValue)
+            index = index +% 1
+            columnName = request.getParameter(jstr(jstr(jstr(SearchData.COLUMNNAME) & jstr("[")) & jstr(index)) & jstr("]"))
+            columnValue = request.getParameter(jstr(jstr(jstr(SearchData.COLUMNVALUE) & jstr("[")) & jstr(index)) & jstr("]"))
 
-    def add(self, column: str, value: str) -> None:
-        self.columnsAndSearchValues.put(column, value)
-    
+proc newSearchParams*(request: HttpServletRequest): SearchParams =
+    result = SearchParams()
+    initSearchParams(result, request)
 
-    def setOrder(self, value: str) -> None:
-        self.order = value
-    
+method add*(this: SearchParams, column: string, value: string) {.base.} =
+        this.columnsAndSearchValues.put(column, value)
 
-    def setSortBy(self, value: str) -> None:
-        self.sortBy = value
-    
+method setOrder*(this: SearchParams, value: string) {.base.} =
+        this.order = value
 
-    def setLength(self, value: str) -> None:
-        self.listLength = value
-    
+method setSortBy*(this: SearchParams, value: string) {.base.} =
+        this.sortBy = value
 
-    def setStartPage(self, value: str) -> None:
-        self.startPage = value
-    
+method setLength*(this: SearchParams, value: string) {.base.} =
+        this.listLength = value
 
-    def setEndPage(self, value: str) -> None:
-        self.endPage = value
-    
+method setStartPage*(this: SearchParams, value: string) {.base.} =
+        this.startPage = value
 
-    def get(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.columnsAndSearchValues
-    
+method setEndPage*(this: SearchParams, value: string) {.base.} =
+        this.endPage = value
 
-    def getOrder(self) -> str:
-        return self.order
-    
+method get*(this: SearchParams): HashMap {.base, discardable.} =
+        return this.columnsAndSearchValues
 
-    def getSortBy(self) -> str:
-        return self.sortBy
-    
+method getOrder*(this: SearchParams): string {.base, discardable.} =
+        return this.order
 
-    def getLength(self) -> str:
-        return self.listLength
-    
+method getSortBy*(this: SearchParams): string {.base, discardable.} =
+        return this.sortBy
 
-    def getLengthInt(self) -> int:
-        if self.listLength is not None:
-            return int(self.listLength)
+method getLength*(this: SearchParams): string {.base, discardable.} =
+        return this.listLength
+
+method getLengthInt*(this: SearchParams): int32 {.base, discardable.} =
+        if (not jIsNil(this.listLength)):
+            return this.listLength
         else:
-            return int(0)
-    
+            return 0
 
-    def getStartPage(self) -> str:
-        return self.startPage
-    
+method getStartPage*(this: SearchParams): string {.base, discardable.} =
+        return this.startPage
 
-    def getEndPage(self) -> str:
-        return self.endPage
-    
+method getEndPage*(this: SearchParams): string {.base, discardable.} =
+        return this.endPage
 
-    def getStartPageInt(self) -> int:
-        if self.startPage is not None:
-            return int(self.startPage)
+method getStartPageInt*(this: SearchParams): int32 {.base, discardable.} =
+        if (not jIsNil(this.startPage)):
+            return this.startPage
         else:
-            return int(0)
-    
+            return 0
 
-    def getEndPageInt(self) -> int:
-        if self.endPage is not None:
-            return int(self.endPage)
+method getEndPageInt*(this: SearchParams): int32 {.base, discardable.} =
+        if (not jIsNil(this.endPage)):
+            return this.endPage
         else:
-            return int(0)
-    
+            return 0
 
-    # throws Exception
-    def getParamsNode(self, document: Document) -> Node:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        paramsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.PARAMS, SearchData.PARAMS)
-        paramsNode.appendChild(self.getFieldsNode(document))
-        paramsNode.appendChild(self.getOrderNode(document))
-        paramsNode.appendChild(self.getSortByNode(document))
-        paramsNode.appendChild(self.getLengthNode(document))
+method getParamsNode*(this: SearchParams, document: Document): Node {.base, discardable.} =
+        var paramsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.PARAMS, SearchData.PARAMS)
+        paramsNode.appendChild(this.getFieldsNode(document))
+        paramsNode.appendChild(this.getOrderNode(document))
+        paramsNode.appendChild(this.getSortByNode(document))
+        paramsNode.appendChild(this.getLengthNode(document))
         return paramsNode
-    
 
-    # throws Exception
-    def getFieldsNode(self, document: Document) -> Node:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from java.util.Set import Set
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        fieldsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.FIELDS, str(int(self.columnsAndSearchValues.size())))
-        set: Set = self.columnsAndSearchValues.keySet()
-        searchValueArray: list[object] = set.toArray()
-        size: int = len(searchValueArray)
-        for index in range(0, size):
-            key: str = searchValueArray[index]
-            searchValue: str = self.columnsAndSearchValues.get(key)
-            fieldsNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)))
+method getFieldsNode*(this: SearchParams, document: Document): Node {.base, discardable.} =
+        var fieldsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.FIELDS, this.columnsAndSearchValues.size().toString())
+        var set: Set = this.columnsAndSearchValues.keySet()
+        let searchValueArray: JArray[JObject] = set.toArray()
+        let size: int32 = searchValueArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var key: string = jstr(searchValueArray[index])
+                var searchValue: string = jstr(this.columnsAndSearchValues.get(key))
+                fieldsNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)))
         return fieldsNode
-    
 
-    # throws Exception
-    def getOrderNode(self, document: Document) -> Node:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.ORDER, ToDomHelper.convertNull(self.getOrder()))
-    
+method getOrderNode*(this: SearchParams, document: Document): Node {.base, discardable.} =
+        return ModDomHelper.createNameValueNodes(document, SearchData.ORDER, ToDomHelper.convertNull(this.getOrder()))
 
-    # throws Exception
-    def getSortByNode(self, document: Document) -> Node:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.SORTBY, ToDomHelper.convertNull(self.getSortBy()))
-    
+method getSortByNode*(this: SearchParams, document: Document): Node {.base, discardable.} =
+        return ModDomHelper.createNameValueNodes(document, SearchData.SORTBY, ToDomHelper.convertNull(this.getSortBy()))
 
-    # throws Exception
-    def getLengthNode(self, document: Document) -> Node:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.LENGTH, ToDomHelper.convertNull(self.getLength()))
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method getLengthNode*(this: SearchParams, document: Document): Node {.base, discardable.} =
+        return ModDomHelper.createNameValueNodes(document, SearchData.LENGTH, ToDomHelper.convertNull(this.getLength()))
 

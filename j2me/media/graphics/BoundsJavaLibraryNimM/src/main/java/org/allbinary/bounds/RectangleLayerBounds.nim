@@ -32,6 +32,7 @@ proc initRectangleLayerBounds*(this: RectangleLayerBounds, rectangle: Rectangle)
 method visit*(this: RectangleLayerBounds, boundsVisitorInterface: BoundsVisitorInterface)
 
 
+
 proc initRectangleLayerBounds*(this: RectangleLayerBounds, rectangle: Rectangle) =
         initLayerBounds(this, rectangle)
 

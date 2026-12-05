@@ -19,6 +19,7 @@ proc newTouchButtonResource*(resource: string, hint: string): TouchButtonResourc
 proc initTouchButtonResource*(this: TouchButtonResource, resource: string, hint: string)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsTouchButtonResource(this: TouchButtonResource) =
     

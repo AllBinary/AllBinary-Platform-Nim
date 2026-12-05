@@ -32,6 +32,7 @@ proc initHealthBarTwodAnimation*(this: HealthBarTwodAnimation, layerInterface: A
 method paintXY*(this: HealthBarTwodAnimation, graphics: Graphics, x: int32, y: int32)
 
 
+
 proc initHealthBarTwodAnimation*(this: HealthBarTwodAnimation, layerInterface: AllBinaryLayer, location: int32) =
         initHealthBarAnimation(this, layerInterface, location)
 

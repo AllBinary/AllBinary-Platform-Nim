@@ -1,49 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.visitor
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/io/file/visitor/BooleanFileVisitor as BooleanFileVisitorModule
+export BooleanFileVisitorModule
 
-from org.allbinary.logic.io.file.visitor.BooleanFileVisitor import BooleanFileVisitor
+type
+    IncludeFileExtensionsBooleanFileVisitor* = ref object of BooleanFileVisitor
+
+proc newIncludeFileExtensionsBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): IncludeFileExtensionsBooleanFileVisitor
+proc initIncludeFileExtensionsBooleanFileVisitor*(this: IncludeFileExtensionsBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList)
+method visit*(this: IncludeFileExtensionsBooleanFileVisitor, file: AbFile): bool {.discardable.}
+method visit*(this: IncludeFileExtensionsBooleanFileVisitor, file: AbFile, fileNameString: string): bool {.discardable.}
 
 
-class IncludeFileExtensionsBooleanFileVisitor(BooleanFileVisitor):
-    
 
-    def __init__(self, filterStringBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().__init__(filterStringBasicArrayList)
-    
+proc initIncludeFileExtensionsBooleanFileVisitor*(this: IncludeFileExtensionsBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList) =
+        initBooleanFileVisitor(this, filterStringBasicArrayList)
 
-    def visit(self, file: AbFile) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        if self.getFilterStringBasicArrayList().size() == 0:
-            return False
-        return super().visit(file)
-    
+proc newIncludeFileExtensionsBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): IncludeFileExtensionsBooleanFileVisitor =
+    result = IncludeFileExtensionsBooleanFileVisitor()
+    initIncludeFileExtensionsBooleanFileVisitor(result, filterStringBasicArrayList)
 
-    # Java overloaded method: Python keeps the last definition
-    def visit(self, file: AbFile, fileNameString: str) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        fileNameAndExtension: str = file.getPath()
-        if len(fileNameAndExtension) > len(fileNameString):
-            startIndex: int = len(fileNameAndExtension) - len(fileNameString)
-            fileName: str = fileNameAndExtension[startIndex:]
-            if ((fileName > fileNameString) - (fileName < fileNameString)) == 0:
-                return True
-        return False
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method visit*(this: IncludeFileExtensionsBooleanFileVisitor, file: AbFile): bool {.discardable.} =
+        if this.getFilterStringBasicArrayList().size() == 0:
+            return false
+        return procCall BooleanFileVisitor(this).visit(file)
 
+method visit*(this: IncludeFileExtensionsBooleanFileVisitor, file: AbFile, fileNameString: string): bool {.discardable.} =
+        var fileNameAndExtension: string = file.getPath()
+        if jLength(fileNameAndExtension) > jLength(fileNameString):
+            var startIndex: int32 = jLength(fileNameAndExtension) -% jLength(fileNameString)
+            var fileName: string = jSubstring(fileNameAndExtension, startIndex)
+            if jCompareTo(fileName, fileNameString) == 0:
+                return true
+        return false
+
+when declared(newIncludeFileExtensionsBooleanFileVisitorHook1):
+    newIncludeFileExtensionsBooleanFileVisitorHook1 = proc (filterStringBasicArrayList: BasicArrayList): BooleanFileVisitor = newIncludeFileExtensionsBooleanFileVisitor(filterStringBasicArrayList)
 

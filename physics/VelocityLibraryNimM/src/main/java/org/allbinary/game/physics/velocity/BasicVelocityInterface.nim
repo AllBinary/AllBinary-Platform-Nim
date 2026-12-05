@@ -27,6 +27,9 @@ export AngleModule
 type
     BasicVelocityInterface* = ref object of JObject
 
+proc newBasicVelocityInterface*(): BasicVelocityInterface = BasicVelocityInterface()
+
+
 
 method getVelocityXBasicDecimalP*(this: BasicVelocityInterface): BasicDecimal {.base, discardable.} =
         raise newJException("AbstractMethodError", "getVelocityXBasicDecimalP")

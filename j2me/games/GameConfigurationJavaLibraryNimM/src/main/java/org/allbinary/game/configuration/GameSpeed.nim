@@ -25,6 +25,7 @@ proc newGameSpeed*(): GameSpeed
 method getSpeed*(this: GameSpeed): int32 {.base, discardable.}
 method getDelay*(this: GameSpeed): int32 {.base, discardable.}
 proc getInstance*(t: typedesc[GameSpeed]): GameSpeed {.discardable.}
+
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
 export GameConfigurationCentralModule
 import org/allbinary/game/configuration/GameConfiguration as GameConfigurationModule
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[GameSpeed]): GameSpeed =
         GameSpeed_instanceSet = true
         GameSpeed_instanceValue = newGameSpeed()
     GameSpeed_instanceValue
+
 
 proc initGameSpeed*(this: GameSpeed) =
     discard
@@ -55,4 +57,10 @@ method getDelay*(this: GameSpeed): int32 {.base, discardable.} =
 
 proc getInstance*(t: typedesc[GameSpeed]): GameSpeed {.discardable.} =
         return GameSpeed.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameSpeed() {.used.} =
+        discard GameSpeed.getInstance()
+        discard GameSpeed.instance
+
 

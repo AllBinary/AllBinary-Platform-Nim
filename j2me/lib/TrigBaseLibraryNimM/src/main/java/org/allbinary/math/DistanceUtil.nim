@@ -28,6 +28,7 @@ proc newDistanceUtil*(): DistanceUtil
 proc getInstance*(t: typedesc[DistanceUtil]): DistanceUtil {.discardable.}
 method getDistance*(this: DistanceUtil, x1: int32, y1: int32, x2: int32, y2: int32): int32 {.base, discardable.}
 
+
 var DistanceUtil_instanceValue: DistanceUtil
 var DistanceUtil_instanceSet = false
 proc instance*(t: typedesc[DistanceUtil]): DistanceUtil =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[DistanceUtil]): DistanceUtil =
         DistanceUtil_instanceSet = true
         DistanceUtil_instanceValue = newDistanceUtil()
     DistanceUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDistanceUtil(this: DistanceUtil) =
@@ -55,4 +57,10 @@ method getDistance*(this: DistanceUtil, x1: int32, y1: int32, x2: int32, y2: int
         let dx: int32 = x1 -% x2
         let dy: int32 = y1 -% y2
         return this.mathUtil.sqrt((dx *% dx) +% (dy *% dy))
+
+when defined(jStaticCheck):
+    proc jStaticCheckDistanceUtil() {.used.} =
+        discard DistanceUtil.getInstance()
+        discard DistanceUtil.instance
+
 

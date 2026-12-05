@@ -27,6 +27,7 @@ type
 proc newPostLoadPlatformImage*(): PostLoadPlatformImage
 proc getInstance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage {.discardable.}
 
+
 var PostLoadPlatformImage_instanceValue: PostLoadPlatformImage
 var PostLoadPlatformImage_instanceSet = false
 proc instance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage =
         PostLoadPlatformImage_instanceSet = true
         PostLoadPlatformImage_instanceValue = newPostLoadPlatformImage()
     PostLoadPlatformImage_instanceValue
+
 
 proc initPostLoadPlatformImage*(this: PostLoadPlatformImage) =
     initPlatformImage(this)
@@ -44,6 +46,12 @@ proc newPostLoadPlatformImage*(): PostLoadPlatformImage =
 
 proc getInstance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage {.discardable.} =
         return PostLoadPlatformImage.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckPostLoadPlatformImage() {.used.} =
+        discard PostLoadPlatformImage.getInstance()
+        discard PostLoadPlatformImage.instance
+
 
 when declared(newPostLoadPlatformImageHook0):
     newPostLoadPlatformImageHook0 = proc (): PlatformImage = newPostLoadPlatformImage()

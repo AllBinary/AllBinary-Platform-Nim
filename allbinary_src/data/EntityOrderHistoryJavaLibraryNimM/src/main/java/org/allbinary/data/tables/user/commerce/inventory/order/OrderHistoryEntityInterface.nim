@@ -1,75 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.order
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/inventory/order/Order as OrderModule
+export OrderModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistory as OrderHistoryModule
+export OrderHistoryModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    OrderHistoryEntityInterface* = ref object of BasicDataTableInterface
+
+proc newOrderHistoryEntityInterface*(): OrderHistoryEntityInterface = OrderHistoryEntityInterface()
 
 
-# Java interface
-class OrderHistoryEntityInterface(BasicDataTableInterface):
-    
 
-    def insert(self, userName: str, order: Order) -> None:
-        from org.allbinary.business.user.commerce.inventory.order.Order import Order
-        raise NotImplementedError()
-    
+method insert*(this: OrderHistoryEntityInterface, userName: string, order: Order) {.base.} =
+        raise newJException("AbstractMethodError", "insert")
 
-    def setStatus(self, orderId: str, status: str) -> None:
-        raise NotImplementedError()
-    
+method setStatus*(this: OrderHistoryEntityInterface, orderId: string, status: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStatus")
 
-    def setPaymentMethod(self, orderId: str, status: str) -> None:
-        raise NotImplementedError()
-    
+method setPaymentMethod*(this: OrderHistoryEntityInterface, orderId: string, status: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPaymentMethod")
 
-    # throws Exception
-    def getStoreOrders(self, storeFrontInterface: StoreFrontInterface) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        raise NotImplementedError()
-    
+method getStoreOrders*(this: OrderHistoryEntityInterface, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreOrders")
 
-    # throws Exception
-    def getOrders(self, userName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getOrders*(this: OrderHistoryEntityInterface, userName: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOrders")
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getOrders(self, status: str, fromDate: str, toDate: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getOrders*(this: OrderHistoryEntityInterface, status: string, fromDate: string, toDate: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOrders")
 
-    # throws Exception
-    def getOrder(self, id: str) -> OrderHistory:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-        raise NotImplementedError()
-    
+method getOrder*(this: OrderHistoryEntityInterface, id: string): OrderHistory {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOrder")
 
-    # throws Exception
-    def update(self, whereHashMap: HashMap, orderHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.order.Order import Order
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-
+method update*(this: OrderHistoryEntityInterface, whereHashMap: HashMap, orderHashMap: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

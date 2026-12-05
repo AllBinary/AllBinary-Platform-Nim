@@ -21,6 +21,9 @@ import allbinary_java
 type
     DemoPaintableInterface* = ref object of JObject
 
+proc newDemoPaintableInterface*(): DemoPaintableInterface = DemoPaintableInterface()
+
+
 
 method showGamePaintable*(this: DemoPaintableInterface) {.base.} =
         raise newJException("AbstractMethodError", "showGamePaintable")

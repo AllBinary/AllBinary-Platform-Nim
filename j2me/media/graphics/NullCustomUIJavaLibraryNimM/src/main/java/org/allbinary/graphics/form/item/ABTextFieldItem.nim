@@ -28,6 +28,7 @@ method setFocus*(this: ABTextFieldItem, state: bool) {.base.}
 method getFontHeight*(this: ABTextFieldItem): int32 {.base, discardable.}
 method setBackgroundBasicColorP*(this: ABTextFieldItem, basicColor: BasicColor) {.base.}
 method setForegroundBasicColorP*(this: ABTextFieldItem, basicColor: BasicColor) {.base.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

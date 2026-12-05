@@ -28,6 +28,7 @@ type
 proc newGamePersistanceStrings*(): GamePersistanceStrings
 proc getInstance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings {.discardable.}
 
+
 var GamePersistanceStrings_instanceValue: GamePersistanceStrings
 var GamePersistanceStrings_instanceSet = false
 proc instance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings =
         GamePersistanceStrings_instanceSet = true
         GamePersistanceStrings_instanceValue = newGamePersistanceStrings()
     GamePersistanceStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGamePersistanceStrings(this: GamePersistanceStrings) =
@@ -53,4 +55,10 @@ proc newGamePersistanceStrings*(): GamePersistanceStrings =
 
 proc getInstance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings {.discardable.} =
         return GamePersistanceStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGamePersistanceStrings() {.used.} =
+        discard GamePersistanceStrings.getInstance()
+        discard GamePersistanceStrings.instance
+
 

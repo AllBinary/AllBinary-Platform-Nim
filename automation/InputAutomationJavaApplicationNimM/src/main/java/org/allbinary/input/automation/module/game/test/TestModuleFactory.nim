@@ -1,65 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.game.test
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/AbstractInputAutomationFactory as AbstractInputAutomationFactoryModule
+export AbstractInputAutomationFactoryModule
+import org/allbinary/input/automation/module/configuration/BlankModuleConfigurationJPanel as BlankModuleConfigurationJPanelModule
+export BlankModuleConfigurationJPanelModule
+import org/allbinary/thread/RunnableInterface as RunnableInterfaceModule
+export RunnableInterfaceModule
+import org/allbinary/input/automation/module/game/test/JPanel as JPanelModule
+export JPanelModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.automation.module.AbstractInputAutomationFactory import AbstractInputAutomationFactory
+type
+    TestModuleFactory* = ref object of AbstractInputAutomationFactory
+        blankModuleConfigurationJPanel*: BlankModuleConfigurationJPanel
+
+proc newTestModuleFactory*(): TestModuleFactory
+proc initTestModuleFactory*(this: TestModuleFactory)
+method getName*(this: TestModuleFactory): string {.discardable.}
+method getConfigurationJPanel*(this: TestModuleFactory): JPanel {.discardable.}
+method getInstance*(this: TestModuleFactory): RunnableInterface {.discardable.}
+
+import org/allbinary/input/automation/module/InputAutomationModuleData as InputAutomationModuleDataModule
+export InputAutomationModuleDataModule
+
+var TestModuleFactory_NAMEValue: string
+var TestModuleFactory_NAMESet = false
+proc NAME*(t: typedesc[TestModuleFactory]): string =
+    if not TestModuleFactory_NAMESet:
+        TestModuleFactory_NAMESet = true
+        TestModuleFactory_NAMEValue = jstr("Test New Game") & jstr(InputAutomationModuleData.MODULE_NAME_END)
+    TestModuleFactory_NAMEValue
+proc `NAME=`*(t: typedesc[TestModuleFactory], value: string) =
+    TestModuleFactory_NAMESet = true
+    TestModuleFactory_NAMEValue = value
 
 
-class TestModuleFactory(AbstractInputAutomationFactory):
-    NAME: str = None
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel import BlankModuleConfigurationJPanel
-        self.blankModuleConfigurationJPanel: BlankModuleConfigurationJPanel = None
+# Java field initializers run after the base initializer
+proc initFieldsTestModuleFactory(this: TestModuleFactory) =
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel import BlankModuleConfigurationJPanel
-        super().__init__(TestModuleFactory.NAME, BlankModuleConfigurationJPanel())
-        self._init_fields()
-    
+proc initTestModuleFactory*(this: TestModuleFactory) =
+        initAbstractInputAutomationFactory(this, TestModuleFactory.NAME, newBlankModuleConfigurationJPanel())
+        this.initFieldsTestModuleFactory()
 
-    def getName(self) -> str:
+proc newTestModuleFactory*(): TestModuleFactory =
+    result = TestModuleFactory()
+    initTestModuleFactory(result)
+
+method getName*(this: TestModuleFactory): string {.discardable.} =
         return TestModuleFactory.NAME
-    
 
-    def getConfigurationJPanel(self) -> JPanel:
-        return self.blankModuleConfigurationJPanel
-    
+method getConfigurationJPanel*(this: TestModuleFactory): JPanel {.discardable.} =
+        return this.blankModuleConfigurationJPanel
 
-    # throws Exception
-    def getInstance(self) -> RunnableInterface:
-        with self._lock:
-            return self._getInstance_unlocked()
+method getInstance*(this: TestModuleFactory): RunnableInterface {.discardable.} =
+        return nil
 
-    def _getInstance_unlocked(self) -> RunnableInterface:
-        from org.allbinary.thread.RunnableInterface import RunnableInterface
-        return None
-# from javax.swing import *
-# from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
-# from org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel import BlankModuleConfigurationJPanel
-# from org.allbinary.thread.RunnableInterface import RunnableInterface
+when defined(jStaticCheck):
+    proc jStaticCheckTestModuleFactory() {.used.} =
+        discard TestModuleFactory.NAME
 
 
-def _TestModuleFactory_NAME() -> object:
-    from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
-    return "Test New Game" + str(InputAutomationModuleData.MODULE_NAME_END)
-
-lazy_static(TestModuleFactory, "NAME", _TestModuleFactory_NAME)
+when declared(newTestModuleFactoryHook0):
+    newTestModuleFactoryHook0 = proc (): AbstractInputAutomationFactory = newTestModuleFactory()
 

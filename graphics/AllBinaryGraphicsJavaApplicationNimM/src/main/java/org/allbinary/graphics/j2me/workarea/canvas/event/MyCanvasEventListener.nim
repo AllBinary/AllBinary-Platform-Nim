@@ -1,54 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEvent as MyCanvasEventModule
+export MyCanvasEventModule
+
+type
+    MyCanvasEventListener* = ref object of JObject
+
+proc newMyCanvasEventListener*(): MyCanvasEventListener = MyCanvasEventListener()
 
 
 
-# Java interface
-class MyCanvasEventListener:
-    
+method delete*(this: MyCanvasEventListener, evt: MyCanvasEvent) {.base.} =
+        raise newJException("AbstractMethodError", "delete")
 
-    def delete(self, evt: MyCanvasEvent) -> None:
-        raise NotImplementedError()
-    
+method duplicate*(this: MyCanvasEventListener, evt: MyCanvasEvent) {.base.} =
+        raise newJException("AbstractMethodError", "duplicate")
 
-    # throws Exception
-    def duplicate(self, evt: MyCanvasEvent) -> None:
-        raise NotImplementedError()
-    
+method select*(this: MyCanvasEventListener, evt: MyCanvasEvent) {.base.} =
+        raise newJException("AbstractMethodError", "select")
 
-    def select(self, evt: MyCanvasEvent) -> None:
-        raise NotImplementedError()
-    
+method rotate*(this: MyCanvasEventListener, evt: MyCanvasEvent) {.base.} =
+        raise newJException("AbstractMethodError", "rotate")
 
-    def rotate(self, evt: MyCanvasEvent) -> None:
-        raise NotImplementedError()
-    
+method explode*(this: MyCanvasEventListener, evt: MyCanvasEvent) {.base.} =
+        raise newJException("AbstractMethodError", "explode")
 
-    def explode(self, evt: MyCanvasEvent) -> None:
-        raise NotImplementedError()
-    
+method autoExplode*(this: MyCanvasEventListener, evt: MyCanvasEvent) {.base.} =
+        raise newJException("AbstractMethodError", "autoExplode")
 
-    # throws Exception
-    def autoExplode(self, evt: MyCanvasEvent) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def center(self, evt: MyCanvasEvent) -> None:
-        raise NotImplementedError()
-
+method center*(this: MyCanvasEventListener, evt: MyCanvasEvent) {.base.} =
+        raise newJException("AbstractMethodError", "center")
 

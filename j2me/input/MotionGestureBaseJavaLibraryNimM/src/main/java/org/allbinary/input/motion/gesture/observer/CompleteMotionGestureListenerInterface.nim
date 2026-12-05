@@ -23,6 +23,9 @@ export BasicArrayListModule
 type
     CompleteMotionGestureListenerInterface* = ref object of JObject
 
+proc newCompleteMotionGestureListenerInterface*(): CompleteMotionGestureListenerInterface = CompleteMotionGestureListenerInterface()
+
+
 
 method onMotionGestureCompleted*(this: CompleteMotionGestureListenerInterface, list: BasicArrayList) {.base.} =
         raise newJException("AbstractMethodError", "onMotionGestureCompleted")

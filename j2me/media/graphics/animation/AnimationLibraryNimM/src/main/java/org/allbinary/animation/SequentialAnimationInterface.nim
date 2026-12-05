@@ -26,6 +26,9 @@ type
     SequentialAnimationInterface* = ref object of AnimationInterface
 
 converter jAsSequenceInterface*(value: SequentialAnimationInterface): SequenceInterface = cast[SequenceInterface](value)
+proc newSequentialAnimationInterface*(): SequentialAnimationInterface = SequentialAnimationInterface()
+
+
 
 method getSize*(this: SequentialAnimationInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getSize")

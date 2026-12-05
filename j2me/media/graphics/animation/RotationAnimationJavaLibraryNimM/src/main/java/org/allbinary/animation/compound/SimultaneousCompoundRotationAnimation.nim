@@ -58,6 +58,7 @@ method getAngleInfoP*(this: SimultaneousCompoundRotationAnimation): AngleInfo {.
 method getAnimationInterfaceArray*(this: SimultaneousCompoundRotationAnimation): JArray[RotationAnimation] {.base, discardable.}
 method setAnimationInterfaceArray*(this: SimultaneousCompoundRotationAnimation, animationInterfaceArray: JArray[RotationAnimation]) {.base.}
 method set*(this: SimultaneousCompoundRotationAnimation, gl: GL)
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 import org/allbinary/math/AngleFactory as AngleFactoryModule

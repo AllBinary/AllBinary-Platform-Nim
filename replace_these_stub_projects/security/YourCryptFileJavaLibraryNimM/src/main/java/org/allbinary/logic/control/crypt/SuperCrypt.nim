@@ -1,23 +1,41 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.crypt
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    SuperCrypt* = ref object of JObject
+
+proc newSuperCrypt*(key: int32): SuperCrypt
+proc initSuperCrypt*(this: SuperCrypt, key: int32)
+method encrypt*(this: SuperCrypt, value: string): string {.base, discardable.}
+method decrypt*(this: SuperCrypt, value: string): string {.base, discardable.}
+
+var SuperCrypt_KEYMAXValue: int32
+var SuperCrypt_KEYMAXSet = false
+proc KEYMAX*(t: typedesc[SuperCrypt]): int32 =
+    if not SuperCrypt_KEYMAXSet:
+        SuperCrypt_KEYMAXSet = true
+        SuperCrypt_KEYMAXValue = 0
+    SuperCrypt_KEYMAXValue
+proc `KEYMAX=`*(t: typedesc[SuperCrypt], value: int32) =
+    SuperCrypt_KEYMAXSet = true
+    SuperCrypt_KEYMAXValue = value
 
 
 
-class SuperCrypt:
-    KEYMAX: int = 0
-    
+proc initSuperCrypt*(this: SuperCrypt, key: int32) =
+        discard
+        discard
 
-    def __init__(self, key: int) -> None:
-        pass
-    
+proc newSuperCrypt*(key: int32): SuperCrypt =
+    result = SuperCrypt()
+    initSuperCrypt(result, key)
 
-    def encrypt(self, value: str) -> str:
-        return None
-    
+method encrypt*(this: SuperCrypt, value: string): string {.base, discardable.} =
+        return ""
 
-    def decrypt(self, value: str) -> str:
-        return None
-
+method decrypt*(this: SuperCrypt, value: string): string {.base, discardable.} =
+        return ""
 

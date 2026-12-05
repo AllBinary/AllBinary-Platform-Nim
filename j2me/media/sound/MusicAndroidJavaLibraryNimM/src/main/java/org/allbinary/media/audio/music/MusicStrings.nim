@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio.music
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MusicStrings* = ref object of JObject
+        SONG_EXTRA*: string
+        LEFT_VOLUME*: string
+        RIGHT_VOLUME*: string
+
+proc newMusicStrings*(): MusicStrings
+proc getInstance*(t: typedesc[MusicStrings]): MusicStrings {.discardable.}
 
 
-class MusicStrings:
-    instance: MusicStrings = None
+var MusicStrings_instanceValue: MusicStrings
+var MusicStrings_instanceSet = false
+proc instance*(t: typedesc[MusicStrings]): MusicStrings =
+    if not MusicStrings_instanceSet:
+        MusicStrings_instanceSet = true
+        MusicStrings_instanceValue = newMusicStrings()
+    MusicStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        self.SONG_EXTRA: str = "SONG"
-        self.LEFT_VOLUME: str = "LEFT_VOLUME"
-        self.RIGHT_VOLUME: str = "RIGHT_VOLUME"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsMusicStrings(this: MusicStrings) =
+    this.SONG_EXTRA = "SONG"
+    this.LEFT_VOLUME = "LEFT_VOLUME"
+    this.RIGHT_VOLUME = "RIGHT_VOLUME"
+    discard
 
-    @staticmethod
-    def getInstance() -> MusicStrings:
+proc initMusicStrings*(this: MusicStrings) =
+    this.initFieldsMusicStrings()
+
+proc newMusicStrings*(): MusicStrings =
+    result = MusicStrings()
+    initMusicStrings(result)
+
+proc getInstance*(t: typedesc[MusicStrings]): MusicStrings {.discardable.} =
         return MusicStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckMusicStrings() {.used.} =
+        discard MusicStrings.getInstance()
+        discard MusicStrings.instance
 
-def _MusicStrings_instance() -> object:
-    return MusicStrings()
-
-lazy_static(MusicStrings, "instance", _MusicStrings_instance)
 

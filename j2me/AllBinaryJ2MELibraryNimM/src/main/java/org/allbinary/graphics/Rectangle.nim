@@ -37,6 +37,7 @@ method setWidth*(this: Rectangle, width: int32) {.base.}
 method getHeight*(this: Rectangle): int32 {.base, discardable.}
 method setHeight*(this: Rectangle, height: int32) {.base.}
 method toString*(this: Rectangle): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule

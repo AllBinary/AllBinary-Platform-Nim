@@ -32,6 +32,7 @@ proc newCollidableNeverCollideBehaviorFactory*(): CollidableNeverCollideBehavior
 proc getInstance*(t: typedesc[CollidableNeverCollideBehaviorFactory]): CollidableNeverCollideBehaviorFactory {.discardable.}
 method createBehavior*(this: CollidableNeverCollideBehaviorFactory): CollidableBaseBehavior {.discardable.}
 
+
 var CollidableNeverCollideBehaviorFactory_instanceCValue: CollidableNeverCollideBehaviorFactory
 var CollidableNeverCollideBehaviorFactory_instanceCSet = false
 proc instanceC*(t: typedesc[CollidableNeverCollideBehaviorFactory]): CollidableNeverCollideBehaviorFactory =
@@ -39,6 +40,7 @@ proc instanceC*(t: typedesc[CollidableNeverCollideBehaviorFactory]): CollidableN
         CollidableNeverCollideBehaviorFactory_instanceCSet = true
         CollidableNeverCollideBehaviorFactory_instanceCValue = newCollidableNeverCollideBehaviorFactory()
     CollidableNeverCollideBehaviorFactory_instanceCValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCollidableNeverCollideBehaviorFactory(this: CollidableNeverCollideBehaviorFactory) =
@@ -58,6 +60,12 @@ proc getInstance*(t: typedesc[CollidableNeverCollideBehaviorFactory]): Collidabl
 
 method createBehavior*(this: CollidableNeverCollideBehaviorFactory): CollidableBaseBehavior {.discardable.} =
         return this.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCollidableNeverCollideBehaviorFactory() {.used.} =
+        discard CollidableNeverCollideBehaviorFactory.getInstance()
+        discard CollidableNeverCollideBehaviorFactory.instanceC
+
 
 when declared(newCollidableNeverCollideBehaviorFactoryHook0):
     newCollidableNeverCollideBehaviorFactoryHook0 = proc (): CollidableBaseBehaviorFactory = newCollidableNeverCollideBehaviorFactory()

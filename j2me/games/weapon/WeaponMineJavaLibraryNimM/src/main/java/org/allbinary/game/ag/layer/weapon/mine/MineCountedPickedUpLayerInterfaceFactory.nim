@@ -46,6 +46,7 @@ proc init*(t: typedesc[MineCountedPickedUpLayerInterfaceFactory])
 proc getInstance*(t: typedesc[MineCountedPickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface {.discardable.}
 method getTotal*(this: MineCountedPickedUpLayerInterfaceFactory): int32 {.discardable.}
 method getNextInstance*(this: MineCountedPickedUpLayerInterfaceFactory, hashtable: ABHashtable, x: int32, y: int32, z: int32): AllBinaryLayer {.discardable.}
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/game/layer/pickup/IconLayerFactory as IconLayerFactoryModule
@@ -69,6 +70,7 @@ proc pickedUpLayerInterfaceFactoryInterface*(t: typedesc[MineCountedPickedUpLaye
 proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[MineCountedPickedUpLayerInterfaceFactory], value: PickedUpLayerInterfaceFactoryInterface) =
     MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
     MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMineCountedPickedUpLayerInterfaceFactory(this: MineCountedPickedUpLayerInterfaceFactory) =
@@ -99,6 +101,13 @@ method getNextInstance*(this: MineCountedPickedUpLayerInterfaceFactory, hashtabl
         let angle: int32 = jUnboxInteger(hashtable.get(JObject(JObject(this.smallIntegerSingletonFactory.getAt(1)))))
         let scoreableInterface: ScoreableInterface = ScoreableInterface(JObject(sourceLayerInterface))
         return this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, int32(angle.intValue()), 0, this.weaponProperties, scoreableInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMineCountedPickedUpLayerInterfaceFactory() {.used.} =
+        MineCountedPickedUpLayerInterfaceFactory.init()
+        discard MineCountedPickedUpLayerInterfaceFactory.getInstance()
+        discard MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
 
 when declared(newMineCountedPickedUpLayerInterfaceFactoryHook0):
     newMineCountedPickedUpLayerInterfaceFactoryHook0 = proc (): CountedPickedUpLayerInterfaceFactory = newMineCountedPickedUpLayerInterfaceFactory()

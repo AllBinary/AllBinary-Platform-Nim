@@ -37,16 +37,18 @@ method getSize*(this: DropLayerFactory): int32 {.base, discardable.}
 method getRandomInstance*(this: DropLayerFactory): PickedUpLayerInterfaceFactoryInterface {.base, discardable.}
 method add*(this: DropLayerFactory, layerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface) {.base.}
 method getList*(this: DropLayerFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
 var DropLayerFactory_DROP_LAYER_FACTORYValue: DropLayerFactory
 var DropLayerFactory_DROP_LAYER_FACTORYSet = false
-proc DROP_LAYER_FACTORYStatic*(t: typedesc[DropLayerFactory]): DropLayerFactory =
+proc DROP_LAYER_FACTORYPrivate*(t: typedesc[DropLayerFactory]): DropLayerFactory =
     if not DropLayerFactory_DROP_LAYER_FACTORYSet:
         DropLayerFactory_DROP_LAYER_FACTORYSet = true
         DropLayerFactory_DROP_LAYER_FACTORYValue = newDropLayerFactory()
     DropLayerFactory_DROP_LAYER_FACTORYValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDropLayerFactory(this: DropLayerFactory) =
@@ -66,7 +68,7 @@ method clear*(this: DropLayerFactory) {.base.} =
         this.list.clear()
 
 proc getInstance*(t: typedesc[DropLayerFactory]): DropLayerFactory {.discardable.} =
-        return DropLayerFactory.DROP_LAYER_FACTORYStatic
+        return DropLayerFactory.DROP_LAYER_FACTORYPrivate
 
 method getSize*(this: DropLayerFactory): int32 {.base, discardable.} =
         return this.list.size()
@@ -79,4 +81,10 @@ method add*(this: DropLayerFactory, layerInterfaceFactoryInterface: PickedUpLaye
 
 method getList*(this: DropLayerFactory): BasicArrayList {.base, discardable.} =
         return this.list
+
+when defined(jStaticCheck):
+    proc jStaticCheckDropLayerFactory() {.used.} =
+        discard DropLayerFactory.getInstance()
+        discard DropLayerFactory.DROP_LAYER_FACTORYPrivate
+
 

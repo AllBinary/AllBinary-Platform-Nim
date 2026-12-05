@@ -1,31 +1,42 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.media
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/awt/image/RenderedImage as RenderedImageModule
+export RenderedImageModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+
+type
+    ImageIOUtil* = ref object of JObject
+
+proc newImageIOUtil*(): ImageIOUtil
+proc read*(t: typedesc[ImageIOUtil], file: AbFile): BufferedImage {.discardable.}
+proc write*(t: typedesc[ImageIOUtil], renderedImage: RenderedImage, name: string, file: AbFile): bool {.discardable.}
+
+import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
+export AbFileNativeUtilModule
 
 
+proc initImageIOUtil*(this: ImageIOUtil) =
+    discard
 
-class ImageIOUtil:
-    
+proc newImageIOUtil*(): ImageIOUtil =
+    result = ImageIOUtil()
+    initImageIOUtil(result)
 
-    # throws Exception
-    @staticmethod
-    def read(file: AbFile) -> BufferedImage:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
+proc read*(t: typedesc[ImageIOUtil], file: AbFile): BufferedImage {.discardable.} =
         return ImageIO.read(AbFileNativeUtil.get(file))
-    
 
-    # throws Exception
-    @staticmethod
-    def write(renderedImage: RenderedImage, name: str, file: AbFile) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
+proc write*(t: typedesc[ImageIOUtil], renderedImage: RenderedImage, name: string, file: AbFile): bool {.discardable.} =
         return ImageIO.write(renderedImage, name, AbFileNativeUtil.get(file))
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.awt.image.RenderedImage import RenderedImage
-# from javax.imageio.ImageIO import ImageIO
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageIOUtil() {.used.} =
+        discard ImageIOUtil.read(default(AbFile))
+        discard ImageIOUtil.write(default(RenderedImage), default(string), default(AbFile))
 
 

@@ -35,6 +35,15 @@ method getRawY*(this: GPoint): int32 {.base, discardable.}
 method getRawZ*(this: GPoint): int32 {.base, discardable.}
 method toString*(this: GPoint): string {.discardable.}
 proc toStringStatic*(t: typedesc[GPoint], x: int32, y: int32, z: int32): string {.discardable.}
+
+var GPoint_POINT_LABELValue: string
+var GPoint_POINT_LABELSet = false
+proc POINT_LABELPrivate*(t: typedesc[GPoint]): string =
+    if not GPoint_POINT_LABELSet:
+        GPoint_POINT_LABELSet = true
+        GPoint_POINT_LABELValue = "Point: "
+    GPoint_POINT_LABELValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/math/PositionStrings as PositionStringsModule
@@ -42,13 +51,6 @@ export PositionStringsModule
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 
-var GPoint_POINT_LABELValue: string
-var GPoint_POINT_LABELSet = false
-proc POINT_LABEL*(t: typedesc[GPoint]): string =
-    if not GPoint_POINT_LABELSet:
-        GPoint_POINT_LABELSet = true
-        GPoint_POINT_LABELValue = "Point: "
-    GPoint_POINT_LABELValue
 
 # Java field initializers run after the base initializer
 proc initFieldsGPoint(this: GPoint) =
@@ -94,7 +96,7 @@ method toString*(this: GPoint): string {.discardable.} =
 proc toStringStatic*(t: typedesc[GPoint], x: int32, y: int32, z: int32): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
         let positionStrings: PositionStrings = PositionStrings.getInstance()
-        stringBuffer.append(GPoint.POINT_LABEL)
+        stringBuffer.append(GPoint.POINT_LABELPrivate)
         stringBuffer.append(positionStrings.X_LABEL)
         stringBuffer.appendint(x)
         stringBuffer.append(CommonSeps.getInstance().SPACE)
@@ -104,4 +106,10 @@ proc toStringStatic*(t: typedesc[GPoint], x: int32, y: int32, z: int32): string 
         stringBuffer.append(positionStrings.Z_LABEL)
         stringBuffer.appendint(z)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGPoint() {.used.} =
+        discard GPoint.getInstance(default(GPoint))
+        discard GPoint.toStringStatic(default(int32), default(int32), default(int32))
+
 

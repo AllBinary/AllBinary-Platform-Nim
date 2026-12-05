@@ -1,310 +1,243 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    PaymentGatewayInterface* = ref object of TableMappingInterface
 
+proc newPaymentGatewayInterface*(): PaymentGatewayInterface = PaymentGatewayInterface()
 
-# Java interface
-class PaymentGatewayInterface(TableMappingInterface):
-    
 
-    def getEnable(self) -> str:
-        raise NotImplementedError()
-    
 
-    def getStoreName(self) -> str:
-        raise NotImplementedError()
-    
+method getEnable*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getEnable")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getStoreName*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreName")
 
-    def getPaymentMethod(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getMode(self) -> str:
-        raise NotImplementedError()
-    
+method getPaymentMethod*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPaymentMethod")
 
-    def getTestProtocol(self) -> str:
-        raise NotImplementedError()
-    
+method getMode*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMode")
 
-    def getTestServer(self) -> str:
-        raise NotImplementedError()
-    
+method getTestProtocol*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestProtocol")
 
-    def getTestPort(self) -> str:
-        raise NotImplementedError()
-    
+method getTestServer*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestServer")
 
-    def getTestPath(self) -> str:
-        raise NotImplementedError()
-    
+method getTestPort*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestPort")
 
-    def getServerProtocol(self) -> str:
-        raise NotImplementedError()
-    
+method getTestPath*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestPath")
 
-    def getServer(self) -> str:
-        raise NotImplementedError()
-    
+method getServerProtocol*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getServerProtocol")
 
-    def getServerPort(self) -> str:
-        raise NotImplementedError()
-    
+method getServer*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getServer")
 
-    def getServerPath(self) -> str:
-        raise NotImplementedError()
-    
+method getServerPort*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getServerPort")
 
-    def getUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getServerPath*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getServerPath")
 
-    def getPassword(self) -> str:
-        raise NotImplementedError()
-    
+method getUserName*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserName")
 
-    def getProxyProtocol(self) -> str:
-        raise NotImplementedError()
-    
+method getPassword*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPassword")
 
-    def getProxyServer(self) -> str:
-        raise NotImplementedError()
-    
+method getProxyProtocol*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProxyProtocol")
 
-    def getProxyPath(self) -> str:
-        raise NotImplementedError()
-    
+method getProxyServer*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProxyServer")
 
-    def getProxyPort(self) -> str:
-        raise NotImplementedError()
-    
+method getProxyPath*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProxyPath")
 
-    def getProxyUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getProxyPort*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProxyPort")
 
-    def getProxyPassword(self) -> str:
-        raise NotImplementedError()
-    
+method getProxyUserName*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProxyUserName")
 
-    def getTimeout(self) -> str:
-        raise NotImplementedError()
-    
+method getProxyPassword*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProxyPassword")
 
-    def getProxyTimeout(self) -> str:
-        raise NotImplementedError()
-    
+method getTimeout*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeout")
 
-    def getSpecial1(self) -> str:
-        raise NotImplementedError()
-    
+method getProxyTimeout*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProxyTimeout")
 
-    def getSpecial2(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial1*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial1")
 
-    def getSpecial3(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial2*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial2")
 
-    def getSpecial4(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial3*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial3")
 
-    def getSpecial5(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial4*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial4")
 
-    def getSpecial6(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial5*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial5")
 
-    def getSpecial7(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial6*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial6")
 
-    def getSpecial8(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial7*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial7")
 
-    def getSpecial9(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial8*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial8")
 
-    def getLastModified(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial9*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial9")
 
-    def getTimeEntered(self) -> str:
-        raise NotImplementedError()
-    
+method getLastModified*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastModified")
 
-    def setEnable(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method getTimeEntered*(this: PaymentGatewayInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeEntered")
 
-    def setStoreName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setEnable*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setEnable")
 
-    def setName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setStoreName*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStoreName")
 
-    def setPaymentMethod(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setName*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
 
-    def setMode(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPaymentMethod*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPaymentMethod")
 
-    def setTestProtocol(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setMode*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setMode")
 
-    def setTestServer(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTestProtocol*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestProtocol")
 
-    def setTestPort(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTestServer*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestServer")
 
-    def setTestPath(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTestPort*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestPort")
 
-    def setServerProtocol(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTestPath*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestPath")
 
-    def setServer(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setServerProtocol*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setServerProtocol")
 
-    def setServerPort(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setServerPath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setUserName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setPassword(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setProxyProtocol(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setProxyServer(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setProxyPath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setProxyPort(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setProxyUserName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setProxyPassword(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTimeout(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setProxyTimeout(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial1(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial2(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial3(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial4(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial5(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial6(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial7(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial8(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setSpecial9(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setLastModified(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTimeEntered(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def toHashMap(self, isEncrypted: bool) -> HashMap:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-    
-
-    def toVector(self, isEncrypted: bool) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method setServer*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setServer")
 
+method setServerPort*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setServerPort")
+
+method setServerPath*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setServerPath")
+
+method setUserName*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setUserName")
+
+method setPassword*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPassword")
+
+method setProxyProtocol*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProxyProtocol")
+
+method setProxyServer*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProxyServer")
+
+method setProxyPath*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProxyPath")
+
+method setProxyPort*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProxyPort")
+
+method setProxyUserName*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProxyUserName")
+
+method setProxyPassword*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProxyPassword")
+
+method setTimeout*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTimeout")
+
+method setProxyTimeout*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProxyTimeout")
+
+method setSpecial1*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial1")
+
+method setSpecial2*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial2")
+
+method setSpecial3*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial3")
+
+method setSpecial4*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial4")
+
+method setSpecial5*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial5")
+
+method setSpecial6*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial6")
+
+method setSpecial7*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial7")
+
+method setSpecial8*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial8")
+
+method setSpecial9*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial9")
+
+method setLastModified*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setLastModified")
+
+method setTimeEntered*(this: PaymentGatewayInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTimeEntered")
+
+method toHashMap*(this: PaymentGatewayInterface, isEncrypted: bool): HashMap {.base, discardable.} =
+        raise newJException("AbstractMethodError", "toHashMap")
+
+method toVector*(this: PaymentGatewayInterface, isEncrypted: bool): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "toVector")
 

@@ -70,6 +70,12 @@ method release*(this: BasicGeographicMapExtractedPathCacheFactory, list: BasicAr
         list.clear()
         this.list.add(list)
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicGeographicMapExtractedPathCacheFactory() {.used.} =
+        discard BasicGeographicMapExtractedPathCacheFactory.getInstance()
+        discard BasicGeographicMapExtractedPathCacheFactory.instance
+
+
 when declared(newBasicGeographicMapExtractedPathCacheFactoryHook0):
     newBasicGeographicMapExtractedPathCacheFactoryHook0 = proc (): BaseBasicArrayListCache = newBasicGeographicMapExtractedPathCacheFactory()
 

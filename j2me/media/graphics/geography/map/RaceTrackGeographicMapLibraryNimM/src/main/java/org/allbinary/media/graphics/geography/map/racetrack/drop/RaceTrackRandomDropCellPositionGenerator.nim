@@ -114,6 +114,12 @@ method drop*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryLayerManag
         pickupLayer.setTiledLayer(tiledLayer)
         allBinaryLayerManager.append(pickupLayer)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackRandomDropCellPositionGenerator() {.used.} =
+        discard RaceTrackRandomDropCellPositionGenerator.getInstance()
+        discard RaceTrackRandomDropCellPositionGenerator.SINGLETON
+
+
 when declared(newRaceTrackRandomDropCellPositionGeneratorHook0):
     newRaceTrackRandomDropCellPositionGeneratorHook0 = proc (): RaceTrackDropCellPositionGenerator = newRaceTrackRandomDropCellPositionGenerator()
 

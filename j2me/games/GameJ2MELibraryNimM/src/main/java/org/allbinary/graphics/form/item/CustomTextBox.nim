@@ -52,6 +52,7 @@ method keyReleasedByDevice*(this: CustomTextBox, keyCode: int32, deviceId: int32
 method paint*(this: CustomTextBox, graphics: Graphics)
 method paintXY*(this: CustomTextBox, graphics: Graphics, x: int32, y: int32) {.base.}
 method getTextFieldItem*(this: CustomTextBox): ABTextFieldItem {.base, discardable.}
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/game/input/Input as InputModule
@@ -110,6 +111,7 @@ method keyPressedByDevice*(this: CustomTextBox, keyCode: int32, deviceId: int32)
             let input: Input = this.inputFactory.getInstanceById(keyCode)
             if platformKeyFactory.isSubmission(input):
                 this.submit()
+                discard
             else:
                 this.textFieldItem.keyPressed(keyCode)
         except CatchableError as jcaught:

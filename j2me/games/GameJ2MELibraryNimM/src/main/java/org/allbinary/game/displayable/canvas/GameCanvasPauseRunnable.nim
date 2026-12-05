@@ -33,6 +33,7 @@ proc newGameCanvasPauseRunnable*(allBinaryGameCanvas: AllBinaryGameCanvas): Game
 proc initGameCanvasPauseRunnable*(this: GameCanvasPauseRunnable, allBinaryGameCanvas: AllBinaryGameCanvas)
 method run*(this: GameCanvasPauseRunnable)
 method processLoopSleep*(this: GameCanvasPauseRunnable)
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule

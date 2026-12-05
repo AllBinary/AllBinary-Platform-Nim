@@ -31,6 +31,7 @@ method initOnRun*(this: FullScreenUtil, fullScreenInterface: Canvas, commandList
 method init*(this: FullScreenUtil, fullScreenInterface: Canvas) {.base.}
 method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, discardable.}
 method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[FullScreenUtil]): FullScreenUtil =
         FullScreenUtil_instanceSet = true
         FullScreenUtil_instanceValue = newFullScreenUtil()
     FullScreenUtil_instanceValue
+
 
 proc initFullScreenUtil*(this: FullScreenUtil) =
     discard
@@ -70,4 +72,10 @@ method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, d
 
 method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.} =
         return this.isScreenChange(false)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFullScreenUtil() {.used.} =
+        discard FullScreenUtil.getInstance()
+        discard FullScreenUtil.instance
+
 

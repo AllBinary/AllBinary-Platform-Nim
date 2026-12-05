@@ -1,39 +1,56 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.media.image.capture
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-import threading
+type
+    ProcessingFrameIndexFactory* = ref object of JObject
+
+proc newProcessingFrameIndexFactory*(): ProcessingFrameIndexFactory
+proc initProcessingFrameIndexFactory*(this: ProcessingFrameIndexFactory)
+proc next*(t: typedesc[ProcessingFrameIndexFactory]): int64 {.discardable.}
+
+var ProcessingFrameIndexFactory_currentFrameValue: int64
+var ProcessingFrameIndexFactory_currentFrameSet = false
+proc currentFrame*(t: typedesc[ProcessingFrameIndexFactory]): int64 =
+    if not ProcessingFrameIndexFactory_currentFrameSet:
+        ProcessingFrameIndexFactory_currentFrameSet = true
+        ProcessingFrameIndexFactory_currentFrameValue = 0'i64
+    ProcessingFrameIndexFactory_currentFrameValue
+proc `currentFrame=`*(t: typedesc[ProcessingFrameIndexFactory], value: int64) =
+    ProcessingFrameIndexFactory_currentFrameSet = true
+    ProcessingFrameIndexFactory_currentFrameValue = value
 
 
-class ProcessingFrameIndexFactory:
-    currentFrame: int = 0
-    _lock = threading.RLock()
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initProcessingFrameIndexFactory*(this: ProcessingFrameIndexFactory) =
+        discard
+        discard
 
-    @staticmethod
-    def next() -> int:
-        with ProcessingFrameIndexFactory._lock:
-            return ProcessingFrameIndexFactory._next_unlocked()
+proc newProcessingFrameIndexFactory*(): ProcessingFrameIndexFactory =
+    result = ProcessingFrameIndexFactory()
+    initProcessingFrameIndexFactory(result)
 
-    @staticmethod
-    def _next_unlocked() -> int:
-        return ((setattr(ProcessingFrameIndexFactory, "currentFrame", ProcessingFrameIndexFactory.currentFrame + 1) or ProcessingFrameIndexFactory.currentFrame) - 1)
+proc next*(t: typedesc[ProcessingFrameIndexFactory]): int64 {.discardable.} =
+        return jPostIncrement(ProcessingFrameIndexFactory.currentFrame)
+
+when defined(jStaticCheck):
+    proc jStaticCheckProcessingFrameIndexFactory() {.used.} =
+        discard ProcessingFrameIndexFactory.next()
 
 

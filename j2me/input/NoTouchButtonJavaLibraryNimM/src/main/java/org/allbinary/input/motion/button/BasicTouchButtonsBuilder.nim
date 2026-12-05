@@ -31,6 +31,7 @@ type
 proc newBasicTouchButtonsBuilder*(): BasicTouchButtonsBuilder
 proc getInstance*(t: typedesc[BasicTouchButtonsBuilder]): BaseTouchInput {.discardable.}
 method getList*(this: BasicTouchButtonsBuilder): BasicArrayList {.discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
@@ -43,6 +44,7 @@ proc SINGLETON*(t: typedesc[BasicTouchButtonsBuilder]): BasicTouchButtonsBuilder
         BasicTouchButtonsBuilder_SINGLETONSet = true
         BasicTouchButtonsBuilder_SINGLETONValue = newBasicTouchButtonsBuilder()
     BasicTouchButtonsBuilder_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicTouchButtonsBuilder(this: BasicTouchButtonsBuilder) =
@@ -69,6 +71,12 @@ method getList*(this: BasicTouchButtonsBuilder): BasicArrayList {.discardable.} 
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_LIST, e)
             return BasicArrayListUtil.getInstance().getImmutableInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicTouchButtonsBuilder() {.used.} =
+        discard BasicTouchButtonsBuilder.getInstance()
+        discard BasicTouchButtonsBuilder.SINGLETON
+
 
 when declared(newBasicTouchButtonsBuilderHook0):
     newBasicTouchButtonsBuilderHook0 = proc (): BaseTouchInput = newBasicTouchButtonsBuilder()

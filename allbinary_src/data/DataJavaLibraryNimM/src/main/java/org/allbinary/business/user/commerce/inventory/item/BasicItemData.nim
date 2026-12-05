@@ -1,68 +1,114 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BasicItemData* = ref object of JObject
+        ITEM*: string
+        TOTAL*: string
+        ID*: string
+        NUMBER*: string
+        INBASKETS*: string
+        WEIGHT*: string
+        NEWORUSED*: string
+        SUMMARY*: string
+        DISTRIBUTOR*: string
+        IDUSEDBYDISTRIBUTOR*: string
+        PRODUCEDBY*: string
+        PRODUCTIONDATE*: string
+        STARTPRODUCTIONDATE*: string
+        DESCRIPTION*: string
+        KEYWORDS*: string
+        CATEGORY*: string
+        TYPE*: string
+        IMAGE*: string
+        SMALLIMAGE*: string
+        MEDIUMIMAGE*: string
+        LARGEIMAGE*: string
+        PRICE*: string
+        COMMENT*: string
+        CUSTOMS*: string
+        DOWNLOADS*: string
+        GROUPS*: string
+        OPTIONS*: string
+        PERMISSIONS*: string
+        SPECIALS*: string
+
+proc newBasicItemData*(): BasicItemData
+proc getInstance*(t: typedesc[BasicItemData]): BasicItemData {.discardable.}
 
 
-class BasicItemData:
-    instance: BasicItemData = None
+var BasicItemData_instanceValue: BasicItemData
+var BasicItemData_instanceSet = false
+proc instance*(t: typedesc[BasicItemData]): BasicItemData =
+    if not BasicItemData_instanceSet:
+        BasicItemData_instanceSet = true
+        BasicItemData_instanceValue = newBasicItemData()
+    BasicItemData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.ITEM: str = "BASICITEM"
-        self.TOTAL: str = "BASICITEM_TOTAL"
-        self.ID: str = "BASICITEM_ID"
-        self.NUMBER: str = "BASICITEM_NUMBER"
-        self.INBASKETS: str = "BASICITEM_IN_BASKETS"
-        self.WEIGHT: str = "BASICITEM_WEIGHT"
-        self.NEWORUSED: str = "BASICITEM_NEW_OR_USED"
-        self.SUMMARY: str = "BASICITEM_SUMMARY"
-        self.DISTRIBUTOR: str = "BASICITEM_DISTRIBUTOR"
-        self.IDUSEDBYDISTRIBUTOR: str = "BASICITEM_IDUSEDBYDISTRIBUTOR"
-        self.PRODUCEDBY: str = "BASICITEM_PRODUCEDBY"
-        self.PRODUCTIONDATE: str = "BASICITEM_PRODUCTIONDATE"
-        self.STARTPRODUCTIONDATE: str = "BASICITEM_STARTPRODUCTIONDATE"
-        self.DESCRIPTION: str = "BASICITEM_DESCRIPTION"
-        self.KEYWORDS: str = "BASICITEM_KEYWORDS"
-        self.CATEGORY: str = "BASICITEM_CATEGORY"
-        self.TYPE: str = "BASICITEM_TYPE"
-        self.IMAGE: str = "BASICITEM_IMG"
-        self.SMALLIMAGE: str = "BASICITEM_SMALL_IMG"
-        self.MEDIUMIMAGE: str = "BASICITEM_MEDIUM_IMG"
-        self.LARGEIMAGE: str = "BASICITEM_LARGE_IMG"
-        self.PRICE: str = "BASICITEM_PRICE"
-        self.COMMENT: str = "BASICITEM_COMMENT"
-        self.CUSTOMS: str = "BASICITEM_CUSTOMS"
-        self.DOWNLOADS: str = "BASICITEM_DOWNLOADS"
-        self.GROUPS: str = "BASICITEM_GROUPS"
-        self.OPTIONS: str = "BASICITEM_OPTIONS"
-        self.PERMISSIONS: str = "BASICITEM_PERMISSIONS"
-        self.SPECIALS: str = "BASICITEM_SPECIALS"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsBasicItemData(this: BasicItemData) =
+    this.ITEM = "BASICITEM"
+    this.TOTAL = "BASICITEM_TOTAL"
+    this.ID = "BASICITEM_ID"
+    this.NUMBER = "BASICITEM_NUMBER"
+    this.INBASKETS = "BASICITEM_IN_BASKETS"
+    this.WEIGHT = "BASICITEM_WEIGHT"
+    this.NEWORUSED = "BASICITEM_NEW_OR_USED"
+    this.SUMMARY = "BASICITEM_SUMMARY"
+    this.DISTRIBUTOR = "BASICITEM_DISTRIBUTOR"
+    this.IDUSEDBYDISTRIBUTOR = "BASICITEM_IDUSEDBYDISTRIBUTOR"
+    this.PRODUCEDBY = "BASICITEM_PRODUCEDBY"
+    this.PRODUCTIONDATE = "BASICITEM_PRODUCTIONDATE"
+    this.STARTPRODUCTIONDATE = "BASICITEM_STARTPRODUCTIONDATE"
+    this.DESCRIPTION = "BASICITEM_DESCRIPTION"
+    this.KEYWORDS = "BASICITEM_KEYWORDS"
+    this.CATEGORY = "BASICITEM_CATEGORY"
+    this.TYPE = "BASICITEM_TYPE"
+    this.IMAGE = "BASICITEM_IMG"
+    this.SMALLIMAGE = "BASICITEM_SMALL_IMG"
+    this.MEDIUMIMAGE = "BASICITEM_MEDIUM_IMG"
+    this.LARGEIMAGE = "BASICITEM_LARGE_IMG"
+    this.PRICE = "BASICITEM_PRICE"
+    this.COMMENT = "BASICITEM_COMMENT"
+    this.CUSTOMS = "BASICITEM_CUSTOMS"
+    this.DOWNLOADS = "BASICITEM_DOWNLOADS"
+    this.GROUPS = "BASICITEM_GROUPS"
+    this.OPTIONS = "BASICITEM_OPTIONS"
+    this.PERMISSIONS = "BASICITEM_PERMISSIONS"
+    this.SPECIALS = "BASICITEM_SPECIALS"
+    discard
 
-    @staticmethod
-    def getInstance() -> BasicItemData:
+proc initBasicItemData*(this: BasicItemData) =
+    this.initFieldsBasicItemData()
+
+proc newBasicItemData*(): BasicItemData =
+    result = BasicItemData()
+    initBasicItemData(result)
+
+proc getInstance*(t: typedesc[BasicItemData]): BasicItemData {.discardable.} =
         return BasicItemData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicItemData() {.used.} =
+        discard BasicItemData.getInstance()
+        discard BasicItemData.instance
 
-def _BasicItemData_instance() -> object:
-    return BasicItemData()
-
-lazy_static(BasicItemData, "instance", _BasicItemData_instance)
 

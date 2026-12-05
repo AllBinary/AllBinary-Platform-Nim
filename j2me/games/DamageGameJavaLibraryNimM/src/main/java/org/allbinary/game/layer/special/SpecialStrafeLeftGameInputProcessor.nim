@@ -34,6 +34,7 @@ proc initSpecialStrafeLeftGameInputProcessor*(this: SpecialStrafeLeftGameInputPr
 method processEvent*(this: SpecialStrafeLeftGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initSpecialStrafeLeftGameInputProcessor*(this: SpecialStrafeLeftGameInputProcessor, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer) =
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 

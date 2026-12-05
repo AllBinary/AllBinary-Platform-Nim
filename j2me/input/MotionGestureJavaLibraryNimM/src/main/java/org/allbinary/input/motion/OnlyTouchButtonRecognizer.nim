@@ -34,6 +34,7 @@ method processEndMotionEvent*(this: OnlyTouchButtonRecognizer, x: int32, y: int3
 method processDraggedMotionEvent*(this: OnlyTouchButtonRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOnlyTouchButtonRecognizer(this: OnlyTouchButtonRecognizer) =
     

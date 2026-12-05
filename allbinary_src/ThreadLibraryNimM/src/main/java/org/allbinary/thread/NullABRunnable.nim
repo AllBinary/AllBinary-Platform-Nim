@@ -27,6 +27,7 @@ proc newNullABRunnable*(): NullABRunnable
 proc getInstance*(t: typedesc[NullABRunnable]): NullABRunnable {.discardable.}
 method isRunning*(this: NullABRunnable): bool {.discardable.}
 
+
 var NullABRunnable_instanceValue: NullABRunnable
 var NullABRunnable_instanceSet = false
 proc instance*(t: typedesc[NullABRunnable]): NullABRunnable =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[NullABRunnable]): NullABRunnable =
         NullABRunnable_instanceSet = true
         NullABRunnable_instanceValue = newNullABRunnable()
     NullABRunnable_instanceValue
+
 
 proc initNullABRunnable*(this: NullABRunnable) =
     initABRunnable(this)
@@ -47,6 +49,12 @@ proc getInstance*(t: typedesc[NullABRunnable]): NullABRunnable {.discardable.} =
 
 method isRunning*(this: NullABRunnable): bool {.discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullABRunnable() {.used.} =
+        discard NullABRunnable.getInstance()
+        discard NullABRunnable.instance
+
 
 when declared(newNullABRunnableHook0):
     newNullABRunnableHook0 = proc (): ABRunnable = newNullABRunnable()

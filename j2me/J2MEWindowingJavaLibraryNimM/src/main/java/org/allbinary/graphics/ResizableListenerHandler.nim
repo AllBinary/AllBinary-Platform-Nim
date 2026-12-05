@@ -29,6 +29,7 @@ method setListener*(this: ResizableListenerHandler, resizableListenerInterface: 
 method fire*(this: ResizableListenerHandler, isFullScreen: bool) {.base.}
 method fireEvent*(this: ResizableListenerHandler, value: bool) {.base.}
 
+
 var ResizableListenerHandler_instanceValue: ResizableListenerHandler
 var ResizableListenerHandler_instanceSet = false
 proc instance*(t: typedesc[ResizableListenerHandler]): ResizableListenerHandler =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[ResizableListenerHandler]): ResizableListenerHandler 
         ResizableListenerHandler_instanceSet = true
         ResizableListenerHandler_instanceValue = newResizableListenerHandler()
     ResizableListenerHandler_instanceValue
+
 
 proc initResizableListenerHandler*(this: ResizableListenerHandler) =
     discard
@@ -55,4 +57,10 @@ method fire*(this: ResizableListenerHandler, isFullScreen: bool) {.base.} =
 
 method fireEvent*(this: ResizableListenerHandler, value: bool) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckResizableListenerHandler() {.used.} =
+        discard ResizableListenerHandler.getInstance()
+        discard ResizableListenerHandler.instance
+
 

@@ -30,6 +30,7 @@ method calculateX*(this: AxisMathVectorUtil, magnitude: int64, angle: int32): in
 method calculateY*(this: AxisMathVectorUtil, magnitude: int64, angle: int32): int64 {.base, discardable.}
 method calculateZ*(this: AxisMathVectorUtil, magnitude: int64, otherAngle: int32): int64 {.base, discardable.}
 
+
 var AxisMathVectorUtil_instanceValue: AxisMathVectorUtil
 var AxisMathVectorUtil_instanceSet = false
 proc instance*(t: typedesc[AxisMathVectorUtil]): AxisMathVectorUtil =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[AxisMathVectorUtil]): AxisMathVectorUtil =
         AxisMathVectorUtil_instanceSet = true
         AxisMathVectorUtil_instanceValue = newAxisMathVectorUtil()
     AxisMathVectorUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAxisMathVectorUtil(this: AxisMathVectorUtil) =
@@ -61,4 +63,10 @@ method calculateY*(this: AxisMathVectorUtil, magnitude: int64, angle: int32): in
 
 method calculateZ*(this: AxisMathVectorUtil, magnitude: int64, otherAngle: int32): int64 {.base, discardable.} =
         return magnitude *% this.noDecimalTrigTable.sin(otherAngle) div 10'i64
+
+when defined(jStaticCheck):
+    proc jStaticCheckAxisMathVectorUtil() {.used.} =
+        discard AxisMathVectorUtil.getInstance()
+        discard AxisMathVectorUtil.instance
+
 

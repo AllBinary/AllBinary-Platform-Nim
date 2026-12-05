@@ -33,6 +33,7 @@ proc initEndGamePaintable*(this: EndGamePaintable, gameCanvas: AllBinaryGameCanv
 method paint*(this: EndGamePaintable, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsEndGamePaintable(this: EndGamePaintable) =
     

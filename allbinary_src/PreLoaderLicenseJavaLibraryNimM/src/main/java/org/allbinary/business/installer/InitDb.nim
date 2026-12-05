@@ -1,120 +1,147 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.installer
 
-from __future__ import annotations
-
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
 
 #Warning you must have sql root access
-class InitDb:
+type
+    InitDb* = ref object of JObject
+        anyType*: JObject
+        METHOD_CALL_GET_HOST_NAME*: string
+        METHOD_CALL_ADD_USERS*: string
+        METHOD_CALL_ADD_DATABASES*: string
+        METHOD_CALL_ADD_TABLES*: string
+        METHOD_CALL_TEMP_MAIN_PATH*: string
+        METHOD_CALL_MAIN_PATH*: string
 
-    def _init_fields(self) -> None:
-        self.anyType: object = None
-        self.METHOD_CALL_GET_HOST_NAME: str = "getHostName"
-        self.METHOD_CALL_ADD_USERS: str = "addUsers"
-        self.METHOD_CALL_ADD_DATABASES: str = "addDatabases"
-        self.METHOD_CALL_ADD_TABLES: str = "addTables"
-        self.METHOD_CALL_TEMP_MAIN_PATH: str = "useTemporaryMainPath"
-        self.METHOD_CALL_MAIN_PATH: str = "useNormalMainPath"
+proc newInitDb*(): InitDb
+proc newInitDb*(dbConnectionInfo: DbConnectionInfo): InitDb
+proc initInitDb*(this: InitDb)
+proc initInitDb*(this: InitDb, dbConnectionInfo: DbConnectionInfo)
+method setHelper*(this: InitDb, anyType: JObject) {.base.}
+method getHelper*(this: InitDb): JObject {.base, discardable.}
+method getHostName*(this: InitDb): string {.base, discardable.}
+method addUsers*(this: InitDb): bool {.base, discardable.}
+method addDatabases*(this: InitDb): bool {.base, discardable.}
+method addTables*(this: InitDb): bool {.base, discardable.}
+method useTemporaryMainPath*(this: InitDb): bool {.base, discardable.}
+method useNormalMainPath*(this: InitDb): bool {.base, discardable.}
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsInitDb(this: InitDb) =
     
+    this.METHOD_CALL_GET_HOST_NAME = "getHostName"
+    this.METHOD_CALL_ADD_USERS = "addUsers"
+    this.METHOD_CALL_ADD_DATABASES = "addDatabases"
+    this.METHOD_CALL_ADD_TABLES = "addTables"
+    this.METHOD_CALL_TEMP_MAIN_PATH = "useTemporaryMainPath"
+    this.METHOD_CALL_MAIN_PATH = "useNormalMainPath"
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        self._init_fields()
-    
+proc initInitDb*(this: InitDb) =
+        this.initFieldsInitDb()
+        discard
 
-    def _constructor1(self, dbConnectionInfo: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        self._init_fields()
-    
+proc newInitDb*(): InitDb =
+    result = InitDb()
+    initInitDb(result)
 
-    def setHelper(self, anyType: object) -> None:
-        self.anyType = anyType
-    
+proc initInitDb*(this: InitDb, dbConnectionInfo: DbConnectionInfo) =
+        this.initFieldsInitDb()
+        discard
 
-    def getHelper(self) -> object:
-        return self.anyType
-    
+proc newInitDb*(dbConnectionInfo: DbConnectionInfo): InitDb =
+    result = InitDb()
+    initInitDb(result, dbConnectionInfo)
 
-    def getHostName(self) -> str:
+method setHelper*(this: InitDb, anyType: JObject) {.base.} =
+        this.anyType = anyType
+
+method getHelper*(this: InitDb): JObject {.base, discardable.} =
+        return this.anyType
+
+method getHostName*(this: InitDb): string {.base, discardable.} =
         try:
-            dynamicClass: type = type(self.anyType)
-            method: Method = dynamicClass.getMethod(self.METHOD_CALL_GET_HOST_NAME, None)
-            result: str = method.invoke(self.anyType, None)
-            return result
-        except Exception as e:
-            return None
-    
+            var dynamicClass: string = jClassName(this.anyType)
+            var `method`: Method = dynamicClass.getMethod(this.METHOD_CALL_GET_HOST_NAME, nil)
+            var jresult: string = jstr(`method`.invoke(this.anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return ""
 
-    def addUsers(self) -> bool:
+method addUsers*(this: InitDb): bool {.base, discardable.} =
         try:
-            dynamicClass: type = type(self.anyType)
-            method: Method = dynamicClass.getMethod(self.METHOD_CALL_ADD_USERS, None)
-            result: bool = method.invoke(self.anyType, None)
-            return result
-        except Exception as e:
-            return False
-    
+            var dynamicClass: string = jClassName(this.anyType)
+            var `method`: Method = dynamicClass.getMethod(this.METHOD_CALL_ADD_USERS, nil)
+            var jresult: bool = jUnboxBoolean(`method`.invoke(this.anyType, nil))
+            return jresult.booleanValue()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
-    def addDatabases(self) -> bool:
+method addDatabases*(this: InitDb): bool {.base, discardable.} =
         try:
-            dynamicClass: type = type(self.anyType)
-            method: Method = dynamicClass.getMethod(self.METHOD_CALL_ADD_DATABASES, None)
-            result: bool = method.invoke(self.anyType, None)
-            return result
-        except Exception as e:
-            return False
-    
+            var dynamicClass: string = jClassName(this.anyType)
+            var `method`: Method = dynamicClass.getMethod(this.METHOD_CALL_ADD_DATABASES, nil)
+            var jresult: bool = jUnboxBoolean(`method`.invoke(this.anyType, nil))
+            return jresult.booleanValue()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
-    def addTables(self) -> bool:
+method addTables*(this: InitDb): bool {.base, discardable.} =
         try:
-            dynamicClass: type = type(self.anyType)
-            method: Method = dynamicClass.getMethod(self.METHOD_CALL_ADD_TABLES, None)
-            result: bool = method.invoke(self.anyType, None)
-            return result
-        except Exception as e:
-            return False
-    
+            var dynamicClass: string = jClassName(this.anyType)
+            var `method`: Method = dynamicClass.getMethod(this.METHOD_CALL_ADD_TABLES, nil)
+            var jresult: bool = jUnboxBoolean(`method`.invoke(this.anyType, nil))
+            return jresult.booleanValue()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
-    def useTemporaryMainPath(self) -> bool:
+method useTemporaryMainPath*(this: InitDb): bool {.base, discardable.} =
         try:
-            dynamicClass: type = type(self.anyType)
-            method: Method = dynamicClass.getMethod(self.METHOD_CALL_TEMP_MAIN_PATH, None)
-            result: bool = method.invoke(self.anyType, None)
-            return result
-        except Exception as e:
-            return False
-    
+            var dynamicClass: string = jClassName(this.anyType)
+            var `method`: Method = dynamicClass.getMethod(this.METHOD_CALL_TEMP_MAIN_PATH, nil)
+            var jresult: bool = jUnboxBoolean(`method`.invoke(this.anyType, nil))
+            return jresult.booleanValue()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
-    def useNormalMainPath(self) -> bool:
+method useNormalMainPath*(this: InitDb): bool {.base, discardable.} =
         try:
-            dynamicClass: type = type(self.anyType)
-            method: Method = dynamicClass.getMethod(self.METHOD_CALL_MAIN_PATH, None)
-            result: bool = method.invoke(self.anyType, None)
-            return result
-        except Exception as e:
-            return False
-# from java.lang.reflect.Method import Method
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
+            var dynamicClass: string = jClassName(this.anyType)
+            var `method`: Method = dynamicClass.getMethod(this.METHOD_CALL_MAIN_PATH, nil)
+            var jresult: bool = jUnboxBoolean(`method`.invoke(this.anyType, nil))
+            return jresult.booleanValue()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 

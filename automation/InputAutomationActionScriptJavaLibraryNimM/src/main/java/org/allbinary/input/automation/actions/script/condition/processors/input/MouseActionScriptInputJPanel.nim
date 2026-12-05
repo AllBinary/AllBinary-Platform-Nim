@@ -1,251 +1,266 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Short as ShortModule
+export ShortModule
+import java/awt/event/InputEvent as InputEventModule
+export InputEventModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/Insets as InsetsModule
+export InsetsModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputJPanel_Anon_initComponents_1 as MouseActionScriptInputJPanel_Anon_initComponents_1Module
+export MouseActionScriptInputJPanel_Anon_initComponents_1Module
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputJPanel_Anon_initComponents_2 as MouseActionScriptInputJPanel_Anon_initComponents_2Module
+export MouseActionScriptInputJPanel_Anon_initComponents_2Module
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputJPanel_Anon_initComponents_3 as MouseActionScriptInputJPanel_Anon_initComponents_3Module
+export MouseActionScriptInputJPanel_Anon_initComponents_3Module
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputInterface as MouseActionScriptInputInterfaceModule
+export MouseActionScriptInputInterfaceModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.input.JPanel import JPanel
+type
+    MouseActionScriptInputJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        mouseActionScriptInputInterface*: MouseActionScriptInputInterface
+        button1JCheckBox*: JCheckBox
+        button2JCheckBox*: JCheckBox
+        inputAutomationTypeJComboBox*: JComboBox
+        inputTypeJLabel*: JLabel
+        jLabel1*: JLabel
+        jLabel2*: JLabel
+        jLabel3*: JLabel
+        jLabel4*: JLabel
+        jLabel5*: JLabel
+        jLabel6*: JLabel
+        mouseActionJButton*: JButton
+        mouseActionJDialog*: JDialog
+        mouseDelayJTextField*: JTextField
+        mouseXJTextField*: JTextField
+        mouseYJTextField*: JTextField
+        okJButton*: JButton
+        titleJLabel*: JLabel
+
+proc newMouseActionScriptInputJPanel*(mouseActionScriptInputInterface: MouseActionScriptInputInterface): MouseActionScriptInputJPanel
+proc initMouseActionScriptInputJPanel*(this: MouseActionScriptInputJPanel, mouseActionScriptInputInterface: MouseActionScriptInputInterface)
+method set*(this: MouseActionScriptInputJPanel)
+method updateInputType*(this: MouseActionScriptInputJPanel)
+method update*(this: MouseActionScriptInputJPanel)
+method getMouseActionJDialog*(this: MouseActionScriptInputJPanel): JDialog {.discardable.}
+method setMouseActionJDialog*(this: MouseActionScriptInputJPanel, mouseActionJDialog: JDialog)
+method initComponents*(this: MouseActionScriptInputJPanel)
+method button2JCheckBoxActionPerformed*(this: MouseActionScriptInputJPanel, evt: ActionEvent)
+method okJButtonActionPerformed*(this: MouseActionScriptInputJPanel, evt: ActionEvent)
+method mouseActionJButtonActionPerformed*(this: MouseActionScriptInputJPanel, evt: ActionEvent)
+
+import org/allbinary/input/automation/robot/InputRobot as InputRobotModule
+export InputRobotModule
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
+import org/allbinary/input/automation/robot/TempInputRobotNames as TempInputRobotNamesModule
+export TempInputRobotNamesModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/DefaultComboBoxModel as DefaultComboBoxModelModule
+export DefaultComboBoxModelModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/ComboBoxModel as ComboBoxModelModule
+export ComboBoxModelModule
 
 
-class MouseActionScriptInputJPanel(JPanel):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.mouseActionScriptInputInterface: MouseActionScriptInputInterface = None
-        self.button1JCheckBox: JCheckBox = None
-        self.button2JCheckBox: JCheckBox = None
-        self.inputAutomationTypeJComboBox: JComboBox = None
-        self.inputTypeJLabel: JLabel = None
-        self.jLabel1: JLabel = None
-        self.jLabel2: JLabel = None
-        self.jLabel3: JLabel = None
-        self.jLabel4: JLabel = None
-        self.jLabel5: JLabel = None
-        self.jLabel6: JLabel = None
-        self.mouseActionJButton: JButton = None
-        self.mouseActionJDialog: JDialog = None
-        self.mouseDelayJTextField: JTextField = None
-        self.mouseXJTextField: JTextField = None
-        self.mouseYJTextField: JTextField = None
-        self.okJButton: JButton = None
-        self.titleJLabel: JLabel = None
+# Java field initializers run after the base initializer
+proc initFieldsMouseActionScriptInputJPanel(this: MouseActionScriptInputJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def __init__(self, mouseActionScriptInputInterface: MouseActionScriptInputInterface) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.DefaultComboBoxModel import DefaultComboBoxModel
-        from org.allbinary.input.automation.robot.InputRobot import InputRobot
-        from org.allbinary.input.automation.robot.TempInputRobotNames import TempInputRobotNames
-        from org.allbinary.string.CommonLabels import CommonLabels
-        super().__init__()
-        self._init_fields()
-        self.logUtil.putF(CommonLabels.getInstance().START + mouseActionScriptInputInterface, self, self.commonStrings.CONSTRUCTOR)
-        self.initComponents()
-        self.mouseActionScriptInputInterface = mouseActionScriptInputInterface
-        defaultComboBoxModel: DefaultComboBoxModel = DefaultComboBoxModel()
+proc initMouseActionScriptInputJPanel*(this: MouseActionScriptInputJPanel, mouseActionScriptInputInterface: MouseActionScriptInputInterface) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsMouseActionScriptInputJPanel()
+        this.logUtil.putF(jstr(CommonLabels.getInstance().START) & jstr(mouseActionScriptInputInterface), this, this.commonStrings.CONSTRUCTOR)
+        this.initComponents()
+        this.mouseActionScriptInputInterface = mouseActionScriptInputInterface
+        let defaultComboBoxModel: DefaultComboBoxModel = newDefaultComboBoxModel()
         defaultComboBoxModel.addElement(TempInputRobotNames.LOW_NAME)
         defaultComboBoxModel.addElement(TempInputRobotNames.SYS_NAME)
         defaultComboBoxModel.addElement(InputRobot.NAME)
-        self.inputAutomationTypeJComboBox.setModel(defaultComboBoxModel)
-        self.set()
-    
+        this.inputAutomationTypeJComboBox.setModel(defaultComboBoxModel)
+        this.set()
 
-    def set(self) -> None:
-        inputTypeComboBoxModel: ComboBoxModel = self.inputAutomationTypeJComboBox.getModel()
-        inputTypeComboBoxModel.setSelectedItem(self.mouseActionScriptInputInterface.getInputRobotInterface().getName())
-        if (self.mouseActionScriptInputInterface.getButtonClicks() & InputEvent.BUTTON1_MASK) != 0:
-            self.button1JCheckBox.setSelected(True)
+proc newMouseActionScriptInputJPanel*(mouseActionScriptInputInterface: MouseActionScriptInputInterface): MouseActionScriptInputJPanel =
+    result = MouseActionScriptInputJPanel()
+    initMouseActionScriptInputJPanel(result, mouseActionScriptInputInterface)
+
+method set*(this: MouseActionScriptInputJPanel) =
+        let inputTypeComboBoxModel: ComboBoxModel = this.inputAutomationTypeJComboBox.getModel()
+        inputTypeComboBoxModel.setSelectedItem(this.mouseActionScriptInputInterface.getInputRobotInterface().getName())
+        if (this.mouseActionScriptInputInterface.getButtonClicks() and InputEvent.BUTTON1_MASK) != 0:
+            this.button1JCheckBox.setSelected(true)
+            discard
         else:
-            self.button1JCheckBox.setSelected(False)
-        if (self.mouseActionScriptInputInterface.getButtonClicks() & InputEvent.BUTTON2_MASK) != 0:
-            self.button2JCheckBox.setSelected(True)
+            this.button1JCheckBox.setSelected(false)
+        if (this.mouseActionScriptInputInterface.getButtonClicks() and InputEvent.BUTTON2_MASK) != 0:
+            this.button2JCheckBox.setSelected(true)
+            discard
         else:
-            self.button2JCheckBox.setSelected(False)
-        self.mouseDelayJTextField.setText(str(self.mouseActionScriptInputInterface.getTime()))
-        self.mouseXJTextField.setText(str(self.mouseActionScriptInputInterface.getPoint().x))
-        self.mouseYJTextField.setText(str(self.mouseActionScriptInputInterface.getPoint().y))
-        self.mouseActionScriptInputInterface.log()
-    
+            this.button2JCheckBox.setSelected(false)
+        this.mouseDelayJTextField.setText(jstr(this.mouseActionScriptInputInterface.getTime()))
+        this.mouseXJTextField.setText(jstr(this.mouseActionScriptInputInterface.getPoint().x))
+        this.mouseYJTextField.setText(jstr(this.mouseActionScriptInputInterface.getPoint().y))
+        this.mouseActionScriptInputInterface.log()
 
-    # throws Exception
-    def updateInputType(self) -> None:
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        comboBoxModel: ComboBoxModel = self.inputAutomationTypeJComboBox.getModel()
-        selectedItem: str = comboBoxModel.getSelectedItem()
-        if not StringValidationUtil.getInstance().isEmpty(selectedItem):
-            self.mouseActionScriptInputInterface.setInputRobotInterface(InputRobotFactory.getInstance().get(selectedItem))
-    
+method updateInputType*(this: MouseActionScriptInputJPanel) =
+        let comboBoxModel: ComboBoxModel = this.inputAutomationTypeJComboBox.getModel()
+        let selectedItem: string = jstr(comboBoxModel.getSelectedItem())
+        if (not StringValidationUtil.getInstance().isEmpty(selectedItem)):
+            this.mouseActionScriptInputInterface.setInputRobotInterface(InputRobotFactory.getInstance().get(selectedItem))
 
-    # throws Exception
-    def update(self) -> None:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        self.updateInputType()
-        self.mouseActionScriptInputInterface.setTime(str(self.mouseDelayJTextField.getText()))
-        self.logUtil.putF("Button State: " + str(self.mouseActionScriptInputInterface.getButtonClicks()), self, "update")
-        if self.button1JCheckBox.isSelected():
-            if (self.mouseActionScriptInputInterface.getButtonClicks() & InputEvent.BUTTON1_MASK) == 0:
-                self.mouseActionScriptInputInterface.setButtonClicks(self.mouseActionScriptInputInterface.getButtonClicks() | InputEvent.BUTTON1_MASK)
-                self.logUtil.putF("Button 1 Selected: " + str(self.mouseActionScriptInputInterface.getButtonClicks()), self, "update")
+method update*(this: MouseActionScriptInputJPanel) =
+        this.updateInputType()
+        this.mouseActionScriptInputInterface.setTime(jValueOfInt(this.mouseDelayJTextField.getText()))
+        this.logUtil.putF(jstr("Button State: ") & jstr(this.mouseActionScriptInputInterface.getButtonClicks()), this, "update")
+        if this.button1JCheckBox.isSelected():
+            if (this.mouseActionScriptInputInterface.getButtonClicks() and InputEvent.BUTTON1_MASK) == 0:
+                this.mouseActionScriptInputInterface.setButtonClicks(this.mouseActionScriptInputInterface.getButtonClicks() or InputEvent.BUTTON1_MASK)
+                this.logUtil.putF(jstr("Button 1 Selected: ") & jstr(this.mouseActionScriptInputInterface.getButtonClicks()), this, "update")
         else:
-            if (self.mouseActionScriptInputInterface.getButtonClicks() & InputEvent.BUTTON1_MASK) != 0:
-                self.mouseActionScriptInputInterface.setButtonClicks(self.mouseActionScriptInputInterface.getButtonClicks() ^ InputEvent.BUTTON1_MASK)
-                self.logUtil.putF("Button 1 Deselected: " + str(self.mouseActionScriptInputInterface.getButtonClicks()), self, "update")
-        if self.button2JCheckBox.isSelected():
-            if (self.mouseActionScriptInputInterface.getButtonClicks() & InputEvent.BUTTON2_MASK) == 0:
-                self.mouseActionScriptInputInterface.setButtonClicks(self.mouseActionScriptInputInterface.getButtonClicks() | InputEvent.BUTTON2_MASK)
-                self.logUtil.putF("Button 2 Selected: " + str(self.mouseActionScriptInputInterface.getButtonClicks()), self, "update")
+            if (this.mouseActionScriptInputInterface.getButtonClicks() and InputEvent.BUTTON1_MASK) != 0:
+                this.mouseActionScriptInputInterface.setButtonClicks(this.mouseActionScriptInputInterface.getButtonClicks() xor InputEvent.BUTTON1_MASK)
+                this.logUtil.putF(jstr("Button 1 Deselected: ") & jstr(this.mouseActionScriptInputInterface.getButtonClicks()), this, "update")
+        if this.button2JCheckBox.isSelected():
+            if (this.mouseActionScriptInputInterface.getButtonClicks() and InputEvent.BUTTON2_MASK) == 0:
+                this.mouseActionScriptInputInterface.setButtonClicks(this.mouseActionScriptInputInterface.getButtonClicks() or InputEvent.BUTTON2_MASK)
+                this.logUtil.putF(jstr("Button 2 Selected: ") & jstr(this.mouseActionScriptInputInterface.getButtonClicks()), this, "update")
         else:
-            if (self.mouseActionScriptInputInterface.getButtonClicks() & InputEvent.BUTTON2_MASK) != 0:
-                self.mouseActionScriptInputInterface.setButtonClicks(self.mouseActionScriptInputInterface.getButtonClicks() ^ InputEvent.BUTTON2_MASK)
-                self.logUtil.putF("Button 2 Deselected: " + str(self.mouseActionScriptInputInterface.getButtonClicks()), self, "update")
-        mouseXString: str = self.mouseXJTextField.getText()
-        if not StringValidationUtil.getInstance().isEmpty(mouseXString) and StringValidationUtil.getInstance().isNumber(mouseXString):
-            self.mouseActionScriptInputInterface.getPoint().x = int(mouseXString)
-        mouseYString: str = self.mouseYJTextField.getText()
-        if not StringValidationUtil.getInstance().isEmpty(mouseYString) and StringValidationUtil.getInstance().isNumber(mouseYString):
-            self.mouseActionScriptInputInterface.getPoint().y = int(mouseYString)
-        self.mouseActionScriptInputInterface.log()
-    
+            if (this.mouseActionScriptInputInterface.getButtonClicks() and InputEvent.BUTTON2_MASK) != 0:
+                this.mouseActionScriptInputInterface.setButtonClicks(this.mouseActionScriptInputInterface.getButtonClicks() xor InputEvent.BUTTON2_MASK)
+                this.logUtil.putF(jstr("Button 2 Deselected: ") & jstr(this.mouseActionScriptInputInterface.getButtonClicks()), this, "update")
+        var mouseXString: string = this.mouseXJTextField.getText()
+        if (not StringValidationUtil.getInstance().isEmpty(mouseXString)) and StringValidationUtil.getInstance().isNumber(mouseXString):
+            this.mouseActionScriptInputInterface.getPoint().x = jParseInt(mouseXString)
+        var mouseYString: string = this.mouseYJTextField.getText()
+        if (not StringValidationUtil.getInstance().isEmpty(mouseYString)) and StringValidationUtil.getInstance().isNumber(mouseYString):
+            this.mouseActionScriptInputInterface.getPoint().y = jParseInt(mouseYString)
+        this.mouseActionScriptInputInterface.log()
 
-    def getMouseActionJDialog(self) -> JDialog:
-        return self.mouseActionJDialog
-    
+method getMouseActionJDialog*(this: MouseActionScriptInputJPanel): JDialog {.discardable.} =
+        return this.mouseActionJDialog
 
-    def setMouseActionJDialog(self, mouseActionJDialog: JDialog) -> None:
-        self.mouseActionJDialog = mouseActionJDialog
-    
+method setMouseActionJDialog*(this: MouseActionScriptInputJPanel, mouseActionJDialog: JDialog) =
+        this.mouseActionJDialog = mouseActionJDialog
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JDialog import JDialog
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JButton import JButton
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JCheckBox import JCheckBox
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JCheckBox import JCheckBox
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JTextField import JTextField
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JTextField import JTextField
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JComboBox import JComboBox
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JTextField import JTextField
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JButton import JButton
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.Dimension import Dimension
-        from org.allbinary.input.automation.actions.script.condition.processors.input.ActionListener import ActionListener
-        from org.allbinary.input.automation.actions.script.condition.processors.input.Insets import Insets
-        from org.allbinary.input.automation.actions.script.condition.processors.input.Insets import Insets
-        from org.allbinary.input.automation.actions.script.condition.processors.input.ActionListener import ActionListener
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GroupLayout import GroupLayout
-        from org.allbinary.input.automation.actions.script.condition.processors.input.Dimension import Dimension
-        from org.allbinary.input.automation.actions.script.condition.processors.input.ActionListener import ActionListener
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GroupLayout import GroupLayout
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        self.mouseActionJDialog = JDialog()
-        self.titleJLabel = JLabel()
-        self.okJButton = JButton()
-        self.jLabel2 = JLabel()
-        self.jLabel3 = JLabel()
-        self.button1JCheckBox = JCheckBox()
-        self.button2JCheckBox = JCheckBox()
-        self.jLabel4 = JLabel()
-        self.mouseXJTextField = JTextField()
-        self.jLabel5 = JLabel()
-        self.mouseYJTextField = JTextField()
-        self.inputTypeJLabel = JLabel()
-        self.inputAutomationTypeJComboBox = JComboBox()
-        self.jLabel6 = JLabel()
-        self.mouseDelayJTextField = JTextField()
-        self.mouseActionJButton = JButton()
-        self.jLabel1 = JLabel()
-        self.mouseActionJDialog.setMinimumSize(Dimension(275, 185))
-        self.titleJLabel.setText("Mouse Input Options")
-        self.okJButton.setText("OK")
-        self.okJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.okJButtonActionPerformed(evt)
-))
-        self.jLabel2.setText("Buttons:")
-        self.jLabel3.setText("Move To:")
-        self.button1JCheckBox.setText(CommonPhoneStrings.getInstance().ONE)
-        self.button1JCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        self.button1JCheckBox.setMargin(Insets(0, 0, 0, 0))
-        self.button2JCheckBox.setText(CommonPhoneStrings.getInstance().TWO)
-        self.button2JCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        self.button2JCheckBox.setMargin(Insets(0, 0, 0, 0))
-        self.button2JCheckBox.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.button2JCheckBoxActionPerformed(evt)
-))
-        self.jLabel4.setText("x:")
-        self.mouseXJTextField.setText(CommonPhoneStrings.getInstance().ZERO)
-        self.jLabel5.setText("y:")
-        self.mouseYJTextField.setText(CommonPhoneStrings.getInstance().ZERO)
-        self.inputTypeJLabel.setText("Input Type:")
-        self.jLabel6.setText("Delay:")
-        self.mouseDelayJTextField.setText("100")
-        mouseActionJDialogLayout: GroupLayout = GroupLayout(self.mouseActionJDialog.getContentPane())
-        self.mouseActionJDialog.getContentPane().setLayout(mouseActionJDialogLayout)
-        mouseActionJDialogLayout.setHorizontalGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.inputTypeJLabel).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addComponent(self.jLabel2).addGap(25, 25, 25)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.jLabel3).addComponent(self.jLabel6)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))).addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.mouseDelayJTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 154, Short.MAX_VALUE).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(self.titleJLabel).addGap(45, 45, 45)).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.inputAutomationTypeJComboBox, 0, 154, Short.MAX_VALUE)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(self.button1JCheckBox).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.button2JCheckBox)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.okJButton)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(self.jLabel4).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 5, Short.MAX_VALUE).addComponent(self.mouseXJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel5).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.mouseYJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 62, Short.MAX_VALUE))))).addContainerGap()))
-        mouseActionJDialogLayout.setVerticalGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(self.titleJLabel).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.inputTypeJLabel).addComponent(self.inputAutomationTypeJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE).addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.button1JCheckBox).addComponent(self.button2JCheckBox))).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel6).addComponent(self.mouseDelayJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel3).addComponent(self.jLabel4).addComponent(self.jLabel5).addComponent(self.mouseYJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(self.mouseXJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.okJButton).addContainerGap()))
-        self.setMinimumSize(Dimension(100, 0))
-        self.mouseActionJButton.setText("Edit")
-        self.mouseActionJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.mouseActionJButtonActionPerformed(evt)
-))
-        self.jLabel1.setText("Mouse:")
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE).addComponent(self.mouseActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.mouseActionJButton)))
-    
+method initComponents*(this: MouseActionScriptInputJPanel) =
+        this.mouseActionJDialog = newJDialog()
+        this.titleJLabel = newJLabel()
+        this.okJButton = newJButton()
+        this.jLabel2 = newJLabel()
+        this.jLabel3 = newJLabel()
+        this.button1JCheckBox = newJCheckBox()
+        this.button2JCheckBox = newJCheckBox()
+        this.jLabel4 = newJLabel()
+        this.mouseXJTextField = newJTextField()
+        this.jLabel5 = newJLabel()
+        this.mouseYJTextField = newJTextField()
+        this.inputTypeJLabel = newJLabel()
+        this.inputAutomationTypeJComboBox = newJComboBox()
+        this.jLabel6 = newJLabel()
+        this.mouseDelayJTextField = newJTextField()
+        this.mouseActionJButton = newJButton()
+        this.jLabel1 = newJLabel()
+        this.mouseActionJDialog.setMinimumSize(newDimension(275, 185))
+        this.titleJLabel.setText("Mouse Input Options")
+        this.okJButton.setText("OK")
+        this.okJButton.addActionListener(newMouseActionScriptInputJPanel_Anon_initComponents_1(this))
+        this.jLabel2.setText("Buttons:")
+        this.jLabel3.setText("Move To:")
+        this.button1JCheckBox.setText(CommonPhoneStrings.getInstance().ONE)
+        this.button1JCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.button1JCheckBox.setMargin(newInsets(0, 0, 0, 0))
+        this.button2JCheckBox.setText(CommonPhoneStrings.getInstance().TWO)
+        this.button2JCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.button2JCheckBox.setMargin(newInsets(0, 0, 0, 0))
+        this.button2JCheckBox.addActionListener(newMouseActionScriptInputJPanel_Anon_initComponents_2(this))
+        this.jLabel4.setText("x:")
+        this.mouseXJTextField.setText(CommonPhoneStrings.getInstance().ZERO)
+        this.jLabel5.setText("y:")
+        this.mouseYJTextField.setText(CommonPhoneStrings.getInstance().ZERO)
+        this.inputTypeJLabel.setText("Input Type:")
+        this.jLabel6.setText("Delay:")
+        this.mouseDelayJTextField.setText("100")
+        var mouseActionJDialogLayout: GroupLayout = newGroupLayout(this.mouseActionJDialog.getContentPane())
+        this.mouseActionJDialog.getContentPane().setLayout(mouseActionJDialogLayout)
+        mouseActionJDialogLayout.setHorizontalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.inputTypeJLabel).addGroup(GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel2).addGap(25, 25, 25)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.jLabel3).addComponent(this.jLabel6)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED))).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.mouseDelayJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 154, Short.MAX_VALUE).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addGap(45, 45, 45)).addGroup(GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.inputAutomationTypeJComboBox, 0, 154, Short.MAX_VALUE)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.button1JCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.button2JCheckBox)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.okJButton)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 5, Short.MAX_VALUE).addComponent(this.mouseXJTextField, GroupLayout.PREFERRED_SIZE, 59, GroupLayout.PREFERRED_SIZE))).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.mouseYJTextField, GroupLayout.DEFAULT_SIZE, 62, Short.MAX_VALUE))))).addContainerGap()))
+        mouseActionJDialogLayout.setVerticalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.inputTypeJLabel).addComponent(this.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.jLabel2, GroupLayout.PREFERRED_SIZE, 15, GroupLayout.PREFERRED_SIZE).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.button1JCheckBox).addComponent(this.button2JCheckBox))).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel6).addComponent(this.mouseDelayJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel3).addComponent(this.jLabel4).addComponent(this.jLabel5).addComponent(this.mouseYJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(this.mouseXJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(this.okJButton).addContainerGap()))
+        this.setMinimumSize(newDimension(100, 0))
+        this.mouseActionJButton.setText("Edit")
+        this.mouseActionJButton.addActionListener(newMouseActionScriptInputJPanel_Anon_initComponents_3(this))
+        this.jLabel1.setText("Mouse:")
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE).addComponent(this.mouseActionJButton)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel1).addComponent(this.mouseActionJButton)))
 
-    def button2JCheckBoxActionPerformed(self, evt: ActionEvent) -> None:
-        pass
-    
+method button2JCheckBoxActionPerformed*(this: MouseActionScriptInputJPanel, evt: ActionEvent) =
+        discard
 
-    def okJButtonActionPerformed(self, evt: ActionEvent) -> None:
+method okJButtonActionPerformed*(this: MouseActionScriptInputJPanel, evt: ActionEvent) =
         try:
-            self.update()
-            self.getMouseActionJDialog().setVisible(False)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "okButtonActionPerformed", e)
-    
+            this.update()
+            this.getMouseActionJDialog().setVisible(false)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "okButtonActionPerformed", e)
 
-    def mouseActionJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.getMouseActionJDialog().setVisible(True)
-# from java.awt.event.InputEvent import InputEvent
-# from javax.swing import *
-# from org.allbinary.input.automation.robot.InputRobot import InputRobot
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-# from org.allbinary.input.automation.robot.TempInputRobotNames import TempInputRobotNames
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.string.CommonStrings import CommonStrings
+method mouseActionJButtonActionPerformed*(this: MouseActionScriptInputJPanel, evt: ActionEvent) =
+        this.getMouseActionJDialog().setVisible(true)
 
+when declared(newMouseActionScriptInputJPanelHook1):
+    newMouseActionScriptInputJPanelHook1 = proc (mouseActionScriptInputInterface: MouseActionScriptInputInterface): JPanel = newMouseActionScriptInputJPanel(mouseActionScriptInputInterface)
 

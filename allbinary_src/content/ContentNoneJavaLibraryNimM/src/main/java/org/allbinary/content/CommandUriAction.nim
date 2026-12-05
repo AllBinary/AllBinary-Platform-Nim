@@ -31,6 +31,7 @@ proc getInstance*(t: typedesc[CommandUriAction]): CommandUriAction {.discardable
 method add*(this: CommandUriAction, command: Command, url: string) {.base.}
 method process*(this: CommandUriAction, command: Command) {.base.}
 
+
 var CommandUriAction_instanceValue: CommandUriAction
 var CommandUriAction_instanceSet = false
 proc instance*(t: typedesc[CommandUriAction]): CommandUriAction =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[CommandUriAction]): CommandUriAction =
         CommandUriAction_instanceSet = true
         CommandUriAction_instanceValue = newCommandUriAction()
     CommandUriAction_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommandUriAction(this: CommandUriAction) =
@@ -59,4 +61,10 @@ method add*(this: CommandUriAction, command: Command, url: string) {.base.} =
 
 method process*(this: CommandUriAction, command: Command) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommandUriAction() {.used.} =
+        discard CommandUriAction.getInstance()
+        discard CommandUriAction.instance
+
 

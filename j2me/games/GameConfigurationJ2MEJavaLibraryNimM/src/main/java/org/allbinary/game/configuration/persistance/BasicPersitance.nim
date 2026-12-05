@@ -51,6 +51,7 @@ method getRecordId*(this: BasicPersitance, abeClientInformation: AbeClientInform
 method getList*(this: BasicPersitance): BasicArrayList {.base, discardable.}
 method getIds*(this: BasicPersitance): BasicArrayList {.base, discardable.}
 method clear*(this: BasicPersitance) {.base.}
+
 import javax/microedition/rms/RecordStore as RecordStoreModule
 export RecordStoreModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule

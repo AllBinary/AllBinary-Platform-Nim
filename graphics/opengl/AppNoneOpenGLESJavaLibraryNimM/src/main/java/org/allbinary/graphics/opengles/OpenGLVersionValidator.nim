@@ -1,54 +1,72 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/opengles/shader/ShaderComposite as ShaderCompositeModule
+export ShaderCompositeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLVersionValidator* = ref object of JObject
+        EGL_CONTEXT_CLIENT_VERSION_VALUE*: int32
+
+proc newOpenGLVersionValidator*(): OpenGLVersionValidator
+proc getInstance*(t: typedesc[OpenGLVersionValidator]): OpenGLVersionValidator {.discardable.}
+method isGL31OrHigher*(this: OpenGLVersionValidator): bool {.base, discardable.}
+method isAvailable*(this: OpenGLVersionValidator, glVersionRequired: string): bool {.base, discardable.}
+method setShaderComposite*(this: OpenGLVersionValidator, shaderComposite: ShaderComposite, anyType: JObject) {.base.}
 
 
-class OpenGLVersionValidator:
-    instance: OpenGLVersionValidator = None
+var OpenGLVersionValidator_instanceValue: OpenGLVersionValidator
+var OpenGLVersionValidator_instanceSet = false
+proc instance*(t: typedesc[OpenGLVersionValidator]): OpenGLVersionValidator =
+    if not OpenGLVersionValidator_instanceSet:
+        OpenGLVersionValidator_instanceSet = true
+        OpenGLVersionValidator_instanceValue = newOpenGLVersionValidator()
+    OpenGLVersionValidator_instanceValue
 
-    def _init_fields(self) -> None:
-        self.EGL_CONTEXT_CLIENT_VERSION_VALUE: int = -1
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLVersionValidator(this: OpenGLVersionValidator) =
+    this.EGL_CONTEXT_CLIENT_VERSION_VALUE = -1
+    discard
 
-    @staticmethod
-    def getInstance() -> OpenGLVersionValidator:
+proc initOpenGLVersionValidator*(this: OpenGLVersionValidator) =
+    this.initFieldsOpenGLVersionValidator()
+
+proc newOpenGLVersionValidator*(): OpenGLVersionValidator =
+    result = OpenGLVersionValidator()
+    initOpenGLVersionValidator(result)
+
+proc getInstance*(t: typedesc[OpenGLVersionValidator]): OpenGLVersionValidator {.discardable.} =
         return OpenGLVersionValidator.instance
-    
 
-    def isGL31OrHigher(self) -> bool:
-        return False
-    
+method isGL31OrHigher*(this: OpenGLVersionValidator): bool {.base, discardable.} =
+        return false
 
-    def isAvailable(self, glVersionRequired: str) -> bool:
-        return False
-    
+method isAvailable*(this: OpenGLVersionValidator, glVersionRequired: string): bool {.base, discardable.} =
+        return false
 
-    def setShaderComposite(self, shaderComposite: ShaderComposite, anyType: object) -> None:
-        from org.allbinary.graphics.opengles.shader.ShaderComposite import ShaderComposite
-        pass
-# from org.allbinary.graphics.opengles.shader.ShaderComposite import ShaderComposite
+method setShaderComposite*(this: OpenGLVersionValidator, shaderComposite: ShaderComposite, anyType: JObject) {.base.} =
+        discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLVersionValidator() {.used.} =
+        discard OpenGLVersionValidator.getInstance()
+        discard OpenGLVersionValidator.instance
 
-def _OpenGLVersionValidator_instance() -> object:
-    return OpenGLVersionValidator()
-
-lazy_static(OpenGLVersionValidator, "instance", _OpenGLVersionValidator_instance)
 

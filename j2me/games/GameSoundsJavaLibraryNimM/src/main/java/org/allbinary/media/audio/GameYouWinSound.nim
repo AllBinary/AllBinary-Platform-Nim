@@ -30,6 +30,7 @@ proc newGameYouWinSound*(): GameYouWinSound
 proc initGameYouWinSound*(this: GameYouWinSound)
 proc getInstance*(t: typedesc[GameYouWinSound]): Sound {.discardable.}
 
+
 var GameYouWinSound_soundInterfaceValue: Sound
 var GameYouWinSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[GameYouWinSound]): Sound =
@@ -41,6 +42,7 @@ proc `soundInterface=`*(t: typedesc[GameYouWinSound], value: Sound) =
     GameYouWinSound_soundInterfaceSet = true
     GameYouWinSound_soundInterfaceValue = value
 
+
 proc initGameYouWinSound*(this: GameYouWinSound) =
         initCompositeSound(this, "resource:/wav/youwin.wav")
 
@@ -50,6 +52,12 @@ proc newGameYouWinSound*(): GameYouWinSound =
 
 proc getInstance*(t: typedesc[GameYouWinSound]): Sound {.discardable.} =
         return GameYouWinSound.soundInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameYouWinSound() {.used.} =
+        discard GameYouWinSound.getInstance()
+        discard GameYouWinSound.soundInterface
+
 
 when declared(newGameYouWinSoundHook0):
     newGameYouWinSoundHook0 = proc (): CompositeSound = newGameYouWinSound()

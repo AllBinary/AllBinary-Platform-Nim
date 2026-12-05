@@ -51,6 +51,7 @@ method setTextWithOnMeasure*(this: TextAnimation, text: string, textChangeListen
 method setText*(this: TextAnimation, text: string) {.base.}
 method getTextArray*(this: TextAnimation): JArray[string] {.base, discardable.}
 method getFontHeight*(this: TextAnimation): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -90,7 +91,7 @@ proc newTextAnimation*(text: string, animationBehavior: AnimationBehavior): Text
 method updateMeasurement*(this: TextAnimation, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.fontHeight = font.getHeight()
-        let adjustedFontHeight: int32 = jToInt32(float64(-(float64(this.fontHeight) * 2.00)))
+        let adjustedFontHeight: int32 = jToInt32(float64(-(float64(float64(this.fontHeight)) * 2.00)))
         this.offsetY = (if SWTJOGLProcessor.getInstance().isJOGL(): adjustedFontHeight else: 0)
         this.textChangeListener.onMeasure()
         this.textChangeListener = TextChangeListener.getInstance()
@@ -133,7 +134,7 @@ method setText*(this: TextAnimation, text: string) {.base.} =
                     break
                 index = index +% 1
         if list.size() > 0:
-            let textArray: JArray[string] = newJArray[string](list.size(), default(string))
+            let textArray: JArray[string] = newJArray[system.string](list.size(), "")
             let size: int32 = list.size()
             block:
                 var index: int32 = 0
@@ -141,6 +142,7 @@ method setText*(this: TextAnimation, text: string) {.base.} =
                     defer: index = index +% 1
                     textArray[index] = jstr(list.get(index))
             this.textArrayP = textArray
+            discard
         else:
             this.textArrayP = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
         this.myFontProcessor = this.updateMyFontProcessor

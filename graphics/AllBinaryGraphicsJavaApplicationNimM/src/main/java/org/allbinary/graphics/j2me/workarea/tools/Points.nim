@@ -1,60 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/graphics/j2me/workarea/tools/PointsInterface as PointsInterfaceModule
+export PointsInterfaceModule
 
-from org.allbinary.graphics.j2me.workarea.tools.PointsInterface import PointsInterface
+type
+    Points* = ref object of PointsInterface
+        pointVector*: BasicArrayList
+
+proc newPoints*(): Points
+proc initPoints*(this: Points)
+method init*(this: Points) {.base.}
+method getPoints*(this: Points): BasicArrayList {.discardable.}
+method addPoints*(this: Points, vector: BasicArrayList)
+method isValid*(this: Points): bool {.base, discardable.}
+method getSize*(this: Points): int32 {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class Points(PointsInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.pointVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsPoints(this: Points) =
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.pointVector = BasicArrayListD()
-    
+proc initPoints*(this: Points) =
+        this.initFieldsPoints()
+        this.pointVector = newBasicArrayListD()
 
-    def init(self) -> None:
-        self.pointVector.clear()
-    
+proc newPoints*(): Points =
+    result = Points()
+    initPoints(result)
 
-    def getPoints(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.pointVector
-    
+method init*(this: Points) {.base.} =
+        this.pointVector.clear()
 
-    def addPoints(self, vector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.pointVector.addAll2(vector)
-    
+method getPoints*(this: Points): BasicArrayList {.discardable.} =
+        return this.pointVector
 
-    def isValid(self) -> bool:
-        if self.pointVector.size() > 1:
-            return True
+method addPoints*(this: Points, vector: BasicArrayList) =
+        this.pointVector.addAll2(vector)
+
+method isValid*(this: Points): bool {.base, discardable.} =
+        if this.pointVector.size() > 1:
+            return true
         else:
-            return False
-    
+            return false
 
-    def getSize(self) -> int:
-        return self.pointVector.size()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+method getSize*(this: Points): int32 {.base, discardable.} =
+        return this.pointVector.size()
 

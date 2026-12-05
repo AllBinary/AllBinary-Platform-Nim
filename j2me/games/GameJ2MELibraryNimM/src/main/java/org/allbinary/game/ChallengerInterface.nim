@@ -13,6 +13,9 @@ import allbinary_java
 type
     ChallengerInterface* = ref object of JObject
 
+proc newChallengerInterface*(): ChallengerInterface = ChallengerInterface()
+
+
 
 method setWinner*(this: ChallengerInterface, isWinner: bool) {.base.} =
         raise newJException("AbstractMethodError", "setWinner")

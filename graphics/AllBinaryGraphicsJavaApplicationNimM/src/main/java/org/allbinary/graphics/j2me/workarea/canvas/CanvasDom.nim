@@ -1,193 +1,303 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Double as DoubleModule
+export DoubleModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/graphics/GraphicsStrings as GraphicsStringsModule
+export GraphicsStringsModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/graphics/j2me/workarea/canvas/IntegerDimension as IntegerDimensionModule
+export IntegerDimensionModule
+import org/allbinary/graphics/j2me/workarea/canvas/Grid as GridModule
+export GridModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasJPanel as CanvasJPanelModule
+export CanvasJPanelModule
+
+type
+    CanvasDom* = ref object of JObject
+        graphicsStrings*: GraphicsStrings
+        graphicItemHashMap*: HashMap
+        angle*: float64
+        dimension*: IntegerDimension
+        grid*: Grid
+
+proc newCanvasDom*(canvasNode: Node): CanvasDom
+proc newCanvasDom*(canvasJPanel: CanvasJPanel): CanvasDom
+proc initCanvasDom*(this: CanvasDom, canvasNode: Node)
+proc initCanvasDom*(this: CanvasDom, canvasJPanel: CanvasJPanel)
+method getAngle*(this: CanvasDom): float64 {.base, discardable.}
+method getGraphicItemHashMap*(this: CanvasDom): HashMap {.base, discardable.}
+method setAngle*(this: CanvasDom, angle: float64) {.base.}
+method setWorkArea*(this: CanvasDom, x: int32, y: int32) {.base.}
+method setGrid*(this: CanvasDom, gridX: int32, gridY: int32) {.base.}
+method getPointNode*(this: CanvasDom, point: GPoint, pointName: string): Node {.base, discardable.}
+method toDom*(this: CanvasDom): Node {.base, discardable.}
+method getDimension*(this: CanvasDom): IntegerDimension {.base, discardable.}
+method setDimension*(this: CanvasDom, dimension: IntegerDimension) {.base.}
+method getGrid*(this: CanvasDom): Grid {.base, discardable.}
+
+var CanvasDom_FRAMEValue: string
+var CanvasDom_FRAMESet = false
+proc FRAME*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_FRAMESet:
+        CanvasDom_FRAMESet = true
+        CanvasDom_FRAMEValue = "frame"
+    CanvasDom_FRAMEValue
+
+var CanvasDom_ROTATEValue: string
+var CanvasDom_ROTATESet = false
+proc ROTATE*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_ROTATESet:
+        CanvasDom_ROTATESet = true
+        CanvasDom_ROTATEValue = "rotate"
+    CanvasDom_ROTATEValue
+
+var CanvasDom_SIZEValue: string
+var CanvasDom_SIZESet = false
+proc SIZE*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_SIZESet:
+        CanvasDom_SIZESet = true
+        CanvasDom_SIZEValue = "size"
+    CanvasDom_SIZEValue
+
+var CanvasDom_XValue: string
+var CanvasDom_XSet = false
+proc X*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_XSet:
+        CanvasDom_XSet = true
+        CanvasDom_XValue = "X"
+    CanvasDom_XValue
+
+var CanvasDom_YValue: string
+var CanvasDom_YSet = false
+proc Y*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_YSet:
+        CanvasDom_YSet = true
+        CanvasDom_YValue = "Y"
+    CanvasDom_YValue
+
+var CanvasDom_ZOOMValue: string
+var CanvasDom_ZOOMSet = false
+proc ZOOM*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_ZOOMSet:
+        CanvasDom_ZOOMSet = true
+        CanvasDom_ZOOMValue = "zoom"
+    CanvasDom_ZOOMValue
+
+var CanvasDom_GRIDValue: string
+var CanvasDom_GRIDSet = false
+proc GRID*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_GRIDSet:
+        CanvasDom_GRIDSet = true
+        CanvasDom_GRIDValue = "grid"
+    CanvasDom_GRIDValue
+
+var CanvasDom_ENABLEDValue: string
+var CanvasDom_ENABLEDSet = false
+proc ENABLED*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_ENABLEDSet:
+        CanvasDom_ENABLEDSet = true
+        CanvasDom_ENABLEDValue = "enabled"
+    CanvasDom_ENABLEDValue
+
+var CanvasDom_POSSIBLEValue: string
+var CanvasDom_POSSIBLESet = false
+proc POSSIBLE*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_POSSIBLESet:
+        CanvasDom_POSSIBLESet = true
+        CanvasDom_POSSIBLEValue = "possible"
+    CanvasDom_POSSIBLEValue
+
+var CanvasDom_GRAPHICITEMSValue: string
+var CanvasDom_GRAPHICITEMSSet = false
+proc GRAPHICITEMS*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_GRAPHICITEMSSet:
+        CanvasDom_GRAPHICITEMSSet = true
+        CanvasDom_GRAPHICITEMSValue = "graphicItems"
+    CanvasDom_GRAPHICITEMSValue
+
+var CanvasDom_REAL_SIZEValue: string
+var CanvasDom_REAL_SIZESet = false
+proc REAL_SIZE*(t: typedesc[CanvasDom]): string =
+    if not CanvasDom_REAL_SIZESet:
+        CanvasDom_REAL_SIZESet = true
+        CanvasDom_REAL_SIZEValue = "realSize"
+    CanvasDom_REAL_SIZEValue
+
+import org/allbinary/animation/vector/VectorCenterGenerator as VectorCenterGeneratorModule
+export VectorCenterGeneratorModule
+import org/allbinary/dom/DomHelper as DomHelperModule
+export DomHelperModule
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaJPanel as WorkAreaJPanelModule
+export WorkAreaJPanelModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemFactory as GraphicItemFactoryModule
+export GraphicItemFactoryModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemInterface as GraphicItemInterfaceModule
+export GraphicItemInterfaceModule
+import org/allbinary/graphics/j2me/workarea/tools/LinesGraphicItem as LinesGraphicItemModule
+export LinesGraphicItemModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
 
-
-class CanvasDom:
-    FRAME: str = "frame"
-    ROTATE: str = "rotate"
-    SIZE: str = "size"
-    X: str = "X"
-    Y: str = "Y"
-    ZOOM: str = "zoom"
-    GRID: str = "grid"
-    ENABLED: str = "enabled"
-    POSSIBLE: str = "possible"
-    GRAPHICITEMS: str = "graphicItems"
-    REAL_SIZE: str = "realSize"
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
-        self.graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()
-        self.graphicItemHashMap: HashMap = None
-        self.angle: float = None
-        self.dimension: IntegerDimension = None
-        self.grid: Grid = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCanvasDom(this: CanvasDom) =
+    this.graphicsStrings = GraphicsStrings.getInstance()
     
+    
+    
+    
+    discard
 
-    def _constructor1(self, canvasNode: Node) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
-        from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory import GraphicItemFactory
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.grid = Grid()
-        self.grid.grid = PointFactory.getInstance().createXY(0, 0)
-        self.dimension = IntegerDimension(0, 0)
-        name: str = canvasNode.getNodeName()
-        if ((name > CanvasDom.FRAME) - (name < CanvasDom.FRAME)) == 0:
-            self.graphicItemHashMap = StdUtil.getInstance().createHashMap()
-            angleNode: Node = DomHelper.getInstance().searchNodeList(self.ROTATE, canvasNode.getChildNodes())
-            angleTextNode: Node = angleNode.getFirstChild()
-            angle: float = float(float(angleTextNode.getNodeValue()))
-            self.setAngle(angle)
-            sizeNode: Node = DomHelper.getInstance().searchNodeList(self.SIZE, canvasNode.getChildNodes())
-            xNode: Node = DomHelper.getInstance().searchNodeList(self.X, sizeNode.getChildNodes())
-            xTextNode: Node = xNode.getFirstChild()
-            x: int = int(int(xTextNode.getNodeValue()))
-            yNode: Node = DomHelper.getInstance().searchNodeList(self.Y, sizeNode.getChildNodes())
-            yTextNode: Node = yNode.getFirstChild()
-            y: int = int(int(yTextNode.getNodeValue()))
-            self.setWorkArea(x, y)
-            zoomNode: Node = DomHelper.getInstance().searchNodeList(self.ZOOM, canvasNode.getChildNodes())
-            zoomTextNode: Node = zoomNode.getFirstChild()
-            self.grid.setZoom(int(int(zoomTextNode.getNodeValue())))
-            gridNode: Node = DomHelper.getInstance().searchNodeList(self.GRID, canvasNode.getChildNodes())
-            gridSizeNode: Node = DomHelper.getInstance().searchNodeList(self.SIZE, gridNode.getChildNodes())
-            gridXNode: Node = DomHelper.getInstance().searchNodeList(self.X, gridSizeNode.getChildNodes())
-            gridXTextNode: Node = gridXNode.getFirstChild()
-            gridX: int = int(int(gridXTextNode.getNodeValue()))
-            gridYNode: Node = DomHelper.getInstance().searchNodeList(self.Y, gridSizeNode.getChildNodes())
-            gridYTextNode: Node = gridYNode.getFirstChild()
-            gridY: int = int(int(gridYTextNode.getNodeValue()))
-            self.setGrid(gridX, gridY)
-            enableNode: Node = DomHelper.getInstance().searchNodeList(self.ENABLED, gridNode.getChildNodes())
-            enableTextNode: Node = enableNode.getFirstChild()
-            self.grid.showGrid(enableTextNode.getNodeValue())
-            possibleNode: Node = DomHelper.getInstance().searchNodeList(self.POSSIBLE, gridNode.getChildNodes())
-            possibleTextNode: Node = possibleNode.getFirstChild()
-            self.grid.isGridPossible = possibleTextNode.getNodeValue()
-            graphicItemNodeList: BasicArrayList = DomHelper.getInstance().getChildrenWithoutTextNodes(self.GRAPHICITEMS, canvasNode.getChildNodes())
-            if graphicItemNodeList is not None:
-                self.graphicItemHashMap = GraphicItemFactory.getInstance().getInstance(graphicItemNodeList)
+proc initCanvasDom*(this: CanvasDom, canvasNode: Node) =
+        this.initFieldsCanvasDom()
+        this.grid = newGrid()
+        this.grid.grid = PointFactory.getInstance().createXY(0, 0)
+        this.dimension = newIntegerDimension(0, 0)
+        var name: string = canvasNode.getNodeName()
+        if jCompareTo(name, CanvasDom.FRAME) == 0:
+            this.graphicItemHashMap = StdUtil.getInstance().createHashMap()
+            var angleNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.ROTATE, canvasNode.getChildNodes())
+            var angleTextNode: Node = angleNode.getFirstChild()
+            var angle: float64 = angleTextNode.getNodeValue().doubleValue()
+            this.setAngle(angle)
+            var sizeNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.SIZE, canvasNode.getChildNodes())
+            var xNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.X, sizeNode.getChildNodes())
+            var xTextNode: Node = xNode.getFirstChild()
+            var x: int32 = xTextNode.getNodeValue().intValue()
+            var yNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.Y, sizeNode.getChildNodes())
+            var yTextNode: Node = yNode.getFirstChild()
+            var y: int32 = yTextNode.getNodeValue().intValue()
+            this.setWorkArea(x, y)
+            var zoomNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.ZOOM, canvasNode.getChildNodes())
+            var zoomTextNode: Node = zoomNode.getFirstChild()
+            this.grid.setZoom(zoomTextNode.getNodeValue().intValue())
+            var gridNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.GRID, canvasNode.getChildNodes())
+            var gridSizeNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.SIZE, gridNode.getChildNodes())
+            var gridXNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.X, gridSizeNode.getChildNodes())
+            var gridXTextNode: Node = gridXNode.getFirstChild()
+            var gridX: int32 = gridXTextNode.getNodeValue().intValue()
+            var gridYNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.Y, gridSizeNode.getChildNodes())
+            var gridYTextNode: Node = gridYNode.getFirstChild()
+            var gridY: int32 = gridYTextNode.getNodeValue().intValue()
+            this.setGrid(gridX, gridY)
+            var enableNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.ENABLED, gridNode.getChildNodes())
+            var enableTextNode: Node = enableNode.getFirstChild()
+            this.grid.showGrid(enableTextNode.getNodeValue().booleanValue())
+            var possibleNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.POSSIBLE, gridNode.getChildNodes())
+            var possibleTextNode: Node = possibleNode.getFirstChild()
+            this.grid.isGridPossible = possibleTextNode.getNodeValue().booleanValue()
+            var graphicItemNodeList: BasicArrayList = DomHelper.getInstance().getChildrenWithoutTextNodes(CanvasDom.GRAPHICITEMS, canvasNode.getChildNodes())
+            if (not jIsNil(graphicItemNodeList)):
+                this.graphicItemHashMap = GraphicItemFactory.getInstance().getInstance(graphicItemNodeList)
         else:
-            raise Exception("Frame Element Not Found but Found: " + name)
-    
+            raise newJException("Exception", jstr("Frame Element Not Found but Found: ") & jstr(name))
 
-    def _constructor1(self, canvasJPanel: CanvasJPanel) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
-        self._init_fields()
-        self.angle = canvasJPanel.getAngle()
-        self.graphicItemHashMap = canvasJPanel.getGraphicItemHashMap()
-        self.dimension = canvasJPanel.getCanvasDimension()
-        self.grid = Grid(canvasJPanel.getGrid())
-        self.angle = canvasJPanel.getAngle()
-    
+proc newCanvasDom*(canvasNode: Node): CanvasDom =
+    result = CanvasDom()
+    initCanvasDom(result, canvasNode)
 
-    def getAngle(self) -> float:
-        return self.angle
-    
+proc initCanvasDom*(this: CanvasDom, canvasJPanel: CanvasJPanel) =
+        this.initFieldsCanvasDom()
+        this.angle = canvasJPanel.getAngle()
+        this.graphicItemHashMap = canvasJPanel.getGraphicItemHashMap()
+        this.dimension = canvasJPanel.getCanvasDimension()
+        this.grid = newGrid(canvasJPanel.getGrid())
+        this.angle = canvasJPanel.getAngle()
 
-    def getGraphicItemHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.graphicItemHashMap
-    
+proc newCanvasDom*(canvasJPanel: CanvasJPanel): CanvasDom =
+    result = CanvasDom()
+    initCanvasDom(result, canvasJPanel)
 
-    def setAngle(self, angle: float) -> None:
-        self.angle = angle
-    
+method getAngle*(this: CanvasDom): float64 {.base, discardable.} =
+        return this.angle
 
-    # throws Exception
-    def setWorkArea(self, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-        self.setDimension(IntegerDimension(x, y))
-    
+method getGraphicItemHashMap*(this: CanvasDom): HashMap {.base, discardable.} =
+        return this.graphicItemHashMap
 
-    # throws Exception
-    def setGrid(self, gridX: int, gridY: int) -> None:
-        from org.allbinary.graphics.PointFactory import PointFactory
-        self.grid.grid = PointFactory.getInstance().createXY(gridX, gridY)
-    
+method setAngle*(this: CanvasDom, angle: float64) {.base.} =
+        this.angle = angle
 
-    def getPointNode(self, point: GPoint, pointName: str) -> Node:
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanel import WorkAreaJPanel
-        from org.w3c.dom.Node import Node
-        document: Document = WorkAreaJPanel.getDocument()
-        pointNode: Node = document.createElement(pointName)
-        xNode: Node = document.createElement(self.X)
-        xTextNode: Node = document.createTextNode(str(point.getX()))
+method setWorkArea*(this: CanvasDom, x: int32, y: int32) {.base.} =
+        this.setDimension(newIntegerDimension(x, y))
+
+method setGrid*(this: CanvasDom, gridX: int32, gridY: int32) {.base.} =
+        this.grid.grid = PointFactory.getInstance().createXY(gridX, gridY)
+
+method getPointNode*(this: CanvasDom, point: GPoint, pointName: string): Node {.base, discardable.} =
+        var document: Document = WorkAreaJPanel.getDocument()
+        var pointNode: Node = Node(JObject(document.createElement(pointName)))
+        var xNode: Node = Node(JObject(document.createElement(CanvasDom.X)))
+        var xTextNode: Node = Node(JObject(document.createTextNode(jstr(point.getX()))))
         xNode.appendChild(xTextNode)
-        yNode: Node = document.createElement(self.Y)
-        yTextNode: Node = document.createTextNode(str(point.getY()))
+        var yNode: Node = Node(JObject(document.createElement(CanvasDom.Y)))
+        var yTextNode: Node = Node(JObject(document.createTextNode(jstr(point.getY()))))
         yNode.appendChild(yTextNode)
         pointNode.appendChild(xNode)
         pointNode.appendChild(yNode)
         return pointNode
-    
 
-    # throws Exception
-    def toDom(self) -> Node:
-        from org.allbinary.animation.vector.VectorCenterGenerator import VectorCenterGenerator
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanel import WorkAreaJPanel
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
-        from org.w3c.dom.Node import Node
-        document: Document = WorkAreaJPanel.getDocument()
-        frameNode: Node = document.createElement(self.FRAME)
-        angleNode: Node = document.createElement(self.ROTATE)
-        angleTextNode: Node = document.createTextNode(str(float(self.getAngle())))
+method toDom*(this: CanvasDom): Node {.base, discardable.} =
+        var document: Document = WorkAreaJPanel.getDocument()
+        var frameNode: Node = Node(JObject(document.createElement(CanvasDom.FRAME)))
+        var angleNode: Node = Node(JObject(document.createElement(CanvasDom.ROTATE)))
+        var angleTextNode: Node = Node(JObject(document.createTextNode(this.getAngle().toString())))
         angleNode.appendChild(angleTextNode)
-        sizeNode: Node = self.getPointNode(PointFactory.getInstance().createXY(self.getDimension().getWidth(), self.getDimension().getHeight()), self.SIZE)
-        zoomNode: Node = document.createElement(self.ZOOM)
-        zoomTextNode: Node = document.createTextNode(str(int(self.getGrid().getZoom())))
+        var sizeNode: Node = Node(JObject(this.getPointNode(PointFactory.getInstance().createXY(this.getDimension().getWidth(), this.getDimension().getHeight()), CanvasDom.SIZE)))
+        var zoomNode: Node = Node(JObject(document.createElement(CanvasDom.ZOOM)))
+        var zoomTextNode: Node = Node(JObject(document.createTextNode(this.getGrid().getZoom().toString())))
         zoomNode.appendChild(zoomTextNode)
-        gridNode: Node = document.createElement(self.GRID)
-        gridSizeNode: Node = self.getPointNode(self.getGrid().grid, self.SIZE)
+        var gridNode: Node = Node(JObject(document.createElement(CanvasDom.GRID)))
+        var gridSizeNode: Node = Node(JObject(this.getPointNode(this.getGrid().grid, CanvasDom.SIZE)))
         gridNode.appendChild(gridSizeNode)
-        enableNode: Node = document.createElement(self.ENABLED)
-        enableTextNode: Node = document.createTextNode(str(self.getGrid().isGridOn()))
+        var enableNode: Node = Node(JObject(document.createElement(CanvasDom.ENABLED)))
+        var enableTextNode: Node = Node(JObject(document.createTextNode(this.getGrid().isGridOn().toString())))
         enableNode.appendChild(enableTextNode)
         gridNode.appendChild(enableNode)
-        possibleNode: Node = document.createElement(self.POSSIBLE)
-        possibleTextNode: Node = document.createTextNode(str(self.getGrid().isGridPossible()))
+        var possibleNode: Node = Node(JObject(document.createElement(CanvasDom.POSSIBLE)))
+        var possibleTextNode: Node = Node(JObject(document.createTextNode(this.getGrid().isGridPossible().toString())))
         possibleNode.appendChild(possibleTextNode)
         gridNode.appendChild(possibleNode)
-        realSizeNode: Node = document.createElement(CanvasDom.REAL_SIZE)
-        vectorCenterGenerator: VectorCenterGenerator = VectorCenterGenerator()
-        vectorCenterGenerator.calculate(self.getGraphicItemHashMap())
-        widthNode: Node = document.createElement(self.graphicsStrings.WIDTH)
-        widthTextNode: Node = document.createTextNode(str(vectorCenterGenerator.getWidth()))
+        var realSizeNode: Node = Node(JObject(document.createElement(CanvasDom.REAL_SIZE)))
+        var vectorCenterGenerator: VectorCenterGenerator = newVectorCenterGenerator()
+        vectorCenterGenerator.calculate(this.getGraphicItemHashMap())
+        var widthNode: Node = Node(JObject(document.createElement(this.graphicsStrings.WIDTH)))
+        var widthTextNode: Node = Node(JObject(document.createTextNode(jstr(vectorCenterGenerator.getWidth()))))
         widthNode.appendChild(widthTextNode)
         realSizeNode.appendChild(widthNode)
-        heightNode: Node = document.createElement(self.graphicsStrings.HEIGHT)
-        heightTextNode: Node = document.createTextNode(str(vectorCenterGenerator.getHeight()))
+        var heightNode: Node = Node(JObject(document.createElement(this.graphicsStrings.HEIGHT)))
+        var heightTextNode: Node = Node(JObject(document.createTextNode(jstr(vectorCenterGenerator.getHeight()))))
         heightNode.appendChild(heightTextNode)
         realSizeNode.appendChild(heightNode)
         frameNode.appendChild(angleNode)
@@ -195,40 +305,26 @@ class CanvasDom:
         frameNode.appendChild(zoomNode)
         frameNode.appendChild(gridNode)
         frameNode.appendChild(realSizeNode)
-        graphicItemNode: Node = document.createElement(self.GRAPHICITEMS)
-        graphicItemArray: list[object] = self.getGraphicItemHashMap().keySet().toArray()
-        size: int = len(graphicItemArray)
-        for index in range(0, size):
-            item: GraphicItemInterface = self.graphicItemHashMap.get(graphicItemArray[index])
-            if item.getName() == LinesGraphicItem.getStaticName():
-                if item.isValid():
-                    graphicItemNode.appendChild(item.toDom(self))
+        var graphicItemNode: Node = Node(JObject(document.createElement(CanvasDom.GRAPHICITEMS)))
+        let graphicItemArray: JArray[JObject] = this.getGraphicItemHashMap().keySet().toArray()
+        let size: int32 = graphicItemArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var item: GraphicItemInterface = GraphicItemInterface(JObject(this.graphicItemHashMap.get(graphicItemArray[index])))
+                if item.getName() == LinesGraphicItem.getStaticName():
+                    if item.isValid():
+                        graphicItemNode.appendChild(item.toDom(this))
         frameNode.appendChild(graphicItemNode)
         return frameNode
-    
 
-    def getDimension(self) -> IntegerDimension:
-        return self.dimension
-    
+method getDimension*(this: CanvasDom): IntegerDimension {.base, discardable.} =
+        return this.dimension
 
-    def setDimension(self, dimension: IntegerDimension) -> None:
-        self.dimension = dimension
-    
+method setDimension*(this: CanvasDom, dimension: IntegerDimension) {.base.} =
+        this.dimension = dimension
 
-    def getGrid(self) -> Grid:
-        return self.grid
-# from java.util.HashMap import HashMap
-# from org.allbinary.animation.vector.VectorCenterGenerator import VectorCenterGenerator
-# from org.allbinary.dom.DomHelper import DomHelper
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.j2me.workarea.WorkAreaJPanel import WorkAreaJPanel
-# from org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory import GraphicItemFactory
-# from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-# from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.w3c.dom.Node import Node
-
+method getGrid*(this: CanvasDom): Grid {.base, discardable.} =
+        return this.grid
 

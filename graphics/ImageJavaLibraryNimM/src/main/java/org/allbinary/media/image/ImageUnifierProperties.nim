@@ -1,63 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/media/image/ImageUnifierCell as ImageUnifierCellModule
+export ImageUnifierCellModule
+
+type
+    ImageUnifierProperties* = ref object of JObject
+        rows*: int32
+        columns*: int32
+        imageUnifierCell*: ImageUnifierCell
+
+proc newImageUnifierProperties*(): ImageUnifierProperties
+proc initImageUnifierProperties*(this: ImageUnifierProperties)
+method getWidth*(this: ImageUnifierProperties): int32 {.base, discardable.}
+method getHeight*(this: ImageUnifierProperties): int32 {.base, discardable.}
+method getRows*(this: ImageUnifierProperties): int32 {.base, discardable.}
+method setRows*(this: ImageUnifierProperties, rows: int32) {.base.}
+method getColumns*(this: ImageUnifierProperties): int32 {.base, discardable.}
+method setColumns*(this: ImageUnifierProperties, columns: int32) {.base.}
+method getImageUnifierCell*(this: ImageUnifierProperties): ImageUnifierCell {.base, discardable.}
+method setImageUnifierCell*(this: ImageUnifierProperties, imageUnifierCell: ImageUnifierCell) {.base.}
 
 
 
-class ImageUnifierProperties:
-
-    def _init_fields(self) -> None:
-        self.rows: int = None
-        self.columns: int = None
-        self.imageUnifierCell: ImageUnifierCell = None
+# Java field initializers run after the base initializer
+proc initFieldsImageUnifierProperties(this: ImageUnifierProperties) =
+    this.rows = 0
+    this.columns = 0
     
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageUnifierProperties*(this: ImageUnifierProperties) =
+        this.initFieldsImageUnifierProperties()
+        discard
 
-    def getWidth(self) -> int:
-        return int(self.getColumns()) * int(self.getImageUnifierCell().getWidth())
-    
+proc newImageUnifierProperties*(): ImageUnifierProperties =
+    result = ImageUnifierProperties()
+    initImageUnifierProperties(result)
 
-    def getHeight(self) -> int:
-        return int(self.getRows()) * int(self.getImageUnifierCell().getHeight())
-    
+method getWidth*(this: ImageUnifierProperties): int32 {.base, discardable.} =
+        return this.getColumns().intValue() * this.getImageUnifierCell().getWidth().intValue()
 
-    def getRows(self) -> int:
-        return self.rows
-    
+method getHeight*(this: ImageUnifierProperties): int32 {.base, discardable.} =
+        return this.getRows().intValue() * this.getImageUnifierCell().getHeight().intValue()
 
-    def setRows(self, rows: int) -> None:
-        self.rows = rows
-    
+method getRows*(this: ImageUnifierProperties): int32 {.base, discardable.} =
+        return this.rows
 
-    def getColumns(self) -> int:
-        return self.columns
-    
+method setRows*(this: ImageUnifierProperties, rows: int32) {.base.} =
+        this.rows = rows
 
-    def setColumns(self, columns: int) -> None:
-        self.columns = columns
-    
+method getColumns*(this: ImageUnifierProperties): int32 {.base, discardable.} =
+        return this.columns
 
-    def getImageUnifierCell(self) -> ImageUnifierCell:
-        return self.imageUnifierCell
-    
+method setColumns*(this: ImageUnifierProperties, columns: int32) {.base.} =
+        this.columns = columns
 
-    def setImageUnifierCell(self, imageUnifierCell: ImageUnifierCell) -> None:
-        self.imageUnifierCell = imageUnifierCell
+method getImageUnifierCell*(this: ImageUnifierProperties): ImageUnifierCell {.base, discardable.} =
+        return this.imageUnifierCell
 
+method setImageUnifierCell*(this: ImageUnifierProperties, imageUnifierCell: ImageUnifierCell) {.base.} =
+        this.imageUnifierCell = imageUnifierCell
 

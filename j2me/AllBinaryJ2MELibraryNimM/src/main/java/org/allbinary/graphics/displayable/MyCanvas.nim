@@ -94,6 +94,7 @@ method pointerDragged*(this: MyCanvas, x: int32, y: int32)
 method pointerPressed*(this: MyCanvas, x: int32, y: int32)
 method pointerReleased*(this: MyCanvas, x: int32, y: int32)
 method nextSong*(this: MyCanvas, nextSongSound: Sound, leftVolume: int32, rightVolume: int32) {.base.}
+
 import javax/microedition/lcdui/NullCommandListener as NullCommandListenerModule
 export NullCommandListenerModule
 import org/allbinary/graphics/displayable/command/MyCommandsFactory as MyCommandsFactoryModule

@@ -42,6 +42,7 @@ proc getInstance*(t: typedesc[VectorRotationGenerator]): VectorRotationGenerator
 method getInstance*(this: VectorRotationGenerator, vectorRotationInfo: VectorInfo): JArray[JArray[JArray[int32]]] {.base, discardable.}
 method getInstanceFrames*(this: VectorRotationGenerator, width: int32, height: int32, points: JArray[JArray[int32]], frames: int32): JArray[JArray[JArray[int32]]] {.base, discardable.}
 method getListAtAngle*(this: VectorRotationGenerator, width: int32, height: int32, pointBasicArrayList: BasicArrayList, angle: Angle): BasicArrayList {.base, discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/pipeline/BasicGraphicsPipeline as BasicGraphicsPipelineModule
@@ -60,6 +61,7 @@ proc instance*(t: typedesc[VectorRotationGenerator]): VectorRotationGenerator =
         VectorRotationGenerator_instanceSet = true
         VectorRotationGenerator_instanceValue = newVectorRotationGenerator()
     VectorRotationGenerator_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsVectorRotationGenerator(this: VectorRotationGenerator) =
@@ -114,4 +116,10 @@ method getListAtAngle*(this: VectorRotationGenerator, width: int32, height: int3
         graphicsPipe.rotateToAngle(angle)
         graphicsPipe.translate((ashr(width, 1)), (ashr(height, 1)))
         return graphicsPipe.getMatrix()
+
+when defined(jStaticCheck):
+    proc jStaticCheckVectorRotationGenerator() {.used.} =
+        discard VectorRotationGenerator.getInstance()
+        discard VectorRotationGenerator.instance
+
 

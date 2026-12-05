@@ -77,6 +77,7 @@ method setNextUnremoveable*(this: PlayerGameNotificationHud) {.base.}
 method setNextUnremoveableProcess*(this: PlayerGameNotificationHud) {.base.}
 method clear*(this: PlayerGameNotificationHud)
 method paint*(this: PlayerGameNotificationHud, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/business/advertisement/GameAdStateFactory as GameAdStateFactoryModule
@@ -158,6 +159,7 @@ method add*(this: PlayerGameNotificationHud, string: string, seconds: int32, bas
                 this.logUtil.putF(newStringMaker().append(this.PERMANENT_GAME_NOTIFICATION).append(string).toString(), this, this.commonStrings.ADD)
             this.permanentGameNotification.add(string, seconds, basicColor)
             this.circularIndexUtil.setSize(this.permanentGameNotification.getSize())
+            discard
         else:
             this.gameNotification.add(string, seconds, basicColor)
 
@@ -166,12 +168,15 @@ method processTick*(this: PlayerGameNotificationHud) =
             let gameAdState: GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
             if gameAdState.isShowingAtLocation(this.getLocation()):
                 this.offsetY = -54
+                discard
             else:
                 this.offsetY = 0
             if this.gameNotification.getSize() > 0:
                 this.setAndRemove()
+                discard
             elif this.permanentGameNotification.getSize() > 0:
                 this.setNextUnremoveable()
+                discard
             else:
                 this.string = this.EMPTY_STRING
 

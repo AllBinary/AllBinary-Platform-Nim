@@ -25,6 +25,7 @@ type
 
 proc newMidletFactoryInterface*(): MidletFactoryInterface
 method getInstance*(this: MidletFactoryInterface): MIDlet {.base, discardable.}
+
 import org/allbinary/midlet/AllBinaryMidlet as AllBinaryMidletModule
 export AllBinaryMidletModule
 

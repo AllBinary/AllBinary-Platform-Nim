@@ -27,6 +27,7 @@ proc newItemPaintable*(): ItemPaintable
 method paint*(this: ItemPaintable, graphics: Graphics, currentIndex: int32, x: int32, y: int32) {.base.}
 
 
+
 proc initItemPaintable*(this: ItemPaintable) =
     discard
 

@@ -1,87 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    UserEntityInterface* = ref object of BasicDataTableInterface
+
+proc newUserEntityInterface*(): UserEntityInterface = UserEntityInterface()
 
 
-# Java interface
-class UserEntityInterface(BasicDataTableInterface):
-    
 
-    # throws Exception
-    def getAdministrators(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getAdministrators*(this: UserEntityInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAdministrators")
 
-    # throws Exception
-    def getStoreManagers(self, storeFrontInterface: StoreFrontInterface) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        raise NotImplementedError()
-    
+method getStoreManagers*(this: UserEntityInterface, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreManagers")
 
-    # throws Exception
-    def getCustomers(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getCustomers*(this: UserEntityInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCustomers")
 
-    # throws Exception
-    def getUsersWithRole(self, userRole: UserRole) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.role.UserRole import UserRole
-        raise NotImplementedError()
-    
+method getUsersWithRole*(this: UserEntityInterface, userRole: UserRole): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUsersWithRole")
 
-    # throws Exception
-    def getUsers(self, storeFrontInterface: StoreFrontInterface) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        raise NotImplementedError()
-    
+method getUsers*(this: UserEntityInterface, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUsers")
 
-    # throws Exception
-    def getUser(self, userName: str) -> UserInterface:
-        from org.allbinary.business.user.UserInterface import UserInterface
-        raise NotImplementedError()
-    
+method getUser*(this: UserEntityInterface, userName: string): UserInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUser")
 
-    def login(self, userName: str, password: str) -> str:
-        raise NotImplementedError()
-    
+method login*(this: UserEntityInterface, userName: string, password: string): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "login")
 
-    def deleteWhere(self, key: str, value: str) -> None:
-        raise NotImplementedError()
-    
+method deleteWhere*(this: UserEntityInterface, key: string, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "deleteWhere")
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method insert*(this: UserEntityInterface, values: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "insert")
 
-    def update(self, userName: str, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.business.user.role.UserRole import UserRole
-
+method update*(this: UserEntityInterface, userName: string, updatedValues: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

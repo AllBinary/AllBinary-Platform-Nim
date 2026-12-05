@@ -33,6 +33,7 @@ proc newOperatingSystemFactory*(): OperatingSystemFactory
 proc initOperatingSystemFactory*(this: OperatingSystemFactory)
 proc getInstance*(t: typedesc[OperatingSystemFactory]): OperatingSystemFactory {.discardable.}
 method getOperatingSystemInstance*(this: OperatingSystemFactory): GenericOperatingSystem {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -47,6 +48,7 @@ proc instance*(t: typedesc[OperatingSystemFactory]): OperatingSystemFactory =
         OperatingSystemFactory_instanceSet = true
         OperatingSystemFactory_instanceValue = newOperatingSystemFactory()
     OperatingSystemFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOperatingSystemFactory(this: OperatingSystemFactory) =
@@ -75,4 +77,10 @@ method getOperatingSystemInstance*(this: OperatingSystemFactory): GenericOperati
             let e = jToException(jcaught)
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
         return this.genericOperatingSystem
+
+when defined(jStaticCheck):
+    proc jStaticCheckOperatingSystemFactory() {.used.} =
+        discard OperatingSystemFactory.getInstance()
+        discard OperatingSystemFactory.instance
+
 

@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property.font
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FontFamilyData* = ref object of JObject
+        NAME*: string
+        VALUE*: string
+
+proc newFontFamilyData*(): FontFamilyData
+proc initFontFamilyData*(this: FontFamilyData)
+proc getInstance*(t: typedesc[FontFamilyData]): FontFamilyData {.discardable.}
 
 
-class FontFamilyData:
-    instance: FontFamilyData = None
+var FontFamilyData_instanceValue: FontFamilyData
+var FontFamilyData_instanceSet = false
+proc instance*(t: typedesc[FontFamilyData]): FontFamilyData =
+    if not FontFamilyData_instanceSet:
+        FontFamilyData_instanceSet = true
+        FontFamilyData_instanceValue = newFontFamilyData()
+    FontFamilyData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "FONT_FAMILY_NAME"
-        self.VALUE: str = "font-family"
-    
 
-    @staticmethod
-    def getInstance() -> FontFamilyData:
+# Java field initializers run after the base initializer
+proc initFieldsFontFamilyData(this: FontFamilyData) =
+    this.NAME = "FONT_FAMILY_NAME"
+    this.VALUE = "font-family"
+    discard
+
+proc getInstance*(t: typedesc[FontFamilyData]): FontFamilyData {.discardable.} =
         return FontFamilyData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initFontFamilyData*(this: FontFamilyData) =
+        this.initFieldsFontFamilyData()
+        discard
 
+proc newFontFamilyData*(): FontFamilyData =
+    result = FontFamilyData()
+    initFontFamilyData(result)
 
-def _FontFamilyData_instance() -> object:
-    return FontFamilyData()
+when defined(jStaticCheck):
+    proc jStaticCheckFontFamilyData() {.used.} =
+        discard FontFamilyData.getInstance()
+        discard FontFamilyData.instance
 
-lazy_static(FontFamilyData, "instance", _FontFamilyData_instance)
 

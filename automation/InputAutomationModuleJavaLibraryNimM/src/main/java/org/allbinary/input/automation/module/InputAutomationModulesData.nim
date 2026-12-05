@@ -1,27 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    InputAutomationModulesData* = ref object of JObject
+
+proc newInputAutomationModulesData*(): InputAutomationModulesData
+proc initInputAutomationModulesData*(this: InputAutomationModulesData)
+
+var InputAutomationModulesData_NAMEValue: string
+var InputAutomationModulesData_NAMESet = false
+proc NAME*(t: typedesc[InputAutomationModulesData]): string =
+    if not InputAutomationModulesData_NAMESet:
+        InputAutomationModulesData_NAMESet = true
+        InputAutomationModulesData_NAMEValue = "INPUT_AUTOMATION_MODULES"
+    InputAutomationModulesData_NAMEValue
+proc `NAME=`*(t: typedesc[InputAutomationModulesData], value: string) =
+    InputAutomationModulesData_NAMESet = true
+    InputAutomationModulesData_NAMEValue = value
 
 
 
-class InputAutomationModulesData:
-    NAME: str = "INPUT_AUTOMATION_MODULES"
-    
+proc initInputAutomationModulesData*(this: InputAutomationModulesData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newInputAutomationModulesData*(): InputAutomationModulesData =
+    result = InputAutomationModulesData()
+    initInputAutomationModulesData(result)
 

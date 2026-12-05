@@ -1,109 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.username
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    UserName* = ref object of JObject
+        logUtil*: LogUtil
+        userName*: string
+
+proc newUserName*(): UserName
+proc newUserName*(hashMap: HashMap): UserName
+proc initUserName*(this: UserName)
+proc initUserName*(this: UserName, hashMap: HashMap)
+proc getInstance*(t: typedesc[UserName]): UserName {.discardable.}
+method isValid*(this: UserName): bool {.base, discardable.}
+method get*(this: UserName): string {.base, discardable.}
+method isValid*(this: UserName, aUserName: string): bool {.base, discardable.}
+proc getValidationInfo*(t: typedesc[UserName], aUserName: string): string {.discardable.}
+
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var UserName_instanceValue: UserName
+var UserName_instanceSet = false
+proc instance*(t: typedesc[UserName]): UserName =
+    if not UserName_instanceSet:
+        UserName_instanceSet = true
+        UserName_instanceValue = newUserName()
+    UserName_instanceValue
 
 
-class UserName:
-    instance: UserName = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.userName: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsUserName(this: UserName) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    @staticmethod
-    def getInstance() -> UserName:
+proc getInstance*(t: typedesc[UserName]): UserName {.discardable.} =
         return UserName.instance
-    
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-    
+proc initUserName*(this: UserName) =
+        this.initFieldsUserName()
+        discard
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        self._init_fields()
-        self.userName = hashMap.get(UserData.USERNAME)
-    
+proc newUserName*(): UserName =
+    result = UserName()
+    initUserName(result)
 
-    def isValid(self) -> bool:
+proc initUserName*(this: UserName, hashMap: HashMap) =
+        this.initFieldsUserName()
+        this.userName = jstr(hashMap.get(UserData.USERNAME))
+
+proc newUserName*(hashMap: HashMap): UserName =
+    result = UserName()
+    initUserName(result, hashMap)
+
+method isValid*(this: UserName): bool {.base, discardable.} =
         try:
-            return self.isValid(self.userName)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, "isUserNameValid()", e)
-            return False
-    
+            return this.isValid(this.userName)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, "isUserNameValid()", e)
+            return false
 
-    def get(self) -> str:
-        return self.userName
-    
+method get*(this: UserName): string {.base, discardable.} =
+        return this.userName
 
-    # Java overloaded method: Python keeps the last definition
-    def isValid(self, aUserName: str) -> bool:
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
+method isValid*(this: UserName, aUserName: string): bool {.base, discardable.} =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
         try:
-            booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-            valid: bool = booleanFactory.TRUE
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VALIDATION):
-                self.logUtil.putF("UserName: " + aUserName, self, commonStrings.IS_VALID)
-            if not StringValidationUtil.getInstance().isValidRequired(aUserName, 5, UserData.MAXLEN):
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VALIDATION):
-                    self.logUtil.putF("UserName is invalid", self, commonStrings.IS_VALID)
+            let booleanFactory: BooleanFactory = BooleanFactory.getInstance()
+            var valid: bool = booleanFactory.TRUE
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
+                this.logUtil.putF(jstr("UserName: ") & jstr(aUserName), this, commonStrings.IS_VALID)
+            if (not StringValidationUtil.getInstance().isValidRequired(aUserName, 5, UserData.MAXLEN)):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
+                    this.logUtil.putF("UserName is invalid", this, commonStrings.IS_VALID)
                 valid = booleanFactory.FALSE
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, commonStrings.IS_VALID, e)
+            return false
 
-    @staticmethod
-    def getValidationInfo(aUserName: str) -> str:
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if not StringValidationUtil.getInstance().isValidRequired(aUserName, 5, UserData.MAXLEN):
+proc getValidationInfo*(t: typedesc[UserName], aUserName: string): string {.discardable.} =
+        if (not StringValidationUtil.getInstance().isValidRequired(aUserName, 5, UserData.MAXLEN)):
             return "Please enter a User Name with more than 5 characters.<br/>"
         return StringUtil.getInstance().EMPTY_STRING
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckUserName() {.used.} =
+        discard UserName.getInstance()
+        discard UserName.getValidationInfo(default(string))
+        discard UserName.instance
 
-def _UserName_instance() -> object:
-    return UserName()
-
-lazy_static(UserName, "instance", _UserName_instance)
 

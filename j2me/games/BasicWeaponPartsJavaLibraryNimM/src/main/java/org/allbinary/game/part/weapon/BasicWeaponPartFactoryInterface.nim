@@ -23,6 +23,9 @@ export BasicWeaponPartModule
 type
     BasicWeaponPartFactoryInterface* = ref object of JObject
 
+proc newBasicWeaponPartFactoryInterface*(): BasicWeaponPartFactoryInterface = BasicWeaponPartFactoryInterface()
+
+
 
 method getInstance*(this: BasicWeaponPartFactoryInterface): BasicWeaponPart {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

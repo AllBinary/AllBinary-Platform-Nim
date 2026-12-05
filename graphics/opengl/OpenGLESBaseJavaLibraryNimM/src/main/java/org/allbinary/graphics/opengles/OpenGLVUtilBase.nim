@@ -29,6 +29,7 @@ method glTexParameterix*(this: OpenGLVUtilBase, gl: GL10, target: int32, pname: 
 method glGenerateMipmap*(this: OpenGLVUtilBase, gl: GL10, textureId: int32, target: int32, generateMipMap: bool) {.base.}
 
 
+
 proc initOpenGLVUtilBase*(this: OpenGLVUtilBase) =
     discard
 

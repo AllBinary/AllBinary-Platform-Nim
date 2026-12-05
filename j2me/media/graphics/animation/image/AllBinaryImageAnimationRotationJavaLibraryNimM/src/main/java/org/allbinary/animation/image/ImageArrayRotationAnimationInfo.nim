@@ -43,6 +43,7 @@ method setDy*(this: ImageArrayRotationAnimationInfo, dy: int32) {.base.}
 method getDy*(this: ImageArrayRotationAnimationInfo): int32 {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageArrayRotationAnimationInfo(this: ImageArrayRotationAnimationInfo) =
     

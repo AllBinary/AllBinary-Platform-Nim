@@ -29,6 +29,7 @@ method pointerPressed*(this: TouchJ2ME, x: int32, y: int32) {.base.}
 method pointerReleased*(this: TouchJ2ME, x: int32, y: int32) {.base.}
 
 
+
 proc initTouchJ2ME*(this: TouchJ2ME) =
         discard
         discard

@@ -41,6 +41,7 @@ type
 proc newCommonPhoneStrings*(): CommonPhoneStrings
 proc getInstance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings {.discardable.}
 
+
 var CommonPhoneStrings_instanceValue: CommonPhoneStrings
 var CommonPhoneStrings_instanceSet = false
 proc instance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings =
@@ -48,6 +49,7 @@ proc instance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings =
         CommonPhoneStrings_instanceSet = true
         CommonPhoneStrings_instanceValue = newCommonPhoneStrings()
     CommonPhoneStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommonPhoneStrings(this: CommonPhoneStrings) =
@@ -79,4 +81,10 @@ proc newCommonPhoneStrings*(): CommonPhoneStrings =
 
 proc getInstance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings {.discardable.} =
         return CommonPhoneStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommonPhoneStrings() {.used.} =
+        discard CommonPhoneStrings.getInstance()
+        discard CommonPhoneStrings.instance
+
 

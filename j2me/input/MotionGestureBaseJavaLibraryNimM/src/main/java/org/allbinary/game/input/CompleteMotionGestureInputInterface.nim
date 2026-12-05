@@ -23,4 +23,7 @@ export NamedInterfaceModule
 type
     CompleteMotionGestureInputInterface* = ref object of NamedInterface
 
+proc newCompleteMotionGestureInputInterface*(): CompleteMotionGestureInputInterface = CompleteMotionGestureInputInterface()
+
+
 

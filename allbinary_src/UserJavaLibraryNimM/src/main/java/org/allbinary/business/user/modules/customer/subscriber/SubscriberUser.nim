@@ -1,66 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.customer.subscriber
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/business/user/subscription/Subscription as SubscriptionModule
+export SubscriptionModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
 
-from org.allbinary.business.user.modules.User import User
+type
+    SubscriberUser* = ref object of User
+        subscription*: Subscription
+
+proc newSubscriberUser*(): SubscriberUser
+proc newSubscriberUser*(userHashMap: HashMap): SubscriberUser
+proc initSubscriberUser*(this: SubscriberUser)
+proc initSubscriberUser*(this: SubscriberUser, userHashMap: HashMap)
+method validateSession*(this: SubscriberUser, weblisketSession: WeblisketSessionInterface)
+method updateSession*(this: SubscriberUser, weblisketSession: WeblisketSessionInterface)
+method isSessionValid*(this: SubscriberUser): bool {.discardable.}
 
 
-class SubscriberUser(User):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.subscription.Subscription import Subscription
-        self.subscription: Subscription = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsSubscriberUser(this: SubscriberUser) =
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.business.user.subscription.Subscription import Subscription
-        super().__init__()
-        self._init_fields()
-        self.subscription = Subscription()
-    
+proc initSubscriberUser*(this: SubscriberUser) =
+        initUser(this)
+        this.initFieldsSubscriberUser()
+        this.subscription = newSubscription()
 
-    def _constructor1(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.subscription.Subscription import Subscription
-        super().__init__(userHashMap)
-        self._init_fields()
-        self.subscription = Subscription()
-    
+proc newSubscriberUser*(): SubscriberUser =
+    result = SubscriberUser()
+    initSubscriberUser(result)
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        super().validateSession(weblisketSession)
-        self.updateSession(weblisketSession)
-    
+proc initSubscriberUser*(this: SubscriberUser, userHashMap: HashMap) =
+        initUser(this, userHashMap)
+        this.initFieldsSubscriberUser()
+        this.subscription = newSubscription()
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        weblisketSession.setStoreName(self.getPermissions())
-    
+proc newSubscriberUser*(userHashMap: HashMap): SubscriberUser =
+    result = SubscriberUser()
+    initSubscriberUser(result, userHashMap)
 
-    def isSessionValid(self) -> bool:
-        return self.subscription.isSubscribed()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.subscription.Subscription import Subscription
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method validateSession*(this: SubscriberUser, weblisketSession: WeblisketSessionInterface) =
+        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        this.updateSession(weblisketSession)
 
+method updateSession*(this: SubscriberUser, weblisketSession: WeblisketSessionInterface) =
+        weblisketSession.setStoreName(this.getPermissions())
+
+method isSessionValid*(this: SubscriberUser): bool {.discardable.} =
+        return this.subscription.isSubscribed()
+
+when declared(newSubscriberUserHook0):
+    newSubscriberUserHook0 = proc (): User = newSubscriberUser()
+
+when declared(newSubscriberUserHook1):
+    newSubscriberUserHook1 = proc (userHashMap: HashMap): User = newSubscriberUser(userHashMap)
 

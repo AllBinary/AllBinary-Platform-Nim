@@ -52,3 +52,9 @@ proc newLayerCaptionResources*(): LayerCaptionResources =
     result = LayerCaptionResources()
     initLayerCaptionResources(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckLayerCaptionResources() {.used.} =
+        discard LayerCaptionResources.getInstance()
+        discard LayerCaptionResources.instance
+
+

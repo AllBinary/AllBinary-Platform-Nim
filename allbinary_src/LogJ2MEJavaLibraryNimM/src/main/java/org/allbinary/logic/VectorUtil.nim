@@ -28,6 +28,7 @@ proc getInstance*(t: typedesc[VectorUtil]): VectorUtil {.discardable.}
 method getSize*(this: VectorUtil, anyType: JObject): int32 {.base, discardable.}
 method elementAt*(this: VectorUtil, anyType: JObject, index: int32): JObject {.base, discardable.}
 
+
 var VectorUtil_instanceValue: VectorUtil
 var VectorUtil_instanceSet = false
 proc instance*(t: typedesc[VectorUtil]): VectorUtil =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[VectorUtil]): VectorUtil =
         VectorUtil_instanceSet = true
         VectorUtil_instanceValue = newVectorUtil()
     VectorUtil_instanceValue
+
 
 proc initVectorUtil*(this: VectorUtil) =
     discard
@@ -53,4 +55,10 @@ method getSize*(this: VectorUtil, anyType: JObject): int32 {.base, discardable.}
 method elementAt*(this: VectorUtil, anyType: JObject, index: int32): JObject {.base, discardable.} =
         let vector: Vector = Vector(JObject(anyType))
         return vector.elementAt(index)
+
+when defined(jStaticCheck):
+    proc jStaticCheckVectorUtil() {.used.} =
+        discard VectorUtil.getInstance()
+        discard VectorUtil.instance
+
 

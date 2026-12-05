@@ -1,72 +1,88 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.anyType.clazz
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    ClassUtil* = ref object of JObject
+
+proc newClassUtil*(): ClassUtil
+proc initClassUtil*(this: ClassUtil)
+proc viewAll*(t: typedesc[ClassUtil], anyType: JObject, lineBreak: string): string {.discardable.}
+
+import org/allbinary/logic/java/anyType/ConstructorUtil as ConstructorUtilModule
+export ConstructorUtilModule
+import org/allbinary/logic/java/anyType/InterfaceUtil as InterfaceUtilModule
+export InterfaceUtilModule
+import org/allbinary/logic/java/anyType/MethodUtil as MethodUtilModule
+export MethodUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
+proc initClassUtil*(this: ClassUtil) =
+        discard
+        discard
 
-class ClassUtil:
-    
+proc newClassUtil*(): ClassUtil =
+    result = ClassUtil()
+    initClassUtil(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def viewAll(anyType: object, lineBreak: str) -> str:
-        if anyType is not None:
-            return ClassUtil.viewAll(type(anyType), lineBreak)
+proc viewAll*(t: typedesc[ClassUtil], anyType: JObject, lineBreak: string): string {.discardable.} =
+        if (not jIsNil(anyType)):
+            return ClassUtil.viewAll(jClassName(anyType), lineBreak)
         else:
             return "Object Null"
-    
 
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def viewAll(myClass: type, lineBreak: str) -> str:
-        from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
-        from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
-        from org.allbinary.logic.java.anyType.MethodUtil import MethodUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if myClass is not None:
-            stringBuffer: StringMaker = StringMaker()
-            classes: list[type] = myClass.getClasses()
+#[ Nim: a Class is its name (string), so this is the String overload
+proc viewAll*(t: typedesc[ClassUtil], myClass: string, lineBreak: string): string {.discardable.} =
+        if (not jIsNil(myClass)):
+            var stringBuffer: StringMaker = newStringMaker()
+            var classes: JArray[string] = myClass.getClasses()
             stringBuffer.append(lineBreak)
             stringBuffer.append("Class: ")
-            stringBuffer.append(myClass.getName())
+            stringBuffer.append(myClass)
             stringBuffer.append(" uses ")
-            stringBuffer.appendint(len(classes))
+            stringBuffer.appendint(classes.length)
             stringBuffer.append(" other classes")
             stringBuffer.append(lineBreak)
             stringBuffer.append(lineBreak)
             stringBuffer.append("Classes: ")
             stringBuffer.append(lineBreak)
-            for index in range(0, len(classes)):
-                stringBuffer.append("Class: ")
-                stringBuffer.append(classes[index].getName())
-                stringBuffer.append(lineBreak)
+            block:
+                var index: int32 = 0
+                while index < classes.length:
+                    defer: index = index +% 1
+                    stringBuffer.append("Class: ")
+                    stringBuffer.append(classes[index].getName())
+                    stringBuffer.append(lineBreak)
             stringBuffer.append(InterfaceUtil.viewAll(myClass, lineBreak))
             stringBuffer.append(lineBreak)
             stringBuffer.append(ConstructorUtil.viewAll(myClass, lineBreak))
             stringBuffer.append(lineBreak)
             stringBuffer.append(MethodUtil.viewAll(myClass, lineBreak))
-            return str(stringBuffer)
+            return stringBuffer.toString()
         else:
             return "Class Null"
-# from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
-# from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
-# from org.allbinary.logic.java.anyType.MethodUtil import MethodUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+]#
+
+when defined(jStaticCheck):
+    proc jStaticCheckClassUtil() {.used.} =
+        discard ClassUtil.viewAll(default(JObject), default(string))
 
 

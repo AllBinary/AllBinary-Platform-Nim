@@ -58,3 +58,9 @@ proc newSelectRTSLayerVisitorFactory*(): SelectRTSLayerVisitorFactory =
 method create*(this: SelectRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): Visitor {.discardable.} =
         return newSelectRTSLayerVisitor()
 
+when defined(jStaticCheck):
+    proc jStaticCheckSelectRTSLayerVisitorFactory() {.used.} =
+        discard SelectRTSLayerVisitorFactory.getInstance()
+        discard SelectRTSLayerVisitorFactory.instance
+
+

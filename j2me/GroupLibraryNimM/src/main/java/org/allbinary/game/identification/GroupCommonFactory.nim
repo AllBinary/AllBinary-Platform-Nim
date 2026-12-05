@@ -30,6 +30,7 @@ type
 
 proc newGroupCommonFactory*(): GroupCommonFactory
 proc getInstance*(t: typedesc[GroupCommonFactory]): GroupCommonFactory {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[GroupCommonFactory]): JObject =
 proc `instance=`*(t: typedesc[GroupCommonFactory], value: JObject) =
     GroupCommonFactory_instanceSet = true
     GroupCommonFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGroupCommonFactory(this: GroupCommonFactory) =
@@ -66,4 +68,10 @@ proc getInstance*(t: typedesc[GroupCommonFactory]): GroupCommonFactory {.discard
         if GroupCommonFactory.instance == NullUtil.getInstance().NULL_OBJECT:
             GroupCommonFactory.instance = newGroupCommonFactory()
         return GroupCommonFactory(JObject(GroupCommonFactory.instance))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGroupCommonFactory() {.used.} =
+        discard GroupCommonFactory.getInstance()
+        discard GroupCommonFactory.instance
+
 

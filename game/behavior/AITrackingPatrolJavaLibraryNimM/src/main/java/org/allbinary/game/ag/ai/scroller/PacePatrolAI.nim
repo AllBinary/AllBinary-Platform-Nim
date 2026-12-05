@@ -55,6 +55,7 @@ method onEvent*(this: PacePatrolAI, eventObject: AllBinaryEventObject)
 method onMovement*(this: PacePatrolAI, trackingEvent: TrackingEvent)
 method getFiringDistance*(this: PacePatrolAI): int32 {.base, discardable.}
 method setFiringDistance*(this: PacePatrolAI, firingDistance: int32) {.base.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/direction/DirectionCompositeInterface as DirectionCompositeInterfaceModule
@@ -101,6 +102,7 @@ method processAI*(this: PacePatrolAI, allBinaryLayerManager: AllBinaryLayerManag
             this.lastKeyDirection = this.keyDirection
             this.xTotalDistance = 0
             jSuperStatement(procCall BasePatrolAI(this).processKeyAI(Canvas.KEY_NUM1))
+            discard
         elif (jSame(direction, directionFactory.RIGHT)):
             if this.lastKeyDirection != this.keyDirection or (not this.isFollowLimitedByTerrain):
                 jSuperStatement(procCall BasePatrolAI(this).processKeyAI(Canvas.RIGHT))
@@ -108,6 +110,7 @@ method processAI*(this: PacePatrolAI, allBinaryLayerManager: AllBinaryLayerManag
             this.lastKeyDirection = this.keyDirection
             this.xTotalDistance = 0
             jSuperStatement(procCall BasePatrolAI(this).processKeyAI(Canvas.KEY_NUM1))
+            discard
         else:
             jSuperStatement(procCall BasePatrolAI(this).processKeyAI(this.keyDirection))
 
@@ -136,6 +139,7 @@ method setFiringDirectionForTargetIfInRange*(this: PacePatrolAI): Direction {.ba
                         directionCompositeInterface = DirectionCompositeInterface(JObject(this.getOwnerLayerInterface()))
                         if xDistance < 0 and directionCompositeInterface.getDirection() == directionFactory.RIGHT:
                             direction = directionFactory.RIGHT
+                            discard
                         elif xDistance > 0 and directionCompositeInterface.getDirection() == directionFactory.LEFT:
                             direction = directionFactory.LEFT
         return direction

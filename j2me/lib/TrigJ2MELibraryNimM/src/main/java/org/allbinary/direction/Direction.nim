@@ -33,6 +33,7 @@ method getFrameFactor*(this: Direction): int32 {.base, discardable.}
 method getOtherName*(this: Direction): string {.base, discardable.}
 method getName*(this: Direction): string {.base, discardable.}
 method toString*(this: Direction): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
@@ -46,6 +47,7 @@ proc directionArray*(t: typedesc[Direction]): JArray[Direction] =
 proc `directionArray=`*(t: typedesc[Direction], value: JArray[Direction]) =
     Direction_directionArraySet = true
     Direction_directionArrayValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDirection(this: Direction) =
@@ -91,4 +93,10 @@ method toString*(this: Direction): string {.discardable.} =
         stringBuffer.append(" Value: ")
         stringBuffer.appendint(this.value)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckDirection() {.used.} =
+        discard Direction.getInstance(default(int32))
+        discard Direction.directionArray
+
 

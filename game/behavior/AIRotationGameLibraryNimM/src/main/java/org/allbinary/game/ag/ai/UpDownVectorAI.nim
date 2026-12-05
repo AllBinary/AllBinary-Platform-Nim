@@ -36,6 +36,7 @@ type
 proc newUpDownVectorAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): UpDownVectorAI
 proc initUpDownVectorAI*(this: UpDownVectorAI, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: UpDownVectorAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface as VelocityInterfaceCompositeInterfaceModule
 export VelocityInterfaceCompositeInterfaceModule
 import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule
@@ -66,11 +67,13 @@ method processAI*(this: UpDownVectorAI, allBinaryLayerManager: AllBinaryLayerMan
             basicDecimal.setint(0)
             basicDecimal.addint(y)
             this.index = this.index +% 1
+            discard
         elif this.index < 10:
             let basicDecimal: BasicDecimal = this.velocityInterface.getVelocityYBasicDecimalP()
             basicDecimal.setint(0)
             basicDecimal.subtractint(y)
             this.index = this.index +% 1
+            discard
         else:
             this.index = 0
             this.processAI(allBinaryLayerManager)

@@ -31,6 +31,9 @@ type
 
 converter jAsRectangleResourceFactoryInterface*(value: FeatureResourceAnimationInterfaceFactoryInterface): RectangleResourceFactoryInterface = cast[RectangleResourceFactoryInterface](value)
 converter jAsGameFeatureControlledInterface*(value: FeatureResourceAnimationInterfaceFactoryInterface): GameFeatureControlledInterface = cast[GameFeatureControlledInterface](value)
+proc newFeatureResourceAnimationInterfaceFactoryInterface*(): FeatureResourceAnimationInterfaceFactoryInterface = FeatureResourceAnimationInterfaceFactoryInterface()
+
+
 
 method getHashtable*(this: FeatureResourceAnimationInterfaceFactoryInterface): ABHashtable {.base, discardable.} =
         raise newJException("AbstractMethodError", "getHashtable")

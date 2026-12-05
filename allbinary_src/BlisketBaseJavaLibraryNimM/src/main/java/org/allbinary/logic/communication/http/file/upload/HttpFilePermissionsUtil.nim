@@ -1,45 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.file.upload
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HttpFilePermissionsUtil* = ref object of JObject
+
+proc newHttpFilePermissionsUtil*(): HttpFilePermissionsUtil
+proc getInstance*(t: typedesc[HttpFilePermissionsUtil]): HttpFilePermissionsUtil {.discardable.}
+method create*(this: HttpFilePermissionsUtil, path: AbPath) {.base.}
+
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+
+var HttpFilePermissionsUtil_instanceValue: HttpFilePermissionsUtil
+var HttpFilePermissionsUtil_instanceSet = false
+proc instance*(t: typedesc[HttpFilePermissionsUtil]): HttpFilePermissionsUtil =
+    if not HttpFilePermissionsUtil_instanceSet:
+        HttpFilePermissionsUtil_instanceSet = true
+        HttpFilePermissionsUtil_instanceValue = newHttpFilePermissionsUtil()
+    HttpFilePermissionsUtil_instanceValue
 
 
-class HttpFilePermissionsUtil:
-    instance: HttpFilePermissionsUtil = None
-    
+proc initHttpFilePermissionsUtil*(this: HttpFilePermissionsUtil) =
+    discard
 
-    @staticmethod
-    def getInstance() -> HttpFilePermissionsUtil:
+proc newHttpFilePermissionsUtil*(): HttpFilePermissionsUtil =
+    result = HttpFilePermissionsUtil()
+    initHttpFilePermissionsUtil(result)
+
+proc getInstance*(t: typedesc[HttpFilePermissionsUtil]): HttpFilePermissionsUtil {.discardable.} =
         return HttpFilePermissionsUtil.instance
-    
 
-    # throws Exception
-    def create(self, path: AbPath) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        file: AbFile = AbFile.createAbFileFromAbPath(path)
-        if not file.isFile():
+method create*(this: HttpFilePermissionsUtil, path: AbPath) {.base.} =
+        var file: AbFile = AbFile.createAbFileFromAbPath(path)
+        if (not file.isFile()):
             file.createNewFile()
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.path.AbPath import AbPath
 
+when defined(jStaticCheck):
+    proc jStaticCheckHttpFilePermissionsUtil() {.used.} =
+        discard HttpFilePermissionsUtil.getInstance()
+        discard HttpFilePermissionsUtil.instance
 
-def _HttpFilePermissionsUtil_instance() -> object:
-    return HttpFilePermissionsUtil()
-
-lazy_static(HttpFilePermissionsUtil, "instance", _HttpFilePermissionsUtil_instance)
 

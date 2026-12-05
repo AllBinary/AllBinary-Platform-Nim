@@ -30,6 +30,7 @@ method getWhatChanged*(this: GameFeatureEvent): string {.base, discardable.}
 method getGameOption*(this: GameFeatureEvent): JObject {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameFeatureEvent(this: GameFeatureEvent) =
     

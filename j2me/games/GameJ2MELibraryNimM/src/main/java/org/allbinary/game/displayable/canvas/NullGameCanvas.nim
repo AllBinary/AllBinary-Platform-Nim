@@ -45,6 +45,23 @@ method buildGameInit*(this: NullGameCanvas, isProgress: bool)
 method draw*(this: NullGameCanvas, graphics: Graphics)
 method run*(this: NullGameCanvas)
 method getType*(this: NullGameCanvas): int32 {.discardable.}
+
+var NullGameCanvas_NO_GAMEValue: string
+var NullGameCanvas_NO_GAMESet = false
+proc NO_GAME*(t: typedesc[NullGameCanvas]): string =
+    if not NullGameCanvas_NO_GAMESet:
+        NullGameCanvas_NO_GAMESet = true
+        NullGameCanvas_NO_GAMEValue = "No Background Game"
+    NullGameCanvas_NO_GAMEValue
+
+var NullGameCanvas_TYPEValue: int32
+var NullGameCanvas_TYPESet = false
+proc TYPE*(t: typedesc[NullGameCanvas]): int32 =
+    if not NullGameCanvas_TYPESet:
+        NullGameCanvas_TYPESet = true
+        NullGameCanvas_TYPEValue = 1
+    NullGameCanvas_TYPEValue
+
 import javax/microedition/lcdui/NullCommandListener as NullCommandListenerModule
 export NullCommandListenerModule
 import org/allbinary/game/init/BasicBuildGameInitializerFactory as BasicBuildGameInitializerFactoryModule
@@ -68,20 +85,7 @@ proc instance*(t: typedesc[NullGameCanvas]): JObject =
 proc `instance=`*(t: typedesc[NullGameCanvas], value: JObject) =
     NullGameCanvas_instanceSet = true
     NullGameCanvas_instanceValue = value
-var NullGameCanvas_NO_GAMEValue: string
-var NullGameCanvas_NO_GAMESet = false
-proc NO_GAME*(t: typedesc[NullGameCanvas]): string =
-    if not NullGameCanvas_NO_GAMESet:
-        NullGameCanvas_NO_GAMESet = true
-        NullGameCanvas_NO_GAMEValue = "No Background Game"
-    NullGameCanvas_NO_GAMEValue
-var NullGameCanvas_TYPEValue: int32
-var NullGameCanvas_TYPESet = false
-proc TYPE*(t: typedesc[NullGameCanvas]): int32 =
-    if not NullGameCanvas_TYPESet:
-        NullGameCanvas_TYPESet = true
-        NullGameCanvas_TYPEValue = 1
-    NullGameCanvas_TYPEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullGameCanvas(this: NullGameCanvas) =
@@ -151,6 +155,14 @@ method run*(this: NullGameCanvas) =
 
 method getType*(this: NullGameCanvas): int32 {.discardable.} =
         return NullGameCanvas.TYPE
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullGameCanvas() {.used.} =
+        discard NullGameCanvas.createNull()
+        discard NullGameCanvas.getInstance()
+        discard NullGameCanvas.createCanvas(default(AllBinaryGameLayerManager))
+        discard NullGameCanvas.instance
+
 
 when declared(newNullGameCanvasHook1):
     newNullGameCanvasHook1 = proc (gameLayerManager: AllBinaryGameLayerManager): AllBinaryGameCanvas = newNullGameCanvas(gameLayerManager)

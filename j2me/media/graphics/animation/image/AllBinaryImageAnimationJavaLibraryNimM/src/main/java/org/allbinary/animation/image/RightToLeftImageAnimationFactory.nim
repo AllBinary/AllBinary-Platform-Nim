@@ -32,6 +32,7 @@ type
 proc newRightToLeftImageAnimationFactory*(image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): RightToLeftImageAnimationFactory
 proc initRightToLeftImageAnimationFactory*(this: RightToLeftImageAnimationFactory, image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: RightToLeftImageAnimationFactory, instanceId: int32): Animation {.discardable.}
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 import org/allbinary/animation/image/RightToLeftImageAnimation as RightToLeftImageAnimationModule

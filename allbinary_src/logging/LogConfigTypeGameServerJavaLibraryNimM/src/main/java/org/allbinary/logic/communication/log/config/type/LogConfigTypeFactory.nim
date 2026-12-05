@@ -1,54 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config.type
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigType as LogConfigTypeModule
+export LogConfigTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LogConfigTypeFactory* = ref object of JObject
+        NO_DESCRIPTION*: string
+        INIT_SERVER*: LogConfigType
+        LOBBY_SERVER*: LogConfigType
+        GAME_SERVER*: LogConfigType
+        GAME_SIMULATOR*: LogConfigType
+        CUSTOM_TYPES*: LogConfigType
+
+proc newLogConfigTypeFactory*(): LogConfigTypeFactory
+proc initLogConfigTypeFactory*(this: LogConfigTypeFactory)
+proc getInstance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory {.discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var LogConfigTypeFactory_instanceValue: LogConfigTypeFactory
+var LogConfigTypeFactory_instanceSet = false
+proc instance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory =
+    if not LogConfigTypeFactory_instanceSet:
+        LogConfigTypeFactory_instanceSet = true
+        LogConfigTypeFactory_instanceValue = newLogConfigTypeFactory()
+    LogConfigTypeFactory_instanceValue
 
 
-class LogConfigTypeFactory:
-    instance: LogConfigTypeFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsLogConfigTypeFactory(this: LogConfigTypeFactory) =
+    this.NO_DESCRIPTION = "No Description"
+    this.INIT_SERVER = newLogConfigType("Init Server", this.NO_DESCRIPTION)
+    this.LOBBY_SERVER = newLogConfigType("Lobby Server", this.NO_DESCRIPTION)
+    this.GAME_SERVER = newLogConfigType("Game Server", this.NO_DESCRIPTION)
+    this.GAME_SIMULATOR = newLogConfigType("Game Simulator", this.NO_DESCRIPTION)
+    this.CUSTOM_TYPES = newLogConfigType("Custom Types", this.NO_DESCRIPTION)
+    discard
 
-    def _init_fields(self) -> None:
-        self.NO_DESCRIPTION: str = "No Description"
-        self.INIT_SERVER: LogConfigType = LogConfigType("Init Server", self.NO_DESCRIPTION)
-        self.LOBBY_SERVER: LogConfigType = LogConfigType("Lobby Server", self.NO_DESCRIPTION)
-        self.GAME_SERVER: LogConfigType = LogConfigType("Game Server", self.NO_DESCRIPTION)
-        self.GAME_SIMULATOR: LogConfigType = LogConfigType("Game Simulator", self.NO_DESCRIPTION)
-        self.CUSTOM_TYPES: LogConfigType = LogConfigType("Custom Types", self.NO_DESCRIPTION)
-    
-
-    @staticmethod
-    def getInstance() -> LogConfigTypeFactory:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+proc getInstance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory {.discardable.} =
         return LogConfigTypeFactory.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        self._init_fields()
-        LogConfigTypes.LOGGING.add(self.INIT_SERVER)
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-from org.allbinary.logic.communication.log.config.type.LogConfigType import LogConfigType
+proc initLogConfigTypeFactory*(this: LogConfigTypeFactory) =
+        this.initFieldsLogConfigTypeFactory()
+        LogConfigTypes.LOGGING.add(this.INIT_SERVER)
 
+proc newLogConfigTypeFactory*(): LogConfigTypeFactory =
+    result = LogConfigTypeFactory()
+    initLogConfigTypeFactory(result)
 
-def _LogConfigTypeFactory_instance() -> object:
-    from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-    return LogConfigTypeFactory()
+when defined(jStaticCheck):
+    proc jStaticCheckLogConfigTypeFactory() {.used.} =
+        discard LogConfigTypeFactory.getInstance()
+        discard LogConfigTypeFactory.instance
 
-lazy_static(LogConfigTypeFactory, "instance", _LogConfigTypeFactory_instance)
 

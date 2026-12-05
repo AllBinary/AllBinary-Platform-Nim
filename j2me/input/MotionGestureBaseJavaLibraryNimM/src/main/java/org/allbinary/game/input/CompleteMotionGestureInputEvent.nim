@@ -40,6 +40,7 @@ method setName*(this: CompleteMotionGestureInputEvent, name: string) {.base.}
 method getName*(this: CompleteMotionGestureInputEvent): string {.discardable.}
 method setMotionGestureInput*(this: CompleteMotionGestureInputEvent, motionGestureInput: MotionGestureInput) {.base.}
 method getMotionGestureInput*(this: CompleteMotionGestureInputEvent): MotionGestureInput {.base, discardable.}
+
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
 export TouchMotionGestureFactoryModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

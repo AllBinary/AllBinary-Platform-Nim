@@ -33,6 +33,7 @@ proc newImageAnimationFactory*(image: Image, width: int32, height: int32, dx: in
 proc initImageAnimationFactory*(this: ImageAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 proc createFactory*(t: typedesc[ImageAnimationFactory], image: Image): ImageAnimationFactory {.discardable.}
 method getInstance*(this: ImageAnimationFactory, instanceId: int32): Animation {.discardable.}
+
 import org/allbinary/graphics/opengles/OpenGLUtil as OpenGLUtilModule
 export OpenGLUtilModule
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
@@ -62,6 +63,11 @@ method getInstance*(this: ImageAnimationFactory, instanceId: int32): Animation {
             return newAdjustedImageAnimation(scaledImage, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance())
         else:
             return newImageAnimation(scaledImage, this.animationBehaviorFactory.getOrCreateInstance())
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageAnimationFactory() {.used.} =
+        discard ImageAnimationFactory.createFactory(default(Image))
+
 
 when declared(newImageAnimationFactoryHook6):
     newImageAnimationFactoryHook6 = proc (image: Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newImageAnimationFactory(image, width, height, dx, dy, animationBehaviorFactory)

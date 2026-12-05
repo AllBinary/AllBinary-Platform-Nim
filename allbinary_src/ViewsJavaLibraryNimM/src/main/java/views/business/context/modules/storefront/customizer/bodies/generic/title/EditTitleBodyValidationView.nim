@@ -1,85 +1,111 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.bodies.generic.title
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/customizer/bodies/generic/title/TitleBodyCustomizerView as TitleBodyCustomizerViewModule
+export TitleBodyCustomizerViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView import TitleBodyCustomizerView
+type
+    EditTitleBodyValidationView* = ref object of TitleBodyCustomizerView
+        logUtilOfEditTitleBodyValidationView*: LogUtil
+
+converter jAsValidationComponentInterface*(value: EditTitleBodyValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: EditTitleBodyValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: EditTitleBodyValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: EditTitleBodyValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: EditTitleBodyValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newEditTitleBodyValidationView*(transformInfoInterface: TransformInfoInterface): EditTitleBodyValidationView
+proc initEditTitleBodyValidationView*(this: EditTitleBodyValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: EditTitleBodyValidationView): bool {.base, discardable.}
+method validationInfo*(this: EditTitleBodyValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: EditTitleBodyValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: EditTitleBodyValidationView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: EditTitleBodyValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/template/customizer/bodies/title/TitleBodyValidation as TitleBodyValidationModule
+export TitleBodyValidationModule
+import views/business/context/modules/storefront/customizer/CustomizerUtil as CustomizerUtilModule
+export CustomizerUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class EditTitleBodyValidationView(TitleBodyCustomizerView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsEditTitleBodyValidationView(this: EditTitleBodyValidationView) =
+    this.logUtilOfEditTitleBodyValidationView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initEditTitleBodyValidationView*(this: EditTitleBodyValidationView, transformInfoInterface: TransformInfoInterface) =
+        initTitleBodyCustomizerView(this, transformInfoInterface)
+        this.initFieldsEditTitleBodyValidationView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newEditTitleBodyValidationView*(transformInfoInterface: TransformInfoInterface): EditTitleBodyValidationView =
+    result = EditTitleBodyValidationView()
+    initEditTitleBodyValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation import TitleBodyValidation
-        from org.w3c.dom.Document import Document
-        from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
+method isValid*(this: EditTitleBodyValidationView): bool {.base, discardable.} =
         try:
-            document: Document = CustomizerUtil.getInstance().getViewDataForComponentsInObjectConfig(self.getTransformInfoInterface())
-            self.titleBody = TitleBodyValidation(document)
-            isValid: bool = self.titleBody.isValid()
+            var document: Document = CustomizerUtil.getInstance().getViewDataForComponentsInObjectConfig(this.getTransformInfoInterface())
+            this.titleBody = newTitleBodyValidation(document)
+            var isValid: bool = jUnboxBoolean(this.titleBody.isValid())
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfEditTitleBodyValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: EditTitleBodyValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.titleBody.validationInfo())
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.titleBody.validationInfo())
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfEditTitleBodyValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: EditTitleBodyValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: EditTitleBodyValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation import TitleBodyValidation
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
+method getTransformInfoInterface*(this: EditTitleBodyValidationView): TransformInfoInterface {.discardable.} =
+        return procCall TitleBodyCustomizerView(this).getTransformInfoInterface()
 
+when declared(newEditTitleBodyValidationViewHook1):
+    newEditTitleBodyValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TitleBodyCustomizerView = newEditTitleBodyValidationView(transformInfoInterface)
 

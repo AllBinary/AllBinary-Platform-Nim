@@ -33,6 +33,7 @@ method getComponent*(this: NoHardware, index: int32): HardwareComponentInterface
 method toString*(this: NoHardware): string {.discardable.}
 method compareTo*(this: NoHardware, hardwareInterface: HardwareInterface): bool {.discardable.}
 method difference*(this: NoHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/system/hardware/components/interfaces/NoHardwareComponent as NoHardwareComponentModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[NoHardware]): HardwareInterface =
         NoHardware_instanceSet = true
         NoHardware_instanceValue = newNoHardware()
     NoHardware_instanceValue
+
 
 proc initNoHardware*(this: NoHardware) =
     discard
@@ -67,4 +69,10 @@ method compareTo*(this: NoHardware, hardwareInterface: HardwareInterface): bool 
 
 method difference*(this: NoHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.} =
         return StdUtil.getInstance().NULL_TABLE
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoHardware() {.used.} =
+        discard NoHardware.getInstance()
+        discard NoHardware.instance
+
 

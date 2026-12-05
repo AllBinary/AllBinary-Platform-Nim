@@ -42,6 +42,7 @@ proc newIndependentVectorExplosionRotationAnimationFactory*(vectorInfo: VectorIn
 proc initIndependentVectorExplosionRotationAnimationFactory*(this: IndependentVectorExplosionRotationAnimationFactory, vectorInfo: VectorInfo, basicColor: BasicColor, vectorAnimationFactoryInterface: VectorAnimationFactoryInterface)
 method init*(this: IndependentVectorExplosionRotationAnimationFactory) {.base.}
 method getInstanceAnimation*(this: IndependentVectorExplosionRotationAnimationFactory, animationInterface: Animation): Animation {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/animation/VectorRotationGenerator as VectorRotationGeneratorModule

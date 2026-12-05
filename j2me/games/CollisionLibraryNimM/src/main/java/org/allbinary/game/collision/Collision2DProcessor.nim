@@ -15,6 +15,7 @@ proc newCollision2DProcessor*(): Collision2DProcessor
 method isCollision*(this: Collision2DProcessor, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.discardable.}
 
 
+
 proc initCollision2DProcessor*(this: Collision2DProcessor) =
     initCollisionProcessor(this)
 

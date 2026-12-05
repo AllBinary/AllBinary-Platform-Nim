@@ -1,93 +1,105 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsListener as ImageComparisonResultsListenerModule
+export ImageComparisonResultsListenerModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsEvent as ImageComparisonResultsEventModule
+export ImageComparisonResultsEventModule
 
-import threading
-from org.allbinary.media.image.comparison.ImageComparisonResultsListener import ImageComparisonResultsListener
+type
+    SaveImageComparisonWorker* = ref object of ImageComparisonResultsListener
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        running*: bool
+        imageComparisonInfoVector*: BasicArrayList
+
+proc newSaveImageComparisonWorker*(): SaveImageComparisonWorker
+proc initSaveImageComparisonWorker*(this: SaveImageComparisonWorker)
+method onImageComparisonResultsEvent*(this: SaveImageComparisonWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent)
+method onEvent*(this: SaveImageComparisonWorker, allBinaryEventObject: AllBinaryEventObject)
+method isRunning*(this: SaveImageComparisonWorker): bool {.base, discardable.}
+method setRunning*(this: SaveImageComparisonWorker, running: bool) {.base.}
+method run*(this: SaveImageComparisonWorker)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
+import org/allbinary/media/image/comparison/ComparisonImageInputOutput as ComparisonImageInputOutputModule
+export ComparisonImageInputOutputModule
 
 
-class SaveImageComparisonWorker(ImageComparisonResultsListener):
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsSaveImageComparisonWorker(this: SaveImageComparisonWorker) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.running = false
+    this.imageComparisonInfoVector = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.running: bool = False
-        self.imageComparisonInfoVector: BasicArrayList = BasicArrayListD()
-    
+proc initSaveImageComparisonWorker*(this: SaveImageComparisonWorker) =
+        this.initFieldsSaveImageComparisonWorker()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newSaveImageComparisonWorker*(): SaveImageComparisonWorker =
+    result = SaveImageComparisonWorker()
+    initSaveImageComparisonWorker(result)
 
-    def onImageComparisonResultsEvent(self, imageComparisonResultsEvent: ImageComparisonResultsEvent) -> None:
-        self.imageComparisonInfoVector.add(imageComparisonResultsEvent)
-        self.run()
-    
+method onImageComparisonResultsEvent*(this: SaveImageComparisonWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) =
+        this.imageComparisonInfoVector.add(imageComparisonResultsEvent)
+        this.run()
 
-    def onEvent(self, allBinaryEventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        self.onImageComparisonResultsEvent(allBinaryEventObject)
-    
+method onEvent*(this: SaveImageComparisonWorker, allBinaryEventObject: AllBinaryEventObject) =
+        this.onImageComparisonResultsEvent(ImageComparisonResultsEvent(JObject(allBinaryEventObject)))
 
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
+method isRunning*(this: SaveImageComparisonWorker): bool {.base, discardable.} =
+        return this.running
 
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
-    
+method setRunning*(this: SaveImageComparisonWorker, running: bool) {.base.} =
+        this.running = running
 
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
-
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
-    
-
-    def run(self) -> None:
-        from org.allbinary.media.image.comparison.ComparisonImageInputOutput import ComparisonImageInputOutput
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+method run*(this: SaveImageComparisonWorker) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN)
+            this.setRunning(true)
+            let timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            imageComparisonResultsEvent: ImageComparisonResultsEvent = self.imageComparisonInfoVector.get(0)
-            imageComparisonInfo: ImageComparisonResult = imageComparisonResultsEvent.getImageComparisonResult()
-            self.logUtil.putF(str(imageComparisonInfo), self, self.commonStrings.RUN)
-            ComparisonImageInputOutput().save(imageComparisonInfo, imageComparisonInfo.getFrameTwo())
-            self.imageComparisonInfoVector.remove(imageComparisonInfo)
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-
+            let imageComparisonResultsEvent: ImageComparisonResultsEvent = ImageComparisonResultsEvent(JObject(this.imageComparisonInfoVector.get(0)))
+            let imageComparisonInfo: ImageComparisonResult = imageComparisonResultsEvent.getImageComparisonResult()
+            this.logUtil.putF(imageComparisonInfo.toString(), this, this.commonStrings.RUN)
+            newComparisonImageInputOutput().save(imageComparisonInfo, imageComparisonInfo.getFrameTwo())
+            this.imageComparisonInfoVector.remove(imageComparisonInfo)
+            this.logUtil.putF(jstr(CommonLabels.getInstance().ELAPSED) & jstr(timeHelper.getElapsedTNT()), this, this.commonStrings.RUN)
+            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e)
 

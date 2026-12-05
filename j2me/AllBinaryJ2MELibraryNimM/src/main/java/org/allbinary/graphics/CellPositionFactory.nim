@@ -38,6 +38,7 @@ method getInstanceColRow*(this: CellPositionFactory, i_column: int32, i_row: int
 method createInstance*(this: CellPositionFactory, i_column: int32, i_row: int32): CellPosition {.base, discardable.}
 method getColumns*(this: CellPositionFactory): int32 {.base, discardable.}
 method getRows*(this: CellPositionFactory): int32 {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -53,6 +54,7 @@ proc SINGLETON*(t: typedesc[CellPositionFactory]): CellPositionFactory =
 proc `SINGLETON=`*(t: typedesc[CellPositionFactory], value: CellPositionFactory) =
     CellPositionFactory_SINGLETONSet = true
     CellPositionFactory_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCellPositionFactory(this: CellPositionFactory) =
@@ -116,4 +118,10 @@ method getColumns*(this: CellPositionFactory): int32 {.base, discardable.} =
 
 method getRows*(this: CellPositionFactory): int32 {.base, discardable.} =
         return this.rows
+
+when defined(jStaticCheck):
+    proc jStaticCheckCellPositionFactory() {.used.} =
+        discard CellPositionFactory.getInstance()
+        discard CellPositionFactory.SINGLETON
+
 

@@ -31,6 +31,7 @@ proc newOptimizedTickableLayerProcessor*(): OptimizedTickableLayerProcessor
 proc initOptimizedTickableLayerProcessor*(this: OptimizedTickableLayerProcessor)
 method processAt*(this: OptimizedTickableLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32)
 method isProcessorLayer*(this: OptimizedTickableLayerProcessor, layerInterface: AllBinaryLayer): bool {.discardable.}
+
 import org/allbinary/game/layer/AllBinaryGameLayer as AllBinaryGameLayerModule
 export AllBinaryGameLayerModule
 import org/allbinary/game/tick/OptimizedTickableLayerManager as OptimizedTickableLayerManagerModule

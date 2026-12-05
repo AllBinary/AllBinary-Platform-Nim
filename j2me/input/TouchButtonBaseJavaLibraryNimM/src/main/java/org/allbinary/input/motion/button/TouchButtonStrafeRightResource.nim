@@ -27,6 +27,7 @@ proc newTouchButtonStrafeRightResource*(): TouchButtonStrafeRightResource
 proc initTouchButtonStrafeRightResource*(this: TouchButtonStrafeRightResource)
 proc getInstance*(t: typedesc[TouchButtonStrafeRightResource]): TouchButtonResource {.discardable.}
 
+
 var TouchButtonStrafeRightResource_instanceValue: TouchButtonResource
 var TouchButtonStrafeRightResource_instanceSet = false
 proc instance*(t: typedesc[TouchButtonStrafeRightResource]): TouchButtonResource =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[TouchButtonStrafeRightResource]): TouchButtonResource
         TouchButtonStrafeRightResource_instanceSet = true
         TouchButtonStrafeRightResource_instanceValue = newTouchButtonStrafeRightResource()
     TouchButtonStrafeRightResource_instanceValue
+
 
 proc getInstance*(t: typedesc[TouchButtonStrafeRightResource]): TouchButtonResource {.discardable.} =
         return TouchButtonStrafeRightResource.instance
@@ -44,6 +46,12 @@ proc initTouchButtonStrafeRightResource*(this: TouchButtonStrafeRightResource) =
 proc newTouchButtonStrafeRightResource*(): TouchButtonStrafeRightResource =
     result = TouchButtonStrafeRightResource()
     initTouchButtonStrafeRightResource(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonStrafeRightResource() {.used.} =
+        discard TouchButtonStrafeRightResource.getInstance()
+        discard TouchButtonStrafeRightResource.instance
+
 
 when declared(newTouchButtonStrafeRightResourceHook0):
     newTouchButtonStrafeRightResourceHook0 = proc (): TouchButtonResource = newTouchButtonStrafeRightResource()

@@ -1,119 +1,138 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/hardware/components/ComponentFactory as ComponentFactoryModule
+export ComponentFactoryModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PCComponentFactory* = ref object of JObject
+        logUtil*: LogUtil
+        componentFactory*: ComponentFactory
+
+proc newPCComponentFactory*(): PCComponentFactory
+proc initPCComponentFactory*(this: PCComponentFactory)
+proc getInstance*(t: typedesc[PCComponentFactory]): PCComponentFactory {.discardable.}
+method getInstance*(this: PCComponentFactory, component: string, componentData: string): HardwareComponentInterface {.base, discardable.}
+method getComponentType*(this: PCComponentFactory, component: string): string {.base, discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/system/hardware/components/linux/Bridge as BridgeModule
+export BridgeModule
+import org/allbinary/logic/system/hardware/components/linux/Ethernet as EthernetModule
+export EthernetModule
+import org/allbinary/logic/system/hardware/components/linux/HardDriveController as HardDriveControllerModule
+export HardDriveControllerModule
+import org/allbinary/logic/system/hardware/components/linux/Media as MediaModule
+export MediaModule
+import org/allbinary/logic/system/hardware/components/linux/PCI as PCIModule
+export PCIModule
+import org/allbinary/logic/system/hardware/components/linux/Unknown as UnknownModule
+export UnknownModule
+import org/allbinary/logic/system/hardware/components/linux/Usb as UsbModule
+export UsbModule
+import org/allbinary/logic/system/hardware/components/linux/Video as VideoModule
+export VideoModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var PCComponentFactory_instanceValue: PCComponentFactory
+var PCComponentFactory_instanceSet = false
+proc instance*(t: typedesc[PCComponentFactory]): PCComponentFactory =
+    if not PCComponentFactory_instanceSet:
+        PCComponentFactory_instanceSet = true
+        PCComponentFactory_instanceValue = newPCComponentFactory()
+    PCComponentFactory_instanceValue
 
 
-class PCComponentFactory:
-    instance: PCComponentFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsPCComponentFactory(this: PCComponentFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.componentFactory = ComponentFactory.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.hardware.components.ComponentFactory import ComponentFactory
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.componentFactory: ComponentFactory = ComponentFactory.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> PCComponentFactory:
+proc getInstance*(t: typedesc[PCComponentFactory]): PCComponentFactory {.discardable.} =
         return PCComponentFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initPCComponentFactory*(this: PCComponentFactory) =
+        this.initFieldsPCComponentFactory()
+        discard
 
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, component: str, componentData: str) -> HardwareComponentInterface:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-        from org.allbinary.logic.system.hardware.components.linux.Bridge import Bridge
-        from org.allbinary.logic.system.hardware.components.linux.Ethernet import Ethernet
-        from org.allbinary.logic.system.hardware.components.linux.HardDriveController import HardDriveController
-        from org.allbinary.logic.system.hardware.components.linux.Media import Media
-        from org.allbinary.logic.system.hardware.components.linux.PCI import PCI
-        from org.allbinary.logic.system.hardware.components.linux.Unknown import Unknown
-        from org.allbinary.logic.system.hardware.components.linux.Usb import Usb
-        from org.allbinary.logic.system.hardware.components.linux.Video import Video
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newPCComponentFactory*(): PCComponentFactory =
+    result = PCComponentFactory()
+    initPCComponentFactory(result)
+
+method getInstance*(this: PCComponentFactory, component: string, componentData: string): HardwareComponentInterface {.base, discardable.} =
         try:
-            if component is not None:
-                if ((component > str(self.componentFactory.ETHERNET)) - (component < str(self.componentFactory.ETHERNET))) == 0:
-                    return Ethernet(componentData)
-                elif ((component > str(self.componentFactory.BRIDGE)) - (component < str(self.componentFactory.BRIDGE))) == 0:
-                    return Bridge(componentData)
-                elif ((component > str(self.componentFactory.IDE)) - (component < str(self.componentFactory.IDE))) == 0:
-                    return HardDriveController(componentData)
-                elif ((component > str(self.componentFactory.MULTIMEDIA)) - (component < str(self.componentFactory.MULTIMEDIA))) == 0:
-                    return Media(componentData)
-                elif ((component > str(self.componentFactory.SCSI)) - (component < str(self.componentFactory.SCSI))) == 0:
-                    return HardDriveController(componentData)
-                elif ((component > str(self.componentFactory.USB)) - (component < str(self.componentFactory.USB))) == 0:
-                    return Usb(componentData)
-                elif ((component > str(self.componentFactory.VGA)) - (component < str(self.componentFactory.VGA))) == 0:
-                    return Video(componentData)
-                elif ((component > str(self.componentFactory.PCI)) - (component < str(self.componentFactory.PCI))) == 0:
-                    return PCI(componentData)
-            return Unknown(componentData)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
+            if (not jIsNil(component)):
+                if jCompareTo(component, this.componentFactory.ETHERNET.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newEthernet(componentData)))
+                elif jCompareTo(component, this.componentFactory.BRIDGE.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newBridge(componentData)))
+                elif jCompareTo(component, this.componentFactory.IDE.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newHardDriveController(componentData)))
+                elif jCompareTo(component, this.componentFactory.MULTIMEDIA.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newMedia(componentData)))
+                elif jCompareTo(component, this.componentFactory.SCSI.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newHardDriveController(componentData)))
+                elif jCompareTo(component, this.componentFactory.USB.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newUsb(componentData)))
+                elif jCompareTo(component, this.componentFactory.VGA.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newVideo(componentData)))
+                elif jCompareTo(component, this.componentFactory.PCI.toString()) == 0:
+                    return HardwareComponentInterface(JObject(newPCI(componentData)))
+            return HardwareComponentInterface(JObject(newUnknown(componentData)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return Unknown(commonStrings.EXCEPTION)
-    
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return newUnknown(commonStrings.EXCEPTION)
 
-    def getComponentType(self, component: str) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.PCI import PCI
-        if component.find(str(self.componentFactory.ETHERNET)) >= 0:
-            return str(self.componentFactory.ETHERNET)
-        elif component.find(str(self.componentFactory.BRIDGE)) >= 0:
-            return str(self.componentFactory.BRIDGE)
-        elif component.find(str(self.componentFactory.IDE)) >= 0:
-            return str(self.componentFactory.IDE)
-        elif component.find(str(self.componentFactory.MULTIMEDIA)) >= 0:
-            return str(self.componentFactory.MULTIMEDIA)
-        elif component.find(str(self.componentFactory.SCSI)) >= 0:
-            return str(self.componentFactory.SCSI)
-        elif component.find(str(self.componentFactory.USB)) >= 0:
-            return str(self.componentFactory.USB)
-        elif component.find(str(self.componentFactory.VGA)) >= 0:
-            return str(self.componentFactory.VGA)
-        elif ((component > str(self.componentFactory.PCI)) - (component < str(self.componentFactory.PCI))) == 0:
-            return str(self.componentFactory.PCI)
-        return str(self.componentFactory.UNKNOWN)
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.system.hardware.components.ComponentFactory import ComponentFactory
-# from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-# from org.allbinary.logic.system.hardware.components.linux.Bridge import Bridge
-# from org.allbinary.logic.system.hardware.components.linux.Ethernet import Ethernet
-# from org.allbinary.logic.system.hardware.components.linux.HardDriveController import HardDriveController
-# from org.allbinary.logic.system.hardware.components.linux.Media import Media
-# from org.allbinary.logic.system.hardware.components.linux.PCI import PCI
-# from org.allbinary.logic.system.hardware.components.linux.Unknown import Unknown
-# from org.allbinary.logic.system.hardware.components.linux.Usb import Usb
-# from org.allbinary.logic.system.hardware.components.linux.Video import Video
-# from org.allbinary.string.CommonStrings import CommonStrings
+method getComponentType*(this: PCComponentFactory, component: string): string {.base, discardable.} =
+        if jIndexOf(component, this.componentFactory.ETHERNET.toString()) >= 0:
+            return this.componentFactory.ETHERNET.toString()
+        elif jIndexOf(component, this.componentFactory.BRIDGE.toString()) >= 0:
+            return this.componentFactory.BRIDGE.toString()
+        elif jIndexOf(component, this.componentFactory.IDE.toString()) >= 0:
+            return this.componentFactory.IDE.toString()
+        elif jIndexOf(component, this.componentFactory.MULTIMEDIA.toString()) >= 0:
+            return this.componentFactory.MULTIMEDIA.toString()
+        elif jIndexOf(component, this.componentFactory.SCSI.toString()) >= 0:
+            return this.componentFactory.SCSI.toString()
+        elif jIndexOf(component, this.componentFactory.USB.toString()) >= 0:
+            return this.componentFactory.USB.toString()
+        elif jIndexOf(component, this.componentFactory.VGA.toString()) >= 0:
+            return this.componentFactory.VGA.toString()
+        elif jCompareTo(component, this.componentFactory.PCI.toString()) == 0:
+            return this.componentFactory.PCI.toString()
+        return this.componentFactory.UNKNOWN.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckPCComponentFactory() {.used.} =
+        discard PCComponentFactory.getInstance()
+        discard PCComponentFactory.instance
 
-def _PCComponentFactory_instance() -> object:
-    return PCComponentFactory()
-
-lazy_static(PCComponentFactory, "instance", _PCComponentFactory_instance)
 

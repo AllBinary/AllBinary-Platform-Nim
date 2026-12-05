@@ -57,3 +57,10 @@ proc removeAll*(t: typedesc[WaypointEventHandlerFactory]) =
                 defer: index = index -% 1
                 WaypointEventHandlerFactory.eventHandlerArray[index].removeAllListeners()
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointEventHandlerFactory() {.used.} =
+        discard WaypointEventHandlerFactory.getInstance(default(Group))
+        WaypointEventHandlerFactory.removeAll()
+        discard WaypointEventHandlerFactory.eventHandlerArray
+
+

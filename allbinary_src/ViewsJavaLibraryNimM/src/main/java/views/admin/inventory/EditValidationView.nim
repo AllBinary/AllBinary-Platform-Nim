@@ -1,107 +1,124 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/admin/inventory/InventoryItemView as InventoryItemViewModule
+export InventoryItemViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.admin.inventory.InventoryItemView import InventoryItemView
+type
+    EditValidationView* = ref object of InventoryItemView
+        id*: string
+
+converter jAsValidationComponentInterface*(value: EditValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: EditValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: EditValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: EditValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: EditValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newEditValidationView*(transformInfoInterface: TransformInfoInterface): EditValidationView
+proc initEditValidationView*(this: EditValidationView, transformInfoInterface: TransformInfoInterface)
+method getFormData*(this: EditValidationView)
+method isValid*(this: EditValidationView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: EditValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: EditValidationView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: EditValidationView): string {.base, discardable.}
+method getTransformInfoInterface*(this: EditValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/user/commerce/money/MoneyException as MoneyExceptionModule
+export MoneyExceptionModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/data/tables/user/commerce/inventory/item/downloads/DownloadItemsEntity as DownloadItemsEntityModule
+export DownloadItemsEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/downloads/DownloadItemsEntityFactory as DownloadItemsEntityFactoryModule
+export DownloadItemsEntityFactoryModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
 
 
-class EditValidationView(InventoryItemView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsEditValidationView(this: EditValidationView) =
+    this.id = ""
+    discard
 
-    def _init_fields(self) -> None:
-        self.id: str = None
-    
+proc initEditValidationView*(this: EditValidationView, transformInfoInterface: TransformInfoInterface) =
+        initInventoryItemView(this, transformInfoInterface, StringUtil.getInstance().EMPTY_STRING)
+        this.initFieldsEditValidationView()
+        this.getFormData()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface, StringUtil.getInstance().EMPTY_STRING)
-        self._init_fields()
-        self.getFormData()
-    
+proc newEditValidationView*(transformInfoInterface: TransformInfoInterface): EditValidationView =
+    result = EditValidationView()
+    initEditValidationView(result, transformInfoInterface)
 
-    # throws Exception
-    def getFormData(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        hashMap: HashMap = RequestParams(self.request).toHashMap()
-        if hashMap is None:
-            raise Exception("No Request Params Found")
-        self.id = hashMap.get(self.basicItemData.ID)
-    
+method getFormData*(this: EditValidationView) =
+        var hashMap: HashMap = newRequestParams(this.request).toHashMap()
+        if (jIsNil(hashMap)):
+            raise newJException("Exception", "No Request Params Found")
+        this.id = jstr(hashMap.get(this.basicItemData.ID))
 
-    # throws Exception
-    def isValid(self) -> bool:
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity import DownloadItemsEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory import DownloadItemsEntityFactory
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if self.id is None or not StringValidationUtil.getInstance().isNumber(self.id):
-            return False
-        self.itemInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(self.id)
-        if self.itemInterface is None:
-            return False
-        downloadable: int = int(self.itemInterface.getDownloads())
+method isValid*(this: EditValidationView): bool {.base, discardable.} =
+        if (jIsNil(this.id)) or (not StringValidationUtil.getInstance().isNumber(this.id)):
+            return false
+        this.itemInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.id)
+        if (jIsNil(this.itemInterface)):
+            return false
+        var downloadable: int32 = jParseInt(this.itemInterface.getDownloads())
         if downloadable != 0:
-            downloadItemsEntity: DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
-            self.downloadableItemVector = downloadItemsEntity.getForItem(self.itemInterface.getId())
-        return True
-    
+            var downloadItemsEntity: DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
+            this.downloadableItemVector = downloadItemsEntity.getForItem(this.itemInterface.getId())
+        return true
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: EditValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: EditValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws MoneyException
-    def validationInfo(self) -> str:
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        stringBuffer: StringMaker = StringMaker()
-        if self.id is None or not StringValidationUtil.getInstance().isNumber(self.id):
+method validationInfo*(this: EditValidationView): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        if (jIsNil(this.id)) or (not StringValidationUtil.getInstance().isNumber(this.id)):
             stringBuffer.append("Id is not valid.<br />")
-        if InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(self.id) is None:
+        if (jIsNil(InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.id))):
             stringBuffer.append("Item does not exist.<br />")
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity import DownloadItemsEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory import DownloadItemsEntityFactory
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: EditValidationView): TransformInfoInterface {.discardable.} =
+        return procCall InventoryItemView(this).getTransformInfoInterface()
 
+when declared(newEditValidationViewHook1):
+    newEditValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): InventoryItemView = newEditValidationView(transformInfoInterface)
 

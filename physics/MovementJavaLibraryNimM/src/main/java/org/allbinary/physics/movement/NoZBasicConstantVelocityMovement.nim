@@ -50,6 +50,7 @@ method getVelocityProperties*(this: NoZBasicConstantVelocityMovement): BasicVelo
 method setVelocityProperties*(this: NoZBasicConstantVelocityMovement, velocityProperties: BasicVelocityProperties) {.base.}
 method setSpeedBasicDecimal*(this: NoZBasicConstantVelocityMovement, speedBasicDecimal: BasicDecimal) {.base.}
 method getSpeedBasicDecimal*(this: NoZBasicConstantVelocityMovement): BasicDecimal {.base, discardable.}
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 

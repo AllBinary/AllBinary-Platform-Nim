@@ -21,4 +21,7 @@ import allbinary_java
 type
     BridgeInterface* = ref object of JObject
 
+proc newBridgeInterface*(): BridgeInterface = BridgeInterface()
+
+
 

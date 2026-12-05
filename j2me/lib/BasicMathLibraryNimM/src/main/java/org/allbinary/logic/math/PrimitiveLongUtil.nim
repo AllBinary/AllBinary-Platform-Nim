@@ -39,6 +39,7 @@ method getCharArray*(this: PrimitiveLongUtil, value: int32): JArray[uint16] {.ba
 method setCurrentTotalDigits*(this: PrimitiveLongUtil, currentTotalDigits: int32) {.base.}
 method getCurrentTotalDigits*(this: PrimitiveLongUtil): int32 {.base, discardable.}
 method getMaxDigits*(this: PrimitiveLongUtil): int32 {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -94,7 +95,7 @@ method getCharArray*(this: PrimitiveLongUtil, value: int32): JArray[uint16] {.ba
                     discard
                 else:
                     this.charArray[jPostIncrement(index)] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit]
-                lastValue = lastValue +% digit *% `div`
+                lastValue = lastValue +% (digit *% `div`)
             `div` = `div` div 10
         this.setCurrentTotalDigits(index)
         return this.charArray
@@ -107,4 +108,9 @@ method getCurrentTotalDigits*(this: PrimitiveLongUtil): int32 {.base, discardabl
 
 method getMaxDigits*(this: PrimitiveLongUtil): int32 {.base, discardable.} =
         return this.maxDigits
+
+when defined(jStaticCheck):
+    proc jStaticCheckPrimitiveLongUtil() {.used.} =
+        discard PrimitiveLongUtil.createPowerOfTen(default(int32))
+
 

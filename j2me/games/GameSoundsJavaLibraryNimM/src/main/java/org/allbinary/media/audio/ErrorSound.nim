@@ -29,6 +29,7 @@ proc newErrorSound*(): ErrorSound
 proc initErrorSound*(this: ErrorSound)
 proc getInstance*(t: typedesc[ErrorSound]): Sound {.discardable.}
 
+
 var ErrorSound_soundInterfaceValue: Sound
 var ErrorSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[ErrorSound]): Sound =
@@ -40,6 +41,7 @@ proc `soundInterface=`*(t: typedesc[ErrorSound], value: Sound) =
     ErrorSound_soundInterfaceSet = true
     ErrorSound_soundInterfaceValue = value
 
+
 proc initErrorSound*(this: ErrorSound) =
         initCompositeSound(this, "resource:/wav/error.wav")
 
@@ -49,6 +51,12 @@ proc newErrorSound*(): ErrorSound =
 
 proc getInstance*(t: typedesc[ErrorSound]): Sound {.discardable.} =
         return ErrorSound.soundInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckErrorSound() {.used.} =
+        discard ErrorSound.getInstance()
+        discard ErrorSound.soundInterface
+
 
 when declared(newErrorSoundHook0):
     newErrorSoundHook0 = proc (): CompositeSound = newErrorSound()

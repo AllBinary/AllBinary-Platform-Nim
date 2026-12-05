@@ -28,6 +28,7 @@ proc getInstance*(t: typedesc[ABSystemWrapper]): ABSystemWrapper {.discardable.}
 method arraycopy*(this: ABSystemWrapper, src: JObject, srcPos: int32, dest: JObject, destPos: int32, length: int32) {.base.}
 method currentTimeMillis*(this: ABSystemWrapper): int64 {.base, discardable.}
 
+
 var ABSystemWrapper_instanceValue: ABSystemWrapper
 var ABSystemWrapper_instanceSet = false
 proc instance*(t: typedesc[ABSystemWrapper]): ABSystemWrapper =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[ABSystemWrapper]): ABSystemWrapper =
         ABSystemWrapper_instanceSet = true
         ABSystemWrapper_instanceValue = newABSystemWrapper()
     ABSystemWrapper_instanceValue
+
 
 proc initABSystemWrapper*(this: ABSystemWrapper) =
     discard
@@ -51,4 +53,10 @@ method arraycopy*(this: ABSystemWrapper, src: JObject, srcPos: int32, dest: JObj
 
 method currentTimeMillis*(this: ABSystemWrapper): int64 {.base, discardable.} =
         return jCurrentTimeMillis()
+
+when defined(jStaticCheck):
+    proc jStaticCheckABSystemWrapper() {.used.} =
+        discard ABSystemWrapper.getInstance()
+        discard ABSystemWrapper.instance
+
 

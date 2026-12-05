@@ -41,6 +41,7 @@ method updateEndGameProcessor*(this: DemoGameBehavior, allBinaryGameCanvas: AllB
 method buildGame*(this: DemoGameBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) {.base.}
 method run*(this: DemoGameBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) {.base.}
 method setHighScore*(this: DemoGameBehavior, abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: string, score: int64, autoSubmit: bool, isLast: bool) {.base.}
+
 import org/allbinary/game/GameTypeFactory as GameTypeFactoryModule
 export GameTypeFactoryModule
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
@@ -55,6 +56,7 @@ proc instance*(t: typedesc[DemoGameBehavior]): DemoGameBehavior =
         DemoGameBehavior_instanceSet = true
         DemoGameBehavior_instanceValue = newDemoGameBehavior()
     DemoGameBehavior_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDemoGameBehavior(this: DemoGameBehavior) =
@@ -104,4 +106,10 @@ method run*(this: DemoGameBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) {.
 
 method setHighScore*(this: DemoGameBehavior, abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: string, score: int64, autoSubmit: bool, isLast: bool) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckDemoGameBehavior() {.used.} =
+        discard DemoGameBehavior.getInstance()
+        discard DemoGameBehavior.instance
+
 

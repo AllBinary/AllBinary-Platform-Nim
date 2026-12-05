@@ -1,87 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.ftp.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/ftp/configuration/FtpConfigurationInterface as FtpConfigurationInterfaceModule
+export FtpConfigurationInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    FtpConfigurationView* = ref object of DomNodeInterface
+        ftpConfigurationInterface*: FtpConfigurationInterface
+
+proc newFtpConfigurationView*(node: Node): FtpConfigurationView
+proc newFtpConfigurationView*(ftpConfigurationInterface: FtpConfigurationInterface): FtpConfigurationView
+proc initFtpConfigurationView*(this: FtpConfigurationView, node: Node)
+proc initFtpConfigurationView*(this: FtpConfigurationView, ftpConfigurationInterface: FtpConfigurationInterface)
+method toXmlNode*(this: FtpConfigurationView, document: Document): Node {.discardable.}
+method getFtpConfigurationInterface*(this: FtpConfigurationView): FtpConfigurationInterface {.base, discardable.}
+method setFtpConfigurationInterface*(this: FtpConfigurationView, ftpConfigurationInterface: FtpConfigurationInterface) {.base.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/ftp/configuration/FtpConfiguration as FtpConfigurationModule
+export FtpConfigurationModule
+import org/allbinary/logic/communication/ftp/configuration/FtpConfigurationData as FtpConfigurationDataModule
+export FtpConfigurationDataModule
+import org/allbinary/logic/communication/ftp/configuration/FtpConfigurationMapping as FtpConfigurationMappingModule
+export FtpConfigurationMappingModule
 
 
-class FtpConfigurationView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        self.ftpConfigurationInterface: FtpConfigurationInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsFtpConfigurationView(this: FtpConfigurationView) =
     
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfiguration import FtpConfiguration
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        self._init_fields()
-        self.setFtpConfigurationInterface(FtpConfiguration())
-        chileNodeList: NodeList = node.getChildNodes()
-        server: str = DomNodeHelper.getTextNodeValue(FtpConfigurationData.SERVER, chileNodeList)
-        self.getFtpConfigurationInterface().setServer(server)
-        userName: str = DomNodeHelper.getTextNodeValue(FtpConfigurationData.USERNAME, chileNodeList)
-        self.getFtpConfigurationInterface().setUserName(userName)
-        password: str = DomNodeHelper.getTextNodeValue(FtpConfigurationData.PASSWORD, chileNodeList)
-        self.getFtpConfigurationInterface().setPassword(password)
-        path: str = DomNodeHelper.getTextNodeValue(FtpConfigurationData.PATH, chileNodeList)
-        self.getFtpConfigurationInterface().setPath(path)
-    
+proc initFtpConfigurationView*(this: FtpConfigurationView, node: Node) =
+        this.initFieldsFtpConfigurationView()
+        this.setFtpConfigurationInterface(FtpConfigurationInterface(JObject(newFtpConfiguration())))
+        var chileNodeList: NodeList = node.getChildNodes()
+        var server: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.SERVER, chileNodeList)
+        this.getFtpConfigurationInterface().setServer(server)
+        var userName: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.USERNAME, chileNodeList)
+        this.getFtpConfigurationInterface().setUserName(userName)
+        var password: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.PASSWORD, chileNodeList)
+        this.getFtpConfigurationInterface().setPassword(password)
+        var path: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.PATH, chileNodeList)
+        this.getFtpConfigurationInterface().setPath(path)
 
-    def _constructor1(self, ftpConfigurationInterface: FtpConfigurationInterface) -> None:
-        self._init_fields()
-        self.setFtpConfigurationInterface(ftpConfigurationInterface)
-    
+proc newFtpConfigurationView*(node: Node): FtpConfigurationView =
+    result = FtpConfigurationView()
+    initFtpConfigurationView(result, node)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationMapping import FtpConfigurationMapping
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        ftpConfigurationMapping: FtpConfigurationMapping = FtpConfigurationMapping(self.getFtpConfigurationInterface())
-        hashMap: HashMap = ftpConfigurationMapping.toHashMap()
-        node: Node = ModDomHelper.createNameValueNodes(document, FtpConfigurationData.NAME, hashMap)
+proc initFtpConfigurationView*(this: FtpConfigurationView, ftpConfigurationInterface: FtpConfigurationInterface) =
+        this.initFieldsFtpConfigurationView()
+        this.setFtpConfigurationInterface(ftpConfigurationInterface)
+
+proc newFtpConfigurationView*(ftpConfigurationInterface: FtpConfigurationInterface): FtpConfigurationView =
+    result = FtpConfigurationView()
+    initFtpConfigurationView(result, ftpConfigurationInterface)
+
+method toXmlNode*(this: FtpConfigurationView, document: Document): Node {.discardable.} =
+        var ftpConfigurationMapping: FtpConfigurationMapping = newFtpConfigurationMapping(this.getFtpConfigurationInterface())
+        var hashMap: HashMap = ftpConfigurationMapping.toHashMap()
+        var node: Node = ModDomHelper.createNameValueNodes(document, FtpConfigurationData.NAME, hashMap)
         return node
-    
 
-    def getFtpConfigurationInterface(self) -> FtpConfigurationInterface:
-        return self.ftpConfigurationInterface
-    
+method getFtpConfigurationInterface*(this: FtpConfigurationView): FtpConfigurationInterface {.base, discardable.} =
+        return this.ftpConfigurationInterface
 
-    def setFtpConfigurationInterface(self, ftpConfigurationInterface: FtpConfigurationInterface) -> None:
-        self.ftpConfigurationInterface = ftpConfigurationInterface
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-
+method setFtpConfigurationInterface*(this: FtpConfigurationView, ftpConfigurationInterface: FtpConfigurationInterface) {.base.} =
+        this.ftpConfigurationInterface = ftpConfigurationInterface
 

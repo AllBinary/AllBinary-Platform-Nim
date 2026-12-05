@@ -47,6 +47,7 @@ method setClassLoader*(this: ResourceUtil, classLoader: ClassLoader) {.base.}
 method getResourceAsStream*(this: ResourceUtil, resource: string): InputStream {.base, discardable.}
 method getResourceAsStreamAtStart*(this: ResourceUtil, resource: string, startIndex: int32): InputStream {.base, discardable.}
 method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.}
+
 import org/allbinary/logic/io/StreamUtil as StreamUtilModule
 export StreamUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -61,6 +62,7 @@ proc instance*(t: typedesc[ResourceUtil]): ResourceUtil =
         ResourceUtil_instanceSet = true
         ResourceUtil_instanceValue = newResourceUtil()
     ResourceUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsResourceUtil(this: ResourceUtil) =
@@ -105,4 +107,10 @@ method getResourceAsStreamAtStart*(this: ResourceUtil, resource: string, startIn
 
 method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckResourceUtil() {.used.} =
+        discard ResourceUtil.getInstance()
+        discard ResourceUtil.instance
+
 

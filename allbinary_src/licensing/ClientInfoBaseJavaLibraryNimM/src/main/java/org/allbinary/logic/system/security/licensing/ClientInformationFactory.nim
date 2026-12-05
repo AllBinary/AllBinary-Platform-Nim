@@ -25,6 +25,7 @@ type
 
 proc newClientInformationFactory*(): ClientInformationFactory
 method getInstance*(this: ClientInformationFactory): ClientInformation {.base, discardable.}
+
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

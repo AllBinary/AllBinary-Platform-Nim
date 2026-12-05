@@ -39,6 +39,7 @@ type
 proc newWebCommandProcessor*(): WebCommandProcessor
 proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.}
 method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -51,6 +52,7 @@ proc instance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor =
         WebCommandProcessor_instanceSet = true
         WebCommandProcessor_instanceValue = newWebCommandProcessor()
     WebCommandProcessor_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsWebCommandProcessor(this: WebCommandProcessor) =
@@ -76,4 +78,10 @@ method process*(this: WebCommandProcessor, midletCommandListener: CommandListene
             let e = jToException(jcaught)
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckWebCommandProcessor() {.used.} =
+        discard WebCommandProcessor.getInstance()
+        discard WebCommandProcessor.instance
+
 

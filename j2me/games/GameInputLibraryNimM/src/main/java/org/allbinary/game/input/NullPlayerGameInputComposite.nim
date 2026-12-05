@@ -32,18 +32,20 @@ method getName*(this: NullPlayerGameInputComposite): string {.discardable.}
 method processInput*(this: NullPlayerGameInputComposite, layerManager: AllBinaryLayerManager)
 method initInputProcessors*(this: NullPlayerGameInputComposite)
 method getPlayerGameInput*(this: NullPlayerGameInputComposite): PlayerGameInput {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/game/input/NoPlayerGameInput as NoPlayerGameInputModule
 export NoPlayerGameInputModule
 
-var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEValue: NullPlayerGameInputComposite
-var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITESet = false
+var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticValue: NullPlayerGameInputComposite
+var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticSet = false
 proc NULL_PLAYER_GAME_INPUT_COMPOSITEStatic*(t: typedesc[NullPlayerGameInputComposite]): NullPlayerGameInputComposite =
-    if not NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITESet:
-        NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITESet = true
-        NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEValue = newNullPlayerGameInputComposite()
-    NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEValue
+    if not NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticSet:
+        NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticSet = true
+        NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticValue = newNullPlayerGameInputComposite()
+    NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticValue
+
 
 proc initNullPlayerGameInputComposite*(this: NullPlayerGameInputComposite) =
     discard
@@ -63,4 +65,9 @@ method initInputProcessors*(this: NullPlayerGameInputComposite) =
 
 method getPlayerGameInput*(this: NullPlayerGameInputComposite): PlayerGameInput {.discardable.} =
         return NoPlayerGameInput.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullPlayerGameInputComposite() {.used.} =
+        discard NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITEStatic
+
 

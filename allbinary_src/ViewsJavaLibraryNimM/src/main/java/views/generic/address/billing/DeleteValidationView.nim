@@ -1,75 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.address.billing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/generic/address/billing/BillingAddressView as BillingAddressViewModule
+export BillingAddressViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.generic.address.billing.BillingAddressView import BillingAddressView
+type
+    DeleteValidationView* = ref object of BillingAddressView
+        value*: string
+
+converter jAsValidationComponentInterface*(value: DeleteValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: DeleteValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: DeleteValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: DeleteValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: DeleteValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newDeleteValidationView*(transformInfoInterface: TransformInfoInterface): DeleteValidationView
+proc initDeleteValidationView*(this: DeleteValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: DeleteValidationView): bool {.base, discardable.}
+method validationInfo*(this: DeleteValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: DeleteValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: DeleteValidationView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: DeleteValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/user/address/StreetAddressData as StreetAddressDataModule
+export StreetAddressDataModule
+import org/allbinary/data/tables/user/address/billing/BillingAddressesEntity as BillingAddressesEntityModule
+export BillingAddressesEntityModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
 
 
-class DeleteValidationView(BillingAddressView, ValidationComponentInterface):
-
-    def _init_fields(self) -> None:
-        self.value: str = None
+# Java field initializers run after the base initializer
+proc initFieldsDeleteValidationView(this: DeleteValidationView) =
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        httpTransformInfoInterface: TransformInfoHttpInterface = self.getTransformInfoInterface()
-        self.value = httpTransformInfoInterface.getPageContext().getRequest().getParameter(StreetAddressData.ID)
-    
+proc initDeleteValidationView*(this: DeleteValidationView, transformInfoInterface: TransformInfoInterface) =
+        initBillingAddressView(this, transformInfoInterface)
+        this.initFieldsDeleteValidationView()
+        var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.getTransformInfoInterface()))
+        this.value = httpTransformInfoInterface.getPageContext().getRequest().getParameter(StreetAddressData.ID)
 
-    def isValid(self) -> bool:
-        from org.allbinary.data.tables.user.address.billing.BillingAddressesEntity import BillingAddressesEntity
-        if self.getWeblisketSession().getUserName() is not None:
-            return False
-        billingAddressesEntity: BillingAddressesEntity = BillingAddressesEntity(self.getWeblisketSession().getUserName())
-        self.streetAddress = billingAddressesEntity.get(int(self.value))
-        if self.streetAddress is None:
-            return False
-        return self.streetAddress.isValid()
-    
+proc newDeleteValidationView*(transformInfoInterface: TransformInfoInterface): DeleteValidationView =
+    result = DeleteValidationView()
+    initDeleteValidationView(result, transformInfoInterface)
 
-    def validationInfo(self) -> str:
-        return self.streetAddress.validationInfo()
-    
+method isValid*(this: DeleteValidationView): bool {.base, discardable.} =
+        if (not jIsNil(this.getWeblisketSession().getUserName())):
+            return false
+        var billingAddressesEntity: BillingAddressesEntity = newBillingAddressesEntity(this.getWeblisketSession().getUserName())
+        this.streetAddress = billingAddressesEntity.get(this.value)
+        if (jIsNil(this.streetAddress)):
+            return false
+        return this.streetAddress.isValid()
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method validationInfo*(this: DeleteValidationView): string {.base, discardable.} =
+        return this.streetAddress.validationInfo()
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoDoc*(this: DeleteValidationView): Document {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-# from org.allbinary.data.tables.user.address.billing.BillingAddressesEntity import BillingAddressesEntity
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toValidationInfoNode*(this: DeleteValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
+method getTransformInfoInterface*(this: DeleteValidationView): TransformInfoInterface {.discardable.} =
+        return procCall BillingAddressView(this).getTransformInfoInterface()
+
+when declared(newDeleteValidationViewHook1):
+    newDeleteValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): BillingAddressView = newDeleteValidationView(transformInfoInterface)
 

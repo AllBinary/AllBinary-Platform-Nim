@@ -1,164 +1,197 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/sql/ResultSet as ResultSetModule
+export ResultSetModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlRow as AbSqlRowModule
+export AbSqlRowModule
 
-from org.allbinary.logic.communication.sql.AbSqlRow import AbSqlRow
+type
+    AbSqlBean* = ref object of AbSqlRow
+        logUtilOfAbSqlBean*: LogUtil
+        METHOD_GET_FIELD*: string
+        METHOD_IS_SUBSET_OF_ENTRY*: string
+
+proc newAbSqlBean*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBean
+proc initAbSqlBean*(this: AbSqlBean, databaseConnectionInfoInterface: DbConnectionInfo)
+method getField*(this: AbSqlBean, key: string, value: string, requestedField: string): string {.base, discardable.}
+method getField*(this: AbSqlBean, keysAndValues: HashMap, requestedField: string): string {.base, discardable.}
+method isSubsetOfEntry*(this: AbSqlBean, key: string, value: string, columnsAndValues: HashMap): string {.base, discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AbSqlBean(AbSqlRow):
+# Java field initializers run after the base initializer
+proc initFieldsAbSqlBean(this: AbSqlBean) =
+    this.logUtilOfAbSqlBean = LogUtil.getInstance()
+    this.METHOD_GET_FIELD = "getField"
+    this.METHOD_IS_SUBSET_OF_ENTRY = "isSubsetOfEntry"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.METHOD_GET_FIELD: str = "getField"
-        self.METHOD_IS_SUBSET_OF_ENTRY: str = "isSubsetOfEntry"
-    
+proc initAbSqlBean*(this: AbSqlBean, databaseConnectionInfoInterface: DbConnectionInfo) =
+        initAbSqlRow(this, databaseConnectionInfoInterface)
+        this.initFieldsAbSqlBean()
 
-    def __init__(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        super().__init__(databaseConnectionInfoInterface)
-        self._init_fields()
-    
+proc newAbSqlBean*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBean =
+    result = AbSqlBean()
+    initAbSqlBean(result, databaseConnectionInfoInterface)
 
-    def getField(self, key: str, value: str, requestedField: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.SELECT)
+method getField*(this: AbSqlBean, key: string, value: string, requestedField: string): string {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.SELECT)
         stringBuffer.append(requestedField)
-        stringBuffer.append(self.sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.WHERE)
+        stringBuffer.append(this.sqlStrings.FROM)
+        stringBuffer.append(this.getTableName())
+        stringBuffer.append(this.sqlStrings.WHERE)
         stringBuffer.append(key)
-        stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+        stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
         stringBuffer.append(value)
-        stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-        sqlStatement: str = str(stringBuffer)
+        stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+        let sqlStatement: string = stringBuffer.toString()
         try:
-            field: str = self.stringUtil.EMPTY_STRING
-            rset: ResultSet = self.executeSQLStatement(sqlStatement)
+            var field: string = this.stringUtil.EMPTY_STRING
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)
             while rset.next():
                 field = rset.getString(requestedField)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                     stringBuffer.delete(0, stringBuffer.length())
-                    stringBuffer.append(self.sqlStrings.SQL_STATEMENT_LABEL)
+                    stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                     stringBuffer.append(sqlStatement)
-                    stringBuffer.append(self.sqlStrings.FIELD_VALUE)
+                    stringBuffer.append(this.sqlStrings.FIELD_VALUE)
                     stringBuffer.append(field)
-                    self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET_FIELD)
+                    this.logUtilOfAbSqlBean.putF(stringBuffer.toString(), this, this.METHOD_GET_FIELD)
                 return field
-            return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_FIELD, e)
-            return str(self.FAILED_SQL_STATEMENT) + sqlStatement
-    
+            return ""
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlBean.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_GET_FIELD, e)
+            return jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement)
 
-    # Java overloaded method: Python keeps the last definition
-    def getField(self, keysAndValues: HashMap, requestedField: str) -> str:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.SELECT)
+method getField*(this: AbSqlBean, keysAndValues: HashMap, requestedField: string): string {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.SELECT)
         stringBuffer.append(requestedField)
-        stringBuffer.append(self.sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.WHERE)
+        stringBuffer.append(this.sqlStrings.FROM)
+        stringBuffer.append(this.getTableName())
+        stringBuffer.append(this.sqlStrings.WHERE)
         try:
-            field: str = self.stringUtil.EMPTY_STRING
-            set: Set = keysAndValues.keySet()
-            keyArray: list[object] = set.toArray()
-            size: int = len(keyArray)
-            key: str = None
-            value: str = None
-            for i in range(0, size):
-                key = keyArray[i]
-                value = str(keysAndValues.get(key))
-                stringBuffer.append(key)
-                stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-                stringBuffer.append(value)
-                stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
-                    stringBuffer.append(self.sqlStrings.AND)
-            sqlStatement: str = str(stringBuffer)
-            rset: ResultSet = self.executeSQLStatement(sqlStatement)
+            var field: string = this.stringUtil.EMPTY_STRING
+            let set: Set = keysAndValues.keySet()
+            let keyArray: JArray[JObject] = set.toArray()
+            let size: int32 = keyArray.length
+            var key: string = ""
+            var value: string = ""
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    key = jstr(keyArray[i])
+                    value = jNewString(jstr(keysAndValues.get(key)))
+                    stringBuffer.append(key)
+                    stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
+                    stringBuffer.append(value)
+                    stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+                    if i < size -% 1:
+                        stringBuffer.append(this.sqlStrings.AND)
+            let sqlStatement: string = stringBuffer.toString()
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)
             while rset.next():
                 field = rset.getString(requestedField)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                     stringBuffer.delete(0, stringBuffer.length())
-                    stringBuffer.append(self.sqlStrings.SQL_STATEMENT_LABEL)
+                    stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                     stringBuffer.append(sqlStatement)
-                    stringBuffer.append(self.sqlStrings.FIELD_VALUE)
+                    stringBuffer.append(this.sqlStrings.FIELD_VALUE)
                     stringBuffer.append(field)
-                    self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET_FIELD)
+                    this.logUtilOfAbSqlBean.putF(stringBuffer.toString(), this, this.METHOD_GET_FIELD)
                 return field
-            return None
-        except Exception as e:
-            sqlStatement: str = str(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_FIELD, e)
-            return str(self.FAILED_SQL_STATEMENT) + sqlStatement
-    
+            return ""
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let sqlStatement: string = stringBuffer.toString()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlBean.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_GET_FIELD, e)
+            return jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement)
 
-    def isSubsetOfEntry(self, key: str, value: str, columnsAndValues: HashMap) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.SELECT)
+method isSubsetOfEntry*(this: AbSqlBean, key: string, value: string, columnsAndValues: HashMap): string {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.SELECT)
         try:
-            keyArray: list[object] = columnsAndValues.keySet().toArray()
-            size: int = len(keyArray)
-            stringBuffer.append(self.commonSeps.SPACE)
+            let keyArray: JArray[JObject] = columnsAndValues.keySet().toArray()
+            let size: int32 = keyArray.length
+            stringBuffer.append(this.commonSeps.SPACE)
             stringBuffer.append(key)
-            for i in range(0, size):
-                stringBuffer.append(self.commonSeps.SPACE)
-                stringBuffer.append(str(keyArray[i]))
-            stringBuffer.append(self.sqlStrings.FROM)
-            stringBuffer.append(self.getTableName())
-            stringBuffer.append(self.sqlStrings.WHERE)
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    stringBuffer.append(this.commonSeps.SPACE)
+                    stringBuffer.append(keyArray[i].toString())
+            stringBuffer.append(this.sqlStrings.FROM)
+            stringBuffer.append(this.getTableName())
+            stringBuffer.append(this.sqlStrings.WHERE)
             stringBuffer.append(key)
-            stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
+            stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
             stringBuffer.append(value)
-            stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-            sqlStatement: str = str(stringBuffer)
-            rset: ResultSet = self.executeSQLStatement(sqlStatement)
-            columnName: str = None
-            field: str = None
+            stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+            let sqlStatement: string = stringBuffer.toString()
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)
+            var columnName: string = ""
+            var field: string = ""
             while rset.next():
-                keyArray2: list[object] = columnsAndValues.keySet().toArray()
-                size2: int = len(keyArray2)
-                for i in range(0, size2):
-                    columnName = str(keyArray2[i])
-                    field = str(rset.getObject(columnName))
-                    if ((field > columnsAndValues.get(columnName)) - (field < columnsAndValues.get(columnName))) != 0:
-                        return org.allbinary.globals.GLOBALS2.NOTASUBSET
+                var keyArray2: JArray[JObject] = columnsAndValues.keySet().toArray()
+                var size2: int32 = keyArray2.length
+                block:
+                    var i: int32 = 0
+                    while i < size2:
+                        defer: i = i +% 1
+                        columnName = keyArray2[i].toString()
+                        field = rset.getObject(columnName).toString()
+                        if jCompareTo(field, jstr(columnsAndValues.get(columnName))) != 0:
+                            return GLOBALS2.NOTASUBSET
             if rset.getRow() != 1:
-                return org.allbinary.globals.GLOBALS2.NOTASUBSET
+                return GLOBALS2.NOTASUBSET
             else:
-                return org.allbinary.globals.GLOBALS2.ISASUBSET
-        except Exception as e:
-            sqlStatement: str = str(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_IS_SUBSET_OF_ENTRY, e)
-            return str(self.FAILED_SQL_STATEMENT) + sqlStatement
-# from java.sql.ResultSet import ResultSet
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+                return GLOBALS2.ISASUBSET
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let sqlStatement: string = stringBuffer.toString()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlBean.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_IS_SUBSET_OF_ENTRY, e)
+            return jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement)
 
+when declared(newAbSqlBeanHook1):
+    newAbSqlBeanHook1 = proc (databaseConnectionInfoInterface: DbConnectionInfo): AbSqlRow = newAbSqlBean(databaseConnectionInfoInterface)
 

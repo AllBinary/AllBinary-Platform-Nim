@@ -38,6 +38,7 @@ type
 proc newTouchButtonsPaintable*(basicColor: BasicColor): TouchButtonsPaintable
 proc initTouchButtonsPaintable*(this: TouchButtonsPaintable, basicColor: BasicColor)
 method paint*(this: TouchButtonsPaintable, graphics: Graphics)
+
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 import org/allbinary/input/motion/button/TouchButton as TouchButtonModule

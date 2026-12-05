@@ -41,6 +41,7 @@ method getBasicColorP*(this: CircleFilledAnimation): BasicColor {.discardable.}
 method setBasicColorP*(this: CircleFilledAnimation, basicColor: BasicColor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCircleFilledAnimation(this: CircleFilledAnimation) =
     

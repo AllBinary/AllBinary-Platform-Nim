@@ -58,6 +58,7 @@ proc initTouchButtonsPaintableComposite*(this: TouchButtonsPaintableComposite, i
 method onEvent*(this: TouchButtonsPaintableComposite, eventObject: AllBinaryEventObject)
 method onCompleteMotionGestureInputEvent*(this: TouchButtonsPaintableComposite, completeMotionGestureInputEvent: CompleteMotionGestureInputEvent)
 method process*(this: TouchButtonsPaintableComposite)
+
 import org/allbinary/game/input/CompleteMotionGestureInputEventHandler as CompleteMotionGestureInputEventHandlerModule
 export CompleteMotionGestureInputEventHandlerModule
 import org/allbinary/game/input/GameKey as GameKeyModule

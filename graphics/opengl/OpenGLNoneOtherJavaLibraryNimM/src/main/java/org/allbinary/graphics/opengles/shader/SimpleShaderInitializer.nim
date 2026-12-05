@@ -26,6 +26,7 @@ type
 proc newSimpleShaderInitializer*(): SimpleShaderInitializer
 proc getInstance*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer {.discardable.}
 
+
 var SimpleShaderInitializer_instanceCValue: SimpleShaderInitializer
 var SimpleShaderInitializer_instanceCSet = false
 proc instanceC*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer =
@@ -33,6 +34,7 @@ proc instanceC*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer =
         SimpleShaderInitializer_instanceCSet = true
         SimpleShaderInitializer_instanceCValue = newSimpleShaderInitializer()
     SimpleShaderInitializer_instanceCValue
+
 
 proc initSimpleShaderInitializer*(this: SimpleShaderInitializer) =
     initShaderInitializer(this)
@@ -43,6 +45,12 @@ proc newSimpleShaderInitializer*(): SimpleShaderInitializer =
 
 proc getInstance*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer {.discardable.} =
         return SimpleShaderInitializer.instanceC
+
+when defined(jStaticCheck):
+    proc jStaticCheckSimpleShaderInitializer() {.used.} =
+        discard SimpleShaderInitializer.getInstance()
+        discard SimpleShaderInitializer.instanceC
+
 
 when declared(newSimpleShaderInitializerHook0):
     newSimpleShaderInitializerHook0 = proc (): ShaderInitializer = newSimpleShaderInitializer()

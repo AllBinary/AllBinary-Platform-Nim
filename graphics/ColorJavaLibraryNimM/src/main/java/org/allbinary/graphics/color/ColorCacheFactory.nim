@@ -1,61 +1,86 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/cache/AutomaticCacheInterface as AutomaticCacheInterfaceModule
+export AutomaticCacheInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static_block
+type
+    ColorCacheFactory* = ref object of JObject
+
+proc newColorCacheFactory*(): ColorCacheFactory
+proc initColorCacheFactory*(this: ColorCacheFactory)
+proc getInstance*(t: typedesc[ColorCacheFactory]): AutomaticCacheInterface {.discardable.}
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/cache/AutomaticCacheInterfaceFactory as AutomaticCacheInterfaceFactoryModule
+export AutomaticCacheInterfaceFactoryModule
+import org/allbinary/logic/util/cache/CachePolicyFactory as CachePolicyFactoryModule
+export CachePolicyFactoryModule
+import org/allbinary/logic/util/cache/CacheTypeFactory as CacheTypeFactoryModule
+export CacheTypeFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/graphics/color/ColorCacheableFactory as ColorCacheableFactoryModule
+export ColorCacheableFactoryModule
+
+var ColorCacheFactory_cacheInterfaceValue: AutomaticCacheInterface
+var ColorCacheFactory_cacheInterfaceSet = false
+proc cacheInterface*(t: typedesc[ColorCacheFactory]): AutomaticCacheInterface =
+    if not ColorCacheFactory_cacheInterfaceSet:
+        ColorCacheFactory_cacheInterfaceSet = true
+        ColorCacheFactory_cacheInterfaceValue = nil
+    ColorCacheFactory_cacheInterfaceValue
+proc `cacheInterface=`*(t: typedesc[ColorCacheFactory], value: AutomaticCacheInterface) =
+    ColorCacheFactory_cacheInterfaceSet = true
+    ColorCacheFactory_cacheInterfaceValue = value
 
 
-class ColorCacheFactory:
-    cacheInterface: AutomaticCacheInterface = None
-    
-
-    @staticmethod
-    def _static_init() -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.util.cache.AutomaticCacheInterfaceFactory import AutomaticCacheInterfaceFactory
-        from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-        from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        STATIC_BLOCK: str = "Static Block"
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerColorCacheFactory() =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let STATIC_BLOCK: string = "Static Block"
         try:
-            logUtil.putF(commonStrings.START, ColorCacheFactory, STATIC_BLOCK)
-            ColorCacheFactory.cacheInterface = AutomaticCacheInterfaceFactory.getInstance(ColorCacheableFactory(), CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)
-            logUtil.putF(commonStrings.END, ColorCacheFactory, STATIC_BLOCK)
-        except Exception as e:
-            logUtil.put(commonStrings.EXCEPTION, ColorCacheFactory, STATIC_BLOCK, e)
-    
+            logUtil.putF(commonStrings.START, "ColorCacheFactory", STATIC_BLOCK)
+            ColorCacheFactory.cacheInterface = AutomaticCacheInterfaceFactory.getInstance(newColorCacheableFactory(), CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)
+            logUtil.putF(commonStrings.END, "ColorCacheFactory", STATIC_BLOCK)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            logUtil.put(commonStrings.EXCEPTION, "ColorCacheFactory", STATIC_BLOCK, e)
+staticInitializerColorCacheFactory()
 
-    def __init__(self) -> None:
-        pass
-    
 
-    @staticmethod
-    def getInstance() -> AutomaticCacheInterface:
-        from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
+proc initColorCacheFactory*(this: ColorCacheFactory) =
+        discard
+        discard
+
+proc newColorCacheFactory*(): ColorCacheFactory =
+    result = ColorCacheFactory()
+    initColorCacheFactory(result)
+
+proc getInstance*(t: typedesc[ColorCacheFactory]): AutomaticCacheInterface {.discardable.} =
         return ColorCacheFactory.cacheInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-# from org.allbinary.logic.util.cache.AutomaticCacheInterfaceFactory import AutomaticCacheInterfaceFactory
-# from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-# from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.graphics.color.ColorCacheableFactory import ColorCacheableFactory
 
+when defined(jStaticCheck):
+    proc jStaticCheckColorCacheFactory() {.used.} =
+        discard ColorCacheFactory.getInstance()
+        discard ColorCacheFactory.cacheInterface
 
-lazy_static_block(ColorCacheFactory, ("cacheInterface", ), ColorCacheFactory._static_init)
 

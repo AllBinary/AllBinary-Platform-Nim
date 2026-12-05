@@ -30,6 +30,7 @@ type
 proc newHealLayerCircularStaticPool*(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32): HealLayerCircularStaticPool
 proc initHealLayerCircularStaticPool*(this: HealLayerCircularStaticPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32)
 method visit*(this: HealLayerCircularStaticPool, sourceLayerInterface: AllBinaryLayer) {.base.}
+
 import org/allbinary/game/health/HealthInterface as HealthInterfaceModule
 export HealthInterfaceModule
 import org/allbinary/game/health/HealthInterfaceCompositeInterface as HealthInterfaceCompositeInterfaceModule

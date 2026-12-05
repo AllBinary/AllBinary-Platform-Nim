@@ -33,6 +33,7 @@ type
 
 proc newPacePatrolAIFactory*(): PacePatrolAIFactory
 method getInstance*(this: PacePatrolAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 import org/allbinary/game/ag/ai/scroller/BasePatrolAI as BasePatrolAIModule

@@ -1,104 +1,116 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.email
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    NewPasswordEmail* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        abeClientInformation*: AbeClientInformationInterface
+        userInterface*: UserInterface
+        newPassword*: string
+
+proc newNewPasswordEmail*(abeClientInformation: AbeClientInformationInterface, userInterface: UserInterface, newPassword: string): NewPasswordEmail
+proc initNewPasswordEmail*(this: NewPasswordEmail, abeClientInformation: AbeClientInformationInterface, userInterface: UserInterface, newPassword: string)
+method process*(this: NewPasswordEmail) {.base.}
+method notifyStoreAdmin*(this: NewPasswordEmail) {.base.}
+method notifyUser*(this: NewPasswordEmail) {.base.}
+
+import org/allbinary/logic/communication/smtp/event/UserEmailEventNameData as UserEmailEventNameDataModule
+export UserEmailEventNameDataModule
+import org/allbinary/logic/communication/smtp/event/handler/UserEmailEventHandler as UserEmailEventHandlerModule
+export UserEmailEventHandlerModule
+import org/allbinary/logic/communication/smtp/event/handler/factory/AdminUserEmailEventHandlerSingletons as AdminUserEmailEventHandlerSingletonsModule
+export AdminUserEmailEventHandlerSingletonsModule
+import org/allbinary/logic/communication/smtp/event/handler/factory/UserEmailEventHandlerSingletons as UserEmailEventHandlerSingletonsModule
+export UserEmailEventHandlerSingletonsModule
+import org/allbinary/logic/communication/smtp/info/AdminEmailInfo as AdminEmailInfoModule
+export AdminEmailInfoModule
+import org/allbinary/logic/communication/smtp/info/BasicEmailInfo as BasicEmailInfoModule
+export BasicEmailInfoModule
+import org/allbinary/logic/communication/smtp/info/EmailInfo as EmailInfoModule
+export EmailInfoModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class NewPasswordEmail:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = None
-        self.userInterface: UserInterface = None
-        self.newPassword: str = None
+# Java field initializers run after the base initializer
+proc initFieldsNewPasswordEmail(this: NewPasswordEmail) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, abeClientInformation: AbeClientInformationInterface, userInterface: UserInterface, newPassword: str) -> None:
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        self._init_fields()
-        self.abeClientInformation = abeClientInformation
-        self.userInterface = userInterface
-        self.newPassword = newPassword
     
-
-    # throws Exception
-    def process(self) -> None:
-        self.notifyStoreAdmin()
-        self.notifyUser()
     
+    discard
 
-    # throws Exception
-    def notifyStoreAdmin(self) -> None:
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-        from org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler import UserEmailEventHandler
-        from org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons import AdminUserEmailEventHandlerSingletons
-        from org.allbinary.logic.communication.smtp.info.AdminEmailInfo import AdminEmailInfo
-        from org.allbinary.logic.communication.smtp.info.BasicEmailInfo import BasicEmailInfo
-        from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
+proc initNewPasswordEmail*(this: NewPasswordEmail, abeClientInformation: AbeClientInformationInterface, userInterface: UserInterface, newPassword: string) =
+        this.initFieldsNewPasswordEmail()
+        this.abeClientInformation = abeClientInformation
+        this.userInterface = userInterface
+        this.newPassword = newPassword
+
+proc newNewPasswordEmail*(abeClientInformation: AbeClientInformationInterface, userInterface: UserInterface, newPassword: string): NewPasswordEmail =
+    result = NewPasswordEmail()
+    initNewPasswordEmail(result, abeClientInformation, userInterface, newPassword)
+
+method process*(this: NewPasswordEmail) {.base.} =
+        this.notifyStoreAdmin()
+        this.notifyUser()
+
+method notifyStoreAdmin*(this: NewPasswordEmail) {.base.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("notifyStoreAdmin", self, "notifyStoreAdmin")
-            emailSubject: str = "New Password For User: " + str(self.userInterface.getUserName())
-            emailBody: str = "New Password: " + self.newPassword
-            basicEmailInfo: BasicEmailInfo = AdminEmailInfo(emailSubject, emailBody)
-            emailInfo: EmailInfo = EmailInfo(basicEmailInfo)
-            adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(self.abeClientInformation, UserEmailEventNameData.NEWPASSWORD)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                this.logUtil.putF("notifyStoreAdmin", this, "notifyStoreAdmin")
+            var emailSubject: string = jstr("New Password For User: ") & jstr(this.userInterface.getUserName())
+            var emailBody: string = jstr("New Password: ") & jstr(this.newPassword)
+            var basicEmailInfo: BasicEmailInfo = BasicEmailInfo(JObject(newAdminEmailInfo(emailSubject, emailBody)))
+            var emailInfo: EmailInfo = newEmailInfo(basicEmailInfo)
+            var adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD)
             adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "emailAdmin", e)
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "emailAdmin", e)
 
-    # throws Exception
-    def notifyUser(self) -> None:
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-        from org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler import UserEmailEventHandler
-        from org.allbinary.logic.communication.smtp.event.handler.factory.UserEmailEventHandlerSingletons import UserEmailEventHandlerSingletons
-        from org.allbinary.logic.communication.smtp.info.AdminEmailInfo import AdminEmailInfo
-        from org.allbinary.logic.communication.smtp.info.BasicEmailInfo import BasicEmailInfo
-        from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
+method notifyUser*(this: NewPasswordEmail) {.base.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Email User", self, "notifyUser()")
-            subject: str = "New Password"
-            body: str = "New Password: " + self.newPassword
-            basicEmailInfo: BasicEmailInfo = AdminEmailInfo(subject, body)
-            emailInfo: EmailInfo = EmailInfo(basicEmailInfo)
-            userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(self.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, self.userInterface)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                this.logUtil.putF("Email User", this, "notifyUser()")
+            var subject: string = "New Password"
+            var body: string = jstr("New Password: ") & jstr(this.newPassword)
+            var basicEmailInfo: BasicEmailInfo = BasicEmailInfo(JObject(newAdminEmailInfo(subject, body)))
+            var emailInfo: EmailInfo = newEmailInfo(basicEmailInfo)
+            var userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, this.userInterface)
             userEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "notifyUser", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "notifyUser", e)
             raise e
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-# from org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler import UserEmailEventHandler
-# from org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons import AdminUserEmailEventHandlerSingletons
-# from org.allbinary.logic.communication.smtp.event.handler.factory.UserEmailEventHandlerSingletons import UserEmailEventHandlerSingletons
-# from org.allbinary.logic.communication.smtp.info.AdminEmailInfo import AdminEmailInfo
-# from org.allbinary.logic.communication.smtp.info.BasicEmailInfo import BasicEmailInfo
-# from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-
 

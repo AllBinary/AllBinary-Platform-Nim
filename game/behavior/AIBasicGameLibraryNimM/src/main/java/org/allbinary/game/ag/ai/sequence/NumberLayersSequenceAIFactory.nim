@@ -29,6 +29,7 @@ type
 
 proc newNumberLayersSequenceAIFactory*(): NumberLayersSequenceAIFactory
 method getInstance*(this: NumberLayersSequenceAIFactory, numberOfEnemiesLeft: int32, artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.base, discardable.}
+
 import org/allbinary/game/ag/ai/sequence/NumberLayersSequenceAI as NumberLayersSequenceAIModule
 export NumberLayersSequenceAIModule
 

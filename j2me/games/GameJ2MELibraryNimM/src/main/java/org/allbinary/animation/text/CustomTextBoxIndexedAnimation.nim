@@ -57,6 +57,7 @@ method getFontHeight*(this: CustomTextBoxIndexedAnimation): int32 {.discardable.
 method paintXY*(this: CustomTextBoxIndexedAnimation, graphics: Graphics, x: int32, y: int32)
 method paintThreedXYZ*(this: CustomTextBoxIndexedAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
 method getWidth*(this: CustomTextBoxIndexedAnimation): int32 {.discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule

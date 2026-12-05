@@ -1,37 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/dhtml/html/input/HtmlInput as HtmlInputModule
+export HtmlInputModule
 
-from org.allbinary.logic.visual.dhtml.html.input.HtmlInput import HtmlInput
+type
+    HtmlValueInput* = ref object of HtmlInput
+        value*: string
+        VALUE*: string
+
+proc newHtmlValueInput*(before: string, `type`: string, name: string, value: string, after: string): HtmlValueInput
+proc initHtmlValueInput*(this: HtmlValueInput, before: string, `type`: string, name: string, value: string, after: string)
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class HtmlValueInput(HtmlInput):
-
-    def _init_fields(self) -> None:
-        self.value: str = None
-        self.VALUE: str = "VALUE"
+# Java field initializers run after the base initializer
+proc initFieldsHtmlValueInput(this: HtmlValueInput) =
     
+    this.VALUE = "VALUE"
+    discard
 
-    def __init__(self, before: str, type_: str, name: str, value: str, after: str) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        super().__init__(before, type_, name, after)
-        self._init_fields()
-        stringUtil: StringUtil = StringUtil.getInstance()
-        self.value = stringUtil.EMPTY_STRING
-        self.addAttribute(self.VALUE, value)
-# from org.allbinary.logic.string.StringUtil import StringUtil
+proc initHtmlValueInput*(this: HtmlValueInput, before: string, `type`: string, name: string, value: string, after: string) =
+        initHtmlInput(this, before, `type`, name, after)
+        this.initFieldsHtmlValueInput()
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        this.value = stringUtil.EMPTY_STRING
+        this.addAttribute(this.VALUE, value)
 
+proc newHtmlValueInput*(before: string, `type`: string, name: string, value: string, after: string): HtmlValueInput =
+    result = HtmlValueInput()
+    initHtmlValueInput(result, before, `type`, name, value, after)
+
+when declared(newHtmlValueInputHook5):
+    newHtmlValueInputHook5 = proc (before: string, `type`: string, name: string, value: string, after: string): HtmlInput = newHtmlValueInput(before, `type`, name, value, after)
 

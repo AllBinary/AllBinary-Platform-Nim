@@ -30,6 +30,7 @@ proc newBasicUserRoles*(): BasicUserRoles
 proc getInstance*(t: typedesc[BasicUserRoles]): BasicUserRoles {.discardable.}
 method getRole*(this: BasicUserRoles, role: string): BasicUserRole {.base, discardable.}
 method getAll*(this: BasicUserRoles): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[BasicUserRoles]): BasicUserRoles =
         BasicUserRoles_instanceSet = true
         BasicUserRoles_instanceValue = newBasicUserRoles()
     BasicUserRoles_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicUserRoles(this: BasicUserRoles) =
@@ -70,4 +72,10 @@ method getRole*(this: BasicUserRoles, role: string): BasicUserRole {.base, disca
 
 method getAll*(this: BasicUserRoles): BasicArrayList {.base, discardable.} =
         return this.roleVector
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicUserRoles() {.used.} =
+        discard BasicUserRoles.getInstance()
+        discard BasicUserRoles.instance
+
 

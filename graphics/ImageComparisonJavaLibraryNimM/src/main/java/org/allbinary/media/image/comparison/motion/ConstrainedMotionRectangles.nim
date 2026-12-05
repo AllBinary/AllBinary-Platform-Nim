@@ -1,79 +1,110 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/Rectangle as RectangleModule
+export RectangleModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/comparison/motion/MotionRectangles as MotionRectanglesModule
+export MotionRectanglesModule
+import org/allbinary/media/image/comparison/motion/MotionRectangleConstraintsInterface as MotionRectangleConstraintsInterfaceModule
+export MotionRectangleConstraintsInterfaceModule
 
-from org.allbinary.media.image.comparison.motion.MotionRectangles import MotionRectangles
+type
+    ConstrainedMotionRectangles* = ref object of MotionRectangles
+        logUtil*: LogUtil
+        motionRectangleConstraintsInterface*: MotionRectangleConstraintsInterface
+
+proc newConstrainedMotionRectangles*(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles): ConstrainedMotionRectangles
+proc initConstrainedMotionRectangles*(this: ConstrainedMotionRectangles, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles)
+method applyMotionRectangleConstraints*(this: ConstrainedMotionRectangles, motionRectangles: MotionRectangles) {.base.}
+method getMotionRectangleConstraintsInterface*(this: ConstrainedMotionRectangles): MotionRectangleConstraintsInterface {.base, discardable.}
+method setMotionRectangleConstraintsInterface*(this: ConstrainedMotionRectangles, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) {.base.}
+
+var ConstrainedMotionRectangles_NAMEValue: string
+var ConstrainedMotionRectangles_NAMESet = false
+proc NAME*(t: typedesc[ConstrainedMotionRectangles]): string =
+    if not ConstrainedMotionRectangles_NAMESet:
+        ConstrainedMotionRectangles_NAMESet = true
+        ConstrainedMotionRectangles_NAMEValue = "constrainedMotionRectangles_"
+    ConstrainedMotionRectangles_NAMEValue
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/media/image/comparison/motion/MotionRectangle as MotionRectangleModule
+export MotionRectangleModule
 
 
-class ConstrainedMotionRectangles(MotionRectangles):
-    NAME: str = "constrainedMotionRectangles_"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsConstrainedMotionRectangles(this: ConstrainedMotionRectangles) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles) -> None:
-        super().__init__(ConstrainedMotionRectangles.NAME, motionRectangles.getImageComparisonResult())
-        self._init_fields()
-        self.setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
-    
+proc initConstrainedMotionRectangles*(this: ConstrainedMotionRectangles, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles) =
+        initMotionRectangles(this, ConstrainedMotionRectangles.NAME, motionRectangles.getImageComparisonResult())
+        this.initFieldsConstrainedMotionRectangles()
+        this.setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
 
-    # throws Exception
-    def applyMotionRectangleConstraints(self, motionRectangles: MotionRectangles) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.logUtil.putF("Start - Size Before: " + str(motionRectangles.getVector().size()), self, "applyMotionRectangleConstraints")
-        bufferedImageArray: list[BufferedImage] = motionRectangles.getImageComparisonResult().getBufferedImages()
-        bufferedImage: BufferedImage = bufferedImageArray[1]
-        vector: BasicArrayList = BasicArrayListD()
-        vector2: BasicArrayList = motionRectangles.getVector()
-        size: int = vector2.size()
-        for index in range(0, size):
-            motionRectangle: MotionRectangle = vector2.get(index)
-            rectangle: Rectangle = motionRectangle.getRectangle()
-            isTooSmall: bool = self.getMotionRectangleConstraintsInterface().isTooSmall(rectangle)
-            if isTooSmall:
-                continue
-            isAreaTooSmall: bool = self.getMotionRectangleConstraintsInterface().isAreaTooSmall(rectangle)
-            if isAreaTooSmall:
-                continue
-            isTooBig: bool = self.getMotionRectangleConstraintsInterface().isTooBig(rectangle)
-            if isTooBig:
-                continue
-            isValid: bool = self.getMotionRectangleConstraintsInterface().isValid(self.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle.getRectangle())
-            if not isValid:
-                continue
-            if not isTooSmall and not isAreaTooSmall and not isTooBig and isValid:
-                vector.add(motionRectangle)
-        self.setVector(vector)
-    
+proc newConstrainedMotionRectangles*(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles): ConstrainedMotionRectangles =
+    result = ConstrainedMotionRectangles()
+    initConstrainedMotionRectangles(result, motionRectangleConstraintsInterface, motionRectangles)
 
-    def getMotionRectangleConstraintsInterface(self) -> MotionRectangleConstraintsInterface:
-        return self.motionRectangleConstraintsInterface
-    
+method applyMotionRectangleConstraints*(this: ConstrainedMotionRectangles, motionRectangles: MotionRectangles) {.base.} =
+        this.logUtil.putF(jstr("Start - Size Before: ") & jstr(motionRectangles.getVector().size()), this, "applyMotionRectangleConstraints")
+        let bufferedImageArray: JArray[BufferedImage] = motionRectangles.getImageComparisonResult().getBufferedImages()
+        var bufferedImage: BufferedImage = bufferedImageArray[1]
+        let vector: BasicArrayList = newBasicArrayListD()
+        let vector2: BasicArrayList = motionRectangles.getVector()
+        let size: int32 = vector2.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                let motionRectangle: MotionRectangle = MotionRectangle(JObject(vector2.get(index)))
+                let rectangle: Rectangle = motionRectangle.getRectangle()
+                let isTooSmall: bool = this.getMotionRectangleConstraintsInterface().isTooSmall(rectangle)
+                if isTooSmall:
+                    continue
+                var isAreaTooSmall: bool = this.getMotionRectangleConstraintsInterface().isAreaTooSmall(rectangle)
+                if isAreaTooSmall:
+                    continue
+                var isTooBig: bool = this.getMotionRectangleConstraintsInterface().isTooBig(rectangle)
+                if isTooBig:
+                    continue
+                var isValid: bool = this.getMotionRectangleConstraintsInterface().isValid(this.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle.getRectangle())
+                if (not isValid):
+                    continue
+                if (not isTooSmall) and (not isAreaTooSmall) and (not isTooBig) and isValid:
+                    vector.add(motionRectangle)
+        this.setVector(vector)
 
-    def setMotionRectangleConstraintsInterface(self, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) -> None:
-        self.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
-# from java.awt.Rectangle import Rectangle
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method getMotionRectangleConstraintsInterface*(this: ConstrainedMotionRectangles): MotionRectangleConstraintsInterface {.base, discardable.} =
+        return this.motionRectangleConstraintsInterface
 
+method setMotionRectangleConstraintsInterface*(this: ConstrainedMotionRectangles, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) {.base.} =
+        this.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
+
+when declared(newConstrainedMotionRectanglesHook2):
+    newConstrainedMotionRectanglesHook2 = proc (motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles): MotionRectangles = newConstrainedMotionRectangles(motionRectangleConstraintsInterface, motionRectangles)
 

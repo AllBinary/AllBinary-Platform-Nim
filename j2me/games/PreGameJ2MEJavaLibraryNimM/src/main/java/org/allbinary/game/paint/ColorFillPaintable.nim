@@ -35,6 +35,7 @@ proc initColorFillPaintable*(this: ColorFillPaintable, basicColor: BasicColor)
 method paint*(this: ColorFillPaintable, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsColorFillPaintable(this: ColorFillPaintable) =
     this.displayInfoSingleton = DisplayInfoSingleton.getInstance()

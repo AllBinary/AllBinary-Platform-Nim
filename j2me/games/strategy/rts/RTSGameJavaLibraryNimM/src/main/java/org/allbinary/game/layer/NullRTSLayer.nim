@@ -144,6 +144,11 @@ method getPlayerOwnedRTSLayers*(this: NullRTSLayer): PlayerOwnedRTSLayers {.disc
 method implmentsArtificialIntelligenceCompositeInterface*(this: NullRTSLayer): bool {.discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullRTSLayer() {.used.} =
+        discard NullRTSLayer.NULL_RTS_LAYERStatic
+
+
 when declared(newNullRTSLayerHook0):
     newNullRTSLayerHook0 = proc (): NullPathFindingLayer = newNullRTSLayer()
 

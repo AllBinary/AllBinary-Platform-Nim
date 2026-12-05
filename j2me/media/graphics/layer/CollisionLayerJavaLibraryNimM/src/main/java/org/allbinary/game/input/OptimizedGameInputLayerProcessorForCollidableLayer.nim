@@ -31,6 +31,7 @@ proc newOptimizedGameInputLayerProcessorForCollidableLayer*(): OptimizedGameInpu
 proc initOptimizedGameInputLayerProcessorForCollidableLayer*(this: OptimizedGameInputLayerProcessorForCollidableLayer)
 method processAt*(this: OptimizedGameInputLayerProcessorForCollidableLayer, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32)
 method isProcessorLayer*(this: OptimizedGameInputLayerProcessorForCollidableLayer, layerInterface: AllBinaryLayer): bool {.discardable.}
+
 import org/allbinary/game/layer/AllBinaryGameLayer as AllBinaryGameLayerModule
 export AllBinaryGameLayerModule
 import org/allbinary/game/input/OptimizedGameInputLayerManager as OptimizedGameInputLayerManagerModule

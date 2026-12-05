@@ -1,98 +1,122 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.template.objectConfig
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig as TransformInfoObjectConfigModule
+export TransformInfoObjectConfigModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
+type
+    NoTemplateTransformInfoObjectConfig* = ref object of TransformInfoObjectConfig
+        logUtilOfNoTemplateTransformInfoObjectConfig*: LogUtil
+
+proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface): NoTemplateTransformInfoObjectConfig
+proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, document: Document): NoTemplateTransformInfoObjectConfig
+proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, name: string, `type`: string): NoTemplateTransformInfoObjectConfig
+proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface)
+proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, document: Document)
+proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, name: string, `type`: string)
+method generate*(this: NoTemplateTransformInfoObjectConfig, objectConfigDocument: Document): Document {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData as TransformInfoObjectConfigDataModule
+export TransformInfoObjectConfigDataModule
+import org/allbinary/logic/visual/transform/template/util/TransformTemplateCustomizerUtil as TransformTemplateCustomizerUtilModule
+export TransformTemplateCustomizerUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class NoTemplateTransformInfoObjectConfig(TransformInfoObjectConfig):
+# Java field initializers run after the base initializer
+proc initFieldsNoTemplateTransformInfoObjectConfig(this: NoTemplateTransformInfoObjectConfig) =
+    this.logUtilOfNoTemplateTransformInfoObjectConfig = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface) =
+        initTransformInfoObjectConfig(this, transformInfoInterface)
+        this.initFieldsNoTemplateTransformInfoObjectConfig()
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-    
+proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface): NoTemplateTransformInfoObjectConfig =
+    result = NoTemplateTransformInfoObjectConfig()
+    initNoTemplateTransformInfoObjectConfig(result, transformInfoInterface)
 
-    def _constructor1(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, document: Document) =
+        initTransformInfoObjectConfig(this, transformInfoInterface, document)
+        this.initFieldsNoTemplateTransformInfoObjectConfig()
+        this.setDocument(this.generate(this.toXmlDoc()))
 
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, document: Document) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Document import Document
-        super().__init__(transformInfoInterface, document)
-        self._init_fields()
-        self.setDocument(self.generate(self.toXmlDoc()))
-    
+proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, document: Document): NoTemplateTransformInfoObjectConfig =
+    result = NoTemplateTransformInfoObjectConfig()
+    initNoTemplateTransformInfoObjectConfig(result, transformInfoInterface, document)
 
-    def _constructor3(self, transformInfoInterface: TransformInfoInterface, name: str, type_: str) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface, name, type_)
-        self._init_fields()
-        self.setDocument(self.generate(self.toXmlDoc()))
-    
+proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
+        initTransformInfoObjectConfig(this, transformInfoInterface, name, `type`)
+        this.initFieldsNoTemplateTransformInfoObjectConfig()
+        this.setDocument(this.generate(this.toXmlDoc()))
 
-    # throws Exception
-    def generate(self, objectConfigDocument: Document) -> Document:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-        from org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil import TransformTemplateCustomizerUtil
-        from org.w3c.dom.Document import Document
-        docString: str = XmlDocumentHelper.toString(objectConfigDocument)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Initial ObjectConfig: " + docString, self, "generate()")
-        storeName: str = self.getTransformInfoInterface().getStoreName()
-        viewName: str = self.getTransformInfoInterface().getName()
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        VARKEY: str = TransformInfoObjectConfigData.getInstance().VARKEY
-        hashMap.put(VARKEY + str(StoreFrontData.getInstance().NAME), storeName)
-        hashMap.put(VARKEY + str(TransformInfoData.getInstance().OWNER), viewName)
-        pageName: str = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), self.getTransformInfoInterface().getStoreName())
-        hashMap.put(VARKEY + str(TransformInfoData.getInstance().PARTIAL), pageName)
-        replace: Replace = Replace(hashMap)
-        newObjectConfigDocument: Document = DomDocumentHelper.create(replace.all(docString))
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
+proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, name: string, `type`: string): NoTemplateTransformInfoObjectConfig =
+    result = NoTemplateTransformInfoObjectConfig()
+    initNoTemplateTransformInfoObjectConfig(result, transformInfoInterface, name, `type`)
+
+method generate*(this: NoTemplateTransformInfoObjectConfig, objectConfigDocument: Document): Document {.base, discardable.} =
+        var docString: string = XmlDocumentHelper.toString(objectConfigDocument)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfNoTemplateTransformInfoObjectConfig.putF(jstr("Initial ObjectConfig: ") & jstr(docString), this, "generate()")
+        var storeName: string = this.getTransformInfoInterface().getStoreName()
+        var viewName: string = this.getTransformInfoInterface().getName()
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        let VARKEY: string = TransformInfoObjectConfigData.getInstance().VARKEY
+        hashMap.put(jstr(VARKEY) & jstr(StoreFrontData.getInstance().NAME), storeName)
+        hashMap.put(jstr(VARKEY) & jstr(TransformInfoData.getInstance().OWNER), viewName)
+        var pageName: string = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(this.getTransformInfoInterface().getName(), this.getTransformInfoInterface().getStoreName())
+        hashMap.put(jstr(VARKEY) & jstr(TransformInfoData.getInstance().PARTIAL), pageName)
+        var replace: Replace = newReplace(hashMap)
+        var newObjectConfigDocument: Document = DomDocumentHelper.create(replace.all(docString))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfNoTemplateTransformInfoObjectConfig.putF(jstr("Final ObjectConfig: ") & jstr(XmlDocumentHelper.toString(newObjectConfigDocument)), this, "generate()")
         return newObjectConfigDocument
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-# from org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil import TransformTemplateCustomizerUtil
-# from org.w3c.dom.Document import Document
 
+when declared(newNoTemplateTransformInfoObjectConfigHook1):
+    newNoTemplateTransformInfoObjectConfigHook1 = proc (transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfig = newNoTemplateTransformInfoObjectConfig(transformInfoInterface)
+
+when declared(newNoTemplateTransformInfoObjectConfigHook2):
+    newNoTemplateTransformInfoObjectConfigHook2 = proc (transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfig = newNoTemplateTransformInfoObjectConfig(transformInfoInterface, document)
+
+when declared(newNoTemplateTransformInfoObjectConfigHook3):
+    newNoTemplateTransformInfoObjectConfigHook3 = proc (transformInfoInterface: TransformInfoInterface, name: string, `type`: string): TransformInfoObjectConfig = newNoTemplateTransformInfoObjectConfig(transformInfoInterface, name, `type`)
 

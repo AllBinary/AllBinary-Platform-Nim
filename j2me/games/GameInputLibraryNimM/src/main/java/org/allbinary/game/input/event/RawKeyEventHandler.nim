@@ -42,6 +42,23 @@ method fireEvent*(this: RawKeyEventHandler, keyCode: int32, deviceId: int32, rep
 method process*(this: RawKeyEventHandler, keyCode: int32, deviceId: int32, repeated: bool, eventListenerInterface: RawKeyEventListener) {.base.}
 method getEventListenerInterfaceListP*(this: RawKeyEventHandler): BasicArrayList {.base, discardable.}
 method toString*(this: RawKeyEventHandler): string {.discardable.}
+
+var RawKeyEventHandler_TOTAL_LISTENERSValue: string
+var RawKeyEventHandler_TOTAL_LISTENERSSet = false
+proc TOTAL_LISTENERSPrivate*(t: typedesc[RawKeyEventHandler]): string =
+    if not RawKeyEventHandler_TOTAL_LISTENERSSet:
+        RawKeyEventHandler_TOTAL_LISTENERSSet = true
+        RawKeyEventHandler_TOTAL_LISTENERSValue = "Total Listeners: "
+    RawKeyEventHandler_TOTAL_LISTENERSValue
+
+var RawKeyEventHandler_LISTENER_LABELValue: string
+var RawKeyEventHandler_LISTENER_LABELSet = false
+proc LISTENER_LABELPrivate*(t: typedesc[RawKeyEventHandler]): string =
+    if not RawKeyEventHandler_LISTENER_LABELSet:
+        RawKeyEventHandler_LISTENER_LABELSet = true
+        RawKeyEventHandler_LISTENER_LABELValue = " Listener: "
+    RawKeyEventHandler_LISTENER_LABELValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
@@ -58,20 +75,7 @@ proc instance*(t: typedesc[RawKeyEventHandler]): RawKeyEventHandler =
         RawKeyEventHandler_instanceSet = true
         RawKeyEventHandler_instanceValue = newRawKeyEventHandler()
     RawKeyEventHandler_instanceValue
-var RawKeyEventHandler_TOTAL_LISTENERSValue: string
-var RawKeyEventHandler_TOTAL_LISTENERSSet = false
-proc TOTAL_LISTENERS*(t: typedesc[RawKeyEventHandler]): string =
-    if not RawKeyEventHandler_TOTAL_LISTENERSSet:
-        RawKeyEventHandler_TOTAL_LISTENERSSet = true
-        RawKeyEventHandler_TOTAL_LISTENERSValue = "Total Listeners: "
-    RawKeyEventHandler_TOTAL_LISTENERSValue
-var RawKeyEventHandler_LISTENER_LABELValue: string
-var RawKeyEventHandler_LISTENER_LABELSet = false
-proc LISTENER_LABEL*(t: typedesc[RawKeyEventHandler]): string =
-    if not RawKeyEventHandler_LISTENER_LABELSet:
-        RawKeyEventHandler_LISTENER_LABELSet = true
-        RawKeyEventHandler_LISTENER_LABELValue = " Listener: "
-    RawKeyEventHandler_LISTENER_LABELValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRawKeyEventHandler(this: RawKeyEventHandler) =
@@ -138,14 +142,14 @@ method getEventListenerInterfaceListP*(this: RawKeyEventHandler): BasicArrayList
 
 method toString*(this: RawKeyEventHandler): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(RawKeyEventHandler.TOTAL_LISTENERS)
+        stringBuffer.append(RawKeyEventHandler.TOTAL_LISTENERSPrivate)
         stringBuffer.appendint(this.eventListenerInterfaceList.size())
         var eventListenerInterface: RawKeyEventListener = nil
         var index: int32 = 0
         while index < this.eventListenerInterfaceList.size():
             try:
                 eventListenerInterface = RawKeyEventListener(JObject(this.eventListenerInterfaceList.get(index)))
-                stringBuffer.append(RawKeyEventHandler.LISTENER_LABEL)
+                stringBuffer.append(RawKeyEventHandler.LISTENER_LABELPrivate)
                 stringBuffer.append(eventListenerInterface.toString())
             except CatchableError as jcaught:
                 let e = jToException(jcaught)
@@ -153,4 +157,10 @@ method toString*(this: RawKeyEventHandler): string {.discardable.} =
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.TOSTRING, e)
             index = index +% 1
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckRawKeyEventHandler() {.used.} =
+        discard RawKeyEventHandler.getInstance()
+        discard RawKeyEventHandler.instance
+
 

@@ -28,6 +28,7 @@ type
 proc newFileWrapperUtil*(): FileWrapperUtil
 proc wrapFiles*(t: typedesc[FileWrapperUtil], files: JArray[JObject]): JArray[AbFile] {.discardable.}
 proc wrapFile*(t: typedesc[FileWrapperUtil], file: JFile): AbFile {.discardable.}
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 
@@ -60,4 +61,10 @@ proc wrapFile*(t: typedesc[FileWrapperUtil], file: JFile): AbFile {.discardable.
             let e = jToException(jcaught)
             PreLogUtil.putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", e)
             return AbFile.NULL_FILE
+
+when defined(jStaticCheck):
+    proc jStaticCheckFileWrapperUtil() {.used.} =
+        discard FileWrapperUtil.wrapFiles(default(JArray[JObject]))
+        discard FileWrapperUtil.wrapFile(default(JFile))
+
 

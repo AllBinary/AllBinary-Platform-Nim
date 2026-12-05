@@ -15,6 +15,7 @@ proc newCollisionThreedProcessor*(): CollisionThreedProcessor
 method isCollision*(this: CollisionThreedProcessor, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.discardable.}
 
 
+
 proc initCollisionThreedProcessor*(this: CollisionThreedProcessor) =
     initCollisionProcessor(this)
 

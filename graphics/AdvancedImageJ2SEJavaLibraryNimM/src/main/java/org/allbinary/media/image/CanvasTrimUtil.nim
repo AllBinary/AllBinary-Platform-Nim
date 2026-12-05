@@ -1,59 +1,86 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/media/image/ImageProcessorInput as ImageProcessorInputModule
+export ImageProcessorInputModule
+import org/allbinary/media/image/ImageProcessedVisitor as ImageProcessedVisitorModule
+export ImageProcessedVisitorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CanvasTrimUtil* = ref object of JObject
+        logUtil*: LogUtil
+        stringUtil*: StringUtil
+
+proc newCanvasTrimUtil*(): CanvasTrimUtil
+proc getInstance*(t: typedesc[CanvasTrimUtil]): CanvasTrimUtil {.discardable.}
+method process*(this: CanvasTrimUtil, imageProcessorInput: ImageProcessorInput, cutCanvasFromLeftReduction: int32, cutCanvasFromTopReduction: int32, cutCanvasFromRightReduction: int32, cutCanvasFromBottomReduction: int32, visitor: ImageProcessedVisitor) {.base.}
 
 
-class CanvasTrimUtil:
-    instance: CanvasTrimUtil = None
+var CanvasTrimUtil_instanceValue: CanvasTrimUtil
+var CanvasTrimUtil_instanceSet = false
+proc instance*(t: typedesc[CanvasTrimUtil]): CanvasTrimUtil =
+    if not CanvasTrimUtil_instanceSet:
+        CanvasTrimUtil_instanceSet = true
+        CanvasTrimUtil_instanceValue = newCanvasTrimUtil()
+    CanvasTrimUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.stringUtil: StringUtil = StringUtil.getInstance()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsCanvasTrimUtil(this: CanvasTrimUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.stringUtil = StringUtil.getInstance()
+    discard
 
-    @staticmethod
-    def getInstance() -> CanvasTrimUtil:
+proc initCanvasTrimUtil*(this: CanvasTrimUtil) =
+    this.initFieldsCanvasTrimUtil()
+
+proc newCanvasTrimUtil*(): CanvasTrimUtil =
+    result = CanvasTrimUtil()
+    initCanvasTrimUtil(result)
+
+proc getInstance*(t: typedesc[CanvasTrimUtil]): CanvasTrimUtil {.discardable.} =
         return CanvasTrimUtil.instance
-    
 
-    # throws IOException
-    def process(self, imageProcessorInput: ImageProcessorInput, cutCanvasFromLeftReduction: int, cutCanvasFromTopReduction: int, cutCanvasFromRightReduction: int, cutCanvasFromBottomReduction: int, visitor: ImageProcessedVisitor) -> None:
-        bufferedImageArray: list[BufferedImage] = imageProcessorInput.getBufferedImageArray()
-        subBufferedImageArray: list[BufferedImage] = [None] * (len(bufferedImageArray))
-        size: int = len(bufferedImageArray)
-        bufferedImage: BufferedImage = None
-        for index in range(0, size):
-            bufferedImage = bufferedImageArray[index]
-            subBufferedImageArray[index] = bufferedImage.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, bufferedImage.getWidth() - cutCanvasFromLeftReduction - cutCanvasFromRightReduction, bufferedImage.getHeight() - cutCanvasFromTopReduction - cutCanvasFromBottomReduction)
-            visitor.visit(subBufferedImageArray[index], self.stringUtil.EMPTY_STRING, index)
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.io.IOException import IOException
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method process*(this: CanvasTrimUtil, imageProcessorInput: ImageProcessorInput, cutCanvasFromLeftReduction: int32, cutCanvasFromTopReduction: int32, cutCanvasFromRightReduction: int32, cutCanvasFromBottomReduction: int32, visitor: ImageProcessedVisitor) {.base.} =
+        let bufferedImageArray: JArray[BufferedImage] = imageProcessorInput.getBufferedImageArray()
+        let subBufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](bufferedImageArray.length, default(BufferedImage))
+        let size: int32 = bufferedImageArray.length
+        var bufferedImage: BufferedImage = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                bufferedImage = bufferedImageArray[index]
+                subBufferedImageArray[index] = bufferedImage.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, bufferedImage.getWidth() -% cutCanvasFromLeftReduction -% cutCanvasFromRightReduction, bufferedImage.getHeight() -% cutCanvasFromTopReduction -% cutCanvasFromBottomReduction)
+                visitor.visit(subBufferedImageArray[index], this.stringUtil.EMPTY_STRING, index)
 
+when defined(jStaticCheck):
+    proc jStaticCheckCanvasTrimUtil() {.used.} =
+        discard CanvasTrimUtil.getInstance()
+        discard CanvasTrimUtil.instance
 
-def _CanvasTrimUtil_instance() -> object:
-    return CanvasTrimUtil()
-
-lazy_static(CanvasTrimUtil, "instance", _CanvasTrimUtil_instance)
 

@@ -52,6 +52,12 @@ proc newNormalRaceTrackGeographicMapCellTypeFactory*(): NormalRaceTrackGeographi
     result = NormalRaceTrackGeographicMapCellTypeFactory()
     initNormalRaceTrackGeographicMapCellTypeFactory(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckNormalRaceTrackGeographicMapCellTypeFactory() {.used.} =
+        discard NormalRaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard NormalRaceTrackGeographicMapCellTypeFactory.instanceC
+
+
 when declared(newNormalRaceTrackGeographicMapCellTypeFactoryHook0):
     newNormalRaceTrackGeographicMapCellTypeFactoryHook0 = proc (): RaceTrackGeographicMapCellTypeFactory = newNormalRaceTrackGeographicMapCellTypeFactory()
 

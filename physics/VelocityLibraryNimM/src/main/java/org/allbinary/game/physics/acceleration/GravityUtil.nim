@@ -29,6 +29,7 @@ proc newGravityUtil*(): GravityUtil
 proc getInstance*(t: typedesc[GravityUtil]): GravityUtil {.discardable.}
 method process*(this: GravityUtil, velocityProperties: BasicVelocityProperties, customGravity: int32) {.base.}
 
+
 var GravityUtil_instanceValue: GravityUtil
 var GravityUtil_instanceSet = false
 proc instance*(t: typedesc[GravityUtil]): GravityUtil =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[GravityUtil]): GravityUtil =
         GravityUtil_instanceSet = true
         GravityUtil_instanceValue = newGravityUtil()
     GravityUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGravityUtil(this: GravityUtil) =
@@ -55,4 +57,10 @@ proc getInstance*(t: typedesc[GravityUtil]): GravityUtil {.discardable.} =
 
 method process*(this: GravityUtil, velocityProperties: BasicVelocityProperties, customGravity: int32) {.base.} =
         velocityProperties.getVelocityYBasicDecimalP().addint(customGravity)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGravityUtil() {.used.} =
+        discard GravityUtil.getInstance()
+        discard GravityUtil.instance
+
 

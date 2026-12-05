@@ -33,6 +33,7 @@ type
 
 proc newBufferedIOUtil*(): BufferedIOUtil
 proc copy*(t: typedesc[BufferedIOUtil], backupFile: AbFile, backupFileBak: AbFile)
+
 import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
 export AbFileNativeUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -55,4 +56,9 @@ proc copy*(t: typedesc[BufferedIOUtil], backupFile: AbFile, backupFileBak: AbFil
             tmpOut.write(line, 0, jLength(line))
             tmpOut.newLine()
         tmpOut.flush()
+
+when defined(jStaticCheck):
+    proc jStaticCheckBufferedIOUtil() {.used.} =
+        BufferedIOUtil.copy(default(AbFile), default(AbFile))
+
 

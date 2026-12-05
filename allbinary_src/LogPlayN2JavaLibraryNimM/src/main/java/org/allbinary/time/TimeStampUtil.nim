@@ -1,49 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.time
 
-from __future__ import annotations
-
-import datetime
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Date as DateModule
+export DateModule
 
 #ActualPlatform
-class TimeStampUtil:
-    instance: TimeStampUtil = None
-    
+type
+    TimeStampUtil* = ref object of JObject
 
-    @staticmethod
-    def getInstance() -> TimeStampUtil:
+proc newTimeStampUtil*(): TimeStampUtil
+proc initTimeStampUtil*(this: TimeStampUtil)
+proc getInstance*(t: typedesc[TimeStampUtil]): TimeStampUtil {.discardable.}
+method getAsString*(this: TimeStampUtil): string {.base, discardable.}
+
+import com/google/gwt/i18n/client/DateTimeFormat as DateTimeFormatModule
+export DateTimeFormatModule
+
+var TimeStampUtil_instanceValue: TimeStampUtil
+var TimeStampUtil_instanceSet = false
+proc instance*(t: typedesc[TimeStampUtil]): TimeStampUtil =
+    if not TimeStampUtil_instanceSet:
+        TimeStampUtil_instanceSet = true
+        TimeStampUtil_instanceValue = newTimeStampUtil()
+    TimeStampUtil_instanceValue
+
+
+proc getInstance*(t: typedesc[TimeStampUtil]): TimeStampUtil {.discardable.} =
         return TimeStampUtil.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initTimeStampUtil*(this: TimeStampUtil) =
+        discard
+        discard
 
-    def getAsString(self) -> str:
-        from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
-        simpleDataFormat: DateTimeFormat = DateTimeFormat.getFormat("yyyy-MM-dd HH:mm:ss.SSS")
-        date: datetime.datetime = datetime.datetime()
+proc newTimeStampUtil*(): TimeStampUtil =
+    result = TimeStampUtil()
+    initTimeStampUtil(result)
+
+method getAsString*(this: TimeStampUtil): string {.base, discardable.} =
+        let simpleDataFormat: DateTimeFormat = DateTimeFormat.getFormat("yyyy-MM-dd HH:mm:ss.SSS")
+        let date: Date = newDate()
         return simpleDataFormat.format(date)
-# from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
-# from java.util.Date import Date
 
+when defined(jStaticCheck):
+    proc jStaticCheckTimeStampUtil() {.used.} =
+        discard TimeStampUtil.getInstance()
+        discard TimeStampUtil.instance
 
-def _TimeStampUtil_instance() -> object:
-    return TimeStampUtil()
-
-lazy_static(TimeStampUtil, "instance", _TimeStampUtil_instance)
 

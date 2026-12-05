@@ -1,24 +1,36 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.crypt
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    Encoder* = ref object of JObject
+
+proc newEncoder*(): Encoder
+proc initEncoder*(this: Encoder)
+proc encode*(t: typedesc[Encoder], value: JArray[int8]): string {.discardable.}
+proc decode*(t: typedesc[Encoder], value: string): JArray[int8] {.discardable.}
 
 
 
-class Encoder:
-    
+proc initEncoder*(this: Encoder) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newEncoder*(): Encoder =
+    result = Encoder()
+    initEncoder(result)
 
-    @staticmethod
-    def encode(value: list[int]) -> str:
-        return None
-    
+proc encode*(t: typedesc[Encoder], value: JArray[int8]): string {.discardable.} =
+        return ""
 
-    @staticmethod
-    def decode(value: str) -> list[int]:
-        return None
+proc decode*(t: typedesc[Encoder], value: string): JArray[int8] {.discardable.} =
+        return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckEncoder() {.used.} =
+        discard Encoder.encode(default(JArray[int8]))
+        discard Encoder.decode(default(string))
 
 

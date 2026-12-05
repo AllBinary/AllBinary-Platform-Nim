@@ -47,6 +47,7 @@ method adjustStart*(this: PathUtil, path: string): string {.base, discardable.}
 method adjustEnd*(this: PathUtil, path: string): string {.base, discardable.}
 method adjust*(this: PathUtil, path: string): string {.base, discardable.}
 method removeNameFromPath*(this: PathUtil, path: string): AbPath {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
@@ -59,6 +60,7 @@ proc instance*(t: typedesc[PathUtil]): PathUtil =
         PathUtil_instanceSet = true
         PathUtil_instanceValue = newPathUtil()
     PathUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPathUtil(this: PathUtil) =
@@ -149,4 +151,10 @@ method removeNameFromPath*(this: PathUtil, path: string): AbPath {.base, discard
         else:
             let pathWithoutName: string = jSubstring(path, 0, endIndex)
             return newAbPath(pathWithoutName, StringUtil.getInstance().EMPTY_STRING)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPathUtil() {.used.} =
+        discard PathUtil.getInstance()
+        discard PathUtil.instance
+
 

@@ -1,27 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.group
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    GroupData* = ref object of JObject
+
+proc newGroupData*(): GroupData
+proc initGroupData*(this: GroupData)
+
+var GroupData_NAMEValue: string
+var GroupData_NAMESet = false
+proc NAME*(t: typedesc[GroupData]): string =
+    if not GroupData_NAMESet:
+        GroupData_NAMESet = true
+        GroupData_NAMEValue = "GROUP_NAME"
+    GroupData_NAMEValue
 
 
 
-class GroupData:
-    NAME: str = "GROUP_NAME"
-    
+proc initGroupData*(this: GroupData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newGroupData*(): GroupData =
+    result = GroupData()
+    initGroupData(result)
 

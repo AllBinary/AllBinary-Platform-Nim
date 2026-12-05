@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.advertisements
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StoreFrontAdvertisementsStatisticsData* = ref object of JObject
+        NAME*: string
+
+proc newStoreFrontAdvertisementsStatisticsData*(): StoreFrontAdvertisementsStatisticsData
+proc initStoreFrontAdvertisementsStatisticsData*(this: StoreFrontAdvertisementsStatisticsData)
+proc getInstance*(t: typedesc[StoreFrontAdvertisementsStatisticsData]): StoreFrontAdvertisementsStatisticsData {.discardable.}
 
 
-class StoreFrontAdvertisementsStatisticsData:
-    instance: StoreFrontAdvertisementsStatisticsData = None
+var StoreFrontAdvertisementsStatisticsData_instanceValue: StoreFrontAdvertisementsStatisticsData
+var StoreFrontAdvertisementsStatisticsData_instanceSet = false
+proc instance*(t: typedesc[StoreFrontAdvertisementsStatisticsData]): StoreFrontAdvertisementsStatisticsData =
+    if not StoreFrontAdvertisementsStatisticsData_instanceSet:
+        StoreFrontAdvertisementsStatisticsData_instanceSet = true
+        StoreFrontAdvertisementsStatisticsData_instanceValue = newStoreFrontAdvertisementsStatisticsData()
+    StoreFrontAdvertisementsStatisticsData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "STOREFRONT_ADVERTISEMENTS_STATISTICS_NAME"
-    
 
-    @staticmethod
-    def getInstance() -> StoreFrontAdvertisementsStatisticsData:
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontAdvertisementsStatisticsData(this: StoreFrontAdvertisementsStatisticsData) =
+    this.NAME = "STOREFRONT_ADVERTISEMENTS_STATISTICS_NAME"
+    discard
+
+proc getInstance*(t: typedesc[StoreFrontAdvertisementsStatisticsData]): StoreFrontAdvertisementsStatisticsData {.discardable.} =
         return StoreFrontAdvertisementsStatisticsData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initStoreFrontAdvertisementsStatisticsData*(this: StoreFrontAdvertisementsStatisticsData) =
+        this.initFieldsStoreFrontAdvertisementsStatisticsData()
+        discard
 
+proc newStoreFrontAdvertisementsStatisticsData*(): StoreFrontAdvertisementsStatisticsData =
+    result = StoreFrontAdvertisementsStatisticsData()
+    initStoreFrontAdvertisementsStatisticsData(result)
 
-def _StoreFrontAdvertisementsStatisticsData_instance() -> object:
-    return StoreFrontAdvertisementsStatisticsData()
+when defined(jStaticCheck):
+    proc jStaticCheckStoreFrontAdvertisementsStatisticsData() {.used.} =
+        discard StoreFrontAdvertisementsStatisticsData.getInstance()
+        discard StoreFrontAdvertisementsStatisticsData.instance
 
-lazy_static(StoreFrontAdvertisementsStatisticsData, "instance", _StoreFrontAdvertisementsStatisticsData_instance)
 

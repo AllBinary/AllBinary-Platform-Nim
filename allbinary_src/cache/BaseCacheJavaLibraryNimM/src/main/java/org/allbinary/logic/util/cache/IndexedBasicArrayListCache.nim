@@ -45,6 +45,7 @@ method addArray*(this: IndexedBasicArrayListCache, cacheableInterfaces: JArray[C
 method clear*(this: IndexedBasicArrayListCache)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsIndexedBasicArrayListCache(this: IndexedBasicArrayListCache) =
     this.commonStrings = CommonStrings.getInstance()
@@ -93,6 +94,11 @@ method addArray*(this: IndexedBasicArrayListCache, cacheableInterfaces: JArray[C
 
 method clear*(this: IndexedBasicArrayListCache) =
         this.index = 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckIndexedBasicArrayListCache() {.used.} =
+        discard IndexedBasicArrayListCache.createCache(default(int32))
+
 
 when declared(newIndexedBasicArrayListCacheHook0):
     newIndexedBasicArrayListCacheHook0 = proc (): BaseBasicArrayListCache = newIndexedBasicArrayListCache()

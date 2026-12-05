@@ -33,6 +33,7 @@ proc newBooleanFactory*(): BooleanFactory
 proc getInstance*(t: typedesc[BooleanFactory]): BooleanFactory {.discardable.}
 method toStringb*(this: BooleanFactory, bool: bool): string {.base, discardable.}
 
+
 var BooleanFactory_instanceValue: BooleanFactory
 var BooleanFactory_instanceSet = false
 proc instance*(t: typedesc[BooleanFactory]): BooleanFactory =
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[BooleanFactory]): BooleanFactory =
         BooleanFactory_instanceSet = true
         BooleanFactory_instanceValue = newBooleanFactory()
     BooleanFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBooleanFactory(this: BooleanFactory) =
@@ -66,4 +68,10 @@ method toStringb*(this: BooleanFactory, bool: bool): string {.base, discardable.
             return this.TRUE_STRING
         else:
             return this.FALSE_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckBooleanFactory() {.used.} =
+        discard BooleanFactory.getInstance()
+        discard BooleanFactory.instance
+
 

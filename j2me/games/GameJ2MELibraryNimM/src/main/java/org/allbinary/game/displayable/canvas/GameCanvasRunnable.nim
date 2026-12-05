@@ -39,6 +39,7 @@ proc newGameCanvasRunnable*(allBinaryGameCanvas: AllBinaryGameCanvas): GameCanva
 proc initGameCanvasRunnable*(this: GameCanvasRunnable, allBinaryGameCanvas: AllBinaryGameCanvas)
 method run*(this: GameCanvasRunnable)
 method processLoopSleep*(this: GameCanvasRunnable)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule

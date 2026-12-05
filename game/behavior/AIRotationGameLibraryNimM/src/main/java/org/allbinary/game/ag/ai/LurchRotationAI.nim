@@ -34,6 +34,7 @@ proc newLurchRotationAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInp
 proc initLurchRotationAI*(this: LurchRotationAI, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method reverse*(this: LurchRotationAI)
 method update*(this: LurchRotationAI) {.base.}
+
 import org/allbinary/animation/RotationAnimationInterface as RotationAnimationInterfaceModule
 export RotationAnimationInterfaceModule
 import org/allbinary/animation/RotationAnimationInterfaceCompositeInterface as RotationAnimationInterfaceCompositeInterfaceModule
@@ -68,6 +69,7 @@ method update*(this: LurchRotationAI) {.base.} =
             let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
             let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = RotationAnimationInterfaceCompositeInterface(JObject(this.getOwnerLayerInterface()))
             rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue())
+            discard
         elif this.currentRelativeAngle == 180:
             let rotationAnimationInterface: RotationAnimationInterface = RotationAnimationInterface(JObject(this.rotationAnimationInterface))
             let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()

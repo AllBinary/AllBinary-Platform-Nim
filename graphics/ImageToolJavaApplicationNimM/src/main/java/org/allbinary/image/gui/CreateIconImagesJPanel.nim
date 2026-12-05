@@ -1,157 +1,137 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.gui
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Short as ShortModule
+export ShortModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/awt/image/Raster as RasterModule
+export RasterModule
+import java/io/File as FileModule
+export FileModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageProcessorInput as ImageProcessorInputModule
+export ImageProcessorInputModule
+import org/allbinary/media/image/ImageProcessorInputCompositeInterface as ImageProcessorInputCompositeInterfaceModule
+export ImageProcessorInputCompositeInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/image/gui/CreateIconImagesJPanel_Anon_process_1 as CreateIconImagesJPanel_Anon_process_1Module
+export CreateIconImagesJPanel_Anon_process_1Module
+import org/allbinary/image/gui/CreateIconImagesJPanel_Anon_initComponents_1 as CreateIconImagesJPanel_Anon_initComponents_1Module
+export CreateIconImagesJPanel_Anon_initComponents_1Module
 
-import threading
-from org.allbinary.media.image.ImageProcessorInputCompositeInterface import ImageProcessorInputCompositeInterface
-from org.allbinary.image.gui.JPanel import JPanel
+type
+    CreateIconImagesJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        imageProcessorInput*: ImageProcessorInput
+        aboveJButton*: JButton
+
+converter jAsImageProcessorInputCompositeInterface*(value: CreateIconImagesJPanel): ImageProcessorInputCompositeInterface = cast[ImageProcessorInputCompositeInterface](value)
+proc newCreateIconImagesJPanel*(imageProcessorInput: ImageProcessorInput): CreateIconImagesJPanel
+proc initCreateIconImagesJPanel*(this: CreateIconImagesJPanel, imageProcessorInput: ImageProcessorInput)
+method process*(this: CreateIconImagesJPanel)
+method getImageProcessorInput*(this: CreateIconImagesJPanel): ImageProcessorInput {.discardable.}
+method setImageProcessorInput*(this: CreateIconImagesJPanel, imageProcessorInput: ImageProcessorInput)
+method initComponents*(this: CreateIconImagesJPanel)
+method aboveJButtonActionPerformed*(this: CreateIconImagesJPanel, evt: ActionEvent)
+
+import org/allbinary/graphics/displayable/CanvasStrings as CanvasStringsModule
+export CanvasStringsModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/media/image/ImagePersistanceUtil as ImagePersistanceUtilModule
+export ImagePersistanceUtilModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class CreateIconImagesJPanel(JPanel, ImageProcessorInputCompositeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageProcessorInput: ImageProcessorInput = None
-        self.aboveJButton: JButton = None
+# Java field initializers run after the base initializer
+proc initFieldsCreateIconImagesJPanel(this: CreateIconImagesJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    
+    discard
 
-    def __init__(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        self.imageProcessorInput = imageProcessorInput
-        numberStringArray: list[str] = [None] * (101)
-        numberStringArray[0] = str(-1)
-        for index in range(1, 100):
-            numberStringArray[index] = str(index)
-        araster: Raster = self.imageProcessorInput.getBufferedImageArray()[0].getAlphaRaster()
-        if araster is None:
-            print("there is no Alpha channel!!!!!!!!!")
+proc initCreateIconImagesJPanel*(this: CreateIconImagesJPanel, imageProcessorInput: ImageProcessorInput) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsCreateIconImagesJPanel()
+        this.initComponents()
+        this.imageProcessorInput = imageProcessorInput
+        var numberStringArray: JArray[string] = newJArray[system.string](101, "")
+        numberStringArray[0] = jstr(-1)
+        block:
+            var index: int32 = 1
+            while index < 100:
+                defer: index = index +% 1
+                numberStringArray[index] = jstr(index)
+        let araster: Raster = this.imageProcessorInput.getBufferedImageArray()[0].getAlphaRaster()
+        if (jIsNil(araster)):
+            echo jstr("there is no Alpha channel!!!!!!!!!")
+            discard
         else:
-            print("Alpha channel found !")
-    
+            echo jstr("Alpha channel found !")
 
-    def process(self) -> None:
-        from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.image.ImagePersistanceUtil import ImagePersistanceUtil
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        from org.allbinary.media.image.ImageUtil import ImageUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        (threading.Thread()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-#                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
-#                 from org.allbinary.logic.io.file.AbFile import AbFile
-#                 from org.allbinary.logic.string.StringMaker import StringMaker
-#                 from org.allbinary.media.image.ImagePersistanceUtil import ImagePersistanceUtil
-#                 from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-#                 from org.allbinary.media.image.ImageUtil import ImageUtil
-#                 from org.allbinary.util.BasicArrayList import BasicArrayList
-#                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
-#                 logUtil: LogUtil = LogUtil.getInstance()
-#                 try:
-#                     imageUtil: ImageUtil = ImageUtil.getInstance()
-#                     stringMaker: StringMaker = StringMaker()
-#                     imageProcessorInput: ImageProcessorInput = self.getImageProcessorInput()
-#                     files: list[File] = imageProcessorInput.getFiles()
-#                     iconWidthList: BasicArrayList = BasicArrayListD()
-#                     iconHeightList: BasicArrayList = BasicArrayListD()
-#                     iconWidthList.add(864)
-#                     iconHeightList.add(864)
-#                     ANDROID: str = "android-icon-"
-#                     IOS: str = "ios-icon-"
-#                     size: int = iconWidthList.size()
-#                     width: int = 0
-#                     height: int = 0
-#                     for index2 in range(0, size):
-#                         width = int((iconWidthList.get(index2)))
-#                         height = int((iconHeightList.get(index2)))
-#                         generatedBufferedImageArray: list[BufferedImage] = imageUtil.createBufferedImage3(imageProcessorInput.getBufferedImageArray(), width, height, True)
-#                         imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
-#                         for index in range(0, len(generatedBufferedImageArray)):
-#                             filePath: str = files[index].getAbsolutePath()
-#                             endIndex: int = filePath.rfind('\\')
-#                             path: str = filePath[0:endIndex + 1]
-#                             stringMaker.delete(0, stringMaker.length())
-#                             stringMaker.append(path).append(ANDROID).appendint(width).append(CanvasStrings.getInstance()._PNG)
-#                             newFilePath: str = str(stringMaker)
-#                             imagePersistanceUtil.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index])
-#                             stringMaker.delete(0, stringMaker.length())
-#                             stringMaker.append(path).append(IOS).appendint(width).append(CanvasStrings.getInstance()._PNG)
-#                             newFilePath = str(stringMaker)
-#                             imagePersistanceUtil.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index])
-#                     self.getParent().repaint()
-#                 except Exception as e:
-#                     logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-).start()
-    
+proc newCreateIconImagesJPanel*(imageProcessorInput: ImageProcessorInput): CreateIconImagesJPanel =
+    result = CreateIconImagesJPanel()
+    initCreateIconImagesJPanel(result, imageProcessorInput)
 
-    def getImageProcessorInput(self) -> ImageProcessorInput:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        return self.imageProcessorInput
-    
+method process*(this: CreateIconImagesJPanel) =
+        newCreateIconImagesJPanel_Anon_process_1(this).start()
 
-    def setImageProcessorInput(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        self.imageProcessorInput = imageProcessorInput
-    
+method getImageProcessorInput*(this: CreateIconImagesJPanel): ImageProcessorInput {.discardable.} =
+        return this.imageProcessorInput
 
-    def initComponents(self) -> None:
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        self.aboveJButton = JButton()
-        self.aboveJButton.setText("Process")
-        self.aboveJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.aboveJButtonActionPerformed(evt)
-))
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.aboveJButton).addGap(0, 335, Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.aboveJButton).addContainerGap(286, Short.MAX_VALUE)))
-    
+method setImageProcessorInput*(this: CreateIconImagesJPanel, imageProcessorInput: ImageProcessorInput) =
+        this.imageProcessorInput = imageProcessorInput
 
-    def aboveJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.process()
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.awt.image.Raster import Raster
-# from java.io.File import File
-# from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.image.ImagePersistanceUtil import ImagePersistanceUtil
-# from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-# from org.allbinary.media.image.ImageUtil import ImageUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method initComponents*(this: CreateIconImagesJPanel) =
+        this.aboveJButton = newJButton()
+        this.aboveJButton.setText("Process")
+        this.aboveJButton.addActionListener(newCreateIconImagesJPanel_Anon_initComponents_1(this))
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.aboveJButton).addGap(0, 335, Short.MAX_VALUE)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.aboveJButton).addContainerGap(286, Short.MAX_VALUE)))
 
+method aboveJButtonActionPerformed*(this: CreateIconImagesJPanel, evt: ActionEvent) =
+        this.process()
+
+when declared(newCreateIconImagesJPanelHook1):
+    newCreateIconImagesJPanelHook1 = proc (imageProcessorInput: ImageProcessorInput): JPanel = newCreateIconImagesJPanel(imageProcessorInput)
 

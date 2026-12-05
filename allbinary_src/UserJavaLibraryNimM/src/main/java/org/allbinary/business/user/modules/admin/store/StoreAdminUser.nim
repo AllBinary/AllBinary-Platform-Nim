@@ -1,51 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin.store
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
 
-from org.allbinary.business.user.modules.User import User
+type
+    StoreAdminUser* = ref object of User
+
+proc newStoreAdminUser*(): StoreAdminUser
+proc newStoreAdminUser*(userHashMap: HashMap): StoreAdminUser
+proc initStoreAdminUser*(this: StoreAdminUser)
+proc initStoreAdminUser*(this: StoreAdminUser, userHashMap: HashMap)
+method validateSession*(this: StoreAdminUser, weblisketSession: WeblisketSessionInterface)
+method updateSession*(this: StoreAdminUser, weblisketSession: WeblisketSessionInterface)
 
 
-class StoreAdminUser(User):
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initStoreAdminUser*(this: StoreAdminUser) =
+        initUser(this)
 
-    def _constructor0(self) -> None:
-        super().__init__()
-    
+proc newStoreAdminUser*(): StoreAdminUser =
+    result = StoreAdminUser()
+    initStoreAdminUser(result)
 
-    def _constructor1(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(userHashMap)
-    
+proc initStoreAdminUser*(this: StoreAdminUser, userHashMap: HashMap) =
+        initUser(this, userHashMap)
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        super().validateSession(weblisketSession)
-        self.updateSession(weblisketSession)
-    
+proc newStoreAdminUser*(userHashMap: HashMap): StoreAdminUser =
+    result = StoreAdminUser()
+    initStoreAdminUser(result, userHashMap)
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        weblisketSession.setStoreName(self.getPermissions())
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method validateSession*(this: StoreAdminUser, weblisketSession: WeblisketSessionInterface) =
+        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        this.updateSession(weblisketSession)
 
+method updateSession*(this: StoreAdminUser, weblisketSession: WeblisketSessionInterface) =
+        weblisketSession.setStoreName(this.getPermissions())
+
+when declared(newStoreAdminUserHook0):
+    newStoreAdminUserHook0 = proc (): User = newStoreAdminUser()
+
+when declared(newStoreAdminUserHook1):
+    newStoreAdminUserHook1 = proc (userHashMap: HashMap): User = newStoreAdminUser(userHashMap)
 

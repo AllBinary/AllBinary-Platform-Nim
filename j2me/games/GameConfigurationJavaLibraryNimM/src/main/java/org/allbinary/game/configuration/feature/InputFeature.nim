@@ -27,6 +27,7 @@ proc newInputFeature*(name: string): InputFeature
 proc initInputFeature*(this: InputFeature, name: string)
 
 
+
 proc initInputFeature*(this: InputFeature, name: string) =
         initFeature(this, name)
 

@@ -514,6 +514,11 @@ method addBuildingChase*(this: UnitWaypointBehavior2, allbinaryLayer: AllBinaryL
 method buildingChase*(this: UnitWaypointBehavior2, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
         return this.associatedAdvancedRTSGameLayer.buildingChase(allbinaryLayer, cellPosition)
 
+when defined(jStaticCheck):
+    proc jStaticCheckUnitWaypointBehavior2() {.used.} =
+        discard UnitWaypointBehavior2.runningWaypointPathList
+
+
 when declared(newUnitWaypointBehavior2Hook2):
     newUnitWaypointBehavior2Hook2 = proc (ownerAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: AdvancedRTSGameLayer): UnitWaypointBehavior = newUnitWaypointBehavior2(ownerAdvancedRTSGameLayer, fakeWaypoint)
 

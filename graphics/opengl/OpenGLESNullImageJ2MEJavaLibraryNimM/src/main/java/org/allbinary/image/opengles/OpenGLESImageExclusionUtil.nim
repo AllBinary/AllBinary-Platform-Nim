@@ -29,6 +29,7 @@ type
 proc newOpenGLESImageExclusionUtil*(): OpenGLESImageExclusionUtil
 proc getInstance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionUtil {.discardable.}
 method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: Image): bool {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionU
         OpenGLESImageExclusionUtil_instanceSet = true
         OpenGLESImageExclusionUtil_instanceValue = newOpenGLESImageExclusionUtil()
     OpenGLESImageExclusionUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESImageExclusionUtil(this: OpenGLESImageExclusionUtil) =
@@ -57,4 +59,10 @@ proc getInstance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusi
 
 method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: Image): bool {.base, discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESImageExclusionUtil() {.used.} =
+        discard OpenGLESImageExclusionUtil.getInstance()
+        discard OpenGLESImageExclusionUtil.instance
+
 

@@ -38,6 +38,8 @@ proc AI_ID*(t: typedesc[ArtificialIntelligence]): int32 =
         ArtificialIntelligence_AI_IDSet = true
         ArtificialIntelligence_AI_IDValue = 2
     ArtificialIntelligence_AI_IDValue
+
+
 var ArtificialIntelligence_instanceValue: ArtificialIntelligence
 var ArtificialIntelligence_instanceSet = false
 proc instance*(t: typedesc[ArtificialIntelligence]): ArtificialIntelligence =
@@ -45,6 +47,7 @@ proc instance*(t: typedesc[ArtificialIntelligence]): ArtificialIntelligence =
         ArtificialIntelligence_instanceSet = true
         ArtificialIntelligence_instanceValue = newArtificialIntelligence()
     ArtificialIntelligence_instanceValue
+
 
 proc getInstance*(t: typedesc[ArtificialIntelligence]): ArtificialIntelligence {.discardable.} =
         return ArtificialIntelligence.instance
@@ -62,4 +65,10 @@ method processAI*(this: ArtificialIntelligence, layerManager: AllBinaryLayerMana
 
 method getId*(this: ArtificialIntelligence): int32 {.discardable.} =
         return 1
+
+when defined(jStaticCheck):
+    proc jStaticCheckArtificialIntelligence() {.used.} =
+        discard ArtificialIntelligence.getInstance()
+        discard ArtificialIntelligence.instance
+
 

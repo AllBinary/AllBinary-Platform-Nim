@@ -25,6 +25,9 @@ export GameAdStateBaseModule
 type
     GameAdStateFactoryInterface* = ref object of JObject
 
+proc newGameAdStateFactoryInterface*(): GameAdStateFactoryInterface = GameAdStateFactoryInterface()
+
+
 
 method getInstanceForApp*(this: GameAdStateFactoryInterface, softwareInformation: SoftwareInformation): GameAdStateBase {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstanceForApp")

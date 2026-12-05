@@ -28,13 +28,15 @@ type
 proc newNullCloseable*(): NullCloseable
 method close*(this: NullCloseable)
 
-var NullCloseable_NULL_CLOSEABLEValue: NullCloseable
-var NullCloseable_NULL_CLOSEABLESet = false
+
+var NullCloseable_NULL_CLOSEABLEStaticValue: NullCloseable
+var NullCloseable_NULL_CLOSEABLEStaticSet = false
 proc NULL_CLOSEABLEStatic*(t: typedesc[NullCloseable]): NullCloseable =
-    if not NullCloseable_NULL_CLOSEABLESet:
-        NullCloseable_NULL_CLOSEABLESet = true
-        NullCloseable_NULL_CLOSEABLEValue = newNullCloseable()
-    NullCloseable_NULL_CLOSEABLEValue
+    if not NullCloseable_NULL_CLOSEABLEStaticSet:
+        NullCloseable_NULL_CLOSEABLEStaticSet = true
+        NullCloseable_NULL_CLOSEABLEStaticValue = newNullCloseable()
+    NullCloseable_NULL_CLOSEABLEStaticValue
+
 
 proc initNullCloseable*(this: NullCloseable) =
     discard
@@ -45,4 +47,9 @@ proc newNullCloseable*(): NullCloseable =
 
 method close*(this: NullCloseable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullCloseable() {.used.} =
+        discard NullCloseable.NULL_CLOSEABLEStatic
+
 

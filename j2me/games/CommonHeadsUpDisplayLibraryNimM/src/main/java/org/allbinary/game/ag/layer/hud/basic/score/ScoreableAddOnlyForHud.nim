@@ -33,6 +33,7 @@ method addPoints*(this: ScoreableAddOnlyForHud, points: int32)
 method getScoreHudWidget*(this: ScoreableAddOnlyForHud): ScoreHudWidget {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsScoreableAddOnlyForHud(this: ScoreableAddOnlyForHud) =
     

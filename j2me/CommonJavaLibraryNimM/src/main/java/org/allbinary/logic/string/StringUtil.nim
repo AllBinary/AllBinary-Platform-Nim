@@ -35,6 +35,7 @@ method getArrayInstance*(this: StringUtil): JArray[string] {.base, discardable.}
 method count*(this: StringUtil, string: string, aChar: uint16): int32 {.base, discardable.}
 method toString*(this: StringUtil, anyType: JObject): string {.base, discardable.}
 
+
 var StringUtil_instanceValue: StringUtil
 var StringUtil_instanceSet = false
 proc instance*(t: typedesc[StringUtil]): StringUtil =
@@ -43,14 +44,15 @@ proc instance*(t: typedesc[StringUtil]): StringUtil =
         StringUtil_instanceValue = newStringUtil()
     StringUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsStringUtil(this: StringUtil) =
     this.INIT_STRING = jNewString("")
     this.NULL_STRING = "null"
     this.EMPTY_STRING = ""
     this.ONE_EMPTY_STRING_ARRAY = newJArrayFrom[string]([this.EMPTY_STRING])
-    this.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS = newJArrayOf[JArray[string]](0, proc (): JArray[string] = newJArray[string](0, default(string)))
-    this.stringArray = newJArray[string](0, default(string))
+    this.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS = newJArrayOf[JArray[string]](0, proc (): JArray[string] = newJArray[system.string](0, ""))
+    this.stringArray = newJArray[system.string](0, "")
     discard
 
 proc getInstance*(t: typedesc[StringUtil]): StringUtil {.discardable.} =
@@ -86,4 +88,10 @@ method toString*(this: StringUtil, anyType: JObject): string {.base, discardable
             return anyType.toString()
         else:
             return this.NULL_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckStringUtil() {.used.} =
+        discard StringUtil.getInstance()
+        discard StringUtil.instance
+
 

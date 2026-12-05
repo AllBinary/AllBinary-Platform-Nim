@@ -31,6 +31,7 @@ proc newArtificialIntelligenceLayerProcessor*(): ArtificialIntelligenceLayerProc
 proc initArtificialIntelligenceLayerProcessor*(this: ArtificialIntelligenceLayerProcessor)
 method processAt*(this: ArtificialIntelligenceLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32)
 method isProcessorLayer*(this: ArtificialIntelligenceLayerProcessor, layerInterface: AllBinaryLayer): bool {.discardable.}
+
 import org/allbinary/ai/ArtificialIntelligenceLayerManager as ArtificialIntelligenceLayerManagerModule
 export ArtificialIntelligenceLayerManagerModule
 import org/allbinary/ai/ArtificialIntelligenceCompositeInterface as ArtificialIntelligenceCompositeInterfaceModule

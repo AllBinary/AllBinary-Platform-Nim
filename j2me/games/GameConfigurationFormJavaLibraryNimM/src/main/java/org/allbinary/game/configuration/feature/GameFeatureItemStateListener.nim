@@ -39,6 +39,7 @@ proc newGameFeatureItemStateListener*(gameOptionsForm: GameOptionsForm): GameFea
 proc initGameFeatureItemStateListener*(this: GameFeatureItemStateListener, gameOptionsForm: GameOptionsForm)
 proc add*(t: typedesc[GameFeatureItemStateListener], gameFeature: GameFeature)
 method itemStateChanged*(this: GameFeatureItemStateListener, item: Item)
+
 import javax/microedition/lcdui/ChoiceGroup as ChoiceGroupModule
 export ChoiceGroupModule
 import org/allbinary/game/configuration/GameConfigurationGauge as GameConfigurationGaugeModule
@@ -68,6 +69,7 @@ proc toggleList*(t: typedesc[GameFeatureItemStateListener]): BasicArrayList =
 proc `toggleList=`*(t: typedesc[GameFeatureItemStateListener], value: BasicArrayList) =
     GameFeatureItemStateListener_toggleListSet = true
     GameFeatureItemStateListener_toggleListValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameFeatureItemStateListener(this: GameFeatureItemStateListener) =
@@ -102,14 +104,22 @@ method itemStateChanged*(this: GameFeatureItemStateListener, item: Item) =
             this.logUtil.putF(newStringMaker().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel).toString(), this, "itemStateChanged")
             if (item of GameConfigurationGauge):
                 GameConfigurationUtil.getInstance().change(this.gameOptionsForm, GameConfigurationGauge(JObject(item)))
+                discard
             elif (item of ChoiceGroup):
                 var gameFeatureUtil: GameFeatureUtil = GameFeatureUtil.getInstance()
                 if gameFeatureUtil.isExclusive(itemLabel):
                     gameFeatureUtil.updateExclusiveForChoiceGroup(ChoiceGroup(JObject(item)))
+                    discard
                 else:
                     gameFeatureUtil.updateMultiple(ChoiceGroup(JObject(item)))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, "itemStateChanged", e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameFeatureItemStateListener() {.used.} =
+        GameFeatureItemStateListener.add(default(GameFeature))
+        discard GameFeatureItemStateListener.toggleList
+
 

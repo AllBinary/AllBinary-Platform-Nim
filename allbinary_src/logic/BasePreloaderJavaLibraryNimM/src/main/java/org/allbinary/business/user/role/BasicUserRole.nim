@@ -32,12 +32,13 @@ proc newBasicUserRole*(aRole: string, a_int_RoleId: int32, aSessionTimeout: int6
 proc newBasicUserRole*(aRole: string, aDisplayValue: string, a_int_RoleId: int32, aSessionTimeout: int64, aSessionInactivityTimeout: int64): BasicUserRole
 proc initBasicUserRole*(this: BasicUserRole, aRole: string, a_int_RoleId: int32, aSessionTimeout: int64, aSessionInactivityTimeout: int64)
 proc initBasicUserRole*(this: BasicUserRole, aRole: string, aDisplayValue: string, a_int_RoleId: int32, aSessionTimeout: int64, aSessionInactivityTimeout: int64)
-method getRoleId*(this: BasicUserRole): int32 {.base, discardable.}
-method getRole*(this: BasicUserRole): string {.base, discardable.}
-method getSessionTimeout*(this: BasicUserRole): int64 {.base, discardable.}
-method getSessionInactivityTimeout*(this: BasicUserRole): int64 {.base, discardable.}
+method getRoleId*(this: BasicUserRole): int32 {.discardable.}
+method getRole*(this: BasicUserRole): string {.discardable.}
+method getSessionTimeout*(this: BasicUserRole): int64 {.discardable.}
+method getSessionInactivityTimeout*(this: BasicUserRole): int64 {.discardable.}
 method equals*(this: BasicUserRole, basicUserRole: BasicUserRole): bool {.discardable.}
 method toString*(this: BasicUserRole): string {.discardable.}
+
 import org/allbinary/business/user/role/BasicUserRoles as BasicUserRolesModule
 export BasicUserRolesModule
 
@@ -71,16 +72,16 @@ proc newBasicUserRole*(aRole: string, aDisplayValue: string, a_int_RoleId: int32
     result = BasicUserRole()
     initBasicUserRole(result, aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
 
-method getRoleId*(this: BasicUserRole): int32 {.base, discardable.} =
+method getRoleId*(this: BasicUserRole): int32 {.discardable.} =
         return this.m_int_RoleId
 
-method getRole*(this: BasicUserRole): string {.base, discardable.} =
+method getRole*(this: BasicUserRole): string {.discardable.} =
         return this.role
 
-method getSessionTimeout*(this: BasicUserRole): int64 {.base, discardable.} =
+method getSessionTimeout*(this: BasicUserRole): int64 {.discardable.} =
         return this.sessionTimeout
 
-method getSessionInactivityTimeout*(this: BasicUserRole): int64 {.base, discardable.} =
+method getSessionInactivityTimeout*(this: BasicUserRole): int64 {.discardable.} =
         return this.sessionInactivityTimeout
 
 method equals*(this: BasicUserRole, basicUserRole: BasicUserRole): bool {.discardable.} =

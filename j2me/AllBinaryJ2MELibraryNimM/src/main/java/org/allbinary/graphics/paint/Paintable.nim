@@ -33,6 +33,7 @@ method paint*(this: Paintable, graphics: Graphics)
 method paintThreed*(this: Paintable, graphics: Graphics)
 
 
+
 proc initPaintable*(this: Paintable) =
     discard
 

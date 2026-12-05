@@ -27,6 +27,7 @@ method start*(this: AdvertisementProcessorInterface) {.base.}
 method stop*(this: AdvertisementProcessorInterface) {.base.}
 
 
+
 proc initAdvertisementProcessorInterface*(this: AdvertisementProcessorInterface) =
     discard
 

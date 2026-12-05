@@ -21,6 +21,9 @@ import allbinary_java
 type
     SequenceInterface* = ref object of JObject
 
+proc newSequenceInterface*(): SequenceInterface = SequenceInterface()
+
+
 
 method setSequence*(this: SequenceInterface, sequence: JArray[int32]) {.base.} =
         raise newJException("AbstractMethodError", "setSequence")

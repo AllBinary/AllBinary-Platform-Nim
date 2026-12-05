@@ -1,84 +1,95 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    FileTableMapping* = ref object of TableMappingInterface
+        file*: AbFile
+
+proc newFileTableMapping*(file: AbFile): FileTableMapping
+proc initFileTableMapping*(this: FileTableMapping, file: AbFile)
+method getKey*(this: FileTableMapping): JObject {.discardable.}
+method toVector*(this: FileTableMapping): BasicArrayList {.discardable.}
+method toHashMap*(this: FileTableMapping): HashMap {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/io/file/FileData as FileDataModule
+export FileDataModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/io/path/PathUtil as PathUtilModule
+export PathUtilModule
 
 
-class FileTableMapping(TableMappingInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        self.file: AbFile = None
+# Java field initializers run after the base initializer
+proc initFieldsFileTableMapping(this: FileTableMapping) =
     
+    discard
 
-    def __init__(self, file: AbFile) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        self._init_fields()
-        self.file = file
-    
+proc initFileTableMapping*(this: FileTableMapping, file: AbFile) =
+        this.initFieldsFileTableMapping()
+        this.file = file
 
-    # throws Exception
-    def getKey(self) -> object:
-        return self.file.getPath()
-    
+proc newFileTableMapping*(file: AbFile): FileTableMapping =
+    result = FileTableMapping()
+    initFileTableMapping(result, file)
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        filePropertyVector: BasicArrayList = BasicArrayListD()
-        filePropertyVector.add(self.file.getAbsolutePath())
-        filePropertyVector.add(self.file.getCanonicalPath())
-        filePropertyVector.add(self.file.getName())
-        filePropertyVector.add(self.file.getParent())
-        filePropertyVector.add(self.file.getPath())
+method getKey*(this: FileTableMapping): JObject {.discardable.} =
+        return JObject(JObject(this.file.getPath()))
+
+method toVector*(this: FileTableMapping): BasicArrayList {.discardable.} =
+        let filePropertyVector: BasicArrayList = newBasicArrayListD()
+        filePropertyVector.add(this.file.getAbsolutePath())
+        filePropertyVector.add(this.file.getCanonicalPath())
+        filePropertyVector.add(this.file.getName())
+        filePropertyVector.add(this.file.getParent())
+        filePropertyVector.add(this.file.getPath())
         return filePropertyVector
-    
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.io.file.FileData import FileData
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.io.path.PathUtil import PathUtil
-        filePropertyHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        pathData: AbPathData = AbPathData.getInstance()
-        pathUtil: PathUtil = PathUtil.getInstance()
-        rootFileName: str = pathData.getNameFromPath(pathUtil.getWithoutExtension(self.file.getPath()))
-        fileData: FileData = FileData.getInstance()
+method toHashMap*(this: FileTableMapping): HashMap {.discardable.} =
+        let filePropertyHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        let pathData: AbPathData = AbPathData.getInstance()
+        let pathUtil: PathUtil = PathUtil.getInstance()
+        let rootFileName: string = pathData.getNameFromPath(pathUtil.getWithoutExtension(this.file.getPath()))
+        let fileData: FileData = FileData.getInstance()
         filePropertyHashMap.put(fileData.ROOT_NAME, rootFileName)
-        filePropertyHashMap.put(fileData.ISFILE, str(str(self.file.isFile())))
-        filePropertyHashMap.put(fileData.ISDIRECTORY, str(str(self.file.isDirectory())))
-        filePropertyHashMap.put(fileData.ISHIDDEN, str(str(self.file.isHidden())))
-        filePropertyHashMap.put(fileData.ISABSOLUTE, str(str(self.file.isAbsolute())))
-        filePropertyHashMap.put(fileData.ABSOLUTE_PATH, self.file.getAbsolutePath())
-        filePropertyHashMap.put(fileData.CANONICAL_PATH, self.file.getCanonicalPath())
-        filePropertyHashMap.put(fileData.NAME, self.file.getName())
-        filePropertyHashMap.put(fileData.PARENT, self.file.getParent())
-        filePropertyHashMap.put(fileData.PATH, self.file.getPath())
+        filePropertyHashMap.put(fileData.ISFILE, jstr(this.file.isFile()).toString())
+        filePropertyHashMap.put(fileData.ISDIRECTORY, jstr(this.file.isDirectory()).toString())
+        filePropertyHashMap.put(fileData.ISHIDDEN, jstr(this.file.isHidden()).toString())
+        filePropertyHashMap.put(fileData.ISABSOLUTE, jstr(this.file.isAbsolute()).toString())
+        filePropertyHashMap.put(fileData.ABSOLUTE_PATH, this.file.getAbsolutePath())
+        filePropertyHashMap.put(fileData.CANONICAL_PATH, this.file.getCanonicalPath())
+        filePropertyHashMap.put(fileData.NAME, this.file.getName())
+        filePropertyHashMap.put(fileData.PARENT, this.file.getParent())
+        filePropertyHashMap.put(fileData.PATH, this.file.getPath())
         return filePropertyHashMap
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileData import FileData
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.io.path.PathUtil import PathUtil
-
 

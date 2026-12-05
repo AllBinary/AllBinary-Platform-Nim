@@ -1,182 +1,218 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/logic/communication/http/request/RequestMapInterface as RequestMapInterfaceModule
+export RequestMapInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/media/MediaData as MediaDataModule
+export MediaDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.logic.communication.http.request.RequestMapInterface import RequestMapInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    InventoryItemView* = ref object of HttpStoreComponentView
+        logUtilOfInventoryItemView*: LogUtil
+        basicItemData*: BasicItemData
+        request*: HttpServletRequest
+        imageFileName*: string
+        mediaData*: MediaData
+        itemInterface*: ItemInterface
+        downloadableItemVector*: BasicArrayList
+        requestHashMap*: HashMap
+
+converter jAsRequestMapInterface*(value: InventoryItemView): RequestMapInterface = cast[RequestMapInterface](value)
+proc newInventoryItemView*(transformInfoInterface: TransformInfoInterface): InventoryItemView
+proc newInventoryItemView*(transformInfoInterface: TransformInfoInterface, empty: string): InventoryItemView
+proc initInventoryItemView*(this: InventoryItemView, transformInfoInterface: TransformInfoInterface)
+proc initInventoryItemView*(this: InventoryItemView, transformInfoInterface: TransformInfoInterface, empty: string)
+method getTypeId*(this: InventoryItemView): int32 {.discardable.}
+method getFormData*(this: InventoryItemView) {.base.}
+method addDomNodeInterfaces*(this: InventoryItemView) {.base.}
+method getItemInterface*(this: InventoryItemView): ItemInterface {.base, discardable.}
+method view*(this: InventoryItemView): string {.discardable.}
+method processImageFiles*(this: InventoryItemView) {.base.}
+method setRequestHashMap*(this: InventoryItemView, requestHashMap: HashMap) {.base.}
+method getRequestHashMap*(this: InventoryItemView): HashMap {.base, discardable.}
+
+var InventoryItemView_TYPE_IDValue: int32
+var InventoryItemView_TYPE_IDSet = false
+proc TYPE_ID*(t: typedesc[InventoryItemView]): int32 =
+    if not InventoryItemView_TYPE_IDSet:
+        InventoryItemView_TYPE_IDSet = true
+        InventoryItemView_TYPE_IDValue = 10
+    InventoryItemView_TYPE_IDValue
+proc `TYPE_ID=`*(t: typedesc[InventoryItemView], value: int32) =
+    InventoryItemView_TYPE_IDSet = true
+    InventoryItemView_TYPE_IDValue = value
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItem as BasicItemModule
+export BasicItemModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemView as BasicItemViewModule
+export BasicItemViewModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadableItem as DownloadableItemModule
+export DownloadableItemModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadableItemView as DownloadableItemViewModule
+export DownloadableItemViewModule
+import org/allbinary/logic/communication/http/file/upload/HttpFileUploadUtil as HttpFileUploadUtilModule
+export HttpFileUploadUtilModule
+import org/allbinary/logic/communication/http/request/HttpRequestUtil as HttpRequestUtilModule
+export HttpRequestUtilModule
+import org/allbinary/logic/communication/http/request/MultipartRequestParams as MultipartRequestParamsModule
+export MultipartRequestParamsModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/io/path/PathUtil as PathUtilModule
+export PathUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/apache/commons/fileupload/FileItem as FileItemModule
+export FileItemModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/admin/inventory/InventoryUploadMediaUtil as InventoryUploadMediaUtilModule
+export InventoryUploadMediaUtilModule
 
 
-class InventoryItemView(HttpStoreComponentView, RequestMapInterface):
-    TYPE_ID: int = 10
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.media.MediaData import MediaData
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.request: HttpServletRequest = None
-        self.imageFileName: str = None
-        self.mediaData: MediaData = None
-        self.itemInterface: ItemInterface = None
-        self.downloadableItemVector: BasicArrayList = None
-        self.requestHashMap: HashMap = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsInventoryItemView(this: InventoryItemView) =
+    this.logUtilOfInventoryItemView = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
-
-    def _constructor1(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.request = self.getPageContext().getRequest()
-        self.getFormData()
+    this.imageFileName = ""
     
-
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, empty: str) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.request = self.getPageContext().getRequest()
     
+    
+    
+    discard
 
-    def getTypeId(self) -> int:
+proc initInventoryItemView*(this: InventoryItemView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsInventoryItemView()
+        this.request = HttpServletRequest(JObject(this.getPageContext().getRequest()))
+        this.getFormData()
+
+proc newInventoryItemView*(transformInfoInterface: TransformInfoInterface): InventoryItemView =
+    result = InventoryItemView()
+    initInventoryItemView(result, transformInfoInterface)
+
+proc initInventoryItemView*(this: InventoryItemView, transformInfoInterface: TransformInfoInterface, empty: string) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsInventoryItemView()
+        this.request = HttpServletRequest(JObject(this.getPageContext().getRequest()))
+
+proc newInventoryItemView*(transformInfoInterface: TransformInfoInterface, empty: string): InventoryItemView =
+    result = InventoryItemView()
+    initInventoryItemView(result, transformInfoInterface, empty)
+
+method getTypeId*(this: InventoryItemView): int32 {.discardable.} =
         return InventoryItemView.TYPE_ID
-    
 
-    # throws Exception
-    def getFormData(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-        from org.allbinary.logic.communication.http.request.HttpRequestUtil import HttpRequestUtil
-        from org.allbinary.logic.communication.http.request.MultipartRequestParams import MultipartRequestParams
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.io.path.PathUtil import PathUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.media.MediaData import MediaData
-        from org.apache.commons.fileupload.FileItem import FileItem
-        self.setRequestHashMap(MultipartRequestParams(self.request).toHashMap())
-        imageFileItemObject: object = self.getRequestHashMap().get(self.basicItemData.IMAGE)
+method getFormData*(this: InventoryItemView) {.base.} =
+        this.setRequestHashMap(newMultipartRequestParams(this.request).toHashMap())
+        var imageFileItemObject: JObject = this.getRequestHashMap().get(this.basicItemData.IMAGE)
         if HttpFileUploadUtil.getInstance().isValid(imageFileItemObject):
-            fileItem: FileItem = imageFileItemObject
-            if fileItem is not None and fileItem.getSize() > 1:
-                self.imageFileName = HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
-                pathData: AbPathData = AbPathData.getInstance()
-                pathUtil: PathUtil = PathUtil.getInstance()
-                self.mediaData = MediaData.get(pathData.getExtension(self.imageFileName))
-                self.imageFileName = pathUtil.getWithoutExtension(self.imageFileName)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                    stringBuffer: StringMaker = StringMaker()
+            var fileItem: FileItem = FileItem(JObject(imageFileItemObject))
+            if (not jIsNil(fileItem)) and fileItem.getSize() > 1:
+                this.imageFileName = HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
+                let pathData: AbPathData = AbPathData.getInstance()
+                let pathUtil: PathUtil = PathUtil.getInstance()
+                this.mediaData = MediaData.get(pathData.getExtension(this.imageFileName))
+                this.imageFileName = pathUtil.getWithoutExtension(this.imageFileName)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Uploaded File Data: ")
-                    stringBuffer.append(self.imageFileName)
+                    stringBuffer.append(this.imageFileName)
                     stringBuffer.append(" Extension: ")
-                    stringBuffer.append(self.mediaData.getName())
-                    self.logUtil.putF(str(stringBuffer), self, "getFormData()")
-        self.itemInterface = BasicItem(self.getRequestHashMap())
-    
+                    stringBuffer.append(this.mediaData.getName())
+                    this.logUtilOfInventoryItemView.putF(stringBuffer.toString(), this, "getFormData()")
+        this.itemInterface = ItemInterface(JObject(newBasicItem(this.getRequestHashMap())))
 
-    def addDomNodeInterfaces(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemView import DownloadableItemView
-        vector: BasicArrayList = BasicArrayListD()
-        downloadableItem: DownloadableItem = None
-        size: int = self.downloadableItemVector.size()
-        for index in range(0, size):
-            downloadableItem = self.downloadableItemVector.get(index)
-            vector.add(DownloadableItemView(downloadableItem))
-        self.addDomNodeInterface(BasicItemView(self.itemInterface, vector))
-    
+method addDomNodeInterfaces*(this: InventoryItemView) {.base.} =
+        var vector: BasicArrayList = newBasicArrayListD()
+        var downloadableItem: DownloadableItem = nil
+        let size: int32 = this.downloadableItemVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                downloadableItem = DownloadableItem(JObject(this.downloadableItemVector.get(index)))
+                vector.add(newDownloadableItemView(downloadableItem))
+        this.addDomNodeInterface(newBasicItemView(this.itemInterface, vector))
 
-    def getItemInterface(self) -> ItemInterface:
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        return self.itemInterface
-    
+method getItemInterface*(this: InventoryItemView): ItemInterface {.base, discardable.} =
+        return this.itemInterface
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: InventoryItemView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInventoryItemView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    # throws Exception
-    def processImageFiles(self) -> None:
-        from views.admin.inventory.InventoryUploadMediaUtil import InventoryUploadMediaUtil
-        from java.util.Set import Set
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.apache.commons.fileupload.FileItem import FileItem
-        set: Set = self.getRequestHashMap().keySet()
-        fieldNameArray: list[object] = set.toArray()
-        size: int = len(fieldNameArray)
-        for index in range(0, size):
-            fieldName: str = fieldNameArray[index]
-            if ((fieldName > self.basicItemData.IMAGE) - (fieldName < self.basicItemData.IMAGE)) == 0:
-                storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
-                inventoryUploadMediaUtil: InventoryUploadMediaUtil = InventoryUploadMediaUtil(storeFrontInterface, self.itemInterface)
-                fileItem: FileItem = self.getRequestHashMap().get(self.basicItemData.IMAGE)
-                self.itemInterface = inventoryUploadMediaUtil.saveFiles(fileItem.get(), self.imageFileName, self.mediaData)
-    
+method processImageFiles*(this: InventoryItemView) {.base.} =
+        var set: Set = this.getRequestHashMap().keySet()
+        let fieldNameArray: JArray[JObject] = set.toArray()
+        let size: int32 = fieldNameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var fieldName: string = jstr(fieldNameArray[index])
+                if jCompareTo(fieldName, this.basicItemData.IMAGE) == 0:
+                    var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
+                    var inventoryUploadMediaUtil: InventoryUploadMediaUtil = newInventoryUploadMediaUtil(storeFrontInterface, this.itemInterface)
+                    var fileItem: FileItem = FileItem(JObject(this.getRequestHashMap().get(this.basicItemData.IMAGE)))
+                    this.itemInterface = inventoryUploadMediaUtil.saveFiles(fileItem.get(), this.imageFileName, this.mediaData)
 
-    def setRequestHashMap(self, requestHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self.requestHashMap = requestHashMap
-    
+method setRequestHashMap*(this: InventoryItemView, requestHashMap: HashMap) {.base.} =
+        this.requestHashMap = requestHashMap
 
-    def getRequestHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.requestHashMap
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
-# from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemView import DownloadableItemView
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-# from org.allbinary.logic.communication.http.request.HttpRequestUtil import HttpRequestUtil
-# from org.allbinary.logic.communication.http.request.MultipartRequestParams import MultipartRequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.io.path.PathUtil import PathUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.media.MediaData import MediaData
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.apache.commons.fileupload.FileItem import FileItem
+method getRequestHashMap*(this: InventoryItemView): HashMap {.base, discardable.} =
+        return this.requestHashMap
 
+when declared(newInventoryItemViewHook1):
+    newInventoryItemViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newInventoryItemView(transformInfoInterface)
+
+when declared(newInventoryItemViewHook2):
+    newInventoryItemViewHook2 = proc (transformInfoInterface: TransformInfoInterface, empty: string): HttpStoreComponentView = newInventoryItemView(transformInfoInterface, empty)
 

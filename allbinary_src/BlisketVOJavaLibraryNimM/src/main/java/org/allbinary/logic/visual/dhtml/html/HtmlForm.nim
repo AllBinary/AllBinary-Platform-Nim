@@ -1,91 +1,112 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/visual/dhtml/html/input/HtmlInput as HtmlInputModule
+export HtmlInputModule
+import org/allbinary/logic/visual/dhtml/html/table/HtmlTable as HtmlTableModule
+export HtmlTableModule
+
+type
+    HtmlForm* = ref object of JObject
+        FORMBEGIN*: string
+        END*: string
+        FORMEND*: string
+        ACTION*: string
+        GET*: string
+        POST*: string
+        METHODS*: JArray[string]
+        METHOD*: string
+        `method`*: string
+        action*: string
+        inputs*: BasicArrayList
+
+proc newHtmlForm*(action: string): HtmlForm
+proc initHtmlForm*(this: HtmlForm, action: string)
+method setPost*(this: HtmlForm) {.base.}
+method setGet*(this: HtmlForm) {.base.}
+method addInput*(this: HtmlForm, htmlInput: HtmlInput) {.base.}
+method addTable*(this: HtmlForm, htmlTable: HtmlTable) {.base.}
+method toString*(this: HtmlForm): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-
-class HtmlForm:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.FORMBEGIN: str = "<form "
-        self.END: str = ">"
-        self.FORMEND: str = "</form>"
-        self.ACTION: str = "ACTION=\""
-        self.GET: str = "GET\""
-        self.POST: str = "POST\""
-        self.METHODS: list[str] = [self.GET, self.POST]
-        self.METHOD: str = "METHOD=\""
-        self.method: str = None
-        self.action: str = None
-        self.inputs: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlForm(this: HtmlForm) =
+    this.FORMBEGIN = "<form "
+    this.END = ">"
+    this.FORMEND = "</form>"
+    this.ACTION = "ACTION=\""
+    this.GET = "GET\""
+    this.POST = "POST\""
+    this.METHODS = newJArrayFrom[string]([this.GET, this.POST])
+    this.METHOD = "METHOD=\""
+    this.`method` = ""
     
-
-    def __init__(self, action: str) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.action = action
-        self.inputs = BasicArrayListD()
     
+    discard
 
-    def setPost(self) -> None:
-        self.method = self.POST
-    
+proc initHtmlForm*(this: HtmlForm, action: string) =
+        this.initFieldsHtmlForm()
+        this.action = action
+        this.inputs = newBasicArrayListD()
 
-    def setGet(self) -> None:
-        self.method = self.GET
-    
+proc newHtmlForm*(action: string): HtmlForm =
+    result = HtmlForm()
+    initHtmlForm(result, action)
 
-    def addInput(self, htmlInput: HtmlInput) -> None:
-        from org.allbinary.logic.visual.dhtml.html.input.HtmlInput import HtmlInput
-        self.inputs.add(htmlInput)
-    
+method setPost*(this: HtmlForm) {.base.} =
+        this.`method` = this.POST
 
-    def addTable(self, htmlTable: HtmlTable) -> None:
-        from org.allbinary.logic.visual.dhtml.html.table.HtmlTable import HtmlTable
-        self.inputs.add(htmlTable)
-    
+method setGet*(this: HtmlForm) {.base.} =
+        this.`method` = this.GET
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        result: str = stringUtil.EMPTY_STRING
-        inputArray: list[object] = self.inputs.toArray()
-        inputSize: int = len(inputArray)
-        result = self.FORMBEGIN
-        result += self.METHOD
-        result += self.method
-        result += "\" "
-        result += self.ACTION
-        result += self.action
-        result += "\" "
-        result += self.END
-        for i in range(0, inputSize):
-            result += str(inputArray[i])
-            result += " "
-        result += self.FORMEND
-        return result
+method addInput*(this: HtmlForm, htmlInput: HtmlInput) {.base.} =
+        this.inputs.add(htmlInput)
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.visual.dhtml.html.input.HtmlInput import HtmlInput
-# from org.allbinary.logic.visual.dhtml.html.table.HtmlTable import HtmlTable
+method addTable*(this: HtmlForm, htmlTable: HtmlTable) {.base.} =
+        this.inputs.add(htmlTable)
 
+method toString*(this: HtmlForm): string {.discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var jresult: string = stringUtil.EMPTY_STRING
+        var inputArray: JArray[JObject] = this.inputs.toArray()
+        var inputSize: int32 = inputArray.length
+        jresult = this.FORMBEGIN
+        jresult = jresult & jstr(this.METHOD)
+        jresult = jresult & jstr(this.`method`)
+        jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.ACTION)
+        jresult = jresult & jstr(this.action)
+        jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.END)
+        block:
+            var i: int32 = 0
+            while i < inputSize:
+                defer: i = i +% 1
+                jresult = jresult & jstr(inputArray[i].toString())
+                jresult = jresult & jstr(" ")
+        jresult = jresult & jstr(this.FORMEND)
+        return jresult
 

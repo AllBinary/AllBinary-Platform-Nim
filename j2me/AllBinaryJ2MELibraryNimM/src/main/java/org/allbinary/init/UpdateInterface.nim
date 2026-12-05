@@ -21,6 +21,9 @@ import allbinary_java
 type
     UpdateInterface* = ref object of JObject
 
+proc newUpdateInterface*(): UpdateInterface = UpdateInterface()
+
+
 
 method update*(this: UpdateInterface) {.base.} =
         raise newJException("AbstractMethodError", "update")

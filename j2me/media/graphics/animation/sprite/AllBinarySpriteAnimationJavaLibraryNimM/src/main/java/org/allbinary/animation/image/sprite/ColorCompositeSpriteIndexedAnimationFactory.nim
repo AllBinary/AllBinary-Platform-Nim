@@ -43,6 +43,7 @@ proc newColorCompositeSpriteIndexedAnimationFactory*(image: Image, basicColorArr
 proc initColorCompositeSpriteIndexedAnimationFactory*(this: ColorCompositeSpriteIndexedAnimationFactory, image: Image, basicColorArray: JArray[BasicColor], width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: ColorCompositeSpriteIndexedAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: ColorCompositeSpriteIndexedAnimationFactory, animationInterface: Animation): Animation {.discardable.}
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule

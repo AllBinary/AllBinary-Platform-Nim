@@ -279,3 +279,10 @@ proc main*(t: typedesc[SVGAsJSONSimpleLoader], args: JArray[string]) =
                         stringBuilder.append(CommonSeps.getInstance().COMMA)
         echo jstr(stringBuilder.toString())
 
+when defined(jStaticCheck):
+    proc jStaticCheckSVGAsJSONSimpleLoader() {.used.} =
+        discard SVGAsJSONSimpleLoader.getInstance()
+        SVGAsJSONSimpleLoader.main(default(JArray[string]))
+        discard SVGAsJSONSimpleLoader.instance
+
+

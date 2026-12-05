@@ -30,6 +30,7 @@ type
 proc newRemoteHighScoresData*(): RemoteHighScoresData
 proc getInstance*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData {.discardable.}
 
+
 var RemoteHighScoresData_SINGLETONValue: RemoteHighScoresData
 var RemoteHighScoresData_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData =
@@ -37,6 +38,7 @@ proc SINGLETON*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData =
         RemoteHighScoresData_SINGLETONSet = true
         RemoteHighScoresData_SINGLETONValue = newRemoteHighScoresData()
     RemoteHighScoresData_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRemoteHighScoresData(this: RemoteHighScoresData) =
@@ -57,4 +59,10 @@ proc newRemoteHighScoresData*(): RemoteHighScoresData =
 
 proc getInstance*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData {.discardable.} =
         return RemoteHighScoresData.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckRemoteHighScoresData() {.used.} =
+        discard RemoteHighScoresData.getInstance()
+        discard RemoteHighScoresData.SINGLETON
+
 

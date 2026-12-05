@@ -1,44 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.search
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AdvertisementSearchData* = ref object of JObject
+        TITLE*: string
+        PRICE*: string
+        RELEVANCY*: string
+        POPULARITY*: string
+
+proc newAdvertisementSearchData*(): AdvertisementSearchData
+proc initAdvertisementSearchData*(this: AdvertisementSearchData)
+proc getInstance*(t: typedesc[AdvertisementSearchData]): AdvertisementSearchData {.discardable.}
 
 
-class AdvertisementSearchData:
-    instance: AdvertisementSearchData = None
+var AdvertisementSearchData_instanceValue: AdvertisementSearchData
+var AdvertisementSearchData_instanceSet = false
+proc instance*(t: typedesc[AdvertisementSearchData]): AdvertisementSearchData =
+    if not AdvertisementSearchData_instanceSet:
+        AdvertisementSearchData_instanceSet = true
+        AdvertisementSearchData_instanceValue = newAdvertisementSearchData()
+    AdvertisementSearchData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.TITLE: str = "AFFILIATE_TITLE"
-        self.PRICE: str = "AFFILIATE_PRICE"
-        self.RELEVANCY: str = "AFFILIATE_RELEVANCY"
-        self.POPULARITY: str = "AFFILIATE_POPULARITY"
-    
 
-    @staticmethod
-    def getInstance() -> AdvertisementSearchData:
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementSearchData(this: AdvertisementSearchData) =
+    this.TITLE = "AFFILIATE_TITLE"
+    this.PRICE = "AFFILIATE_PRICE"
+    this.RELEVANCY = "AFFILIATE_RELEVANCY"
+    this.POPULARITY = "AFFILIATE_POPULARITY"
+    discard
+
+proc getInstance*(t: typedesc[AdvertisementSearchData]): AdvertisementSearchData {.discardable.} =
         return AdvertisementSearchData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initAdvertisementSearchData*(this: AdvertisementSearchData) =
+        this.initFieldsAdvertisementSearchData()
+        discard
 
+proc newAdvertisementSearchData*(): AdvertisementSearchData =
+    result = AdvertisementSearchData()
+    initAdvertisementSearchData(result)
 
-def _AdvertisementSearchData_instance() -> object:
-    return AdvertisementSearchData()
+when defined(jStaticCheck):
+    proc jStaticCheckAdvertisementSearchData() {.used.} =
+        discard AdvertisementSearchData.getInstance()
+        discard AdvertisementSearchData.instance
 
-lazy_static(AdvertisementSearchData, "instance", _AdvertisementSearchData_instance)
 

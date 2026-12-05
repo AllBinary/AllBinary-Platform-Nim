@@ -1,68 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/ProfileActionScriptInputInterface as ProfileActionScriptInputInterfaceModule
+export ProfileActionScriptInputInterfaceModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface import ProfileActionScriptInputInterface
+type
+    KeyboardActionScriptInputInterface* = ref object of ProfileActionScriptInputInterface
+
+proc newKeyboardActionScriptInputInterface*(): KeyboardActionScriptInputInterface = KeyboardActionScriptInputInterface()
 
 
-# Java interface
-class KeyboardActionScriptInputInterface(ProfileActionScriptInputInterface):
-    
 
-    def getDelayBetweenKeys(self) -> int:
-        raise NotImplementedError()
-    
+method getDelayBetweenKeys*(this: KeyboardActionScriptInputInterface): int32 {.discardable.} =
+        raise newJException("AbstractMethodError", "getDelayBetweenKeys")
 
-    def getKeyArray(self) -> list[int]:
-        raise NotImplementedError()
-    
+method getKeyArray*(this: KeyboardActionScriptInputInterface): JArray[int32] {.discardable.} =
+        raise newJException("AbstractMethodError", "getKeyArray")
 
-    def isPress(self) -> bool:
-        raise NotImplementedError()
-    
+method isPress*(this: KeyboardActionScriptInputInterface): bool {.discardable.} =
+        raise newJException("AbstractMethodError", "isPress")
 
-    def isRelease(self) -> bool:
-        raise NotImplementedError()
-    
+method isRelease*(this: KeyboardActionScriptInputInterface): bool {.discardable.} =
+        raise newJException("AbstractMethodError", "isRelease")
 
-    def isNormal(self) -> bool:
-        raise NotImplementedError()
-    
+method isNormal*(this: KeyboardActionScriptInputInterface): bool {.discardable.} =
+        raise newJException("AbstractMethodError", "isNormal")
 
-    def setPress(self, press: bool) -> None:
-        raise NotImplementedError()
-    
+method setPress*(this: KeyboardActionScriptInputInterface, press: bool) =
+        raise newJException("AbstractMethodError", "setPress")
 
-    def setRelease(self, release: bool) -> None:
-        raise NotImplementedError()
-    
+method setRelease*(this: KeyboardActionScriptInputInterface, release: bool) =
+        raise newJException("AbstractMethodError", "setRelease")
 
-    def setNormal(self) -> None:
-        raise NotImplementedError()
-    
+method setNormal*(this: KeyboardActionScriptInputInterface) =
+        raise newJException("AbstractMethodError", "setNormal")
 
-    def getText(self) -> str:
-        raise NotImplementedError()
-    
+method getText*(this: KeyboardActionScriptInputInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "getText")
 
-    def setText(self, text: str) -> None:
-        raise NotImplementedError()
-    
+method setText*(this: KeyboardActionScriptInputInterface, text: string) =
+        raise newJException("AbstractMethodError", "setText")
 
-    def log(self) -> None:
-        raise NotImplementedError()
-
+method log*(this: KeyboardActionScriptInputInterface) =
+        raise newJException("AbstractMethodError", "log")
 

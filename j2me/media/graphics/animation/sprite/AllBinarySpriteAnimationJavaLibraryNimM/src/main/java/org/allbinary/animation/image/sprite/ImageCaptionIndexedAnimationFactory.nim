@@ -55,6 +55,7 @@ proc newImageCaptionIndexedAnimationFactory*(captionImage: Image, spriteMovieIma
 proc initImageCaptionIndexedAnimationFactory*(this: ImageCaptionIndexedAnimationFactory, captionImage: Image, spriteMovieImage: Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: ImageCaptionIndexedAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: ImageCaptionIndexedAnimationFactory, scaleProperties: ScaleProperties)
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import javax/microedition/media/Player as PlayerModule

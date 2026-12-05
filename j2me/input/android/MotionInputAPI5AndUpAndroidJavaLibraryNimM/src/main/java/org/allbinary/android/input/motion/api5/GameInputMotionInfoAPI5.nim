@@ -1,39 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2009 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2009 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion.api5
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/android/input/motion/GameInputMotionInfo as GameInputMotionInfoModule
+export GameInputMotionInfoModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.input.motion.GameInputMotionInfo import GameInputMotionInfo
+type
+    GameInputMotionInfoAPI5* = ref object of GameInputMotionInfo
+
+proc newGameInputMotionInfoAPI5*(): GameInputMotionInfoAPI5
+proc initGameInputMotionInfoAPI5*(this: GameInputMotionInfoAPI5)
+proc getInstance*(t: typedesc[GameInputMotionInfoAPI5]): GameInputMotionInfoAPI5 {.discardable.}
 
 
-class GameInputMotionInfoAPI5(GameInputMotionInfo):
-    instance: GameInputMotionInfoAPI5 = None
-    
+var GameInputMotionInfoAPI5_instanceValue: GameInputMotionInfoAPI5
+var GameInputMotionInfoAPI5_instanceSet = false
+proc instance*(t: typedesc[GameInputMotionInfoAPI5]): GameInputMotionInfoAPI5 =
+    if not GameInputMotionInfoAPI5_instanceSet:
+        GameInputMotionInfoAPI5_instanceSet = true
+        GameInputMotionInfoAPI5_instanceValue = newGameInputMotionInfoAPI5()
+    GameInputMotionInfoAPI5_instanceValue
 
-    @staticmethod
-    def getInstance() -> GameInputMotionInfoAPI5:
+
+proc getInstance*(t: typedesc[GameInputMotionInfoAPI5]): GameInputMotionInfoAPI5 {.discardable.} =
         return GameInputMotionInfoAPI5.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__(2147483647, 10)
+proc initGameInputMotionInfoAPI5*(this: GameInputMotionInfoAPI5) =
+        initGameInputMotionInfo(this, Integer.MAX_VALUE, 10)
+
+proc newGameInputMotionInfoAPI5*(): GameInputMotionInfoAPI5 =
+    result = GameInputMotionInfoAPI5()
+    initGameInputMotionInfoAPI5(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInputMotionInfoAPI5() {.used.} =
+        discard GameInputMotionInfoAPI5.getInstance()
+        discard GameInputMotionInfoAPI5.instance
 
 
-def _GameInputMotionInfoAPI5_instance() -> object:
-    return GameInputMotionInfoAPI5()
-
-lazy_static(GameInputMotionInfoAPI5, "instance", _GameInputMotionInfoAPI5_instance)
+when declared(newGameInputMotionInfoAPI5Hook0):
+    newGameInputMotionInfoAPI5Hook0 = proc (): GameInputMotionInfo = newGameInputMotionInfoAPI5()
 

@@ -31,6 +31,7 @@ proc newNoGameNotificationHudSingleton*(): NoGameNotificationHudSingleton
 proc initNoGameNotificationHudSingleton*(this: NoGameNotificationHudSingleton)
 proc getInstance*(t: typedesc[NoGameNotificationHudSingleton]): NoGameNotificationHudSingleton {.discardable.}
 method getGameNotificationHud*(this: NoGameNotificationHudSingleton): GameNotificationHud {.base, discardable.}
+
 import org/allbinary/game/graphics/hud/BasicHudFactory as BasicHudFactoryModule
 export BasicHudFactoryModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[NoGameNotificationHudSingleton]): NoGameNotificationH
         NoGameNotificationHudSingleton_instanceSet = true
         NoGameNotificationHudSingleton_instanceValue = newNoGameNotificationHudSingleton()
     NoGameNotificationHudSingleton_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNoGameNotificationHudSingleton(this: NoGameNotificationHudSingleton) =
@@ -71,4 +73,10 @@ proc newNoGameNotificationHudSingleton*(): NoGameNotificationHudSingleton =
 
 method getGameNotificationHud*(this: NoGameNotificationHudSingleton): GameNotificationHud {.base, discardable.} =
         return this.gameNotificationHud
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoGameNotificationHudSingleton() {.used.} =
+        discard NoGameNotificationHudSingleton.getInstance()
+        discard NoGameNotificationHudSingleton.instance
+
 

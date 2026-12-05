@@ -1,28 +1,34 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/BasicEventListenerInterface as BasicEventListenerInterfaceModule
+export BasicEventListenerInterfaceModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsEvent as ImageComparisonResultsEventModule
+export ImageComparisonResultsEventModule
 
-from org.allbinary.logic.util.event.BasicEventListenerInterface import BasicEventListenerInterface
+type
+    ImageComparisonResultsListener* = ref object of BasicEventListenerInterface
+
+proc newImageComparisonResultsListener*(): ImageComparisonResultsListener = ImageComparisonResultsListener()
 
 
-# Java interface
-class ImageComparisonResultsListener(BasicEventListenerInterface):
-    
 
-    def onImageComparisonResultsEvent(self, imageComparisonResultsEvent: ImageComparisonResultsEvent) -> None:
-        raise NotImplementedError()
-
+method onImageComparisonResultsEvent*(this: ImageComparisonResultsListener, imageComparisonResultsEvent: ImageComparisonResultsEvent) {.base.} =
+        raise newJException("AbstractMethodError", "onImageComparisonResultsEvent")
 

@@ -54,3 +54,8 @@ method create*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface:
 method getTotalCost*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathFindingNodeCostInfoFactoryBase() {.used.} =
+        discard PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE
+
+

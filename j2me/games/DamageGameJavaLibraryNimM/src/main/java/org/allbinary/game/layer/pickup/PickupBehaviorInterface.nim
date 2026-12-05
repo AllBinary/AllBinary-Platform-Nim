@@ -25,6 +25,9 @@ export PickedUpLayerInterfaceModule
 type
     PickupBehaviorInterface* = ref object of JObject
 
+proc newPickupBehaviorInterface*(): PickupBehaviorInterface = PickupBehaviorInterface()
+
+
 
 method doPickup*(this: PickupBehaviorInterface, pickupProcessorInterface: PickupProcessorInterface) {.base.} =
         raise newJException("AbstractMethodError", "doPickup")

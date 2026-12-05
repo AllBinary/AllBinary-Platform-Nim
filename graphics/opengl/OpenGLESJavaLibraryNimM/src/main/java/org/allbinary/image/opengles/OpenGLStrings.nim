@@ -38,3 +38,9 @@ proc newOpenGLStrings*(): OpenGLStrings =
 proc getInstance*(t: typedesc[OpenGLStrings]): OpenGLStrings {.discardable.} =
         return OpenGLStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLStrings() {.used.} =
+        discard OpenGLStrings.getInstance()
+        discard OpenGLStrings.instance
+
+

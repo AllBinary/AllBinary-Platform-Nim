@@ -1,62 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.campaign
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/advertisement/AdvertisementsInterface as AdvertisementsInterfaceModule
+export AdvertisementsInterfaceModule
+import org/allbinary/business/advertisement/search/AdvertisementSearchInterface as AdvertisementSearchInterfaceModule
+export AdvertisementSearchInterfaceModule
+import org/allbinary/business/advertisement/campaign/AdvertisementCampaignInterface as AdvertisementCampaignInterfaceModule
+export AdvertisementCampaignInterfaceModule
 
-from org.allbinary.business.advertisement.campaign.AdvertisementCampaignInterface import AdvertisementCampaignInterface
+type
+    AdvertisementCampaign* = ref object of AdvertisementCampaignInterface
+        hashMap*: HashMap
+
+proc newAdvertisementCampaign*(hashMap: HashMap): AdvertisementCampaign
+proc initAdvertisementCampaign*(this: AdvertisementCampaign, hashMap: HashMap)
+method getComponent*(this: AdvertisementCampaign): JObject {.discardable.}
+method getName*(this: AdvertisementCampaign): string {.discardable.}
+method setComponentName*(this: AdvertisementCampaign, name: string)
+method setName*(this: AdvertisementCampaign, name: string)
+method search*(this: AdvertisementCampaign, advertisementSearchInterface: AdvertisementSearchInterface): AdvertisementsInterface {.discardable.}
+
+import org/allbinary/business/DynamicObjectData as DynamicObjectDataModule
+export DynamicObjectDataModule
+import org/allbinary/business/advertisement/campaign/AdvertisementCampaignData as AdvertisementCampaignDataModule
+export AdvertisementCampaignDataModule
 
 
-class AdvertisementCampaign(AdvertisementCampaignInterface):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        self.hashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementCampaign(this: AdvertisementCampaign) =
     
+    discard
 
-    def __init__(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.hashMap = hashMap
-    
+proc initAdvertisementCampaign*(this: AdvertisementCampaign, hashMap: HashMap) =
+        this.initFieldsAdvertisementCampaign()
+        this.hashMap = hashMap
 
-    def getComponent(self) -> object:
-        return None
-    
+proc newAdvertisementCampaign*(hashMap: HashMap): AdvertisementCampaign =
+    result = AdvertisementCampaign()
+    initAdvertisementCampaign(result, hashMap)
 
-    def getName(self) -> str:
-        from org.allbinary.business.advertisement.campaign.AdvertisementCampaignData import AdvertisementCampaignData
-        return self.hashMap.get(AdvertisementCampaignData.getInstance().NAME)
-    
+method getComponent*(this: AdvertisementCampaign): JObject {.discardable.} =
+        return nil
 
-    def setComponentName(self, name: str) -> None:
-        from org.allbinary.business.DynamicObjectData import DynamicObjectData
-        self.hashMap.put(DynamicObjectData.NAME, name)
-    
+method getName*(this: AdvertisementCampaign): string {.discardable.} =
+        return jstr(this.hashMap.get(AdvertisementCampaignData.getInstance().NAME))
 
-    def setName(self, name: str) -> None:
-        from org.allbinary.business.advertisement.campaign.AdvertisementCampaignData import AdvertisementCampaignData
-        self.hashMap.put(AdvertisementCampaignData.getInstance().NAME, name)
-    
+method setComponentName*(this: AdvertisementCampaign, name: string) =
+        this.hashMap.put(DynamicObjectData.NAME, name)
 
-    def search(self, advertisementSearchInterface: AdvertisementSearchInterface) -> AdvertisementsInterface:
-        from org.allbinary.business.advertisement.AdvertisementsInterface import AdvertisementsInterface
-        from org.allbinary.business.advertisement.search.AdvertisementSearchInterface import AdvertisementSearchInterface
-        return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.DynamicObjectData import DynamicObjectData
-# from org.allbinary.business.advertisement.AdvertisementsInterface import AdvertisementsInterface
-# from org.allbinary.business.advertisement.search.AdvertisementSearchInterface import AdvertisementSearchInterface
+method setName*(this: AdvertisementCampaign, name: string) =
+        this.hashMap.put(AdvertisementCampaignData.getInstance().NAME, name)
 
+method search*(this: AdvertisementCampaign, advertisementSearchInterface: AdvertisementSearchInterface): AdvertisementsInterface {.discardable.} =
+        return nil
 

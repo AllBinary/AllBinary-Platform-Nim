@@ -26,6 +26,7 @@ proc initPrimitiveFloatUtil*(this: PrimitiveFloatUtil)
 proc getArrayInstance*(t: typedesc[PrimitiveFloatUtil]): JArray[float32] {.discardable.}
 
 
+
 proc initPrimitiveFloatUtil*(this: PrimitiveFloatUtil) =
         discard
         discard
@@ -36,4 +37,9 @@ proc newPrimitiveFloatUtil*(): PrimitiveFloatUtil =
 
 proc getArrayInstance*(t: typedesc[PrimitiveFloatUtil]): JArray[float32] {.discardable.} =
         return newJArray[float32](0, default(float32))
+
+when defined(jStaticCheck):
+    proc jStaticCheckPrimitiveFloatUtil() {.used.} =
+        discard PrimitiveFloatUtil.getArrayInstance()
+
 

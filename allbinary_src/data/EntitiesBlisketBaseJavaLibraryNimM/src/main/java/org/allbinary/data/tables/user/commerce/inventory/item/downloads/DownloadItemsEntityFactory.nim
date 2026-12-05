@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.item.downloads
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/user/commerce/inventory/item/downloads/DownloadItemsEntity as DownloadItemsEntityModule
+export DownloadItemsEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    DownloadItemsEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newDownloadItemsEntityFactory*(): DownloadItemsEntityFactory
+proc initDownloadItemsEntityFactory*(this: DownloadItemsEntityFactory)
+proc getInstance*(t: typedesc[DownloadItemsEntityFactory]): DownloadItemsEntityFactory {.discardable.}
+method getDownloadItemsEntityInstance*(this: DownloadItemsEntityFactory): DownloadItemsEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var DownloadItemsEntityFactory_instanceValue: DownloadItemsEntityFactory
+var DownloadItemsEntityFactory_instanceSet = false
+proc instance*(t: typedesc[DownloadItemsEntityFactory]): DownloadItemsEntityFactory =
+    if not DownloadItemsEntityFactory_instanceSet:
+        DownloadItemsEntityFactory_instanceSet = true
+        DownloadItemsEntityFactory_instanceValue = newDownloadItemsEntityFactory()
+    DownloadItemsEntityFactory_instanceValue
 
 
-class DownloadItemsEntityFactory:
-    instance: DownloadItemsEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsDownloadItemsEntityFactory(this: DownloadItemsEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> DownloadItemsEntityFactory:
+proc getInstance*(t: typedesc[DownloadItemsEntityFactory]): DownloadItemsEntityFactory {.discardable.} =
         return DownloadItemsEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initDownloadItemsEntityFactory*(this: DownloadItemsEntityFactory) =
+        this.initFieldsDownloadItemsEntityFactory()
+        discard
 
-    def getDownloadItemsEntityInstance(self) -> DownloadItemsEntity:
-        from org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity import DownloadItemsEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newDownloadItemsEntityFactory*(): DownloadItemsEntityFactory =
+    result = DownloadItemsEntityFactory()
+    initDownloadItemsEntityFactory(result)
+
+method getDownloadItemsEntityInstance*(this: DownloadItemsEntityFactory): DownloadItemsEntity {.base, discardable.} =
         try:
-            return DownloadItemsEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newDownloadItemsEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckDownloadItemsEntityFactory() {.used.} =
+        discard DownloadItemsEntityFactory.getInstance()
+        discard DownloadItemsEntityFactory.instance
 
-def _DownloadItemsEntityFactory_instance() -> object:
-    return DownloadItemsEntityFactory()
-
-lazy_static(DownloadItemsEntityFactory, "instance", _DownloadItemsEntityFactory_instance)
 

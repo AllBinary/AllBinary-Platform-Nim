@@ -1,60 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactoryInterface as TransformInfoObjectConfigAndManipulatorFactoryInterfaceModule
+export TransformInfoObjectConfigAndManipulatorFactoryInterfaceModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
 
-from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryInterface import TransformInfoObjectConfigAndManipulatorFactoryInterface
+type
+    TransformInfoObjectConfigAndManipulatorFactoryBase* = ref object of TransformInfoObjectConfigAndManipulatorFactoryInterface
+        commonStrings*: CommonStrings
+
+proc newTransformInfoObjectConfigAndManipulatorFactoryBase*(): TransformInfoObjectConfigAndManipulatorFactoryBase
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactoryBase, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface {.discardable.}
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactoryBase, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigInterface {.discardable.}
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactoryBase, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfigInterface {.discardable.}
 
 
-class TransformInfoObjectConfigAndManipulatorFactoryBase(TransformInfoObjectConfigAndManipulatorFactoryInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoObjectConfigAndManipulatorFactoryBase(this: TransformInfoObjectConfigAndManipulatorFactoryBase) =
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTransformInfoObjectConfigAndManipulatorFactoryBase*(this: TransformInfoObjectConfigAndManipulatorFactoryBase) =
+    this.initFieldsTransformInfoObjectConfigAndManipulatorFactoryBase()
 
-    # throws Exception
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        raise RuntimeError()
-    
+proc newTransformInfoObjectConfigAndManipulatorFactoryBase*(): TransformInfoObjectConfigAndManipulatorFactoryBase =
+    result = TransformInfoObjectConfigAndManipulatorFactoryBase()
+    initTransformInfoObjectConfigAndManipulatorFactoryBase(result)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        raise RuntimeError()
-    
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactoryBase, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Document import Document
-        raise RuntimeError()
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactoryBase, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigInterface {.discardable.} =
+        raise newJException("RuntimeException", "")
 
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactoryBase, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfigInterface {.discardable.} =
+        raise newJException("RuntimeException", "")
 

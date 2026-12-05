@@ -18,6 +18,7 @@ method onEvent*(this: CompleteMotionGestureInputEventListener, eventObject: AllB
 method onCompleteMotionGestureInputEvent*(this: CompleteMotionGestureInputEventListener, completeMotionGestureInputEvent: CompleteMotionGestureInputEvent)
 
 
+
 proc initCompleteMotionGestureInputEventListener*(this: CompleteMotionGestureInputEventListener) =
     discard
 

@@ -1,105 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.event.handler
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface as UserEmailEventListenerInterfaceModule
+export UserEmailEventListenerInterfaceModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventNameData as UserEmailEventNameDataModule
+export UserEmailEventNameDataModule
+import org/allbinary/logic/communication/smtp/info/EmailInfo as EmailInfoModule
+export EmailInfoModule
 
-import threading
+type
+    UserEmailEventHandler* = ref object of JObject
+        emailVector*: BasicArrayList
+        emailInfo*: EmailInfo
+        userEmailEventNameData*: UserEmailEventNameData
+
+proc newUserEmailEventHandler*(): UserEmailEventHandler
+proc initUserEmailEventHandler*(this: UserEmailEventHandler)
+method receiveEmailInfo*(this: UserEmailEventHandler, userEmailEventNameData: UserEmailEventNameData, emailInfo: EmailInfo) {.base.}
+method addListener*(this: UserEmailEventHandler, vector: BasicArrayList) {.base.}
+method addListener*(this: UserEmailEventHandler, emailEventListenerInterface: UserEmailEventListenerInterface) {.base.}
+method removeListener*(this: UserEmailEventHandler, emailEventListenerInterface: UserEmailEventListenerInterface) {.base.}
+method fireEmailEvent*(this: UserEmailEventHandler) {.base.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/communication/smtp/event/EmailEvent as EmailEventModule
+export EmailEventModule
 
 
-class UserEmailEventHandler:
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-        from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-        self.emailVector: BasicArrayList = None
-        self.emailInfo: EmailInfo = None
-        self.userEmailEventNameData: UserEmailEventNameData = None
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailEventHandler(this: UserEmailEventHandler) =
     
-
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.emailVector = BasicArrayListD()
     
-
-    # throws Exception
-    def receiveEmailInfo(self, userEmailEventNameData: UserEmailEventNameData, emailInfo: EmailInfo) -> None:
-        with self._lock:
-            return self._receiveEmailInfo_unlocked(userEmailEventNameData, emailInfo)
-
-    def _receiveEmailInfo_unlocked(self, userEmailEventNameData: UserEmailEventNameData, emailInfo: EmailInfo) -> None:
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-        from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-        self.userEmailEventNameData = userEmailEventNameData
-        self.emailInfo = emailInfo
-        self.fireEmailEvent()
     
+    discard
 
-    def addListener(self, vector: BasicArrayList) -> None:
-        with self._lock:
-            return self._addListener_unlocked(vector)
+proc initUserEmailEventHandler*(this: UserEmailEventHandler) =
+        this.initFieldsUserEmailEventHandler()
+        this.emailVector = newBasicArrayListD()
 
-    def _addListener_unlocked(self, vector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-        size: int = vector.size()
-        for index in range(0, size):
-            userEmailEventListenerInterface: UserEmailEventListenerInterface = vector.get(index)
-            self.addListener(userEmailEventListenerInterface)
-    
+proc newUserEmailEventHandler*(): UserEmailEventHandler =
+    result = UserEmailEventHandler()
+    initUserEmailEventHandler(result)
 
-    # Java overloaded method: Python keeps the last definition
-    def addListener(self, emailEventListenerInterface: UserEmailEventListenerInterface) -> None:
-        with self._lock:
-            return self._addListener_unlocked(emailEventListenerInterface)
+method receiveEmailInfo*(this: UserEmailEventHandler, userEmailEventNameData: UserEmailEventNameData, emailInfo: EmailInfo) {.base.} =
+        this.userEmailEventNameData = userEmailEventNameData
+        this.emailInfo = emailInfo
+        this.fireEmailEvent()
 
-    def _addListener_unlocked(self, emailEventListenerInterface: UserEmailEventListenerInterface) -> None:
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-        self.emailVector.add(emailEventListenerInterface)
-    
+method addListener*(this: UserEmailEventHandler, vector: BasicArrayList) {.base.} =
+        let size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var userEmailEventListenerInterface: UserEmailEventListenerInterface = UserEmailEventListenerInterface(JObject(vector.get(index)))
+                this.addListener(userEmailEventListenerInterface)
 
-    def removeListener(self, emailEventListenerInterface: UserEmailEventListenerInterface) -> None:
-        with self._lock:
-            return self._removeListener_unlocked(emailEventListenerInterface)
+method addListener*(this: UserEmailEventHandler, emailEventListenerInterface: UserEmailEventListenerInterface) {.base.} =
+        this.emailVector.add(emailEventListenerInterface)
 
-    def _removeListener_unlocked(self, emailEventListenerInterface: UserEmailEventListenerInterface) -> None:
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-        self.emailVector.remove(emailEventListenerInterface)
-    
+method removeListener*(this: UserEmailEventHandler, emailEventListenerInterface: UserEmailEventListenerInterface) {.base.} =
+        this.emailVector.remove(emailEventListenerInterface)
 
-    # throws Exception
-    def fireEmailEvent(self) -> None:
-        with self._lock:
-            return self._fireEmailEvent_unlocked()
-
-    def _fireEmailEvent_unlocked(self) -> None:
-        from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-        emailEvent: EmailEvent = EmailEvent(self, self.userEmailEventNameData, self.emailInfo, 0)
-        size: int = self.emailVector.size()
-        for index in range(0, size):
-            emailEventListenerInterface: UserEmailEventListenerInterface = self.emailVector.get(index)
-            emailEventListenerInterface.onEmailSendRequest(emailEvent)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
-# from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-# from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-# from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-
+method fireEmailEvent*(this: UserEmailEventHandler) {.base.} =
+        var emailEvent: EmailEvent = newEmailEvent(this, this.userEmailEventNameData, this.emailInfo, 0)
+        let size: int32 = this.emailVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var emailEventListenerInterface: UserEmailEventListenerInterface = UserEmailEventListenerInterface(JObject(this.emailVector.get(index)))
+                emailEventListenerInterface.onEmailSendRequest(emailEvent)
 

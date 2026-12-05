@@ -1,39 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import org/allbinary/input/automation/configuration/InputAutomationConfigurationModuleChangeEvent as InputAutomationConfigurationModuleChangeEventModule
+export InputAutomationConfigurationModuleChangeEventModule
+
+type
+    InputAutomationConfigurationUtil* = ref object of JObject
+
+proc newInputAutomationConfigurationUtil*(): InputAutomationConfigurationUtil
+proc initInputAutomationConfigurationUtil*(this: InputAutomationConfigurationUtil)
+proc getChangeEvent*(t: typedesc[InputAutomationConfigurationUtil], inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): InputAutomationConfigurationModuleChangeEvent {.discardable.}
+
+import org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration as InputAutomationModuleConfigurationModule
+export InputAutomationModuleConfigurationModule
 
 
+proc initInputAutomationConfigurationUtil*(this: InputAutomationConfigurationUtil) =
+        discard
+        discard
 
-class InputAutomationConfigurationUtil:
-    
+proc newInputAutomationConfigurationUtil*(): InputAutomationConfigurationUtil =
+    result = InputAutomationConfigurationUtil()
+    initInputAutomationConfigurationUtil(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getChangeEvent(inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) -> InputAutomationConfigurationModuleChangeEvent:
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        inputAutomationModuleConfiguration: InputAutomationModuleConfiguration = InputAutomationModuleConfiguration(inputAutomationModuleInterface)
-        inputAutomationConfigurationModuleChangeEvent: InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationModuleChangeEvent(inputAutomationModuleConfiguration)
+proc getChangeEvent*(t: typedesc[InputAutomationConfigurationUtil], inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): InputAutomationConfigurationModuleChangeEvent {.discardable.} =
+        var inputAutomationModuleConfiguration: InputAutomationModuleConfiguration = newInputAutomationModuleConfiguration(inputAutomationModuleInterface)
+        var inputAutomationConfigurationModuleChangeEvent: InputAutomationConfigurationModuleChangeEvent = newInputAutomationConfigurationModuleChangeEvent(inputAutomationModuleConfiguration)
         return inputAutomationConfigurationModuleChangeEvent
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-# from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationConfigurationUtil() {.used.} =
+        discard InputAutomationConfigurationUtil.getChangeEvent(default(InputAutomationModuleFactoryInterface))
 
 

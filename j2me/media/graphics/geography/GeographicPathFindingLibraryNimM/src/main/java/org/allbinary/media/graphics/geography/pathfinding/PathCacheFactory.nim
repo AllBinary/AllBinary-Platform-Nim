@@ -92,3 +92,9 @@ method getOrCreate*(this: PathCacheFactory, pathIdInteger: int32): BasicArrayLis
             listCanBeNull = this.basicArrayListUtil.getImmutableInstance()
         return BasicArrayList(JObject(listCanBeNull))
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathCacheFactory() {.used.} =
+        discard PathCacheFactory.getInstance()
+        discard PathCacheFactory.pathFactory
+
+

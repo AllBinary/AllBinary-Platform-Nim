@@ -26,6 +26,7 @@ type
 proc newLicenseStupidTimerFactory*(): LicenseStupidTimerFactory
 proc getInstance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer {.discardable.}
 
+
 var LicenseStupidTimerFactory_instanceValue: StupidTimer
 var LicenseStupidTimerFactory_instanceSet = false
 proc instance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer =
         LicenseStupidTimerFactory_instanceSet = true
         LicenseStupidTimerFactory_instanceValue = newStupidTimer()
     LicenseStupidTimerFactory_instanceValue
+
 
 proc initLicenseStupidTimerFactory*(this: LicenseStupidTimerFactory) =
     discard
@@ -43,4 +45,10 @@ proc newLicenseStupidTimerFactory*(): LicenseStupidTimerFactory =
 
 proc getInstance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer {.discardable.} =
         return LicenseStupidTimerFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseStupidTimerFactory() {.used.} =
+        discard LicenseStupidTimerFactory.getInstance()
+        discard LicenseStupidTimerFactory.instance
+
 

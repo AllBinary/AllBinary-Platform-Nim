@@ -86,3 +86,9 @@ method logError*(this: OpenGLLogUtil, gl: GL10, image: Image) {.base.} =
             stringBuffer.append(image.toString())
             PreLogUtil.put(stringBuffer.toString(), this, this.LOG_ERROR)
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLLogUtil() {.used.} =
+        discard OpenGLLogUtil.getInstance()
+        discard OpenGLLogUtil.instance
+
+

@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CssPropertyValueData* = ref object of JObject
+        NAME*: string
+
+proc newCssPropertyValueData*(): CssPropertyValueData
+proc initCssPropertyValueData*(this: CssPropertyValueData)
+proc getInstance*(t: typedesc[CssPropertyValueData]): CssPropertyValueData {.discardable.}
 
 
-class CssPropertyValueData:
-    instance: CssPropertyValueData = None
+var CssPropertyValueData_instanceValue: CssPropertyValueData
+var CssPropertyValueData_instanceSet = false
+proc instance*(t: typedesc[CssPropertyValueData]): CssPropertyValueData =
+    if not CssPropertyValueData_instanceSet:
+        CssPropertyValueData_instanceSet = true
+        CssPropertyValueData_instanceValue = newCssPropertyValueData()
+    CssPropertyValueData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "CSS_PROPERTY_VALUE"
-    
 
-    @staticmethod
-    def getInstance() -> CssPropertyValueData:
+# Java field initializers run after the base initializer
+proc initFieldsCssPropertyValueData(this: CssPropertyValueData) =
+    this.NAME = "CSS_PROPERTY_VALUE"
+    discard
+
+proc getInstance*(t: typedesc[CssPropertyValueData]): CssPropertyValueData {.discardable.} =
         return CssPropertyValueData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initCssPropertyValueData*(this: CssPropertyValueData) =
+        this.initFieldsCssPropertyValueData()
+        discard
 
+proc newCssPropertyValueData*(): CssPropertyValueData =
+    result = CssPropertyValueData()
+    initCssPropertyValueData(result)
 
-def _CssPropertyValueData_instance() -> object:
-    return CssPropertyValueData()
+when defined(jStaticCheck):
+    proc jStaticCheckCssPropertyValueData() {.used.} =
+        discard CssPropertyValueData.getInstance()
+        discard CssPropertyValueData.instance
 
-lazy_static(CssPropertyValueData, "instance", _CssPropertyValueData_instance)
 

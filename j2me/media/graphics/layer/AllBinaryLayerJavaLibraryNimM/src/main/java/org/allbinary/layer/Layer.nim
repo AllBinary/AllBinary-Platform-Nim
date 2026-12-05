@@ -53,6 +53,7 @@ method paint*(this: Layer, graphics: Graphics) {.base.}
 method setLayerWidth*(this: Layer, width: int32) {.base.}
 method setLayerHeight*(this: Layer, height: int32) {.base.}
 method toStringAppend*(this: Layer, stringBuffer: StringMaker) {.base.}
+
 import org/allbinary/graphics/displayable/CanvasStrings as CanvasStringsModule
 export CanvasStringsModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -67,6 +68,7 @@ proc ID*(t: typedesc[Layer]): int32 =
         Layer_IDSet = true
         Layer_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
     Layer_IDValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLayer(this: Layer) =
@@ -143,4 +145,9 @@ method setLayerHeight*(this: Layer, height: int32) {.base.} =
 
 method toStringAppend*(this: Layer, stringBuffer: StringMaker) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayer() {.used.} =
+        discard Layer.ID
+
 

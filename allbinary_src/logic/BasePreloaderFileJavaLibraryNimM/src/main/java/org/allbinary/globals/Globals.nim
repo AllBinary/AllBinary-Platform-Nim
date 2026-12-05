@@ -30,6 +30,7 @@ proc newGlobals*(): Globals
 proc initGlobals*(this: Globals)
 proc getInstance*(t: typedesc[Globals]): Globals {.discardable.}
 method init*(this: Globals, classLoader: ClassLoader, pathString: string) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[Globals]): Globals =
         Globals_instanceSet = true
         Globals_instanceValue = newGlobals()
     Globals_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGlobals(this: Globals) =
@@ -95,4 +97,10 @@ method init*(this: Globals, classLoader: ClassLoader, pathString: string) {.base
         stringBuffer.append("Webapp Path Set To: ")
         stringBuffer.append(URLGLOBALS.getWebappPath())
         this.logUtil.putF(stringBuffer.toString(), this, commonStrings.INIT)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGlobals() {.used.} =
+        discard Globals.getInstance()
+        discard Globals.instance
+
 

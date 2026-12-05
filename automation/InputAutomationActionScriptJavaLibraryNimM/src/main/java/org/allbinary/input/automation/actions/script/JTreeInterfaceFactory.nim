@@ -1,40 +1,60 @@
-# 
-# To change this license header, choose License Headers in Project Properties. 
-# To change this template file, choose Tools | Templates 
-# and open the template in the editor.  
+#[
+  
+  To change this license header, choose License Headers in Project Properties. 
+  To change this template file, choose Tools | Templates 
+  and open the template in the editor.  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/actions/script/JTreeInterface as JTreeInterfaceModule
+export JTreeInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    JTreeInterfaceFactory* = ref object of JObject
+        jTreeInterface*: JTreeInterface
+
+proc newJTreeInterfaceFactory*(): JTreeInterfaceFactory
+proc getInstance*(t: typedesc[JTreeInterfaceFactory]): JTreeInterfaceFactory {.discardable.}
+method set*(this: JTreeInterfaceFactory, jTreeInterface: JTreeInterface) {.base.}
+method getJTreeInterface*(this: JTreeInterfaceFactory): JTreeInterface {.base, discardable.}
 
 
-class JTreeInterfaceFactory:
-    instance: JTreeInterfaceFactory = None
+var JTreeInterfaceFactory_instanceValue: JTreeInterfaceFactory
+var JTreeInterfaceFactory_instanceSet = false
+proc instance*(t: typedesc[JTreeInterfaceFactory]): JTreeInterfaceFactory =
+    if not JTreeInterfaceFactory_instanceSet:
+        JTreeInterfaceFactory_instanceSet = true
+        JTreeInterfaceFactory_instanceValue = newJTreeInterfaceFactory()
+    JTreeInterfaceFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.jTreeInterface: JTreeInterface = None
 
-    def __init__(self) -> None:
-        self._init_fields()
+# Java field initializers run after the base initializer
+proc initFieldsJTreeInterfaceFactory(this: JTreeInterfaceFactory) =
     
+    discard
 
-    @staticmethod
-    def getInstance() -> JTreeInterfaceFactory:
+proc initJTreeInterfaceFactory*(this: JTreeInterfaceFactory) =
+    this.initFieldsJTreeInterfaceFactory()
+
+proc newJTreeInterfaceFactory*(): JTreeInterfaceFactory =
+    result = JTreeInterfaceFactory()
+    initJTreeInterfaceFactory(result)
+
+proc getInstance*(t: typedesc[JTreeInterfaceFactory]): JTreeInterfaceFactory {.discardable.} =
         return JTreeInterfaceFactory.instance
-    
 
-    def set(self, jTreeInterface: JTreeInterface) -> None:
-        self.jTreeInterface = jTreeInterface
-    
+method set*(this: JTreeInterfaceFactory, jTreeInterface: JTreeInterface) {.base.} =
+        this.jTreeInterface = jTreeInterface
 
-    def getJTreeInterface(self) -> JTreeInterface:
-        return self.jTreeInterface
+method getJTreeInterface*(this: JTreeInterfaceFactory): JTreeInterface {.base, discardable.} =
+        return this.jTreeInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckJTreeInterfaceFactory() {.used.} =
+        discard JTreeInterfaceFactory.getInstance()
+        discard JTreeInterfaceFactory.instance
 
-def _JTreeInterfaceFactory_instance() -> object:
-    return JTreeInterfaceFactory()
-
-lazy_static(JTreeInterfaceFactory, "instance", _JTreeInterfaceFactory_instance)
 

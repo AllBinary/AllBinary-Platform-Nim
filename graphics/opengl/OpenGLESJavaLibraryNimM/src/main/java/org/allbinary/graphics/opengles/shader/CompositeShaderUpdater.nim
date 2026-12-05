@@ -94,6 +94,12 @@ method onSurfaceCreated*(this: CompositeShaderUpdater, gl: GL10, eglConfig: EGLC
 method onSurfaceDestroyed*(this: CompositeShaderUpdater, gl: GL10) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckCompositeShaderUpdater() {.used.} =
+        discard CompositeShaderUpdater.getInstance()
+        discard CompositeShaderUpdater.instanceC
+
+
 when declared(newCompositeShaderUpdaterHook4):
     newCompositeShaderUpdaterHook4 = proc (uniformBlockArray: JArray[string], uniformArray: JArray[string], attributeArray: JArray[string], attributeHandleArray: JArray[int32]): ShaderUpdater = newCompositeShaderUpdater(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
 

@@ -35,6 +35,7 @@ proc initImageArrayRotationAnimation*(this: ImageArrayRotationAnimation, imageAr
 proc createAnimation*(t: typedesc[ImageArrayRotationAnimation], anyType: JObject, animationBehavior: AnimationBehavior): ImageArrayRotationAnimation {.discardable.}
 method initImageArray*(this: ImageArrayRotationAnimation, imageArray: JArray[Image], angleInfo: AngleInfo, totalAngle: int32) {.base.}
 method setImageArray*(this: ImageArrayRotationAnimation, imageArray: JArray[Image])
+
 import org/allbinary/animation/image/ImageArrayRotationAnimationInfo as ImageArrayRotationAnimationInfoModule
 export ImageArrayRotationAnimationInfoModule
 
@@ -66,6 +67,11 @@ method initImageArray*(this: ImageArrayRotationAnimation, imageArray: JArray[Ima
 method setImageArray*(this: ImageArrayRotationAnimation, imageArray: JArray[Image]) =
         jSuperStatement(procCall ImageArrayBaseRotationAnimation(this).setImageArray(imageArray))
         this.angleInfo.adjustAngle(0)
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageArrayRotationAnimation() {.used.} =
+        discard ImageArrayRotationAnimation.createAnimation(default(JObject), default(AnimationBehavior))
+
 
 when declared(newImageArrayRotationAnimationHook4):
     newImageArrayRotationAnimationHook4 = proc (imageArray: JArray[Image], angleInfo: AngleInfo, totalAngle: int32, animationBehavior: AnimationBehavior): ImageArrayBaseRotationAnimation = newImageArrayRotationAnimation(imageArray, angleInfo, totalAngle, animationBehavior)

@@ -1,38 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init.db
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DbInitInfo as DbInitInfoModule
+export DbInitInfoModule
 
-from org.allbinary.business.init.db.DbInitInfo import DbInitInfo
+type
+    InventoryDbInitInfo* = ref object of DbInitInfo
+
+proc newInventoryDbInitInfo*(): InventoryDbInitInfo
+proc newInventoryDbInitInfo*(read: bool): InventoryDbInitInfo
+proc initInventoryDbInitInfo*(this: InventoryDbInitInfo)
+proc initInventoryDbInitInfo*(this: InventoryDbInitInfo, read: bool)
+
+var InventoryDbInitInfo_INITFILEValue: string
+var InventoryDbInitInfo_INITFILESet = false
+proc INITFILE*(t: typedesc[InventoryDbInitInfo]): string =
+    if not InventoryDbInitInfo_INITFILESet:
+        InventoryDbInitInfo_INITFILESet = true
+        InventoryDbInitInfo_INITFILEValue = "inventorydbinitdata.dat"
+    InventoryDbInitInfo_INITFILEValue
 
 
-class InventoryDbInitInfo(DbInitInfo):
-    INITFILE: str = "inventorydbinitdata.dat"
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initInventoryDbInitInfo*(this: InventoryDbInitInfo) =
+        initDbInitInfo(this, InventoryDbInitInfo.INITFILE, true)
 
-    def _constructor0(self) -> None:
-        super().__init__(InventoryDbInitInfo.INITFILE, True)
-    
+proc newInventoryDbInitInfo*(): InventoryDbInitInfo =
+    result = InventoryDbInitInfo()
+    initInventoryDbInitInfo(result)
 
-    def _constructor1(self, read: bool) -> None:
-        super().__init__(InventoryDbInitInfo.INITFILE, read)
+proc initInventoryDbInitInfo*(this: InventoryDbInitInfo, read: bool) =
+        initDbInitInfo(this, InventoryDbInitInfo.INITFILE, read)
 
+proc newInventoryDbInitInfo*(read: bool): InventoryDbInitInfo =
+    result = InventoryDbInitInfo()
+    initInventoryDbInitInfo(result, read)
+
+when declared(newInventoryDbInitInfoHook0):
+    newInventoryDbInitInfoHook0 = proc (): DbInitInfo = newInventoryDbInitInfo()
+
+when declared(newInventoryDbInitInfoHook1):
+    newInventoryDbInitInfoHook1 = proc (read: bool): DbInitInfo = newInventoryDbInitInfo(read)
 

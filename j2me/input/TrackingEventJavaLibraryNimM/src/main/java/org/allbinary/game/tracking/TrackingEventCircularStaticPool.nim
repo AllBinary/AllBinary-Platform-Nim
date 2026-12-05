@@ -32,6 +32,7 @@ proc newTrackingEventCircularStaticPool*(): TrackingEventCircularStaticPool
 proc getInstance*(t: typedesc[TrackingEventCircularStaticPool]): TrackingEventCircularStaticPool {.discardable.}
 method init*(this: TrackingEventCircularStaticPool) {.base.}
 method getNextInstance*(this: TrackingEventCircularStaticPool, layerInterface: AllBinaryLayer): TrackingEvent {.base, discardable.}
+
 import org/allbinary/game/tracking/TrackingEventFactory as TrackingEventFactoryModule
 export TrackingEventFactoryModule
 
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[TrackingEventCircularStaticPool]): TrackingEventCircu
 proc `instance=`*(t: typedesc[TrackingEventCircularStaticPool], value: TrackingEventCircularStaticPool) =
     TrackingEventCircularStaticPool_instanceSet = true
     TrackingEventCircularStaticPool_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTrackingEventCircularStaticPool(this: TrackingEventCircularStaticPool) =
@@ -68,4 +70,10 @@ method getNextInstance*(this: TrackingEventCircularStaticPool, layerInterface: A
         var trackingEvent: TrackingEvent = TrackingEvent(JObject(this.EVENT_POOL.getNextInstance()))
         trackingEvent.setLayerInterfaceForCircularStaticPool(layerInterface)
         return trackingEvent
+
+when defined(jStaticCheck):
+    proc jStaticCheckTrackingEventCircularStaticPool() {.used.} =
+        discard TrackingEventCircularStaticPool.getInstance()
+        discard TrackingEventCircularStaticPool.instance
+
 

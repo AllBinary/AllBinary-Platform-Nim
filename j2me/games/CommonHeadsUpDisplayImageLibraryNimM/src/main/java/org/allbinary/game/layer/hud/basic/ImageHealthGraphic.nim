@@ -1,55 +1,79 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.basic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/AnimationInterface as AnimationInterfaceModule
+export AnimationInterfaceModule
+import org/allbinary/game/health/HealthInterface as HealthInterfaceModule
+export HealthInterfaceModule
+import org/allbinary/game/layer/hud/basic/HealthGraphic as HealthGraphicModule
+export HealthGraphicModule
 
-from org.allbinary.game.layer.hud.basic.HealthGraphic import HealthGraphic
+type
+    ImageHealthGraphic* = ref object of HealthGraphic
+        image*: JArray[Image]
+
+proc newImageHealthGraphic*(animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32): ImageHealthGraphic
+proc initImageHealthGraphic*(this: ImageHealthGraphic, animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32)
+method paint*(this: ImageHealthGraphic, graphics: Graphics)
+
+import org/allbinary/graphics/Anchor as AnchorModule
+export AnchorModule
+import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
+export ImageCacheFactoryModule
 
 
-class ImageHealthGraphic(HealthGraphic):
-
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.image: list[Image] = None
+# Java field initializers run after the base initializer
+proc initFieldsImageHealthGraphic(this: ImageHealthGraphic) =
     
+    discard
 
-    def __init__(self, animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int, direction: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationInterface import AnimationInterface
-        from org.allbinary.game.health.HealthInterface import HealthInterface
-        from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-        super().__init__(animationInterface, healthInterface, location, direction)
-        self._init_fields()
-        self.image = [None] * (self.healthInterface.getMaxHealth())
-        imageCacheFactory: ImageCacheFactory = ImageCacheFactory.getInstance()
-        for numOfHealth in range(0, self.max + 1):
-            self.image[numOfHealth] = imageCacheFactory.get(self, numOfHealth + 1 * 10, 10)
-        for numOfHealth in range(0, self.max + 1):
-            for index in range(0, numOfHealth):
-                self.animationInterface.paint(self.image[numOfHealth].getGraphics(), numOfHealth * 10, 0)
-    
+proc initImageHealthGraphic*(this: ImageHealthGraphic, animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32) =
+        initHealthGraphic(this, animationInterface, healthInterface, location, direction)
+        this.initFieldsImageHealthGraphic()
+        this.image = newJArray[Image](this.healthInterface.getMaxHealth(), default(Image))
+        var imageCacheFactory: ImageCacheFactory = ImageCacheFactory.getInstance()
+        block:
+            var numOfHealth: int32 = 0
+            while numOfHealth <= this.max:
+                defer: numOfHealth = numOfHealth +% 1
+                this.image[numOfHealth] = imageCacheFactory.get(this, numOfHealth +% 1 * 10, 10)
+        block:
+            var numOfHealth: int32 = 0
+            while numOfHealth <= this.max:
+                defer: numOfHealth = numOfHealth +% 1
+                block:
+                    var index: int32 = 0
+                    while index < numOfHealth:
+                        defer: index = index +% 1
+                        this.animationInterface.paint(this.image[numOfHealth].getGraphics(), numOfHealth *% 10, 0)
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.Anchor import Anchor
-        graphics.drawImage(self.image[self.max], self.x, self.y, Anchor.TOP_LEFT)
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.animation.AnimationInterface import AnimationInterface
-# from org.allbinary.game.health.HealthInterface import HealthInterface
-# from org.allbinary.graphics.Anchor import Anchor
-# from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
+proc newImageHealthGraphic*(animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32): ImageHealthGraphic =
+    result = ImageHealthGraphic()
+    initImageHealthGraphic(result, animationInterface, healthInterface, location, direction)
 
+method paint*(this: ImageHealthGraphic, graphics: Graphics) =
+        graphics.drawImage(this.image[this.max], this.x, this.y, Anchor.TOP_LEFT)
+
+when declared(newImageHealthGraphicHook4):
+    newImageHealthGraphicHook4 = proc (animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32): HealthGraphic = newImageHealthGraphic(animationInterface, healthInterface, location, direction)
 

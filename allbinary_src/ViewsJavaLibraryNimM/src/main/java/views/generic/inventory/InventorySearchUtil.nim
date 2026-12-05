@@ -1,242 +1,273 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InventorySearchUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        commonPhoneStrings*: CommonPhoneStrings
+        basicItemData*: BasicItemData
+
+proc newInventorySearchUtil*(): InventorySearchUtil
+proc getInstance*(t: typedesc[InventorySearchUtil]): InventorySearchUtil {.discardable.}
+method getBasicItemIdColumn*(this: InventorySearchUtil, searchRequest: SearchRequest): BasicArrayList {.base, discardable.}
+method getNoResults*(this: InventorySearchUtil, viewDocumentInterface: TransformDocumentInterface, inventoryNode: Node): string {.base, discardable.}
+method search*(this: InventorySearchUtil, abeClientInformation: AbeClientInformationInterface, searchRequest: SearchRequest, column: BasicArrayList): JArray[string] {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/inventory/InventoryData as InventoryDataModule
+export InventoryDataModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketData as BasketDataModule
+export BasketDataModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemView as BasicItemViewModule
+export BasicItemViewModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
+import org/allbinary/logic/control/search/SearchParams as SearchParamsModule
+export SearchParamsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/logic/visual/transform/StoreTransformer as StoreTransformerModule
+export StoreTransformerModule
+import org/allbinary/logic/visual/transform/data/TransformStoreDocumentFactory as TransformStoreDocumentFactoryModule
+export TransformStoreDocumentFactoryModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpSearch as TransformInfoHttpSearchModule
+export TransformInfoHttpSearchModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/generic/inventory/InventoryColumnUtil as InventoryColumnUtilModule
+export InventoryColumnUtilModule
+
+var InventorySearchUtil_instanceValue: InventorySearchUtil
+var InventorySearchUtil_instanceSet = false
+proc instance*(t: typedesc[InventorySearchUtil]): InventorySearchUtil =
+    if not InventorySearchUtil_instanceSet:
+        InventorySearchUtil_instanceSet = true
+        InventorySearchUtil_instanceValue = newInventorySearchUtil()
+    InventorySearchUtil_instanceValue
 
 
-class InventorySearchUtil:
-    instance: InventorySearchUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsInventorySearchUtil(this: InventorySearchUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonPhoneStrings = CommonPhoneStrings.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
+proc initInventorySearchUtil*(this: InventorySearchUtil) =
+    this.initFieldsInventorySearchUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newInventorySearchUtil*(): InventorySearchUtil =
+    result = InventorySearchUtil()
+    initInventorySearchUtil(result)
 
-    @staticmethod
-    def getInstance() -> InventorySearchUtil:
+proc getInstance*(t: typedesc[InventorySearchUtil]): InventorySearchUtil {.discardable.} =
         return InventorySearchUtil.instance
-    
 
-    # throws Exception
-    def getBasicItemIdColumn(self, searchRequest: SearchRequest) -> BasicArrayList:
-        from views.generic.inventory.InventoryColumnUtil import InventoryColumnUtil
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        inventoryEntityInterface: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-        storeFrontInterface: StoreFrontInterface = searchRequest.getStoreFront()
-        inventorySearchUtil: InventoryColumnUtil = InventoryColumnUtil.getInstance()
-        column: BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, storeFrontInterface.getCategoryPath(), self.basicItemData.ID)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
-            self.logUtil.putF("Number Of Items Found: " + str(column.size()), self, "search")
-        subStoreVector: BasicArrayList = storeFrontInterface.getSubStores()
-        size: int = subStoreVector.size()
-        for index in range(0, size):
-            subStore: str = subStoreVector.get(index)
-            substoreIdColumn: BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, subStore, self.basicItemData.ID)
-            column.addAllList(substoreIdColumn)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
-            self.logUtil.putF("Number Of Items Found Including SubStores: " + str(column.size()), self, "search")
+method getBasicItemIdColumn*(this: InventorySearchUtil, searchRequest: SearchRequest): BasicArrayList {.base, discardable.} =
+        var inventoryEntityInterface: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+        var storeFrontInterface: StoreFrontInterface = searchRequest.getStoreFront()
+        var inventorySearchUtil: InventoryColumnUtil = InventoryColumnUtil.getInstance()
+        var column: BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, storeFrontInterface.getCategoryPath(), this.basicItemData.ID)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
+            this.logUtil.putF(jstr("Number Of Items Found: ") & jstr(column.size()), this, "search")
+        var subStoreVector: BasicArrayList = storeFrontInterface.getSubStores()
+        var size: int32 = subStoreVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var subStore: string = jstr(subStoreVector.get(index))
+                var substoreIdColumn: BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, subStore, this.basicItemData.ID)
+                column.addAllList(substoreIdColumn)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
+            this.logUtil.putF(jstr("Number Of Items Found Including SubStores: ") & jstr(column.size()), this, "search")
         return column
-    
 
-    # throws Exception
-    def getNoResults(self, viewDocumentInterface: TransformDocumentInterface, inventoryNode: Node) -> str:
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        from org.w3c.dom.Node import Node
-        inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_PAGES, self.commonPhoneStrings.ZERO))
-        inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS, self.commonPhoneStrings.ZERO))
-        success: str = XmlDocumentHelper.toString(viewDocumentInterface.getDoc())
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
-            self.logUtil.putF("No Results Xml: " + success, self, "search")
+method getNoResults*(this: InventorySearchUtil, viewDocumentInterface: TransformDocumentInterface, inventoryNode: Node): string {.base, discardable.} =
+        inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_PAGES, this.commonPhoneStrings.ZERO))
+        inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS, this.commonPhoneStrings.ZERO))
+        var success: string = XmlDocumentHelper.toString(viewDocumentInterface.getDoc())
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
+            this.logUtil.putF(jstr("No Results Xml: ") & jstr(success), this, "search")
         return success
-    
 
-    def search(self, abeClientInformation: AbeClientInformationInterface, searchRequest: SearchRequest, column: BasicArrayList) -> list[str]:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.commerce.inventory.InventoryData import InventoryData
-        from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.control.search.SearchParams import SearchParams
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.StoreTransformer import StoreTransformer
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        from org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory import TransformStoreDocumentFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch import TransformInfoHttpSearch
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method search*(this: InventorySearchUtil, abeClientInformation: AbeClientInformationInterface, searchRequest: SearchRequest, column: BasicArrayList): JArray[string] {.base, discardable.} =
         try:
-            inventoryEntityInterface: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            searchParams: SearchParams = searchRequest.getParams()
-            startPage: int = int(searchParams.getStartPageInt())
-            endPage: int = int(searchParams.getEndPageInt())
-            pageLength: int = int(searchParams.getLengthInt())
-            savedPagesInRange: int = 0
-            columnValueHashMap: HashMap = searchParams.get()
-            keyword: str = Replace("-", CommonSeps.getInstance().SPACE).all(columnValueHashMap.get(self.basicItemData.KEYWORDS))
+            var inventoryEntityInterface: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            var searchParams: SearchParams = searchRequest.getParams()
+            var startPage: int32 = searchParams.getStartPageInt().intValue()
+            var endPage: int32 = searchParams.getEndPageInt().intValue()
+            var pageLength: int32 = searchParams.getLengthInt().intValue()
+            var savedPagesInRange: int32 = 0
+            var columnValueHashMap: HashMap = searchParams.get()
+            var keyword: string = newReplace("-", CommonSeps.getInstance().SPACE).all(jstr(columnValueHashMap.get(this.basicItemData.KEYWORDS)))
             if StringValidationUtil.getInstance().isEmpty(keyword):
-                return None
-            stringBuffer: StringMaker = StringMaker()
+                return nil
+            var stringBuffer: StringMaker = newStringMaker()
             if startPage >= 0:
                 if pageLength == 0:
                     pageLength = SearchData.DEFAULT_PAGE_LENGTH
-                MAXPAGES: int = 100
-                productListingPages: list[str] = [None] * (MAXPAGES)
-                documents: list[Document] = [None] * (MAXPAGES)
-                inventoryNodes: list[Node] = [None] * (MAXPAGES)
-                keyword = keyword.upper()
-                lastPage: int = -1
-                numberOfResultsOnCurrentPage: int = 0
-                numberOfResults: int = 0
-                viewDocumentInterface: TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
-                inventoryNode: Node = viewDocumentInterface.getDoc().createElement(InventoryData.INVENTORY)
+                let MAXPAGES: int32 = 100
+                let productListingPages: JArray[string] = newJArray[system.string](MAXPAGES, "")
+                let documents: JArray[Document] = newJArray[Document](MAXPAGES, default(Document))
+                let inventoryNodes: JArray[Node] = newJArray[Node](MAXPAGES, default(Node))
+                keyword = jToUpperCase(keyword)
+                var lastPage: int32 = -1
+                var numberOfResultsOnCurrentPage: int32 = 0
+                var numberOfResults: int32 = 0
+                var viewDocumentInterface: TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
+                var inventoryNode: Node = viewDocumentInterface.getDoc().createElement(InventoryData.INVENTORY)
                 viewDocumentInterface.getBaseNode().appendChild(inventoryNode)
-                inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.PAGE, str(int(startPage))))
-                if searchRequest.getFileBaseName() is not None:
+                inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.PAGE, startPage.toString()))
+                if (not jIsNil(searchRequest.getFileBaseName())):
                     inventoryNode.appendChild(searchRequest.getFileBaseNameNode(viewDocumentInterface.getDoc()))
-                currentPage: int = -1
-                size: int = column.size()
-                for index in range(0, size):
-                    product: str = str(column.get(index))
-                    itemInterface: ItemInterface = inventoryEntityInterface.getItem(product)
-                    keywords: str = itemInterface.getKeywords()
-                    keywords = keywords.upper()
-                    if keywords.find(keyword) != -1:
-                        if currentPage + 1 >= startPage and currentPage + 1 <= endPage:
-                            itemNode: Node = BasicItemView(itemInterface, BasicArrayListD()).toXmlNode(viewDocumentInterface.getDoc())
-                            itemNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), BasketData.ITEMTOTALINBASKET, self.commonPhoneStrings.ONE))
-                            inventoryNode.appendChild(itemNode.cloneNode(True))
-                        currentPage = (int((numberOfResults + 1) / pageLength)) - 1
-                        numberOfResultsOnCurrentPage += 1
-                        if lastPage < currentPage:
-                            if currentPage >= startPage and currentPage <= endPage:
-                                inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, str(int(numberOfResultsOnCurrentPage))))
-                                documents[currentPage] = viewDocumentInterface.getDoc()
-                                inventoryNodes[currentPage] = inventoryNode
-                                savedPagesInRange += 1
-                                viewDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
-                                inventoryNode = viewDocumentInterface.getDoc().createElement(InventoryData.INVENTORY)
-                                viewDocumentInterface.getBaseNode().appendChild(inventoryNode)
-                                inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.PAGE, str(int(currentPage + 1))))
-                                if searchRequest.getFileBaseName() is not None:
-                                    inventoryNode.appendChild(searchRequest.getFileBaseNameNode(viewDocumentInterface.getDoc()))
-                            lastPage = currentPage
-                            numberOfResultsOnCurrentPage = 0
-                        numberOfResults += 1
-                        if lastPage >= MAXPAGES - 1:
-                            break
-                if numberOfResultsOnCurrentPage > 0 and (currentPage + 1 >= startPage and currentPage + 1 <= endPage):
-                    inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, str(int(numberOfResultsOnCurrentPage - 1))))
-                    documents[lastPage + 1] = viewDocumentInterface.getDoc()
-                    inventoryNodes[lastPage + 1] = inventoryNode
-                    savedPagesInRange += 1
+                var currentPage: int32 = -1
+                let size: int32 = column.size()
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var product: string = jNewString(jstr(column.get(index)))
+                        var itemInterface: ItemInterface = inventoryEntityInterface.getItem(product)
+                        var keywords: string = itemInterface.getKeywords()
+                        keywords = jToUpperCase(keywords)
+                        if jIndexOf(keywords, keyword) != -1:
+                            if currentPage +% 1 >= startPage and currentPage +% 1 <= endPage:
+                                var itemNode: Node = newBasicItemView(itemInterface, newBasicArrayListD()).toXmlNode(viewDocumentInterface.getDoc())
+                                itemNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), BasketData.ITEMTOTALINBASKET, this.commonPhoneStrings.ONE))
+                                inventoryNode.appendChild(itemNode.cloneNode(true))
+                            currentPage = ((numberOfResults +% 1) div pageLength) -% 1
+                            numberOfResultsOnCurrentPage = numberOfResultsOnCurrentPage +% 1
+                            if lastPage < currentPage:
+                                if currentPage >= startPage and currentPage <= endPage:
+                                    inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, numberOfResultsOnCurrentPage.toString()))
+                                    documents[currentPage] = viewDocumentInterface.getDoc()
+                                    inventoryNodes[currentPage] = inventoryNode
+                                    savedPagesInRange = savedPagesInRange +% 1
+                                    viewDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
+                                    inventoryNode = viewDocumentInterface.getDoc().createElement(InventoryData.INVENTORY)
+                                    viewDocumentInterface.getBaseNode().appendChild(inventoryNode)
+                                    inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.PAGE, currentPage +% 1.toString()))
+                                    if (not jIsNil(searchRequest.getFileBaseName())):
+                                        inventoryNode.appendChild(searchRequest.getFileBaseNameNode(viewDocumentInterface.getDoc()))
+                                lastPage = currentPage
+                                numberOfResultsOnCurrentPage = 0
+                            numberOfResults = numberOfResults +% 1
+                            if lastPage >= MAXPAGES -% 1:
+                                break
+                if numberOfResultsOnCurrentPage > 0 and (currentPage +% 1 >= startPage and currentPage +% 1 <= endPage):
+                    inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, numberOfResultsOnCurrentPage -% 1.toString()))
+                    documents[lastPage +% 1] = viewDocumentInterface.getDoc()
+                    inventoryNodes[lastPage +% 1] = inventoryNode
+                    savedPagesInRange = savedPagesInRange +% 1
                 if numberOfResultsOnCurrentPage > 0:
-                    lastPage += 1
-                if endPage > MAXPAGES - 1:
-                    endPage = MAXPAGES - 1
-                for index in range(startPage, endPage + 1):
-                    if index <= lastPage:
-                        tempDocument: Document = documents[index]
-                        inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, str(int(lastPage + 1))))
-                        inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_ITEMS, str(int(numberOfResults))))
-                        for pageIndex in range(0, lastPage + 1):
-                            stringBuffer.delete(0, stringBuffer.length())
-                            stringBuffer.append(searchRequest.getFileBaseName())
-                            if stringBuffer.length() > 0:
-                                if pageIndex != 0:
-                                    stringBuffer.append(str(pageIndex))
-                                inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, str(pageIndex), str(stringBuffer)))
-                            else:
-                                inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, str(pageIndex), SearchData.SEARCH))
-                        success: str = XmlDocumentHelper.toString(tempDocument)
-                        productListingPages[index] = StoreTransformer(abeClientInformation, TransformInfoHttpSearch(searchRequest)).translate(success)
+                    lastPage = lastPage +% 1
+                if endPage > MAXPAGES -% 1:
+                    endPage = MAXPAGES -% 1
+                block:
+                    var index: int32 = startPage
+                    while index <= endPage:
+                        defer: index = index +% 1
+                        if index <= lastPage:
+                            var tempDocument: Document = documents[index]
+                            inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, lastPage +% 1.toString()))
+                            inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_ITEMS, numberOfResults.toString()))
+                            block:
+                                var pageIndex: int32 = 0
+                                while pageIndex <= lastPage:
+                                    defer: pageIndex = pageIndex +% 1
+                                    stringBuffer.delete(0, stringBuffer.length())
+                                    stringBuffer.append(searchRequest.getFileBaseName())
+                                    if stringBuffer.length() > 0:
+                                        if pageIndex != 0:
+                                            stringBuffer.append(jstr(pageIndex))
+                                        inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, jstr(pageIndex), stringBuffer.toString()))
+                                        discard
+                                    else:
+                                        inventoryNodes[index].appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.PAGE_INFO, jstr(pageIndex), SearchData.SEARCH))
+                            var success: string = XmlDocumentHelper.toString(tempDocument)
+                            productListingPages[index] = newStoreTransformer(abeClientInformation, TransformInfoInterface(JObject(newTransformInfoHttpSearch(searchRequest)))).translate(success)
                 if savedPagesInRange == 0:
-                    result: str = self.getNoResults(viewDocumentInterface, inventoryNode)
-                    productListingPages[0] = StoreTransformer(abeClientInformation, TransformInfoHttpSearch(searchRequest)).translate(result)
+                    var jresult: string = this.getNoResults(viewDocumentInterface, inventoryNode)
+                    productListingPages[0] = newStoreTransformer(abeClientInformation, newTransformInfoHttpSearch(searchRequest)).translate(jresult)
                 return productListingPages
             else:
-                return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "search", e)
-            return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.InventoryData import InventoryData
-# from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchData import SearchData
-# from org.allbinary.logic.control.search.SearchParams import SearchParams
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.StoreTransformer import StoreTransformer
-# from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-# from org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory import TransformStoreDocumentFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch import TransformInfoHttpSearch
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+                return nil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.FAILURE, this, "search", e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckInventorySearchUtil() {.used.} =
+        discard InventorySearchUtil.getInstance()
+        discard InventorySearchUtil.instance
 
-def _InventorySearchUtil_instance() -> object:
-    return InventorySearchUtil()
-
-lazy_static(InventorySearchUtil, "instance", _InventorySearchUtil_instance)
 

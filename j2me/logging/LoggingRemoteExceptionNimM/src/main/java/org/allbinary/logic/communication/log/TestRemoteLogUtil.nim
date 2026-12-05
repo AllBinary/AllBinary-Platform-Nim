@@ -1,41 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+
+type
+    TestRemoteLogUtil* = ref object of JObject
+
+proc newTestRemoteLogUtil*(): TestRemoteLogUtil
+proc initTestRemoteLogUtil*(this: TestRemoteLogUtil)
+proc main*(t: typedesc[TestRemoteLogUtil], args: JArray[string])
+
+var TestRemoteLogUtil_PATHValue: string
+var TestRemoteLogUtil_PATHSet = false
+proc PATH*(t: typedesc[TestRemoteLogUtil]): string =
+    if not TestRemoteLogUtil_PATHSet:
+        TestRemoteLogUtil_PATHSet = true
+        TestRemoteLogUtil_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+    TestRemoteLogUtil_PATHValue
+
+import org/allbinary/globals/Globals as GlobalsModule
+export GlobalsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
 
+proc initTestRemoteLogUtil*(this: TestRemoteLogUtil) =
+        Globals.getInstance().init(jClassName(this).getClassLoader(), TestRemoteLogUtil.PATH)
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        logUtil.put(commonStrings.EXCEPTION, "Test", "TestClass", newJException("Exception", "Pretend Exception"))
 
-class TestRemoteLogUtil:
-    PATH: str = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
-    
+proc newTestRemoteLogUtil*(): TestRemoteLogUtil =
+    result = TestRemoteLogUtil()
+    initTestRemoteLogUtil(result)
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.globals.Globals import Globals
-        from org.allbinary.string.CommonStrings import CommonStrings
-        Globals.getInstance().init(type(self).getClassLoader(), TestRemoteLogUtil.PATH)
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        logUtil.put(commonStrings.EXCEPTION, "Test", "TestClass", Exception("Pretend Exception"))
-    
+proc main*(t: typedesc[TestRemoteLogUtil], args: JArray[string]) =
+        discard newTestRemoteLogUtil()
 
-    # throws Exception
-    @staticmethod
-    def main(args: list[str]) -> None:
-        TestRemoteLogUtil()
-# from org.allbinary.globals.Globals import Globals
-# from org.allbinary.string.CommonStrings import CommonStrings
+when defined(jStaticCheck):
+    proc jStaticCheckTestRemoteLogUtil() {.used.} =
+        TestRemoteLogUtil.main(default(JArray[string]))
 
 

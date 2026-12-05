@@ -34,6 +34,7 @@ type
 proc newXYOscillateVelocityMovement*(speedBasicDecimal: BasicDecimal, oscillateMin: int32, oscillateMax: int32): XYOscillateVelocityMovement
 proc initXYOscillateVelocityMovement*(this: XYOscillateVelocityMovement, speedBasicDecimal: BasicDecimal, oscillateMin: int32, oscillateMax: int32)
 method process*(this: XYOscillateVelocityMovement, layer: AllBinaryGameLayer)
+
 import org/allbinary/game/physics/velocity/VelocityProperties as VelocityPropertiesModule
 export VelocityPropertiesModule
 
@@ -61,12 +62,14 @@ method process*(this: XYOscillateVelocityMovement, layer: AllBinaryGameLayer) =
         if this.oscillate < this.oscillateMin:
             this.oscillatePositive = true
             this.getVelocityProperties().getVelocityYBasicDecimalP().addint(3000)
+            discard
         elif this.oscillate > this.oscillateMax:
             this.oscillatePositive = false
             this.getVelocityProperties().getVelocityYBasicDecimalP().subtractint(3000)
         if this.oscillatePositive:
             this.oscillate = this.oscillate +% 1
             this.getVelocityProperties().getVelocityXBasicDecimalP().addint(5000)
+            discard
         else:
             this.oscillate = this.oscillate -% 1
             this.getVelocityProperties().getVelocityXBasicDecimalP().subtractint(5000)

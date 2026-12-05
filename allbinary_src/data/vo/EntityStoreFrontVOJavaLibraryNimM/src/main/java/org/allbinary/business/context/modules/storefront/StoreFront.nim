@@ -1,919 +1,898 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/configuration/ContextConfigurationInterface as ContextConfigurationInterfaceModule
+export ContextConfigurationInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/io/path/AbPathUtil as AbPathUtilModule
+export AbPathUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
 
-import datetime
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
+type
+    StoreFront* = ref object of StoreFrontInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        directory*: Directory
+        stringUtil*: StringUtil
+        abPathUtil*: AbPathUtil
+        name*: string
+        basketName*: string
+        homeHostName*: string
+        homeHostNamePath*: AbPath
+        hostName*: string
+        hostNamePath*: AbPath
+        testHomeHostName*: string
+        testHomeHostNamePath*: AbPath
+        testHostName*: string
+        testHostNamePath*: AbPath
+        imagePath*: AbPath
+        staticPath*: AbPath
+        categoryPath*: AbPath
+        inventoryControl*: string
+        contextConfigurationInterface*: ContextConfigurationInterface
+        subStores*: string
+        tagLocation*: string
+        packageLocation*: string
+        ftp*: string
+        ftpPath*: AbPath
+        ftpUserName*: string
+        ftpPassword*: string
+        testFtp*: string
+        testFtpPath*: AbPath
+        testFtpUserName*: string
+        testFtpPassword*: string
+        timeCreated*: string
+        lastModified*: string
+        MINCHAR*: int32
+        MINSTORENAMELENGTH*: int32
+        MAXCHAR*: int32
+        EMPTY_STRING*: string
+        ONE_EMPTY_STRING_ARRAY*: JArray[string]
+
+proc newStoreFront*(): StoreFront
+proc newStoreFront*(request: HttpServletRequest): StoreFront
+proc newStoreFront*(hashMap: HashMap): StoreFront
+proc initStoreFront*(this: StoreFront)
+proc initStoreFront*(this: StoreFront, request: HttpServletRequest)
+proc initStoreFront*(this: StoreFront, hashMap: HashMap)
+method isColumn*(this: StoreFront, columnName: string): bool {.base, discardable.}
+method createPath*(this: StoreFront, key: string, hashMap: HashMap): AbPath {.base, discardable.}
+method createPath*(this: StoreFront, append: string, key: string, hashMap: HashMap): AbPath {.base, discardable.}
+method get*(this: StoreFront, key: string, hashMap: HashMap): string {.base, discardable.}
+method create*(this: StoreFront, append: string, key: string, hashMap: HashMap): string {.base, discardable.}
+method getFormData*(this: StoreFront, storeHashMap: HashMap) {.base.}
+method isNameValid*(this: StoreFront): bool {.discardable.}
+method isValid*(this: StoreFront): bool {.discardable.}
+method nameValidationInfo*(this: StoreFront): string {.discardable.}
+method validationInfo*(this: StoreFront): string {.discardable.}
+method getTestHtmlPath*(this: StoreFront): string {.discardable.}
+method getCurrentHostName*(this: StoreFront): string {.discardable.}
+method getCurrentHostNamePath*(this: StoreFront): string {.discardable.}
+method getCurrentHomeHostName*(this: StoreFront): string {.discardable.}
+method getCurrentHomeHostNamePath*(this: StoreFront): string {.discardable.}
+method getName*(this: StoreFront): string {.discardable.}
+method getBasketName*(this: StoreFront): string {.discardable.}
+method getHomeHostName*(this: StoreFront): string {.discardable.}
+method getHomeHostNamePath*(this: StoreFront): string {.discardable.}
+method getHostName*(this: StoreFront): string {.discardable.}
+method getHostNamePath*(this: StoreFront): string {.discardable.}
+method getTestHomeHostName*(this: StoreFront): string {.discardable.}
+method getTestHomeHostNamePath*(this: StoreFront): string {.discardable.}
+method getTestHostName*(this: StoreFront): string {.discardable.}
+method getTestHostNamePath*(this: StoreFront): string {.discardable.}
+method getStaticPath*(this: StoreFront): string {.discardable.}
+method getCategoryPath*(this: StoreFront): string {.discardable.}
+method getInventoryControl*(this: StoreFront): string {.discardable.}
+method getSubStores*(this: StoreFront): BasicArrayList {.discardable.}
+method getTagLocation*(this: StoreFront): string {.discardable.}
+method getPackageLocation*(this: StoreFront): string {.discardable.}
+method getFtp*(this: StoreFront): string {.discardable.}
+method getFtpUserName*(this: StoreFront): string {.discardable.}
+method getFtpPassword*(this: StoreFront): string {.discardable.}
+method getTestFtp*(this: StoreFront): string {.discardable.}
+method getTestFtpUserName*(this: StoreFront): string {.discardable.}
+method getTestFtpPassword*(this: StoreFront): string {.discardable.}
+method getFtpPath*(this: StoreFront): string {.discardable.}
+method getTestFtpPath*(this: StoreFront): string {.discardable.}
+method getTimeCreated*(this: StoreFront): string {.discardable.}
+method getLastModified*(this: StoreFront): string {.discardable.}
+method setName*(this: StoreFront, value: string)
+method setBasketName*(this: StoreFront, value: string)
+method setHomeHostName*(this: StoreFront, value: string)
+method setHomeHostNamePath*(this: StoreFront, value: string)
+method setHostName*(this: StoreFront, value: string)
+method setHostNamePath*(this: StoreFront, value: string)
+method setTestHomeHostName*(this: StoreFront, value: string)
+method setTestHomeHostNamePath*(this: StoreFront, value: string)
+method setTestHostName*(this: StoreFront, value: string)
+method setTestHostNamePath*(this: StoreFront, value: string)
+method setImagePath*(this: StoreFront, value: string)
+method setStaticPath*(this: StoreFront, value: string)
+method setCategoryPath*(this: StoreFront, value: string)
+method setSubStores*(this: StoreFront, value: string) {.base.}
+method setTagLocation*(this: StoreFront, value: string) {.base.}
+method setPackageLocation*(this: StoreFront, value: string)
+method setInventoryControl*(this: StoreFront, value: string)
+method getPackageLocation*(this: StoreFront, value: string) {.base.}
+method setFtp*(this: StoreFront, value: string)
+method setFtpUserName*(this: StoreFront, value: string)
+method setFtpPassword*(this: StoreFront, value: string)
+method setTestFtp*(this: StoreFront, value: string)
+method setTestFtpUserName*(this: StoreFront, value: string)
+method setTestFtpPassword*(this: StoreFront, value: string)
+method setTimeCreated*(this: StoreFront, value: string)
+method setLastModified*(this: StoreFront, value: string)
+method setFtpPath*(this: StoreFront, value: string)
+method setTestFtpPath*(this: StoreFront, value: string)
+method createDirectories*(this: StoreFront): bool {.base, discardable.}
+method install*(this: StoreFront, current: int32, total: int32)
+method installViews*(this: StoreFront, fromDirectoryAbPath: AbPath, toDirectoryAbPath: AbPath, current: int32, total: int32) {.base.}
+method installResources*(this: StoreFront, fromDirectoryAbPath: AbPath, current: int32, total: int32) {.base.}
+method installMedia*(this: StoreFront, fromDirectoryAbPath: AbPath, current: int32, total: int32) {.base.}
+method toVector*(this: StoreFront): BasicArrayList {.discardable.}
+method toHashMap*(this: StoreFront): HashMap {.discardable.}
+method getKey*(this: StoreFront): JObject {.discardable.}
+method getContextConfigurationInterface*(this: StoreFront): ContextConfigurationInterface {.discardable.}
+method setContextConfigurationInterface*(this: StoreFront, contextConfigurationInterface: ContextConfigurationInterface)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/configuration/ContextConfiguration as ContextConfigurationModule
+export ContextConfigurationModule
+import org/allbinary/business/context/configuration/ContextConfigurationDomDocumentMapping as ContextConfigurationDomDocumentMappingModule
+export ContextConfigurationDomDocumentMappingModule
+import org/allbinary/business/context/configuration/ContextConfigurationInterfaceFactory as ContextConfigurationInterfaceFactoryModule
+export ContextConfigurationInterfaceFactoryModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/FileUtil as FileUtilModule
+export FileUtilModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/SpecialCharacterUtil as SpecialCharacterUtilModule
+export SpecialCharacterUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/logic/string/tokens/Tokenizer as TokenizerModule
+export TokenizerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/apache/commons/lang3/StringEscapeUtils as StringEscapeUtilsModule
+export StringEscapeUtilsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+
+var StoreFront_RESOURCESValue: string
+var StoreFront_RESOURCESSet = false
+proc RESOURCES*(t: typedesc[StoreFront]): string =
+    if not StoreFront_RESOURCESSet:
+        StoreFront_RESOURCESSet = true
+        StoreFront_RESOURCESValue = jstr(" Resources") & jstr(AbPathData.getInstance().SEPARATOR)
+    StoreFront_RESOURCESValue
 
 
-class StoreFront(StoreFrontInterface):
-    RESOURCES: str = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathUtil import AbPathUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.directory: Directory = Directory.getInstance()
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.abPathUtil: AbPathUtil = AbPathUtil.getInstance()
-        self.name: str = self.stringUtil.EMPTY_STRING
-        self.basketName: str = self.stringUtil.EMPTY_STRING
-        self.homeHostName: str = self.stringUtil.EMPTY_STRING
-        self.homeHostNamePath: AbPath = self.abPathUtil.NO_ABPATH
-        self.hostName: str = self.stringUtil.EMPTY_STRING
-        self.hostNamePath: AbPath = self.abPathUtil.NO_ABPATH
-        self.testHomeHostName: str = self.stringUtil.EMPTY_STRING
-        self.testHomeHostNamePath: AbPath = self.abPathUtil.NO_ABPATH
-        self.testHostName: str = self.stringUtil.EMPTY_STRING
-        self.testHostNamePath: AbPath = self.abPathUtil.NO_ABPATH
-        self.imagePath: AbPath = self.abPathUtil.NO_ABPATH
-        self.staticPath: AbPath = self.abPathUtil.NO_ABPATH
-        self.categoryPath: AbPath = self.abPathUtil.NO_ABPATH
-        self.inventoryControl: str = self.stringUtil.EMPTY_STRING
-        self.contextConfigurationInterface: ContextConfigurationInterface = None
-        self.subStores: str = self.stringUtil.EMPTY_STRING
-        self.tagLocation: str = self.stringUtil.EMPTY_STRING
-        self.packageLocation: str = self.stringUtil.EMPTY_STRING
-        self.ftp: str = self.stringUtil.EMPTY_STRING
-        self.ftpPath: AbPath = self.abPathUtil.NO_ABPATH
-        self.ftpUserName: str = self.stringUtil.EMPTY_STRING
-        self.ftpPassword: str = self.stringUtil.EMPTY_STRING
-        self.testFtp: str = self.stringUtil.EMPTY_STRING
-        self.testFtpPath: AbPath = self.abPathUtil.NO_ABPATH
-        self.testFtpUserName: str = self.stringUtil.EMPTY_STRING
-        self.testFtpPassword: str = self.stringUtil.EMPTY_STRING
-        self.timeCreated: str = self.stringUtil.EMPTY_STRING
-        self.lastModified: str = self.stringUtil.EMPTY_STRING
-        self.MINCHAR: int = 0
-        self.MINSTORENAMELENGTH: int = 1
-        self.MAXCHAR: int = 255
-        self.EMPTY_STRING: str = StringUtil.getInstance().EMPTY_STRING
-        self.ONE_EMPTY_STRING_ARRAY: list[str] = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsStoreFront(this: StoreFront) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.directory = Directory.getInstance()
+    this.stringUtil = StringUtil.getInstance()
+    this.abPathUtil = AbPathUtil.getInstance()
+    this.name = this.stringUtil.EMPTY_STRING
+    this.basketName = this.stringUtil.EMPTY_STRING
+    this.homeHostName = this.stringUtil.EMPTY_STRING
+    this.homeHostNamePath = this.abPathUtil.NO_ABPATH
+    this.hostName = this.stringUtil.EMPTY_STRING
+    this.hostNamePath = this.abPathUtil.NO_ABPATH
+    this.testHomeHostName = this.stringUtil.EMPTY_STRING
+    this.testHomeHostNamePath = this.abPathUtil.NO_ABPATH
+    this.testHostName = this.stringUtil.EMPTY_STRING
+    this.testHostNamePath = this.abPathUtil.NO_ABPATH
+    this.imagePath = this.abPathUtil.NO_ABPATH
+    this.staticPath = this.abPathUtil.NO_ABPATH
+    this.categoryPath = this.abPathUtil.NO_ABPATH
+    this.inventoryControl = this.stringUtil.EMPTY_STRING
     
+    this.subStores = this.stringUtil.EMPTY_STRING
+    this.tagLocation = this.stringUtil.EMPTY_STRING
+    this.packageLocation = this.stringUtil.EMPTY_STRING
+    this.ftp = this.stringUtil.EMPTY_STRING
+    this.ftpPath = this.abPathUtil.NO_ABPATH
+    this.ftpUserName = this.stringUtil.EMPTY_STRING
+    this.ftpPassword = this.stringUtil.EMPTY_STRING
+    this.testFtp = this.stringUtil.EMPTY_STRING
+    this.testFtpPath = this.abPathUtil.NO_ABPATH
+    this.testFtpUserName = this.stringUtil.EMPTY_STRING
+    this.testFtpPassword = this.stringUtil.EMPTY_STRING
+    this.timeCreated = this.stringUtil.EMPTY_STRING
+    this.lastModified = this.stringUtil.EMPTY_STRING
+    this.MINCHAR = 0
+    this.MINSTORENAMELENGTH = 1
+    this.MAXCHAR = 255
+    this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
+    this.ONE_EMPTY_STRING_ARRAY = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.business.context.configuration.ContextConfiguration import ContextConfiguration
-        self._init_fields()
-        self.contextConfigurationInterface = ContextConfiguration()
-    
+proc initStoreFront*(this: StoreFront) =
+        this.initFieldsStoreFront()
+        this.contextConfigurationInterface = newContextConfiguration()
 
-    def _constructor1(self, request: HttpServletRequest) -> None:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory import ContextConfigurationInterfaceFactory
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        self._init_fields()
-        self.getFormData(RequestParams(request).toHashMap())
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", self, "StoreFront")
-        self.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance("Admin"))
-    
+proc newStoreFront*(): StoreFront =
+    result = StoreFront()
+    initStoreFront(result)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory import ContextConfigurationInterfaceFactory
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.w3c.dom.Document import Document
-        self._init_fields()
-        self.getFormData(hashMap)
-        domDocumentString: str = hashMap.get(StoreFrontData.getInstance().CONFIGURATION)
-        if domDocumentString is None:
-            document: Document = DomDocumentHelper.create(domDocumentString)
-            self.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document))
-    
+proc initStoreFront*(this: StoreFront, request: HttpServletRequest) =
+        this.initFieldsStoreFront()
+        this.getFormData(newRequestParams(request).toHashMap())
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", this, "StoreFront")
+        this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance("Admin"))
 
-    def isColumn(self, columnName: str) -> bool:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.user.UserData import UserData
-        if ((columnName > StoreFrontData.getInstance().NAME) - (columnName < StoreFrontData.getInstance().NAME)) == 0 or ((columnName > UserData.MAINEMAIL) - (columnName < UserData.MAINEMAIL)) == 0:
-            return True
+proc newStoreFront*(request: HttpServletRequest): StoreFront =
+    result = StoreFront()
+    initStoreFront(result, request)
+
+proc initStoreFront*(this: StoreFront, hashMap: HashMap) =
+        this.initFieldsStoreFront()
+        this.getFormData(hashMap)
+        let domDocumentString: string = jstr(hashMap.get(StoreFrontData.getInstance().CONFIGURATION))
+        if (jIsNil(domDocumentString)):
+            let document: Document = DomDocumentHelper.create(domDocumentString)
+            this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document))
+
+proc newStoreFront*(hashMap: HashMap): StoreFront =
+    result = StoreFront()
+    initStoreFront(result, hashMap)
+
+method isColumn*(this: StoreFront, columnName: string): bool {.base, discardable.} =
+        if jCompareTo(columnName, StoreFrontData.getInstance().NAME) == 0 or jCompareTo(columnName, UserData.MAINEMAIL) == 0:
+            return true
         else:
-            return False
-    
+            return false
 
-    # throws Exception
-    def createPath(self, key: str, hashMap: HashMap) -> AbPath:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        return AbPath(self.create(self.EMPTY_STRING, key, hashMap), StringUtil.getInstance().EMPTY_STRING)
-    
+method createPath*(this: StoreFront, key: string, hashMap: HashMap): AbPath {.base, discardable.} =
+        return newAbPath(this.create(this.EMPTY_STRING, key, hashMap), StringUtil.getInstance().EMPTY_STRING)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def createPath(self, append: str, key: str, hashMap: HashMap) -> AbPath:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        return AbPath(self.create(append, key, hashMap), StringUtil.getInstance().EMPTY_STRING)
-    
+method createPath*(this: StoreFront, append: string, key: string, hashMap: HashMap): AbPath {.base, discardable.} =
+        return newAbPath(this.create(append, key, hashMap), StringUtil.getInstance().EMPTY_STRING)
 
-    def get(self, key: str, hashMap: HashMap) -> str:
-        from java.util.HashMap import HashMap
-        return self.create(self.EMPTY_STRING, key, hashMap)
-    
+method get*(this: StoreFront, key: string, hashMap: HashMap): string {.base, discardable.} =
+        return this.create(this.EMPTY_STRING, key, hashMap)
 
-    def create(self, append: str, key: str, hashMap: HashMap) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        path: str = hashMap.get(key)
+method create*(this: StoreFront, append: string, key: string, hashMap: HashMap): string {.base, discardable.} =
+        var path: string = jstr(hashMap.get(key))
         if StringValidationUtil.getInstance().isEmpty(path):
-            return self.EMPTY_STRING
+            return this.EMPTY_STRING
         else:
-            if self.isColumn(path):
-                return str(hashMap.get(path)) + append
+            if this.isColumn(path):
+                return jstr(jstr(hashMap.get(path))) & jstr(append)
             else:
                 return path
-    
 
-    # throws Exception
-    def getFormData(self, storeHashMap: HashMap) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        storeFrontData: StoreFrontData = StoreFrontData.getInstance()
-        self.name = storeHashMap.get(storeFrontData.NAME)
-        self.basketName = storeHashMap.get(storeFrontData.NAME)
-        self.homeHostName = storeHashMap.get(storeFrontData.HOMEHOSTNAME)
-        self.homeHostNamePath = self.createPath(storeFrontData.HOMEHOSTNAMEPATH, storeHashMap)
-        self.hostName = storeHashMap.get(storeFrontData.HOSTNAME)
-        self.hostNamePath = self.createPath(storeFrontData.HOSTNAMEPATH, storeHashMap)
-        self.testHomeHostName = storeHashMap.get(storeFrontData.TESTHOMEHOSTNAME)
-        self.testHomeHostNamePath = self.createPath(storeFrontData.TESTHOMEHOSTNAMEPATH, storeHashMap)
-        self.testHostName = storeHashMap.get(storeFrontData.TESTHOSTNAME)
-        self.testHostNamePath = self.createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
-        self.imagePath = self.createPath(StoreFront.RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
-        self.staticPath = self.createPath(" Products" + str(AbPathData.getInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
-        self.categoryPath = self.createPath(StoreFront.RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
-        self.inventoryControl = storeHashMap.get(storeFrontData.INVENTORYCONTROL)
-        self.subStores = storeHashMap.get(storeFrontData.SUBSTORES)
-        self.tagLocation = storeHashMap.get(storeFrontData.TAGLOCATION)
-        self.packageLocation = storeHashMap.get(storeFrontData.PACKAGELOCATION)
-        self.ftp = storeHashMap.get(storeFrontData.FTP)
-        self.ftpPath = self.createPath(storeFrontData.FTPPATH, storeHashMap)
-        self.ftpUserName = storeHashMap.get(storeFrontData.FTPUSERNAME)
-        self.ftpPassword = storeHashMap.get(storeFrontData.FTPPASSWORD)
-        self.testFtp = storeHashMap.get(storeFrontData.TESTFTP)
-        self.testFtpPath = self.createPath(storeFrontData.TESTFTPPATH, storeHashMap)
-        self.testFtpUserName = storeHashMap.get(storeFrontData.TESTFTPUSERNAME)
-        self.testFtpPassword = storeHashMap.get(storeFrontData.TESTFTPPASSWORD)
-        self.timeCreated = storeHashMap.get(EntryData.getInstance().TIMECREATED)
-        self.lastModified = storeHashMap.get(EntryData.getInstance().LASTMODIFIED)
-    
+method getFormData*(this: StoreFront, storeHashMap: HashMap) {.base.} =
+        var storeFrontData: StoreFrontData = StoreFrontData.getInstance()
+        this.name = jstr(storeHashMap.get(storeFrontData.NAME))
+        this.basketName = jstr(storeHashMap.get(storeFrontData.NAME))
+        this.homeHostName = jstr(storeHashMap.get(storeFrontData.HOMEHOSTNAME))
+        this.homeHostNamePath = this.createPath(storeFrontData.HOMEHOSTNAMEPATH, storeHashMap)
+        this.hostName = jstr(storeHashMap.get(storeFrontData.HOSTNAME))
+        this.hostNamePath = this.createPath(storeFrontData.HOSTNAMEPATH, storeHashMap)
+        this.testHomeHostName = jstr(storeHashMap.get(storeFrontData.TESTHOMEHOSTNAME))
+        this.testHomeHostNamePath = this.createPath(storeFrontData.TESTHOMEHOSTNAMEPATH, storeHashMap)
+        this.testHostName = jstr(storeHashMap.get(storeFrontData.TESTHOSTNAME))
+        this.testHostNamePath = this.createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
+        this.imagePath = this.createPath(StoreFront.RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
+        this.staticPath = this.createPath(jstr(" Products") & jstr(AbPathData.getInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
+        this.categoryPath = this.createPath(StoreFront.RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
+        this.inventoryControl = jstr(storeHashMap.get(storeFrontData.INVENTORYCONTROL))
+        this.subStores = jstr(storeHashMap.get(storeFrontData.SUBSTORES))
+        this.tagLocation = jstr(storeHashMap.get(storeFrontData.TAGLOCATION))
+        this.packageLocation = jstr(storeHashMap.get(storeFrontData.PACKAGELOCATION))
+        this.ftp = jstr(storeHashMap.get(storeFrontData.FTP))
+        this.ftpPath = this.createPath(storeFrontData.FTPPATH, storeHashMap)
+        this.ftpUserName = jstr(storeHashMap.get(storeFrontData.FTPUSERNAME))
+        this.ftpPassword = jstr(storeHashMap.get(storeFrontData.FTPPASSWORD))
+        this.testFtp = jstr(storeHashMap.get(storeFrontData.TESTFTP))
+        this.testFtpPath = this.createPath(storeFrontData.TESTFTPPATH, storeHashMap)
+        this.testFtpUserName = jstr(storeHashMap.get(storeFrontData.TESTFTPUSERNAME))
+        this.testFtpPassword = jstr(storeHashMap.get(storeFrontData.TESTFTPPASSWORD))
+        this.timeCreated = jstr(storeHashMap.get(EntryData.getInstance().TIMECREATED))
+        this.lastModified = jstr(storeHashMap.get(EntryData.getInstance().LASTMODIFIED))
 
-    def isNameValid(self) -> bool:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.SpecialCharacterUtil import SpecialCharacterUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.apache.commons.lang3.StringEscapeUtils import StringEscapeUtils
-        if not StringValidationUtil.getInstance().isValidRequired(self.name, self.MINSTORENAMELENGTH, self.MAXCHAR):
-            return False
+method isNameValid*(this: StoreFront): bool {.discardable.} =
+        if (not StringValidationUtil.getInstance().isValidRequired(this.name, this.MINSTORENAMELENGTH, this.MAXCHAR)):
+            return false
         else:
-            isEscapedCharactersContained: bool = False
-            storeNameEscaped: str = StringEscapeUtils.escapeHtml3(self.name)
-            if ((self.name > storeNameEscaped) - (self.name < storeNameEscaped)) != 0:
-                isEscapedCharactersContained = True
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            isSpacesContained: bool = False
-            if stringValidationUtil.containsSpaces(self.name):
-                isSpacesContained = True
+            var isEscapedCharactersContained: bool = false
+            let storeNameEscaped: string = StringEscapeUtils.escapeHtml3(this.name)
+            if jCompareTo(this.name, storeNameEscaped) != 0:
+                isEscapedCharactersContained = true
+            let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            var isSpacesContained: bool = false
+            if stringValidationUtil.containsSpaces(this.name):
+                isSpacesContained = true
             if isSpacesContained or isEscapedCharactersContained:
-                hashMap: HashMap = SpecialCharacterUtil.getHashMap()
-                hashMap.put([CommonSeps.getInstance().SPACE], self.ONE_EMPTY_STRING_ARRAY)
-                self.name = Replace(hashMap).all(self.name)
-        return True
-    
+                let hashMap: HashMap = SpecialCharacterUtil.getHashMap()
+                hashMap.put(newJArrayFrom[string]([CommonSeps.getInstance().SPACE]), this.ONE_EMPTY_STRING_ARRAY)
+                this.name = newReplace(hashMap).all(this.name)
+        return true
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        valid: bool = True
-        valid = self.isNameValid()
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil.isValidRequired(self.basketName, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(self.homeHostName, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(str(self.homeHostNamePath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(self.hostName, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(str(self.hostNamePath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.testHomeHostName, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(str(self.testHomeHostNamePath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.testHostName, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(str(self.testHostNamePath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(str(self.imagePath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(str(self.staticPath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(str(self.categoryPath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(self.inventoryControl, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.subStores, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.tagLocation, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidRequired(self.packageLocation, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.ftp, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(str(self.ftpPath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.ftpUserName, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.ftpPassword, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.testFtp, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(str(self.testFtpPath), self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.testFtpUserName, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if not stringValidationUtil.isValidNotRequired(self.testFtpPassword, self.MINCHAR, self.MAXCHAR):
-            valid = False
-        if valid == True:
-            return True
+method isValid*(this: StoreFront): bool {.discardable.} =
+        var valid: bool = true
+        valid = this.isNameValid()
+        let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if (not stringValidationUtil.isValidRequired(this.basketName, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.homeHostName, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.homeHostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.hostName, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.hostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testHomeHostName, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testHomeHostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testHostName, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testHostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.imagePath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.staticPath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.categoryPath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.inventoryControl, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.subStores, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.tagLocation, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidRequired(this.packageLocation, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.ftp, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.ftpPath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.ftpUserName, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.ftpPassword, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testFtp, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testFtpPath.toString(), this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testFtpUserName, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if (not stringValidationUtil.isValidNotRequired(this.testFtpPassword, this.MINCHAR, this.MAXCHAR)):
+            valid = false
+        if valid.booleanValue() == true:
+            return true
         else:
-            return False
-    
+            return false
 
-    def nameValidationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil.isValidRequired(self.name, self.MINCHAR, self.MAXCHAR):
-            stringBuffer: StringMaker = StringMaker()
+method nameValidationInfo*(this: StoreFront): string {.discardable.} =
+        let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if (not stringValidationUtil.isValidRequired(this.name, this.MINCHAR, this.MAXCHAR)):
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Name is invalid. Must be < ")
-            stringBuffer.appendint(self.MAXCHAR)
+            stringBuffer.appendint(this.MAXCHAR)
             stringBuffer.append(" and > 0 characters.<br>")
-            return str(stringBuffer)
-        return self.EMPTY_STRING
-    
+            return stringBuffer.toString()
+        return this.EMPTY_STRING
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method validationInfo*(this: StoreFront): string {.discardable.} =
         try:
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.nameValidationInfo())
-            if not stringValidationUtil.isValidRequired(self.basketName, self.MINCHAR, self.MAXCHAR):
+            let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.nameValidationInfo())
+            if (not stringValidationUtil.isValidRequired(this.basketName, this.MINCHAR, this.MAXCHAR)):
                 stringBuffer.append("Basket name is invalid. Must be < ")
-                stringBuffer.appendint(self.MAXCHAR)
+                stringBuffer.appendint(this.MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(self.homeHostName, self.MINCHAR, self.MAXCHAR):
+            if (not stringValidationUtil.isValidRequired(this.homeHostName, this.MINCHAR, this.MAXCHAR)):
                 stringBuffer.append("Home host name is invalid. Must be < ")
-                stringBuffer.appendint(self.MAXCHAR)
+                stringBuffer.appendint(this.MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(str(self.homeHostNamePath), self.MINCHAR, self.MAXCHAR):
+            if (not stringValidationUtil.isValidNotRequired(this.homeHostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
                 stringBuffer.append("Home host name path is invalid. Must be < ")
-                stringBuffer.appendint(self.MAXCHAR)
+                stringBuffer.appendint(this.MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(self.hostName, self.MINCHAR, self.MAXCHAR):
+            if (not stringValidationUtil.isValidRequired(this.hostName, this.MINCHAR, this.MAXCHAR)):
                 stringBuffer.append("Host name is invalid. Must be < ")
-                stringBuffer.appendint(self.MAXCHAR)
+                stringBuffer.appendint(this.MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(str(self.hostNamePath), self.MINCHAR, self.MAXCHAR):
+            if (not stringValidationUtil.isValidRequired(this.hostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
                 stringBuffer.append("Host name path is invalid. Must be < ")
-                stringBuffer.appendint(self.MAXCHAR)
+                stringBuffer.appendint(this.MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.testHomeHostName, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test home host name is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(str(self.testHomeHostNamePath), self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test home host name path is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.testHostName, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test host name is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(str(self.testHostNamePath), self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test host name path is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(str(self.imagePath), self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Image path is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(str(self.staticPath), self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Static path is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(str(self.categoryPath), self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Category path is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(self.inventoryControl, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Inventory control is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.subStores, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Sub stores is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.tagLocation, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Tag location is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidRequired(self.packageLocation, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Package location is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.ftp, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Ftp is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(str(self.ftpPath), self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Ftp path is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.ftpUserName, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Ftp username is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.ftpPassword, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Ftp password is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.testFtp, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test ftp is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(str(self.testFtpPath), self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test ftp Path is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.testFtpUserName, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test ftp username is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            if not stringValidationUtil.isValidNotRequired(self.testFtpPassword, self.MINCHAR, self.MAXCHAR):
-                stringBuffer.append("Test ftp password is invalid. Must be < " + str(self.MAXCHAR) + " and > 0 characters.<br>")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            if (not stringValidationUtil.isValidNotRequired(this.testHomeHostName, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test home host name is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.testHomeHostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test home host name path is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.testHostName, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test host name is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.testHostNamePath.toString(), this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test host name path is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidRequired(this.imagePath.toString(), this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Image path is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidRequired(this.staticPath.toString(), this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Static path is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidRequired(this.categoryPath.toString(), this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Category path is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidRequired(this.inventoryControl, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Inventory control is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.subStores, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Sub stores is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.tagLocation, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Tag location is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidRequired(this.packageLocation, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Package location is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.ftp, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Ftp is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.ftpPath.toString(), this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Ftp path is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.ftpUserName, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Ftp username is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.ftpPassword, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Ftp password is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.testFtp, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test ftp is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.testFtpPath.toString(), this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test ftp Path is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.testFtpUserName, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test ftp username is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            if (not stringValidationUtil.isValidNotRequired(this.testFtpPassword, this.MINCHAR, this.MAXCHAR)):
+                stringBuffer.append(jstr(jstr("Test ftp password is invalid. Must be < ") & jstr(this.MAXCHAR)) & jstr(" and > 0 characters.<br>"))
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def getTestHtmlPath(self) -> str:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        return org.allbinary.globals.URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
-    
+method getTestHtmlPath*(this: StoreFront): string {.discardable.} =
+        return jstr(URLGLOBALS.getTestHtmlPath()) & jstr(this.getCurrentHostNamePath())
 
-    def getCurrentHostName(self) -> str:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        location: str = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHostName()
+method getCurrentHostName*(this: StoreFront): string {.discardable.} =
+        var location: string = this.EMPTY_STRING
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHostName()
+            discard
         else:
-            location = self.getHostName()
+            location = this.getHostName()
         return location
-    
 
-    def getCurrentHostNamePath(self) -> str:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        location: str = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHostNamePath()
+method getCurrentHostNamePath*(this: StoreFront): string {.discardable.} =
+        var location: string = this.EMPTY_STRING
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHostNamePath()
+            discard
         else:
-            location = self.getHostNamePath()
+            location = this.getHostNamePath()
         return location
-    
 
-    def getCurrentHomeHostName(self) -> str:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        location: str = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHomeHostName()
+method getCurrentHomeHostName*(this: StoreFront): string {.discardable.} =
+        var location: string = this.EMPTY_STRING
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHomeHostName()
+            discard
         else:
-            location = self.getHomeHostName()
+            location = this.getHomeHostName()
         return location
-    
 
-    def getCurrentHomeHostNamePath(self) -> str:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        location: str = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHomeHostNamePath()
+method getCurrentHomeHostNamePath*(this: StoreFront): string {.discardable.} =
+        var location: string = this.EMPTY_STRING
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHomeHostNamePath()
+            discard
         else:
-            location = self.getHomeHostNamePath()
+            location = this.getHomeHostNamePath()
         return location
-    
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: StoreFront): string {.discardable.} =
+        return this.name
 
-    def getBasketName(self) -> str:
-        return self.basketName
-    
+method getBasketName*(this: StoreFront): string {.discardable.} =
+        return this.basketName
 
-    def getHomeHostName(self) -> str:
-        return self.homeHostName
-    
+method getHomeHostName*(this: StoreFront): string {.discardable.} =
+        return this.homeHostName
 
-    def getHomeHostNamePath(self) -> str:
-        return str(self.homeHostNamePath)
-    
+method getHomeHostNamePath*(this: StoreFront): string {.discardable.} =
+        return this.homeHostNamePath.toString()
 
-    def getHostName(self) -> str:
-        return self.hostName
-    
+method getHostName*(this: StoreFront): string {.discardable.} =
+        return this.hostName
 
-    def getHostNamePath(self) -> str:
-        return str(self.hostNamePath)
-    
+method getHostNamePath*(this: StoreFront): string {.discardable.} =
+        return this.hostNamePath.toString()
 
-    def getTestHomeHostName(self) -> str:
-        return self.testHomeHostName
-    
+method getTestHomeHostName*(this: StoreFront): string {.discardable.} =
+        return this.testHomeHostName
 
-    def getTestHomeHostNamePath(self) -> str:
-        return str(self.testHomeHostNamePath)
-    
+method getTestHomeHostNamePath*(this: StoreFront): string {.discardable.} =
+        return this.testHomeHostNamePath.toString()
 
-    def getTestHostName(self) -> str:
-        return self.testHostName
-    
+method getTestHostName*(this: StoreFront): string {.discardable.} =
+        return this.testHostName
 
-    def getTestHostNamePath(self) -> str:
-        return str(self.testHostNamePath)
-    
+method getTestHostNamePath*(this: StoreFront): string {.discardable.} =
+        return this.testHostNamePath.toString()
 
-    def getStaticPath(self) -> str:
-        return str(self.staticPath)
-    
+method getStaticPath*(this: StoreFront): string {.discardable.} =
+        return this.staticPath.toString()
 
-    def getCategoryPath(self) -> str:
-        return str(self.categoryPath)
-    
+method getCategoryPath*(this: StoreFront): string {.discardable.} =
+        return this.categoryPath.toString()
 
-    def getInventoryControl(self) -> str:
-        return self.inventoryControl
-    
+method getInventoryControl*(this: StoreFront): string {.discardable.} =
+        return this.inventoryControl
 
-    # throws Exception
-    def getSubStores(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getSubStores*(this: StoreFront): BasicArrayList {.discardable.} =
         try:
-            tokenizer: Tokenizer = Tokenizer(CommonSeps.getInstance().SEMICOLON)
-            subStoreVector: BasicArrayList = tokenizer.getTokensFromString(self.subStores, BasicArrayListD())
+            let tokenizer: Tokenizer = newTokenizer(CommonSeps.getInstance().SEMICOLON)
+            let subStoreVector: BasicArrayList = tokenizer.getTokensFromString(this.subStores, newBasicArrayListD())
             return subStoreVector
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    def getTagLocation(self) -> str:
-        return self.tagLocation
-    
+method getTagLocation*(this: StoreFront): string {.discardable.} =
+        return this.tagLocation
 
-    def getPackageLocation(self) -> str:
-        return self.packageLocation
-    
+method getPackageLocation*(this: StoreFront): string {.discardable.} =
+        return this.packageLocation
 
-    def getFtp(self) -> str:
-        return self.ftp
-    
+method getFtp*(this: StoreFront): string {.discardable.} =
+        return this.ftp
 
-    def getFtpUserName(self) -> str:
-        return self.ftpUserName
-    
+method getFtpUserName*(this: StoreFront): string {.discardable.} =
+        return this.ftpUserName
 
-    def getFtpPassword(self) -> str:
-        return self.ftpPassword
-    
+method getFtpPassword*(this: StoreFront): string {.discardable.} =
+        return this.ftpPassword
 
-    def getTestFtp(self) -> str:
-        return self.testFtp
-    
+method getTestFtp*(this: StoreFront): string {.discardable.} =
+        return this.testFtp
 
-    def getTestFtpUserName(self) -> str:
-        return self.testFtpUserName
-    
+method getTestFtpUserName*(this: StoreFront): string {.discardable.} =
+        return this.testFtpUserName
 
-    def getTestFtpPassword(self) -> str:
-        return self.testFtpPassword
-    
+method getTestFtpPassword*(this: StoreFront): string {.discardable.} =
+        return this.testFtpPassword
 
-    def getFtpPath(self) -> str:
-        return str(self.ftpPath)
-    
+method getFtpPath*(this: StoreFront): string {.discardable.} =
+        return this.ftpPath.toString()
 
-    def getTestFtpPath(self) -> str:
-        return str(self.testFtpPath)
-    
+method getTestFtpPath*(this: StoreFront): string {.discardable.} =
+        return this.testFtpPath.toString()
 
-    def getTimeCreated(self) -> str:
-        return self.timeCreated
-    
+method getTimeCreated*(this: StoreFront): string {.discardable.} =
+        return this.timeCreated
 
-    def getLastModified(self) -> str:
-        return self.lastModified
-    
+method getLastModified*(this: StoreFront): string {.discardable.} =
+        return this.lastModified
 
-    def setName(self, value: str) -> None:
-        self.name = value
-    
+method setName*(this: StoreFront, value: string) =
+        this.name = value
 
-    def setBasketName(self, value: str) -> None:
-        self.basketName = value
-    
+method setBasketName*(this: StoreFront, value: string) =
+        this.basketName = value
 
-    def setHomeHostName(self, value: str) -> None:
-        self.homeHostName = value
-    
+method setHomeHostName*(this: StoreFront, value: string) =
+        this.homeHostName = value
 
-    # throws Exception
-    def setHomeHostNamePath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.homeHostNamePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setHomeHostNamePath*(this: StoreFront, value: string) =
+        this.homeHostNamePath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    def setHostName(self, value: str) -> None:
-        self.hostName = value
-    
+method setHostName*(this: StoreFront, value: string) =
+        this.hostName = value
 
-    # throws Exception
-    def setHostNamePath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.hostNamePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setHostNamePath*(this: StoreFront, value: string) =
+        this.hostNamePath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    def setTestHomeHostName(self, value: str) -> None:
-        self.testHomeHostName = value
-    
+method setTestHomeHostName*(this: StoreFront, value: string) =
+        this.testHomeHostName = value
 
-    # throws Exception
-    def setTestHomeHostNamePath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.testHomeHostNamePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setTestHomeHostNamePath*(this: StoreFront, value: string) =
+        this.testHomeHostNamePath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    def setTestHostName(self, value: str) -> None:
-        self.testHostName = value
-    
+method setTestHostName*(this: StoreFront, value: string) =
+        this.testHostName = value
 
-    # throws Exception
-    def setTestHostNamePath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.testHostNamePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setTestHostNamePath*(this: StoreFront, value: string) =
+        this.testHostNamePath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    # throws Exception
-    def setImagePath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.imagePath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setImagePath*(this: StoreFront, value: string) =
+        this.imagePath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    # throws Exception
-    def setStaticPath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.staticPath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setStaticPath*(this: StoreFront, value: string) =
+        this.staticPath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    # throws Exception
-    def setCategoryPath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.categoryPath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setCategoryPath*(this: StoreFront, value: string) =
+        this.categoryPath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    def setSubStores(self, value: str) -> None:
-        self.subStores = value
-    
+method setSubStores*(this: StoreFront, value: string) {.base.} =
+        this.subStores = value
 
-    def setTagLocation(self, value: str) -> None:
-        self.tagLocation = value
-    
+method setTagLocation*(this: StoreFront, value: string) {.base.} =
+        this.tagLocation = value
 
-    def setPackageLocation(self, value: str) -> None:
-        self.packageLocation = value
-    
+method setPackageLocation*(this: StoreFront, value: string) =
+        this.packageLocation = value
 
-    def setInventoryControl(self, value: str) -> None:
-        self.inventoryControl = value
-    
+method setInventoryControl*(this: StoreFront, value: string) =
+        this.inventoryControl = value
 
-    # Java overloaded method: Python keeps the last definition
-    def getPackageLocation(self, value: str) -> None:
-        self.packageLocation = value
-    
+method getPackageLocation*(this: StoreFront, value: string) {.base.} =
+        this.packageLocation = value
 
-    def setFtp(self, value: str) -> None:
-        self.ftp = value
-    
+method setFtp*(this: StoreFront, value: string) =
+        this.ftp = value
 
-    def setFtpUserName(self, value: str) -> None:
-        self.ftpUserName = value
-    
+method setFtpUserName*(this: StoreFront, value: string) =
+        this.ftpUserName = value
 
-    def setFtpPassword(self, value: str) -> None:
-        self.ftpPassword = value
-    
+method setFtpPassword*(this: StoreFront, value: string) =
+        this.ftpPassword = value
 
-    def setTestFtp(self, value: str) -> None:
-        self.testFtp = value
-    
+method setTestFtp*(this: StoreFront, value: string) =
+        this.testFtp = value
 
-    def setTestFtpUserName(self, value: str) -> None:
-        self.testFtpUserName = value
-    
+method setTestFtpUserName*(this: StoreFront, value: string) =
+        this.testFtpUserName = value
 
-    def setTestFtpPassword(self, value: str) -> None:
-        self.testFtpPassword = value
-    
+method setTestFtpPassword*(this: StoreFront, value: string) =
+        this.testFtpPassword = value
 
-    def setTimeCreated(self, value: str) -> None:
-        self.timeCreated = value
-    
+method setTimeCreated*(this: StoreFront, value: string) =
+        this.timeCreated = value
 
-    def setLastModified(self, value: str) -> None:
-        self.lastModified = value
-    
+method setLastModified*(this: StoreFront, value: string) =
+        this.lastModified = value
 
-    # throws Exception
-    def setFtpPath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.ftpPath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setFtpPath*(this: StoreFront, value: string) =
+        this.ftpPath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    # throws Exception
-    def setTestFtpPath(self, value: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.testFtpPath = AbPath(value, StringUtil.getInstance().EMPTY_STRING)
-    
+method setTestFtpPath*(this: StoreFront, value: string) =
+        this.testFtpPath = newAbPath(value, StringUtil.getInstance().EMPTY_STRING)
 
-    # throws Exception
-    def createDirectories(self) -> bool:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        storeAbPath: AbPath = AbPath(self.URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
-        if not self.directory.create(storeAbPath):
-            return False
-        if not self.directory.create(AbPath(storeAbPath + self.getCategoryPath(), StringUtil.getInstance().EMPTY_STRING)):
-            return False
-        if not self.directory.create(AbPath(storeAbPath + self.getStaticPath(), StringUtil.getInstance().EMPTY_STRING)):
-            return False
-        return True
-    
+method createDirectories*(this: StoreFront): bool {.base, discardable.} =
+        var storeAbPath: AbPath = newAbPath(jstr(URLGLOBALS.getWebappPath()) & jstr(this.getCurrentHomeHostNamePath()), StringUtil.getInstance().EMPTY_STRING)
+        if (not this.directory.create(storeAbPath)):
+            return false
+        if (not this.directory.create(newAbPath(jstr(storeAbPath) & jstr(this.getCategoryPath()), StringUtil.getInstance().EMPTY_STRING))):
+            return false
+        if (not this.directory.create(newAbPath(jstr(storeAbPath) & jstr(this.getStaticPath()), StringUtil.getInstance().EMPTY_STRING))):
+            return false
+        return true
 
-    # throws Exception
-    def install(self, current: int, total: int) -> None:
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method install*(this: StoreFront, current: int32, total: int32) =
         try:
-            if not self.createDirectories():
-                raise Exception("Unable to create store directories")
-            stringBuffer: StringMaker = StringMaker()
+            if (not this.createDirectories()):
+                raise newJException("Exception", "Unable to create store directories")
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.delete(0, stringBuffer.length())
-            stringBuffer.append(self.URLGLOBALS.getMainPath())
-            stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
-            viewPath: str = str(stringBuffer)
+            stringBuffer.append(URLGLOBALS.getMainPath())
+            stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+            let viewPath: string = stringBuffer.toString()
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(viewPath)
-            stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().INSTALLPATH)
-            fromDirectoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
+            stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().INSTALLPATH)
+            let fromDirectoryAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(viewPath)
             stringBuffer.append("special")
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-            fromSpecialDirectoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
+            let fromSpecialDirectoryAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(viewPath)
-            stringBuffer.append(self.getName())
+            stringBuffer.append(this.getName())
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-            toDirectoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
+            let toDirectoryAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
             if current == 0:
-                if not self.directory.create(toDirectoryAbPath):
-                    raise Exception("Unable to create store view directory: " + str(toDirectoryAbPath))
-            viewTotal: int = int((total * 85) / 100)
-            installTotal: int = int((total * 93) / 100)
+                if (not this.directory.create(toDirectoryAbPath)):
+                    raise newJException("Exception", jstr("Unable to create store view directory: ") & jstr(toDirectoryAbPath.toString()))
+            let viewTotal: int32 = (total *% 85) div 100
+            let installTotal: int32 = (total *% 93) div 100
             if current < viewTotal:
-                file: AbFile = AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
+                let file: AbFile = AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
                 if file.isDirectory():
-                    halfViewTotal: int = int(viewTotal / 2)
+                    var halfViewTotal: int32 = viewTotal div 2
                     if current < halfViewTotal:
-                        self.installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
+                        this.installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
+                        discard
                     elif current < viewTotal:
-                        self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current - halfViewTotal, viewTotal - halfViewTotal)
+                        this.installViews(fromDirectoryAbPath, toDirectoryAbPath, current -% halfViewTotal, viewTotal -% halfViewTotal)
                 else:
-                    self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current, viewTotal)
+                    this.installViews(fromDirectoryAbPath, toDirectoryAbPath, current, viewTotal)
             elif current < installTotal:
-                self.installResources(fromDirectoryAbPath, current - viewTotal, installTotal - viewTotal)
+                this.installResources(fromDirectoryAbPath, current -% viewTotal, installTotal -% viewTotal)
+                discard
             else:
-                self.installMedia(fromDirectoryAbPath, current - installTotal, total - installTotal)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "install()", e)
+                this.installMedia(fromDirectoryAbPath, current -% installTotal, total -% installTotal)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "install()", e)
             raise e
-    
 
-    # throws Exception
-    def installViews(self, fromDirectoryAbPath: AbPath, toDirectoryAbPath: AbPath, current: int, total: int) -> None:
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        FileUtil.getInstance().copyDirectoryPortion(fromDirectoryAbPath, toDirectoryAbPath, True, False, current, total)
-    
+method installViews*(this: StoreFront, fromDirectoryAbPath: AbPath, toDirectoryAbPath: AbPath, current: int32, total: int32) {.base.} =
+        FileUtil.getInstance().copyDirectoryPortion(fromDirectoryAbPath, toDirectoryAbPath, true, false, current, total)
 
-    # throws Exception
-    def installResources(self, fromDirectoryAbPath: AbPath, current: int, total: int) -> None:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(str(fromDirectoryAbPath))
+method installResources*(this: StoreFront, fromDirectoryAbPath: AbPath, current: int32, total: int32) {.base.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(fromDirectoryAbPath.toString())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
         stringBuffer.append("Resources")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        installCategoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
+        let installCategoryAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
         stringBuffer.delete(0, stringBuffer.length())
-        stringBuffer.append(self.URLGLOBALS.getMainPath())
-        stringBuffer.append(self.getCurrentHomeHostNamePath())
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(this.getCurrentHomeHostNamePath())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer.append(self.getCategoryPath())
-        categoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        FileUtil.getInstance().copyDirectoryPortion(installCategoryAbPath, categoryAbPath, True, False, current, total)
-    
+        stringBuffer.append(this.getCategoryPath())
+        let categoryAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
+        FileUtil.getInstance().copyDirectoryPortion(installCategoryAbPath, categoryAbPath, true, false, current, total)
 
-    # throws Exception
-    def installMedia(self, fromDirectoryAbPath: AbPath, current: int, total: int) -> None:
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(str(fromDirectoryAbPath))
+method installMedia*(this: StoreFront, fromDirectoryAbPath: AbPath, current: int32, total: int32) {.base.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(fromDirectoryAbPath.toString())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().TEMPLATEPATH)
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().TEMPLATEPATH)
         stringBuffer.append("images")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        viewStoreImagesDirectoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        storeAbPath: AbPath = AbPath(self.URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
-        FileUtil.getInstance().copyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, True, False, current, total)
-    
+        let viewStoreImagesDirectoryAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
+        let storeAbPath: AbPath = newAbPath(jstr(URLGLOBALS.getWebappPath()) & jstr(this.getCurrentHomeHostNamePath()), StringUtil.getInstance().EMPTY_STRING)
+        FileUtil.getInstance().copyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, true, false, current, total)
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        dataVector: BasicArrayList = BasicArrayListD()
-        dataVector.add(self.name)
-        dataVector.add(self.homeHostName)
-        dataVector.add(str(self.homeHostNamePath))
-        dataVector.add(self.hostName)
-        dataVector.add(str(self.hostNamePath))
-        dataVector.add(self.testHomeHostName)
-        dataVector.add(str(self.testHomeHostNamePath))
-        dataVector.add(self.testHostName)
-        dataVector.add(str(self.testHostNamePath))
-        dataVector.add(str(self.imagePath))
-        dataVector.add(str(self.staticPath))
-        dataVector.add(str(self.categoryPath))
-        dataVector.add(self.inventoryControl)
-        contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping(self.getContextConfigurationInterface())
+method toVector*(this: StoreFront): BasicArrayList {.discardable.} =
+        let dataVector: BasicArrayList = newBasicArrayListD()
+        dataVector.add(this.name)
+        dataVector.add(this.homeHostName)
+        dataVector.add(this.homeHostNamePath.toString())
+        dataVector.add(this.hostName)
+        dataVector.add(this.hostNamePath.toString())
+        dataVector.add(this.testHomeHostName)
+        dataVector.add(this.testHomeHostNamePath.toString())
+        dataVector.add(this.testHostName)
+        dataVector.add(this.testHostNamePath.toString())
+        dataVector.add(this.imagePath.toString())
+        dataVector.add(this.staticPath.toString())
+        dataVector.add(this.categoryPath.toString())
+        dataVector.add(this.inventoryControl)
+        let contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = newContextConfigurationDomDocumentMapping(this.getContextConfigurationInterface())
         dataVector.add(contextConfigurationDomDocumentMapping.toDomDocumentString())
-        dataVector.add(self.subStores)
-        dataVector.add(self.tagLocation)
-        dataVector.add(self.packageLocation)
-        dataVector.add(self.ftp)
-        dataVector.add(str(self.ftpPath))
-        dataVector.add(self.ftpUserName)
-        dataVector.add(self.ftpPassword)
-        dataVector.add(self.testFtp)
-        dataVector.add(str(self.testFtpPath))
-        dataVector.add(self.testFtpUserName)
-        dataVector.add(self.testFtpPassword)
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+        dataVector.add(this.subStores)
+        dataVector.add(this.tagLocation)
+        dataVector.add(this.packageLocation)
+        dataVector.add(this.ftp)
+        dataVector.add(this.ftpPath.toString())
+        dataVector.add(this.ftpUserName)
+        dataVector.add(this.ftpPassword)
+        dataVector.add(this.testFtp)
+        dataVector.add(this.testFtpPath.toString())
+        dataVector.add(this.testFtpUserName)
+        dataVector.add(this.testFtpPassword)
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         dataVector.add(time)
         dataVector.add(time)
         return dataVector
-    
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.StdUtil import StdUtil
-        storeFrontData: StoreFrontData = StoreFrontData.getInstance()
-        dataHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        dataHashMap.put(storeFrontData.NAME, self.name)
-        dataHashMap.put(storeFrontData.HOMEHOSTNAME, self.homeHostName)
-        dataHashMap.put(storeFrontData.HOMEHOSTNAMEPATH, str(self.homeHostNamePath))
-        dataHashMap.put(storeFrontData.HOSTNAME, self.hostName)
-        dataHashMap.put(storeFrontData.HOSTNAMEPATH, str(self.hostNamePath))
-        dataHashMap.put(storeFrontData.TESTHOMEHOSTNAME, self.testHomeHostName)
-        dataHashMap.put(storeFrontData.TESTHOMEHOSTNAMEPATH, str(self.testHomeHostNamePath))
-        dataHashMap.put(storeFrontData.TESTHOSTNAME, self.testHostName)
-        dataHashMap.put(storeFrontData.TESTHOSTNAMEPATH, str(self.testHostNamePath))
-        dataHashMap.put(storeFrontData.IMAGEPATH, str(self.imagePath))
-        dataHashMap.put(storeFrontData.STATICPATH, str(self.staticPath))
-        dataHashMap.put(storeFrontData.CATEGORYPATH, str(self.categoryPath))
-        dataHashMap.put(storeFrontData.INVENTORYCONTROL, self.inventoryControl)
-        contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping(self.getContextConfigurationInterface())
+method toHashMap*(this: StoreFront): HashMap {.discardable.} =
+        let storeFrontData: StoreFrontData = StoreFrontData.getInstance()
+        let dataHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        dataHashMap.put(storeFrontData.NAME, this.name)
+        dataHashMap.put(storeFrontData.HOMEHOSTNAME, this.homeHostName)
+        dataHashMap.put(storeFrontData.HOMEHOSTNAMEPATH, this.homeHostNamePath.toString())
+        dataHashMap.put(storeFrontData.HOSTNAME, this.hostName)
+        dataHashMap.put(storeFrontData.HOSTNAMEPATH, this.hostNamePath.toString())
+        dataHashMap.put(storeFrontData.TESTHOMEHOSTNAME, this.testHomeHostName)
+        dataHashMap.put(storeFrontData.TESTHOMEHOSTNAMEPATH, this.testHomeHostNamePath.toString())
+        dataHashMap.put(storeFrontData.TESTHOSTNAME, this.testHostName)
+        dataHashMap.put(storeFrontData.TESTHOSTNAMEPATH, this.testHostNamePath.toString())
+        dataHashMap.put(storeFrontData.IMAGEPATH, this.imagePath.toString())
+        dataHashMap.put(storeFrontData.STATICPATH, this.staticPath.toString())
+        dataHashMap.put(storeFrontData.CATEGORYPATH, this.categoryPath.toString())
+        dataHashMap.put(storeFrontData.INVENTORYCONTROL, this.inventoryControl)
+        var contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = newContextConfigurationDomDocumentMapping(this.getContextConfigurationInterface())
         dataHashMap.put(storeFrontData.CONFIGURATION, contextConfigurationDomDocumentMapping.toDomDocumentString())
-        dataHashMap.put(storeFrontData.SUBSTORES, self.subStores)
-        dataHashMap.put(storeFrontData.TAGLOCATION, self.tagLocation)
-        dataHashMap.put(storeFrontData.PACKAGELOCATION, self.packageLocation)
-        dataHashMap.put(storeFrontData.FTP, self.ftp)
-        dataHashMap.put(storeFrontData.FTPPATH, str(self.ftpPath))
-        dataHashMap.put(storeFrontData.FTPUSERNAME, self.ftpUserName)
-        dataHashMap.put(storeFrontData.FTPPASSWORD, self.ftpPassword)
-        dataHashMap.put(storeFrontData.TESTFTP, self.testFtp)
-        dataHashMap.put(storeFrontData.TESTFTPPATH, str(self.testFtpPath))
-        dataHashMap.put(storeFrontData.TESTFTPUSERNAME, self.testFtpUserName)
-        dataHashMap.put(storeFrontData.TESTFTPPASSWORD, self.testFtpPassword)
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+        dataHashMap.put(storeFrontData.SUBSTORES, this.subStores)
+        dataHashMap.put(storeFrontData.TAGLOCATION, this.tagLocation)
+        dataHashMap.put(storeFrontData.PACKAGELOCATION, this.packageLocation)
+        dataHashMap.put(storeFrontData.FTP, this.ftp)
+        dataHashMap.put(storeFrontData.FTPPATH, this.ftpPath.toString())
+        dataHashMap.put(storeFrontData.FTPUSERNAME, this.ftpUserName)
+        dataHashMap.put(storeFrontData.FTPPASSWORD, this.ftpPassword)
+        dataHashMap.put(storeFrontData.TESTFTP, this.testFtp)
+        dataHashMap.put(storeFrontData.TESTFTPPATH, this.testFtpPath.toString())
+        dataHashMap.put(storeFrontData.TESTFTPUSERNAME, this.testFtpUserName)
+        dataHashMap.put(storeFrontData.TESTFTPPASSWORD, this.testFtpPassword)
+        let calendar: Calendar = Calendar.getInstance()
+        let time: string = jNewString(calendar.getTimeInMillis().toString())
         dataHashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return dataHashMap
-    
 
-    def getKey(self) -> object:
-        return self.getName()
-    
+method getKey*(this: StoreFront): JObject {.discardable.} =
+        return JObject(JObject(this.getName()))
 
-    def getContextConfigurationInterface(self) -> ContextConfigurationInterface:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        return self.contextConfigurationInterface
-    
+method getContextConfigurationInterface*(this: StoreFront): ContextConfigurationInterface {.discardable.} =
+        return this.contextConfigurationInterface
 
-    def setContextConfigurationInterface(self, contextConfigurationInterface: ContextConfigurationInterface) -> None:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        self.contextConfigurationInterface = contextConfigurationInterface
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.context.configuration.ContextConfiguration import ContextConfiguration
-# from org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
-# from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-# from org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory import ContextConfigurationInterfaceFactory
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileUtil import FileUtil
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.io.path.AbPathUtil import AbPathUtil
-# from org.allbinary.logic.string.SpecialCharacterUtil import SpecialCharacterUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.apache.commons.lang3.StringEscapeUtils import StringEscapeUtils
-# from org.w3c.dom.Document import Document
+method setContextConfigurationInterface*(this: StoreFront, contextConfigurationInterface: ContextConfigurationInterface) =
+        this.contextConfigurationInterface = contextConfigurationInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckStoreFront() {.used.} =
+        discard StoreFront.RESOURCES
 
-def _StoreFront_RESOURCES() -> object:
-    from org.allbinary.logic.io.path.AbPathData import AbPathData
-    return " Resources" + str(AbPathData.getInstance().SEPARATOR)
-
-lazy_static(StoreFront, "RESOURCES", _StoreFront_RESOURCES)
 

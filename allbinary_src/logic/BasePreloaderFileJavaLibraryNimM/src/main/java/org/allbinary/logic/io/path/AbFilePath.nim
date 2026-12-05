@@ -25,6 +25,7 @@ type
 
 proc newAbFilePath*(aPath: string): AbFilePath
 proc initAbFilePath*(this: AbFilePath, aPath: string)
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/logic/io/path/AbPathData as AbPathDataModule

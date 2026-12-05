@@ -23,6 +23,7 @@ converter jAsUpdateMyFontInterface*(value: CustomCustomItem): UpdateMyFontInterf
 proc newCustomCustomItem*(label: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): CustomCustomItem
 proc initCustomCustomItem*(this: CustomCustomItem, label: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
 method updateMeasurement*(this: CustomCustomItem, graphics: Graphics)
+
 import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
 export UpdateMyFontProcessorModule
 

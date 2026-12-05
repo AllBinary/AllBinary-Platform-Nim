@@ -1,53 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface as DomDocumentMappingInterfaceModule
+export DomDocumentMappingInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/business/user/modules/configuration/UserConfigurationInterface as UserConfigurationInterfaceModule
+export UserConfigurationInterfaceModule
 
-from org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
+type
+    UserConfigurationDomDocumentMapping* = ref object of DomDocumentMappingInterface
+        userConfigurationInterface*: UserConfigurationInterface
+
+proc newUserConfigurationDomDocumentMapping*(userConfigurationInterface: UserConfigurationInterface): UserConfigurationDomDocumentMapping
+proc initUserConfigurationDomDocumentMapping*(this: UserConfigurationDomDocumentMapping, userConfigurationInterface: UserConfigurationInterface)
+method toXmlDoc*(this: UserConfigurationDomDocumentMapping): Document {.discardable.}
+method toDomDocumentString*(this: UserConfigurationDomDocumentMapping): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/modules/configuration/UserConfigurationView as UserConfigurationViewModule
+export UserConfigurationViewModule
 
 
-class UserConfigurationDomDocumentMapping(DomDocumentMappingInterface):
-
-    def _init_fields(self) -> None:
-        self.userConfigurationInterface: UserConfigurationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsUserConfigurationDomDocumentMapping(this: UserConfigurationDomDocumentMapping) =
     
+    discard
 
-    def __init__(self, userConfigurationInterface: UserConfigurationInterface) -> None:
-        self._init_fields()
-        self.userConfigurationInterface = userConfigurationInterface
-    
+proc initUserConfigurationDomDocumentMapping*(this: UserConfigurationDomDocumentMapping, userConfigurationInterface: UserConfigurationInterface) =
+        this.initFieldsUserConfigurationDomDocumentMapping()
+        this.userConfigurationInterface = userConfigurationInterface
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationView import UserConfigurationView
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        document: Document = DomDocumentHelper.create()
-        node: Node = UserConfigurationView(self.userConfigurationInterface).toXmlNode(document)
+proc newUserConfigurationDomDocumentMapping*(userConfigurationInterface: UserConfigurationInterface): UserConfigurationDomDocumentMapping =
+    result = UserConfigurationDomDocumentMapping()
+    initUserConfigurationDomDocumentMapping(result, userConfigurationInterface)
+
+method toXmlDoc*(this: UserConfigurationDomDocumentMapping): Document {.discardable.} =
+        var document: Document = DomDocumentHelper.create()
+        var node: Node = newUserConfigurationView(this.userConfigurationInterface).toXmlNode(document)
         document.appendChild(node)
         return document
-    
 
-    # throws Exception
-    def toDomDocumentString(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        return XmlDocumentHelper.toString(self.toXmlDoc())
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method toDomDocumentString*(this: UserConfigurationDomDocumentMapping): string {.base, discardable.} =
+        return XmlDocumentHelper.toString(this.toXmlDoc())
 

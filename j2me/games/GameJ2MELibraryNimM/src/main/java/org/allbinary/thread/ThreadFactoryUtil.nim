@@ -38,6 +38,7 @@ method getInstanceGameCanvasRunnable*(this: ThreadFactoryUtil, runnable: GameCan
 method getInstanceForRunnable*(this: ThreadFactoryUtil, runnable: ABRunnable): JThread {.base, discardable.}
 method getInstanceType*(this: ThreadFactoryUtil, runnable: Runnable, `type`: int32): JThread {.base, discardable.}
 method start*(this: ThreadFactoryUtil, thread: JThread) {.base.}
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/canvas/RunnableCanvas as RunnableCanvasModule
@@ -69,6 +70,7 @@ proc instance*(t: typedesc[ThreadFactoryUtil]): ThreadFactoryUtil =
         ThreadFactoryUtil_instanceValue = newThreadFactoryUtil()
     ThreadFactoryUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsThreadFactoryUtil(this: ThreadFactoryUtil) =
     this.logUtil = LogUtil.getInstance()
@@ -98,6 +100,7 @@ method getInstanceType*(this: ThreadFactoryUtil, runnable: Runnable, `type`: int
                 PreLogUtil.put(newStringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable)).toString(), this, commonStrings.CONSTRUCTOR)
                 let primaryThreadPool: ThreadPool = PrimaryThreadPool.getInstance()
                 primaryThreadPool.runTask(demoGameSingleThreadStartRunnable)
+                discard
             else:
                 PreLogUtil.put(newStringMaker().append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable)).toString(), this, commonStrings.CONSTRUCTOR)
                 var primaryThreadPool: ThreadPool = PrimaryThreadPool.getInstance()
@@ -108,4 +111,10 @@ method getInstanceType*(this: ThreadFactoryUtil, runnable: Runnable, `type`: int
 
 method start*(this: ThreadFactoryUtil, thread: JThread) {.base.} =
         thread.start()
+
+when defined(jStaticCheck):
+    proc jStaticCheckThreadFactoryUtil() {.used.} =
+        discard ThreadFactoryUtil.getInstance()
+        discard ThreadFactoryUtil.instance
+
 

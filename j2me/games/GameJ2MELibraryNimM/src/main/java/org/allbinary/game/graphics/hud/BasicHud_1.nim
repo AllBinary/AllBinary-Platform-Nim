@@ -92,6 +92,7 @@ method paintDXY*(this: BasicHud_1, graphics: Graphics, charArray: JArray[uint16]
 method paintDX*(this: BasicHud_1, graphics: Graphics, charArray: JArray[uint16], offset: int32, len: int32, charArray2: JArray[uint16], offset2: int32, len2: int32, xOffset: int32) {.base.}
 method paintOffsetAndLength*(this: BasicHud_1, graphics: Graphics, charArray: JArray[uint16], offset: int32, len: int32) {.base.}
 method paintString*(this: BasicHud_1, graphics: Graphics, string: string) {.base.}
+
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule
@@ -169,26 +170,32 @@ method getHudGraphicsPositionWH*(this: BasicHud_1, width: int32, height: int32, 
             x = this.bufferZone +% 2
             y = height -% maxHeight -% this.bufferZone
             anchor = Graphics.BOTTOM and Graphics.LEFT
+            discard
         elif basicHudFactory.BOTTOMRIGHT == this.getLocation():
             x = width -% maxWidth
             y = height -% maxHeight -% this.bufferZone
             anchor = Graphics.BOTTOM and Graphics.RIGHT
+            discard
         elif basicHudFactory.TOPLEFT == this.getLocation():
             x = this.bufferZone +% 2
             y = this.bufferZone +% 5
             anchor = Anchor.TOP_LEFT
+            discard
         elif basicHudFactory.TOPRIGHT == this.getLocation():
             x = width -% maxWidth
             y = this.bufferZone +% 5
             anchor = Graphics.TOP and Graphics.RIGHT
+            discard
         elif basicHudFactory.TOPCENTER == this.getLocation():
             x = ((width -% maxWidth) div 2)
             y = this.bufferZone +% 5
             anchor = Graphics.TOP and Graphics.HCENTER
+            discard
         elif basicHudFactory.BOTTOMCENTER == this.getLocation():
             x = ((width -% maxWidth) div 2)
             y = height -% maxHeight -% this.bufferZone
             anchor = Graphics.BOTTOM and Graphics.HCENTER
+            discard
         elif basicHudFactory.ABSOLUTE == this.getLocation():
             x = maxHeight
             y = maxWidth

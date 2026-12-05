@@ -1,44 +1,59 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.java.vm.stats
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/java/vm/stats/JvmStatisticsMapping as JvmStatisticsMappingModule
+export JvmStatisticsMappingModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsMapping import JvmStatisticsMapping
+type
+    JvmStatisticsView* = ref object of JvmStatisticsMapping
+
+converter jAsDomNodeInterface*(value: JvmStatisticsView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newJvmStatisticsView*(): JvmStatisticsView
+proc initJvmStatisticsView*(this: JvmStatisticsView)
+method toXmlNode*(this: JvmStatisticsView, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/communication/java/vm/stats/JvmStatisticsData as JvmStatisticsDataModule
+export JvmStatisticsDataModule
 
 
-class JvmStatisticsView(JvmStatisticsMapping, DomNodeInterface):
-    
+proc initJvmStatisticsView*(this: JvmStatisticsView) =
+        initJvmStatisticsMapping(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newJvmStatisticsView*(): JvmStatisticsView =
+    result = JvmStatisticsView()
+    initJvmStatisticsView(result)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = self.toHashMap()
-        node: Node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.NAME, hashMap)
+method toXmlNode*(this: JvmStatisticsView, document: Document): Node {.base, discardable.} =
+        var hashMap: HashMap = this.toHashMap()
+        var node: Node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.NAME, hashMap)
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newJvmStatisticsViewHook0):
+    newJvmStatisticsViewHook0 = proc (): JvmStatisticsMapping = newJvmStatisticsView()
 

@@ -62,3 +62,9 @@ proc newAboutPaintableFactory*(): AboutPaintableFactory =
     result = AboutPaintableFactory()
     initAboutPaintableFactory(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckAboutPaintableFactory() {.used.} =
+        discard AboutPaintableFactory.getInstance()
+        discard AboutPaintableFactory.instance
+
+

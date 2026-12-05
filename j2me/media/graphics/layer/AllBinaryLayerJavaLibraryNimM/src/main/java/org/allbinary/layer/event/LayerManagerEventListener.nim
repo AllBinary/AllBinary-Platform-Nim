@@ -33,6 +33,7 @@ method onCreateLayerManagerEvent*(this: LayerManagerEventListener, layerManagerE
 method onDeleteLayerManagerEvent*(this: LayerManagerEventListener, layerManagerEvent: LayerManagerEvent)
 
 
+
 proc initLayerManagerEventListener*(this: LayerManagerEventListener) =
     discard
 

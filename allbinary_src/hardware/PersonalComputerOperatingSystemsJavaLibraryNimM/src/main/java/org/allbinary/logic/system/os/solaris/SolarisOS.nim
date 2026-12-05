@@ -28,6 +28,7 @@ proc initSolarisOS*(this: SolarisOS)
 method isAutoHide*(this: SolarisOS): bool {.discardable.}
 
 
+
 proc initSolarisOS*(this: SolarisOS) =
         initGenericOperatingSystem(this)
         this.scalable = true

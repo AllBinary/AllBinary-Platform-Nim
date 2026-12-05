@@ -43,6 +43,7 @@ method disable*(this: KeyPressesAI) {.base.}
 method enable*(this: KeyPressesAI) {.base.}
 method setOn*(this: KeyPressesAI, on: bool) {.base.}
 method isOn*(this: KeyPressesAI): bool {.base, discardable.}
+
 import org/allbinary/util/HashtableUtil as HashtableUtilModule
 export HashtableUtilModule
 
@@ -80,6 +81,7 @@ method processAI*(this: KeyPressesAI, allBinaryLayerManager: AllBinaryLayerManag
 method toggle*(this: KeyPressesAI) {.base.} =
         if this.isOn():
             this.setOn(false)
+            discard
         else:
             this.setOn(true)
 

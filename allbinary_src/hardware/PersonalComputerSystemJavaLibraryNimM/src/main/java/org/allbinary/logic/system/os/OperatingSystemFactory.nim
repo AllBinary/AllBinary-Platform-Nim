@@ -37,6 +37,7 @@ proc newOperatingSystemFactory*(): OperatingSystemFactory
 proc initOperatingSystemFactory*(this: OperatingSystemFactory)
 proc getInstance*(t: typedesc[OperatingSystemFactory]): OperatingSystemFactory {.discardable.}
 method getOperatingSystemInstance*(this: OperatingSystemFactory): GenericOperatingSystem {.base, discardable.}
+
 import org/allbinary/logic/communication/log/Log as LogModule
 export LogModule
 import org/allbinary/logic/communication/log/LogFactory as LogFactoryModule
@@ -69,6 +70,7 @@ proc instance*(t: typedesc[OperatingSystemFactory]): OperatingSystemFactory =
         OperatingSystemFactory_instanceSet = true
         OperatingSystemFactory_instanceValue = newOperatingSystemFactory()
     OperatingSystemFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOperatingSystemFactory(this: OperatingSystemFactory) =
@@ -103,14 +105,17 @@ method getOperatingSystemInstance*(this: OperatingSystemFactory): GenericOperati
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
                         this.logUtil.putF("Found a Linux OS", this, this.commonStrings.GET_INSTANCE)
                     this.genericOperatingSystem = LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    discard
                 elif jIndexOf(osName, operatingSystems.WINDOWS) >= 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
                         this.logUtil.putF("Found a Windows OS", this, this.commonStrings.GET_INSTANCE)
                     this.genericOperatingSystem = WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    discard
                 elif jIndexOf(osName, operatingSystems.SOLARIS) >= 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
                         this.logUtil.putF("Found a Solaris OS", this, this.commonStrings.GET_INSTANCE)
                     this.genericOperatingSystem = SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    discard
                 else:
                     raise newJException("Exception", newStringMaker().append("OS Not Supported: ").append(osName).toString())
                 var log: Log = LogFactory.getInstanceF(newStringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(this.genericOperatingSystem)).toString(), this, this.commonStrings.GET_INSTANCE)
@@ -122,4 +127,10 @@ method getOperatingSystemInstance*(this: OperatingSystemFactory): GenericOperati
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
             return NoOperatingSystem.NO_OPERATING_SYSTEMStatic
+
+when defined(jStaticCheck):
+    proc jStaticCheckOperatingSystemFactory() {.used.} =
+        discard OperatingSystemFactory.getInstance()
+        discard OperatingSystemFactory.instance
+
 

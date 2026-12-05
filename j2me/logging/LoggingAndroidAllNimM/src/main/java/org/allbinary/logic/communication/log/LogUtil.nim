@@ -1,86 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/LogFormatUtil as LogFormatUtilModule
+export LogFormatUtilModule
+import org/allbinary/logic/communication/log/Log as LogModule
+export LogModule
 
 #ActualPlatform
-class LogUtil:
-    instance: LogUtil = None
+type
+    LogUtil* = ref object of JObject
+        commonSeps*: CommonSeps
+        logFormatUtil*: LogFormatUtil
+        LABEL*: string
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()
-        self.LABEL: str = "org.allbinary"
-    
+proc newLogUtil*(): LogUtil
+proc initLogUtil*(this: LogUtil)
+proc getInstance*(t: typedesc[LogUtil]): LogUtil {.discardable.}
+method putL*(this: LogUtil, log: Log) {.base.}
+method putF*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string) {.base.}
+method putFS*(this: LogUtil, specialMessage: string, string: string, functionName: string) {.base.}
+method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string, exception: JObject) {.base.}
+method putS*(this: LogUtil, specialMessage: string, string: string, functionName: string, exception: JObject) {.base.}
 
-    @staticmethod
-    def getInstance() -> LogUtil:
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+
+var LogUtil_instanceValue: LogUtil
+var LogUtil_instanceSet = false
+proc instance*(t: typedesc[LogUtil]): LogUtil =
+    if not LogUtil_instanceSet:
+        LogUtil_instanceSet = true
+        LogUtil_instanceValue = newLogUtil()
+    LogUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsLogUtil(this: LogUtil) =
+    this.commonSeps = CommonSeps.getInstance()
+    this.logFormatUtil = LogFormatUtil.getInstance()
+    this.LABEL = "org.allbinary"
+    discard
+
+proc getInstance*(t: typedesc[LogUtil]): LogUtil {.discardable.} =
         return LogUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initLogUtil*(this: LogUtil) =
+        this.initFieldsLogUtil()
+        discard
 
-    def putL(self, log: Log) -> None:
-        specialMessage: str = log.getSpecialMessage()
-        anyType: object = log.getObject()
-        functionName: str = log.getFunctionName()
-        exception: object = log.getThrowable()
-        self.put(specialMessage, anyType, functionName, exception)
-    
+proc newLogUtil*(): LogUtil =
+    result = LogUtil()
+    initLogUtil(result)
 
-    def putF(self, specialMessage: str, anyType: object, functionName: str) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.put(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT)
-    
+method putL*(this: LogUtil, log: Log) {.base.} =
+        let specialMessage: string = log.getSpecialMessage()
+        let anyType: JObject = log.getObject()
+        let functionName: string = log.getFunctionName()
+        let exception: JObject = log.getThrowable()
+        this.put(specialMessage, anyType, functionName, exception)
 
-    def putFS(self, specialMessage: str, string: str, functionName: str) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.putS(specialMessage, string, functionName, NullUtil.getInstance().NULL_OBJECT)
-    
+method putF*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string) {.base.} =
+        this.put(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT)
 
-    def put(self, specialMessage: str, anyType: object, functionName: str, exception: object) -> None:
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        className: str = self.LABEL
-        className = str(str(StringMaker().append(type(anyType).__module__ + "." + type(anyType).__qualname__).append(self.commonSeps.COLON).append(format(TsUtil.getInstance().hashCode(anyType), "x"))))
-        message: str = self.logFormatUtil.get(className, functionName, specialMessage, exception)
-        android.util.Log.i(self.LABEL, message)
-    
+method putFS*(this: LogUtil, specialMessage: string, string: string, functionName: string) {.base.} =
+        this.putS(specialMessage, string, functionName, NullUtil.getInstance().NULL_OBJECT)
 
-    def putS(self, specialMessage: str, string: str, functionName: str, exception: object) -> None:
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        className: str = self.LABEL
-        className = str(str(StringMaker().append(string).append(self.commonSeps.COLON).append(format(TsUtil.getInstance().hashCode(string), "x"))))
-        message: str = self.logFormatUtil.get(className, functionName, specialMessage, exception)
-        android.util.Log.i(self.LABEL, message)
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string, exception: JObject) {.base.} =
+        var className: string = this.LABEL
+        className = jNewString(newStringMaker().append(jClassName(anyType)).append(this.commonSeps.COLON).append(Integer.toHexString(TsUtil.getInstance().hashCode(anyType))).toString())
+        let message: string = this.logFormatUtil.get(className, functionName, specialMessage, exception)
+        android.util.Log.i(this.LABEL, message)
 
+method putS*(this: LogUtil, specialMessage: string, string: string, functionName: string, exception: JObject) {.base.} =
+        var className: string = this.LABEL
+        className = jNewString(newStringMaker().append(string).append(this.commonSeps.COLON).append(Integer.toHexString(TsUtil.getInstance().hashCode(string))).toString())
+        let message: string = this.logFormatUtil.get(className, functionName, specialMessage, exception)
+        android.util.Log.i(this.LABEL, message)
 
-def _LogUtil_instance() -> object:
-    return LogUtil()
+when defined(jStaticCheck):
+    proc jStaticCheckLogUtil() {.used.} =
+        discard LogUtil.getInstance()
+        discard LogUtil.instance
 
-lazy_static(LogUtil, "instance", _LogUtil_instance)
 

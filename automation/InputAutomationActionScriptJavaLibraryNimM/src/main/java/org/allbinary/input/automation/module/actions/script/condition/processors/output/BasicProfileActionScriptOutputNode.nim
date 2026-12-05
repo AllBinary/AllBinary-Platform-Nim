@@ -1,51 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    BasicProfileActionScriptOutputNode* = ref object of JObject
+
+proc newBasicProfileActionScriptOutputNode*(node: Node): BasicProfileActionScriptOutputNode
+proc newBasicProfileActionScriptOutputNode*(): BasicProfileActionScriptOutputNode
+proc initBasicProfileActionScriptOutputNode*(this: BasicProfileActionScriptOutputNode, node: Node)
+proc initBasicProfileActionScriptOutputNode*(this: BasicProfileActionScriptOutputNode)
+method toXmlNode*(this: BasicProfileActionScriptOutputNode, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/GenericProfileActionScriptOutputData as GenericProfileActionScriptOutputDataModule
+export GenericProfileActionScriptOutputDataModule
 
 
+proc initBasicProfileActionScriptOutputNode*(this: BasicProfileActionScriptOutputNode, node: Node) =
+        var actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptOutputData.NAME, node.getChildNodes())
 
-class BasicProfileActionScriptOutputNode:
+proc newBasicProfileActionScriptOutputNode*(node: Node): BasicProfileActionScriptOutputNode =
+    result = BasicProfileActionScriptOutputNode()
+    initBasicProfileActionScriptOutputNode(result, node)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
-    
+proc initBasicProfileActionScriptOutputNode*(this: BasicProfileActionScriptOutputNode) =
+        discard
+        discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData import GenericProfileActionScriptOutputData
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Node import Node
-        actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptOutputData.NAME, node.getChildNodes())
-    
+proc newBasicProfileActionScriptOutputNode*(): BasicProfileActionScriptOutputNode =
+    result = BasicProfileActionScriptOutputNode()
+    initBasicProfileActionScriptOutputNode(result)
 
-    def _constructor0(self) -> None:
-        pass
-    
-
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData import GenericProfileActionScriptOutputData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(GenericProfileActionScriptOutputData.NAME)
+method toXmlNode*(this: BasicProfileActionScriptOutputNode, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(GenericProfileActionScriptOutputData.NAME)
         return node
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

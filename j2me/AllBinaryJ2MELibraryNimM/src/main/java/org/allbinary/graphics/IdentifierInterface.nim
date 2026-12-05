@@ -21,6 +21,9 @@ import allbinary_java
 type
     IdentifierInterface* = ref object of JObject
 
+proc newIdentifierInterface*(): IdentifierInterface = IdentifierInterface()
+
+
 
 method getId*(this: IdentifierInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getId")

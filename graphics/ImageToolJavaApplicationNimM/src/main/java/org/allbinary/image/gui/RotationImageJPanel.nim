@@ -1,185 +1,186 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.gui
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/awt/image/RenderedImage as RenderedImageModule
+export RenderedImageModule
+import java/io/File as FileModule
+export FileModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageProcessedVisitor as ImageProcessedVisitorModule
+export ImageProcessedVisitorModule
+import org/allbinary/media/image/ImageProcessorInput as ImageProcessorInputModule
+export ImageProcessorInputModule
+import org/allbinary/media/image/ImageStrings as ImageStringsModule
+export ImageStringsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/image/gui/RotationImageJPanel_Anon_process_1 as RotationImageJPanel_Anon_process_1Module
+export RotationImageJPanel_Anon_process_1Module
+import org/allbinary/image/gui/RotationImageJPanel_Anon_initComponents_1 as RotationImageJPanel_Anon_initComponents_1Module
+export RotationImageJPanel_Anon_initComponents_1Module
+import org/allbinary/image/gui/RotationImageJPanel_Anon_initComponents_2 as RotationImageJPanel_Anon_initComponents_2Module
+export RotationImageJPanel_Anon_initComponents_2Module
+import org/allbinary/image/gui/RotationImageJPanel_Anon_initComponents_3 as RotationImageJPanel_Anon_initComponents_3Module
+export RotationImageJPanel_Anon_initComponents_3Module
 
-import threading
-from org.allbinary.media.image.ImageProcessedVisitor import ImageProcessedVisitor
-from org.allbinary.image.gui.JPanel import JPanel
+type
+    RotationImageJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        imageStrings*: ImageStrings
+        imageProcessorInput*: ImageProcessorInput
+        jresult*: BufferedImage
+        generateJButton*: JButton
+        jLabel1*: JLabel
+        jLabel2*: JLabel
+        jLabel3*: JLabel
+        jPanel1*: JPanel
+        jPanel2*: JPanel
+        jPanel3*: JPanel
+        totalAngleJComboBox*: JComboBox
+        writeOverOriginalJCheckBox*: JCheckBox
+
+converter jAsImageProcessedVisitor*(value: RotationImageJPanel): ImageProcessedVisitor = cast[ImageProcessedVisitor](value)
+converter jAsImageProcessorInputCompositeInterface*(value: RotationImageJPanel): ImageProcessorInputCompositeInterface = cast[ImageProcessorInputCompositeInterface](value)
+proc newRotationImageJPanel*(imageProcessorInput: ImageProcessorInput): RotationImageJPanel
+proc initRotationImageJPanel*(this: RotationImageJPanel, imageProcessorInput: ImageProcessorInput)
+method process*(this: RotationImageJPanel)
+method initComponents*(this: RotationImageJPanel)
+method generateJButtonActionPerformed*(this: RotationImageJPanel, evt: ActionEvent)
+method totalAngleJComboBoxActionPerformed*(this: RotationImageJPanel, evt: ActionEvent)
+method getImageProcessorInput*(this: RotationImageJPanel): ImageProcessorInput {.discardable.}
+method setImageProcessorInput*(this: RotationImageJPanel, imageProcessorInput: ImageProcessorInput)
+method visit*(this: RotationImageJPanel, generatedBufferedImage: BufferedImage, name: string, index: int32)
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/media/image/ImageArrayRotationUtil as ImageArrayRotationUtilModule
+export ImageArrayRotationUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/jdesktop/layout/GroupLayout as GroupLayoutQualifiedModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
 
 
-class RotationImageJPanel(JPanel, ImageProcessedVisitor):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        from org.allbinary.media.image.ImageStrings import ImageStrings
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageStrings: ImageStrings = ImageStrings.getInstance()
-        self.imageProcessorInput: ImageProcessorInput = None
-        self.result: BufferedImage = None
-        self.generateJButton: JButton = None
-        self.jLabel1: JLabel = None
-        self.jLabel2: JLabel = None
-        self.jLabel3: JLabel = None
-        self.jPanel1: JPanel = None
-        self.jPanel2: JPanel = None
-        self.jPanel3: JPanel = None
-        self.totalAngleJComboBox: JComboBox = None
-        self.writeOverOriginalJCheckBox: JCheckBox = None
+# Java field initializers run after the base initializer
+proc initFieldsRotationImageJPanel(this: RotationImageJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.imageStrings = ImageStrings.getInstance()
     
-
-    def __init__(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        self.imageProcessorInput = imageProcessorInput
     
-
-    def process(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.image.ImageArrayRotationUtil import ImageArrayRotationUtil
-        (threading.Thread()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
-#                 from org.allbinary.media.image.ImageArrayRotationUtil import ImageArrayRotationUtil
-#                 logUtil: LogUtil = LogUtil.getInstance()
-#                 try:
-#                     angleAsString: str = self.totalAngleJComboBox.getSelectedItem()
-#                     ImageArrayRotationUtil.getInstance().process(self.getImageProcessorInput(), angleAsString, self)
-#                 except Exception as e:
-#                     logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-).start()
     
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def initComponents(self) -> None:
-        from org.allbinary.image.gui.JPanel import JPanel
-        from org.allbinary.image.gui.JPanel import JPanel
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.JComboBox import JComboBox
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JCheckBox import JCheckBox
-        from org.allbinary.image.gui.JPanel import JPanel
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.DefaultComboBoxModel import DefaultComboBoxModel
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        self.jPanel1 = (JPanel()  # Java anonymous class body:
-#             
-# 
-#             def paint(self, graphics: Graphics) -> None:
-#                 if self.result is not None:
-#                     graphics.drawImage(self.result, 0, 0, self.result.getWidth(None), self.result.getHeight(None), None)
-)
-        self.jPanel2 = JPanel()
-        self.jLabel1 = JLabel()
-        self.generateJButton = JButton()
-        self.totalAngleJComboBox = JComboBox()
-        self.jLabel3 = JLabel()
-        self.writeOverOriginalJCheckBox = JCheckBox()
-        self.jPanel3 = JPanel()
-        self.jLabel2 = JLabel()
-        jPanel1Layout: GroupLayout = GroupLayout(self.jPanel1)
-        self.jPanel1.setLayout(jPanel1Layout)
+proc initRotationImageJPanel*(this: RotationImageJPanel, imageProcessorInput: ImageProcessorInput) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsRotationImageJPanel()
+        this.initComponents()
+        this.imageProcessorInput = imageProcessorInput
+
+proc newRotationImageJPanel*(imageProcessorInput: ImageProcessorInput): RotationImageJPanel =
+    result = RotationImageJPanel()
+    initRotationImageJPanel(result, imageProcessorInput)
+
+method process*(this: RotationImageJPanel) =
+        newRotationImageJPanel_Anon_process_1(this).start()
+
+method initComponents*(this: RotationImageJPanel) =
+        this.jPanel1 = newRotationImageJPanel_Anon_initComponents_1(this)
+        this.jPanel2 = newJPanel()
+        this.jLabel1 = newJLabel()
+        this.generateJButton = newJButton()
+        this.totalAngleJComboBox = newJComboBox()
+        this.jLabel3 = newJLabel()
+        this.writeOverOriginalJCheckBox = newJCheckBox()
+        this.jPanel3 = newJPanel()
+        this.jLabel2 = newJLabel()
+        var jPanel1Layout: GroupLayout = newGroupLayout(this.jPanel1)
+        this.jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 436, Short.MAX_VALUE))
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 227, Short.MAX_VALUE))
-        self.generateJButton.setText("Generate")
-        self.generateJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.generateJButtonActionPerformed(evt)
-))
-        self.totalAngleJComboBox.setModel(DefaultComboBoxModel([self.commonStrings.UP, self.commonStrings.DOWN, "-90", "90"]))
-        self.totalAngleJComboBox.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.totalAngleJComboBoxActionPerformed(evt)
-))
-        self.jLabel3.setText("Total Angle:")
-        self.writeOverOriginalJCheckBox.setText("Write Over Original")
-        jPanel2Layout: GroupLayout = GroupLayout(self.jPanel2)
-        self.jPanel2.setLayout(jPanel2Layout)
-        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel2Layout.createSequentialGroup().add(8, 8, 8).add(self.jLabel1).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(self.jLabel3).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(self.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(self.writeOverOriginalJCheckBox).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(self.generateJButton).addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE).add(self.jLabel1).add(self.generateJButton).add(self.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(self.jLabel3).add(self.writeOverOriginalJCheckBox)))
-        self.jLabel2.setText("Results:")
-        jPanel3Layout: GroupLayout = GroupLayout(self.jPanel3)
-        self.jPanel3.setLayout(jPanel3Layout)
-        jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel3Layout.createSequentialGroup().add(self.jLabel2).addContainerGap(377, Short.MAX_VALUE)))
-        jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(self.jLabel2))
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(org.jdesktop.layout.GroupLayout.TRAILING, self.jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(layout.createSequentialGroup().addContainerGap().add(self.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addContainerGap()).add(self.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(layout.createSequentialGroup().add(self.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED).add(self.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(self.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-    
+        this.generateJButton.setText("Generate")
+        this.generateJButton.addActionListener(newRotationImageJPanel_Anon_initComponents_2(this))
+        this.totalAngleJComboBox.setModel(newDefaultComboBoxModel(newJArrayFrom[string]([this.commonStrings.UP, this.commonStrings.DOWN, "-90", "90"])))
+        this.totalAngleJComboBox.addActionListener(newRotationImageJPanel_Anon_initComponents_3(this))
+        this.jLabel3.setText("Total Angle:")
+        this.writeOverOriginalJCheckBox.setText("Write Over Original")
+        var jPanel2Layout: GroupLayout = newGroupLayout(this.jPanel2)
+        this.jPanel2.setLayout(jPanel2Layout)
+        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel2Layout.createSequentialGroup().add(8, 8, 8).add(this.jLabel1).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(this.jLabel3).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(this.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(this.writeOverOriginalJCheckBox).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(this.generateJButton).addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE).add(this.jLabel1).add(this.generateJButton).add(this.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(this.jLabel3).add(this.writeOverOriginalJCheckBox)))
+        this.jLabel2.setText("Results:")
+        var jPanel3Layout: GroupLayout = newGroupLayout(this.jPanel3)
+        this.jPanel3.setLayout(jPanel3Layout)
+        jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel3Layout.createSequentialGroup().add(this.jLabel2).addContainerGap(377, Short.MAX_VALUE)))
+        jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(this.jLabel2))
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(org.jdesktop.layout.GroupLayout.TRAILING, this.jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(layout.createSequentialGroup().addContainerGap().add(this.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addContainerGap()).add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(layout.createSequentialGroup().add(this.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED).add(this.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
 
-    def generateJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.process()
-    
+method generateJButtonActionPerformed*(this: RotationImageJPanel, evt: ActionEvent) =
+        this.process()
 
-    def totalAngleJComboBoxActionPerformed(self, evt: ActionEvent) -> None:
-        pass
-    
+method totalAngleJComboBoxActionPerformed*(this: RotationImageJPanel, evt: ActionEvent) =
+        discard
 
-    def getImageProcessorInput(self) -> ImageProcessorInput:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        return self.imageProcessorInput
-    
+method getImageProcessorInput*(this: RotationImageJPanel): ImageProcessorInput {.discardable.} =
+        return this.imageProcessorInput
 
-    def setImageProcessorInput(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        self.imageProcessorInput = imageProcessorInput
-    
+method setImageProcessorInput*(this: RotationImageJPanel, imageProcessorInput: ImageProcessorInput) =
+        this.imageProcessorInput = imageProcessorInput
 
-    # throws IOException
-    def visit(self, generatedBufferedImage: BufferedImage, name: str, index: int) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.result = generatedBufferedImage
-        self.getParent().repaint()
-        file: File = self.imageProcessorInput.getFiles()[index]
-        if not self.writeOverOriginalJCheckBox.isSelected():
-            filePath: str = file.getAbsolutePath()
-            extensionIndex: int = filePath.find(self.imageStrings.PNG_EXTENSION)
-            filePath = str(StringMaker().append(filePath[0:extensionIndex]).append(CommonSeps.getInstance().UNDERSCORE).append(name).append(self.imageStrings.PNG_EXTENSION))
-            file = File(filePath)
-        isWritten: bool = ImageIO.write(self.result, self.imageStrings.PNG, file)
-        self.logUtil.putF("File: " + str(file) + " Wrote: " + str(isWritten), self, self.commonStrings.RUN)
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.awt.image.RenderedImage import RenderedImage
-# from java.io.File import File
-# from java.io.IOException import IOException
-# from javax.imageio.ImageIO import ImageIO
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.image.ImageArrayRotationUtil import ImageArrayRotationUtil
-# from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-# from org.allbinary.media.image.ImageStrings import ImageStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
+method visit*(this: RotationImageJPanel, generatedBufferedImage: BufferedImage, name: string, index: int32) =
+        this.jresult = generatedBufferedImage
+        this.getParent().repaint()
+        var file: JFile = this.imageProcessorInput.getFiles()[index]
+        if (not this.writeOverOriginalJCheckBox.isSelected()):
+            var filePath: string = file.getAbsolutePath()
+            var extensionIndex: int32 = jIndexOf(filePath, this.imageStrings.PNG_EXTENSION)
+            filePath = newStringMaker().append(jSubstring(filePath, 0, extensionIndex)).append(CommonSeps.getInstance().UNDERSCORE).append(name).append(this.imageStrings.PNG_EXTENSION).toString()
+            file = newJFile(filePath)
+        let isWritten: bool = ImageIO.write(RenderedImage(JObject(this.jresult)), this.imageStrings.PNG, file)
+        this.logUtil.putF(jstr(jstr(jstr("File: ") & jstr(file)) & jstr(" Wrote: ")) & jstr(isWritten), this, this.commonStrings.RUN)
 
+when declared(newRotationImageJPanelHook1):
+    newRotationImageJPanelHook1 = proc (imageProcessorInput: ImageProcessorInput): JPanel = newRotationImageJPanel(imageProcessorInput)
 

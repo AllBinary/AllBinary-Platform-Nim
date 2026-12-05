@@ -1,45 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin.store.payment
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/UserFactoryInterface as UserFactoryInterfaceModule
+export UserFactoryInterfaceModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
 
-from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
+type
+    PaymentStoreAdminUserFactory* = ref object of UserFactoryInterface
+
+proc newPaymentStoreAdminUserFactory*(): PaymentStoreAdminUserFactory
+proc initPaymentStoreAdminUserFactory*(this: PaymentStoreAdminUserFactory)
+method getInstance*(this: PaymentStoreAdminUserFactory): UserInterface {.discardable.}
+method getInstance*(this: PaymentStoreAdminUserFactory, hashMap: HashMap): UserInterface {.discardable.}
+
+import org/allbinary/business/user/modules/admin/store/payment/PaymentStoreAdminUser as PaymentStoreAdminUserModule
+export PaymentStoreAdminUserModule
 
 
-class PaymentStoreAdminUserFactory(UserFactoryInterface):
-    
+proc initPaymentStoreAdminUserFactory*(this: PaymentStoreAdminUserFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newPaymentStoreAdminUserFactory*(): PaymentStoreAdminUserFactory =
+    result = PaymentStoreAdminUserFactory()
+    initPaymentStoreAdminUserFactory(result)
 
-    # throws Exception
-    def getInstance(self) -> UserInterface:
-        from org.allbinary.business.user.modules.admin.store.payment.PaymentStoreAdminUser import PaymentStoreAdminUser
-        from org.allbinary.business.user.UserInterface import UserInterface
-        return PaymentStoreAdminUser()
-    
+method getInstance*(this: PaymentStoreAdminUserFactory): UserInterface {.discardable.} =
+        return newPaymentStoreAdminUser()
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, hashMap: HashMap) -> UserInterface:
-        from org.allbinary.business.user.modules.admin.store.payment.PaymentStoreAdminUser import PaymentStoreAdminUser
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserInterface import UserInterface
-        return PaymentStoreAdminUser(hashMap)
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.UserInterface import UserInterface
-
+method getInstance*(this: PaymentStoreAdminUserFactory, hashMap: HashMap): UserInterface {.discardable.} =
+        return newPaymentStoreAdminUser(hashMap)
 

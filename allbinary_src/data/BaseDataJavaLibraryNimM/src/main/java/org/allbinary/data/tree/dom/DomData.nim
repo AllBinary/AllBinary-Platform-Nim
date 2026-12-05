@@ -31,6 +31,7 @@ proc ID*(t: typedesc[DomData]): string =
         DomData_IDSet = true
         DomData_IDValue = "id"
     DomData_IDValue
+
 var DomData_CHILDValue: string
 var DomData_CHILDSet = false
 proc CHILD*(t: typedesc[DomData]): string =
@@ -38,6 +39,7 @@ proc CHILD*(t: typedesc[DomData]): string =
         DomData_CHILDSet = true
         DomData_CHILDValue = "child"
     DomData_CHILDValue
+
 var DomData_NAMEValue: string
 var DomData_NAMESet = false
 proc NAME*(t: typedesc[DomData]): string =
@@ -45,6 +47,7 @@ proc NAME*(t: typedesc[DomData]): string =
         DomData_NAMESet = true
         DomData_NAMEValue = "name"
     DomData_NAMEValue
+
 var DomData_VALUEValue: string
 var DomData_VALUESet = false
 proc VALUE*(t: typedesc[DomData]): string =
@@ -52,6 +55,7 @@ proc VALUE*(t: typedesc[DomData]): string =
         DomData_VALUESet = true
         DomData_VALUEValue = "value"
     DomData_VALUEValue
+
 var DomData_INDEXValue: string
 var DomData_INDEXSet = false
 proc INDEX*(t: typedesc[DomData]): string =
@@ -59,6 +63,8 @@ proc INDEX*(t: typedesc[DomData]): string =
         DomData_INDEXSet = true
         DomData_INDEXValue = "index"
     DomData_INDEXValue
+
+
 
 proc initDomData*(this: DomData) =
         discard

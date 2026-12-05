@@ -31,6 +31,7 @@ method setName*(this: LogConfigType, value: string) {.base.}
 method setDescription*(this: LogConfigType, value: string) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLogConfigType(this: LogConfigType) =
     

@@ -31,6 +31,7 @@ proc newCharacterSetData*(): CharacterSetData
 proc initCharacterSetData*(this: CharacterSetData)
 proc getInstance*(t: typedesc[CharacterSetData]): CharacterSetData {.discardable.}
 
+
 var CharacterSetData_instanceValue: CharacterSetData
 var CharacterSetData_instanceSet = false
 proc instance*(t: typedesc[CharacterSetData]): CharacterSetData =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[CharacterSetData]): CharacterSetData =
         CharacterSetData_instanceSet = true
         CharacterSetData_instanceValue = newCharacterSetData()
     CharacterSetData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCharacterSetData(this: CharacterSetData) =
@@ -59,4 +61,10 @@ proc initCharacterSetData*(this: CharacterSetData) =
 proc newCharacterSetData*(): CharacterSetData =
     result = CharacterSetData()
     initCharacterSetData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCharacterSetData() {.used.} =
+        discard CharacterSetData.getInstance()
+        discard CharacterSetData.instance
+
 

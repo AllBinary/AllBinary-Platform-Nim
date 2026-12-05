@@ -29,6 +29,7 @@ proc newAnalogControllerVisitor*(): AnalogControllerVisitor
 method process*(this: AnalogControllerVisitor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInputProcessor: AnalogLocationInputProcessor) {.base.}
 
 
+
 proc initAnalogControllerVisitor*(this: AnalogControllerVisitor) =
     discard
 

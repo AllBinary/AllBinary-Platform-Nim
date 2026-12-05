@@ -1,41 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.event.modules.log
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/event/EmailEvent as EmailEventModule
+export EmailEventModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface as UserEmailEventListenerInterfaceModule
+export UserEmailEventListenerInterfaceModule
 
-from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
+type
+    LogUserEmailEventListenerModule* = ref object of UserEmailEventListenerInterface
+        logUtil*: LogUtil
+
+proc newLogUserEmailEventListenerModule*(): LogUserEmailEventListenerModule
+proc initLogUserEmailEventListenerModule*(this: LogUserEmailEventListenerModule)
+method onEmailSendRequest*(this: LogUserEmailEventListenerModule, userEmailInfoEvent: EmailEvent)
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class LogUserEmailEventListenerModule(UserEmailEventListenerInterface):
+# Java field initializers run after the base initializer
+proc initFieldsLogUserEmailEventListenerModule(this: LogUserEmailEventListenerModule) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initLogUserEmailEventListenerModule*(this: LogUserEmailEventListenerModule) =
+        this.initFieldsLogUserEmailEventListenerModule()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newLogUserEmailEventListenerModule*(): LogUserEmailEventListenerModule =
+    result = LogUserEmailEventListenerModule()
+    initLogUserEmailEventListenerModule(result)
 
-    # throws Exception
-    def onEmailSendRequest(self, userEmailInfoEvent: EmailEvent) -> None:
-        from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            message: str = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + str(userEmailInfoEvent)
-            self.logUtil.putF(message, self, "onEmailSendRequest")
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
-
+method onEmailSendRequest*(this: LogUserEmailEventListenerModule, userEmailInfoEvent: EmailEvent) =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            var message: string = jstr("Logging EmailEvent - Temporary Listener for debugging.\n\n") & jstr(userEmailInfoEvent.toString())
+            this.logUtil.putF(message, this, "onEmailSendRequest")
 

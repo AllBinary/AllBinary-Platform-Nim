@@ -206,3 +206,8 @@ method isDestroyed*(this: NullPathFindingLayer): bool {.discardable.} =
 method getSourceId*(this: NullPathFindingLayer): int32 {.discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullPathFindingLayer() {.used.} =
+        discard NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
+
+

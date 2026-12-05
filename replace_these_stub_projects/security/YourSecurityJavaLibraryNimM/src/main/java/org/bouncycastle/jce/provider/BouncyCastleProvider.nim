@@ -11,7 +11,7 @@ type
 
 proc newBouncyCastleProvider*(): BouncyCastleProvider
 proc initBouncyCastleProvider*(this: BouncyCastleProvider)
-method setParameter*(this: BouncyCastleProvider, parameterName: string, parameter: JObject) {.base.}
+method setParameter*(this: BouncyCastleProvider, parameterName: string, parameter: JObject)
 
 var BouncyCastleProvider_infoValue: string
 var BouncyCastleProvider_infoSet = false
@@ -23,6 +23,7 @@ proc info*(t: typedesc[BouncyCastleProvider]): string =
 proc `info=`*(t: typedesc[BouncyCastleProvider], value: string) =
     BouncyCastleProvider_infoSet = true
     BouncyCastleProvider_infoValue = value
+
 var BouncyCastleProvider_PROVIDER_NAMEValue: string
 var BouncyCastleProvider_PROVIDER_NAMESet = false
 proc PROVIDER_NAME*(t: typedesc[BouncyCastleProvider]): string =
@@ -34,6 +35,8 @@ proc `PROVIDER_NAME=`*(t: typedesc[BouncyCastleProvider], value: string) =
     BouncyCastleProvider_PROVIDER_NAMESet = true
     BouncyCastleProvider_PROVIDER_NAMEValue = value
 
+
+
 proc initBouncyCastleProvider*(this: BouncyCastleProvider) =
         initProvider(this, BouncyCastleProvider.PROVIDER_NAME, 1.41, BouncyCastleProvider.info)
 
@@ -41,7 +44,7 @@ proc newBouncyCastleProvider*(): BouncyCastleProvider =
     result = BouncyCastleProvider()
     initBouncyCastleProvider(result)
 
-method setParameter*(this: BouncyCastleProvider, parameterName: string, parameter: JObject) {.base.} =
+method setParameter*(this: BouncyCastleProvider, parameterName: string, parameter: JObject) =
         discard
 
 when declared(newBouncyCastleProviderHook0):

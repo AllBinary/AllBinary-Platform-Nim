@@ -34,6 +34,7 @@ proc initSpecialFireGameInputProcessor*(this: SpecialFireGameInputProcessor, col
 method processEvent*(this: SpecialFireGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initSpecialFireGameInputProcessor*(this: SpecialFireGameInputProcessor, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer) =
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 

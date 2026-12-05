@@ -32,6 +32,7 @@ type
 proc newScrollOverXImmediateYStopAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ScrollOverXImmediateYStopAI
 proc initScrollOverXImmediateYStopAI*(this: ScrollOverXImmediateYStopAI, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: ScrollOverXImmediateYStopAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 

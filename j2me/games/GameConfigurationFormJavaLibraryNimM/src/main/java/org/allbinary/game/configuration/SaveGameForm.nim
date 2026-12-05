@@ -37,6 +37,7 @@ proc initSaveGameForm*(this: SaveGameForm, commandListener: CommandListener, tit
 proc createForm*(t: typedesc[SaveGameForm], commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): CommandForm {.discardable.}
 proc getInstance*(t: typedesc[SaveGameForm]): CommandForm {.discardable.}
 method initCommands*(this: SaveGameForm, cmdListener: CommandListener)
+
 import javax/microedition/lcdui/TextField as TextFieldModule
 export TextFieldModule
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
@@ -44,16 +45,17 @@ export GameCommandsFactoryModule
 import org/allbinary/logic/ABSystemWrapper as ABSystemWrapperModule
 export ABSystemWrapperModule
 
-var SaveGameForm_FORMValue: CommandForm
-var SaveGameForm_FORMSet = false
+var SaveGameForm_FORMStaticValue: CommandForm
+var SaveGameForm_FORMStaticSet = false
 proc FORMStatic*(t: typedesc[SaveGameForm]): CommandForm =
-    if not SaveGameForm_FORMSet:
-        SaveGameForm_FORMSet = true
-        SaveGameForm_FORMValue = CommandForm.getNullCommandForm()
-    SaveGameForm_FORMValue
+    if not SaveGameForm_FORMStaticSet:
+        SaveGameForm_FORMStaticSet = true
+        SaveGameForm_FORMStaticValue = CommandForm.getNullCommandForm()
+    SaveGameForm_FORMStaticValue
 proc `FORMStatic=`*(t: typedesc[SaveGameForm], value: CommandForm) =
-    SaveGameForm_FORMSet = true
-    SaveGameForm_FORMValue = value
+    SaveGameForm_FORMStaticSet = true
+    SaveGameForm_FORMStaticValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSaveGameForm(this: SaveGameForm) =
@@ -85,6 +87,13 @@ method initCommands*(this: SaveGameForm, cmdListener: CommandListener) =
         this.addCommand(gameCommandsFactory.SAVE)
         this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
         this.setCommandListener(cmdListener)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSaveGameForm() {.used.} =
+        discard SaveGameForm.createForm(default(CommandListener), default(string), default(BasicColor), default(BasicColor))
+        discard SaveGameForm.getInstance()
+        discard SaveGameForm.FORMStatic
+
 
 when declared(newSaveGameFormHook4):
     newSaveGameFormHook4 = proc (commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): CommandForm = newSaveGameForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)

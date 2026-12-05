@@ -25,6 +25,7 @@ proc newAnimationBehavior*(): AnimationBehavior
 proc getInstance*(t: typedesc[AnimationBehavior]): AnimationBehavior {.discardable.}
 method reset*(this: AnimationBehavior) {.base.}
 
+
 var AnimationBehavior_instanceValue: AnimationBehavior
 var AnimationBehavior_instanceSet = false
 proc instance*(t: typedesc[AnimationBehavior]): AnimationBehavior =
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[AnimationBehavior]): AnimationBehavior =
         AnimationBehavior_instanceSet = true
         AnimationBehavior_instanceValue = newAnimationBehavior()
     AnimationBehavior_instanceValue
+
 
 proc initAnimationBehavior*(this: AnimationBehavior) =
     discard
@@ -45,4 +47,10 @@ proc getInstance*(t: typedesc[AnimationBehavior]): AnimationBehavior {.discardab
 
 method reset*(this: AnimationBehavior) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnimationBehavior() {.used.} =
+        discard AnimationBehavior.getInstance()
+        discard AnimationBehavior.instance
+
 

@@ -354,3 +354,9 @@ method toString*(this: OpenGLCapabilities): string {.discardable.} =
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.TOSTRING, e)
         return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLCapabilities() {.used.} =
+        discard OpenGLCapabilities.getInstance()
+        discard OpenGLCapabilities.instance
+
+

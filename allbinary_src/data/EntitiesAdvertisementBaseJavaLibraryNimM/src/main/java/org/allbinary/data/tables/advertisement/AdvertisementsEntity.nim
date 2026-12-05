@@ -1,124 +1,143 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.advertisement
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/advertisement/AdvertisementInterface as AdvertisementInterfaceModule
+export AdvertisementInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/advertisement/AdvertisementsEntityInterface as AdvertisementsEntityInterfaceModule
+export AdvertisementsEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.advertisement.AdvertisementsEntityInterface import AdvertisementsEntityInterface
+type
+    AdvertisementsEntity* = ref object of AbSqlBean
+        logUtilOfAdvertisementsEntity*: LogUtil
+        tableNameOfAdvertisementsEntity*: string
+        U_INDEX*: string
+
+converter jAsAdvertisementsEntityInterface*(value: AdvertisementsEntity): AdvertisementsEntityInterface = cast[AdvertisementsEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: AdvertisementsEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newAdvertisementsEntity*(): AdvertisementsEntity
+proc initAdvertisementsEntity*(this: AdvertisementsEntity)
+method delete*(this: AdvertisementsEntity, value: string) {.base.}
+method get*(this: AdvertisementsEntity, storeName: string): BasicArrayList {.base, discardable.}
+method get*(this: AdvertisementsEntity, storeName: string, advertismentName: string): AdvertisementInterface {.base, discardable.}
+method createTableStatement*(this: AdvertisementsEntity): string {.base, discardable.}
+method createTable*(this: AdvertisementsEntity): string {.base, discardable.}
+method update*(this: AdvertisementsEntity, updatedValues: HashMap) {.base.}
+method dropTable*(this: AdvertisementsEntity): string {.discardable.}
+method insert*(this: AdvertisementsEntity, values: BasicArrayList)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/DynamicObjectData as DynamicObjectDataModule
+export DynamicObjectDataModule
+import org/allbinary/business/advertisement/AdvertisementData as AdvertisementDataModule
+export AdvertisementDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AdvertisementsEntity(AbSqlBean, AdvertisementsEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementsEntity(this: AdvertisementsEntity) =
+    this.logUtilOfAdvertisementsEntity = LogUtil.getInstance()
+    this.tableNameOfAdvertisementsEntity = "advertisements"
+    this.U_INDEX = "_index"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "advertisements"
-        self._INDEX: str = "_index"
-    
+proc initAdvertisementsEntity*(this: AdvertisementsEntity) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsAdvertisementsEntity()
+        this.setTableName(this.tableNameOfAdvertisementsEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newAdvertisementsEntity*(): AdvertisementsEntity =
+    result = AdvertisementsEntity()
+    initAdvertisementsEntity(result)
 
-    def delete(self, value: str) -> None:
-        from org.allbinary.business.entry.EntryData import EntryData
+method delete*(this: AdvertisementsEntity, value: string) {.base.} =
         try:
-            super().deleteWhere(EntryData.getInstance().ID, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(EntryData.getInstance().ID, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfAdvertisementsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfAdvertisementsEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
-    def get(self, storeName: str) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.StdUtil import StdUtil
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+method get*(this: AdvertisementsEntity, storeName: string): BasicArrayList {.base, discardable.} =
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
-        hashMapVector: BasicArrayList = super().getRows(keysAndValues)
-        vector: BasicArrayList = BasicArrayListD()
-        size: int = hashMapVector.size()
-        for index in range(0, size):
-            hashMap: HashMap = hashMapVector.get(index)
+        var hashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var vector: BasicArrayList = newBasicArrayListD()
+        let size: int32 = hashMapVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var hashMap: HashMap = HashMap(JObject(hashMapVector.get(index)))
         return vector
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def get(self, storeName: str, advertismentName: str) -> AdvertisementInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.advertisement.AdvertisementData import AdvertisementData
-        from org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.StdUtil import StdUtil
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+method get*(this: AdvertisementsEntity, storeName: string, advertismentName: string): AdvertisementInterface {.base, discardable.} =
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
         keysAndValues.put(AdvertisementData.getInstance().NAME, advertismentName)
-        hashMap: HashMap = super().getRow(keysAndValues)
-        return None
-    
+        var hashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        return nil
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.DynamicObjectData import DynamicObjectData
-        from org.allbinary.business.advertisement.AdvertisementData import AdvertisementData
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        advertisementData: AdvertisementData = AdvertisementData.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.getTableName()).append(self.sqlStrings.START).append(advertisementData.NAME).append(self._INDEX).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(advertisementData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StoreFrontData.getInstance().NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(advertisementData.DESCRIPTION).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(DynamicObjectData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(advertisementData.NAME).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: AdvertisementsEntity): string {.base, discardable.} =
+        var advertisementData: AdvertisementData = AdvertisementData.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE)
+        stringBuffer.append(this.getTableName()).append(this.sqlStrings.START).append(advertisementData.NAME).append(this.U_INDEX).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(advertisementData.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StoreFrontData.getInstance().NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(advertisementData.DESCRIPTION).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(DynamicObjectData.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().LASTMODIFIED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(advertisementData.NAME).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        returnStr: str = super().createTable(self.createTableStatement())
+method createTable*(this: AdvertisementsEntity): string {.base, discardable.} =
+        var returnStr: string = procCall AbSqlBean(this).createTable(this.createTableStatement())
         return returnStr
-    
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        super().updateWhere(EntryData.getInstance().ID, updatedValues.get(EntryData.getInstance().ID), updatedValues)
-    
+method update*(this: AdvertisementsEntity, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(EntryData.getInstance().ID, jstr(updatedValues.get(EntryData.getInstance().ID)), updatedValues))
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-    
+method dropTable*(this: AdvertisementsEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().insert(values)
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.DynamicObjectData import DynamicObjectData
-# from org.allbinary.business.advertisement.AdvertisementData import AdvertisementData
-# from org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method insert*(this: AdvertisementsEntity, values: BasicArrayList) =
+        jSuperStatement(procCall AbSqlBean(this).insert(values))
 
+when declared(newAdvertisementsEntityHook0):
+    newAdvertisementsEntityHook0 = proc (): AbSqlBean = newAdvertisementsEntity()
 

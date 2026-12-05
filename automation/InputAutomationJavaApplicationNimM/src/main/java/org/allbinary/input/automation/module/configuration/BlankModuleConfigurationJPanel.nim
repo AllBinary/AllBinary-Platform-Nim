@@ -1,43 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
 
-from org.allbinary.input.automation.module.configuration.JPanel import JPanel
+type
+    BlankModuleConfigurationJPanel* = ref object of JPanel
+        jLabel1*: JLabel
+
+proc newBlankModuleConfigurationJPanel*(): BlankModuleConfigurationJPanel
+proc initBlankModuleConfigurationJPanel*(this: BlankModuleConfigurationJPanel)
+method initComponents*(this: BlankModuleConfigurationJPanel)
 
 
-class BlankModuleConfigurationJPanel(JPanel):
 
-    def _init_fields(self) -> None:
-        self.jLabel1: JLabel = None
+# Java field initializers run after the base initializer
+proc initFieldsBlankModuleConfigurationJPanel(this: BlankModuleConfigurationJPanel) =
     
+    discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-    
+proc initBlankModuleConfigurationJPanel*(this: BlankModuleConfigurationJPanel) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsBlankModuleConfigurationJPanel()
+        this.initComponents()
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.module.configuration.JLabel import JLabel
-        from org.allbinary.input.automation.module.configuration.GroupLayout import GroupLayout
-        self.jLabel1 = JLabel()
-        self.jLabel1.setText("No Configuration Available")
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, Short.MAX_VALUE).addComponent(self.jLabel1).addGap(225, 225, 225)))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.jLabel1).addContainerGap(362, Short.MAX_VALUE)))
+proc newBlankModuleConfigurationJPanel*(): BlankModuleConfigurationJPanel =
+    result = BlankModuleConfigurationJPanel()
+    initBlankModuleConfigurationJPanel(result)
 
+method initComponents*(this: BlankModuleConfigurationJPanel) =
+        this.jLabel1 = newJLabel()
+        this.jLabel1.setText("No Configuration Available")
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, Short.MAX_VALUE).addComponent(this.jLabel1).addGap(225, 225, 225)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.jLabel1).addContainerGap(362, Short.MAX_VALUE)))
+
+when declared(newBlankModuleConfigurationJPanelHook0):
+    newBlankModuleConfigurationJPanelHook0 = proc (): JPanel = newBlankModuleConfigurationJPanel()
 

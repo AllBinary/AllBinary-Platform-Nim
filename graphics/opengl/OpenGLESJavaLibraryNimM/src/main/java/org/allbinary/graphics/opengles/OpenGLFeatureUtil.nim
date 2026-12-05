@@ -65,3 +65,9 @@ proc newOpenGLFeatureUtil*(): OpenGLFeatureUtil =
 method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.} =
         return this.anyThreed
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLFeatureUtil() {.used.} =
+        discard OpenGLFeatureUtil.getInstance()
+        discard OpenGLFeatureUtil.instance
+
+

@@ -1,96 +1,117 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.file.upload
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/ArrayList as ArrayListModule
+export ArrayListModule
+import java/util/List as ListModule
+export ListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbFileUploadFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newAbFileUploadFactory*(): AbFileUploadFactory
+proc initAbFileUploadFactory*(this: AbFileUploadFactory)
+proc getInstance*(t: typedesc[AbFileUploadFactory]): AbFileUploadFactory {.discardable.}
+method getFileItemStreamList*(this: AbFileUploadFactory, httpServletRequest: HttpServletRequest): List {.base, discardable.}
+method getFileItemList*(this: AbFileUploadFactory, httpServletRequest: HttpServletRequest): List {.base, discardable.}
+
+import org/allbinary/logic/communication/http/AbFileItemFactory as AbFileItemFactoryModule
+export AbFileItemFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/apache/commons/fileupload/FileItemIterator as FileItemIteratorModule
+export FileItemIteratorModule
+import org/apache/commons/fileupload/FileItemStream as FileItemStreamModule
+export FileItemStreamModule
+import org/apache/commons/fileupload/FileItemUtil as FileItemUtilModule
+export FileItemUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/http/file/upload/AbFileUpload as AbFileUploadModule
+export AbFileUploadModule
+import org/allbinary/logic/communication/http/file/upload/HttpFileUploadUtil as HttpFileUploadUtilModule
+export HttpFileUploadUtilModule
+import org/allbinary/logic/communication/http/file/upload/AbFileItem as AbFileItemModule
+export AbFileItemModule
+
+var AbFileUploadFactory_instanceValue: AbFileUploadFactory
+var AbFileUploadFactory_instanceSet = false
+proc instance*(t: typedesc[AbFileUploadFactory]): AbFileUploadFactory =
+    if not AbFileUploadFactory_instanceSet:
+        AbFileUploadFactory_instanceSet = true
+        AbFileUploadFactory_instanceValue = newAbFileUploadFactory()
+    AbFileUploadFactory_instanceValue
 
 
-class AbFileUploadFactory:
-    instance: AbFileUploadFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsAbFileUploadFactory(this: AbFileUploadFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> AbFileUploadFactory:
+proc getInstance*(t: typedesc[AbFileUploadFactory]): AbFileUploadFactory {.discardable.} =
         return AbFileUploadFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAbFileUploadFactory*(this: AbFileUploadFactory) =
+        this.initFieldsAbFileUploadFactory()
+        discard
 
-    # throws Exception
-    def getFileItemStreamList(self, httpServletRequest: HttpServletRequest) -> List:
-        from org.allbinary.logic.communication.http.file.upload.AbFileUpload import AbFileUpload
-        from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-        from org.allbinary.logic.communication.http.file.upload.AbFileItem import AbFileItem
-        from java.util.ArrayList import ArrayList
-        from java.util.List import List
-        from org.allbinary.logic.communication.http.AbFileItemFactory import AbFileItemFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.apache.commons.fileupload.FileItemIterator import FileItemIterator
-        from org.apache.commons.fileupload.FileItemStream import FileItemStream
-        from org.apache.commons.fileupload.FileItemUtil import FileItemUtil
+proc newAbFileUploadFactory*(): AbFileUploadFactory =
+    result = AbFileUploadFactory()
+    initAbFileUploadFactory(result)
+
+method getFileItemStreamList*(this: AbFileUploadFactory, httpServletRequest: HttpServletRequest): List {.base, discardable.} =
         try:
-            fileUpload: AbFileUpload = AbFileUpload(AbFileItemFactory())
-            iterator: FileItemIterator = fileUpload.getItemIterator(httpServletRequest)
-            items: List = ArrayList()
-            while iterator.hasNext():
-                fileItemStream: FileItemStream = iterator.next()
+            var fileUpload: AbFileUpload = newAbFileUpload(newAbFileItemFactory())
+            var `iterator`: FileItemIterator = fileUpload.getItemIterator(httpServletRequest)
+            var items: List = newArrayList()
+            while `iterator`.hasNext():
+                var fileItemStream: FileItemStream = `iterator`.next()
                 HttpFileUploadUtil.log(fileItemStream)
-                fileItem: AbFileItem = AbFileItem(fileItemStream.getName(), fileItemStream.getFieldName(), FileItemUtil.getInstance().getBytes(fileItemStream))
+                var fileItem: AbFileItem = newAbFileItem(fileItemStream.getName(), fileItemStream.getFieldName(), FileItemUtil.getInstance().getBytes(fileItemStream))
                 items.add(fileItem)
             return items
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(commonStrings.EXCEPTION, self, "get()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put(commonStrings.EXCEPTION, this, "get()", e)
             raise e
-    
 
-    # throws Exception
-    def getFileItemList(self, httpServletRequest: HttpServletRequest) -> List:
-        from org.allbinary.logic.communication.http.file.upload.AbFileUpload import AbFileUpload
-        from java.util.List import List
-        from org.allbinary.logic.communication.http.AbFileItemFactory import AbFileItemFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
+method getFileItemList*(this: AbFileUploadFactory, httpServletRequest: HttpServletRequest): List {.base, discardable.} =
         try:
-            abFileUpload: AbFileUpload = AbFileUpload(AbFileItemFactory())
+            var abFileUpload: AbFileUpload = newAbFileUpload(newAbFileItemFactory())
             return abFileUpload.parseRequest(httpServletRequest)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, "get()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, "get()", e)
             raise e
-# from java.util.ArrayList import ArrayList
-# from java.util.List import List
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.logic.communication.http.AbFileItemFactory import AbFileItemFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.apache.commons.fileupload.FileItemIterator import FileItemIterator
-# from org.apache.commons.fileupload.FileItemStream import FileItemStream
-# from org.apache.commons.fileupload.FileItemUtil import FileItemUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbFileUploadFactory() {.used.} =
+        discard AbFileUploadFactory.getInstance()
+        discard AbFileUploadFactory.instance
 
-def _AbFileUploadFactory_instance() -> object:
-    return AbFileUploadFactory()
-
-lazy_static(AbFileUploadFactory, "instance", _AbFileUploadFactory_instance)
 

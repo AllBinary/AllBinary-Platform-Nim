@@ -39,6 +39,7 @@ proc initInputFactory*(this: InputFactory)
 proc getInstance*(t: typedesc[InputFactory]): InputFactory {.discardable.}
 method add*(this: InputFactory, id: int32, input: Input) {.base.}
 method getInstanceById*(this: InputFactory, id: int32): Input {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -56,6 +57,7 @@ proc instance*(t: typedesc[InputFactory]): JObject =
 proc `instance=`*(t: typedesc[InputFactory], value: JObject) =
     InputFactory_instanceSet = true
     InputFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInputFactory(this: InputFactory) =
@@ -97,4 +99,10 @@ method getInstanceById*(this: InputFactory, id: int32): Input {.base, discardabl
             this.logUtil.putF(newStringMaker().append("Warning id: ").appendint(id).toString(), this, this.commonStrings.GET_INSTANCE)
             return this.NO_INPUT
         return this.inputIntegerArray[id]
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputFactory() {.used.} =
+        discard InputFactory.getInstance()
+        discard InputFactory.instance
+
 

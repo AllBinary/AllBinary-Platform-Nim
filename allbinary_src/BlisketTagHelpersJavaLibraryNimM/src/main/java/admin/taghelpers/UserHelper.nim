@@ -1,201 +1,216 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/installer/Portion as PortionModule
+export PortionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/Table as TableModule
+export TableModule
 
-from admin.taghelpers.Table import Table
+type
+    UserHelper* = ref object of Table
+        logUtil*: LogUtil
+        hashMap*: HashMap
+        pageContext*: PageContext
+        request*: HttpServletRequest
+        path*: string
+        portion*: Portion
+
+proc newUserHelper*(hashMap: HashMap, pageContext: PageContext): UserHelper
+proc initUserHelper*(this: UserHelper, hashMap: HashMap, pageContext: PageContext)
+method delete*(this: UserHelper): string {.discardable.}
+method insert*(this: UserHelper): string {.discardable.}
+method update*(this: UserHelper): string {.discardable.}
+method drop*(this: UserHelper): string {.discardable.}
+method create*(this: UserHelper): string {.discardable.}
+method restore*(this: UserHelper): string {.discardable.}
+method backup*(this: UserHelper): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/NewUserFactory as NewUserFactoryModule
+export NewUserFactoryModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/business/user/username/UserName as UserNameModule
+export UserNameModule
+import org/allbinary/data/tables/user/UserEntityFactory as UserEntityFactoryModule
+export UserEntityFactoryModule
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/communication/sql/AbSqlTableUtil as AbSqlTableUtilModule
+export AbSqlTableUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class UserHelper(Table):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.hashMap: HashMap = None
-        self.pageContext: PageContext = None
-        self.request: HttpServletRequest = None
-        self.path: str = None
-        self.portion: Portion = None
+# Java field initializers run after the base initializer
+proc initFieldsUserHelper(this: UserHelper) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        super().__init__()
-        self._init_fields()
-        self.hashMap = hashMap
-        self.pageContext = pageContext
-        self.request = pageContext.getRequest()
-        self.path = self.URLGLOBALS.getMainPath() + self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH
-        self.portion = Portion(hashMap)
     
+    
+    
+    
+    discard
 
-    def delete(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.username.UserName import UserName
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        from org.allbinary.logic.string.StringMaker import StringMaker
+proc initUserHelper*(this: UserHelper, hashMap: HashMap, pageContext: PageContext) =
+        initTable(this)
+        this.initFieldsUserHelper()
+        this.hashMap = hashMap
+        this.pageContext = pageContext
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.path = jstr(URLGLOBALS.getMainPath()) & jstr(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+        this.portion = newPortion(hashMap)
+
+proc newUserHelper*(hashMap: HashMap, pageContext: PageContext): UserHelper =
+    result = UserHelper()
+    initUserHelper(result, hashMap, pageContext)
+
+method delete*(this: UserHelper): string {.discardable.} =
         try:
-            requestHashMap: HashMap = RequestParams(self.request).toHashMap()
-            userName: UserName = UserName(requestHashMap)
+            var requestHashMap: HashMap = newRequestParams(this.request).toHashMap()
+            var userName: UserName = newUserName(requestHashMap)
             UserEntityFactory.getInstance().deleteWhere(UserData.USERNAME, userName.get())
-            stringBuffer: StringMaker = StringMaker()
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Successfully Removed the user with ")
             stringBuffer.append(UserData.USERNAME)
             stringBuffer.append("=")
             stringBuffer.append(userName.get())
             stringBuffer.append(" from to the user table")
-            success: str = str(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "delete()")
+            var success: string = stringBuffer.toString()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "delete()")
             return success
-        except Exception as e:
-            error: str = "Failed to remove user with " + str(UserData.USERNAME) + " from User table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = jstr(jstr("Failed to remove user with ") & jstr(UserData.USERNAME)) & jstr(" from User table")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-    
 
-    # throws Exception
-    def insert(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.NewUserFactory import NewUserFactory
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method insert*(this: UserHelper): string {.discardable.} =
         try:
-            userInterface: UserInterface = NewUserFactory.getInstance(self.request, self.hashMap)
-            enable: str = self.hashMap.get(EntryData.getInstance().ENABLE)
-            if not StringValidationUtil.getInstance().isEmpty(enable):
+            var userInterface: UserInterface = NewUserFactory.getInstance(this.request, this.hashMap)
+            var enable: string = jstr(this.hashMap.get(EntryData.getInstance().ENABLE))
+            if (not StringValidationUtil.getInstance().isEmpty(enable)):
                 userInterface.setEnable(enable)
-            values: BasicArrayList = userInterface.toVector()
+            var values: BasicArrayList = userInterface.toVector()
             UserEntityFactory.getInstance().insert(values)
-            success: str = "New User Successfully added to the Users Table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "add()")
+            var success: string = "New User Successfully added to the Users Table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "add()")
             return success
-        except Exception as e:
-            error: str = "Failed to add User"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "add()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to add User"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e)
             return error
-    
 
-    def update(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.NewUserFactory import NewUserFactory
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+method update*(this: UserHelper): string {.discardable.} =
         try:
-            user: UserInterface = NewUserFactory.getInstance(self.request, self.hashMap)
-            values: HashMap = user.toHashMap()
+            var user: UserInterface = NewUserFactory.getInstance(this.request, this.hashMap)
+            var values: HashMap = user.toHashMap()
             UserEntityFactory.getInstance().update(user.getUserName(), values)
-            success: str = "New User Successfully added to the Users Table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "update()")
+            var success: string = "New User Successfully added to the Users Table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to add User"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to add User"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-    
 
-    def drop(self) -> str:
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+method drop*(this: UserHelper): string {.discardable.} =
         try:
-            success: str = UserEntityFactory.getInstance().dropTable()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF(success, self, self.commonStrings.DROP)
+            var success: string = UserEntityFactory.getInstance().dropTable()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtil.putF(success, this, this.commonStrings.DROP)
             return success
-        except Exception as e:
-            error: str = "Failed to drop user table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to drop user table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
             return error
-    
 
-    def create(self) -> str:
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+method create*(this: UserHelper): string {.discardable.} =
         try:
-            success: str = UserEntityFactory.getInstance().createTable()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF(success, self, "create()")
+            var success: string = UserEntityFactory.getInstance().createTable()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtil.putF(success, this, "create()")
             return success
-        except Exception as e:
-            error: str = "Failed to create user table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "create()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to create user table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
             return error
-    
 
-    def restore(self) -> str:
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
+method restore*(this: UserHelper): string {.discardable.} =
         try:
-            success: str = "Restore Successful"
-            result: str = AbSqlTableUtil.getInstance().restoreTable(UserEntityFactory.getInstance(), self.portion)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "restore()")
-            return result
-        except Exception as e:
-            error: str = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "restore()", e)
+            let success: string = "Restore Successful"
+            let jresult: string = AbSqlTableUtil.getInstance().restoreTable(UserEntityFactory.getInstance(), this.portion)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "restore()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to restore backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
             return error
-    
 
-    def backup(self) -> str:
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
+method backup*(this: UserHelper): string {.discardable.} =
         try:
-            success: str = "Restore Successful"
-            result: str = AbSqlTableUtil.getInstance().backupTable(UserEntityFactory.getInstance())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF(success, self, "backup()")
-            return result
-        except Exception as e:
-            error: str = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
+            let success: string = "Restore Successful"
+            let jresult: string = AbSqlTableUtil.getInstance().backupTable(UserEntityFactory.getInstance())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtil.putF(success, this, "backup()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to make backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
             return error
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.installer.Portion import Portion
-# from org.allbinary.business.user.NewUserFactory import NewUserFactory
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.business.user.username.UserName import UserName
-# from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
 
+when declared(newUserHelperHook2):
+    newUserHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): Table = newUserHelper(hashMap, pageContext)
 

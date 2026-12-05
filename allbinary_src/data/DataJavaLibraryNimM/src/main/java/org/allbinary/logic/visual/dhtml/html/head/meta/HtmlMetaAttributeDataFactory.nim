@@ -1,44 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.head.meta
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/dhtml/html/head/meta/HtmlMetaAttributeData as HtmlMetaAttributeDataModule
+export HtmlMetaAttributeDataModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HtmlMetaAttributeDataFactory* = ref object of JObject
+        NAME*: HtmlMetaAttributeData
+        HTTP_EQUIV*: HtmlMetaAttributeData
+        CONTENT*: HtmlMetaAttributeData
+
+proc newHtmlMetaAttributeDataFactory*(): HtmlMetaAttributeDataFactory
+proc initHtmlMetaAttributeDataFactory*(this: HtmlMetaAttributeDataFactory)
+proc getInstance*(t: typedesc[HtmlMetaAttributeDataFactory]): HtmlMetaAttributeDataFactory {.discardable.}
 
 
-class HtmlMetaAttributeDataFactory:
-    instance: HtmlMetaAttributeDataFactory = None
+var HtmlMetaAttributeDataFactory_instanceValue: HtmlMetaAttributeDataFactory
+var HtmlMetaAttributeDataFactory_instanceSet = false
+proc instance*(t: typedesc[HtmlMetaAttributeDataFactory]): HtmlMetaAttributeDataFactory =
+    if not HtmlMetaAttributeDataFactory_instanceSet:
+        HtmlMetaAttributeDataFactory_instanceSet = true
+        HtmlMetaAttributeDataFactory_instanceValue = newHtmlMetaAttributeDataFactory()
+    HtmlMetaAttributeDataFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: HtmlMetaAttributeData = HtmlMetaAttributeData(0, "HTMLMETA_ATTRIBUTE_NAME")
-        self.HTTP_EQUIV: HtmlMetaAttributeData = HtmlMetaAttributeData(1, "HTMLMETA_ATTRIBUTE_HTTPEQUIV")
-        self.CONTENT: HtmlMetaAttributeData = HtmlMetaAttributeData(2, "HTMLMETA_ATTRIBUTE_CONTENT")
-    
 
-    @staticmethod
-    def getInstance() -> HtmlMetaAttributeDataFactory:
+# Java field initializers run after the base initializer
+proc initFieldsHtmlMetaAttributeDataFactory(this: HtmlMetaAttributeDataFactory) =
+    this.NAME = newHtmlMetaAttributeData(0, "HTMLMETA_ATTRIBUTE_NAME")
+    this.HTTP_EQUIV = newHtmlMetaAttributeData(1, "HTMLMETA_ATTRIBUTE_HTTPEQUIV")
+    this.CONTENT = newHtmlMetaAttributeData(2, "HTMLMETA_ATTRIBUTE_CONTENT")
+    discard
+
+proc getInstance*(t: typedesc[HtmlMetaAttributeDataFactory]): HtmlMetaAttributeDataFactory {.discardable.} =
         return HtmlMetaAttributeDataFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeData import HtmlMetaAttributeData
+proc initHtmlMetaAttributeDataFactory*(this: HtmlMetaAttributeDataFactory) =
+        this.initFieldsHtmlMetaAttributeDataFactory()
+        discard
 
+proc newHtmlMetaAttributeDataFactory*(): HtmlMetaAttributeDataFactory =
+    result = HtmlMetaAttributeDataFactory()
+    initHtmlMetaAttributeDataFactory(result)
 
-def _HtmlMetaAttributeDataFactory_instance() -> object:
-    return HtmlMetaAttributeDataFactory()
+when defined(jStaticCheck):
+    proc jStaticCheckHtmlMetaAttributeDataFactory() {.used.} =
+        discard HtmlMetaAttributeDataFactory.getInstance()
+        discard HtmlMetaAttributeDataFactory.instance
 
-lazy_static(HtmlMetaAttributeDataFactory, "instance", _HtmlMetaAttributeDataFactory_instance)
 

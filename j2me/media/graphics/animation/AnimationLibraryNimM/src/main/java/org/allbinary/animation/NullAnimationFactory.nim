@@ -19,6 +19,8 @@
 import allbinary_java
 import org/allbinary/media/ScaleProperties as ScalePropertiesModule
 export ScalePropertiesModule
+import org/allbinary/animation/NullAnimationFactory_Anon_NULL_ANIMATION_1 as NullAnimationFactory_Anon_NULL_ANIMATION_1Module
+export NullAnimationFactory_Anon_NULL_ANIMATION_1Module
 import org/allbinary/animation/AnimationInterfaceFactoryInterface as AnimationInterfaceFactoryInterfaceModule
 export AnimationInterfaceFactoryInterfaceModule
 import org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface as ProceduralAnimationInterfaceFactoryInterfaceModule
@@ -38,6 +40,7 @@ proc getFactoryInstance*(t: typedesc[NullAnimationFactory]): NullAnimationFactor
 method getInstance*(this: NullAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: NullAnimationFactory, animationInterface: Animation): Animation {.discardable.}
 method setInitialScale*(this: NullAnimationFactory, scaleProperties: ScaleProperties)
+
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 
@@ -51,23 +54,22 @@ proc NULL_NOT_FOR_USE_ANIMATION_FACTORY*(t: typedesc[NullAnimationFactory]): Nul
 proc `NULL_NOT_FOR_USE_ANIMATION_FACTORY=`*(t: typedesc[NullAnimationFactory], value: NullAnimationFactory) =
     NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYSet = true
     NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYValue = value
-var NullAnimationFactory_NULL_ANIMATION_FACTORYValue: NullAnimationFactory
-var NullAnimationFactory_NULL_ANIMATION_FACTORYSet = false
+
+var NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue: NullAnimationFactory
+var NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet = false
 proc NULL_ANIMATION_FACTORYStatic*(t: typedesc[NullAnimationFactory]): NullAnimationFactory =
-    if not NullAnimationFactory_NULL_ANIMATION_FACTORYSet:
-        NullAnimationFactory_NULL_ANIMATION_FACTORYSet = true
-        NullAnimationFactory_NULL_ANIMATION_FACTORYValue = newNullAnimationFactory()
-    NullAnimationFactory_NULL_ANIMATION_FACTORYValue
+    if not NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet:
+        NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet = true
+        NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue = newNullAnimationFactory()
+    NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue
 proc `NULL_ANIMATION_FACTORYStatic=`*(t: typedesc[NullAnimationFactory], value: NullAnimationFactory) =
-    NullAnimationFactory_NULL_ANIMATION_FACTORYSet = true
-    NullAnimationFactory_NULL_ANIMATION_FACTORYValue = value
+    NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet = true
+    NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullAnimationFactory(this: NullAnimationFactory) =
-    this.NULL_ANIMATION = newAnimation() #[ Java anonymous class body: implement it as a named subclass
-        
-method paintXY*(this: NullAnimationFactory, graphics: Graphics, x: int32, y: int32) {.base.} =
-            discard ]#
+    this.NULL_ANIMATION = newNullAnimationFactory_Anon_NULL_ANIMATION_1()
     this.EMPTY_ARRAY = newJArray[Animation](0, default(Animation))
     discard
 
@@ -90,4 +92,11 @@ method getInstanceAnimation*(this: NullAnimationFactory, animationInterface: Ani
 
 method setInitialScale*(this: NullAnimationFactory, scaleProperties: ScaleProperties) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullAnimationFactory() {.used.} =
+        discard NullAnimationFactory.getFactoryInstance()
+        discard NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY
+        discard NullAnimationFactory.NULL_ANIMATION_FACTORYStatic
+
 

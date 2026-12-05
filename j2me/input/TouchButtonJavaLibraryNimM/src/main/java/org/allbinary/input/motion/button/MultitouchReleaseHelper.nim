@@ -30,6 +30,7 @@ type
 proc newMultitouchReleaseHelper*(touchButtonRecognizer: TouchButtonRecognizer): MultitouchReleaseHelper
 proc initMultitouchReleaseHelper*(this: MultitouchReleaseHelper, touchButtonRecognizer: TouchButtonRecognizer)
 method release*(this: MultitouchReleaseHelper, touchButtonInput: TouchButtonInput, deviceId: int32)
+
 import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
 export GameKeyEventModule
 import org/allbinary/input/motion/button/CancelTouchButtonInputFactory as CancelTouchButtonInputFactoryModule

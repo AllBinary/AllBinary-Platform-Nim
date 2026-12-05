@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CssElementData* = ref object of JObject
+        NAME*: string
+
+proc newCssElementData*(): CssElementData
+proc initCssElementData*(this: CssElementData)
+proc getInstance*(t: typedesc[CssElementData]): CssElementData {.discardable.}
 
 
-class CssElementData:
-    instance: CssElementData = None
+var CssElementData_instanceValue: CssElementData
+var CssElementData_instanceSet = false
+proc instance*(t: typedesc[CssElementData]): CssElementData =
+    if not CssElementData_instanceSet:
+        CssElementData_instanceSet = true
+        CssElementData_instanceValue = newCssElementData()
+    CssElementData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "CSS_ELEMENT_NAME"
-    
 
-    @staticmethod
-    def getInstance() -> CssElementData:
+# Java field initializers run after the base initializer
+proc initFieldsCssElementData(this: CssElementData) =
+    this.NAME = "CSS_ELEMENT_NAME"
+    discard
+
+proc getInstance*(t: typedesc[CssElementData]): CssElementData {.discardable.} =
         return CssElementData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initCssElementData*(this: CssElementData) =
+        this.initFieldsCssElementData()
+        discard
 
+proc newCssElementData*(): CssElementData =
+    result = CssElementData()
+    initCssElementData(result)
 
-def _CssElementData_instance() -> object:
-    return CssElementData()
+when defined(jStaticCheck):
+    proc jStaticCheckCssElementData() {.used.} =
+        discard CssElementData.getInstance()
+        discard CssElementData.instance
 
-lazy_static(CssElementData, "instance", _CssElementData_instance)
 

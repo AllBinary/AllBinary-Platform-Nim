@@ -1,61 +1,82 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.gui
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/graphics/displayable/CanvasStrings as CanvasStringsModule
+export CanvasStringsModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
 
-from org.allbinary.image.gui.JPanel import JPanel
+type
+    ImageJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        canvasStrings*: CanvasStrings
+        isDrawn*: bool
+        bufferedImage*: BufferedImage
+
+proc newImageJPanel*(bufferedImage: BufferedImage): ImageJPanel
+proc initImageJPanel*(this: ImageJPanel, bufferedImage: BufferedImage)
+method paint*(this: ImageJPanel, graphics: Graphics)
+method initComponents*(this: ImageJPanel)
 
 
-class ImageJPanel(JPanel):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.canvasStrings: CanvasStrings = CanvasStrings.getInstance()
-        self.isDrawn: bool = False
-        self.bufferedImage: BufferedImage = None
+# Java field initializers run after the base initializer
+proc initFieldsImageJPanel(this: ImageJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.canvasStrings = CanvasStrings.getInstance()
+    this.isDrawn = false
     
+    discard
 
-    def __init__(self, bufferedImage: BufferedImage) -> None:
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        self.bufferedImage = bufferedImage
-        self.setSize(self.bufferedImage.getWidth(None), self.bufferedImage.getHeight(None))
-    
+proc initImageJPanel*(this: ImageJPanel, bufferedImage: BufferedImage) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsImageJPanel()
+        this.initComponents()
+        this.bufferedImage = bufferedImage
+        this.setSize(this.bufferedImage.getWidth(nil), this.bufferedImage.getHeight(nil))
 
-    def paint(self, graphics: Graphics) -> None:
-        if not self.isDrawn:
-            self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.PAINT)
-            graphics.drawImage(self.bufferedImage, 0, 0, self.bufferedImage.getWidth(None), self.bufferedImage.getHeight(None), None)
-            self.isDrawn = True
-    
+proc newImageJPanel*(bufferedImage: BufferedImage): ImageJPanel =
+    result = ImageJPanel()
+    initImageJPanel(result, bufferedImage)
 
-    def initComponents(self) -> None:
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 400, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 300, Short.MAX_VALUE))
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method paint*(this: ImageJPanel, graphics: Graphics) =
+        if (not this.isDrawn):
+            this.logUtil.putF(this.commonStrings.START, this, this.canvasStrings.PAINT)
+            graphics.drawImage(this.bufferedImage, 0, 0, this.bufferedImage.getWidth(nil), this.bufferedImage.getHeight(nil), nil)
+            this.isDrawn = true
 
+method initComponents*(this: ImageJPanel) =
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 400, Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 300, Short.MAX_VALUE))
+
+when declared(newImageJPanelHook1):
+    newImageJPanelHook1 = proc (bufferedImage: BufferedImage): JPanel = newImageJPanel(bufferedImage)
 

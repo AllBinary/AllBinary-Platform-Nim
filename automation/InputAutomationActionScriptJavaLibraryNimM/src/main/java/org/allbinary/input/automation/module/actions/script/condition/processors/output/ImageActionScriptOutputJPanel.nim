@@ -1,204 +1,211 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/Insets as InsetsModule
+export InsetsModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputJPanel_Anon_initComponents_1 as ImageActionScriptOutputJPanel_Anon_initComponents_1Module
+export ImageActionScriptOutputJPanel_Anon_initComponents_1Module
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputJPanel_Anon_initComponents_2 as ImageActionScriptOutputJPanel_Anon_initComponents_2Module
+export ImageActionScriptOutputJPanel_Anon_initComponents_2Module
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputJPanel_Anon_initComponents_3 as ImageActionScriptOutputJPanel_Anon_initComponents_3Module
+export ImageActionScriptOutputJPanel_Anon_initComponents_3Module
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputJPanel_Anon_initComponents_4 as ImageActionScriptOutputJPanel_Anon_initComponents_4Module
+export ImageActionScriptOutputJPanel_Anon_initComponents_4Module
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputInterface as ImageActionScriptOutputInterfaceModule
+export ImageActionScriptOutputInterfaceModule
 
-from org.allbinary.input.automation.module.actions.script.condition.processors.output.JPanel import JPanel
+type
+    ImageActionScriptOutputJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        capturedImageActionScriptOutputInterface*: ImageActionScriptOutputInterface
+        capturedImageActionJButton*: JButton
+        capturedImageActionJDialog*: JDialog
+        displayJCheckBox*: JCheckBox
+        itemTypesJList*: JList
+        jLabel1*: JLabel
+        jScrollPane1*: JScrollPane
+        okJButton*: JButton
+        saveJCheckBox*: JCheckBox
+        titleJLabel*: JLabel
+
+proc newImageActionScriptOutputJPanel*(capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface): ImageActionScriptOutputJPanel
+proc initImageActionScriptOutputJPanel*(this: ImageActionScriptOutputJPanel, capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface)
+method set*(this: ImageActionScriptOutputJPanel)
+method update*(this: ImageActionScriptOutputJPanel)
+method setImageTypeJlistModel*(this: ImageActionScriptOutputJPanel)
+method getCapturedImageActionJDialog*(this: ImageActionScriptOutputJPanel): JDialog {.discardable.}
+method setCapturedImageActionJDialog*(this: ImageActionScriptOutputJPanel, capturedImageActionJDialog: JDialog)
+method initComponents*(this: ImageActionScriptOutputJPanel)
+method displayJCheckBoxActionPerformed*(this: ImageActionScriptOutputJPanel, evt: ActionEvent)
+method okJButtonActionPerformed*(this: ImageActionScriptOutputJPanel, evt: ActionEvent)
+method capturedImageActionJButtonActionPerformed*(this: ImageActionScriptOutputJPanel, evt: ActionEvent)
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/media/image/InputImageType as InputImageTypeModule
+export InputImageTypeModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageTypes as ImageTypesModule
+export ImageTypesModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/DefaultListModel as DefaultListModelModule
+export DefaultListModelModule
 
 
-class ImageActionScriptOutputJPanel(JPanel):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface = None
-        self.capturedImageActionJButton: JButton = None
-        self.capturedImageActionJDialog: JDialog = None
-        self.displayJCheckBox: JCheckBox = None
-        self.itemTypesJList: JList = None
-        self.jLabel1: JLabel = None
-        self.jScrollPane1: JScrollPane = None
-        self.okJButton: JButton = None
-        self.saveJCheckBox: JCheckBox = None
-        self.titleJLabel: JLabel = None
+# Java field initializers run after the base initializer
+proc initFieldsImageActionScriptOutputJPanel(this: ImageActionScriptOutputJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface) -> None:
-        super().__init__()
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.initComponents()
-        self.capturedImageActionScriptOutputInterface = capturedImageActionScriptOutputInterface
-        self.set()
     
-
-    def set(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.media.image.InputImageType import InputImageType
-        self.setImageTypeJlistModel()
-        imageTypes: ImageTypes = self.capturedImageActionScriptOutputInterface.getImageTypes()
-        vector: BasicArrayList = imageTypes.getVector()
-        selectedArray: list[int] = [0] * (vector.size())
-        size: int = vector.size()
-        for index in range(0, size):
-            imageType: InputImageType = vector.get(index)
-            selectedArray[((index := index + 1) - 1)] = imageType.getIndex()
-        self.itemTypesJList.setSelectedIndices(selectedArray)
-        if self.capturedImageActionScriptOutputInterface.isSaved():
-            self.saveJCheckBox.setSelected(True)
-        if self.capturedImageActionScriptOutputInterface.isSaved():
-            self.displayJCheckBox.setSelected(True)
-        self.capturedImageActionScriptOutputInterface.log()
     
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def update(self) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageTypes import ImageTypes
-        anyType: list[object] = self.itemTypesJList.getSelectedValues()
-        imageTypes: ImageTypes = ImageTypes.valueOf(anyType)
-        self.capturedImageActionScriptOutputInterface.setImageTypes(imageTypes)
-        if self.saveJCheckBox.isSelected():
-            self.capturedImageActionScriptOutputInterface.setSaved(True)
+proc initImageActionScriptOutputJPanel*(this: ImageActionScriptOutputJPanel, capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsImageActionScriptOutputJPanel()
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        this.initComponents()
+        this.capturedImageActionScriptOutputInterface = capturedImageActionScriptOutputInterface
+        this.set()
+
+proc newImageActionScriptOutputJPanel*(capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface): ImageActionScriptOutputJPanel =
+    result = ImageActionScriptOutputJPanel()
+    initImageActionScriptOutputJPanel(result, capturedImageActionScriptOutputInterface)
+
+method set*(this: ImageActionScriptOutputJPanel) =
+        this.setImageTypeJlistModel()
+        var imageTypes: ImageTypes = this.capturedImageActionScriptOutputInterface.getImageTypes()
+        var vector: BasicArrayList = imageTypes.getVector()
+        var selectedArray: JArray[int32] = newJArray[int32](vector.size(), default(int32))
+        let size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var imageType: InputImageType = InputImageType(JObject(vector.get(index)))
+                selectedArray[jPostIncrement(index)] = imageType.getIndex()
+        this.itemTypesJList.setSelectedIndices(selectedArray)
+        if this.capturedImageActionScriptOutputInterface.isSaved():
+            this.saveJCheckBox.setSelected(true)
+        if this.capturedImageActionScriptOutputInterface.isSaved():
+            this.displayJCheckBox.setSelected(true)
+        this.capturedImageActionScriptOutputInterface.log()
+
+method update*(this: ImageActionScriptOutputJPanel) =
+        var anyType: JArray[JObject] = this.itemTypesJList.getSelectedValues()
+        var imageTypes: ImageTypes = ImageTypes.valueOf(anyType)
+        this.capturedImageActionScriptOutputInterface.setImageTypes(imageTypes)
+        if this.saveJCheckBox.isSelected():
+            this.capturedImageActionScriptOutputInterface.setSaved(true)
+            discard
         else:
-            self.capturedImageActionScriptOutputInterface.setSaved(False)
-        if self.displayJCheckBox.isSelected():
-            self.capturedImageActionScriptOutputInterface.setDisplay(True)
+            this.capturedImageActionScriptOutputInterface.setSaved(false)
+        if this.displayJCheckBox.isSelected():
+            this.capturedImageActionScriptOutputInterface.setDisplay(true)
+            discard
         else:
-            self.capturedImageActionScriptOutputInterface.setDisplay(False)
-        self.capturedImageActionScriptOutputInterface.log()
-    
+            this.capturedImageActionScriptOutputInterface.setDisplay(false)
+        this.capturedImageActionScriptOutputInterface.log()
 
-    def setImageTypeJlistModel(self) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.DefaultListModel import DefaultListModel
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.media.image.InputImageType import InputImageType
-        defaultListModel: DefaultListModel = DefaultListModel()
-        vector: BasicArrayList = InputImageType.getAllAsVector()
-        size: int = vector.size()
-        for index in range(0, size):
-            imageType: InputImageType = vector.get(index)
-            defaultListModel.addElement(imageType.getName())
-        self.itemTypesJList.setModel(defaultListModel)
-    
+method setImageTypeJlistModel*(this: ImageActionScriptOutputJPanel) =
+        var defaultListModel: DefaultListModel = newDefaultListModel()
+        var vector: BasicArrayList = InputImageType.getAllAsVector()
+        let size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var imageType: InputImageType = InputImageType(JObject(vector.get(index)))
+                defaultListModel.addElement(imageType.getName())
+        this.itemTypesJList.setModel(defaultListModel)
 
-    def getCapturedImageActionJDialog(self) -> JDialog:
-        return self.capturedImageActionJDialog
-    
+method getCapturedImageActionJDialog*(this: ImageActionScriptOutputJPanel): JDialog {.discardable.} =
+        return this.capturedImageActionJDialog
 
-    def setCapturedImageActionJDialog(self, capturedImageActionJDialog: JDialog) -> None:
-        self.capturedImageActionJDialog = capturedImageActionJDialog
-    
+method setCapturedImageActionJDialog*(this: ImageActionScriptOutputJPanel, capturedImageActionJDialog: JDialog) =
+        this.capturedImageActionJDialog = capturedImageActionJDialog
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JDialog import JDialog
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JLabel import JLabel
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JButton import JButton
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JCheckBox import JCheckBox
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JCheckBox import JCheckBox
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JScrollPane import JScrollPane
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JList import JList
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JButton import JButton
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.JLabel import JLabel
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.Dimension import Dimension
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ActionListener import ActionListener
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.Insets import Insets
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.Insets import Insets
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ActionListener import ActionListener
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.AbstractListModel import AbstractListModel
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.GroupLayout import GroupLayout
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.Dimension import Dimension
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ActionListener import ActionListener
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.GroupLayout import GroupLayout
-        self.capturedImageActionJDialog = JDialog()
-        self.titleJLabel = JLabel()
-        self.okJButton = JButton()
-        self.saveJCheckBox = JCheckBox()
-        self.displayJCheckBox = JCheckBox()
-        self.jScrollPane1 = JScrollPane()
-        self.itemTypesJList = JList()
-        self.capturedImageActionJButton = JButton()
-        self.jLabel1 = JLabel()
-        self.capturedImageActionJDialog.setMinimumSize(Dimension(250, 250))
-        self.titleJLabel.setText("Image Output Options")
-        self.okJButton.setText("OK")
-        self.okJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.okJButtonActionPerformed(evt)
-))
-        self.saveJCheckBox.setText("Save To File")
-        self.saveJCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        self.saveJCheckBox.setMargin(Insets(0, 0, 0, 0))
-        self.displayJCheckBox.setText("Display")
-        self.displayJCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        self.displayJCheckBox.setMargin(Insets(0, 0, 0, 0))
-        self.displayJCheckBox.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.displayJCheckBoxActionPerformed(evt)
-))
-        self.itemTypesJList.setModel((AbstractListModel()  # Java anonymous class body:
-#             self.strings: list[str] = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
-#             
-# 
-#             def getSize(self) -> int:
-#                 return len(strings)
-#             
-# 
-#             def getElementAt(self, i: int) -> object:
-#                 return strings[i]
-))
-        self.jScrollPane1.setViewportView(self.itemTypesJList)
-        capturedImageActionJDialogLayout: GroupLayout = GroupLayout(self.capturedImageActionJDialog.getContentPane())
-        self.capturedImageActionJDialog.getContentPane().setLayout(capturedImageActionJDialogLayout)
-        capturedImageActionJDialogLayout.setHorizontalGroup(capturedImageActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGroup(capturedImageActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(61, 61, 61).addComponent(self.titleJLabel)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(capturedImageActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.displayJCheckBox).addComponent(self.saveJCheckBox, javax.swing.GroupLayout.Alignment.TRAILING)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(84, 84, 84).addComponent(self.okJButton)))).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE))).addContainerGap()))
-        capturedImageActionJDialogLayout.setVerticalGroup(capturedImageActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addComponent(self.titleJLabel).addGap(5, 5, 5).addComponent(self.jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.saveJCheckBox).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.displayJCheckBox).addGap(9, 9, 9).addComponent(self.okJButton).addContainerGap()))
-        self.setMinimumSize(Dimension(100, 0))
-        self.capturedImageActionJButton.setText("Edit")
-        self.capturedImageActionJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.capturedImageActionJButtonActionPerformed(evt)
-))
-        self.jLabel1.setText("Capture Image:")
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.capturedImageActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.capturedImageActionJButton)))
-    
+method initComponents*(this: ImageActionScriptOutputJPanel) =
+        this.capturedImageActionJDialog = newJDialog()
+        this.titleJLabel = newJLabel()
+        this.okJButton = newJButton()
+        this.saveJCheckBox = newJCheckBox()
+        this.displayJCheckBox = newJCheckBox()
+        this.jScrollPane1 = newJScrollPane()
+        this.itemTypesJList = newJList()
+        this.capturedImageActionJButton = newJButton()
+        this.jLabel1 = newJLabel()
+        this.capturedImageActionJDialog.setMinimumSize(newDimension(250, 250))
+        this.titleJLabel.setText("Image Output Options")
+        this.okJButton.setText("OK")
+        this.okJButton.addActionListener(newImageActionScriptOutputJPanel_Anon_initComponents_1(this))
+        this.saveJCheckBox.setText("Save To File")
+        this.saveJCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.saveJCheckBox.setMargin(newInsets(0, 0, 0, 0))
+        this.displayJCheckBox.setText("Display")
+        this.displayJCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.displayJCheckBox.setMargin(newInsets(0, 0, 0, 0))
+        this.displayJCheckBox.addActionListener(newImageActionScriptOutputJPanel_Anon_initComponents_2(this))
+        this.itemTypesJList.setModel(newImageActionScriptOutputJPanel_Anon_initComponents_3())
+        this.jScrollPane1.setViewportView(this.itemTypesJList)
+        var capturedImageActionJDialogLayout: GroupLayout = newGroupLayout(this.capturedImageActionJDialog.getContentPane())
+        this.capturedImageActionJDialog.getContentPane().setLayout(capturedImageActionJDialogLayout)
+        capturedImageActionJDialogLayout.setHorizontalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(61, 61, 61).addComponent(this.titleJLabel)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.displayJCheckBox).addComponent(this.saveJCheckBox, GroupLayout.Alignment.TRAILING)).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addGap(84, 84, 84).addComponent(this.okJButton)))).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(this.jScrollPane1, GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE))).addContainerGap()))
+        capturedImageActionJDialogLayout.setVerticalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addComponent(this.titleJLabel).addGap(5, 5, 5).addComponent(this.jScrollPane1, GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.saveJCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.displayJCheckBox).addGap(9, 9, 9).addComponent(this.okJButton).addContainerGap()))
+        this.setMinimumSize(newDimension(100, 0))
+        this.capturedImageActionJButton.setText("Edit")
+        this.capturedImageActionJButton.addActionListener(newImageActionScriptOutputJPanel_Anon_initComponents_4(this))
+        this.jLabel1.setText("Capture Image:")
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(this.capturedImageActionJButton)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel1).addComponent(this.capturedImageActionJButton)))
 
-    def displayJCheckBoxActionPerformed(self, evt: ActionEvent) -> None:
-        pass
-    
+method displayJCheckBoxActionPerformed*(this: ImageActionScriptOutputJPanel, evt: ActionEvent) =
+        discard
 
-    def okJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.update()
-        self.getCapturedImageActionJDialog().setVisible(False)
-    
+method okJButtonActionPerformed*(this: ImageActionScriptOutputJPanel, evt: ActionEvent) =
+        this.update()
+        this.getCapturedImageActionJDialog().setVisible(false)
 
-    def capturedImageActionJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.getCapturedImageActionJDialog().setVisible(True)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.swing import *
-# from org.allbinary.input.media.image.InputImageType import InputImageType
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method capturedImageActionJButtonActionPerformed*(this: ImageActionScriptOutputJPanel, evt: ActionEvent) =
+        this.getCapturedImageActionJDialog().setVisible(true)
 
+when declared(newImageActionScriptOutputJPanelHook1):
+    newImageActionScriptOutputJPanelHook1 = proc (capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface): JPanel = newImageActionScriptOutputJPanel(capturedImageActionScriptOutputInterface)
 

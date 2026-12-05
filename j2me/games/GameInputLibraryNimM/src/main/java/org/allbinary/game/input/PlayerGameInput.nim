@@ -52,6 +52,7 @@ method onUpGameKeyEvent*(this: PlayerGameInput, gameKeyEvent: GameKeyEvent)
 method onUpKeyEvent*(this: PlayerGameInput, gameKeyEvent: int32) {.base.}
 method onEvent*(this: PlayerGameInput, eventObject: AllBinaryEventObject)
 method getPlayerInputId*(this: PlayerGameInput): int32 {.base, discardable.}
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule

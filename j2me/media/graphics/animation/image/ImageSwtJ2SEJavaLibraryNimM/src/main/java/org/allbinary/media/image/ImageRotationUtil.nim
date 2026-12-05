@@ -17,10 +17,12 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
+import org/eclipse/swt/graphics/Image as JQ_org_eclipse_swt_graphics_ImageModule
+export JQ_org_eclipse_swt_graphics_ImageModule
 import org/allbinary/media/image/ImageSwtRotationUtil as ImageSwtRotationUtilModule
 export ImageSwtRotationUtilModule
 
@@ -32,8 +34,8 @@ type
 proc newImageRotationUtil*(): ImageRotationUtil
 proc initImageRotationUtil*(this: ImageRotationUtil)
 proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
-method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32) {.base.}
-method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+method rotateImage*(this: ImageRotationUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, totalAngle: int32) {.base.}
+method createRotatedImage*(this: ImageRotationUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, rotationInDegrees: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
 export OpenGLFeatureFactoryModule
@@ -74,8 +76,8 @@ proc newImageRotationUtil*(): ImageRotationUtil =
     result = ImageRotationUtil()
     initImageRotationUtil(result)
 
-method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32) {.base.} =
-        var originalImage2: Image = originalImage
+method rotateImage*(this: ImageRotationUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, totalAngle: int32) {.base.} =
+        var originalImage2: JQ_javax_microedition_lcdui_ImageModule.Image = originalImage
         if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
             if image.getType() >= OpenGLESImage.TYPE:
                 let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
@@ -83,18 +85,24 @@ method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image,
                 return
             else:
                 PreLogUtil.put(jstr(jstr(jstr("OpenGL but image is: ") & jstr(image)) & jstr(" type: ")) & jstr(image.getType()), this, "rotateImage")
-        let originalSwtImage: Image = (Image(JObject(originalImage2.getImage())))
+        let originalSwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = (JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(originalImage2.getImage())))
         var gc: GC = nil
-        var copySwtImage: Image = nil
+        var copySwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = nil
         if image.isMutable():
             let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
-            copySwtImage = Image(JObject(swtImage.getImage()))
+            copySwtImage = JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(swtImage.getImage()))
             gc = swtImage.getGc()
             this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
             discard
         else:
             PreLogUtil.put(jstr("No rotation for: ") & jstr(image.toString()), this, "rotateImage")
 
-method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.} =
+method createRotatedImage*(this: ImageRotationUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, rotationInDegrees: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return originalImage
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageRotationUtil() {.used.} =
+        discard ImageRotationUtil.getInstance()
+        discard ImageRotationUtil.instance
+
 

@@ -40,6 +40,7 @@ method updateEndGameProcessor*(this: BaseGameBehavior, allBinaryGameCanvas: AllB
 method buildGame*(this: BaseGameBehavior, allBinaryGameCanvas: AllBinaryGameCanvas)
 method run*(this: BaseGameBehavior, allBinaryGameCanvas: AllBinaryGameCanvas)
 method setHighScore*(this: BaseGameBehavior, abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: string, score: int64, autoSubmit: bool, isLast: bool)
+
 import org/allbinary/business/advertisement/GameAdStateFactory as GameAdStateFactoryModule
 export GameAdStateFactoryModule
 import org/allbinary/game/GameAdState as GameAdStateModule
@@ -58,6 +59,7 @@ proc instanceC*(t: typedesc[BaseGameBehavior]): BaseGameBehavior =
         BaseGameBehavior_instanceCSet = true
         BaseGameBehavior_instanceCValue = newBaseGameBehavior()
     BaseGameBehavior_instanceCValue
+
 
 proc initBaseGameBehavior*(this: BaseGameBehavior) =
     initDemoGameBehavior(this)
@@ -108,6 +110,12 @@ method run*(this: BaseGameBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) =
 
 method setHighScore*(this: BaseGameBehavior, abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: string, score: int64, autoSubmit: bool, isLast: bool) =
         allBinaryGameCanvas.setHighScore2(abeClientInformation, name, score, autoSubmit, isLast)
+
+when defined(jStaticCheck):
+    proc jStaticCheckBaseGameBehavior() {.used.} =
+        discard BaseGameBehavior.getInstance()
+        discard BaseGameBehavior.instanceC
+
 
 when declared(newBaseGameBehaviorHook0):
     newBaseGameBehaviorHook0 = proc (): DemoGameBehavior = newBaseGameBehavior()

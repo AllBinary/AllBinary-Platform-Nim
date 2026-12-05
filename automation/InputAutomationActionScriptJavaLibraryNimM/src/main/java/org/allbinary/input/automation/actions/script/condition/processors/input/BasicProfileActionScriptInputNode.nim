@@ -1,51 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    BasicProfileActionScriptInputNode* = ref object of JObject
+
+proc newBasicProfileActionScriptInputNode*(node: Node): BasicProfileActionScriptInputNode
+proc newBasicProfileActionScriptInputNode*(): BasicProfileActionScriptInputNode
+proc initBasicProfileActionScriptInputNode*(this: BasicProfileActionScriptInputNode, node: Node)
+proc initBasicProfileActionScriptInputNode*(this: BasicProfileActionScriptInputNode)
+method toXmlNode*(this: BasicProfileActionScriptInputNode, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/GenericProfileActionScriptInputData as GenericProfileActionScriptInputDataModule
+export GenericProfileActionScriptInputDataModule
 
 
+proc initBasicProfileActionScriptInputNode*(this: BasicProfileActionScriptInputNode, node: Node) =
+        var actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.NAME, node.getChildNodes())
 
-class BasicProfileActionScriptInputNode:
+proc newBasicProfileActionScriptInputNode*(node: Node): BasicProfileActionScriptInputNode =
+    result = BasicProfileActionScriptInputNode()
+    initBasicProfileActionScriptInputNode(result, node)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
-    
+proc initBasicProfileActionScriptInputNode*(this: BasicProfileActionScriptInputNode) =
+        discard
+        discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Node import Node
-        actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.NAME, node.getChildNodes())
-    
+proc newBasicProfileActionScriptInputNode*(): BasicProfileActionScriptInputNode =
+    result = BasicProfileActionScriptInputNode()
+    initBasicProfileActionScriptInputNode(result)
 
-    def _constructor0(self) -> None:
-        pass
-    
-
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(GenericProfileActionScriptInputData.NAME)
+method toXmlNode*(this: BasicProfileActionScriptInputNode, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(GenericProfileActionScriptInputData.NAME)
         return node
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

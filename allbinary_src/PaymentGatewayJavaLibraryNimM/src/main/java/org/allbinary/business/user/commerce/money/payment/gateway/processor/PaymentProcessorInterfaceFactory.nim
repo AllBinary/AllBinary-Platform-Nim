@@ -1,81 +1,101 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway.processor
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/gateway/processor/PaymentProcessorInterface as PaymentProcessorInterfaceModule
+export PaymentProcessorInterfaceModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PaymentProcessorInterfaceFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newPaymentProcessorInterfaceFactory*(): PaymentProcessorInterfaceFactory
+proc initPaymentProcessorInterfaceFactory*(this: PaymentProcessorInterfaceFactory)
+proc getInstance*(t: typedesc[PaymentProcessorInterfaceFactory]): PaymentProcessorInterfaceFactory {.discardable.}
+method getInstance*(this: PaymentProcessorInterfaceFactory, transformInfoInterface: TransformInfoInterface): PaymentProcessorInterface {.base, discardable.}
+
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterface as PaymentTransactionInterfaceModule
+export PaymentTransactionInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterfaceRequestFactory as PaymentTransactionInterfaceRequestFactoryModule
+export PaymentTransactionInterfaceRequestFactoryModule
+import org/allbinary/business/user/commerce/money/payment/types/PaymentType as PaymentTypeModule
+export PaymentTypeModule
+import org/allbinary/business/user/commerce/money/payment/types/PaymentTypeUtil as PaymentTypeUtilModule
+export PaymentTypeUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/user/commerce/money/payment/gateway/processor/PaymentProcessorInterfaceFactoryInterface as PaymentProcessorInterfaceFactoryInterfaceModule
+export PaymentProcessorInterfaceFactoryInterfaceModule
+
+var PaymentProcessorInterfaceFactory_instanceValue: PaymentProcessorInterfaceFactory
+var PaymentProcessorInterfaceFactory_instanceSet = false
+proc instance*(t: typedesc[PaymentProcessorInterfaceFactory]): PaymentProcessorInterfaceFactory =
+    if not PaymentProcessorInterfaceFactory_instanceSet:
+        PaymentProcessorInterfaceFactory_instanceSet = true
+        PaymentProcessorInterfaceFactory_instanceValue = newPaymentProcessorInterfaceFactory()
+    PaymentProcessorInterfaceFactory_instanceValue
 
 
-class PaymentProcessorInterfaceFactory:
-    instance: PaymentProcessorInterfaceFactory = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsPaymentProcessorInterfaceFactory(this: PaymentProcessorInterfaceFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> PaymentProcessorInterfaceFactory:
+proc getInstance*(t: typedesc[PaymentProcessorInterfaceFactory]): PaymentProcessorInterfaceFactory {.discardable.} =
         return PaymentProcessorInterfaceFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initPaymentProcessorInterfaceFactory*(this: PaymentProcessorInterfaceFactory) =
+        this.initFieldsPaymentProcessorInterfaceFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, transformInfoInterface: TransformInfoInterface) -> PaymentProcessorInterface:
-        with self._lock:
-            return self._getInstance_unlocked(transformInfoInterface)
+proc newPaymentProcessorInterfaceFactory*(): PaymentProcessorInterfaceFactory =
+    result = PaymentProcessorInterfaceFactory()
+    initPaymentProcessorInterfaceFactory(result)
 
-    def _getInstance_unlocked(self, transformInfoInterface: TransformInfoInterface) -> PaymentProcessorInterface:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface import PaymentTransactionInterface
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceRequestFactory import PaymentTransactionInterfaceRequestFactory
-        from org.allbinary.business.user.commerce.money.payment.types.PaymentType import PaymentType
-        from org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
+method getInstance*(this: PaymentProcessorInterfaceFactory, transformInfoInterface: TransformInfoInterface): PaymentProcessorInterface {.base, discardable.} =
         try:
-            paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
-            gatewayName: str = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
-            if not StringValidationUtil.getInstance().isEmpty(gatewayName):
-                paymentType: PaymentType = PaymentTypeUtil.getInstance().get(gatewayName)
-                paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
-                return paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface)
-            raise Exception("Error Getting PaymentProcessorInterface")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENTERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+            var paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
+            var gatewayName: string = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
+            if (not StringValidationUtil.getInstance().isEmpty(gatewayName)):
+                var paymentType: PaymentType = PaymentTypeUtil.getInstance().get(gatewayName)
+                var paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
+                return PaymentProcessorInterface(JObject(paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface)))
+            raise newJException("Exception", "Error Getting PaymentProcessorInterface")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             raise e
-# from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface import PaymentTransactionInterface
-# from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceRequestFactory import PaymentTransactionInterfaceRequestFactory
-# from org.allbinary.business.user.commerce.money.payment.types.PaymentType import PaymentType
-# from org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckPaymentProcessorInterfaceFactory() {.used.} =
+        discard PaymentProcessorInterfaceFactory.getInstance()
+        discard PaymentProcessorInterfaceFactory.instance
 
-def _PaymentProcessorInterfaceFactory_instance() -> object:
-    return PaymentProcessorInterfaceFactory()
-
-lazy_static(PaymentProcessorInterfaceFactory, "instance", _PaymentProcessorInterfaceFactory_instance)
 

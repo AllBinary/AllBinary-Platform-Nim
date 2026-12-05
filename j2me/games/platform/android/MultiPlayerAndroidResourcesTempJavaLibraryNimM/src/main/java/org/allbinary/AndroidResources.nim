@@ -1,34 +1,54 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/testgamedemo/R as RModule
+export RModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AndroidResources* = ref object of JObject
+        drawable*: drawable
+        id*: id
+        layout*: layout
+        raw*: raw
+        string*: string
+
+proc newAndroidResources*(): AndroidResources
+proc getInstance*(t: typedesc[AndroidResources]): AndroidResources {.discardable.}
 
 
-class AndroidResources:
-    instance: AndroidResources = None
+var AndroidResources_instanceValue: AndroidResources
+var AndroidResources_instanceSet = false
+proc instance*(t: typedesc[AndroidResources]): AndroidResources =
+    if not AndroidResources_instanceSet:
+        AndroidResources_instanceSet = true
+        AndroidResources_instanceValue = newAndroidResources()
+    AndroidResources_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.testgamedemo.R import R
-        self.drawable: drawable = drawable()
-        self.id: id = id()
-        self.layout: layout = layout()
-        self.raw: raw = raw()
-        self.string: string = string()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsAndroidResources(this: AndroidResources) =
+    this.drawable = newdrawable()
+    this.id = newid()
+    this.layout = newlayout()
+    this.raw = newraw()
+    this.string = newstring()
+    discard
 
-    @staticmethod
-    def getInstance() -> AndroidResources:
+proc initAndroidResources*(this: AndroidResources) =
+    this.initFieldsAndroidResources()
+
+proc newAndroidResources*(): AndroidResources =
+    result = AndroidResources()
+    initAndroidResources(result)
+
+proc getInstance*(t: typedesc[AndroidResources]): AndroidResources {.discardable.} =
         return AndroidResources.instance
-# from org.allbinary.game.testgamedemo.R import R
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidResources() {.used.} =
+        discard AndroidResources.getInstance()
+        discard AndroidResources.instance
 
-def _AndroidResources_instance() -> object:
-    return AndroidResources()
-
-lazy_static(AndroidResources, "instance", _AndroidResources_instance)
 

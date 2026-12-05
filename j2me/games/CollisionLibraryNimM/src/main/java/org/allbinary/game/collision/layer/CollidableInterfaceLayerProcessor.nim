@@ -31,6 +31,7 @@ proc newCollidableInterfaceLayerProcessor*(): CollidableInterfaceLayerProcessor
 proc initCollidableInterfaceLayerProcessor*(this: CollidableInterfaceLayerProcessor)
 method processAt*(this: CollidableInterfaceLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32)
 method isProcessorLayer*(this: CollidableInterfaceLayerProcessor, layerInterface: AllBinaryLayer): bool {.discardable.}
+
 import org/allbinary/game/collision/CollidableInterfaceCompositeInterface as CollidableInterfaceCompositeInterfaceModule
 export CollidableInterfaceCompositeInterfaceModule
 import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule

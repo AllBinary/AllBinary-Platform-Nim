@@ -35,6 +35,7 @@ type
 
 proc newDamageWeaponLayer*(name: string, remoteInfo: RemoteInfo, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, username: string, actorSessionId: int32, id: int32, multiPlayerType: int32): DamageWeaponLayer
 proc initDamageWeaponLayer*(this: DamageWeaponLayer, name: string, remoteInfo: RemoteInfo, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, username: string, actorSessionId: int32, id: int32, multiPlayerType: int32)
+
 import org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior as CollidableDamageWeaponBehaviorModule
 export CollidableDamageWeaponBehaviorModule
 

@@ -1,42 +1,42 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/data/tree/category/CategoryModifierTreeInterface as CategoryModifierTreeInterfaceModule
+export CategoryModifierTreeInterfaceModule
 
-from org.allbinary.data.tree.category.CategoryModifierTreeInterface import CategoryModifierTreeInterface
+type
+    CategoryLoaderInterface* = ref object of CategoryModifierTreeInterface
+
+proc newCategoryLoaderInterface*(): CategoryLoaderInterface = CategoryLoaderInterface()
 
 
-# Java interface
-class CategoryLoaderInterface(CategoryModifierTreeInterface):
-    
 
-    def getDoc(self, categoryInterface: CategoryInterface) -> Document:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.w3c.dom.Document import Document
-        raise NotImplementedError()
-    
+method getDoc*(this: CategoryLoaderInterface, categoryInterface: CategoryInterface): Document {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDoc")
 
-    def get(self, categoryInterface: CategoryInterface) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        raise NotImplementedError()
-    
+method get*(this: CategoryLoaderInterface, categoryInterface: CategoryInterface): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    def getAll(self, categoryInterface: CategoryInterface) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        raise NotImplementedError()
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-# from org.w3c.dom.Document import Document
-
+method getAll*(this: CategoryLoaderInterface, categoryInterface: CategoryInterface): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAll")
 

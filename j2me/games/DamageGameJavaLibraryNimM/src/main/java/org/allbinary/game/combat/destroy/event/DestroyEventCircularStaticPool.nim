@@ -35,6 +35,7 @@ proc initDestroyEventCircularStaticPool*(this: DestroyEventCircularStaticPool)
 proc getInstance*(t: typedesc[DestroyEventCircularStaticPool]): DestroyEventCircularStaticPool {.discardable.}
 method init*(this: DestroyEventCircularStaticPool, combatGameCanvas: AllBinaryGameCanvas) {.base.}
 method getInstanceForLayer*(this: DestroyEventCircularStaticPool, layerInterface: AllBinaryLayer): DestroyedEvent {.base, discardable.}
+
 import org/allbinary/game/combat/destroy/event/DestroyEventFactory as DestroyEventFactoryModule
 export DestroyEventFactoryModule
 
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[DestroyEventCircularStaticPool]): DestroyEventCircula
         DestroyEventCircularStaticPool_instanceSet = true
         DestroyEventCircularStaticPool_instanceValue = newDestroyEventCircularStaticPool()
     DestroyEventCircularStaticPool_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDestroyEventCircularStaticPool(this: DestroyEventCircularStaticPool) =
@@ -69,4 +71,10 @@ method getInstanceForLayer*(this: DestroyEventCircularStaticPool, layerInterface
         var destroyedEvent: DestroyedEvent = DestroyedEvent(JObject(this.EVENT_POOL.getNextInstance()))
         destroyedEvent.setLayerInterfaceForCircularStaticPool(layerInterface)
         return destroyedEvent
+
+when defined(jStaticCheck):
+    proc jStaticCheckDestroyEventCircularStaticPool() {.used.} =
+        discard DestroyEventCircularStaticPool.getInstance()
+        discard DestroyEventCircularStaticPool.instance
+
 

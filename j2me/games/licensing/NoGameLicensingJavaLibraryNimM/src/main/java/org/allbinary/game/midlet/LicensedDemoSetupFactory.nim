@@ -27,6 +27,7 @@ proc newLicensedDemoSetupFactory*(): LicensedDemoSetupFactory
 method getInstance*(this: LicensedDemoSetupFactory): DemoSetup {.base, discardable.}
 
 
+
 proc initLicensedDemoSetupFactory*(this: LicensedDemoSetupFactory) =
     discard
 

@@ -1,73 +1,124 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StoreFrontData* = ref object of JObject
+        CANCEL*: string
+        SELECT*: string
+        INSTALL*: string
+        INSTALL_COMPLETE*: string
+        NAME*: string
+        CURRENTHOSTNAME*: string
+        CURRENTHOSTNAMEPATH*: string
+        CURRENTHOMEHOSTNAME*: string
+        CURRENTHOMEHOSTNAMEPATH*: string
+        HOMEHOSTNAME*: string
+        HOMEHOSTNAMEPATH*: string
+        HOSTNAME*: string
+        HOSTNAMEPATH*: string
+        TESTHOMEHOSTNAME*: string
+        TESTHOMEHOSTNAMEPATH*: string
+        TESTHOSTNAME*: string
+        TESTHOSTNAMEPATH*: string
+        IMAGEPATH*: string
+        STATICPATH*: string
+        CATEGORYPATH*: string
+        INVENTORYCONTROL*: string
+        CONFIGURATION*: string
+        SUBSTORES*: string
+        TAGLOCATION*: string
+        PACKAGELOCATION*: string
+        FTP*: string
+        FTPPATH*: string
+        FTPUSERNAME*: string
+        FTPPASSWORD*: string
+        TESTFTP*: string
+        TESTFTPPATH*: string
+        TESTFTPUSERNAME*: string
+        TESTFTPPASSWORD*: string
+        SELECTSTORENAME*: string
+
+proc newStoreFrontData*(): StoreFrontData
+proc getInstance*(t: typedesc[StoreFrontData]): StoreFrontData {.discardable.}
 
 
-class StoreFrontData:
-    instance: StoreFrontData = None
+var StoreFrontData_instanceValue: StoreFrontData
+var StoreFrontData_instanceSet = false
+proc instance*(t: typedesc[StoreFrontData]): StoreFrontData =
+    if not StoreFrontData_instanceSet:
+        StoreFrontData_instanceSet = true
+        StoreFrontData_instanceValue = newStoreFrontData()
+    StoreFrontData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.CANCEL: str = "Cancel Store Front"
-        self.SELECT: str = "Select Store Front"
-        self.INSTALL: str = "Install Store Front"
-        self.INSTALL_COMPLETE: str = "Install Store Front Complete"
-        self.NAME: str = "STOREFRONT_NAME"
-        self.CURRENTHOSTNAME: str = "STOREFRONT_CURRENTHOSTNAME"
-        self.CURRENTHOSTNAMEPATH: str = "STOREFRONT_CURRENTHOSTNAMEPATH"
-        self.CURRENTHOMEHOSTNAME: str = "STOREFRONT_CURRENTHOMEHOSTNAME"
-        self.CURRENTHOMEHOSTNAMEPATH: str = "STOREFRONT_CURRENTHOMEHOSTNAMEPATH"
-        self.HOMEHOSTNAME: str = "STOREFRONT_HOMEHOSTNAME"
-        self.HOMEHOSTNAMEPATH: str = "STOREFRONT_HOMEHOSTNAMEPATH"
-        self.HOSTNAME: str = "STOREFRONT_HOSTNAME"
-        self.HOSTNAMEPATH: str = "STOREFRONT_HOSTNAMEPATH"
-        self.TESTHOMEHOSTNAME: str = "STOREFRONT_TESTHOMEHOSTNAME"
-        self.TESTHOMEHOSTNAMEPATH: str = "STOREFRONT_TESTHOMEHOSTNAMEPATH"
-        self.TESTHOSTNAME: str = "STOREFRONT_TESTHOSTNAME"
-        self.TESTHOSTNAMEPATH: str = "STOREFRONT_TESTHOSTNAMEPATH"
-        self.IMAGEPATH: str = "STOREFRONT_IMAGEPATH"
-        self.STATICPATH: str = "STOREFRONT_STATICPATH"
-        self.CATEGORYPATH: str = "STOREFRONT_CATEGORYPATH"
-        self.INVENTORYCONTROL: str = "STOREFRONT_INVENTORYCONTROL"
-        self.CONFIGURATION: str = "STOREFRONT_CONFIGURATION"
-        self.SUBSTORES: str = "STOREFRONT_SUBSTORES"
-        self.TAGLOCATION: str = "STOREFRONT_TAGLOCATION"
-        self.PACKAGELOCATION: str = "STOREFRONT_PACKAGELOCATION"
-        self.FTP: str = "STOREFRONT_FTP"
-        self.FTPPATH: str = "STOREFRONT_FTPPATH"
-        self.FTPUSERNAME: str = "STOREFRONT_FTPUSERNAME"
-        self.FTPPASSWORD: str = "STOREFRONT_FTPPASSWORD"
-        self.TESTFTP: str = "STOREFRONT_TESTFTP"
-        self.TESTFTPPATH: str = "STOREFRONT_TESTFTPPATH"
-        self.TESTFTPUSERNAME: str = "STOREFRONT_TESTFTPUSERNAME"
-        self.TESTFTPPASSWORD: str = "STOREFRONT_TESTFTPPASSWORD"
-        self.SELECTSTORENAME: str = "STOREFRONT_SELECTSTORENAME"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontData(this: StoreFrontData) =
+    this.CANCEL = "Cancel Store Front"
+    this.SELECT = "Select Store Front"
+    this.INSTALL = "Install Store Front"
+    this.INSTALL_COMPLETE = "Install Store Front Complete"
+    this.NAME = "STOREFRONT_NAME"
+    this.CURRENTHOSTNAME = "STOREFRONT_CURRENTHOSTNAME"
+    this.CURRENTHOSTNAMEPATH = "STOREFRONT_CURRENTHOSTNAMEPATH"
+    this.CURRENTHOMEHOSTNAME = "STOREFRONT_CURRENTHOMEHOSTNAME"
+    this.CURRENTHOMEHOSTNAMEPATH = "STOREFRONT_CURRENTHOMEHOSTNAMEPATH"
+    this.HOMEHOSTNAME = "STOREFRONT_HOMEHOSTNAME"
+    this.HOMEHOSTNAMEPATH = "STOREFRONT_HOMEHOSTNAMEPATH"
+    this.HOSTNAME = "STOREFRONT_HOSTNAME"
+    this.HOSTNAMEPATH = "STOREFRONT_HOSTNAMEPATH"
+    this.TESTHOMEHOSTNAME = "STOREFRONT_TESTHOMEHOSTNAME"
+    this.TESTHOMEHOSTNAMEPATH = "STOREFRONT_TESTHOMEHOSTNAMEPATH"
+    this.TESTHOSTNAME = "STOREFRONT_TESTHOSTNAME"
+    this.TESTHOSTNAMEPATH = "STOREFRONT_TESTHOSTNAMEPATH"
+    this.IMAGEPATH = "STOREFRONT_IMAGEPATH"
+    this.STATICPATH = "STOREFRONT_STATICPATH"
+    this.CATEGORYPATH = "STOREFRONT_CATEGORYPATH"
+    this.INVENTORYCONTROL = "STOREFRONT_INVENTORYCONTROL"
+    this.CONFIGURATION = "STOREFRONT_CONFIGURATION"
+    this.SUBSTORES = "STOREFRONT_SUBSTORES"
+    this.TAGLOCATION = "STOREFRONT_TAGLOCATION"
+    this.PACKAGELOCATION = "STOREFRONT_PACKAGELOCATION"
+    this.FTP = "STOREFRONT_FTP"
+    this.FTPPATH = "STOREFRONT_FTPPATH"
+    this.FTPUSERNAME = "STOREFRONT_FTPUSERNAME"
+    this.FTPPASSWORD = "STOREFRONT_FTPPASSWORD"
+    this.TESTFTP = "STOREFRONT_TESTFTP"
+    this.TESTFTPPATH = "STOREFRONT_TESTFTPPATH"
+    this.TESTFTPUSERNAME = "STOREFRONT_TESTFTPUSERNAME"
+    this.TESTFTPPASSWORD = "STOREFRONT_TESTFTPPASSWORD"
+    this.SELECTSTORENAME = "STOREFRONT_SELECTSTORENAME"
+    discard
 
-    @staticmethod
-    def getInstance() -> StoreFrontData:
+proc initStoreFrontData*(this: StoreFrontData) =
+    this.initFieldsStoreFrontData()
+
+proc newStoreFrontData*(): StoreFrontData =
+    result = StoreFrontData()
+    initStoreFrontData(result)
+
+proc getInstance*(t: typedesc[StoreFrontData]): StoreFrontData {.discardable.} =
         return StoreFrontData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckStoreFrontData() {.used.} =
+        discard StoreFrontData.getInstance()
+        discard StoreFrontData.instance
 
-def _StoreFrontData_instance() -> object:
-    return StoreFrontData()
-
-lazy_static(StoreFrontData, "instance", _StoreFrontData_instance)
 

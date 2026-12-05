@@ -30,6 +30,7 @@ method isTimeSinceTNT*(this: NoTimeDelayHelper, delay: int32): bool {.discardabl
 method isTime*(this: NoTimeDelayHelper, currentTime: int64): bool {.discardable.}
 method isTimeSince*(this: NoTimeDelayHelper, delay: int32, currentTime: int64): bool {.discardable.}
 
+
 var NoTimeDelayHelper_SINGLETONValue: NoTimeDelayHelper
 var NoTimeDelayHelper_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NoTimeDelayHelper]): NoTimeDelayHelper =
@@ -37,6 +38,7 @@ proc SINGLETON*(t: typedesc[NoTimeDelayHelper]): NoTimeDelayHelper =
         NoTimeDelayHelper_SINGLETONSet = true
         NoTimeDelayHelper_SINGLETONValue = newNoTimeDelayHelper()
     NoTimeDelayHelper_SINGLETONValue
+
 
 proc initNoTimeDelayHelper*(this: NoTimeDelayHelper) =
         initTimeDelayHelper(this, 0)
@@ -56,6 +58,11 @@ method isTime*(this: NoTimeDelayHelper, currentTime: int64): bool {.discardable.
 
 method isTimeSince*(this: NoTimeDelayHelper, delay: int32, currentTime: int64): bool {.discardable.} =
         return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoTimeDelayHelper() {.used.} =
+        discard NoTimeDelayHelper.SINGLETON
+
 
 when declared(newNoTimeDelayHelperHook0):
     newNoTimeDelayHelperHook0 = proc (): TimeDelayHelper = newNoTimeDelayHelper()

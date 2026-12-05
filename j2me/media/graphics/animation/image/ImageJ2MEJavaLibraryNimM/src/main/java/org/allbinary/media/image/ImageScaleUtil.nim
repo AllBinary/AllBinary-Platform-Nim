@@ -31,6 +31,7 @@ proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.}
 method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.}
 method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.}
 
+
 var ImageScaleUtil_instanceValue: ImageScaleUtil
 var ImageScaleUtil_instanceSet = false
 proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =
         ImageScaleUtil_instanceSet = true
         ImageScaleUtil_instanceValue = newImageScaleUtil()
     ImageScaleUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.} =
         return ImageScaleUtil.instance
@@ -55,4 +57,10 @@ method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage
 
 method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.} =
         return originalImage
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageScaleUtil() {.used.} =
+        discard ImageScaleUtil.getInstance()
+        discard ImageScaleUtil.instance
+
 

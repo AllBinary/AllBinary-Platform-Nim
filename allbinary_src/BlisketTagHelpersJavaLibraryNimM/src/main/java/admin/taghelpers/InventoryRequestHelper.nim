@@ -1,122 +1,142 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/ModifyTable as ModifyTableModule
+export ModifyTableModule
 
-from admin.taghelpers.ModifyTable import ModifyTable
+type
+    InventoryRequestHelper* = ref object of ModifyTable
+        logUtil*: LogUtil
+        basicItemData*: BasicItemData
+        itemInterface*: ItemInterface
+
+proc newInventoryRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): InventoryRequestHelper
+proc initInventoryRequestHelper*(this: InventoryRequestHelper, propertiesHashMap: HashMap, pageContext: PageContext)
+method insert*(this: InventoryRequestHelper): string {.discardable.}
+method delete*(this: InventoryRequestHelper): string {.discardable.}
+method update*(this: InventoryRequestHelper): string {.discardable.}
+method getItemInterface*(this: InventoryRequestHelper): ItemInterface {.base, discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import admin/tags/AbTagData as AbTagDataModule
+export AbTagDataModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import tags/HelperTag as HelperTagModule
+export HelperTagModule
+import views/admin/inventory/InventoryItemView as InventoryItemViewModule
+export InventoryItemViewModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import admin/taghelpers/InventoryItemViewParentTagHelper as InventoryItemViewParentTagHelperModule
+export InventoryItemViewParentTagHelperModule
 
 
-class InventoryRequestHelper(ModifyTable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.itemInterface: ItemInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsInventoryRequestHelper(this: InventoryRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
+    discard
 
-    def __init__(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from admin.taghelpers.InventoryItemViewParentTagHelper import InventoryItemViewParentTagHelper
-        from java.util.HashMap import HashMap
-        from admin.tags.AbTagData import AbTagData
-        from tags.HelperTag import HelperTag
-        from views.admin.inventory.InventoryItemView import InventoryItemView
-        super().__init__()
-        self._init_fields()
-        inventoryTag: HelperTag = propertiesHashMap.get(AbTagData.PARENT)
-        itemView: InventoryItemView = InventoryItemViewParentTagHelper.getInstance().getInventoryItemView(inventoryTag)
-        self.itemInterface = itemView.getItemInterface()
-    
+proc initInventoryRequestHelper*(this: InventoryRequestHelper, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initModifyTable(this)
+        this.initFieldsInventoryRequestHelper()
+        var inventoryTag: HelperTag = HelperTag(JObject(propertiesHashMap.get(AbTagData.PARENT)))
+        var itemView: InventoryItemView = InventoryItemViewParentTagHelper.getInstance().getInventoryItemView(inventoryTag)
+        this.itemInterface = itemView.getItemInterface()
 
-    # throws Exception
-    def insert(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
+proc newInventoryRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): InventoryRequestHelper =
+    result = InventoryRequestHelper()
+    initInventoryRequestHelper(result, propertiesHashMap, pageContext)
+
+method insert*(this: InventoryRequestHelper): string {.discardable.} =
         try:
-            dataMappingInterface: TableMappingInterface = self.getItemInterface()
-            values: BasicArrayList = dataMappingInterface.toVector()
+            var dataMappingInterface: TableMappingInterface = TableMappingInterface(JObject(this.getItemInterface()))
+            var values: BasicArrayList = dataMappingInterface.toVector()
             InventoryEntityFactory.getInstance().getInventoryEntityInstance().insert(values)
-            success: str = "Successfully Added Product"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "insert()")
+            var success: string = "Successfully Added Product"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "insert()")
             return success
-        except Exception as e:
-            error: str = "Failed to add item to Inventory"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to add item to Inventory"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
             return error
-    
 
-    def delete(self) -> str:
-        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method delete*(this: InventoryRequestHelper): string {.discardable.} =
         try:
-            dataMappingInterface: TableMappingInterface = self.getItemInterface()
-            id: str = dataMappingInterface.getKey()
-            InventoryEntityFactory.getInstance().getInventoryEntityInstance().deleteWhere(self.basicItemData.ID, id)
-            stringBuffer: StringMaker = StringMaker()
+            var dataMappingInterface: TableMappingInterface = TableMappingInterface(JObject(this.getItemInterface()))
+            var id: string = jstr(dataMappingInterface.getKey())
+            InventoryEntityFactory.getInstance().getInventoryEntityInstance().deleteWhere(this.basicItemData.ID, id)
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Successfully Removed the item with ")
-            stringBuffer.append(self.basicItemData.ID)
+            stringBuffer.append(this.basicItemData.ID)
             stringBuffer.append("=")
             stringBuffer.append(id)
             stringBuffer.append(" from to the Inventory table")
-            success: str = str(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, self.tagStrings.DO_START_TAG)
+            var success: string = stringBuffer.toString()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, this.tagStrings.DO_START_TAG)
             return success
-        except Exception as e:
-            error: str = "Failed to remove item with from Inventory"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.tagStrings.DO_START_TAG, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to remove item with from Inventory"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.tagStrings.DO_START_TAG, e)
             return error
-    
 
-    def update(self) -> str:
+method update*(this: InventoryRequestHelper): string {.discardable.} =
         try:
-            self.delete()
-            self.insert()
-            success: str = "Item Successfully Updated"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "update()")
+            this.delete()
+            this.insert()
+            var success: string = "Item Successfully Updated"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed To Update Item"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed To Update Item"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-    
 
-    def getItemInterface(self) -> ItemInterface:
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        return self.itemInterface
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.jsp.PageContext import PageContext
-# from admin.tags.AbTagData import AbTagData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from tags.HelperTag import HelperTag
-# from views.admin.inventory.InventoryItemView import InventoryItemView
+method getItemInterface*(this: InventoryRequestHelper): ItemInterface {.base, discardable.} =
+        return this.itemInterface
 
+when declared(newInventoryRequestHelperHook2):
+    newInventoryRequestHelperHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): ModifyTable = newInventoryRequestHelper(propertiesHashMap, pageContext)
 

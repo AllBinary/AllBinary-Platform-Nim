@@ -1,56 +1,79 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefronts
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/init/InitSql as InitSqlModule
+export InitSqlModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/business/context/modules/storefronts/BasicStoreFrontInterface as BasicStoreFrontInterfaceModule
+export BasicStoreFrontInterfaceModule
 
-from org.allbinary.business.init.InitSql import InitSql
+type
+    BasicStoreFrontsEntity* = ref object of InitSql
+        logUtil*: LogUtil
+        tableNameOfBasicStoreFrontsEntity*: string
+
+proc newBasicStoreFrontsEntity*(): BasicStoreFrontsEntity
+proc initBasicStoreFrontsEntity*(this: BasicStoreFrontsEntity)
+method getStoreFrontInterface*(this: BasicStoreFrontsEntity, name: string): BasicStoreFrontInterface {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/context/modules/storefronts/BasicStoreFront as BasicStoreFrontModule
+export BasicStoreFrontModule
 
 
-class BasicStoreFrontsEntity(InitSql):
+# Java field initializers run after the base initializer
+proc initFieldsBasicStoreFrontsEntity(this: BasicStoreFrontsEntity) =
+    this.logUtil = LogUtil.getInstance()
+    this.tableNameOfBasicStoreFrontsEntity = "storefronts"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "storefronts"
-    
+proc initBasicStoreFrontsEntity*(this: BasicStoreFrontsEntity) =
+        initInitSql(this, newUserDbInitInfo())
+        this.initFieldsBasicStoreFrontsEntity()
+        this.setTable(this.tableNameOfBasicStoreFrontsEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTable(self.tableName)
-    
+proc newBasicStoreFrontsEntity*(): BasicStoreFrontsEntity =
+    result = BasicStoreFrontsEntity()
+    initBasicStoreFrontsEntity(result)
 
-    # throws Exception
-    def getStoreFrontInterface(self, name: str) -> BasicStoreFrontInterface:
-        from org.allbinary.business.context.modules.storefronts.BasicStoreFront import BasicStoreFront
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.StdUtil import StdUtil
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+method getStoreFrontInterface*(this: BasicStoreFrontsEntity, name: string): BasicStoreFrontInterface {.base, discardable.} =
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, name)
-        storeHashMap: HashMap = super().getRow(keysAndValues)
-        if storeHashMap is None:
-            raise Exception("No Such Store: " + name)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().FACTORYERROR):
-            self.logUtil.putF("StoreFront: " + str(storeHashMap), self, "getStore()")
-        return BasicStoreFront(storeHashMap)
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        var storeHashMap: HashMap = procCall InitSql(this).getRow(keysAndValues)
+        if (jIsNil(storeHashMap)):
+            raise newJException("Exception", jstr("No Such Store: ") & jstr(name))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+            this.logUtil.putF(jstr("StoreFront: ") & jstr(storeHashMap.toString()), this, "getStore()")
+        return BasicStoreFrontInterface(JObject(newBasicStoreFront(storeHashMap)))
 
+when declared(newBasicStoreFrontsEntityHook0):
+    newBasicStoreFrontsEntityHook0 = proc (): InitSql = newBasicStoreFrontsEntity()
 

@@ -1,63 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    MyCanvasEventSource* = ref object of JObject
+        command*: string
+        treeNode*: MutableTreeNode
+        angle*: float64
+
+proc newMyCanvasEventSource*(command: string, treeNode: MutableTreeNode): MyCanvasEventSource
+proc newMyCanvasEventSource*(command: string, angle: float64, treeNode: MutableTreeNode): MyCanvasEventSource
+proc initMyCanvasEventSource*(this: MyCanvasEventSource, command: string, treeNode: MutableTreeNode)
+proc initMyCanvasEventSource*(this: MyCanvasEventSource, command: string, angle: float64, treeNode: MutableTreeNode)
+method getCommand*(this: MyCanvasEventSource): string {.base, discardable.}
+method getTreeNode*(this: MyCanvasEventSource): MutableTreeNode {.base, discardable.}
+method getAngle*(this: MyCanvasEventSource): float64 {.base, discardable.}
+method setAngle*(this: MyCanvasEventSource, angle: float64) {.base.}
 
 
 
-class MyCanvasEventSource:
-
-    def _init_fields(self) -> None:
-        self.command: str = None
-        self.treeNode: MutableTreeNode = None
-        self.angle: float = 0.0
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsMyCanvasEventSource(this: MyCanvasEventSource) =
     
-
-    def _constructor2(self, command: str, treeNode: MutableTreeNode) -> None:
-        self._init_fields()
-        self.command = command
-        self.treeNode = treeNode
     
+    this.angle = 0.0
+    discard
 
-    def _constructor3(self, command: str, angle: float, treeNode: MutableTreeNode) -> None:
-        self._init_fields()
-        self.command = command
-        self.treeNode = treeNode
-        self.setAngle(angle)
-    
+proc initMyCanvasEventSource*(this: MyCanvasEventSource, command: string, treeNode: MutableTreeNode) =
+        this.initFieldsMyCanvasEventSource()
+        this.command = command
+        this.treeNode = treeNode
 
-    def getCommand(self) -> str:
-        return self.command
-    
+proc newMyCanvasEventSource*(command: string, treeNode: MutableTreeNode): MyCanvasEventSource =
+    result = MyCanvasEventSource()
+    initMyCanvasEventSource(result, command, treeNode)
 
-    def getTreeNode(self) -> MutableTreeNode:
-        return self.treeNode
-    
+proc initMyCanvasEventSource*(this: MyCanvasEventSource, command: string, angle: float64, treeNode: MutableTreeNode) =
+        this.initFieldsMyCanvasEventSource()
+        this.command = command
+        this.treeNode = treeNode
+        this.setAngle(angle)
 
-    def getAngle(self) -> float:
-        return self.angle
-    
+proc newMyCanvasEventSource*(command: string, angle: float64, treeNode: MutableTreeNode): MyCanvasEventSource =
+    result = MyCanvasEventSource()
+    initMyCanvasEventSource(result, command, angle, treeNode)
 
-    def setAngle(self, angle: float) -> None:
-        self.angle = angle
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
+method getCommand*(this: MyCanvasEventSource): string {.base, discardable.} =
+        return this.command
 
+method getTreeNode*(this: MyCanvasEventSource): MutableTreeNode {.base, discardable.} =
+        return this.treeNode
+
+method getAngle*(this: MyCanvasEventSource): float64 {.base, discardable.} =
+        return this.angle
+
+method setAngle*(this: MyCanvasEventSource, angle: float64) {.base.} =
+        this.angle = angle
 

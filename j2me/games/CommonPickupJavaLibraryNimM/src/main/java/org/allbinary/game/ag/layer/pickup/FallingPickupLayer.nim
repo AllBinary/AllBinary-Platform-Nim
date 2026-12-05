@@ -35,6 +35,15 @@ proc newFallingPickupLayer*(remoteInfo: RemoteInfo): FallingPickupLayer
 proc initFallingPickupLayer*(this: FallingPickupLayer, remoteInfo: RemoteInfo)
 method processTick*(this: FallingPickupLayer, allBinaryLayerManager: AllBinaryLayerManager)
 method implmentsTickableInterface*(this: FallingPickupLayer): bool {.discardable.}
+
+var FallingPickupLayer_NAMEValue: string
+var FallingPickupLayer_NAMESet = false
+proc NAME*(t: typedesc[FallingPickupLayer]): string =
+    if not FallingPickupLayer_NAMESet:
+        FallingPickupLayer_NAMESet = true
+        FallingPickupLayer_NAMEValue = "FallingPickupLayer"
+    FallingPickupLayer_NAMEValue
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory as CountedPickedUpLayerInterfaceFactoryModule
@@ -46,13 +55,6 @@ export RectangleModule
 import org/allbinary/view/ViewPosition as ViewPositionModule
 export ViewPositionModule
 
-var FallingPickupLayer_NAMEValue: string
-var FallingPickupLayer_NAMESet = false
-proc NAME*(t: typedesc[FallingPickupLayer]): string =
-    if not FallingPickupLayer_NAMESet:
-        FallingPickupLayer_NAMESet = true
-        FallingPickupLayer_NAMEValue = "FallingPickupLayer"
-    FallingPickupLayer_NAMEValue
 
 proc initFallingPickupLayer*(this: FallingPickupLayer, remoteInfo: RemoteInfo) =
         initPickupLayer(this, FallingPickupLayer.NAME, remoteInfo, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), newRectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD())

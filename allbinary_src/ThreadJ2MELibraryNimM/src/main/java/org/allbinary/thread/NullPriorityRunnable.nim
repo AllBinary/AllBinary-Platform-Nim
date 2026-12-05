@@ -30,6 +30,7 @@ method reset*(this: NullPriorityRunnable)
 method run*(this: NullPriorityRunnable)
 
 
+
 proc initNullPriorityRunnable*(this: NullPriorityRunnable) =
     discard
 

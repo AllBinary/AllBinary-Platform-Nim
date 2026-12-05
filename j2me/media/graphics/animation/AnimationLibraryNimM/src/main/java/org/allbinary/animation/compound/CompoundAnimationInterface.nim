@@ -25,6 +25,9 @@ export IndexedAnimationModule
 type
     CompoundAnimationInterface* = ref object of AnimationInterface
 
+proc newCompoundAnimationInterface*(): CompoundAnimationInterface = CompoundAnimationInterface()
+
+
 
 method nextAnimation*(this: CompoundAnimationInterface) {.base.} =
         raise newJException("AbstractMethodError", "nextAnimation")

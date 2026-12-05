@@ -53,6 +53,7 @@ method load*(this: GameConfigurationCentral, abeClientInformation: AbeClientInfo
 method setGameControlFidelity*(this: GameConfigurationCentral, gameControlFidelity: int32) {.base.}
 method getGameControlFidelity*(this: GameConfigurationCentral): int32 {.base, discardable.}
 method toString*(this: GameConfigurationCentral): string {.discardable.}
+
 import org/allbinary/game/configuration/persistance/GameConfigurationPersistanceSingleton as GameConfigurationPersistanceSingletonModule
 export GameConfigurationPersistanceSingletonModule
 import org/allbinary/game/configuration/persistance/KeyValuePersistance as KeyValuePersistanceModule
@@ -82,6 +83,7 @@ proc SINGLETON*(t: typedesc[GameConfigurationCentral]): JObject =
 proc `SINGLETON=`*(t: typedesc[GameConfigurationCentral], value: JObject) =
     GameConfigurationCentral_SINGLETONSet = true
     GameConfigurationCentral_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameConfigurationCentral(this: GameConfigurationCentral) =
@@ -145,6 +147,7 @@ method load*(this: GameConfigurationCentral, abeClientInformation: AbeClientInfo
                 let anyType: JObject = JObject(JObject(this.SCALE.getName()))
                 let value: string = jstr(hashtable.get(anyType))
                 this.SCALE.setValue(smallIntegerSingletonFactory.getAt(jValueOfInt(value).intValue()))
+                discard
             else:
                 this.logUtil.putF("No Game Configuration To Load", this, commonStrings.LOAD)
         except CatchableError as jcaught:
@@ -213,4 +216,10 @@ method toString*(this: GameConfigurationCentral): string {.discardable.} =
         stringBuffer.append(commonStrings.EQUALS)
         stringBuffer.appendint(int32(this.MAX_LAYERS.getValue().intValue()))
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameConfigurationCentral() {.used.} =
+        discard GameConfigurationCentral.getInstance()
+        discard GameConfigurationCentral.SINGLETON
+
 

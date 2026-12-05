@@ -46,6 +46,7 @@ method paintHorizontal*(this: MultipleScrollSelectionHorizontalForm, graphics: G
 method paintVertical*(this: MultipleScrollSelectionHorizontalForm, graphics: Graphics, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.base, discardable.}
 method getStartIndex*(this: MultipleScrollSelectionHorizontalForm): int32 {.discardable.}
 method paint*(this: MultipleScrollSelectionHorizontalForm, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -106,8 +107,10 @@ method init*(this: MultipleScrollSelectionHorizontalForm, rectangle: Rectangle, 
         let formTypeFactory: FormTypeFactory = FormTypeFactory.getInstance()
         if (jSame(formType, formTypeFactory.HORIZONTAL_FORM)):
             this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = newMultipleScrollSelectionFormHorizontalPaintable(this)
+            discard
         elif (jSame(formType, formTypeFactory.VERTICAL_CENTER_FORM)):
             this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = newMultipleScrollSelectionFormVerticalPaintable(this)
+            discard
         elif (jSame(formType, formTypeFactory.NULL_FORM_TYPE)):
             discard
         else:
@@ -158,6 +161,11 @@ method paint*(this: MultipleScrollSelectionHorizontalForm, graphics: Graphics) =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             PreLogUtil.put(this.commonStrings.EXCEPTION, this, this.canvasStrings.PAINT)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMultipleScrollSelectionHorizontalForm() {.used.} =
+        discard MultipleScrollSelectionHorizontalForm.createForm(default(string), default(JArray[ABCustomItem]), default(Rectangle), default(FormType), default(int32), default(BasicColor), default(BasicColor))
+
 
 when declared(newMultipleScrollSelectionHorizontalFormHook6):
     newMultipleScrollSelectionHorizontalFormHook6 = proc (title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, border: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollSelectionForm = newMultipleScrollSelectionHorizontalForm(title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor)

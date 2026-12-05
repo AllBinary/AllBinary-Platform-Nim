@@ -39,6 +39,7 @@ proc initOnDemandLoader*(this: OnDemandLoader, onDemandResourcesFactory: OnDeman
 method init*(this: OnDemandLoader, imageCache: ImageCache, level: int32, loadingString: string) {.base.}
 method initAll*(this: OnDemandLoader, imageCache: ImageCache, loadingString: string) {.base.}
 method initLevel*(this: OnDemandLoader, layerPlacementInterfaceBasicArrayListFactoryInterface: LayerPlacementInterfaceBasicArrayListFactoryInterface, imageCache: ImageCache, level: int32, loadingString: string) {.base.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule
@@ -78,6 +79,7 @@ method init*(this: OnDemandLoader, imageCache: ImageCache, level: int32, loading
             if this.resourceAnimationInterfaceFactoryInterfaceFactory.isInitialized():
                 return
             this.initAll(imageCache, loadingString)
+            discard
         elif level != resourceLoadingLevelFactory.LOAD_ALL.getLevel():
             let layerPlacementInterfaceBasicArrayListFactoryInterface: LayerPlacementInterfaceBasicArrayListFactoryInterface = this.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.getInstance(level)
             this.initLevel(layerPlacementInterfaceBasicArrayListFactoryInterface, imageCache, level, loadingString)

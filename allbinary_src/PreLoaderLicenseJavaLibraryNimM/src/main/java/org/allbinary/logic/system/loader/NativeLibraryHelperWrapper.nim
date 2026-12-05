@@ -1,75 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.loader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/ClassLoader as ClassLoaderModule
+export ClassLoaderModule
+import java/lang/reflect/Constructor as ConstructorModule
+export ConstructorModule
+import java/lang/reflect/Method as MethodModule
+export MethodModule
 
-import gc
+type
+    NativeLibraryHelperWrapper* = ref object of JObject
+        libraryName*: string
+        loader*: ClassLoader
+        anyType*: JObject
+
+proc newNativeLibraryHelperWrapper*(libraryName: string): NativeLibraryHelperWrapper
+proc initNativeLibraryHelperWrapper*(this: NativeLibraryHelperWrapper, libraryName: string)
+method load*(this: NativeLibraryHelperWrapper) {.base.}
+method unload*(this: NativeLibraryHelperWrapper) {.base.}
+method toString*(this: NativeLibraryHelperWrapper): string {.discardable.}
+method getLibraryName*(this: NativeLibraryHelperWrapper): string {.base, discardable.}
+method setLibraryName*(this: NativeLibraryHelperWrapper, libraryName: string) {.base.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/system/loader/NativeLibraryClassLoader as NativeLibraryClassLoaderModule
+export NativeLibraryClassLoaderModule
 
 
-class NativeLibraryHelperWrapper:
-
-    def _init_fields(self) -> None:
-        self.libraryName: str = None
-        self.loader: ClassLoader = None
-        self.anyType: object = None
+# Java field initializers run after the base initializer
+proc initFieldsNativeLibraryHelperWrapper(this: NativeLibraryHelperWrapper) =
+    this.libraryName = ""
     
-
-    def __init__(self, libraryName: str) -> None:
-        self._init_fields()
-        self.setLibraryName(libraryName)
     
+    discard
 
-    # throws Exception
-    def load(self) -> None:
-        from org.allbinary.logic.system.loader.NativeLibraryClassLoader import NativeLibraryClassLoader
-        from org.allbinary.string.CommonStrings import CommonStrings
-        params: list[object] = [None] * (1)
-        params[0] = self.getLibraryName()
-        classes: list[type] = [None] * (1)
-        classes[0] = type(self.getLibraryName())
-        self.loader = NativeLibraryClassLoader(type(self).getClassLoader())
-        myClass: type = self.loader.loadClass("dynamic.NativeLibraryHelper")
-        constructor: Constructor = myClass.getConstructor(classes)
-        self.anyType = constructor.newInstance(params)
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        method: Method = type(self.anyType).getMethod(commonStrings.LOAD, None)
-        method.invoke(self.anyType, None)
-    
+proc initNativeLibraryHelperWrapper*(this: NativeLibraryHelperWrapper, libraryName: string) =
+        this.initFieldsNativeLibraryHelperWrapper()
+        this.setLibraryName(libraryName)
 
-    def unload(self) -> None:
-        self.anyType = None
-        self.loader = None
-        gc.collect()
-        gc.collect()
-    
+proc newNativeLibraryHelperWrapper*(libraryName: string): NativeLibraryHelperWrapper =
+    result = NativeLibraryHelperWrapper()
+    initNativeLibraryHelperWrapper(result, libraryName)
 
-    def toString(self) -> str:
-        return "Library: " + str(self.getLibraryName())
+method load*(this: NativeLibraryHelperWrapper) {.base.} =
+        var params: JArray[JObject] = newJArray[JObject](1, default(JObject))
+        params[0] = this.getLibraryName()
+        var classes: JArray[string] = newJArray[system.string](1, "")
+        classes[0] = jClassName(this.getLibraryName())
+        this.loader = newNativeLibraryClassLoader(jClassName(this).getClassLoader())
+        var myClass: string = this.loader.loadClass("dynamic.NativeLibraryHelper")
+        var constructor: Constructor = myClass.getConstructor(classes)
+        this.anyType = constructor.newInstance(params)
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        var `method`: Method = jClassName(this.anyType).getMethod(commonStrings.LOAD, nil)
+        `method`.invoke(this.anyType, nil)
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method unload*(this: NativeLibraryHelperWrapper) {.base.} =
+        this.anyType = nil
+        this.loader = nil
+        System.gc()
+        System.gc()
 
-    def getLibraryName(self) -> str:
-        return self.libraryName
-    
+method toString*(this: NativeLibraryHelperWrapper): string {.discardable.} =
+        return jstr("Library: ") & jstr(this.getLibraryName())
 
-    def setLibraryName(self, libraryName: str) -> None:
-        self.libraryName = libraryName
-# from java.lang.reflect.Constructor import Constructor
-# from java.lang.reflect.Method import Method
-# from org.allbinary.string.CommonStrings import CommonStrings
+method getLibraryName*(this: NativeLibraryHelperWrapper): string {.base, discardable.} =
+        return this.libraryName
 
+method setLibraryName*(this: NativeLibraryHelperWrapper, libraryName: string) {.base.} =
+        this.libraryName = libraryName
 

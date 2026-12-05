@@ -21,4 +21,7 @@ import allbinary_java
 type
     UsbInterface* = ref object of JObject
 
+proc newUsbInterface*(): UsbInterface = UsbInterface()
+
+
 

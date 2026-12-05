@@ -24,6 +24,7 @@ type
 proc newGameKeyEventUtil*(): GameKeyEventUtil
 proc initGameKeyEventUtil*(this: GameKeyEventUtil)
 proc getKey*(t: typedesc[GameKeyEventUtil], anyType: JObject): int32 {.discardable.}
+
 import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
 export GameKeyEventModule
 
@@ -39,4 +40,9 @@ proc newGameKeyEventUtil*(): GameKeyEventUtil =
 proc getKey*(t: typedesc[GameKeyEventUtil], anyType: JObject): int32 {.discardable.} =
         var gameKeyEvent: GameKeyEvent = GameKeyEvent(JObject(anyType))
         return gameKeyEvent.getKey()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyEventUtil() {.used.} =
+        discard GameKeyEventUtil.getKey(default(JObject))
+
 

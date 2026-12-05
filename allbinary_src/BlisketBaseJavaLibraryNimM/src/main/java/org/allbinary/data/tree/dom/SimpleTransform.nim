@@ -1,56 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/StringBufferInputStream as StringBufferInputStreamModule
+export StringBufferInputStreamModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+
+type
+    SimpleTransform* = ref object of JObject
+        xsltFilePath*: AbPath
+        dataFilePath*: AbPath
+
+proc newSimpleTransform*(xsltFilePath: AbPath, dataFilePath: AbPath): SimpleTransform
+proc initSimpleTransform*(this: SimpleTransform, xsltFilePath: AbPath, dataFilePath: AbPath)
+method transform*(this: SimpleTransform): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/io/AbFileLocalInputStream as AbFileLocalInputStreamModule
+export AbFileLocalInputStreamModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/data/tree/dom/XslHelper as XslHelperModule
+export XslHelperModule
 
 
-
-class SimpleTransform:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.xsltFilePath: AbPath = None
-        self.dataFilePath: AbPath = None
+# Java field initializers run after the base initializer
+proc initFieldsSimpleTransform(this: SimpleTransform) =
     
-
-    def __init__(self, xsltFilePath: AbPath, dataFilePath: AbPath) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self._init_fields()
-        self.xsltFilePath = xsltFilePath
-        self.dataFilePath = dataFilePath
     
+    discard
 
-    # throws Exception
-    def transform(self) -> str:
-        from org.allbinary.data.tree.dom.XslHelper import XslHelper
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.w3c.dom.Document import Document
-        inputStream: AbFileLocalInputStream = AbFileLocalInputStream(AbFile.createAbFileFromAbPath(self.xsltFilePath))
-        document: Document = DomDocumentHelper.create(AbFileLocalInputStream(AbFile.createAbFileFromAbPath(self.dataFilePath)))
-        result: str = XslHelper.getInstance().translate(StreamSource(inputStream), StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(document))))
-        return result
-# from java.io.StringBufferInputStream import StringBufferInputStream
-# from javax.xml.transform.stream.StreamSource import StreamSource
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.w3c.dom.Document import Document
+proc initSimpleTransform*(this: SimpleTransform, xsltFilePath: AbPath, dataFilePath: AbPath) =
+        this.initFieldsSimpleTransform()
+        this.xsltFilePath = xsltFilePath
+        this.dataFilePath = dataFilePath
 
+proc newSimpleTransform*(xsltFilePath: AbPath, dataFilePath: AbPath): SimpleTransform =
+    result = SimpleTransform()
+    initSimpleTransform(result, xsltFilePath, dataFilePath)
+
+method transform*(this: SimpleTransform): string {.base, discardable.} =
+        let inputStream: AbFileLocalInputStream = newAbFileLocalInputStream(AbFile.createAbFileFromAbPath(this.xsltFilePath))
+        let document: Document = DomDocumentHelper.create(newAbFileLocalInputStream(AbFile.createAbFileFromAbPath(this.dataFilePath)))
+        let jresult: string = XslHelper.getInstance().translate(newStreamSource(inputStream), newStreamSource(newStringBufferInputStream(XmlDocumentHelper.toString(document))))
+        return jresult
 

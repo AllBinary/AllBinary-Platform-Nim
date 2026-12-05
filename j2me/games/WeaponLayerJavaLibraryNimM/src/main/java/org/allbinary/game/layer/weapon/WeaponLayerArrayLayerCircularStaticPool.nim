@@ -36,6 +36,7 @@ method init*(this: WeaponLayerArrayLayerCircularStaticPool) {.base.}
 method getWeaponLayerArrays*(this: WeaponLayerArrayLayerCircularStaticPool, size: int32): JArray[JArray[WeaponLayer]] {.base, discardable.}
 method getInstanceArray*(this: WeaponLayerArrayLayerCircularStaticPool, size: int32): JArray[WeaponLayer] {.base, discardable.}
 
+
 var WeaponLayerArrayLayerCircularStaticPool_instanceValue: WeaponLayerArrayLayerCircularStaticPool
 var WeaponLayerArrayLayerCircularStaticPool_instanceSet = false
 proc instance*(t: typedesc[WeaponLayerArrayLayerCircularStaticPool]): WeaponLayerArrayLayerCircularStaticPool =
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[WeaponLayerArrayLayerCircularStaticPool]): WeaponLaye
         WeaponLayerArrayLayerCircularStaticPool_instanceSet = true
         WeaponLayerArrayLayerCircularStaticPool_instanceValue = newWeaponLayerArrayLayerCircularStaticPool()
     WeaponLayerArrayLayerCircularStaticPool_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsWeaponLayerArrayLayerCircularStaticPool(this: WeaponLayerArrayLayerCircularStaticPool) =
@@ -88,4 +90,10 @@ method getInstanceArray*(this: WeaponLayerArrayLayerCircularStaticPool, size: in
         let weaponLayerArray: JArray[WeaponLayer] = this.getWeaponLayerArrays(size)[this.circularIndexUtil.getIndex()]
         this.circularIndexUtil.next()
         return weaponLayerArray
+
+when defined(jStaticCheck):
+    proc jStaticCheckWeaponLayerArrayLayerCircularStaticPool() {.used.} =
+        discard WeaponLayerArrayLayerCircularStaticPool.getInstance()
+        discard WeaponLayerArrayLayerCircularStaticPool.instance
+
 

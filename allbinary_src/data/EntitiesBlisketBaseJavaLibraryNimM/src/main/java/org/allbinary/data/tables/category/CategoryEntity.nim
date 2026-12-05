@@ -1,125 +1,147 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/category/Category as CategoryModule
+export CategoryModule
+import org/allbinary/business/category/CategoryFactoryInterface as CategoryFactoryInterfaceModule
+export CategoryFactoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/category/CategoryEntityInterface as CategoryEntityInterfaceModule
+export CategoryEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.category.CategoryEntityInterface import CategoryEntityInterface
+type
+    CategoryEntity* = ref object of AbSqlBean
+        logUtilOfCategoryEntity*: LogUtil
+        tableNameOfCategoryEntity*: string
+
+converter jAsCategoryEntityInterface*(value: CategoryEntity): CategoryEntityInterface = cast[CategoryEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: CategoryEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newCategoryEntity*(categoryFactoryInterface: CategoryFactoryInterface): CategoryEntity
+proc newCategoryEntity*(): CategoryEntity
+proc initCategoryEntity*(this: CategoryEntity, categoryFactoryInterface: CategoryFactoryInterface)
+proc initCategoryEntity*(this: CategoryEntity)
+method insert*(this: CategoryEntity, category: Category)
+method delete*(this: CategoryEntity, value: string) {.base.}
+method createTableStatement*(this: CategoryEntity): string {.base, discardable.}
+method createTable*(this: CategoryEntity): string {.base, discardable.}
+method update*(this: CategoryEntity, updatedValues: HashMap) {.base.}
+method dropTable*(this: CategoryEntity): string {.discardable.}
+method insert*(this: CategoryEntity, values: BasicArrayList)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/allbinary/business/init/db/InventoryDbInitInfo as InventoryDbInitInfoModule
+export InventoryDbInitInfoModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CategoryEntity(AbSqlBean, CategoryEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsCategoryEntity(this: CategoryEntity) =
+    this.logUtilOfCategoryEntity = LogUtil.getInstance()
+    this.tableNameOfCategoryEntity = "categories"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "categories"
+proc initCategoryEntity*(this: CategoryEntity, categoryFactoryInterface: CategoryFactoryInterface) =
+        initAbSqlBean(this, newInventoryDbInitInfo())
+        this.initFieldsCategoryEntity()
+        this.setTableName(this.tableNameOfCategoryEntity)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
-    
+proc newCategoryEntity*(categoryFactoryInterface: CategoryFactoryInterface): CategoryEntity =
+    result = CategoryEntity()
+    initCategoryEntity(result, categoryFactoryInterface)
 
-    def _constructor1(self, categoryFactoryInterface: CategoryFactoryInterface) -> None:
-        from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-        from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-        super().__init__(InventoryDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc initCategoryEntity*(this: CategoryEntity) =
+        initAbSqlBean(this, newInventoryDbInitInfo())
+        this.initFieldsCategoryEntity()
+        this.setTableName(this.tableNameOfCategoryEntity)
 
-    def _constructor0(self) -> None:
-        from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-        super().__init__(InventoryDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newCategoryEntity*(): CategoryEntity =
+    result = CategoryEntity()
+    initCategoryEntity(result)
 
-    def insert(self, category: Category) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.category.Category import Category
+method insert*(this: CategoryEntity, category: Category) =
         try:
-            categoryVector: BasicArrayList = category.toVector()
-            values: BasicArrayList = BasicArrayListD()
+            var categoryVector: BasicArrayList = category.toVector()
+            var values: BasicArrayList = newBasicArrayListD()
             values.add(categoryVector.get(0))
             values.add(categoryVector.get(1))
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryEntity.put(this.commonStrings.FAILURE, this, this.INSERT, e)
 
-    def delete(self, value: str) -> None:
-        from org.allbinary.business.category.CategoryData import CategoryData
+method delete*(this: CategoryEntity, value: string) {.base.} =
         try:
-            super().deleteWhere(CategoryData.getInstance().NAME, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(CategoryData.getInstance().NAME, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.START)
+method createTableStatement*(this: CategoryEntity): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE)
+        stringBuffer.append(this.tableNameOfCategoryEntity)
+        stringBuffer.append(this.sqlStrings.START)
         stringBuffer.append(CategoryData.getInstance().NAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(CategoryData.getInstance().LEVEL)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.sqlStrings.PRIMARY_KEY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlStrings.PRIMARY_KEY)
         stringBuffer.append(CategoryData.getInstance().NAME)
-        stringBuffer.append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: CategoryEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.category.CategoryData import CategoryData
-        super().updateWhere(CategoryData.getInstance().NAME, updatedValues.get(CategoryData.getInstance().NAME), updatedValues)
-    
+method update*(this: CategoryEntity, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(CategoryData.getInstance().NAME, jstr(updatedValues.get(CategoryData.getInstance().NAME)), updatedValues))
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-    
+method dropTable*(this: CategoryEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
-    # Java overloaded method: Python keeps the last definition
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().insert(values)
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.category.Category import Category
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-# from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method insert*(this: CategoryEntity, values: BasicArrayList) =
+        jSuperStatement(procCall AbSqlBean(this).insert(values))
 
+when declared(newCategoryEntityHook1):
+    newCategoryEntityHook1 = proc (categoryFactoryInterface: CategoryFactoryInterface): AbSqlBean = newCategoryEntity(categoryFactoryInterface)
+
+when declared(newCategoryEntityHook0):
+    newCategoryEntityHook0 = proc (): AbSqlBean = newCategoryEntity()
 

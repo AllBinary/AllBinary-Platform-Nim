@@ -40,6 +40,7 @@ method removeAllListeners*(this: AnalogControllerConfigurationEventHandler)
 method removeListener*(this: AnalogControllerConfigurationEventHandler, eventListenerInterface: EventListenerInterface)
 method fireEvent*(this: AnalogControllerConfigurationEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: AnalogControllerConfigurationEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
 export EventStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -54,6 +55,7 @@ proc instance*(t: typedesc[AnalogControllerConfigurationEventHandler]): AnalogCo
         AnalogControllerConfigurationEventHandler_instanceSet = true
         AnalogControllerConfigurationEventHandler_instanceValue = newAnalogControllerConfigurationEventHandler()
     AnalogControllerConfigurationEventHandler_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAnalogControllerConfigurationEventHandler(this: AnalogControllerConfigurationEventHandler) =
@@ -99,6 +101,12 @@ method fireEvent*(this: AnalogControllerConfigurationEventHandler, eventObject: 
 method process*(this: AnalogControllerConfigurationEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let analogControllerConfigurationEventListenerInterface: AnalogControllerConfigurationEventListenerInterface = (AnalogControllerConfigurationEventListenerInterface(JObject(eventListenerInterface)))
         analogControllerConfigurationEventListenerInterface.onAnalogControllerConfigurationEvent(AnalogControllerConfigurationEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnalogControllerConfigurationEventHandler() {.used.} =
+        discard AnalogControllerConfigurationEventHandler.getInstance()
+        discard AnalogControllerConfigurationEventHandler.instance
+
 
 when declared(newAnalogControllerConfigurationEventHandlerHook0):
     newAnalogControllerConfigurationEventHandlerHook0 = proc (): BasicEventHandler = newAnalogControllerConfigurationEventHandler()

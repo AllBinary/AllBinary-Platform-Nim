@@ -1,135 +1,138 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.queue
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/EmailInterface as EmailInterfaceModule
+export EmailInterfaceModule
+import org/allbinary/logic/util/queue/BasicQueue as BasicQueueModule
+export BasicQueueModule
+import org/allbinary/logic/communication/smtp/queue/EmailQueueInterface as EmailQueueInterfaceModule
+export EmailQueueInterfaceModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.queue.BasicQueue import BasicQueue
-from org.allbinary.logic.communication.smtp.queue.EmailQueueInterface import EmailQueueInterface
+type
+    BasicEmailQueue* = ref object of BasicQueue
+        logUtil*: LogUtil
+
+converter jAsEmailQueueInterface*(value: BasicEmailQueue): EmailQueueInterface = cast[EmailQueueInterface](value)
+proc newBasicEmailQueue*(): BasicEmailQueue
+proc initBasicEmailQueue*(this: BasicEmailQueue)
+proc getInstance*(t: typedesc[BasicEmailQueue]): BasicEmailQueue {.discardable.}
+method offer*(this: BasicEmailQueue, emailInterface: EmailInterface): bool {.discardable.}
+method remove*(this: BasicEmailQueue, emailInterface: EmailInterface)
+method remove*(this: BasicEmailQueue): EmailInterface {.base, discardable.}
+method post*(this: BasicEmailQueue, emailInterface: EmailInterface) {.base.}
+method processAllUnsent*(this: BasicEmailQueue) {.base.}
+method send*(this: BasicEmailQueue, emailInterface: EmailInterface): bool {.base, discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var BasicEmailQueue_instanceValue: BasicEmailQueue
+var BasicEmailQueue_instanceSet = false
+proc instance*(t: typedesc[BasicEmailQueue]): BasicEmailQueue =
+    if not BasicEmailQueue_instanceSet:
+        BasicEmailQueue_instanceSet = true
+        BasicEmailQueue_instanceValue = newBasicEmailQueue()
+    BasicEmailQueue_instanceValue
+
+var BasicEmailQueue_basicEmailQueueValue: BasicEmailQueue
+var BasicEmailQueue_basicEmailQueueSet = false
+proc basicEmailQueue*(t: typedesc[BasicEmailQueue]): BasicEmailQueue =
+    if not BasicEmailQueue_basicEmailQueueSet:
+        BasicEmailQueue_basicEmailQueueSet = true
+        BasicEmailQueue_basicEmailQueueValue = nil
+    BasicEmailQueue_basicEmailQueueValue
+proc `basicEmailQueue=`*(t: typedesc[BasicEmailQueue], value: BasicEmailQueue) =
+    BasicEmailQueue_basicEmailQueueSet = true
+    BasicEmailQueue_basicEmailQueueValue = value
 
 
-class BasicEmailQueue(BasicQueue, EmailQueueInterface):
-    instance: BasicEmailQueue = None
-    basicEmailQueue: BasicEmailQueue = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsBasicEmailQueue(this: BasicEmailQueue) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initBasicEmailQueue*(this: BasicEmailQueue) =
+        initBasicQueue(this)
+        this.initFieldsBasicEmailQueue()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newBasicEmailQueue*(): BasicEmailQueue =
+    result = BasicEmailQueue()
+    initBasicEmailQueue(result)
 
-    @staticmethod
-    def getInstance() -> BasicEmailQueue:
-        with BasicEmailQueue._lock:
-            return BasicEmailQueue._getInstance_unlocked()
-
-    @staticmethod
-    def _getInstance_unlocked() -> BasicEmailQueue:
-        if BasicEmailQueue.basicEmailQueue is None:
-            BasicEmailQueue.basicEmailQueue = BasicEmailQueue()
+proc getInstance*(t: typedesc[BasicEmailQueue]): BasicEmailQueue {.discardable.} =
+        if (jIsNil(BasicEmailQueue.basicEmailQueue)):
+            BasicEmailQueue.basicEmailQueue = newBasicEmailQueue()
         return BasicEmailQueue.basicEmailQueue
-    
 
-    # throws Exception
-    def offer(self, emailInterface: EmailInterface) -> bool:
-        with self._lock:
-            return self._offer_unlocked(emailInterface)
+method offer*(this: BasicEmailQueue, emailInterface: EmailInterface): bool {.discardable.} =
+        this.offer(JObject(JObject(emailInterface)))
+        this.post(emailInterface)
+        return true
 
-    def _offer_unlocked(self, emailInterface: EmailInterface) -> bool:
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        self.offer(emailInterface)
-        self.post(emailInterface)
-        return True
-    
+method remove*(this: BasicEmailQueue, emailInterface: EmailInterface) =
+        this.remove(JObject(JObject(emailInterface)))
 
-    def remove(self, emailInterface: EmailInterface) -> None:
-        with self._lock:
-            return self._remove_unlocked(emailInterface)
+method remove*(this: BasicEmailQueue): EmailInterface {.base, discardable.} =
+        return nil
 
-    def _remove_unlocked(self, emailInterface: EmailInterface) -> None:
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        self.remove(emailInterface)
-    
+method post*(this: BasicEmailQueue, emailInterface: EmailInterface) {.base.} =
+        if this.send(emailInterface):
+            this.remove(emailInterface)
+            this.processAllUnsent()
 
-    # Java overloaded method: Python keeps the last definition
-    def remove(self) -> EmailInterface:
-        with self._lock:
-            return self._remove_unlocked()
+method processAllUnsent*(this: BasicEmailQueue) {.base.} =
+        let size: int32 = this.queueVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var emailInterface: EmailInterface = EmailInterface(JObject(this.queueVector.get(index)))
+                if this.send(emailInterface):
+                    this.remove(emailInterface)
+                    this.processAllUnsent()
 
-    def _remove_unlocked(self) -> EmailInterface:
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        return None
-    
-
-    # throws Exception
-    def post(self, emailInterface: EmailInterface) -> None:
-        with self._lock:
-            return self._post_unlocked(emailInterface)
-
-    def _post_unlocked(self, emailInterface: EmailInterface) -> None:
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        if self.send(emailInterface):
-            self.remove(emailInterface)
-            self.processAllUnsent()
-    
-
-    # throws Exception
-    def processAllUnsent(self) -> None:
-        with self._lock:
-            return self._processAllUnsent_unlocked()
-
-    def _processAllUnsent_unlocked(self) -> None:
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        size: int = self.queueVector.size()
-        for index in range(0, size):
-            emailInterface: EmailInterface = self.queueVector.get(index)
-            if self.send(emailInterface):
-                self.remove(emailInterface)
-                self.processAllUnsent()
-    
-
-    def send(self, emailInterface: EmailInterface) -> bool:
-        with self._lock:
-            return self._send_unlocked(emailInterface)
-
-    def _send_unlocked(self, emailInterface: EmailInterface) -> bool:
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
+method send*(this: BasicEmailQueue, emailInterface: EmailInterface): bool {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Sending: " + str(emailInterface.log()), self, "send")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                this.logUtil.putF(jstr("Sending: ") & jstr(emailInterface.log()), this, "send")
             Transport.send(emailInterface.getMimeMessage())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Email Send Debug: " + str(emailInterface.getDebugInfo()), self, "send")
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.put("Failed Email Send Debug: " + str(emailInterface.getDebugInfo()), self, "send", e)
-            return False
-# from javax.mail.Transport import Transport
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                this.logUtil.putF(jstr("Email Send Debug: ") & jstr(emailInterface.getDebugInfo()), this, "send")
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+                this.logUtil.put(jstr("Failed Email Send Debug: ") & jstr(emailInterface.getDebugInfo()), this, "send", e)
+            return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicEmailQueue() {.used.} =
+        discard BasicEmailQueue.getInstance()
+        discard BasicEmailQueue.instance
+        discard BasicEmailQueue.basicEmailQueue
 
 
-def _BasicEmailQueue_instance() -> object:
-    return BasicEmailQueue()
-
-lazy_static(BasicEmailQueue, "instance", _BasicEmailQueue_instance)
+when declared(newBasicEmailQueueHook0):
+    newBasicEmailQueueHook0 = proc (): BasicQueue = newBasicEmailQueue()
 

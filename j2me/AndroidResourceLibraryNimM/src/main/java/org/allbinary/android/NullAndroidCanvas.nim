@@ -1,39 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/graphics/Canvas as CanvasModule
+export CanvasModule
+import android/media/MediaPlayer as MediaPlayerModule
+export MediaPlayerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    NullAndroidCanvas* = ref object of JObject
+
+proc newNullAndroidCanvas*(): NullAndroidCanvas
 
 
-class NullAndroidCanvas:
-    NULL_CANVAS: Canvas = None
-    NULL_MEDIA_PLAYER: MediaPlayer = None
-# from android.graphics.Canvas import Canvas
-# from android.media.MediaPlayer import MediaPlayer
+var NullAndroidCanvas_NULL_CANVASValue: Canvas
+var NullAndroidCanvas_NULL_CANVASSet = false
+proc NULL_CANVAS*(t: typedesc[NullAndroidCanvas]): Canvas =
+    if not NullAndroidCanvas_NULL_CANVASSet:
+        NullAndroidCanvas_NULL_CANVASSet = true
+        NullAndroidCanvas_NULL_CANVASValue = newCanvas()
+    NullAndroidCanvas_NULL_CANVASValue
+
+var NullAndroidCanvas_NULL_MEDIA_PLAYERValue: MediaPlayer
+var NullAndroidCanvas_NULL_MEDIA_PLAYERSet = false
+proc NULL_MEDIA_PLAYER*(t: typedesc[NullAndroidCanvas]): MediaPlayer =
+    if not NullAndroidCanvas_NULL_MEDIA_PLAYERSet:
+        NullAndroidCanvas_NULL_MEDIA_PLAYERSet = true
+        NullAndroidCanvas_NULL_MEDIA_PLAYERValue = newMediaPlayer()
+    NullAndroidCanvas_NULL_MEDIA_PLAYERValue
 
 
-def _NullAndroidCanvas_NULL_CANVAS() -> object:
-    from android.graphics.Canvas import Canvas
-    return Canvas()
+proc initNullAndroidCanvas*(this: NullAndroidCanvas) =
+    discard
 
-lazy_static(NullAndroidCanvas, "NULL_CANVAS", _NullAndroidCanvas_NULL_CANVAS)
+proc newNullAndroidCanvas*(): NullAndroidCanvas =
+    result = NullAndroidCanvas()
+    initNullAndroidCanvas(result)
 
-def _NullAndroidCanvas_NULL_MEDIA_PLAYER() -> object:
-    from android.media.MediaPlayer import MediaPlayer
-    return MediaPlayer()
+when defined(jStaticCheck):
+    proc jStaticCheckNullAndroidCanvas() {.used.} =
+        discard NullAndroidCanvas.NULL_CANVAS
+        discard NullAndroidCanvas.NULL_MEDIA_PLAYER
 
-lazy_static(NullAndroidCanvas, "NULL_MEDIA_PLAYER", _NullAndroidCanvas_NULL_MEDIA_PLAYER)
 

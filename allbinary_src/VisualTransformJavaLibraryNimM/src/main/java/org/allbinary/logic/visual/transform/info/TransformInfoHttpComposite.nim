@@ -1,60 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+
+type
+    TransformInfoHttpComposite* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        transformInfoInterface*: TransformInfoHttpInterface
+
+proc newTransformInfoHttpComposite*(transformInfoInterface: TransformInfoInterface): TransformInfoHttpComposite
+proc initTransformInfoHttpComposite*(this: TransformInfoHttpComposite, transformInfoInterface: TransformInfoInterface)
+method getTransformInfoInterface*(this: TransformInfoHttpComposite): TransformInfoInterface {.base, discardable.}
+method getWeblisketSession*(this: TransformInfoHttpComposite): WeblisketSession {.base, discardable.}
+method getPageContext*(this: TransformInfoHttpComposite): PageContext {.base, discardable.}
+method getPropertiesHashMap*(this: TransformInfoHttpComposite): HashMap {.base, discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class TransformInfoHttpComposite:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.transformInfoInterface: TransformInfoHttpInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoHttpComposite(this: TransformInfoHttpComposite) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
-        self.transformInfoInterface = transformInfoInterface
-    
+proc initTransformInfoHttpComposite*(this: TransformInfoHttpComposite, transformInfoInterface: TransformInfoInterface) =
+        this.initFieldsTransformInfoHttpComposite()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStrings.CONSTRUCTOR)
+        this.transformInfoInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        return self.transformInfoInterface
-    
+proc newTransformInfoHttpComposite*(transformInfoInterface: TransformInfoInterface): TransformInfoHttpComposite =
+    result = TransformInfoHttpComposite()
+    initTransformInfoHttpComposite(result, transformInfoInterface)
 
-    def getWeblisketSession(self) -> WeblisketSession:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        return WeblisketSession(self.getPropertiesHashMap(), self.getPageContext())
-    
+method getTransformInfoInterface*(this: TransformInfoHttpComposite): TransformInfoInterface {.base, discardable.} =
+        return this.transformInfoInterface
 
-    def getPageContext(self) -> PageContext:
-        return self.transformInfoInterface.getPageContext()
-    
+method getWeblisketSession*(this: TransformInfoHttpComposite): WeblisketSession {.base, discardable.} =
+        return newWeblisketSession(this.getPropertiesHashMap(), this.getPageContext())
 
-    def getPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.transformInfoInterface.getPropertiesHashMap()
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method getPageContext*(this: TransformInfoHttpComposite): PageContext {.base, discardable.} =
+        return this.transformInfoInterface.getPageContext()
 
+method getPropertiesHashMap*(this: TransformInfoHttpComposite): HashMap {.base, discardable.} =
+        return this.transformInfoInterface.getPropertiesHashMap()
 

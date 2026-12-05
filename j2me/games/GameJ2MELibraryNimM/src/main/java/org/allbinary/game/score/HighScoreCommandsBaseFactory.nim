@@ -33,6 +33,7 @@ method isHighScoreCommand*(this: HighScoreCommandsBaseFactory, command: Command)
 method getIndex*(this: HighScoreCommandsBaseFactory, command: Command): int32 {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsHighScoreCommandsBaseFactory(this: HighScoreCommandsBaseFactory) =
     this.logUtil = LogUtil.getInstance()

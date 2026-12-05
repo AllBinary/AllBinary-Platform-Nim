@@ -1,123 +1,151 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
 
-from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
+type
+    TransformHttpRequestDocument* = ref object of TransformDocumentInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        baseNode*: Node
+        document*: Document
+
+proc newTransformHttpRequestDocument*(pageContext: PageContext, weblisketSession: WeblisketSession): TransformHttpRequestDocument
+proc newTransformHttpRequestDocument*(searchRequest: SearchRequest): TransformHttpRequestDocument
+proc initTransformHttpRequestDocument*(this: TransformHttpRequestDocument, pageContext: PageContext, weblisketSession: WeblisketSession)
+proc initTransformHttpRequestDocument*(this: TransformHttpRequestDocument, searchRequest: SearchRequest)
+method getBaseNode*(this: TransformHttpRequestDocument): Node {.discardable.}
+method getDoc*(this: TransformHttpRequestDocument): Document {.discardable.}
+method log*(this: TransformHttpRequestDocument): string {.base, discardable.}
+
+var TransformHttpRequestDocument_languageValue: string
+var TransformHttpRequestDocument_languageSet = false
+proc language*(t: typedesc[TransformHttpRequestDocument]): string =
+    if not TransformHttpRequestDocument_languageSet:
+        TransformHttpRequestDocument_languageSet = true
+        TransformHttpRequestDocument_languageValue = "en"
+    TransformHttpRequestDocument_languageValue
+
+var TransformHttpRequestDocument_localValue: string
+var TransformHttpRequestDocument_localSet = false
+proc local*(t: typedesc[TransformHttpRequestDocument]): string =
+    if not TransformHttpRequestDocument_localSet:
+        TransformHttpRequestDocument_localSet = true
+        TransformHttpRequestDocument_localValue = "US"
+    TransformHttpRequestDocument_localValue
+
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/communication/http/AcceptableResponseGenerator as AcceptableResponseGeneratorModule
+export AcceptableResponseGeneratorModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransformHttpRequestDocument(TransformDocumentInterface):
-    language: str = "en"
-    local: str = "US"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.baseNode: Node = None
-        self.document: Document = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTransformHttpRequestDocument(this: TransformHttpRequestDocument) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    
+    discard
 
-    def _constructor2(self, pageContext: PageContext, weblisketSession: WeblisketSession) -> None:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.communication.http.AcceptableResponseGenerator import AcceptableResponseGenerator
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.w3c.dom.Node import Node
-        self._init_fields()
+proc initTransformHttpRequestDocument*(this: TransformHttpRequestDocument, pageContext: PageContext, weblisketSession: WeblisketSession) =
+        this.initFieldsTransformHttpRequestDocument()
         try:
-            contentType: str = AcceptableResponseGenerator.getInstance().get(pageContext.getRequest())
-            self.document = DomDocumentHelper.create()
-            contentTypeNode: Node = self.document.createElement(contentType)
-            languageTypeNode: Node = self.document.createElement(TransformHttpRequestDocument.language)
-            localTypeNode: Node = self.document.createElement(TransformHttpRequestDocument.local)
-            self.baseNode = localTypeNode
+            var contentType: string = AcceptableResponseGenerator.getInstance().get(HttpServletRequest(JObject(pageContext.getRequest())))
+            this.document = DomDocumentHelper.create()
+            var contentTypeNode: Node = this.document.createElement(contentType)
+            var languageTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.language)
+            var localTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.local)
+            this.baseNode = localTypeNode
             languageTypeNode.appendChild(localTypeNode)
             contentTypeNode.appendChild(languageTypeNode)
-            self.document.appendChild(contentTypeNode)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.putF(self.log(), self, self.commonStrings.CONSTRUCTOR)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+            this.document.appendChild(contentTypeNode)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.putF(this.log(), this, this.commonStrings.CONSTRUCTOR)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
             raise e
-    
 
-    def _constructor1(self, searchRequest: SearchRequest) -> None:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        from org.w3c.dom.Node import Node
-        self._init_fields()
+proc newTransformHttpRequestDocument*(pageContext: PageContext, weblisketSession: WeblisketSession): TransformHttpRequestDocument =
+    result = TransformHttpRequestDocument()
+    initTransformHttpRequestDocument(result, pageContext, weblisketSession)
+
+proc initTransformHttpRequestDocument*(this: TransformHttpRequestDocument, searchRequest: SearchRequest) =
+        this.initFieldsTransformHttpRequestDocument()
         try:
-            contentType: str = searchRequest.getContentType()
-            self.document = DomDocumentHelper.create()
-            contentTypeNode: Node = self.document.createElement(contentType)
-            languageTypeNode: Node = self.document.createElement(TransformHttpRequestDocument.language)
-            localTypeNode: Node = self.document.createElement(TransformHttpRequestDocument.local)
-            self.baseNode = localTypeNode
+            var contentType: string = searchRequest.getContentType()
+            this.document = DomDocumentHelper.create()
+            var contentTypeNode: Node = this.document.createElement(contentType)
+            var languageTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.language)
+            var localTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.local)
+            this.baseNode = localTypeNode
             languageTypeNode.appendChild(localTypeNode)
             contentTypeNode.appendChild(languageTypeNode)
-            self.document.appendChild(contentTypeNode)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+            this.document.appendChild(contentTypeNode)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
             raise e
-    
 
-    def getBaseNode(self) -> Node:
-        from org.w3c.dom.Node import Node
-        return self.baseNode
-    
+proc newTransformHttpRequestDocument*(searchRequest: SearchRequest): TransformHttpRequestDocument =
+    result = TransformHttpRequestDocument()
+    initTransformHttpRequestDocument(result, searchRequest)
 
-    def getDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return self.document
-    
+method getBaseNode*(this: TransformHttpRequestDocument): Node {.discardable.} =
+        return this.baseNode
 
-    # throws Exception
-    def log(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        if self.baseNode is not None:
+method getDoc*(this: TransformHttpRequestDocument): Document {.discardable.} =
+        return this.document
+
+method log*(this: TransformHttpRequestDocument): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        if (not jIsNil(this.baseNode)):
             stringBuffer.append("BaseNode: ")
-            stringBuffer.append(self.baseNode.getNodeName())
+            stringBuffer.append(this.baseNode.getNodeName())
+            discard
         else:
             stringBuffer.append("Log-Error: BaseNode is Null")
         stringBuffer.append("\nDocument: ")
-        stringBuffer.append(XmlDocumentHelper.toString(self.document))
-        return str(stringBuffer)
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.http.AcceptableResponseGenerator import AcceptableResponseGenerator
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+        stringBuffer.append(XmlDocumentHelper.toString(this.document))
+        return stringBuffer.toString()
 

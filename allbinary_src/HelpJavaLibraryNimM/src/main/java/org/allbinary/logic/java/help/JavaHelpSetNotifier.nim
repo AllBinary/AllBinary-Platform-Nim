@@ -1,59 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.help
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/net/URL as URLModule
+export URLModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    JavaHelpSetNotifier* = ref object of JObject
+
+proc newJavaHelpSetNotifier*(): JavaHelpSetNotifier
+proc initJavaHelpSetNotifier*(this: JavaHelpSetNotifier)
+proc get*(t: typedesc[JavaHelpSetNotifier]): BasicArrayList {.discardable.}
+proc isNotified*(t: typedesc[JavaHelpSetNotifier], helpSet: HelpSet): bool {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var JavaHelpSetNotifier_vectorValue: BasicArrayList
+var JavaHelpSetNotifier_vectorSet = false
+proc vector*(t: typedesc[JavaHelpSetNotifier]): BasicArrayList =
+    if not JavaHelpSetNotifier_vectorSet:
+        JavaHelpSetNotifier_vectorSet = true
+        JavaHelpSetNotifier_vectorValue = newBasicArrayListD()
+    JavaHelpSetNotifier_vectorValue
+proc `vector=`*(t: typedesc[JavaHelpSetNotifier], value: BasicArrayList) =
+    JavaHelpSetNotifier_vectorSet = true
+    JavaHelpSetNotifier_vectorValue = value
 
 
-class JavaHelpSetNotifier:
-    vector: BasicArrayList = None
-    
+proc initJavaHelpSetNotifier*(this: JavaHelpSetNotifier) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newJavaHelpSetNotifier*(): JavaHelpSetNotifier =
+    result = JavaHelpSetNotifier()
+    initJavaHelpSetNotifier(result)
 
-    @staticmethod
-    def get() -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc get*(t: typedesc[JavaHelpSetNotifier]): BasicArrayList {.discardable.} =
         return JavaHelpSetNotifier.vector
-    
 
-    @staticmethod
-    def isNotified(helpSet: HelpSet) -> bool:
-        isNotified: bool = False
-        url: URL = helpSet.getHelpSetURL()
-        size: int = JavaHelpSetNotifier.vector.size()
-        urlArray: list[object] = JavaHelpSetNotifier.vector.toArray()
-        for i in range(0, size):
-            nextURL: URL = urlArray[i]
-            if ((str(url) > str(nextURL)) - (str(url) < str(nextURL))) == 0:
-                isNotified = True
+proc isNotified*(t: typedesc[JavaHelpSetNotifier], helpSet: HelpSet): bool {.discardable.} =
+        var isNotified: bool = false
+        var url: URL = helpSet.getHelpSetURL()
+        var size: int32 = JavaHelpSetNotifier.vector.size()
+        var urlArray: JArray[JObject] = JavaHelpSetNotifier.vector.toArray()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var nextURL: URL = URL(JObject(urlArray[i]))
+                if jCompareTo(url.toString(), nextURL.toString()) == 0:
+                    isNotified = true
         JavaHelpSetNotifier.vector.add(url)
         return isNotified
-# from java.net.URL import URL
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.help.HelpSet import HelpSet
 
+when defined(jStaticCheck):
+    proc jStaticCheckJavaHelpSetNotifier() {.used.} =
+        discard JavaHelpSetNotifier.get()
+        discard JavaHelpSetNotifier.isNotified(default(HelpSet))
+        discard JavaHelpSetNotifier.vector
 
-def _JavaHelpSetNotifier_vector() -> object:
-    from org.allbinary.util.BasicArrayList import BasicArrayList
-    from org.allbinary.util.BasicArrayListD import BasicArrayListD
-    return BasicArrayListD()
-
-lazy_static(JavaHelpSetNotifier, "vector", _JavaHelpSetNotifier_vector)
 

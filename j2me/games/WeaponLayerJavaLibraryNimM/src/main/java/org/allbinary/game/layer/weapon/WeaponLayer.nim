@@ -97,6 +97,7 @@ method setWeaponPropertiesP*(this: WeaponLayer, weaponProperties: WeaponProperti
 method getWeaponPropertiesP*(this: WeaponLayer): WeaponProperties {.base, discardable.}
 method implmentsTickableInterface*(this: WeaponLayer): bool {.discardable.}
 method set*(this: WeaponLayer, gl: GL)
+
 import org/allbinary/animation/IndexedAnimation as IndexedAnimationModule
 export IndexedAnimationModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
@@ -167,6 +168,7 @@ method setGroupInterfaces*(this: WeaponLayer) {.base.} =
         let basicGroupFactory: BasicGroupFactory = BasicGroupFactory.getInstance()
         if this.sourceLayerInterface.getGroupInterface()[0] == basicGroupFactory.ENEMY:
             this.setGroupInterface(basicGroupFactory.ENEMY_ARRAY)
+            discard
         else:
             this.setGroupInterface(this.sourceLayerInterface.getGroupInterface())
 
@@ -177,6 +179,7 @@ method processTick*(this: WeaponLayer, allBinaryLayerManager: AllBinaryLayerMana
                 var currentFrame: int32 = indexedAnimationInterface.getFrame()
                 if currentFrame < indexedAnimationInterface.getAnimationSize() -% 1:
                     indexedAnimationInterface.nextFrame()
+                    discard
                 else:
                     this.setDestroyed(true)
             else:
@@ -185,6 +188,7 @@ method processTick*(this: WeaponLayer, allBinaryLayerManager: AllBinaryLayerMana
                     this.setAnimationInterface(this.destroyedAnimationInterface)
                     this.getMovement().stop()
                     this.setReadyForExplosion(true)
+                    discard
                 else:
                     this.setDestroyed(true)
         this.movement.process(this)
@@ -194,7 +198,7 @@ method isDestroyed*(this: WeaponLayer): bool {.discardable.} =
         return this.destroyed
 
 method damage*(this: WeaponLayer, damage: int32, damageType: int32) =
-        this.totalDamage = this.totalDamage +% damage *% damage
+        this.totalDamage = this.totalDamage +% (damage *% damage)
 
 method givePoints*(this: WeaponLayer, total: int32) {.base.} =
         this.scoreableInterface.addPoints(GameConfigurationUtil.getInstance().getCompetitionValue() *% total)
@@ -276,6 +280,11 @@ method implmentsTickableInterface*(this: WeaponLayer): bool {.discardable.} =
 
 method set*(this: WeaponLayer, gl: GL) =
         this.initAnimationInterface.set(gl)
+
+when defined(jStaticCheck):
+    proc jStaticCheckWeaponLayer() {.used.} =
+        discard WeaponLayer.getStaticType()
+
 
 when declared(newWeaponLayerHook8):
     newWeaponLayerHook8 = proc (name: string, remoteInfo: RemoteInfo, multiPlayerType: int32, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase): MultiPlayerGameLayer = newWeaponLayer(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)

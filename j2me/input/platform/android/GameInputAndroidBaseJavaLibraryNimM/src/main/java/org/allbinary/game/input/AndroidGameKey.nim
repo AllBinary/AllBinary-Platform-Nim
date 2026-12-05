@@ -1,37 +1,49 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/Input as InputModule
+export InputModule
 
-from org.allbinary.game.input.Input import Input
+type
+    AndroidGameKey* = ref object of Input
+
+proc newAndroidGameKey*(keyCode: int32, name: string): AndroidGameKey
+proc initAndroidGameKey*(this: AndroidGameKey, keyCode: int32, name: string)
+method toString*(this: AndroidGameKey): string {.discardable.}
+proc getString*(t: typedesc[AndroidGameKey], keyCode: int32): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/game/input/InputFactory as InputFactoryModule
+export InputFactoryModule
 
 
-class AndroidGameKey(Input):
-    
+proc initAndroidGameKey*(this: AndroidGameKey, keyCode: int32, name: string) =
+        initInput(this, keyCode, name)
+        let inputFactory: InputFactory = InputFactory.getInstance()
+        inputFactory.inputIntegerArray[this.getId()] = this
 
-    def __init__(self, keyCode: int, name: str) -> None:
-        from org.allbinary.game.input.InputFactory import InputFactory
-        super().__init__(keyCode, name)
-        inputFactory: InputFactory = InputFactory.getInstance()
-        inputFactory.inputIntegerArray[self.getId()] = self
-    
+proc newAndroidGameKey*(keyCode: int32, name: string): AndroidGameKey =
+    result = AndroidGameKey()
+    initAndroidGameKey(result, keyCode, name)
 
-    def toString(self) -> str:
-        return "AndroidGameKey: " + str(super())
+method toString*(this: AndroidGameKey): string {.discardable.} =
+        return jstr("AndroidGameKey: ") & jstr(procCall Input(this).toString())
 
-    def __str__(self) -> str:
-        return self.toString()
-    
-
-    @staticmethod
-    def getString(keyCode: int) -> str:
-        from org.allbinary.game.input.InputFactory import InputFactory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        input: Input = InputFactory.getInstance().getInstanceById(keyCode)
-        if input is not None:
+proc getString*(t: typedesc[AndroidGameKey], keyCode: int32): string {.discardable.} =
+        var input: Input = InputFactory.getInstance().getInstanceById(keyCode)
+        if (not jIsNil(input)):
             return input.getName()
         else:
             return StringUtil.getInstance().EMPTY_STRING
-# from org.allbinary.logic.string.StringUtil import StringUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidGameKey() {.used.} =
+        discard AndroidGameKey.getString(default(int32))
+
+
+when declared(newAndroidGameKeyHook2):
+    newAndroidGameKeyHook2 = proc (keyCode: int32, name: string): Input = newAndroidGameKey(keyCode, name)
 

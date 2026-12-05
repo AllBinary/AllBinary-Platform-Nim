@@ -28,6 +28,7 @@ type
 
 proc newHighScoreCommands*(): HighScoreCommands
 proc getInstance*(t: typedesc[HighScoreCommands]): HighScoreCommands {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[HighScoreCommands]): HighScoreCommands =
         HighScoreCommands_instanceSet = true
         HighScoreCommands_instanceValue = newHighScoreCommands()
     HighScoreCommands_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHighScoreCommands(this: HighScoreCommands) =
@@ -55,4 +57,10 @@ proc newHighScoreCommands*(): HighScoreCommands =
 
 proc getInstance*(t: typedesc[HighScoreCommands]): HighScoreCommands {.discardable.} =
         return HighScoreCommands.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckHighScoreCommands() {.used.} =
+        discard HighScoreCommands.getInstance()
+        discard HighScoreCommands.instance
+
 

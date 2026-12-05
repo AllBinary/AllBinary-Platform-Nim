@@ -1,135 +1,168 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.select
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/visual/dhtml/html/HtmlTag as HtmlTagModule
+export HtmlTagModule
 
-from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
+type
+    HtmlSelect* = ref object of HtmlTag
+        END*: string
+        STARTSELECT*: string
+        ENDSELECT*: string
+        SIZE*: string
+        NAME*: string
+        STARTOPTION*: string
+        SELETED*: string
+        ENDOPTION*: string
+        before*: string
+        name*: string
+        after*: string
+        size*: string
+        selected*: string
+        options*: BasicArrayList
+        multiple*: string
+        isMultipleSelect*: bool
+
+proc newHtmlSelect*(before: string, size: string, name: string, after: string): HtmlSelect
+proc initHtmlSelect*(this: HtmlSelect, before: string, size: string, name: string, after: string)
+method addOption*(this: HtmlSelect, key: string) {.base.}
+method addOptions*(this: HtmlSelect, fileName: string) {.base.}
+method setSelected*(this: HtmlSelect, selected: string) {.base.}
+method isMultiple*(this: HtmlSelect): bool {.base, discardable.}
+method setMultiple*(this: HtmlSelect, value: bool) {.base.}
+method getOptions*(this: HtmlSelect): string {.base, discardable.}
+method toString*(this: HtmlSelect): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/io/LineReader as LineReaderModule
+export LineReaderModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class HtmlSelect(HtmlTag):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.END: str = ">"
-        self.STARTSELECT: str = "<SELECT "
-        self.ENDSELECT: str = "</SELECT>"
-        self.SIZE: str = "SIZE=\""
-        self.NAME: str = "NAME=\""
-        self.STARTOPTION: str = "<OPTION"
-        self.SELETED: str = "SELECTED"
-        self.ENDOPTION: str = "</OPTION>"
-        self.before: str = None
-        self.name: str = None
-        self.after: str = None
-        self.size: str = None
-        self.selected: str = None
-        self.options: BasicArrayList = None
-        self.multiple: str = "multiple"
-        self.isMultipleSelect: bool = False
+# Java field initializers run after the base initializer
+proc initFieldsHtmlSelect(this: HtmlSelect) =
+    this.END = ">"
+    this.STARTSELECT = "<SELECT "
+    this.ENDSELECT = "</SELECT>"
+    this.SIZE = "SIZE=\""
+    this.NAME = "NAME=\""
+    this.STARTOPTION = "<OPTION"
+    this.SELETED = "SELECTED"
+    this.ENDOPTION = "</OPTION>"
     
-
-    def __init__(self, before: str, size: str, name: str, after: str) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        super().__init__()
-        self._init_fields()
-        self.before = before
-        self.size = size
-        self.name = name
-        self.after = after
-        self.options = BasicArrayListD()
     
-
-    def addOption(self, key: str) -> None:
-        self.options.add(key)
     
+    
+    this.selected = ""
+    
+    this.multiple = "multiple"
+    this.isMultipleSelect = false
+    discard
 
-    def addOptions(self, fileName: str) -> None:
-        from org.allbinary.logic.io.LineReader import LineReader
+proc initHtmlSelect*(this: HtmlSelect, before: string, size: string, name: string, after: string) =
+        initHtmlTag(this)
+        this.initFieldsHtmlSelect()
+        this.before = before
+        this.size = size
+        this.name = name
+        this.after = after
+        this.options = newBasicArrayListD()
+
+proc newHtmlSelect*(before: string, size: string, name: string, after: string): HtmlSelect =
+    result = HtmlSelect()
+    initHtmlSelect(result, before, size, name, after)
+
+method addOption*(this: HtmlSelect, key: string) {.base.} =
+        this.options.add(key)
+
+method addOptions*(this: HtmlSelect, fileName: string) {.base.} =
         try:
-            lineReader: LineReader = LineReader(fileName)
+            var lineReader: LineReader = newLineReader(fileName)
             while lineReader.hasNext():
-                option: str = lineReader.next()
-                self.addOption(option)
-        except Exception as e:
-            self.addOption("Error")
-    
+                var option: string = lineReader.next()
+                this.addOption(option)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.addOption("Error")
 
-    def setSelected(self, selected: str) -> None:
-        self.selected = selected
-    
+method setSelected*(this: HtmlSelect, selected: string) {.base.} =
+        this.selected = selected
 
-    def isMultiple(self) -> bool:
-        return self.isMultipleSelect
-    
+method isMultiple*(this: HtmlSelect): bool {.base, discardable.} =
+        return this.isMultipleSelect
 
-    def setMultiple(self, value: bool) -> None:
-        self.isMultipleSelect = value
-    
+method setMultiple*(this: HtmlSelect, value: bool) {.base.} =
+        this.isMultipleSelect = value
 
-    def getOptions(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        result: str = stringUtil.EMPTY_STRING
-        optionsArray: list[object] = self.options.toArray()
-        optionsSize: int = len(optionsArray)
-        for i in range(0, optionsSize):
-            value: str = optionsArray[i]
-            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
-                result += self.STARTOPTION
-                result += self.END
-                result += value
-                result += self.ENDOPTION
-        return result
-    
+method getOptions*(this: HtmlSelect): string {.base, discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var jresult: string = stringUtil.EMPTY_STRING
+        var optionsArray: JArray[JObject] = this.options.toArray()
+        var optionsSize: int32 = optionsArray.length
+        block:
+            var i: int32 = 0
+            while i < optionsSize:
+                defer: i = i +% 1
+                var value: string = jstr(optionsArray[i])
+                if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
+                    jresult = jresult & jstr(this.STARTOPTION)
+                    jresult = jresult & jstr(this.END)
+                    jresult = jresult & jstr(value)
+                    jresult = jresult & jstr(this.ENDOPTION)
+        return jresult
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        result: str = stringUtil.EMPTY_STRING
-        attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
-        attributeSize: int = len(attributeKeys)
-        result = self.before
-        result += self.STARTSELECT
-        result += self.NAME
-        result += self.name
-        result += "\" "
-        result += self.SIZE
-        result += self.size
-        result += "\" "
-        for i in range(0, attributeSize):
-            key: str = attributeKeys[i]
-            value: str = self.otherAttributes.get(key)
-            if value is not None and value.compareTo(stringUtil.EMPTY_STRING) != 0:
-                result += key
-                result += "=\""
-                result += value
-                result += "\" "
-        if self.isMultiple():
-            result += " " + self.multiple + " "
-        result += self.END
-        result += self.getOptions()
-        result += self.ENDSELECT
-        result += self.after
-        return result
+method toString*(this: HtmlSelect): string {.discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var jresult: string = stringUtil.EMPTY_STRING
+        var attributeKeys: JArray[JObject] = this.otherAttributes.keySet().toArray()
+        var attributeSize: int32 = attributeKeys.length
+        jresult = this.before
+        jresult = jresult & jstr(this.STARTSELECT)
+        jresult = jresult & jstr(this.NAME)
+        jresult = jresult & jstr(this.name)
+        jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.SIZE)
+        jresult = jresult & jstr(this.size)
+        jresult = jresult & jstr("\" ")
+        block:
+            var i: int32 = 0
+            while i < attributeSize:
+                defer: i = i +% 1
+                var key: string = jstr(attributeKeys[i])
+                var value: string = jstr(this.otherAttributes.get(key))
+                if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
+                    jresult = jresult & jstr(key)
+                    jresult = jresult & jstr("=\"")
+                    jresult = jresult & jstr(value)
+                    jresult = jresult & jstr("\" ")
+        if this.isMultiple():
+            jresult = jresult & jstr(jstr(jstr(" ") & jstr(this.multiple)) & jstr(" "))
+        jresult = jresult & jstr(this.END)
+        jresult = jresult & jstr(this.getOptions())
+        jresult = jresult & jstr(this.ENDSELECT)
+        jresult = jresult & jstr(this.after)
+        return jresult
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.io.LineReader import LineReader
-# from org.allbinary.logic.string.StringUtil import StringUtil
-
+when declared(newHtmlSelectHook4):
+    newHtmlSelectHook4 = proc (before: string, size: string, name: string, after: string): HtmlTag = newHtmlSelect(before, size, name, after)
 

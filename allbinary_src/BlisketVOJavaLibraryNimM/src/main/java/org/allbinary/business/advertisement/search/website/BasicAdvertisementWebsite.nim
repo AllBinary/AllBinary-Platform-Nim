@@ -1,38 +1,48 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.search.website
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/advertisement/search/website/AdvertisementWebsiteInterface as AdvertisementWebsiteInterfaceModule
+export AdvertisementWebsiteInterfaceModule
 
-from org.allbinary.business.advertisement.search.website.AdvertisementWebsiteInterface import AdvertisementWebsiteInterface
+type
+    BasicAdvertisementWebsite* = ref object of AdvertisementWebsiteInterface
+        websiteId*: string
+
+proc newBasicAdvertisementWebsite*(websiteId: string): BasicAdvertisementWebsite
+proc initBasicAdvertisementWebsite*(this: BasicAdvertisementWebsite, websiteId: string)
+method toString*(this: BasicAdvertisementWebsite): string {.discardable.}
 
 
-class BasicAdvertisementWebsite(AdvertisementWebsiteInterface):
 
-    def _init_fields(self) -> None:
-        self.websiteId: str = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicAdvertisementWebsite(this: BasicAdvertisementWebsite) =
     
+    discard
 
-    def __init__(self, websiteId: str) -> None:
-        self._init_fields()
-        self.websiteId = websiteId
-    
+proc initBasicAdvertisementWebsite*(this: BasicAdvertisementWebsite, websiteId: string) =
+        this.initFieldsBasicAdvertisementWebsite()
+        this.websiteId = websiteId
 
-    def toString(self) -> str:
-        return self.websiteId
+proc newBasicAdvertisementWebsite*(websiteId: string): BasicAdvertisementWebsite =
+    result = BasicAdvertisementWebsite()
+    initBasicAdvertisementWebsite(result, websiteId)
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: BasicAdvertisementWebsite): string {.discardable.} =
+        return this.websiteId
 

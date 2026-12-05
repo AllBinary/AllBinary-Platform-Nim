@@ -29,6 +29,7 @@ type
 proc newPATH_GLOBALS*(): PATH_GLOBALS
 proc initPATH_GLOBALS*(this: PATH_GLOBALS)
 proc getInstance*(t: typedesc[PATH_GLOBALS]): PATH_GLOBALS {.discardable.}
+
 import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
 export AbPathDataModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[PATH_GLOBALS]): PATH_GLOBALS =
         PATH_GLOBALS_instanceSet = true
         PATH_GLOBALS_instanceValue = newPATH_GLOBALS()
     PATH_GLOBALS_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPATH_GLOBALS(this: PATH_GLOBALS) =
@@ -87,4 +89,10 @@ proc initPATH_GLOBALS*(this: PATH_GLOBALS) =
 proc newPATH_GLOBALS*(): PATH_GLOBALS =
     result = PATH_GLOBALS()
     initPATH_GLOBALS(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPATH_GLOBALS() {.used.} =
+        discard PATH_GLOBALS.getInstance()
+        discard PATH_GLOBALS.instance
+
 

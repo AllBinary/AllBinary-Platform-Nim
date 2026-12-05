@@ -29,8 +29,9 @@ proc newLayerManagerLoggingBase*(): LayerManagerLoggingBase
 method append*(this: LayerManagerLoggingBase, layerInterface: AllBinaryLayer) {.base.}
 method appendAt*(this: LayerManagerLoggingBase, layerInterface: AllBinaryLayer, index: int32) {.base.}
 method remove*(this: LayerManagerLoggingBase, layerInterface: AllBinaryLayer) {.base.}
-method removeResult*(this: LayerManagerLoggingBase, layerManager: LayerManager, layerInterface: AllBinaryLayer, `result`: bool) {.base.}
+method removeResult*(this: LayerManagerLoggingBase, layerManager: LayerManager, layerInterface: AllBinaryLayer, jresult: bool) {.base.}
 method clear*(this: LayerManagerLoggingBase) {.base.}
+
 
 
 proc initLayerManagerLoggingBase*(this: LayerManagerLoggingBase) =
@@ -49,7 +50,7 @@ method appendAt*(this: LayerManagerLoggingBase, layerInterface: AllBinaryLayer, 
 method remove*(this: LayerManagerLoggingBase, layerInterface: AllBinaryLayer) {.base.} =
         discard
 
-method removeResult*(this: LayerManagerLoggingBase, layerManager: LayerManager, layerInterface: AllBinaryLayer, `result`: bool) {.base.} =
+method removeResult*(this: LayerManagerLoggingBase, layerManager: LayerManager, layerInterface: AllBinaryLayer, jresult: bool) {.base.} =
         discard
 
 method clear*(this: LayerManagerLoggingBase) {.base.} =

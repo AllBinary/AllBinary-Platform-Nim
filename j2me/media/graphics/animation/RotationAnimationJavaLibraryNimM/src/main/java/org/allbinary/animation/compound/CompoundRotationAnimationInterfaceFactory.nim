@@ -33,6 +33,7 @@ proc newCompoundRotationAnimationInterfaceFactory*(basicAnimationInterfaceFactor
 proc initCompoundRotationAnimationInterfaceFactory*(this: CompoundRotationAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray: JArray[AnimationInterfaceFactoryInterface], animationBehaviorFactory: AnimationBehaviorFactory)
 method createArray*(this: CompoundRotationAnimationInterfaceFactory, size: int32): JArray[Animation] {.discardable.}
 method createAnimation*(this: CompoundRotationAnimationInterfaceFactory, animationInterfaceArray: JArray[Animation]): Animation {.discardable.}
+
 import org/allbinary/animation/RotationAnimation as RotationAnimationModule
 export RotationAnimationModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule

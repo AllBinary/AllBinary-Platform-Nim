@@ -45,6 +45,7 @@ proc newGameFeatureFactory*(): GameFeatureFactory
 proc initGameFeatureFactory*(this: GameFeatureFactory)
 proc getInstance*(t: typedesc[GameFeatureFactory]): GameFeatureFactory {.discardable.}
 
+
 var GameFeatureFactory_instanceValue: GameFeatureFactory
 var GameFeatureFactory_instanceSet = false
 proc instance*(t: typedesc[GameFeatureFactory]): GameFeatureFactory =
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[GameFeatureFactory]): GameFeatureFactory =
         GameFeatureFactory_instanceSet = true
         GameFeatureFactory_instanceValue = newGameFeatureFactory()
     GameFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameFeatureFactory(this: GameFeatureFactory) =
@@ -83,4 +85,10 @@ proc initGameFeatureFactory*(this: GameFeatureFactory) =
 proc newGameFeatureFactory*(): GameFeatureFactory =
     result = GameFeatureFactory()
     initGameFeatureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameFeatureFactory() {.used.} =
+        discard GameFeatureFactory.getInstance()
+        discard GameFeatureFactory.instance
+
 

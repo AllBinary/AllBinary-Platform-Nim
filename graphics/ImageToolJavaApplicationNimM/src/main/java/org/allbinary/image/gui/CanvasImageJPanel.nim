@@ -1,237 +1,225 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.gui
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Short as ShortModule
+export ShortModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/awt/image/RenderedImage as RenderedImageModule
+export RenderedImageModule
+import java/io/File as FileModule
+export FileModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageProcessedVisitor as ImageProcessedVisitorModule
+export ImageProcessedVisitorModule
+import org/allbinary/media/image/ImageProcessorInput as ImageProcessorInputModule
+export ImageProcessorInputModule
+import org/allbinary/media/image/ImageStrings as ImageStringsModule
+export ImageStringsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/image/gui/CanvasImageJPanel_Anon_process_1 as CanvasImageJPanel_Anon_process_1Module
+export CanvasImageJPanel_Anon_process_1Module
+import org/allbinary/image/gui/CanvasImageJPanel_Anon_initComponents_1 as CanvasImageJPanel_Anon_initComponents_1Module
+export CanvasImageJPanel_Anon_initComponents_1Module
+import org/allbinary/image/gui/CanvasImageJPanel_Anon_initComponents_2 as CanvasImageJPanel_Anon_initComponents_2Module
+export CanvasImageJPanel_Anon_initComponents_2Module
+import org/allbinary/image/gui/CanvasImageJPanel_Anon_initComponents_3 as CanvasImageJPanel_Anon_initComponents_3Module
+export CanvasImageJPanel_Anon_initComponents_3Module
+import org/allbinary/image/gui/CanvasImageJPanel_Anon_initComponents_4 as CanvasImageJPanel_Anon_initComponents_4Module
+export CanvasImageJPanel_Anon_initComponents_4Module
+import org/allbinary/image/gui/CanvasImageJPanel_Anon_initComponents_5 as CanvasImageJPanel_Anon_initComponents_5Module
+export CanvasImageJPanel_Anon_initComponents_5Module
 
-import threading
-from org.allbinary.media.image.ImageProcessedVisitor import ImageProcessedVisitor
-from org.allbinary.image.gui.JPanel import JPanel
+type
+    CanvasImageJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        commonSeps*: CommonSeps
+        imageStrings*: ImageStrings
+        imageProcessorInput*: ImageProcessorInput
+        jresult*: BufferedImage
+        generateJButton*: JButton
+        heightReductionTextField*: JTextField
+        heightReductionTextField1*: JTextField
+        jLabel4*: JLabel
+        jLabel5*: JLabel
+        jLabel6*: JLabel
+        jLabel7*: JLabel
+        jLabel8*: JLabel
+        jPanel1*: JPanel
+        jPanel2*: JPanel
+        widthReductionTextField*: JTextField
+        widthReductionTextField1*: JTextField
+        writeOverOriginalJCheckBox*: JCheckBox
+
+converter jAsImageProcessedVisitor*(value: CanvasImageJPanel): ImageProcessedVisitor = cast[ImageProcessedVisitor](value)
+converter jAsImageProcessorInputCompositeInterface*(value: CanvasImageJPanel): ImageProcessorInputCompositeInterface = cast[ImageProcessorInputCompositeInterface](value)
+proc newCanvasImageJPanel*(imageProcessorInput: ImageProcessorInput): CanvasImageJPanel
+proc initCanvasImageJPanel*(this: CanvasImageJPanel, imageProcessorInput: ImageProcessorInput)
+method process*(this: CanvasImageJPanel)
+method initComponents*(this: CanvasImageJPanel)
+method writeOverOriginalJCheckBoxActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent)
+method generateJButtonActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent)
+method widthReductionTextFieldActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent)
+method widthReductionTextField1ActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent)
+method getImageProcessorInput*(this: CanvasImageJPanel): ImageProcessorInput {.discardable.}
+method setImageProcessorInput*(this: CanvasImageJPanel, imageProcessorInput: ImageProcessorInput)
+method visit*(this: CanvasImageJPanel, generatedBufferedImage: BufferedImage, name: string, index: int32)
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/media/image/CanvasExpandUtil as CanvasExpandUtilModule
+export CanvasExpandUtilModule
+import org/allbinary/media/image/CanvasTrimUtil as CanvasTrimUtilModule
+export CanvasTrimUtilModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
 
 
-class CanvasImageJPanel(JPanel, ImageProcessedVisitor):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        from org.allbinary.media.image.ImageStrings import ImageStrings
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.imageStrings: ImageStrings = ImageStrings.getInstance()
-        self.imageProcessorInput: ImageProcessorInput = None
-        self.result: BufferedImage = None
-        self.generateJButton: JButton = None
-        self.heightReductionTextField: JTextField = None
-        self.heightReductionTextField1: JTextField = None
-        self.jLabel4: JLabel = None
-        self.jLabel5: JLabel = None
-        self.jLabel6: JLabel = None
-        self.jLabel7: JLabel = None
-        self.jLabel8: JLabel = None
-        self.jPanel1: JPanel = None
-        self.jPanel2: JPanel = None
-        self.widthReductionTextField: JTextField = None
-        self.widthReductionTextField1: JTextField = None
-        self.writeOverOriginalJCheckBox: JCheckBox = None
+# Java field initializers run after the base initializer
+proc initFieldsCanvasImageJPanel(this: CanvasImageJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.imageStrings = ImageStrings.getInstance()
     
-
-    def __init__(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        self.imageProcessorInput = imageProcessorInput
     
-
-    def process(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.image.CanvasExpandUtil import CanvasExpandUtil
-        from org.allbinary.media.image.CanvasTrimUtil import CanvasTrimUtil
-        (threading.Thread()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
-#                 from org.allbinary.media.image.CanvasExpandUtil import CanvasExpandUtil
-#                 from org.allbinary.media.image.CanvasTrimUtil import CanvasTrimUtil
-#                 logUtil: LogUtil = LogUtil.getInstance()
-#                 try:
-#                     canvasTrimUtil: CanvasTrimUtil = CanvasTrimUtil.getInstance()
-#                     canvasExpandUtil: CanvasExpandUtil = CanvasExpandUtil.getInstance()
-#                     leftReduction: int = str(self.widthReductionTextField1.getText())
-#                     topReduction: int = str(self.heightReductionTextField1.getText())
-#                     widthReduction: int = str(self.widthReductionTextField.getText())
-#                     heightReduction: int = str(self.heightReductionTextField.getText())
-#                     if leftReduction <= 0 or topReduction <= 0 or widthReduction <= 0 or heightReduction <= 0:
-#                         canvasTrimUtil.process(self.getImageProcessorInput(), -leftReduction, -topReduction, -widthReduction, -heightReduction, self)
-#                     else:
-#                         canvasExpandUtil.process(self.getImageProcessorInput(), leftReduction, topReduction, self)
-#                 except Exception as e:
-#                     logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-).start()
     
-
-    def initComponents(self) -> None:
-        from org.allbinary.image.gui.JCheckBox import JCheckBox
-        from org.allbinary.image.gui.JPanel import JPanel
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JPanel import JPanel
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        self.writeOverOriginalJCheckBox = JCheckBox()
-        self.jPanel1 = (JPanel()  # Java anonymous class body:
-#             
-# 
-#             def paint(self, graphics: Graphics) -> None:
-#                 if self.result is not None:
-#                     graphics.drawImage(self.result, 0, 0, self.result.getWidth(None), self.result.getHeight(None), None)
-)
-        self.generateJButton = JButton()
-        self.jLabel4 = JLabel()
-        self.jPanel2 = JPanel()
-        self.jLabel5 = JLabel()
-        self.widthReductionTextField = JTextField()
-        self.jLabel6 = JLabel()
-        self.heightReductionTextField = JTextField()
-        self.widthReductionTextField1 = JTextField()
-        self.jLabel7 = JLabel()
-        self.jLabel8 = JLabel()
-        self.heightReductionTextField1 = JTextField()
-        self.writeOverOriginalJCheckBox.setSelected(True)
-        self.writeOverOriginalJCheckBox.setText("Write Over Original")
-        self.writeOverOriginalJCheckBox.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.writeOverOriginalJCheckBoxActionPerformed(evt)
-))
-        jPanel1Layout: GroupLayout = GroupLayout(self.jPanel1)
-        self.jPanel1.setLayout(jPanel1Layout)
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 0, Short.MAX_VALUE))
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 196, Short.MAX_VALUE))
-        self.generateJButton.setText("Generate")
-        self.generateJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.generateJButtonActionPerformed(evt)
-))
-        self.jLabel4.setText("Results:")
-        self.jLabel5.setText("Right:")
-        self.widthReductionTextField.setText(CommonPhoneStrings.getInstance().ZERO)
-        self.widthReductionTextField.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.widthReductionTextFieldActionPerformed(evt)
-))
-        self.jLabel6.setText("Bottom")
-        self.heightReductionTextField.setText(CommonPhoneStrings.getInstance().ZERO)
-        self.widthReductionTextField1.setText(CommonPhoneStrings.getInstance().ZERO)
-        self.widthReductionTextField1.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.widthReductionTextField1ActionPerformed(evt)
-))
-        self.jLabel7.setText("Top")
-        self.jLabel8.setText("Left:")
-        self.heightReductionTextField1.setText(CommonPhoneStrings.getInstance().ZERO)
-        jPanel2Layout: GroupLayout = GroupLayout(self.jPanel2)
-        self.jPanel2.setLayout(jPanel2Layout)
-        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(jPanel2Layout.createSequentialGroup().addContainerGap().addComponent(self.jLabel8).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.widthReductionTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel5).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.widthReductionTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel7).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.heightReductionTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel6).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.heightReductionTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap(140, Short.MAX_VALUE)))
-        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup().addGap(0, 16, Short.MAX_VALUE).addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel6).addComponent(self.heightReductionTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel8).addComponent(self.widthReductionTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel7).addComponent(self.heightReductionTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel5).addComponent(self.widthReductionTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addGap(78, 78, 78)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.jLabel4).addGroup(layout.createSequentialGroup().addComponent(self.writeOverOriginalJCheckBox).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.generateJButton))).addGap(0, 0, Short.MAX_VALUE))).addContainerGap()))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.generateJButton).addComponent(self.writeOverOriginalJCheckBox)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel4).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
     
-
-    def writeOverOriginalJCheckBoxActionPerformed(self, evt: ActionEvent) -> None:
-        pass
     
-
-    def generateJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.process()
     
-
-    def widthReductionTextFieldActionPerformed(self, evt: ActionEvent) -> None:
-        pass
     
-
-    def widthReductionTextField1ActionPerformed(self, evt: ActionEvent) -> None:
-        pass
     
-
-    def getImageProcessorInput(self) -> ImageProcessorInput:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        return self.imageProcessorInput
     
-
-    def setImageProcessorInput(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        self.imageProcessorInput = imageProcessorInput
     
+    
+    
+    
+    
+    
+    discard
 
-    # throws IOException
-    def visit(self, generatedBufferedImage: BufferedImage, name: str, index: int) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.logUtil.putF(self.commonStrings.VISIT, self, self.commonStrings.VISIT)
-        self.result = generatedBufferedImage
-        self.getParent().repaint()
-        file: File = self.imageProcessorInput.getFiles()[index]
-        if not self.writeOverOriginalJCheckBox.isSelected():
-            filePath: str = file.getAbsolutePath()
-            extensionIndex: int = filePath.find(self.imageStrings.PNG_EXTENSION)
-            filePath = str(StringMaker().append(filePath[0:extensionIndex]).append(self.commonSeps.UNDERSCORE).append(name).append(self.imageStrings.PNG_EXTENSION))
-            file = File(filePath)
-        isWritten: bool = ImageIO.write(self.result, self.imageStrings.PNG, file)
-        self.logUtil.putF(str(StringMaker().append("File: ").append(StringUtil.getInstance().toString(file)).append(" Wrote: ").appendboolean(isWritten)), self, self.commonStrings.RUN)
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.awt.image.RenderedImage import RenderedImage
-# from java.io.File import File
-# from java.io.IOException import IOException
-# from javax.imageio.ImageIO import ImageIO
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.image.CanvasExpandUtil import CanvasExpandUtil
-# from org.allbinary.media.image.CanvasTrimUtil import CanvasTrimUtil
-# from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-# from org.allbinary.media.image.ImageStrings import ImageStrings
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
+proc initCanvasImageJPanel*(this: CanvasImageJPanel, imageProcessorInput: ImageProcessorInput) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsCanvasImageJPanel()
+        this.initComponents()
+        this.imageProcessorInput = imageProcessorInput
 
+proc newCanvasImageJPanel*(imageProcessorInput: ImageProcessorInput): CanvasImageJPanel =
+    result = CanvasImageJPanel()
+    initCanvasImageJPanel(result, imageProcessorInput)
+
+method process*(this: CanvasImageJPanel) =
+        newCanvasImageJPanel_Anon_process_1(this).start()
+
+method initComponents*(this: CanvasImageJPanel) =
+        this.writeOverOriginalJCheckBox = newJCheckBox()
+        this.jPanel1 = newCanvasImageJPanel_Anon_initComponents_1(this)
+        this.generateJButton = newJButton()
+        this.jLabel4 = newJLabel()
+        this.jPanel2 = newJPanel()
+        this.jLabel5 = newJLabel()
+        this.widthReductionTextField = newJTextField()
+        this.jLabel6 = newJLabel()
+        this.heightReductionTextField = newJTextField()
+        this.widthReductionTextField1 = newJTextField()
+        this.jLabel7 = newJLabel()
+        this.jLabel8 = newJLabel()
+        this.heightReductionTextField1 = newJTextField()
+        this.writeOverOriginalJCheckBox.setSelected(true)
+        this.writeOverOriginalJCheckBox.setText("Write Over Original")
+        this.writeOverOriginalJCheckBox.addActionListener(newCanvasImageJPanel_Anon_initComponents_2(this))
+        var jPanel1Layout: GroupLayout = newGroupLayout(this.jPanel1)
+        this.jPanel1.setLayout(jPanel1Layout)
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 0, Short.MAX_VALUE))
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 196, Short.MAX_VALUE))
+        this.generateJButton.setText("Generate")
+        this.generateJButton.addActionListener(newCanvasImageJPanel_Anon_initComponents_3(this))
+        this.jLabel4.setText("Results:")
+        this.jLabel5.setText("Right:")
+        this.widthReductionTextField.setText(CommonPhoneStrings.getInstance().ZERO)
+        this.widthReductionTextField.addActionListener(newCanvasImageJPanel_Anon_initComponents_4(this))
+        this.jLabel6.setText("Bottom")
+        this.heightReductionTextField.setText(CommonPhoneStrings.getInstance().ZERO)
+        this.widthReductionTextField1.setText(CommonPhoneStrings.getInstance().ZERO)
+        this.widthReductionTextField1.addActionListener(newCanvasImageJPanel_Anon_initComponents_5(this))
+        this.jLabel7.setText("Top")
+        this.jLabel8.setText("Left:")
+        this.heightReductionTextField1.setText(CommonPhoneStrings.getInstance().ZERO)
+        var jPanel2Layout: GroupLayout = newGroupLayout(this.jPanel2)
+        this.jPanel2.setLayout(jPanel2Layout)
+        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel2Layout.createSequentialGroup().addContainerGap().addComponent(this.jLabel8).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.widthReductionTextField1, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel7).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.heightReductionTextField1, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel6).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE).addContainerGap(140, Short.MAX_VALUE)))
+        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup().addGap(0, 16, Short.MAX_VALUE).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel6).addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel8).addComponent(this.widthReductionTextField1, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE).addComponent(this.jLabel7).addComponent(this.heightReductionTextField1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel5).addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)))))
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addGap(78, 78, 78)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.jLabel4).addGroup(layout.createSequentialGroup().addComponent(this.writeOverOriginalJCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.generateJButton))).addGap(0, 0, Short.MAX_VALUE))).addContainerGap()))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.generateJButton).addComponent(this.writeOverOriginalJCheckBox)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+
+method writeOverOriginalJCheckBoxActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent) =
+        discard
+
+method generateJButtonActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent) =
+        this.process()
+
+method widthReductionTextFieldActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent) =
+        discard
+
+method widthReductionTextField1ActionPerformed*(this: CanvasImageJPanel, evt: ActionEvent) =
+        discard
+
+method getImageProcessorInput*(this: CanvasImageJPanel): ImageProcessorInput {.discardable.} =
+        return this.imageProcessorInput
+
+method setImageProcessorInput*(this: CanvasImageJPanel, imageProcessorInput: ImageProcessorInput) =
+        this.imageProcessorInput = imageProcessorInput
+
+method visit*(this: CanvasImageJPanel, generatedBufferedImage: BufferedImage, name: string, index: int32) =
+        this.logUtil.putF(this.commonStrings.VISIT, this, this.commonStrings.VISIT)
+        this.jresult = generatedBufferedImage
+        this.getParent().repaint()
+        var file: JFile = this.imageProcessorInput.getFiles()[index]
+        if (not this.writeOverOriginalJCheckBox.isSelected()):
+            var filePath: string = file.getAbsolutePath()
+            let extensionIndex: int32 = jIndexOf(filePath, this.imageStrings.PNG_EXTENSION)
+            filePath = newStringMaker().append(jSubstring(filePath, 0, extensionIndex)).append(this.commonSeps.UNDERSCORE).append(name).append(this.imageStrings.PNG_EXTENSION).toString()
+            file = newJFile(filePath)
+        let isWritten: bool = ImageIO.write(RenderedImage(JObject(this.jresult)), this.imageStrings.PNG, file)
+        this.logUtil.putF(newStringMaker().append("File: ").append(StringUtil.getInstance().toString(file)).append(" Wrote: ").appendboolean(isWritten).toString(), this, this.commonStrings.RUN)
+
+when declared(newCanvasImageJPanelHook1):
+    newCanvasImageJPanelHook1 = proc (imageProcessorInput: ImageProcessorInput): JPanel = newCanvasImageJPanel(imageProcessorInput)
 

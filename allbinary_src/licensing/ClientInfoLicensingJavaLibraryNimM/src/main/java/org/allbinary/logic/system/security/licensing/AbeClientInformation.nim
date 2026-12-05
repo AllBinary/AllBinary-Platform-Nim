@@ -30,6 +30,7 @@ type
 proc newAbeClientInformation*(name: string, version: string, specialName: string, shortName: string): AbeClientInformation
 proc initAbeClientInformation*(this: AbeClientInformation, name: string, version: string, specialName: string, shortName: string)
 method init*(this: AbeClientInformation)
+
 import org/allbinary/business/init/LicenseInitInfo as LicenseInitInfoModule
 export LicenseInitInfoModule
 import org/allbinary/business/init/LicenseInitInfoUtil as LicenseInitInfoUtilModule

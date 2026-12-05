@@ -21,6 +21,9 @@ import allbinary_java
 type
     GameFeatureControlledInterface* = ref object of JObject
 
+proc newGameFeatureControlledInterface*(): GameFeatureControlledInterface = GameFeatureControlledInterface()
+
+
 
 method init*(this: GameFeatureControlledInterface, level: int32) {.base.} =
         raise newJException("AbstractMethodError", "init")

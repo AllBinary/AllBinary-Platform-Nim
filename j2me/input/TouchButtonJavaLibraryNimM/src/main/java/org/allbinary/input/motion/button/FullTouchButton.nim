@@ -37,6 +37,7 @@ proc newFullTouchButton*(touchButtonInput: TouchButtonInput, animationInterface:
 proc initFullTouchButton*(this: FullTouchButton, touchButtonInput: TouchButtonInput, animationInterface: Animation, hintAnimationInterface: Animation, rawRectangle: Rectangle, cellPosition: CellPosition, xBorder: int32, yBorder: int32)
 proc createButton*(t: typedesc[FullTouchButton], touchButtonInput: TouchButtonInput, touchButtonResource: TouchButtonResource, rawRectangle: Rectangle, cellPosition: CellPosition, xBorder: int32, yBorder: int32): FullTouchButton {.discardable.}
 method updateRectangle*(this: FullTouchButton)
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/graphics/GPoint as GPointModule
@@ -68,6 +69,11 @@ method updateRectangle*(this: FullTouchButton) =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "updateRectangle", e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFullTouchButton() {.used.} =
+        discard FullTouchButton.createButton(default(TouchButtonInput), default(TouchButtonResource), default(Rectangle), default(CellPosition), default(int32), default(int32))
+
 
 when declared(newFullTouchButtonHook7):
     newFullTouchButtonHook7 = proc (touchButtonInput: TouchButtonInput, animationInterface: Animation, hintAnimationInterface: Animation, rawRectangle: Rectangle, cellPosition: CellPosition, xBorder: int32, yBorder: int32): TouchButton = newFullTouchButton(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)

@@ -1,90 +1,105 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CloudStreamUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newCloudStreamUtil*(): CloudStreamUtil
+proc getInstance*(t: typedesc[CloudStreamUtil]): CloudStreamUtil {.discardable.}
+method getFile*(this: CloudStreamUtil, file: AbFile): InputStream {.base, discardable.}
+method getFileAnyWhere*(this: CloudStreamUtil, file: AbFile): InputStream {.base, discardable.}
+method getFileLocal*(this: CloudStreamUtil, file: AbFile): InputStream {.base, discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/io/AbFileInputStream as AbFileInputStreamModule
+export AbFileInputStreamModule
+import org/allbinary/logic/io/AbFileLocalInputStream as AbFileLocalInputStreamModule
+export AbFileLocalInputStreamModule
+
+var CloudStreamUtil_instanceValue: CloudStreamUtil
+var CloudStreamUtil_instanceSet = false
+proc instance*(t: typedesc[CloudStreamUtil]): CloudStreamUtil =
+    if not CloudStreamUtil_instanceSet:
+        CloudStreamUtil_instanceSet = true
+        CloudStreamUtil_instanceValue = newCloudStreamUtil()
+    CloudStreamUtil_instanceValue
 
 
-class CloudStreamUtil:
-    instance: CloudStreamUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsCloudStreamUtil(this: CloudStreamUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initCloudStreamUtil*(this: CloudStreamUtil) =
+    this.initFieldsCloudStreamUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newCloudStreamUtil*(): CloudStreamUtil =
+    result = CloudStreamUtil()
+    initCloudStreamUtil(result)
 
-    @staticmethod
-    def getInstance() -> CloudStreamUtil:
+proc getInstance*(t: typedesc[CloudStreamUtil]): CloudStreamUtil {.discardable.} =
         return CloudStreamUtil.instance
-    
 
-    # throws Exception
-    def getFile(self, file: AbFile) -> InputStream:
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        inputStream: InputStream = AbFileInputStream.createFromAbFile(file)
-        available: int = inputStream.available()
+method getFile*(this: CloudStreamUtil, file: AbFile): InputStream {.base, discardable.} =
+        var inputStream: InputStream = AbFileInputStream.createFromAbFile(file)
+        var available: int32 = inputStream.available()
         if available > 0:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Cloud File Bytes: " + str(available), self, "processRequest()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("Cloud File Bytes: ") & jstr(available), this, "processRequest()")
         return inputStream
-    
 
-    # throws Exception
-    def getFileAnyWhere(self, file: AbFile) -> InputStream:
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        inputStream: InputStream = AbFileLocalInputStream(file)
-        available: int = inputStream.available()
+method getFileAnyWhere*(this: CloudStreamUtil, file: AbFile): InputStream {.base, discardable.} =
+        var inputStream: InputStream = newAbFileLocalInputStream(file)
+        var available: int32 = inputStream.available()
         if available > 0:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Local File Bytes: " + str(available), self, "processRequest()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("Local File Bytes: ") & jstr(available), this, "processRequest()")
         else:
             inputStream = AbFileInputStream.createFromAbFile(file)
             available = inputStream.available()
             if available > 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                    self.logUtil.putF("Cloud File Bytes: " + str(available), self, "processRequest()")
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                    this.logUtil.putF(jstr("Cloud File Bytes: ") & jstr(available), this, "processRequest()")
         return inputStream
-    
 
-    # throws Exception
-    def getFileLocal(self, file: AbFile) -> InputStream:
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        inputStream: InputStream = AbFileLocalInputStream(file)
-        available: int = inputStream.available()
+method getFileLocal*(this: CloudStreamUtil, file: AbFile): InputStream {.base, discardable.} =
+        var inputStream: InputStream = newAbFileLocalInputStream(file)
+        var available: int32 = inputStream.available()
         if available > 0:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Local File Bytes: " + str(available), self, "processRequest()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("Local File Bytes: ") & jstr(available), this, "processRequest()")
         return inputStream
-# from java.io.InputStream import InputStream
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
 
+when defined(jStaticCheck):
+    proc jStaticCheckCloudStreamUtil() {.used.} =
+        discard CloudStreamUtil.getInstance()
+        discard CloudStreamUtil.instance
 
-def _CloudStreamUtil_instance() -> object:
-    return CloudStreamUtil()
-
-lazy_static(CloudStreamUtil, "instance", _CloudStreamUtil_instance)
 

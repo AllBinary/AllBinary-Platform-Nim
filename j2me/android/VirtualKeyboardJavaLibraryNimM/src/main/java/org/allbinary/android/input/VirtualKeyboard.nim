@@ -1,53 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/event/VirtualKeyboardEvent as VirtualKeyboardEventModule
+export VirtualKeyboardEventModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    VirtualKeyboard* = ref object of JObject
 
+proc newVirtualKeyboard*(): VirtualKeyboard
+method onEvent*(this: VirtualKeyboard, eventObject: AllBinaryEventObject) {.base.}
+method onVirtualKeyboardEvent*(this: VirtualKeyboard, virtualKeyboardEvent: VirtualKeyboardEvent) {.base.}
+method forceHide*(this: VirtualKeyboard) {.base.}
+method hide*(this: VirtualKeyboard) {.base.}
 
-class VirtualKeyboard:
-    NULL_VIRTUAL_KEYBOARD: VirtualKeyboard = None
-    
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/logic/util/event/EventStrings as EventStringsModule
+export EventStringsModule
 
-    def onEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-    
-
-    def onVirtualKeyboardEvent(self, virtualKeyboardEvent: VirtualKeyboardEvent) -> None:
-        from org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
-        pass
-    
-
-    def forceHide(self) -> None:
-        pass
-    
-
-    def hide(self) -> None:
-        pass
-# from org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
+var VirtualKeyboard_NULL_VIRTUAL_KEYBOARDValue: VirtualKeyboard
+var VirtualKeyboard_NULL_VIRTUAL_KEYBOARDSet = false
+proc NULL_VIRTUAL_KEYBOARD*(t: typedesc[VirtualKeyboard]): VirtualKeyboard =
+    if not VirtualKeyboard_NULL_VIRTUAL_KEYBOARDSet:
+        VirtualKeyboard_NULL_VIRTUAL_KEYBOARDSet = true
+        VirtualKeyboard_NULL_VIRTUAL_KEYBOARDValue = newVirtualKeyboard()
+    VirtualKeyboard_NULL_VIRTUAL_KEYBOARDValue
 
 
-def _VirtualKeyboard_NULL_VIRTUAL_KEYBOARD() -> object:
-    return VirtualKeyboard()
+proc initVirtualKeyboard*(this: VirtualKeyboard) =
+    discard
 
-lazy_static(VirtualKeyboard, "NULL_VIRTUAL_KEYBOARD", _VirtualKeyboard_NULL_VIRTUAL_KEYBOARD)
+proc newVirtualKeyboard*(): VirtualKeyboard =
+    result = VirtualKeyboard()
+    initVirtualKeyboard(result)
+
+method onEvent*(this: VirtualKeyboard, eventObject: AllBinaryEventObject) {.base.} =
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+
+method onVirtualKeyboardEvent*(this: VirtualKeyboard, virtualKeyboardEvent: VirtualKeyboardEvent) {.base.} =
+        discard
+
+method forceHide*(this: VirtualKeyboard) {.base.} =
+        discard
+
+method hide*(this: VirtualKeyboard) {.base.} =
+        discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckVirtualKeyboard() {.used.} =
+        discard VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
+
 

@@ -1,150 +1,174 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init.db
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DatabaseConnectionInfoInterface as DatabaseConnectionInfoInterfaceModule
+export DatabaseConnectionInfoInterfaceModule
 
-from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
+type
+    DbConnectionInfo* = ref object of DatabaseConnectionInfoInterface
+        jdbcDriver*: string
+        name*: string
+        userName*: string
+        password*: string
+        schema*: string
+        server*: string
+        port*: string
+        url*: string
+        host*: string
+        SCHEMA_SEP*: string
+        USER_NAME_KEY*: string
+        PASSWORD_KEY*: string
+
+proc newDbConnectionInfo*(): DbConnectionInfo
+proc initDbConnectionInfo*(this: DbConnectionInfo)
+method updateUrl*(this: DbConnectionInfo) {.base.}
+method getUrl*(this: DbConnectionInfo): string {.discardable.}
+method getJdbcDriver*(this: DbConnectionInfo): string {.discardable.}
+method getName*(this: DbConnectionInfo): string {.discardable.}
+method getUserName*(this: DbConnectionInfo): string {.discardable.}
+method getPassword*(this: DbConnectionInfo): string {.discardable.}
+method updateHost*(this: DbConnectionInfo) {.base.}
+method getHost*(this: DbConnectionInfo): string {.discardable.}
+method getSchema*(this: DbConnectionInfo): string {.discardable.}
+method getServer*(this: DbConnectionInfo): string {.discardable.}
+method getPort*(this: DbConnectionInfo): string {.discardable.}
+method setJdbcDriver*(this: DbConnectionInfo, value: string)
+method setName*(this: DbConnectionInfo, value: string)
+method setUserName*(this: DbConnectionInfo, value: string)
+method setPassword*(this: DbConnectionInfo, value: string)
+method setSchema*(this: DbConnectionInfo, value: string)
+method setServer*(this: DbConnectionInfo, value: string)
+method setPort*(this: DbConnectionInfo, value: string)
+method getUserNameKey*(this: DbConnectionInfo): string {.discardable.}
+method getPasswordKey*(this: DbConnectionInfo): string {.discardable.}
+
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
 
 
-class DbConnectionInfo(DatabaseConnectionInfoInterface):
+# Java field initializers run after the base initializer
+proc initFieldsDbConnectionInfo(this: DbConnectionInfo) =
+    this.jdbcDriver = ""
+    this.name = ""
+    this.userName = ""
+    this.password = ""
+    this.schema = ""
+    this.server = ""
+    this.port = ""
+    this.url = ""
+    this.host = ""
+    this.SCHEMA_SEP = "://"
+    this.USER_NAME_KEY = "?user="
+    this.PASSWORD_KEY = "&password="
+    discard
 
-    def _init_fields(self) -> None:
-        self.jdbcDriver: str = None
-        self.name: str = None
-        self.userName: str = None
-        self.password: str = None
-        self.schema: str = None
-        self.server: str = None
-        self.port: str = None
-        self.url: str = None
-        self.host: str = None
-        self.SCHEMA_SEP: str = "://"
-        self.USER_NAME_KEY: str = "?user="
-        self.PASSWORD_KEY: str = "&password="
-    
+proc initDbConnectionInfo*(this: DbConnectionInfo) =
+        this.initFieldsDbConnectionInfo()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newDbConnectionInfo*(): DbConnectionInfo =
+    result = DbConnectionInfo()
+    initDbConnectionInfo(result)
 
-    def updateUrl(self) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.updateHost()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.getHost())
-        stringBuffer.append(self.getName())
-        stringBuffer.append(self.getUserNameKey())
-        stringBuffer.append(self.getUserName())
-        stringBuffer.append(self.getPasswordKey())
-        stringBuffer.append(self.getPassword())
-        self.url = str(stringBuffer)
-    
+method updateUrl*(this: DbConnectionInfo) {.base.} =
+        this.updateHost()
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.getHost())
+        stringBuffer.append(this.getName())
+        stringBuffer.append(this.getUserNameKey())
+        stringBuffer.append(this.getUserName())
+        stringBuffer.append(this.getPasswordKey())
+        stringBuffer.append(this.getPassword())
+        this.url = stringBuffer.toString()
 
-    def getUrl(self) -> str:
-        return self.url
-    
+method getUrl*(this: DbConnectionInfo): string {.discardable.} =
+        return this.url
 
-    def getJdbcDriver(self) -> str:
-        return self.jdbcDriver
-    
+method getJdbcDriver*(this: DbConnectionInfo): string {.discardable.} =
+        return this.jdbcDriver
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: DbConnectionInfo): string {.discardable.} =
+        return this.name
 
-    def getUserName(self) -> str:
-        return self.userName
-    
+method getUserName*(this: DbConnectionInfo): string {.discardable.} =
+        return this.userName
 
-    def getPassword(self) -> str:
-        return self.password
-    
+method getPassword*(this: DbConnectionInfo): string {.discardable.} =
+        return this.password
 
-    def updateHost(self) -> None:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.getSchema())
-        stringBuffer.append(self.SCHEMA_SEP)
-        stringBuffer.append(self.getServer())
-        if self.getPort() is not None and self.getPort().length() > 1:
+method updateHost*(this: DbConnectionInfo) {.base.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.getSchema())
+        stringBuffer.append(this.SCHEMA_SEP)
+        stringBuffer.append(this.getServer())
+        if (not jIsNil(this.getPort())) and jLength(this.getPort()) > 1:
             stringBuffer.append(CommonSeps.getInstance().COLON)
-            stringBuffer.append(self.getPort())
+            stringBuffer.append(this.getPort())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        self.host = str(stringBuffer)
-    
+        this.host = stringBuffer.toString()
 
-    def getHost(self) -> str:
-        return self.host
-    
+method getHost*(this: DbConnectionInfo): string {.discardable.} =
+        return this.host
 
-    def getSchema(self) -> str:
-        return self.schema
-    
+method getSchema*(this: DbConnectionInfo): string {.discardable.} =
+        return this.schema
 
-    def getServer(self) -> str:
-        return self.server
-    
+method getServer*(this: DbConnectionInfo): string {.discardable.} =
+        return this.server
 
-    def getPort(self) -> str:
-        return self.port
-    
+method getPort*(this: DbConnectionInfo): string {.discardable.} =
+        return this.port
 
-    def setJdbcDriver(self, value: str) -> None:
-        self.jdbcDriver = value
-    
+method setJdbcDriver*(this: DbConnectionInfo, value: string) =
+        this.jdbcDriver = value
 
-    def setName(self, value: str) -> None:
-        self.name = value
-        self.updateUrl()
-    
+method setName*(this: DbConnectionInfo, value: string) =
+        this.name = value
+        this.updateUrl()
 
-    def setUserName(self, value: str) -> None:
-        self.userName = value
-        self.updateUrl()
-    
+method setUserName*(this: DbConnectionInfo, value: string) =
+        this.userName = value
+        this.updateUrl()
 
-    def setPassword(self, value: str) -> None:
-        self.password = value
-        self.updateUrl()
-    
+method setPassword*(this: DbConnectionInfo, value: string) =
+        this.password = value
+        this.updateUrl()
 
-    def setSchema(self, value: str) -> None:
-        self.schema = value
-        self.updateUrl()
-    
+method setSchema*(this: DbConnectionInfo, value: string) =
+        this.schema = value
+        this.updateUrl()
 
-    def setServer(self, value: str) -> None:
-        self.server = value
-        self.updateUrl()
-    
+method setServer*(this: DbConnectionInfo, value: string) =
+        this.server = value
+        this.updateUrl()
 
-    def setPort(self, value: str) -> None:
-        self.port = value
-        self.updateUrl()
-    
+method setPort*(this: DbConnectionInfo, value: string) =
+        this.port = value
+        this.updateUrl()
 
-    def getUserNameKey(self) -> str:
-        return self.USER_NAME_KEY
-    
+method getUserNameKey*(this: DbConnectionInfo): string {.discardable.} =
+        return this.USER_NAME_KEY
 
-    def getPasswordKey(self) -> str:
-        return self.PASSWORD_KEY
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-
+method getPasswordKey*(this: DbConnectionInfo): string {.discardable.} =
+        return this.PASSWORD_KEY
 

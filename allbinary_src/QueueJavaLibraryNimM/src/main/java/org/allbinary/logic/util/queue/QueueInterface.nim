@@ -1,39 +1,36 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.queue
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    QueueInterface* = ref object of JObject
+
+proc newQueueInterface*(): QueueInterface = QueueInterface()
 
 
 
-# Java interface
-class QueueInterface:
-    
+method offer*(this: QueueInterface, anyType: JObject): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "offer")
 
-    # throws Exception
-    def offer(self, anyType: object) -> bool:
-        raise NotImplementedError()
-    
+method remove*(this: QueueInterface, anyType: JObject) {.base.} =
+        raise newJException("AbstractMethodError", "remove")
 
-    # throws Exception
-    def remove(self, anyType: object) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def remove(self) -> object:
-        raise NotImplementedError()
-
+method remove*(this: QueueInterface): JObject {.base, discardable.} =
+        raise newJException("AbstractMethodError", "remove")
 

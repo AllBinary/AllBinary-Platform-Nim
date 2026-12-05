@@ -1,90 +1,122 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/geom/AffineTransform as AffineTransformModule
+export AffineTransformModule
+import java/awt/image/AffineTransformOp as AffineTransformOpModule
+export AffineTransformOpModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MirrorImageUtil* = ref object of JObject
+        logUtil*: LogUtil
+        imageUtil*: ImageUtil
+
+proc newMirrorImageUtil*(): MirrorImageUtil
+proc initMirrorImageUtil*(this: MirrorImageUtil)
+proc getInstance*(t: typedesc[MirrorImageUtil]): MirrorImageUtil {.discardable.}
+method getImage*(this: MirrorImageUtil, bufferedImage: BufferedImage, verticle: bool, horizontal: bool): BufferedImage {.base, discardable.}
+method getImages*(this: MirrorImageUtil, bufferedImage: BufferedImage, verticle: bool, horizontal: bool): JArray[BufferedImage] {.base, discardable.}
+
+import org/allbinary/media/image/Graphics2D as Graphics2DModule
+export Graphics2DModule
+
+var MirrorImageUtil_instanceValue: MirrorImageUtil
+var MirrorImageUtil_instanceSet = false
+proc instance*(t: typedesc[MirrorImageUtil]): MirrorImageUtil =
+    if not MirrorImageUtil_instanceSet:
+        MirrorImageUtil_instanceSet = true
+        MirrorImageUtil_instanceValue = newMirrorImageUtil()
+    MirrorImageUtil_instanceValue
 
 
-class MirrorImageUtil:
-    instance: MirrorImageUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsMirrorImageUtil(this: MirrorImageUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.imageUtil = ImageUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.imageUtil: ImageUtil = ImageUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> MirrorImageUtil:
+proc getInstance*(t: typedesc[MirrorImageUtil]): MirrorImageUtil {.discardable.} =
         return MirrorImageUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initMirrorImageUtil*(this: MirrorImageUtil) =
+        this.initFieldsMirrorImageUtil()
+        discard
 
-    def getImage(self, bufferedImage: BufferedImage, verticle: bool, horizontal: bool) -> BufferedImage:
-        self.logUtil.putF("Starting", self, "getImage")
-        newBufferedImage: BufferedImage = self.imageUtil.create(bufferedImage.getWidth(None), bufferedImage.getHeight(None))
-        g: Graphics2D = newBufferedImage.createGraphics()
+proc newMirrorImageUtil*(): MirrorImageUtil =
+    result = MirrorImageUtil()
+    initMirrorImageUtil(result)
+
+method getImage*(this: MirrorImageUtil, bufferedImage: BufferedImage, verticle: bool, horizontal: bool): BufferedImage {.base, discardable.} =
+        var bufferedImage = bufferedImage
+        this.logUtil.putF("Starting", this, "getImage")
+        var newBufferedImage: BufferedImage = this.imageUtil.create(bufferedImage.getWidth(nil), bufferedImage.getHeight(nil))
+        var g: Graphics2D = newBufferedImage.createGraphics()
         if verticle:
-            tx: AffineTransform = AffineTransform.getScaleInstance(1, -1)
-            tx.translate(0, -bufferedImage.getHeight(None))
-            op: AffineTransformOp = AffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR)
-            bufferedImage = op.filter(bufferedImage, None)
+            var tx: AffineTransform = AffineTransform.getScaleInstance(1, -1)
+            tx.translate(0, -bufferedImage.getHeight(nil))
+            var op: AffineTransformOp = newAffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR)
+            bufferedImage = op.filter(bufferedImage, nil)
         if horizontal:
-            tx: AffineTransform = AffineTransform.getScaleInstance(-1, 1)
-            tx.translate(-bufferedImage.getWidth(None), 0)
-            op: AffineTransformOp = AffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR)
-            bufferedImage = op.filter(bufferedImage, None)
-        g.drawImage(bufferedImage, 0, 0, bufferedImage.getWidth(None), bufferedImage.getHeight(None), None)
+            var tx: AffineTransform = AffineTransform.getScaleInstance(-1, 1)
+            tx.translate(-bufferedImage.getWidth(nil), 0)
+            var op: AffineTransformOp = newAffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR)
+            bufferedImage = op.filter(bufferedImage, nil)
+        g.drawImage(bufferedImage, 0, 0, bufferedImage.getWidth(nil), bufferedImage.getHeight(nil), nil)
         g.dispose()
         return newBufferedImage
-    
 
-    def getImages(self, bufferedImage: BufferedImage, verticle: bool, horizontal: bool) -> list[BufferedImage]:
-        width: int = bufferedImage.getWidth()
-        height: int = bufferedImage.getHeight()
-        cellHeight: int = height
-        cellWidth: int = height
-        numberOfFramesPerOrientation: int = int(width / cellWidth)
-        numberOfFrames: int = numberOfFramesPerOrientation
+method getImages*(this: MirrorImageUtil, bufferedImage: BufferedImage, verticle: bool, horizontal: bool): JArray[BufferedImage] {.base, discardable.} =
+        var width: int32 = bufferedImage.getWidth()
+        var height: int32 = bufferedImage.getHeight()
+        var cellHeight: int32 = height
+        var cellWidth: int32 = height
+        var numberOfFramesPerOrientation: int32 = width div cellWidth
+        var numberOfFrames: int32 = numberOfFramesPerOrientation
         if verticle:
-            numberOfFrames *= 2
+            numberOfFrames = numberOfFrames *% 2
         if horizontal:
-            numberOfFrames *= 2
-        self.logUtil.putF("numberOfFramesPerOrientation: " + str(numberOfFramesPerOrientation) + " numberOfFrames: " + str(numberOfFrames), self, "getImages")
-        bufferedImageArray: list[BufferedImage] = [None] * (numberOfFrames)
-        y: int = 0
-        for index in range(0, numberOfFramesPerOrientation):
-            x: int = index * cellWidth
-            bufferedImageArray[index] = bufferedImage.getSubimage(x, y, cellWidth, cellHeight)
-        for index in range(0, numberOfFramesPerOrientation):
-            bufferedImageArray[index + numberOfFramesPerOrientation] = self.getImage(bufferedImageArray[index], verticle, horizontal)
+            numberOfFrames = numberOfFrames *% 2
+        this.logUtil.putF(jstr(jstr(jstr("numberOfFramesPerOrientation: ") & jstr(numberOfFramesPerOrientation)) & jstr(" numberOfFrames: ")) & jstr(numberOfFrames), this, "getImages")
+        let bufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](numberOfFrames, default(BufferedImage))
+        var y: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < numberOfFramesPerOrientation:
+                defer: index = index +% 1
+                var x: int32 = index *% cellWidth
+                bufferedImageArray[index] = bufferedImage.getSubimage(x, y, cellWidth, cellHeight)
+        block:
+            var index: int32 = 0
+            while index < numberOfFramesPerOrientation:
+                defer: index = index +% 1
+                bufferedImageArray[index +% numberOfFramesPerOrientation] = this.getImage(bufferedImageArray[index], verticle, horizontal)
         return bufferedImageArray
-# from java.awt import *
-# from java.awt.geom.AffineTransform import AffineTransform
-# from java.awt.image.AffineTransformOp import AffineTransformOp
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-from org.allbinary.media.image.ImageUtil import ImageUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckMirrorImageUtil() {.used.} =
+        discard MirrorImageUtil.getInstance()
+        discard MirrorImageUtil.instance
 
-def _MirrorImageUtil_instance() -> object:
-    return MirrorImageUtil()
-
-lazy_static(MirrorImageUtil, "instance", _MirrorImageUtil_instance)
 

@@ -23,6 +23,9 @@ export PickupBehaviorModule
 type
     PickupCompositeInterface* = ref object of JObject
 
+proc newPickupCompositeInterface*(): PickupCompositeInterface = PickupCompositeInterface()
+
+
 
 method getPickupBehavior*(this: PickupCompositeInterface): PickupBehavior {.base, discardable.} =
         raise newJException("AbstractMethodError", "getPickupBehavior")

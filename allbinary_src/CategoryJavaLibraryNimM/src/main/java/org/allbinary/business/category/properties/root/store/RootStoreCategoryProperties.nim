@@ -1,251 +1,253 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.properties.root.store
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/category/hierarchy/CategoryHierarchyInterface as CategoryHierarchyInterfaceModule
+export CategoryHierarchyInterfaceModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
+import org/allbinary/business/category/properties/root/RootCategoryPropertiesInterface as RootCategoryPropertiesInterfaceModule
+export RootCategoryPropertiesInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-from org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface import RootCategoryPropertiesInterface
+type
+    RootStoreCategoryProperties* = ref object of RootCategoryPropertiesInterface
+        logUtil*: LogUtil
+        pathData*: AbPathData
+        fileAbPath*: AbPath
+        abPath*: AbPath
+        category*: string
+        isRealRoot*: bool
+        webAppAbPath*: AbPath
+        transformInfoInterface*: TransformInfoInterface
+
+converter jAsCategoryPropertiesInterface*(value: RootStoreCategoryProperties): CategoryPropertiesInterface = cast[CategoryPropertiesInterface](value)
+converter jAsTableMappingInterface*(value: RootStoreCategoryProperties): TableMappingInterface = cast[TableMappingInterface](value)
+converter jAsValidationInterface*(value: RootStoreCategoryProperties): ValidationInterface = cast[ValidationInterface](value)
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface): RootStoreCategoryProperties
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, categoryAbPath: AbPath): RootStoreCategoryProperties
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreCategoryProperties
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreCategoryProperties
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface)
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, categoryAbPath: AbPath)
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, node: Node)
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap)
+method initPath*(this: RootStoreCategoryProperties) {.base.}
+method isRealRoot*(this: RootStoreCategoryProperties): bool {.base, discardable.}
+method isRoot*(this: RootStoreCategoryProperties): bool {.base, discardable.}
+method getKey*(this: RootStoreCategoryProperties): JObject {.base, discardable.}
+method setPath*(this: RootStoreCategoryProperties, path: AbPath) {.base.}
+method setRootFilePath*(this: RootStoreCategoryProperties, value: AbPath)
+method getRootFilePath*(this: RootStoreCategoryProperties): AbPath {.discardable.}
+method getValue*(this: RootStoreCategoryProperties): string {.base, discardable.}
+method getWebAppPath*(this: RootStoreCategoryProperties): AbPath {.base, discardable.}
+method getPath*(this: RootStoreCategoryProperties, categoryHierarchyInterface: CategoryHierarchyInterface): AbPath {.base, discardable.}
+method getFileName*(this: RootStoreCategoryProperties): string {.base, discardable.}
+method setValue*(this: RootStoreCategoryProperties, value: string) {.base.}
+method isValid*(this: RootStoreCategoryProperties): bool {.base, discardable.}
+method toHashMap*(this: RootStoreCategoryProperties): HashMap {.base, discardable.}
+method toVector*(this: RootStoreCategoryProperties): BasicArrayList {.base, discardable.}
+method toValidationInfoDoc*(this: RootStoreCategoryProperties): Document {.base, discardable.}
+method toValidationInfoNode*(this: RootStoreCategoryProperties, document: Document): Node {.base, discardable.}
+method validationInfo*(this: RootStoreCategoryProperties): string {.base, discardable.}
+method log*(this: RootStoreCategoryProperties) {.base.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/allbinary/business/category/CategoryUtil as CategoryUtilModule
+export CategoryUtilModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class RootStoreCategoryProperties(RootCategoryPropertiesInterface, CategoryPropertiesInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.pathData: AbPathData = AbPathData.getInstance()
-        self.fileAbPath: AbPath = None
-        self.abPath: AbPath = None
-        self.category: str = None
-        self.isRealRoot: bool = None
-        self.webAppAbPath: AbPath = None
-        self.transformInfoInterface: TransformInfoInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsRootStoreCategoryProperties(this: RootStoreCategoryProperties) =
+    this.logUtil = LogUtil.getInstance()
+    this.pathData = AbPathData.getInstance()
     
-
-    def _constructor1(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        self.abPath = AbPath.createAbPath()
-        self.category = CategoryData.getInstance().ROOTCATEGORY
-        self.isRealRoot = True
-        self.initPath()
-        self.log()
     
-
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, categoryAbPath: AbPath) -> None:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        self.abPath = categoryAbPath
-        self.category = self.pathData.getNameFromPath(str(categoryAbPath))
-        if StringValidationUtil.getInstance().isEmpty(self.category):
-            self.isRealRoot = True
-            self.category = CategoryData.getInstance().ROOTCATEGORY
-        self.initPath()
-        self.log()
     
-
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, node: Node) -> None:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryUtil import CategoryUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        categoryPath: str = CategoryUtil.getNameFromNode(node)
-        self.abPath = AbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
-        self.category = self.pathData.getNameFromPath(categoryPath)
-        if StringValidationUtil.getInstance().isEmpty(self.category):
-            self.isRealRoot = True
-            self.category = CategoryData.getInstance().ROOTCATEGORY
-        self.initPath()
-        self.log()
     
-
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        categoryPath: str = str(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
-        self.abPath = AbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
-        self.category = self.pathData.getNameFromPath(categoryPath)
-        if StringValidationUtil.getInstance().isEmpty(self.category):
-            self.isRealRoot = True
-            self.category = CategoryData.getInstance().ROOTCATEGORY
-        self.initPath()
-        self.log()
     
-
-    # throws Exception
-    def initPath(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        transformInfoHttpStoreInterface: TransformInfoHttpInterface = self.transformInfoInterface
-        storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
-        postPath: str = storeFrontInterface.getCurrentHostNamePath() + storeFrontInterface.getCategoryPath()
-        httpServletRequest: HttpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest()
-        self.webAppAbPath = AbPath(str(httpServletRequest.getContextPath()) + postPath, StringUtil.getInstance().EMPTY_STRING)
-        self.setRootFilePath(AbPath(str(self.URLGLOBALS.getMainPath()) + postPath, StringUtil.getInstance().EMPTY_STRING))
     
+    discard
 
-    def isRealRoot(self) -> bool:
-        return self.isRealRoot
-    
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface) =
+        this.initFieldsRootStoreCategoryProperties()
+        this.transformInfoInterface = transformInfoInterface
+        this.abPath = AbPath.createAbPath()
+        this.category = CategoryData.getInstance().ROOTCATEGORY
+        this.isRealRoot = true
+        this.initPath()
+        this.log()
 
-    def isRoot(self) -> bool:
-        return True
-    
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface): RootStoreCategoryProperties =
+    result = RootStoreCategoryProperties()
+    initRootStoreCategoryProperties(result, transformInfoInterface)
 
-    def getKey(self) -> object:
-        return self.getValue()
-    
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, categoryAbPath: AbPath) =
+        this.initFieldsRootStoreCategoryProperties()
+        this.transformInfoInterface = transformInfoInterface
+        this.abPath = categoryAbPath
+        this.category = this.pathData.getNameFromPath(categoryAbPath.toString())
+        if StringValidationUtil.getInstance().isEmpty(this.category):
+            this.isRealRoot = true
+            this.category = CategoryData.getInstance().ROOTCATEGORY
+        this.initPath()
+        this.log()
 
-    def setPath(self, path: AbPath) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.abPath = path
-    
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, categoryAbPath: AbPath): RootStoreCategoryProperties =
+    result = RootStoreCategoryProperties()
+    initRootStoreCategoryProperties(result, transformInfoInterface, categoryAbPath)
 
-    def setRootFilePath(self, value: AbPath) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.fileAbPath = value
-    
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, node: Node) =
+        this.initFieldsRootStoreCategoryProperties()
+        this.transformInfoInterface = transformInfoInterface
+        let categoryPath: string = CategoryUtil.getNameFromNode(node)
+        this.abPath = newAbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
+        this.category = this.pathData.getNameFromPath(categoryPath)
+        if StringValidationUtil.getInstance().isEmpty(this.category):
+            this.isRealRoot = true
+            this.category = CategoryData.getInstance().ROOTCATEGORY
+        this.initPath()
+        this.log()
 
-    def getRootFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return self.fileAbPath
-    
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreCategoryProperties =
+    result = RootStoreCategoryProperties()
+    initRootStoreCategoryProperties(result, transformInfoInterface, node)
 
-    def getValue(self) -> str:
-        return self.category
-    
+proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) =
+        this.initFieldsRootStoreCategoryProperties()
+        this.transformInfoInterface = transformInfoInterface
+        let categoryPath: string = jNewString(jstr(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME)))
+        this.abPath = newAbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
+        this.category = this.pathData.getNameFromPath(categoryPath)
+        if StringValidationUtil.getInstance().isEmpty(this.category):
+            this.isRealRoot = true
+            this.category = CategoryData.getInstance().ROOTCATEGORY
+        this.initPath()
+        this.log()
 
-    # throws Exception
-    def getWebAppPath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return self.webAppAbPath
-    
+proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreCategoryProperties =
+    result = RootStoreCategoryProperties()
+    initRootStoreCategoryProperties(result, transformInfoInterface, categoryPropertiesHashMap)
 
-    def getPath(self, categoryHierarchyInterface: CategoryHierarchyInterface) -> AbPath:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return self.abPath
-    
+method initPath*(this: RootStoreCategoryProperties) {.base.} =
+        let transformInfoHttpStoreInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.transformInfoInterface))
+        let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
+        let postPath: string = jstr(storeFrontInterface.getCurrentHostNamePath()) & jstr(storeFrontInterface.getCategoryPath())
+        let httpServletRequest: HttpServletRequest = HttpServletRequest(JObject(transformInfoHttpStoreInterface.getPageContext().getRequest()))
+        this.webAppAbPath = newAbPath(jstr(httpServletRequest.getContextPath()) & jstr(postPath), StringUtil.getInstance().EMPTY_STRING)
+        this.setRootFilePath(newAbPath(jstr(URLGLOBALS.getMainPath()) & jstr(postPath), StringUtil.getInstance().EMPTY_STRING))
 
-    def getFileName(self) -> str:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        return self.getValue() + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
-    
+method isRealRoot*(this: RootStoreCategoryProperties): bool {.base, discardable.} =
+        return this.isRealRoot
 
-    def setValue(self, value: str) -> None:
-        self.category = value
-    
+method isRoot*(this: RootStoreCategoryProperties): bool {.base, discardable.} =
+        return true
 
-    def isValid(self) -> bool:
-        return True
-    
+method getKey*(this: RootStoreCategoryProperties): JObject {.base, discardable.} =
+        return JObject(JObject(this.getValue()))
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.StdUtil import StdUtil
-        categoryHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        categoryHashMap.put(CategoryData.getInstance().NAME, self.getValue())
+method setPath*(this: RootStoreCategoryProperties, path: AbPath) {.base.} =
+        this.abPath = path
+
+method setRootFilePath*(this: RootStoreCategoryProperties, value: AbPath) =
+        this.fileAbPath = value
+
+method getRootFilePath*(this: RootStoreCategoryProperties): AbPath {.discardable.} =
+        return this.fileAbPath
+
+method getValue*(this: RootStoreCategoryProperties): string {.base, discardable.} =
+        return this.category
+
+method getWebAppPath*(this: RootStoreCategoryProperties): AbPath {.base, discardable.} =
+        return this.webAppAbPath
+
+method getPath*(this: RootStoreCategoryProperties, categoryHierarchyInterface: CategoryHierarchyInterface): AbPath {.base, discardable.} =
+        return this.abPath
+
+method getFileName*(this: RootStoreCategoryProperties): string {.base, discardable.} =
+        return jstr(jstr(this.getValue()) & jstr(AbPathData.getInstance().EXTENSION_SEP)) & jstr(CategoryData.getInstance().UNCRYPTED_EXTENSION)
+
+method setValue*(this: RootStoreCategoryProperties, value: string) {.base.} =
+        this.category = value
+
+method isValid*(this: RootStoreCategoryProperties): bool {.base, discardable.} =
+        return true
+
+method toHashMap*(this: RootStoreCategoryProperties): HashMap {.base, discardable.} =
+        let categoryHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        categoryHashMap.put(CategoryData.getInstance().NAME, this.getValue())
         return categoryHashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        categoryVector: BasicArrayList = BasicArrayListD()
-        categoryVector.add(self.getValue())
+method toVector*(this: RootStoreCategoryProperties): BasicArrayList {.base, discardable.} =
+        var categoryVector: BasicArrayList = newBasicArrayListD()
+        categoryVector.add(this.getValue())
         return categoryVector
-    
 
-    # throws Exception
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: RootStoreCategoryProperties): Document {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: RootStoreCategoryProperties, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def validationInfo(self) -> str:
-        return None
-    
+method validationInfo*(this: RootStoreCategoryProperties): string {.base, discardable.} =
+        return ""
 
-    def log(self) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF(str(StringMaker().append("filePath = ").append(str(self.fileAbPath)).append("\npath = ").append(str(self.abPath)).append("\ncategory = ").append(self.category)), self, "log()")
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.allbinary.business.category.CategoryUtil import CategoryUtil
-# from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method log*(this: RootStoreCategoryProperties) {.base.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtil.putF(newStringMaker().append("filePath = ").append(this.fileAbPath.toString()).append("\npath = ").append(this.abPath.toString()).append("\ncategory = ").append(this.category).toString(), this, "log()")
 

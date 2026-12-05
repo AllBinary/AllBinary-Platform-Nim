@@ -1,156 +1,152 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request.session
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/business/user/role/BasicUserRole as BasicUserRoleModule
+export BasicUserRoleModule
+
+type
+    BasicWeblisketSession* = ref object of JObject
+        session*: HttpSession
+        pageContext*: PageContext
+
+proc newBasicWeblisketSession*(pageContext: PageContext): BasicWeblisketSession
+proc initBasicWeblisketSession*(this: BasicWeblisketSession, pageContext: PageContext)
+method setRole*(this: BasicWeblisketSession, aRole: BasicUserRole) {.base.}
+method getRole*(this: BasicWeblisketSession): BasicUserRole {.base, discardable.}
+method setPassword*(this: BasicWeblisketSession, password: string) {.base.}
+method setUserName*(this: BasicWeblisketSession, userName: string) {.base.}
+method setPaymentMethod*(this: BasicWeblisketSession, value: string) {.base.}
+method setAuthenticated*(this: BasicWeblisketSession) {.base.}
+method setAttempts*(this: BasicWeblisketSession, value: int32) {.base.}
+method setTimeout*(this: BasicWeblisketSession, value: string) {.base.}
+method setStoreName*(this: BasicWeblisketSession, value: string) {.base.}
+method getWebAppPath*(this: BasicWeblisketSession): string {.base, discardable.}
+method getUserName*(this: BasicWeblisketSession): string {.base, discardable.}
+method getPassword*(this: BasicWeblisketSession): string {.base, discardable.}
+method getPaymentMethod*(this: BasicWeblisketSession): string {.base, discardable.}
+method getAuthentication*(this: BasicWeblisketSession): string {.base, discardable.}
+method getAttempts*(this: BasicWeblisketSession): int32 {.base, discardable.}
+method getTimeout*(this: BasicWeblisketSession): string {.base, discardable.}
+method getStoreName*(this: BasicWeblisketSession): string {.base, discardable.}
+method setAuthenticated*(this: BasicWeblisketSession, value: bool) {.base.}
+method clear*(this: BasicWeblisketSession) {.base.}
+method getCreationTime*(this: BasicWeblisketSession): int64 {.base, discardable.}
+method getLastAccessedTime*(this: BasicWeblisketSession): int64 {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
+import org/allbinary/business/user/role/BasicUserRoleData as BasicUserRoleDataModule
+export BasicUserRoleDataModule
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionData as WeblisketSessionDataModule
+export WeblisketSessionDataModule
 
 
-
-class BasicWeblisketSession:
-
-    def _init_fields(self) -> None:
-        self.session: HttpSession = None
-        self.pageContext: PageContext = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicWeblisketSession(this: BasicWeblisketSession) =
     
-
-    def __init__(self, pageContext: PageContext) -> None:
-        self._init_fields()
-        self.pageContext = pageContext
-        request: HttpServletRequest = pageContext.getRequest()
-        self.session = request.getSession(True)
     
+    discard
 
-    def setRole(self, aRole: BasicUserRole) -> None:
-        from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
-        from org.allbinary.business.user.role.BasicUserRoleData import BasicUserRoleData
-        self.session.setAttribute(str(BasicUserRoleData.NAME), aRole)
-    
+proc initBasicWeblisketSession*(this: BasicWeblisketSession, pageContext: PageContext) =
+        this.initFieldsBasicWeblisketSession()
+        this.pageContext = pageContext
+        var request: HttpServletRequest = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.session = request.getSession(true)
 
-    def getRole(self) -> BasicUserRole:
-        from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
-        from org.allbinary.business.user.role.BasicUserRoleData import BasicUserRoleData
-        return self.session.getAttribute(str(BasicUserRoleData.NAME))
-    
+proc newBasicWeblisketSession*(pageContext: PageContext): BasicWeblisketSession =
+    result = BasicWeblisketSession()
+    initBasicWeblisketSession(result, pageContext)
 
-    def setPassword(self, password: str) -> None:
-        from org.allbinary.business.user.UserData import UserData
-        self.session.setAttribute(UserData.PASSWORD, password)
-    
+method setRole*(this: BasicWeblisketSession, aRole: BasicUserRole) {.base.} =
+        this.session.setAttribute(BasicUserRoleData.NAME.toString(), aRole)
 
-    def setUserName(self, userName: str) -> None:
-        from org.allbinary.business.user.UserData import UserData
-        self.session.setAttribute(UserData.USERNAME, userName)
-    
+method getRole*(this: BasicWeblisketSession): BasicUserRole {.base, discardable.} =
+        return BasicUserRole(JObject(this.session.getAttribute(BasicUserRoleData.NAME.toString())))
 
-    def setPaymentMethod(self, value: str) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        self.session.setAttribute(str(PaymentGatewayData.NAME), value)
-    
+method setPassword*(this: BasicWeblisketSession, password: string) {.base.} =
+        this.session.setAttribute(UserData.PASSWORD, password)
 
-    def setAuthenticated(self) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        self.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING)
-    
+method setUserName*(this: BasicWeblisketSession, userName: string) {.base.} =
+        this.session.setAttribute(UserData.USERNAME, userName)
 
-    def setAttempts(self, value: int) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        self.session.setAttribute(WeblisketSessionData.ATTEMPTS, value)
-    
+method setPaymentMethod*(this: BasicWeblisketSession, value: string) {.base.} =
+        this.session.setAttribute(PaymentGatewayData.NAME.toString(), value)
 
-    def setTimeout(self, value: str) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        self.session.setAttribute(WeblisketSessionData.TIMEOUT, value)
-    
+method setAuthenticated*(this: BasicWeblisketSession) {.base.} =
+        this.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING)
 
-    def setStoreName(self, value: str) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        self.session.setAttribute(StoreFrontData.getInstance().NAME, value)
-    
+method setAttempts*(this: BasicWeblisketSession, value: int32) {.base.} =
+        this.session.setAttribute(WeblisketSessionData.ATTEMPTS, value)
 
-    def getWebAppPath(self) -> str:
-        return self.session.getAttribute(org.allbinary.globals.GLOBALS2.WEBAPPPATH)
-    
+method setTimeout*(this: BasicWeblisketSession, value: string) {.base.} =
+        this.session.setAttribute(WeblisketSessionData.TIMEOUT, value)
 
-    def getUserName(self) -> str:
-        from org.allbinary.business.user.UserData import UserData
-        return self.session.getAttribute(UserData.USERNAME)
-    
+method setStoreName*(this: BasicWeblisketSession, value: string) {.base.} =
+        this.session.setAttribute(StoreFrontData.getInstance().NAME, value)
 
-    def getPassword(self) -> str:
-        from org.allbinary.business.user.UserData import UserData
-        return self.session.getAttribute(UserData.PASSWORD)
-    
+method getWebAppPath*(this: BasicWeblisketSession): string {.base, discardable.} =
+        return jstr(this.session.getAttribute(GLOBALS2.WEBAPPPATH))
 
-    def getPaymentMethod(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        return self.session.getAttribute(str(PaymentGatewayData.NAME))
-    
+method getUserName*(this: BasicWeblisketSession): string {.base, discardable.} =
+        return jstr(this.session.getAttribute(UserData.USERNAME))
 
-    def getAuthentication(self) -> str:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        return self.session.getAttribute(WeblisketSessionData.AUTHENTICATED)
-    
+method getPassword*(this: BasicWeblisketSession): string {.base, discardable.} =
+        return jstr(this.session.getAttribute(UserData.PASSWORD))
 
-    def getAttempts(self) -> int:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        return self.session.getAttribute(WeblisketSessionData.ATTEMPTS)
-    
+method getPaymentMethod*(this: BasicWeblisketSession): string {.base, discardable.} =
+        return jstr(this.session.getAttribute(PaymentGatewayData.NAME.toString()))
 
-    def getTimeout(self) -> str:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        return self.session.getAttribute(WeblisketSessionData.TIMEOUT)
-    
+method getAuthentication*(this: BasicWeblisketSession): string {.base, discardable.} =
+        return jstr(this.session.getAttribute(WeblisketSessionData.AUTHENTICATED))
 
-    def getStoreName(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        return self.session.getAttribute(StoreFrontData.getInstance().NAME)
-    
+method getAttempts*(this: BasicWeblisketSession): int32 {.base, discardable.} =
+        return jUnboxInteger(this.session.getAttribute(WeblisketSessionData.ATTEMPTS))
 
-    # Java overloaded method: Python keeps the last definition
-    def setAuthenticated(self, value: bool) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        self.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().FALSE_STRING)
-    
+method getTimeout*(this: BasicWeblisketSession): string {.base, discardable.} =
+        return jstr(this.session.getAttribute(WeblisketSessionData.TIMEOUT))
 
-    def clear(self) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.role.BasicUserRoleData import BasicUserRoleData
-        self.session.removeAttribute(WeblisketSessionData.AUTHENTICATED)
-        self.session.removeAttribute(WeblisketSessionData.TIMEOUT)
-        self.session.removeAttribute(str(BasicUserRoleData.NAME))
-        self.session.removeAttribute(UserData.USERNAME)
-    
+method getStoreName*(this: BasicWeblisketSession): string {.base, discardable.} =
+        return jstr(this.session.getAttribute(StoreFrontData.getInstance().NAME))
 
-    def getCreationTime(self) -> int:
-        return self.session.getCreationTime()
-    
+method setAuthenticated*(this: BasicWeblisketSession, value: bool) {.base.} =
+        this.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().FALSE_STRING)
 
-    def getLastAccessedTime(self) -> int:
-        lastAccessedTime: int = self.session.getLastAccessedTime()
+method clear*(this: BasicWeblisketSession) {.base.} =
+        this.session.removeAttribute(WeblisketSessionData.AUTHENTICATED)
+        this.session.removeAttribute(WeblisketSessionData.TIMEOUT)
+        this.session.removeAttribute(BasicUserRoleData.NAME.toString())
+        this.session.removeAttribute(UserData.USERNAME)
+
+method getCreationTime*(this: BasicWeblisketSession): int64 {.base, discardable.} =
+        return this.session.getCreationTime()
+
+method getLastAccessedTime*(this: BasicWeblisketSession): int64 {.base, discardable.} =
+        var lastAccessedTime: int64 = this.session.getLastAccessedTime()
         return lastAccessedTime
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.http.HttpSession import HttpSession
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-# from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
-# from org.allbinary.business.user.role.BasicUserRoleData import BasicUserRoleData
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-
 

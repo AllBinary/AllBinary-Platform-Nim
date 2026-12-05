@@ -29,6 +29,7 @@ proc newStupidTimer*(): StupidTimer
 method visitBool*(this: StupidTimer, visitorInterface: Visitor): bool {.base, discardable.}
 method visit*(this: StupidTimer, visitorInterface: Visitor, timeDelayHelper: TimeDelayHelper) {.base.}
 method stopWaiting*(this: StupidTimer) {.base.}
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -53,8 +54,8 @@ proc newStupidTimer*(): StupidTimer =
     initStupidTimer(result)
 
 method visitBool*(this: StupidTimer, visitorInterface: Visitor): bool {.base, discardable.} =
-        let `result`: bool = jUnboxBoolean(visitorInterface.visit(this.nullUtil.NULL_OBJECT))
-        let result2: bool = `result`.booleanValue()
+        let jresult: bool = jUnboxBoolean(visitorInterface.visit(this.nullUtil.NULL_OBJECT))
+        let result2: bool = jresult.booleanValue()
         return result2
 
 method visit*(this: StupidTimer, visitorInterface: Visitor, timeDelayHelper: TimeDelayHelper) {.base.} =
@@ -73,6 +74,7 @@ method visit*(this: StupidTimer, visitorInterface: Visitor, timeDelayHelper: Tim
                 break
         if tookTooLong:
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.VISIT, newJException("Exception", newStringMaker().append("Took Too Long: ").append(StringUtil.getInstance().toString(visitorInterface)).toString()))
+            discard
         else:
             PreLogUtil.put(timeDelayHelper.toString(), this, this.commonStrings.VISIT)
 

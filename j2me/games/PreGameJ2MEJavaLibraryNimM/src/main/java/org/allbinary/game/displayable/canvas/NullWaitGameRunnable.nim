@@ -26,6 +26,7 @@ type
 proc newNullWaitGameRunnable*(): NullWaitGameRunnable
 proc getInstance*(t: typedesc[NullWaitGameRunnable]): GameRunnable {.discardable.}
 
+
 var NullWaitGameRunnable_instanceValue: GameRunnable
 var NullWaitGameRunnable_instanceSet = false
 proc instance*(t: typedesc[NullWaitGameRunnable]): GameRunnable =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[NullWaitGameRunnable]): GameRunnable =
         NullWaitGameRunnable_instanceSet = true
         NullWaitGameRunnable_instanceValue = newNullWaitGameRunnable()
     NullWaitGameRunnable_instanceValue
+
 
 proc initNullWaitGameRunnable*(this: NullWaitGameRunnable) =
     initGameRunnable(this)
@@ -43,6 +45,12 @@ proc newNullWaitGameRunnable*(): NullWaitGameRunnable =
 
 proc getInstance*(t: typedesc[NullWaitGameRunnable]): GameRunnable {.discardable.} =
         return NullWaitGameRunnable.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullWaitGameRunnable() {.used.} =
+        discard NullWaitGameRunnable.getInstance()
+        discard NullWaitGameRunnable.instance
+
 
 when declared(newNullWaitGameRunnableHook0):
     newNullWaitGameRunnableHook0 = proc (): GameRunnable = newNullWaitGameRunnable()

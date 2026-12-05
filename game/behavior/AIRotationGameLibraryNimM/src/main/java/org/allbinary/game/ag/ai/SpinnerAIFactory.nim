@@ -33,6 +33,7 @@ type
 
 proc newSpinnerAIFactory*(): SpinnerAIFactory
 method getInstance*(this: SpinnerAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/ag/ai/SpinnerAI as SpinnerAIModule
@@ -47,6 +48,6 @@ proc newSpinnerAIFactory*(): SpinnerAIFactory =
     initSpinnerAIFactory(result)
 
 method getInstance*(this: SpinnerAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =
-        let direction: JArray[int32] = newJArrayFrom[int32]([Canvas.LEFT])
+        let direction: JArray[int32] = newJArrayFrom[int32]([int32(Canvas.LEFT)])
         return newSpinnerAI(direction, ownerLayerInterface, gameInput)
 

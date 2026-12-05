@@ -23,6 +23,9 @@ export EventListenerInterfaceModule
 type
     AnimationListener* = ref object of EventListenerInterface
 
+proc newAnimationListener*(): AnimationListener = AnimationListener()
+
+
 
 method onEnd*(this: AnimationListener) {.base.} =
         raise newJException("AbstractMethodError", "onEnd")

@@ -1,71 +1,87 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    CustomLoaderHelper* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newCustomLoaderHelper*(hashMap: HashMap, pageContext: PageContext): CustomLoaderHelper
+proc newCustomLoaderHelper*(): CustomLoaderHelper
+proc initCustomLoaderHelper*(this: CustomLoaderHelper, hashMap: HashMap, pageContext: PageContext)
+proc initCustomLoaderHelper*(this: CustomLoaderHelper)
+method getWebappPath*(this: CustomLoaderHelper): string {.base, discardable.}
+method setWebappPath*(this: CustomLoaderHelper, path: string) {.base.}
+
+import org/allbinary/globals/AppUrlGlobals as AppUrlGlobalsModule
+export AppUrlGlobalsModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsCustomLoaderHelper(this: CustomLoaderHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-class CustomLoaderHelper:
+proc initCustomLoaderHelper*(this: CustomLoaderHelper, hashMap: HashMap, pageContext: PageContext) =
+        this.initFieldsCustomLoaderHelper()
+        discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+proc newCustomLoaderHelper*(hashMap: HashMap, pageContext: PageContext): CustomLoaderHelper =
+    result = CustomLoaderHelper()
+    initCustomLoaderHelper(result, hashMap, pageContext)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
-    
+proc initCustomLoaderHelper*(this: CustomLoaderHelper) =
+        this.initFieldsCustomLoaderHelper()
+        discard
 
-    def _constructor2(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-    
+proc newCustomLoaderHelper*(): CustomLoaderHelper =
+    result = CustomLoaderHelper()
+    initCustomLoaderHelper(result)
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-    
-
-    # throws Exception
-    def getWebappPath(self) -> str:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+method getWebappPath*(this: CustomLoaderHelper): string {.base, discardable.} =
         try:
-            return org.allbinary.globals.URLGLOBALS.getWebappPath()
-        except Exception as e:
-            return None
-    
+            return URLGLOBALS.getWebappPath()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return ""
 
-    # throws Exception
-    def setWebappPath(self, path: str) -> None:
-        from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+method setWebappPath*(this: CustomLoaderHelper, path: string) {.base.} =
         try:
-            urlGlobals: AppUrlGlobals = AppUrlGlobals()
+            var urlGlobals: AppUrlGlobals = newAppUrlGlobals()
             urlGlobals.setWebappPath(path)
-            self.URLGLOBALS.init(urlGlobals)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setWebappPath()", e)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+            URLGLOBALS.init(urlGlobals)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "setWebappPath()", e)
 

@@ -18,6 +18,7 @@ proc getInstance*(t: typedesc[AnalogLocationInputFactory]): AnalogLocationInputF
 method addPlayer*(this: AnalogLocationInputFactory, playerInputId: int32) {.base.}
 method getInstanceForPlayer*(this: AnalogLocationInputFactory, playerInputId: int32): AnalogLocationInput {.base, discardable.}
 method getList*(this: AnalogLocationInputFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -28,6 +29,7 @@ proc instance*(t: typedesc[AnalogLocationInputFactory]): AnalogLocationInputFact
         AnalogLocationInputFactory_instanceSet = true
         AnalogLocationInputFactory_instanceValue = newAnalogLocationInputFactory()
     AnalogLocationInputFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAnalogLocationInputFactory(this: AnalogLocationInputFactory) =
@@ -58,4 +60,10 @@ method getInstanceForPlayer*(this: AnalogLocationInputFactory, playerInputId: in
 
 method getList*(this: AnalogLocationInputFactory): BasicArrayList {.base, discardable.} =
         return this.list
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnalogLocationInputFactory() {.used.} =
+        discard AnalogLocationInputFactory.getInstance()
+        discard AnalogLocationInputFactory.instance
+
 

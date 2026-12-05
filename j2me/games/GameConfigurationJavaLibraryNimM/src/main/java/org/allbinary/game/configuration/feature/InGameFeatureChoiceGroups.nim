@@ -32,6 +32,7 @@ proc getExclusiveInstance*(t: typedesc[InGameFeatureChoiceGroups]): InGameFeatur
 proc getMultipleInstance*(t: typedesc[InGameFeatureChoiceGroups]): InGameFeatureChoiceGroups {.discardable.}
 method get*(this: InGameFeatureChoiceGroups): ABHashtable {.base, discardable.}
 method add*(this: InGameFeatureChoiceGroups, name: string, list: BasicArrayList) {.base.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 
@@ -45,6 +46,7 @@ proc gameFeatureChoiceGroupsExclusive*(t: typedesc[InGameFeatureChoiceGroups]): 
 proc `gameFeatureChoiceGroupsExclusive=`*(t: typedesc[InGameFeatureChoiceGroups], value: InGameFeatureChoiceGroups) =
     InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet = true
     InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue = value
+
 var InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue: InGameFeatureChoiceGroups
 var InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet = false
 proc gameFeatureChoiceGroupsMultiple*(t: typedesc[InGameFeatureChoiceGroups]): InGameFeatureChoiceGroups =
@@ -55,6 +57,7 @@ proc gameFeatureChoiceGroupsMultiple*(t: typedesc[InGameFeatureChoiceGroups]): I
 proc `gameFeatureChoiceGroupsMultiple=`*(t: typedesc[InGameFeatureChoiceGroups], value: InGameFeatureChoiceGroups) =
     InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet = true
     InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInGameFeatureChoiceGroups(this: InGameFeatureChoiceGroups) =
@@ -80,4 +83,12 @@ method get*(this: InGameFeatureChoiceGroups): ABHashtable {.base, discardable.} 
 
 method add*(this: InGameFeatureChoiceGroups, name: string, list: BasicArrayList) {.base.} =
         this.hashtable.put(name, list)
+
+when defined(jStaticCheck):
+    proc jStaticCheckInGameFeatureChoiceGroups() {.used.} =
+        discard InGameFeatureChoiceGroups.getExclusiveInstance()
+        discard InGameFeatureChoiceGroups.getMultipleInstance()
+        discard InGameFeatureChoiceGroups.gameFeatureChoiceGroupsExclusive
+        discard InGameFeatureChoiceGroups.gameFeatureChoiceGroupsMultiple
+
 

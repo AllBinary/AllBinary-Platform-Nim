@@ -27,6 +27,7 @@ proc newAnimationEventHandler*(): AnimationEventHandler
 proc initAnimationEventHandler*(this: AnimationEventHandler)
 proc getInstance*(t: typedesc[AnimationEventHandler]): AnimationEventHandler {.discardable.}
 
+
 var AnimationEventHandler_eventHandlerValue: AnimationEventHandler
 var AnimationEventHandler_eventHandlerSet = false
 proc eventHandler*(t: typedesc[AnimationEventHandler]): AnimationEventHandler =
@@ -35,8 +36,10 @@ proc eventHandler*(t: typedesc[AnimationEventHandler]): AnimationEventHandler =
         AnimationEventHandler_eventHandlerValue = newAnimationEventHandler()
     AnimationEventHandler_eventHandlerValue
 
+
 proc initAnimationEventHandler*(this: AnimationEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newAnimationEventHandler*(): AnimationEventHandler =
@@ -45,6 +48,12 @@ proc newAnimationEventHandler*(): AnimationEventHandler =
 
 proc getInstance*(t: typedesc[AnimationEventHandler]): AnimationEventHandler {.discardable.} =
         return AnimationEventHandler.eventHandler
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnimationEventHandler() {.used.} =
+        discard AnimationEventHandler.getInstance()
+        discard AnimationEventHandler.eventHandler
+
 
 when declared(newAnimationEventHandlerHook0):
     newAnimationEventHandlerHook0 = proc (): BasicEventHandler = newAnimationEventHandler()

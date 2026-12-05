@@ -1,174 +1,197 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 leIIgal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 leIIgal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.bodies.title
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleNotRequiredValidation as TitleNotRequiredValidationModule
+export TitleNotRequiredValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    TitleBodyValidation* = ref object of Validation
+        logUtil*: LogUtil
+        body*: string
+        titleValidation*: TitleNotRequiredValidation
+
+converter jAsDomNodeInterface*(value: TitleBodyValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newTitleBodyValidation*(): TitleBodyValidation
+proc newTitleBodyValidation*(document: Document): TitleBodyValidation
+proc newTitleBodyValidation*(hashMap: HashMap): TitleBodyValidation
+proc initTitleBodyValidation*(this: TitleBodyValidation)
+proc initTitleBodyValidation*(this: TitleBodyValidation, document: Document)
+proc initTitleBodyValidation*(this: TitleBodyValidation, hashMap: HashMap)
+method getFormData*(this: TitleBodyValidation, hashMap: HashMap) {.base.}
+method isValid*(this: TitleBodyValidation): bool {.discardable.}
+method validationInfo*(this: TitleBodyValidation): string {.discardable.}
+method toValidationInfoDoc*(this: TitleBodyValidation): Document {.discardable.}
+method toValidationInfoNode*(this: TitleBodyValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: TitleBodyValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/DomData as DomDataModule
+export DomDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/communication/sql/AbSqlData as AbSqlDataModule
+export AbSqlDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/transform/template/customizer/bodies/BodyData as BodyDataModule
+export BodyDataModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData as TitleDataModule
+export TitleDataModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TitleBodyValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation import TitleNotRequiredValidation
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.body: str = None
-        self.titleValidation: TitleNotRequiredValidation = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTitleBodyValidation(this: TitleBodyValidation) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation import TitleNotRequiredValidation
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        stringUtil: StringUtil = StringUtil.getInstance()
-        self.body = stringUtil.EMPTY_STRING
-        self.titleValidation = TitleNotRequiredValidation()
     
+    discard
 
-    def _constructor1(self, document: Document) -> None:
-        from org.allbinary.data.tree.dom.DomData import DomData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation import TitleNotRequiredValidation
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, "Constructor(document)")
-        nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
-        for index in range(0, nodeList.getLength()):
-            aBodyNode: Node = nodeList.item(index)
-            aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode.getChildNodes())
-            self.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
-            titleNode: Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, aBodyNode.getChildNodes())
-            self.titleValidation = TitleNotRequiredValidation(titleNode)
-            if index > 1:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("To Many Body Nodes", self, self.commonStrings.CONSTRUCTOR)
-    
+proc initTitleBodyValidation*(this: TitleBodyValidation) =
+        initValidation(this)
+        this.initFieldsTitleBodyValidation()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        this.body = stringUtil.EMPTY_STRING
+        this.titleValidation = newTitleNotRequiredValidation()
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF(self.commonStrings.START, self, "Constructor(hashmap)")
-        self.getFormData(hashMap)
-    
+proc newTitleBodyValidation*(): TitleBodyValidation =
+    result = TitleBodyValidation()
+    initTitleBodyValidation(result)
 
-    # throws Exception
-    def getFormData(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation import TitleNotRequiredValidation
-        self.body = hashMap.get(BodyData.getInstance().NAME)
-        self.titleValidation = TitleNotRequiredValidation(hashMap)
-    
+proc initTitleBodyValidation*(this: TitleBodyValidation, document: Document) =
+        initValidation(this)
+        this.initFieldsTitleBodyValidation()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "Constructor(document)")
+        var nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var aBodyNode: Node = nodeList.item(index)
+                var aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode.getChildNodes())
+                this.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
+                var titleNode: Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, aBodyNode.getChildNodes())
+                this.titleValidation = newTitleNotRequiredValidation(titleNode)
+                if index > 1:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        this.logUtil.putF("To Many Body Nodes", this, this.commonStrings.CONSTRUCTOR)
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
+proc newTitleBodyValidation*(document: Document): TitleBodyValidation =
+    result = TitleBodyValidation()
+    initTitleBodyValidation(result, document)
+
+proc initTitleBodyValidation*(this: TitleBodyValidation, hashMap: HashMap) =
+        initValidation(this)
+        this.initFieldsTitleBodyValidation()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(this.commonStrings.START, this, "Constructor(hashmap)")
+        this.getFormData(hashMap)
+
+proc newTitleBodyValidation*(hashMap: HashMap): TitleBodyValidation =
+    result = TitleBodyValidation()
+    initTitleBodyValidation(result, hashMap)
+
+method getFormData*(this: TitleBodyValidation, hashMap: HashMap) {.base.} =
+        this.body = jstr(hashMap.get(BodyData.getInstance().NAME))
+        this.titleValidation = newTitleNotRequiredValidation(hashMap)
+
+method isValid*(this: TitleBodyValidation): bool {.discardable.} =
         try:
-            isValid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TitleBodyValidation", self, self.commonStrings.IS_VALID)
-            if not StringValidationUtil.getInstance().isValidNotRequired(self.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB):
-                isValid = False
-            if not self.titleValidation.isValid():
-                isValid = False
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TitleBodyValidation: " + str(isValid), self, self.commonStrings.IS_VALID)
+            var isValid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF("TitleBodyValidation", this, this.commonStrings.IS_VALID)
+            if (not StringValidationUtil.getInstance().isValidNotRequired(this.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB)):
+                isValid = false
+            if (not this.titleValidation.isValid().booleanValue()):
+                isValid = false
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("TitleBodyValidation: ") & jstr(isValid), this, this.commonStrings.IS_VALID)
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
+method validationInfo*(this: TitleBodyValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if True:
+            var stringBuffer: StringMaker = newStringMaker()
+            block:
                 stringBuffer.append("Error: Data submitted is < ")
-                stringBuffer.appendint(int(BodyData.getInstance().MIN))
+                stringBuffer.appendint(BodyData.getInstance().MIN)
                 stringBuffer.append(" or > ")
-                stringBuffer.appendint(int(AbSqlData.MAXBLOB))
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+                stringBuffer.appendint(AbSqlData.MAXBLOB)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: TitleBodyValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: TitleBodyValidation, document: Document): Node {.discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Title Body: " + self.body, self, "toXmlNode(document)")
-        node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
-        node.appendChild(self.titleValidation.toXmlNode(document))
+method toXmlNode*(this: TitleBodyValidation, document: Document): Node {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Title Body: ") & jstr(this.body), this, "toXmlNode(document)")
+        var node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, this.body)
+        node.appendChild(this.titleValidation.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomData import DomData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation import TitleNotRequiredValidation
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
 
+when declared(newTitleBodyValidationHook0):
+    newTitleBodyValidationHook0 = proc (): Validation = newTitleBodyValidation()
+
+when declared(newTitleBodyValidationHook1):
+    newTitleBodyValidationHook1 = proc (document: Document): Validation = newTitleBodyValidation(document)
+
+when declared(newTitleBodyValidationHook1):
+    newTitleBodyValidationHook1 = proc (hashMap: HashMap): Validation = newTitleBodyValidation(hashMap)
 

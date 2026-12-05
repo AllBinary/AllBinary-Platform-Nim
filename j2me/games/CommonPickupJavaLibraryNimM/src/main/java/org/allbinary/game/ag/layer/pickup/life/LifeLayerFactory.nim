@@ -27,6 +27,7 @@ type
 
 proc newLifeLayerFactory*(): LifeLayerFactory
 method getInstance*(this: LifeLayerFactory): AllBinaryLayer {.discardable.}
+
 import org/allbinary/game/ag/layer/pickup/life/LifeLayer as LifeLayerModule
 export LifeLayerModule
 

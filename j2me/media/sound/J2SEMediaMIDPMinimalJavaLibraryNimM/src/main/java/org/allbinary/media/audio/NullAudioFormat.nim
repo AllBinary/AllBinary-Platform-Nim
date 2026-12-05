@@ -42,3 +42,8 @@ proc newNullAudioFormat*(): NullAudioFormat =
     result = NullAudioFormat()
     initNullAudioFormat(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullAudioFormat() {.used.} =
+        discard NullAudioFormat.NULL_AUDIO_FORMATStatic
+
+

@@ -1,338 +1,332 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.order
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Date as DateModule
+export DateModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketInterface as BasketInterfaceModule
+export BasketInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/business/user/commerce/money/payment/Payment as PaymentModule
+export PaymentModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/inventory/order/Order as OrderModule
+export OrderModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryInterface as OrderHistoryInterfaceModule
+export OrderHistoryInterfaceModule
 
-import datetime
-from org.allbinary.business.user.commerce.inventory.order.Order import Order
-from org.allbinary.business.user.commerce.inventory.order.OrderHistoryInterface import OrderHistoryInterface
+type
+    OrderHistory* = ref object of Order
+        userName*: string
+        shippingAddress*: StreetAddress
+        billingAddress*: StreetAddress
+        payment*: Payment
+        shipDate*: string
+        orderDate*: string
+        transDate*: string
+        cancelDate*: string
+        status*: string
+        subTotal*: Money
+        shippingCost*: Money
+        taxes*: Money
+        total*: Money
+
+converter jAsOrderHistoryInterface*(value: OrderHistory): OrderHistoryInterface = cast[OrderHistoryInterface](value)
+proc newOrderHistory*(basketInterface: BasketInterface): OrderHistory
+proc newOrderHistory*(basketInterface: BasketInterface, orderHistory: OrderHistory): OrderHistory
+proc newOrderHistory*(basketInterface: BasketInterface, orderHistoryHashMap: HashMap): OrderHistory
+proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface)
+proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface, orderHistory: OrderHistory)
+proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface, orderHistoryHashMap: HashMap)
+method setUserName*(this: OrderHistory, value: string) {.base.}
+method setDefaultShippingAddress*(this: OrderHistory, shippingAddress: StreetAddress) {.base.}
+method setBillingAddress*(this: OrderHistory, billingAddress: StreetAddress) {.base.}
+method setPaymentInfo*(this: OrderHistory, payment: Payment) {.base.}
+method setShipDate*(this: OrderHistory, value: string) {.base.}
+method setOrderDate*(this: OrderHistory, value: string) {.base.}
+method setTransDate*(this: OrderHistory, value: string) {.base.}
+method setCancelDate*(this: OrderHistory, value: string) {.base.}
+method setStatus*(this: OrderHistory, value: string) {.base.}
+method setSubTotal*(this: OrderHistory, value: Money) {.base.}
+method setShippingCost*(this: OrderHistory, value: Money) {.base.}
+method setTaxes*(this: OrderHistory, value: Money) {.base.}
+method setTotal*(this: OrderHistory, value: Money) {.base.}
+method getUserName*(this: OrderHistory): string {.base, discardable.}
+method getShippingAddress*(this: OrderHistory): StreetAddress {.base, discardable.}
+method getBillingAddress*(this: OrderHistory): StreetAddress {.base, discardable.}
+method getPaymentInfo*(this: OrderHistory): Payment {.base, discardable.}
+method getShipDate*(this: OrderHistory): string {.base, discardable.}
+method getOrderDate*(this: OrderHistory): string {.base, discardable.}
+method getTransDate*(this: OrderHistory): string {.base, discardable.}
+method getCancelDate*(this: OrderHistory): string {.base, discardable.}
+method getStatus*(this: OrderHistory): string {.base, discardable.}
+method getSubTotal*(this: OrderHistory): Money {.base, discardable.}
+method getShippingCost*(this: OrderHistory): Money {.base, discardable.}
+method getTaxes*(this: OrderHistory): Money {.base, discardable.}
+method getTotal*(this: OrderHistory): Money {.base, discardable.}
+method toHashMap*(this: OrderHistory): HashMap {.base, discardable.}
+method toXmlNode*(this: OrderHistory, document: Document): Node {.discardable.}
+method getPaymentMethod*(this: OrderHistory): string {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/address/BillingAddressData as BillingAddressDataModule
+export BillingAddressDataModule
+import org/allbinary/business/user/address/ShippingAddressData as ShippingAddressDataModule
+export ShippingAddressDataModule
+import org/allbinary/business/user/commerce/money/MoneyException as MoneyExceptionModule
+export MoneyExceptionModule
+import org/allbinary/business/user/commerce/money/payment/PaymentData as PaymentDataModule
+export PaymentDataModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodData as ShippingMethodDataModule
+export ShippingMethodDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/business/user/commerce/inventory/order/OrderData as OrderDataModule
+export OrderDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
 
 
-class OrderHistory(Order, OrderHistoryInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        self.userName: str = None
-        self.shippingAddress: StreetAddress = None
-        self.billingAddress: StreetAddress = None
-        self.payment: Payment = None
-        self.shipDate: str = None
-        self.orderDate: str = None
-        self.transDate: str = None
-        self.cancelDate: str = None
-        self.status: str = None
-        self.subTotal: Money = None
-        self.shippingCost: Money = None
-        self.taxes: Money = None
-        self.total: Money = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsOrderHistory(this: OrderHistory) =
     
-
-    def _constructor1(self, basketInterface: BasketInterface) -> None:
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        super().__init__(basketInterface)
-        self._init_fields()
     
-
-    def _constructor2(self, basketInterface: BasketInterface, orderHistory: OrderHistory) -> None:
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        super().__init__(orderHistory.getStoreName(), basketInterface, orderHistory.getId(), orderHistory.getShippingMethod(), orderHistory.getSpecial(), orderHistory.getPaymentMethod())
-        self._init_fields()
-        self.userName = orderHistory.getUserName()
-        self.shippingAddress = orderHistory.getShippingAddress()
-        self.billingAddress = orderHistory.getBillingAddress()
-        self.payment = orderHistory.getPaymentInfo()
-        self.shipDate = orderHistory.getShipDate()
-        self.orderDate = orderHistory.getOrderDate()
-        self.transDate = orderHistory.getTransDate()
-        self.cancelDate = orderHistory.getCancelDate()
-        self.status = orderHistory.getStatus()
-        self.subTotal = orderHistory.getSubTotal()
-        self.shippingCost = orderHistory.getShippingCost()
-        self.taxes = orderHistory.getTaxes()
-        self.total = orderHistory.getTotal()
-        super().setUserComments(orderHistory.getUserComments())
-        super().setUserCancelComments(orderHistory.getUserCancelComments())
-        super().setStoreComments(orderHistory.getStoreComments())
-        super().setStoreCancelComments(orderHistory.getStoreCancelComments())
     
-
-    def _constructor2(self, basketInterface: BasketInterface, orderHistoryHashMap: HashMap) -> None:
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-        from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        super().__init__(orderHistoryHashMap.get(StoreFrontData.getInstance().NAME), basketInterface, orderHistoryHashMap.get(OrderData.ID), orderHistoryHashMap.get(ShippingMethodData.NAME), orderHistoryHashMap.get(EntryData.getInstance().SPECIAL), orderHistoryHashMap.get(PaymentData.METHOD))
-        self._init_fields()
-        self.shippingAddress = StreetAddress(orderHistoryHashMap.get(ShippingAddressData.NAME), orderHistoryHashMap.get(ShippingAddressData.STREET), orderHistoryHashMap.get(ShippingAddressData.CITY), orderHistoryHashMap.get(ShippingAddressData.STATE), orderHistoryHashMap.get(ShippingAddressData.CODE), orderHistoryHashMap.get(ShippingAddressData.COUNTRY))
-        self.billingAddress = StreetAddress(orderHistoryHashMap.get(BillingAddressData.NAME), orderHistoryHashMap.get(BillingAddressData.STREET), orderHistoryHashMap.get(BillingAddressData.CITY), orderHistoryHashMap.get(BillingAddressData.STATE), orderHistoryHashMap.get(BillingAddressData.CODE), orderHistoryHashMap.get(BillingAddressData.COUNTRY))
-        self.payment = Payment(orderHistoryHashMap)
-        self.userName = orderHistoryHashMap.get(UserData.USERNAME)
-        self.orderDate = orderHistoryHashMap.get(OrderHistoryData.ORDERDATE)
-        self.shipDate = orderHistoryHashMap.get(OrderHistoryData.SHIPPEDDATE)
-        self.transDate = orderHistoryHashMap.get(OrderHistoryData.TRANSDATE)
-        self.cancelDate = orderHistoryHashMap.get(OrderHistoryData.CANCELDATE)
-        self.status = orderHistoryHashMap.get(OrderHistoryData.STATUS)
-        self.subTotal = Money(orderHistoryHashMap.get(OrderHistoryData.SUBTOTAL))
-        self.total = Money(orderHistoryHashMap.get(OrderHistoryData.TOTAL))
-        self.shippingCost = Money(orderHistoryHashMap.get(OrderHistoryData.SHIPPINGCOST))
-        self.taxes = Money(orderHistoryHashMap.get(OrderHistoryData.TAX))
-        super().setUserComments(orderHistoryHashMap.get(OrderData.CUSTOMERCOMMENT))
-        super().setUserCancelComments(orderHistoryHashMap.get(OrderData.CUSTOMERCANCELCOMMENT))
-        super().setStoreComments(orderHistoryHashMap.get(OrderData.STORECOMMENT))
-        super().setStoreCancelComments(orderHistoryHashMap.get(OrderData.STORECANCELCOMMENT))
     
-
-    def setUserName(self, value: str) -> None:
-        self.userName = value
     
-
-    def setDefaultShippingAddress(self, shippingAddress: StreetAddress) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        self.shippingAddress = shippingAddress
     
-
-    def setBillingAddress(self, billingAddress: StreetAddress) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        self.billingAddress = billingAddress
     
-
-    def setPaymentInfo(self, payment: Payment) -> None:
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        self.payment = payment
     
-
-    def setShipDate(self, value: str) -> None:
-        self.shipDate = value
     
-
-    def setOrderDate(self, value: str) -> None:
-        self.orderDate = value
     
-
-    def setTransDate(self, value: str) -> None:
-        self.transDate = value
     
-
-    def setCancelDate(self, value: str) -> None:
-        self.cancelDate = value
     
-
-    def setStatus(self, value: str) -> None:
-        self.status = value
     
+    discard
 
-    def setSubTotal(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.subTotal = value
-    
+proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface) =
+        initOrder(this, basketInterface)
+        this.initFieldsOrderHistory()
 
-    def setShippingCost(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.shippingCost = value
-    
+proc newOrderHistory*(basketInterface: BasketInterface): OrderHistory =
+    result = OrderHistory()
+    initOrderHistory(result, basketInterface)
 
-    def setTaxes(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.taxes = value
-    
+proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface, orderHistory: OrderHistory) =
+        initOrder(this, orderHistory.getStoreName(), basketInterface, orderHistory.getId(), orderHistory.getShippingMethod(), orderHistory.getSpecial(), orderHistory.getPaymentMethod())
+        this.initFieldsOrderHistory()
+        this.userName = orderHistory.getUserName()
+        this.shippingAddress = orderHistory.getShippingAddress()
+        this.billingAddress = orderHistory.getBillingAddress()
+        this.payment = orderHistory.getPaymentInfo()
+        this.shipDate = orderHistory.getShipDate()
+        this.orderDate = orderHistory.getOrderDate()
+        this.transDate = orderHistory.getTransDate()
+        this.cancelDate = orderHistory.getCancelDate()
+        this.status = orderHistory.getStatus()
+        this.subTotal = orderHistory.getSubTotal()
+        this.shippingCost = orderHistory.getShippingCost()
+        this.taxes = orderHistory.getTaxes()
+        this.total = orderHistory.getTotal()
+        jSuperStatement(procCall Order(this).setUserComments(jstr(orderHistory.getUserComments())))
+        jSuperStatement(procCall Order(this).setUserCancelComments(jstr(orderHistory.getUserCancelComments())))
+        jSuperStatement(procCall Order(this).setStoreComments(jstr(orderHistory.getStoreComments())))
+        jSuperStatement(procCall Order(this).setStoreCancelComments(jstr(orderHistory.getStoreCancelComments())))
 
-    def setTotal(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.total = value
-    
+proc newOrderHistory*(basketInterface: BasketInterface, orderHistory: OrderHistory): OrderHistory =
+    result = OrderHistory()
+    initOrderHistory(result, basketInterface, orderHistory)
 
-    def getUserName(self) -> str:
-        return self.userName
-    
+proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface, orderHistoryHashMap: HashMap) =
+        initOrder(this, jstr(orderHistoryHashMap.get(StoreFrontData.getInstance().NAME)), basketInterface, jstr(orderHistoryHashMap.get(OrderData.ID)), jstr(orderHistoryHashMap.get(ShippingMethodData.NAME)), jstr(orderHistoryHashMap.get(EntryData.getInstance().SPECIAL)), jstr(orderHistoryHashMap.get(PaymentData.METHOD)))
+        this.initFieldsOrderHistory()
+        this.shippingAddress = newStreetAddress(jstr(orderHistoryHashMap.get(ShippingAddressData.NAME)), jstr(orderHistoryHashMap.get(ShippingAddressData.STREET)), jstr(orderHistoryHashMap.get(ShippingAddressData.CITY)), jstr(orderHistoryHashMap.get(ShippingAddressData.STATE)), jstr(orderHistoryHashMap.get(ShippingAddressData.CODE)), jstr(orderHistoryHashMap.get(ShippingAddressData.COUNTRY)))
+        this.billingAddress = newStreetAddress(jstr(orderHistoryHashMap.get(BillingAddressData.NAME)), jstr(orderHistoryHashMap.get(BillingAddressData.STREET)), jstr(orderHistoryHashMap.get(BillingAddressData.CITY)), jstr(orderHistoryHashMap.get(BillingAddressData.STATE)), jstr(orderHistoryHashMap.get(BillingAddressData.CODE)), jstr(orderHistoryHashMap.get(BillingAddressData.COUNTRY)))
+        this.payment = newPayment(orderHistoryHashMap)
+        this.userName = jstr(orderHistoryHashMap.get(UserData.USERNAME))
+        this.orderDate = jstr(orderHistoryHashMap.get(OrderHistoryData.ORDERDATE))
+        this.shipDate = jstr(orderHistoryHashMap.get(OrderHistoryData.SHIPPEDDATE))
+        this.transDate = jstr(orderHistoryHashMap.get(OrderHistoryData.TRANSDATE))
+        this.cancelDate = jstr(orderHistoryHashMap.get(OrderHistoryData.CANCELDATE))
+        this.status = jstr(orderHistoryHashMap.get(OrderHistoryData.STATUS))
+        this.subTotal = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.SUBTOTAL)))
+        this.total = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.TOTAL)))
+        this.shippingCost = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.SHIPPINGCOST)))
+        this.taxes = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.TAX)))
+        jSuperStatement(procCall Order(this).setUserComments(jstr(orderHistoryHashMap.get(OrderData.CUSTOMERCOMMENT))))
+        jSuperStatement(procCall Order(this).setUserCancelComments(jstr(orderHistoryHashMap.get(OrderData.CUSTOMERCANCELCOMMENT))))
+        jSuperStatement(procCall Order(this).setStoreComments(jstr(orderHistoryHashMap.get(OrderData.STORECOMMENT))))
+        jSuperStatement(procCall Order(this).setStoreCancelComments(jstr(orderHistoryHashMap.get(OrderData.STORECANCELCOMMENT))))
 
-    def getShippingAddress(self) -> StreetAddress:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        return self.shippingAddress
-    
+proc newOrderHistory*(basketInterface: BasketInterface, orderHistoryHashMap: HashMap): OrderHistory =
+    result = OrderHistory()
+    initOrderHistory(result, basketInterface, orderHistoryHashMap)
 
-    def getBillingAddress(self) -> StreetAddress:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        return self.billingAddress
-    
+method setUserName*(this: OrderHistory, value: string) {.base.} =
+        this.userName = value
 
-    def getPaymentInfo(self) -> Payment:
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        return self.payment
-    
+method setDefaultShippingAddress*(this: OrderHistory, shippingAddress: StreetAddress) {.base.} =
+        this.shippingAddress = shippingAddress
 
-    def getShipDate(self) -> str:
-        return self.shipDate
-    
+method setBillingAddress*(this: OrderHistory, billingAddress: StreetAddress) {.base.} =
+        this.billingAddress = billingAddress
 
-    def getOrderDate(self) -> str:
-        return self.orderDate
-    
+method setPaymentInfo*(this: OrderHistory, payment: Payment) {.base.} =
+        this.payment = payment
 
-    def getTransDate(self) -> str:
-        return self.transDate
-    
+method setShipDate*(this: OrderHistory, value: string) {.base.} =
+        this.shipDate = value
 
-    def getCancelDate(self) -> str:
-        return self.cancelDate
-    
+method setOrderDate*(this: OrderHistory, value: string) {.base.} =
+        this.orderDate = value
 
-    def getStatus(self) -> str:
-        return self.status
-    
+method setTransDate*(this: OrderHistory, value: string) {.base.} =
+        this.transDate = value
 
-    def getSubTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.subTotal
-    
+method setCancelDate*(this: OrderHistory, value: string) {.base.} =
+        this.cancelDate = value
 
-    def getShippingCost(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.shippingCost
-    
+method setStatus*(this: OrderHistory, value: string) {.base.} =
+        this.status = value
 
-    def getTaxes(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.taxes
-    
+method setSubTotal*(this: OrderHistory, value: Money) {.base.} =
+        this.subTotal = value
 
-    def getTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.total
-    
+method setShippingCost*(this: OrderHistory, value: Money) {.base.} =
+        this.shippingCost = value
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(UserData.USERNAME, self.userName)
-        hashMap.put(OrderHistoryData.ORDERDATE, self.orderDate)
-        hashMap.put(OrderHistoryData.SHIPPEDDATE, self.shipDate)
-        hashMap.put(OrderHistoryData.TRANSDATE, self.transDate)
-        hashMap.put(OrderHistoryData.CANCELDATE, self.cancelDate)
-        hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, str(datetime.datetime(int(int(self.orderDate)))))
-        hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, str(datetime.datetime(int(int(self.shipDate)))))
-        hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, str(datetime.datetime(int(int(self.transDate)))))
-        hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, str(datetime.datetime(int(int(self.cancelDate)))))
-        hashMap.put(OrderHistoryData.STATUS, self.status)
-        hashMap.put(OrderHistoryData.SUBTOTAL, str(self.subTotal))
-        hashMap.put(OrderHistoryData.TOTAL, str(self.total))
-        hashMap.put(OrderHistoryData.SHIPPINGCOST, str(self.shippingCost))
-        hashMap.put(OrderHistoryData.TAX, str(self.taxes))
+method setTaxes*(this: OrderHistory, value: Money) {.base.} =
+        this.taxes = value
+
+method setTotal*(this: OrderHistory, value: Money) {.base.} =
+        this.total = value
+
+method getUserName*(this: OrderHistory): string {.base, discardable.} =
+        return this.userName
+
+method getShippingAddress*(this: OrderHistory): StreetAddress {.base, discardable.} =
+        return this.shippingAddress
+
+method getBillingAddress*(this: OrderHistory): StreetAddress {.base, discardable.} =
+        return this.billingAddress
+
+method getPaymentInfo*(this: OrderHistory): Payment {.base, discardable.} =
+        return this.payment
+
+method getShipDate*(this: OrderHistory): string {.base, discardable.} =
+        return this.shipDate
+
+method getOrderDate*(this: OrderHistory): string {.base, discardable.} =
+        return this.orderDate
+
+method getTransDate*(this: OrderHistory): string {.base, discardable.} =
+        return this.transDate
+
+method getCancelDate*(this: OrderHistory): string {.base, discardable.} =
+        return this.cancelDate
+
+method getStatus*(this: OrderHistory): string {.base, discardable.} =
+        return this.status
+
+method getSubTotal*(this: OrderHistory): Money {.base, discardable.} =
+        return this.subTotal
+
+method getShippingCost*(this: OrderHistory): Money {.base, discardable.} =
+        return this.shippingCost
+
+method getTaxes*(this: OrderHistory): Money {.base, discardable.} =
+        return this.taxes
+
+method getTotal*(this: OrderHistory): Money {.base, discardable.} =
+        return this.total
+
+method toHashMap*(this: OrderHistory): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(UserData.USERNAME, this.userName)
+        hashMap.put(OrderHistoryData.ORDERDATE, this.orderDate)
+        hashMap.put(OrderHistoryData.SHIPPEDDATE, this.shipDate)
+        hashMap.put(OrderHistoryData.TRANSDATE, this.transDate)
+        hashMap.put(OrderHistoryData.CANCELDATE, this.cancelDate)
+        hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, newDate(this.orderDate.longValue()).toString())
+        hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, newDate(this.shipDate.longValue()).toString())
+        hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, newDate(this.transDate.longValue()).toString())
+        hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, newDate(this.cancelDate.longValue()).toString())
+        hashMap.put(OrderHistoryData.STATUS, this.status)
+        hashMap.put(OrderHistoryData.SUBTOTAL, this.subTotal.toString())
+        hashMap.put(OrderHistoryData.TOTAL, this.total.toString())
+        hashMap.put(OrderHistoryData.SHIPPINGCOST, this.shippingCost.toString())
+        hashMap.put(OrderHistoryData.TAX, this.taxes.toString())
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-        from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = self.toHashMap()
-        keySet: Set = hashMap.keySet()
-        keyArray: list[object] = keySet.toArray()
-        size: int = len(keyArray)
-        node: Node = document.createElement(OrderHistoryData.ORDERHISTORY)
-        node.appendChild(super().toXmlNode(document))
-        billingAddressNode: Node = document.createElement(BillingAddressData.BILLINGADDRESS)
-        billingAddressNode.appendChild(self.billingAddress.toXmlNode(document))
-        shippingAddressNode: Node = document.createElement(ShippingAddressData.SHIPPINGADDRESS)
-        shippingAddressNode.appendChild(self.shippingAddress.toXmlNode(document))
+method toXmlNode*(this: OrderHistory, document: Document): Node {.discardable.} =
+        var hashMap: HashMap = this.toHashMap()
+        var keySet: Set = hashMap.keySet()
+        var keyArray: JArray[JObject] = keySet.toArray()
+        var size: int32 = keyArray.length
+        var node: Node = document.createElement(OrderHistoryData.ORDERHISTORY)
+        node.appendChild(procCall Order(this).toXmlNode(document))
+        var billingAddressNode: Node = document.createElement(BillingAddressData.BILLINGADDRESS)
+        billingAddressNode.appendChild(this.billingAddress.toXmlNode(document))
+        var shippingAddressNode: Node = document.createElement(ShippingAddressData.SHIPPINGADDRESS)
+        shippingAddressNode.appendChild(this.shippingAddress.toXmlNode(document))
         node.appendChild(billingAddressNode)
         node.appendChild(shippingAddressNode)
-        node.appendChild(self.payment.toXmlNode(document))
-        for i in range(0, size):
-            name: str = keyArray[i]
-            value: str = hashMap.get(name)
-            value = StringUtil.getInstance().getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+        node.appendChild(this.payment.toXmlNode(document))
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var name: string = jstr(keyArray[i])
+                var value: string = jstr(hashMap.get(name))
+                value = StringUtil.getInstance().getNonNull(value)
+                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         return node
-    
 
-    def getPaymentMethod(self) -> str:
-        return super().getPaymentMethod()
-# from java.util.Date import Date
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-# from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-# from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-# from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-# from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-# from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getPaymentMethod*(this: OrderHistory): string {.discardable.} =
+        return procCall Order(this).getPaymentMethod()
 
+when declared(newOrderHistoryHook1):
+    newOrderHistoryHook1 = proc (basketInterface: BasketInterface): Order = newOrderHistory(basketInterface)
+
+when declared(newOrderHistoryHook2):
+    newOrderHistoryHook2 = proc (basketInterface: BasketInterface, orderHistory: OrderHistory): Order = newOrderHistory(basketInterface, orderHistory)
+
+when declared(newOrderHistoryHook2):
+    newOrderHistoryHook2 = proc (basketInterface: BasketInterface, orderHistoryHashMap: HashMap): Order = newOrderHistory(basketInterface, orderHistoryHashMap)
 

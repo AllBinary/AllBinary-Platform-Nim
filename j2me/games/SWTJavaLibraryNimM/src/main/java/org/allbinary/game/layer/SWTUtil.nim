@@ -33,6 +33,7 @@ proc isSWT*(t: typedesc[SWTUtil]): bool =
 proc `isSWT=`*(t: typedesc[SWTUtil], value: bool) =
     SWTUtil_isSWTSet = true
     SWTUtil_isSWTValue = value
+
 var SWTUtil_SWTValue: string
 var SWTUtil_SWTSet = false
 proc SWT*(t: typedesc[SWTUtil]): string =
@@ -43,6 +44,8 @@ proc SWT*(t: typedesc[SWTUtil]): string =
 proc `SWT=`*(t: typedesc[SWTUtil], value: string) =
     SWTUtil_SWTSet = true
     SWTUtil_SWTValue = value
+
+
 
 proc initSWTUtil*(this: SWTUtil) =
     discard

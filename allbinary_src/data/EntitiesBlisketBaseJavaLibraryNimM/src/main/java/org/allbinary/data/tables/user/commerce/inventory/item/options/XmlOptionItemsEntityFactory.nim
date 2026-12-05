@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.item.options
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/user/commerce/inventory/item/options/XmlOptionItemsEntity as XmlOptionItemsEntityModule
+export XmlOptionItemsEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    XmlOptionItemsEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newXmlOptionItemsEntityFactory*(): XmlOptionItemsEntityFactory
+proc initXmlOptionItemsEntityFactory*(this: XmlOptionItemsEntityFactory)
+proc getInstance*(t: typedesc[XmlOptionItemsEntityFactory]): XmlOptionItemsEntityFactory {.discardable.}
+method getXmlOptionItemsEntityInstance*(this: XmlOptionItemsEntityFactory): XmlOptionItemsEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var XmlOptionItemsEntityFactory_instanceValue: XmlOptionItemsEntityFactory
+var XmlOptionItemsEntityFactory_instanceSet = false
+proc instance*(t: typedesc[XmlOptionItemsEntityFactory]): XmlOptionItemsEntityFactory =
+    if not XmlOptionItemsEntityFactory_instanceSet:
+        XmlOptionItemsEntityFactory_instanceSet = true
+        XmlOptionItemsEntityFactory_instanceValue = newXmlOptionItemsEntityFactory()
+    XmlOptionItemsEntityFactory_instanceValue
 
 
-class XmlOptionItemsEntityFactory:
-    instance: XmlOptionItemsEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsXmlOptionItemsEntityFactory(this: XmlOptionItemsEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> XmlOptionItemsEntityFactory:
+proc getInstance*(t: typedesc[XmlOptionItemsEntityFactory]): XmlOptionItemsEntityFactory {.discardable.} =
         return XmlOptionItemsEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initXmlOptionItemsEntityFactory*(this: XmlOptionItemsEntityFactory) =
+        this.initFieldsXmlOptionItemsEntityFactory()
+        discard
 
-    def getXmlOptionItemsEntityInstance(self) -> XmlOptionItemsEntity:
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntity import XmlOptionItemsEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newXmlOptionItemsEntityFactory*(): XmlOptionItemsEntityFactory =
+    result = XmlOptionItemsEntityFactory()
+    initXmlOptionItemsEntityFactory(result)
+
+method getXmlOptionItemsEntityInstance*(this: XmlOptionItemsEntityFactory): XmlOptionItemsEntity {.base, discardable.} =
         try:
-            return XmlOptionItemsEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newXmlOptionItemsEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckXmlOptionItemsEntityFactory() {.used.} =
+        discard XmlOptionItemsEntityFactory.getInstance()
+        discard XmlOptionItemsEntityFactory.instance
 
-def _XmlOptionItemsEntityFactory_instance() -> object:
-    return XmlOptionItemsEntityFactory()
-
-lazy_static(XmlOptionItemsEntityFactory, "instance", _XmlOptionItemsEntityFactory_instance)
 

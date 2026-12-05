@@ -42,6 +42,7 @@ method paintXY*(this: AdjustedSpriteIndexedAnimation, g: Graphics, x: int32, y: 
 method paint*(this: AdjustedSpriteIndexedAnimation, g: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAdjustedSpriteIndexedAnimation(this: AdjustedSpriteIndexedAnimation) =
     

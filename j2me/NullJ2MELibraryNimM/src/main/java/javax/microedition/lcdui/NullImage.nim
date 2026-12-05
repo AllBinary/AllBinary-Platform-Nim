@@ -25,6 +25,7 @@ type
 
 proc newNullImage*(): NullImage
 
+
 var NullImage_NULL_IMAGE_ARRAYValue: JArray[Image]
 var NullImage_NULL_IMAGE_ARRAYSet = false
 proc NULL_IMAGE_ARRAY*(t: typedesc[NullImage]): JArray[Image] =
@@ -32,13 +33,15 @@ proc NULL_IMAGE_ARRAY*(t: typedesc[NullImage]): JArray[Image] =
         NullImage_NULL_IMAGE_ARRAYSet = true
         NullImage_NULL_IMAGE_ARRAYValue = newJArray[Image](0, default(Image))
     NullImage_NULL_IMAGE_ARRAYValue
-var NullImage_NULL_IMAGEValue: Image
-var NullImage_NULL_IMAGESet = false
+
+var NullImage_NULL_IMAGEStaticValue: Image
+var NullImage_NULL_IMAGEStaticSet = false
 proc NULL_IMAGEStatic*(t: typedesc[NullImage]): Image =
-    if not NullImage_NULL_IMAGESet:
-        NullImage_NULL_IMAGESet = true
-        NullImage_NULL_IMAGEValue = newImage()
-    NullImage_NULL_IMAGEValue
+    if not NullImage_NULL_IMAGEStaticSet:
+        NullImage_NULL_IMAGEStaticSet = true
+        NullImage_NULL_IMAGEStaticValue = newImage()
+    NullImage_NULL_IMAGEStaticValue
+
 
 proc initNullImage*(this: NullImage) =
     discard
@@ -46,4 +49,10 @@ proc initNullImage*(this: NullImage) =
 proc newNullImage*(): NullImage =
     result = NullImage()
     initNullImage(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullImage() {.used.} =
+        discard NullImage.NULL_IMAGE_ARRAY
+        discard NullImage.NULL_IMAGEStatic
+
 

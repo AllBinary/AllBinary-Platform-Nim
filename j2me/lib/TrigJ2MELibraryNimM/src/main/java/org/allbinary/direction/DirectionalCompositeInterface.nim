@@ -23,6 +23,9 @@ export DirectionalInterfaceModule
 type
     DirectionalCompositeInterface* = ref object of JObject
 
+proc newDirectionalCompositeInterface*(): DirectionalCompositeInterface = DirectionalCompositeInterface()
+
+
 
 method getDirectionalInterface*(this: DirectionalCompositeInterface): DirectionalInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getDirectionalInterface")

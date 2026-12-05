@@ -1,100 +1,122 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.staticpages
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/staticpages/StaticPagesEntityInterface as StaticPagesEntityInterfaceModule
+export StaticPagesEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.staticpages.StaticPagesEntityInterface import StaticPagesEntityInterface
+type
+    StaticPagesEntity* = ref object of AbSqlBean
+        logUtilOfStaticPagesEntity*: LogUtil
+        basicItemData*: BasicItemData
+        TABLENAME*: string
+
+converter jAsStaticPagesEntityInterface*(value: StaticPagesEntity): StaticPagesEntityInterface = cast[StaticPagesEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: StaticPagesEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newStaticPagesEntity*(): StaticPagesEntity
+proc initStaticPagesEntity*(this: StaticPagesEntity)
+method insert*(this: StaticPagesEntity, values: BasicArrayList)
+method getFile*(this: StaticPagesEntity, store: string, keywords: string): string {.base, discardable.}
+method delete*(this: StaticPagesEntity, keywords: string) {.base.}
+method dropTable*(this: StaticPagesEntity): string {.discardable.}
+method update*(this: StaticPagesEntity, updatedValues: HashMap) {.base.}
+method createTableStatement*(this: StaticPagesEntity): string {.base, discardable.}
+method createTable*(this: StaticPagesEntity): string {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/init/db/StaticPagesDbInitInfo as StaticPagesDbInitInfoModule
+export StaticPagesDbInitInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StaticPagesEntity(AbSqlBean, StaticPagesEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsStaticPagesEntity(this: StaticPagesEntity) =
+    this.logUtilOfStaticPagesEntity = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
+    this.TABLENAME = "staticpages"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.TABLENAME: str = "staticpages"
-    
+proc initStaticPagesEntity*(this: StaticPagesEntity) =
+        initAbSqlBean(this, newStaticPagesDbInitInfo())
+        this.initFieldsStaticPagesEntity()
+        this.setTableName(this.TABLENAME)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.StaticPagesDbInitInfo import StaticPagesDbInitInfo
-        super().__init__(StaticPagesDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.TABLENAME)
-    
+proc newStaticPagesEntity*(): StaticPagesEntity =
+    result = StaticPagesEntity()
+    initStaticPagesEntity(result)
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method insert*(this: StaticPagesEntity, values: BasicArrayList) =
         try:
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStaticPagesEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStaticPagesEntity.put(this.commonStrings.FAILURE, this, this.INSERT, e)
 
-    def getFile(self, store: str, keywords: str) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
+method getFile*(this: StaticPagesEntity, store: string, keywords: string): string {.base, discardable.} =
+        var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
         whereHashMap.put(StoreFrontData.getInstance().NAME, store)
-        whereHashMap.put(self.basicItemData.KEYWORDS, keywords)
-        file: str = super().getField(whereHashMap, SearchData.PAGE)
+        whereHashMap.put(this.basicItemData.KEYWORDS, keywords)
+        var file: string = procCall AbSqlBean(this).getField(whereHashMap, SearchData.PAGE)
         return file
-    
 
-    def delete(self, keywords: str) -> None:
-        super().deleteWhere(self.basicItemData.KEYWORDS, keywords)
-    
+method delete*(this: StaticPagesEntity, keywords: string) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.KEYWORDS, keywords))
 
-    def dropTable(self) -> str:
-        returnStr: str = super().dropTable()
+method dropTable*(this: StaticPagesEntity): string {.discardable.} =
+        var returnStr: string = procCall AbSqlBean(this).dropTable()
         return returnStr
-    
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().updateWhere(self.basicItemData.KEYWORDS, updatedValues.get(self.basicItemData.KEYWORDS), updatedValues)
-    
+method update*(this: StaticPagesEntity, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.KEYWORDS, jstr(updatedValues.get(this.basicItemData.KEYWORDS)), updatedValues))
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.TABLENAME).append(self.sqlStrings.START).append(StoreFrontData.getInstance().NAME).append(self.sqlTypeStrings.SIXTY_CHAR_COLUMN_NOT_NULL).append(self.basicItemData.KEYWORDS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(SearchData.PAGE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(StoreFrontData.getInstance().NAME).append(CommonSeps.getInstance().COMMA_SEP).append(self.basicItemData.KEYWORDS).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: StaticPagesEntity): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(this.TABLENAME).append(this.sqlStrings.START).append(StoreFrontData.getInstance().NAME).append(this.sqlTypeStrings.SIXTY_CHAR_COLUMN_NOT_NULL).append(this.basicItemData.KEYWORDS).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(SearchData.PAGE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(StoreFrontData.getInstance().NAME).append(CommonSeps.getInstance().COMMA_SEP).append(this.basicItemData.KEYWORDS).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.init.db.StaticPagesDbInitInfo import StaticPagesDbInitInfo
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchData import SearchData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
+method createTable*(this: StaticPagesEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
+when declared(newStaticPagesEntityHook0):
+    newStaticPagesEntityHook0 = proc (): AbSqlBean = newStaticPagesEntity()
 

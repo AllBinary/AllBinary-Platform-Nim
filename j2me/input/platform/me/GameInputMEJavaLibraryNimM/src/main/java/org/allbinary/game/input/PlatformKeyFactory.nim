@@ -34,6 +34,7 @@ method isRight*(this: PlatformKeyFactory, input: Input): bool {.base, discardabl
 method isUp*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
 method isDown*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
 method isEnter*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/game/input/J2MEGameKey as J2MEGameKeyModule
@@ -51,6 +52,7 @@ proc instance*(t: typedesc[PlatformKeyFactory]): JObject =
 proc `instance=`*(t: typedesc[PlatformKeyFactory], value: JObject) =
     PlatformKeyFactory_instanceSet = true
     PlatformKeyFactory_instanceValue = value
+
 
 proc initPlatformKeyFactory*(this: PlatformKeyFactory) =
     discard
@@ -90,4 +92,10 @@ method isDown*(this: PlatformKeyFactory, input: Input): bool {.base, discardable
 
 method isEnter*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
         return J2MEKeyFactory.getInstance().isEnter(input)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformKeyFactory() {.used.} =
+        discard PlatformKeyFactory.getInstance()
+        discard PlatformKeyFactory.instance
+
 

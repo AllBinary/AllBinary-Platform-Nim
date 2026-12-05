@@ -23,6 +23,9 @@ export TextChangeListenerModule
 type
     TextInterface* = ref object of JObject
 
+proc newTextInterface*(): TextInterface = TextInterface()
+
+
 
 method setTextWithOnMeasure*(this: TextInterface, text: string, textChangeListener: TextChangeListener) {.base.} =
         raise newJException("AbstractMethodError", "setTextWithOnMeasure")

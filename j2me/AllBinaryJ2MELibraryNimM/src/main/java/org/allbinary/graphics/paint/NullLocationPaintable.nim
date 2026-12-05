@@ -26,6 +26,7 @@ type
 proc newNullLocationPaintable*(): NullLocationPaintable
 proc getInstance*(t: typedesc[NullLocationPaintable]): NullLocationPaintable {.discardable.}
 
+
 var NullLocationPaintable_instanceCValue: NullLocationPaintable
 var NullLocationPaintable_instanceCSet = false
 proc instanceC*(t: typedesc[NullLocationPaintable]): NullLocationPaintable =
@@ -33,6 +34,7 @@ proc instanceC*(t: typedesc[NullLocationPaintable]): NullLocationPaintable =
         NullLocationPaintable_instanceCSet = true
         NullLocationPaintable_instanceCValue = newNullLocationPaintable()
     NullLocationPaintable_instanceCValue
+
 
 proc initNullLocationPaintable*(this: NullLocationPaintable) =
     initLocationPaintable(this)
@@ -43,6 +45,12 @@ proc newNullLocationPaintable*(): NullLocationPaintable =
 
 proc getInstance*(t: typedesc[NullLocationPaintable]): NullLocationPaintable {.discardable.} =
         return NullLocationPaintable.instanceC
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullLocationPaintable() {.used.} =
+        discard NullLocationPaintable.getInstance()
+        discard NullLocationPaintable.instanceC
+
 
 when declared(newNullLocationPaintableHook0):
     newNullLocationPaintableHook0 = proc (): LocationPaintable = newNullLocationPaintable()

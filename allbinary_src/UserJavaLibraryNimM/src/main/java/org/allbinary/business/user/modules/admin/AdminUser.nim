@@ -1,51 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
 
-from org.allbinary.business.user.modules.User import User
+type
+    AdminUser* = ref object of User
+
+proc newAdminUser*(): AdminUser
+proc newAdminUser*(userHashMap: HashMap): AdminUser
+proc initAdminUser*(this: AdminUser)
+proc initAdminUser*(this: AdminUser, userHashMap: HashMap)
+method validateSession*(this: AdminUser, weblisketSession: WeblisketSessionInterface)
+method updateSession*(this: AdminUser, weblisketSession: WeblisketSessionInterface)
 
 
-class AdminUser(User):
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initAdminUser*(this: AdminUser) =
+        initUser(this)
 
-    def _constructor0(self) -> None:
-        super().__init__()
-    
+proc newAdminUser*(): AdminUser =
+    result = AdminUser()
+    initAdminUser(result)
 
-    def _constructor1(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(userHashMap)
-    
+proc initAdminUser*(this: AdminUser, userHashMap: HashMap) =
+        initUser(this, userHashMap)
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        super().validateSession(weblisketSession)
-        self.updateSession(weblisketSession)
-    
+proc newAdminUser*(userHashMap: HashMap): AdminUser =
+    result = AdminUser()
+    initAdminUser(result, userHashMap)
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        weblisketSession.setStoreName(self.getPermissions())
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method validateSession*(this: AdminUser, weblisketSession: WeblisketSessionInterface) =
+        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        this.updateSession(weblisketSession)
 
+method updateSession*(this: AdminUser, weblisketSession: WeblisketSessionInterface) =
+        weblisketSession.setStoreName(this.getPermissions())
+
+when declared(newAdminUserHook0):
+    newAdminUserHook0 = proc (): User = newAdminUser()
+
+when declared(newAdminUserHook1):
+    newAdminUserHook1 = proc (userHashMap: HashMap): User = newAdminUser(userHashMap)
 

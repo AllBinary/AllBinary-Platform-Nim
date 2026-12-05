@@ -1,47 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/visual/dhtml/html/HtmlTag as HtmlTagModule
+export HtmlTagModule
+
+type
+    HtmlTags* = ref object of JObject
+        htmlTagVector*: BasicArrayList
+
+proc newHtmlTags*(): HtmlTags
+proc initHtmlTags*(this: HtmlTags)
+method get*(this: HtmlTags, index: int32): HtmlTag {.base, discardable.}
+method add*(this: HtmlTags, htmlTag: HtmlTag) {.base.}
+method size*(this: HtmlTags): int32 {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-
-class HtmlTags:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.htmlTagVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlTags(this: HtmlTags) =
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.htmlTagVector = BasicArrayListD()
-    
+proc initHtmlTags*(this: HtmlTags) =
+        this.initFieldsHtmlTags()
+        this.htmlTagVector = newBasicArrayListD()
 
-    def get(self, index: int) -> HtmlTag:
-        return self.htmlTagVector.get(index)
-    
+proc newHtmlTags*(): HtmlTags =
+    result = HtmlTags()
+    initHtmlTags(result)
 
-    def add(self, htmlTag: HtmlTag) -> None:
-        self.htmlTagVector.add(htmlTag)
-    
+method get*(this: HtmlTags, index: int32): HtmlTag {.base, discardable.} =
+        return HtmlTag(JObject(this.htmlTagVector.get(index)))
 
-    def size(self) -> int:
-        return self.htmlTagVector.size()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
+method add*(this: HtmlTags, htmlTag: HtmlTag) {.base.} =
+        this.htmlTagVector.add(htmlTag)
 
+method size*(this: HtmlTags): int32 {.base, discardable.} =
+        return this.htmlTagVector.size()
 

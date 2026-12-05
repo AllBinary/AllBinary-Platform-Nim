@@ -28,6 +28,7 @@ proc initImageCreationUtil*(this: ImageCreationUtil)
 proc getInstance*(t: typedesc[ImageCreationUtil]): ImageCreationUtil {.discardable.}
 method createImageWH*(this: ImageCreationUtil, width: int32, height: int32): Image {.base, discardable.}
 method createImage*(this: ImageCreationUtil, width: int32, height: int32, maxScaleX: float32, maxScaleY: float32): Image {.base, discardable.}
+
 import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
 export GameFeatureImageCacheFactoryModule
 
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[ImageCreationUtil]): ImageCreationUtil =
         ImageCreationUtil_instanceSet = true
         ImageCreationUtil_instanceValue = newImageCreationUtil()
     ImageCreationUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[ImageCreationUtil]): ImageCreationUtil {.discardable.} =
         return ImageCreationUtil.instance
@@ -55,6 +57,12 @@ method createImageWH*(this: ImageCreationUtil, width: int32, height: int32): Ima
         return image
 
 method createImage*(this: ImageCreationUtil, width: int32, height: int32, maxScaleX: float32, maxScaleY: float32): Image {.base, discardable.} =
-        let image: Image = GameFeatureImageCacheFactory.getInstance().get(jClassName(this), jToInt32(float64((float32(width) * maxScaleX))) +% 1, jToInt32(float64((float32(height) * maxScaleY))) +% 1)
+        let image: Image = GameFeatureImageCacheFactory.getInstance().get(jClassName(this), jToInt32(float64((float32(float32(width)) * maxScaleX))) +% 1, jToInt32(float64((float32(float32(height)) * maxScaleY))) +% 1)
         return image
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageCreationUtil() {.used.} =
+        discard ImageCreationUtil.getInstance()
+        discard ImageCreationUtil.instance
+
 

@@ -66,6 +66,7 @@ method reset*(this: TitleAnimation)
 method previousFrame*(this: TitleAnimation)
 method paintFrameXY*(this: TitleAnimation, graphics: Graphics, frame: int32, x: int32, y: int32) {.base.}
 method paintXY*(this: TitleAnimation, graphics: Graphics, ax: int32, ay: int32)
+
 import org/allbinary/animation/IndexedAnimationBehavior as IndexedAnimationBehaviorModule
 export IndexedAnimationBehaviorModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -182,6 +183,11 @@ method paintXY*(this: TitleAnimation, graphics: Graphics, ax: int32, ay: int32) 
                 if (not jSame(this.basicColorArray[index], this.CLEAR_COLOR)):
                     this.basicSetColorUtil.setBasicColorP(graphics, this.basicColorArray[index])
                 this.animationInterfaceArray[index].paintXY(graphics, deltaX, deltaY)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTitleAnimation() {.used.} =
+        discard TitleAnimation.createAnimation(default(JArray[IndexedAnimation]), default(JArray[BasicColor]), default(JArray[int32]), default(JArray[int32]), default(int32), default(int32))
+
 
 when declared(newTitleAnimationHook7):
     newTitleAnimationHook7 = proc (animationInterfaceArray: JArray[IndexedAnimation], basicColorArray: JArray[BasicColor], dxArray: JArray[int32], dyArray: JArray[int32], y: int32, width: int32, animationBehavior: AnimationBehavior): SpecialAnimation = newTitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior)

@@ -1,99 +1,111 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogFormatUtil as LogFormatUtilModule
+export LogFormatUtilModule
+import org/allbinary/logic/communication/log/Log as LogModule
+export LogModule
 
 #ActualPlatform
-class LogUtil:
-    instance: LogUtil = None
+type
+    LogUtil* = ref object of JObject
+        logFormatUtil*: LogFormatUtil
+        LOG_SUCCESS*: string
 
-    def _init_fields(self) -> None:
-        self.logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()
-        self.LOG_SUCCESS: str = "org.allbinary: "
-    
+proc newLogUtil*(): LogUtil
+proc initLogUtil*(this: LogUtil)
+proc getInstance*(t: typedesc[LogUtil]): LogUtil {.discardable.}
+method putL*(this: LogUtil, log: Log) {.base.}
+method putF*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string) {.base.}
+method putFS*(this: LogUtil, specialMessage: string, className: string, functionName: string) {.base.}
+method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string, exception: JObject) {.base.}
 
-    @staticmethod
-    def getInstance() -> LogUtil:
-        from jsinterop.annotations.JsMethod import JsMethod
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import playn/core/PlayN as PlayNModule
+export PlayNModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+
+var LogUtil_instanceValue: LogUtil
+var LogUtil_instanceSet = false
+proc instance*(t: typedesc[LogUtil]): LogUtil =
+    if not LogUtil_instanceSet:
+        LogUtil_instanceSet = true
+        LogUtil_instanceValue = newLogUtil()
+    LogUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsLogUtil(this: LogUtil) =
+    this.logFormatUtil = LogFormatUtil.getInstance()
+    this.LOG_SUCCESS = "org.allbinary: "
+    discard
+
+proc getInstance*(t: typedesc[LogUtil]): LogUtil {.discardable.} =
         return LogUtil.instance
-    
 
-    def __init__(self) -> None:
-        from jsinterop.annotations.JsConstructor import JsConstructor
-        self._init_fields()
-    
+proc initLogUtil*(this: LogUtil) =
+        this.initFieldsLogUtil()
+        discard
 
-    def putL(self, log: Log) -> None:
-        from jsinterop.annotations.JsMethod import JsMethod
-        if log is None:
+proc newLogUtil*(): LogUtil =
+    result = LogUtil()
+    initLogUtil(result)
+
+method putL*(this: LogUtil, log: Log) {.base.} =
+        if (jIsNil(log)):
             return
-        specialMessage: str = log.getSpecialMessage()
-        anyType: object = log.getObject()
-        functionName: str = log.getFunctionName()
-        exception: object = log.getThrowable()
-        self.put(specialMessage, anyType, functionName, exception)
-    
+        let specialMessage: string = log.getSpecialMessage()
+        let anyType: JObject = log.getObject()
+        let functionName: string = log.getFunctionName()
+        let exception: JObject = log.getThrowable()
+        this.put(specialMessage, anyType, functionName, exception)
 
-    def putF(self, specialMessage: str, anyType: object, functionName: str) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from playn.core.PlayN import PlayN
-        from jsinterop.annotations.JsMethod import JsMethod
-        className: str = PreLogUtil.getClassName(anyType)
-        if className is None:
+method putF*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string) {.base.} =
+        var className: string = PreLogUtil.getClassName(anyType)
+        if (jIsNil(className)):
             className = CommonStrings.getInstance().EMPTY
-        message: str = self.logFormatUtil.getS(className, functionName, specialMessage)
-        playN: PlayN = PlayN.getInstance()
-        playN.log().debug(self.LOG_SUCCESS + message)
-    
+        let message: string = this.logFormatUtil.getS(className, functionName, specialMessage)
+        let playN: PlayN = PlayN.getInstance()
+        playN.log().debug(jstr(this.LOG_SUCCESS) & jstr(message))
 
-    def putFS(self, specialMessage: str, className: str, functionName: str) -> None:
-        from playn.core.PlayN import PlayN
-        from jsinterop.annotations.JsMethod import JsMethod
-        message: str = self.logFormatUtil.getS(className, functionName, specialMessage)
-        playN: PlayN = PlayN.getInstance()
-        playN.log().debug(self.LOG_SUCCESS + message)
-    
+method putFS*(this: LogUtil, specialMessage: string, className: string, functionName: string) {.base.} =
+        let message: string = this.logFormatUtil.getS(className, functionName, specialMessage)
+        let playN: PlayN = PlayN.getInstance()
+        playN.log().debug(jstr(this.LOG_SUCCESS) & jstr(message))
 
-    def put(self, specialMessage: str, anyType: object, functionName: str, exception: object) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from playn.core.PlayN import PlayN
-        from jsinterop.annotations.JsMethod import JsMethod
-        className: str = PreLogUtil.getClassName(anyType)
-        if className is None:
+method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string, exception: JObject) {.base.} =
+        var className: string = PreLogUtil.getClassName(anyType)
+        if (jIsNil(className)):
             className = CommonStrings.getInstance().EMPTY
-        message: str = self.logFormatUtil.get(className, functionName, specialMessage, exception)
-        playN: PlayN = PlayN.getInstance()
-        if exception is not None:
-            playN.log().error(self.LOG_SUCCESS + message, exception)
+        let message: string = this.logFormatUtil.get(className, functionName, specialMessage, exception)
+        let playN: PlayN = PlayN.getInstance()
+        if (not jIsNil(exception)):
+            playN.log().error(jstr(this.LOG_SUCCESS) & jstr(message), jAsException(exception))
+            discard
         else:
-            playN.log().debug(self.LOG_SUCCESS + message)
-# from jsinterop.annotations.JsType import JsType
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from playn.core.PlayN import PlayN
-# from jsinterop.annotations.JsMethod import JsMethod
-# from jsinterop.annotations.JsConstructor import JsConstructor
-from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+            playN.log().debug(jstr(this.LOG_SUCCESS) & jstr(message))
 
+when defined(jStaticCheck):
+    proc jStaticCheckLogUtil() {.used.} =
+        discard LogUtil.getInstance()
+        discard LogUtil.instance
 
-def _LogUtil_instance() -> object:
-    return LogUtil()
-
-lazy_static(LogUtil, "instance", _LogUtil_instance)
 

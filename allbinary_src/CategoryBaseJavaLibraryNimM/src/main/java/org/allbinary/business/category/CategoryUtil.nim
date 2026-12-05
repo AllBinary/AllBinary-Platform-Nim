@@ -1,77 +1,79 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-import threading
+type
+    CategoryUtil* = ref object of JObject
+
+proc newCategoryUtil*(): CategoryUtil
+proc initCategoryUtil*(this: CategoryUtil)
+proc getPathLevel*(t: typedesc[CategoryUtil], categoryPath: AbPath): int32 {.discardable.}
+proc getNameFromNode*(t: typedesc[CategoryUtil], node: Node): string {.discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/apache/commons/lang3/StringUtils as StringUtilsModule
+export StringUtilsModule
+import org/w3c/dom/Attr as AttrModule
+export AttrModule
+import org/w3c/dom/NamedNodeMap as NamedNodeMapModule
+export NamedNodeMapModule
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
 
 
-class CategoryUtil:
-    _lock = threading.RLock()
-    
+proc initCategoryUtil*(this: CategoryUtil) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newCategoryUtil*(): CategoryUtil =
+    result = CategoryUtil()
+    initCategoryUtil(result)
 
-    @staticmethod
-    def getPathLevel(categoryPath: AbPath) -> int:
-        with CategoryUtil._lock:
-            return CategoryUtil._getPathLevel_unlocked(categoryPath)
-
-    @staticmethod
-    def _getPathLevel_unlocked(categoryPath: AbPath) -> int:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.apache.commons.lang3.StringUtils import StringUtils
-        count: int = StringUtils.countMatches(str(categoryPath), AbPathData.getInstance().SEPARATOR)
+proc getPathLevel*(t: typedesc[CategoryUtil], categoryPath: AbPath): int32 {.discardable.} =
+        var count: int32 = StringUtils.countMatches(categoryPath.toString(), AbPathData.getInstance().SEPARATOR)
         return count
-    
 
-    @staticmethod
-    def getNameFromNode(node: Node) -> str:
-        with CategoryUtil._lock:
-            return CategoryUtil._getNameFromNode_unlocked(node)
-
-    @staticmethod
-    def _getNameFromNode_unlocked(node: Node) -> str:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Attr import Attr
-        from org.w3c.dom.NamedNodeMap import NamedNodeMap
-        from org.w3c.dom.Node import Node
-        attributes: NamedNodeMap = node.getAttributes()
-        attrNode: Attr = attributes.getNamedItem(CategoryData.getInstance().LABEL)
-        if attrNode is not None:
+proc getNameFromNode*(t: typedesc[CategoryUtil], node: Node): string {.discardable.} =
+        var attributes: NamedNodeMap = node.getAttributes()
+        var attrNode: Attr = Attr(JObject(attributes.getNamedItem(CategoryData.getInstance().LABEL)))
+        if (not jIsNil(attrNode)):
             return attrNode.getValue()
         else:
-            labelNode: Node = DomSearchHelper.getNodeNoThrow(CategoryData.getInstance().LABEL, node.getChildNodes())
-            if labelNode is not None:
+            var labelNode: Node = DomSearchHelper.getNodeNoThrow(CategoryData.getInstance().LABEL, node.getChildNodes())
+            if (not jIsNil(labelNode)):
                 return DomNodeHelper.getTextNodeValue(labelNode)
         return StringUtil.getInstance().EMPTY_STRING
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.apache.commons.lang3.StringUtils import StringUtils
-# from org.w3c.dom.Attr import Attr
-# from org.w3c.dom.NamedNodeMap import NamedNodeMap
-# from org.w3c.dom.Node import Node
+
+when defined(jStaticCheck):
+    proc jStaticCheckCategoryUtil() {.used.} =
+        discard CategoryUtil.getPathLevel(default(AbPath))
+        discard CategoryUtil.getNameFromNode(default(Node))
 
 

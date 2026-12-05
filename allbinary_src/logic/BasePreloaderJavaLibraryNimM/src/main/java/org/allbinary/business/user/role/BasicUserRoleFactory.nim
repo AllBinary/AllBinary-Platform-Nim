@@ -47,6 +47,7 @@ type
 proc newBasicUserRoleFactory*(): BasicUserRoleFactory
 proc getInstance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory {.discardable.}
 
+
 var BasicUserRoleFactory_instanceValue: BasicUserRoleFactory
 var BasicUserRoleFactory_instanceSet = false
 proc instance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory =
@@ -54,6 +55,7 @@ proc instance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory =
         BasicUserRoleFactory_instanceSet = true
         BasicUserRoleFactory_instanceValue = newBasicUserRoleFactory()
     BasicUserRoleFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicUserRoleFactory(this: BasicUserRoleFactory) =
@@ -89,4 +91,10 @@ proc newBasicUserRoleFactory*(): BasicUserRoleFactory =
 
 proc getInstance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory {.discardable.} =
         return BasicUserRoleFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicUserRoleFactory() {.used.} =
+        discard BasicUserRoleFactory.getInstance()
+        discard BasicUserRoleFactory.instance
+
 

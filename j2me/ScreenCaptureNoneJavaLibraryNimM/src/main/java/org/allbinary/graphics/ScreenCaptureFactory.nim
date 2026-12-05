@@ -25,6 +25,7 @@ type
 
 proc newScreenCaptureFactory*(): ScreenCaptureFactory
 proc getInstance*(t: typedesc[ScreenCaptureFactory]): ScreenCapture {.discardable.}
+
 import org/allbinary/graphics/ScreenCaptureNoneFactory as ScreenCaptureNoneFactoryModule
 export ScreenCaptureNoneFactoryModule
 
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[ScreenCaptureFactory]): ScreenCapture =
         ScreenCaptureFactory_instanceValue = ScreenCaptureNoneFactory.getInstance()
     ScreenCaptureFactory_instanceValue
 
+
 proc initScreenCaptureFactory*(this: ScreenCaptureFactory) =
     discard
 
@@ -45,4 +47,10 @@ proc newScreenCaptureFactory*(): ScreenCaptureFactory =
 
 proc getInstance*(t: typedesc[ScreenCaptureFactory]): ScreenCapture {.discardable.} =
         return ScreenCaptureFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckScreenCaptureFactory() {.used.} =
+        discard ScreenCaptureFactory.getInstance()
+        discard ScreenCaptureFactory.instance
+
 

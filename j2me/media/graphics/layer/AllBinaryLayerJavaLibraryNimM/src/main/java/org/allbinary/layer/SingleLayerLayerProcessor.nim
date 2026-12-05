@@ -28,6 +28,7 @@ type
 proc newSingleLayerLayerProcessor*(): SingleLayerLayerProcessor
 proc initSingleLayerLayerProcessor*(this: SingleLayerLayerProcessor)
 method process*(this: SingleLayerLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/layer/SingleLayerLayerManager as SingleLayerLayerManagerModule
 export SingleLayerLayerManagerModule
 import org/allbinary/layer/LayerManager as LayerManagerModule

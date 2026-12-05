@@ -1,89 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/admin/storefront/StoreFrontComponent as StoreFrontComponentModule
+export StoreFrontComponentModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.admin.storefront.StoreFrontComponent import StoreFrontComponent
+type
+    EditValidationStoreFrontView* = ref object of StoreFrontComponent
+        logUtilOfEditValidationStoreFrontView*: LogUtil
+
+converter jAsValidationComponentInterface*(value: EditValidationStoreFrontView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: EditValidationStoreFrontView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: EditValidationStoreFrontView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: EditValidationStoreFrontView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: EditValidationStoreFrontView): ValidationInterface = cast[ValidationInterface](value)
+proc newEditValidationStoreFrontView*(transformInfoInterface: TransformInfoInterface): EditValidationStoreFrontView
+proc initEditValidationStoreFrontView*(this: EditValidationStoreFrontView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: EditValidationStoreFrontView): bool {.base, discardable.}
+method validationInfo*(this: EditValidationStoreFrontView): string {.base, discardable.}
+method toValidationInfoDoc*(this: EditValidationStoreFrontView): Document {.base, discardable.}
+method toValidationInfoNode*(this: EditValidationStoreFrontView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: EditValidationStoreFrontView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class EditValidationStoreFrontView(StoreFrontComponent, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsEditValidationStoreFrontView(this: EditValidationStoreFrontView) =
+    this.logUtilOfEditValidationStoreFrontView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initEditValidationStoreFrontView*(this: EditValidationStoreFrontView, transformInfoInterface: TransformInfoInterface) =
+        initStoreFrontComponent(this, transformInfoInterface)
+        this.initFieldsEditValidationStoreFrontView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newEditValidationStoreFrontView*(transformInfoInterface: TransformInfoInterface): EditValidationStoreFrontView =
+    result = EditValidationStoreFrontView()
+    initEditValidationStoreFrontView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
+method isValid*(this: EditValidationStoreFrontView): bool {.base, discardable.} =
         try:
-            valid: bool = True
-            if self.newStoreFrontInterface.isNameValid() == False:
-                valid = False
-            if StoreFrontFactory.getInstance(self.newStoreFrontInterface.getName()) is None:
-                valid = False
-            self.newStoreFrontInterface = StoreFrontFactory.getInstance(self.newStoreFrontInterface.getName())
+            var valid: bool = true
+            if this.newStoreFrontInterface.isNameValid() == false:
+                valid = false
+            if (jIsNil(StoreFrontFactory.getInstance(this.newStoreFrontInterface.getName()))):
+                valid = false
+            this.newStoreFrontInterface = StoreFrontFactory.getInstance(this.newStoreFrontInterface.getName())
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfEditValidationStoreFrontView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: EditValidationStoreFrontView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if self.newStoreFrontInterface.isNameValid() == False:
-                stringBuffer.append(self.newStoreFrontInterface.nameValidationInfo())
-            if StoreFrontFactory.getInstance(self.newStoreFrontInterface.getName()) is None:
-                stringBuffer.append(str(self.newStoreFrontInterface) + " does not exist.<br>")
+            var stringBuffer: StringMaker = newStringMaker()
+            if this.newStoreFrontInterface.isNameValid() == false:
+                stringBuffer.append(this.newStoreFrontInterface.nameValidationInfo())
+            if (jIsNil(StoreFrontFactory.getInstance(this.newStoreFrontInterface.getName()))):
+                stringBuffer.append(jstr(this.newStoreFrontInterface) & jstr(" does not exist.<br>"))
             return "Unkown Error"
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfEditValidationStoreFrontView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: EditValidationStoreFrontView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: EditValidationStoreFrontView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: EditValidationStoreFrontView): TransformInfoInterface {.discardable.} =
+        return procCall StoreFrontComponent(this).getTransformInfoInterface()
 
+when declared(newEditValidationStoreFrontViewHook1):
+    newEditValidationStoreFrontViewHook1 = proc (transformInfoInterface: TransformInfoInterface): StoreFrontComponent = newEditValidationStoreFrontView(transformInfoInterface)
 

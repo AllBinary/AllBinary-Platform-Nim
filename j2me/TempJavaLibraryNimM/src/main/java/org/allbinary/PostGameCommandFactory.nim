@@ -27,6 +27,7 @@ proc newPostGameCommandFactory*(): PostGameCommandFactory
 proc getInstance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory {.discardable.}
 method addCommands*(this: PostGameCommandFactory, canvas: Canvas) {.base.}
 
+
 var PostGameCommandFactory_instanceValue: PostGameCommandFactory
 var PostGameCommandFactory_instanceSet = false
 proc instance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory =
         PostGameCommandFactory_instanceSet = true
         PostGameCommandFactory_instanceValue = newPostGameCommandFactory()
     PostGameCommandFactory_instanceValue
+
 
 proc initPostGameCommandFactory*(this: PostGameCommandFactory) =
     discard
@@ -47,4 +49,10 @@ proc getInstance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory {
 
 method addCommands*(this: PostGameCommandFactory, canvas: Canvas) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckPostGameCommandFactory() {.used.} =
+        discard PostGameCommandFactory.getInstance()
+        discard PostGameCommandFactory.instance
+
 

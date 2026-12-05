@@ -132,3 +132,9 @@ method getLayerInterface*(this: DropCellPositionHistory, cellPosition: CellPosit
         else:
             return AllBinaryLayer.NULL_ALLBINARY_LAYER
 
+when defined(jStaticCheck):
+    proc jStaticCheckDropCellPositionHistory() {.used.} =
+        discard DropCellPositionHistory.getInstance()
+        discard DropCellPositionHistory.SINGLETON
+
+

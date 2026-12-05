@@ -27,6 +27,7 @@ proc newGameLayerUtil*(): GameLayerUtil
 proc initGameLayerUtil*(this: GameLayerUtil)
 proc isOnScreen*(t: typedesc[GameLayerUtil], layer: AllBinaryLayer): bool {.discardable.}
 proc isInside*(t: typedesc[GameLayerUtil], rectX1: int32, rectY1: int32, rectX2: int32, rectY2: int32, rect2X1: int32, rect2Y1: int32, rect2X2: int32, rect2Y2: int32): bool {.discardable.}
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/view/ViewPositionBase as ViewPositionBaseModule
@@ -51,4 +52,10 @@ proc isInside*(t: typedesc[GameLayerUtil], rectX1: int32, rectY1: int32, rectX2:
             return true
         else:
             return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameLayerUtil() {.used.} =
+        discard GameLayerUtil.isOnScreen(default(AllBinaryLayer))
+        discard GameLayerUtil.isInside(default(int32), default(int32), default(int32), default(int32), default(int32), default(int32), default(int32), default(int32))
+
 

@@ -59,6 +59,7 @@ method setSequence*(this: SpriteIndexedAnimation, sequence: JArray[int32])
 method getSequence*(this: SpriteIndexedAnimation): JArray[int32] {.discardable.}
 method close*(this: SpriteIndexedAnimation) {.base.}
 method finalize*(this: SpriteIndexedAnimation)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule

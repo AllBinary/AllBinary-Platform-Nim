@@ -1,42 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/BasicTransformer as BasicTransformerModule
+export BasicTransformerModule
 
-from org.allbinary.logic.visual.transform.BasicTransformer import BasicTransformer
+type
+    TransformInfoCustomUriTransformer* = ref object of BasicTransformer
+
+proc newTransformInfoCustomUriTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoCustomUriTransformer
+proc initTransformInfoCustomUriTransformer*(this: TransformInfoCustomUriTransformer, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface)
+
+import org/allbinary/data/tree/dom/BasicUriResolver as BasicUriResolverModule
+export BasicUriResolverModule
+import org/allbinary/data/tree/dom/CustomUriResolver as CustomUriResolverModule
+export CustomUriResolverModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactory as TransformInfoObjectConfigAndManipulatorFactoryModule
+export TransformInfoObjectConfigAndManipulatorFactoryModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
 
 
-class TransformInfoCustomUriTransformer(BasicTransformer):
-    
+proc initTransformInfoCustomUriTransformer*(this: TransformInfoCustomUriTransformer, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) =
+        initBasicTransformer(this, abeClientInformation, transformInfoInterface)
+        let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigInterface(JObject(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)))
+        this.setURIResolver(URIResolver(JObject(newCustomUriResolver(transformInfoObjectConfigInterface.getImportUriPath(), BasicUriResolver(JObject(this.getURIResolver()))))))
 
-    def __init__(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-        from org.allbinary.data.tree.dom.CustomUriResolver import CustomUriResolver
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        super().__init__(abeClientInformation, transformInfoInterface)
-        transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
-        self.setURIResolver(CustomUriResolver(transformInfoObjectConfigInterface.getImportUriPath(), self.getURIResolver()))
-# from javax.xml.transform.URIResolver import URIResolver
-# from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-# from org.allbinary.data.tree.dom.CustomUriResolver import CustomUriResolver
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
+proc newTransformInfoCustomUriTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoCustomUriTransformer =
+    result = TransformInfoCustomUriTransformer()
+    initTransformInfoCustomUriTransformer(result, abeClientInformation, transformInfoInterface)
 
+when declared(newTransformInfoCustomUriTransformerHook2):
+    newTransformInfoCustomUriTransformerHook2 = proc (abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): BasicTransformer = newTransformInfoCustomUriTransformer(abeClientInformation, transformInfoInterface)
 

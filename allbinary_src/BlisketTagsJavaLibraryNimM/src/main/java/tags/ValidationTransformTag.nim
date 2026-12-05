@@ -1,138 +1,164 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/TransformTag as TransformTagModule
+export TransformTagModule
 
-from tags.TransformTag import TransformTag
+type
+    ValidationTransformTag* = ref object of TransformTag
+        logUtilOfValidationTransformTag*: LogUtil
+        xslFile*: string
+        logic*: bool
+
+proc newValidationTransformTag*(): ValidationTransformTag
+proc initValidationTransformTag*(this: ValidationTransformTag)
+method setXsl*(this: ValidationTransformTag, value: string)
+method setLogic*(this: ValidationTransformTag, logic: bool)
+method isValid*(this: ValidationTransformTag): bool {.discardable.}
+method validationInfo*(this: ValidationTransformTag): string {.discardable.}
+method doStartTag*(this: ValidationTransformTag): int32 {.discardable.}
+method doEndTag*(this: ValidationTransformTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import taghelpers/ValidatedViewHelperFactory as ValidatedViewHelperFactoryModule
+export ValidatedViewHelperFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ValidationTransformTag(TransformTag):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.xslFile: str = None
-        self.logic: bool = None
+# Java field initializers run after the base initializer
+proc initFieldsValidationTransformTag(this: ValidationTransformTag) =
+    this.logUtilOfValidationTransformTag = LogUtil.getInstance()
+    this.xslFile = ""
     
+    discard
 
-    def __init__(self) -> None:
-        from taghelpers.ValidatedViewHelperFactory import ValidatedViewHelperFactory
-        super().__init__(ValidatedViewHelperFactory())
-        self._init_fields()
-        self.logic = True
-    
+proc initValidationTransformTag*(this: ValidationTransformTag) =
+        initTransformTag(this, newValidatedViewHelperFactory())
+        this.initFieldsValidationTransformTag()
+        this.logic = true
 
-    def setXsl(self, value: str) -> None:
-        self.xslFile = value
-        self.setTemplateFile(self.xslFile)
-    
+proc newValidationTransformTag*(): ValidationTransformTag =
+    result = ValidationTransformTag()
+    initValidationTransformTag(result)
 
-    def setLogic(self, logic: bool) -> None:
-        self.logic = logic
-    
+method setXsl*(this: ValidationTransformTag, value: string) =
+        this.xslFile = value
+        this.setTemplateFile(this.xslFile)
 
-    # throws Exception
-    def isValid(self) -> bool:
+method setLogic*(this: ValidationTransformTag, logic: bool) =
+        this.logic = logic
+
+method isValid*(this: ValidationTransformTag): bool {.discardable.} =
         try:
-            helperClass: type = type(self.getHelper())
-            method: Method = helperClass.getMethod(self.commonStrings.IS_VALID, None)
-            result: bool = method.invoke(self.getHelper(), None)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.IS_VALID, e)
+            var helperClass: string = jClassName(this.getHelper())
+            var `method`: Method = helperClass.getMethod(this.commonStrings.IS_VALID, nil)
+            var jresult: bool = jUnboxBoolean(`method`.invoke(this.getHelper(), nil))
+            return jresult.booleanValue()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfValidationTransformTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.IS_VALID, e)
             raise e
-    
 
-    # throws Exception
-    def validationInfo(self) -> str:
+method validationInfo*(this: ValidationTransformTag): string {.discardable.} =
         try:
-            addressHelperClass: type = type(self.getHelper())
-            method: Method = addressHelperClass.getMethod("validationInfo", None)
-            result: str = method.invoke(self.getHelper(), None)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "validationInfo()", e)
+            var addressHelperClass: string = jClassName(this.getHelper())
+            var `method`: Method = addressHelperClass.getMethod("validationInfo", nil)
+            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfValidationTransformTag.put(this.commonStrings.EXCEPTION, this, "validationInfo()", e)
             raise e
-    
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: ValidationTransformTag): int32 {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                stringBuffer: StringMaker = StringMaker()
-                request: HttpServletRequest = self.pageContext.getRequest()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                var stringBuffer: StringMaker = newStringMaker()
+                var request: HttpServletRequest = HttpServletRequest(JObject(this.pageContext.getRequest()))
                 stringBuffer.append("ValidationViewTag Start For: ")
-                stringBuffer.append(self.getName())
+                stringBuffer.append(this.getName())
                 stringBuffer.append("\nView FIle: ")
-                stringBuffer.append(self.getObjectFile())
+                stringBuffer.append(this.getObjectFile())
                 stringBuffer.append("\nRequest URI: ")
                 stringBuffer.append(request.getRequestURI())
-                self.logUtil.putF(str(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            self.setHelper()
-            if self.isValid():
-                super().doStartTag()
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                    stringBuffer: StringMaker = StringMaker()
+                this.logUtilOfValidationTransformTag.putF(stringBuffer.toString(), this, this.tagStrings.DO_START_TAG)
+            this.setHelper()
+            if this.isValid():
+                jSuperStatement(procCall TransformTag(this).doStartTag())
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("View File: ")
-                    stringBuffer.append(self.getObjectFile())
+                    stringBuffer.append(this.getObjectFile())
                     stringBuffer.append("\nLogic includes body if true=")
-                    stringBuffer.appendboolean(self.logic)
-                    self.logUtil.putF(str(stringBuffer), self, self.tagStrings.DO_START_TAG)
-                if self.logic:
-                    return self.EVAL_BODY_INCLUDE
+                    stringBuffer.appendboolean(this.logic)
+                    this.logUtilOfValidationTransformTag.putF(stringBuffer.toString(), this, this.tagStrings.DO_START_TAG)
+                if this.logic:
+                    return TransformTag.EVAL_BODY_INCLUDE
                 else:
-                    return self.SKIP_BODY
+                    return TransformTag.SKIP_BODY
             else:
-                self.pageContext.getOut().print_(self.validationInfo())
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                    stringBuffer: StringMaker = StringMaker()
+                this.pageContext.getOut().print(this.validationInfo())
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("View File: ")
-                    stringBuffer.append(self.getObjectFile())
+                    stringBuffer.append(this.getObjectFile())
                     stringBuffer.append("\nisValid()=false")
                     stringBuffer.append("\nLogic skips body if true=")
-                    stringBuffer.appendboolean(self.logic)
-                    self.logUtil.putF(str(stringBuffer), self, self.tagStrings.DO_START_TAG)
-                if self.logic:
-                    return self.SKIP_BODY
+                    stringBuffer.appendboolean(this.logic)
+                    this.logUtilOfValidationTransformTag.putF(stringBuffer.toString(), this, this.tagStrings.DO_START_TAG)
+                if this.logic:
+                    return TransformTag.SKIP_BODY
                 else:
-                    return self.EVAL_BODY_INCLUDE
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-    
+                    return TransformTag.EVAL_BODY_INCLUDE
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TransformTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TransformTag.SKIP_BODY
 
-    def doEndTag(self) -> int:
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF("Tag Ended", self, "doEndTag")
-        self.logic = True
-        return super().doEndTag()
-# from java.lang.reflect.Method import Method
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from taghelpers.ValidatedViewHelperFactory import ValidatedViewHelperFactory
+method doEndTag*(this: ValidationTransformTag): int32 {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtilOfValidationTransformTag.putF("Tag Ended", this, "doEndTag")
+        this.logic = true
+        return procCall TransformTag(this).doEndTag()
 
+when declared(newValidationTransformTagHook0):
+    newValidationTransformTagHook0 = proc (): TransformTag = newValidationTransformTag()
 

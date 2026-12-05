@@ -26,6 +26,7 @@ type
 proc newDiagonalDownRightTouchInputToGameKeyEventAction*(): DiagonalDownRightTouchInputToGameKeyEventAction
 proc initDiagonalDownRightTouchInputToGameKeyEventAction*(this: DiagonalDownRightTouchInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[DiagonalDownRightTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[DiagonalDownRightTouchInputToGameKeyEventAction], 
     DiagonalDownRightTouchInputToGameKeyEventAction_instanceSet = true
     DiagonalDownRightTouchInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[DiagonalDownRightTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if DiagonalDownRightTouchInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             DiagonalDownRightTouchInputToGameKeyEventAction.instance = newDiagonalDownRightTouchInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initDiagonalDownRightTouchInputToGameKeyEventAction*(this: DiagonalDownRigh
 proc newDiagonalDownRightTouchInputToGameKeyEventAction*(): DiagonalDownRightTouchInputToGameKeyEventAction =
     result = DiagonalDownRightTouchInputToGameKeyEventAction()
     initDiagonalDownRightTouchInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDiagonalDownRightTouchInputToGameKeyEventAction() {.used.} =
+        discard DiagonalDownRightTouchInputToGameKeyEventAction.getInstance()
+        discard DiagonalDownRightTouchInputToGameKeyEventAction.instance
+
 
 when declared(newDiagonalDownRightTouchInputToGameKeyEventActionHook0):
     newDiagonalDownRightTouchInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newDiagonalDownRightTouchInputToGameKeyEventAction()

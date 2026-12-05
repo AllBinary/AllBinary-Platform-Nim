@@ -37,6 +37,7 @@ proc initNumberLayersSequenceAI*(this: NumberLayersSequenceAI, numberOfEnemiesLe
 method processAI*(this: NumberLayersSequenceAI, allBinaryLayerManager: AllBinaryLayerManager)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsNumberLayersSequenceAI(this: NumberLayersSequenceAI) =
     

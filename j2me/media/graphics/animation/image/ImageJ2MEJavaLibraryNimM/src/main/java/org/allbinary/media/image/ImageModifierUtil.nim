@@ -34,6 +34,7 @@ method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]
 method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
 method reset*(this: ImageModifierUtil) {.base.}
 
+
 var ImageModifierUtil_instanceValue: ImageModifierUtil
 var ImageModifierUtil_instanceSet = false
 proc instance*(t: typedesc[ImageModifierUtil]): ImageModifierUtil =
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[ImageModifierUtil]): ImageModifierUtil =
         ImageModifierUtil_instanceSet = true
         ImageModifierUtil_instanceValue = newImageModifierUtil()
     ImageModifierUtil_instanceValue
+
 
 proc initImageModifierUtil*(this: ImageModifierUtil) =
     discard
@@ -69,4 +71,10 @@ method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: i
 
 method reset*(this: ImageModifierUtil) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageModifierUtil() {.used.} =
+        discard ImageModifierUtil.getInstanceOrCreate()
+        discard ImageModifierUtil.instance
+
 

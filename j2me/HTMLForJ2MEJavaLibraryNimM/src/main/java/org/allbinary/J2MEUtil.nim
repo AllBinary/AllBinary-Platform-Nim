@@ -1,41 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    J2MEUtil* = ref object of JObject
+
+proc newJ2MEUtil*(): J2MEUtil
+proc initJ2MEUtil*(this: J2MEUtil)
+proc isJ2ME*(t: typedesc[J2MEUtil]): bool {.discardable.}
+proc isJ2SE*(t: typedesc[J2MEUtil]): bool {.discardable.}
+proc isHTML*(t: typedesc[J2MEUtil]): bool {.discardable.}
 
 
 
-class J2MEUtil:
-    
+proc initJ2MEUtil*(this: J2MEUtil) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newJ2MEUtil*(): J2MEUtil =
+    result = J2MEUtil()
+    initJ2MEUtil(result)
 
-    @staticmethod
-    def isJ2ME() -> bool:
-        return False
-    
+proc isJ2ME*(t: typedesc[J2MEUtil]): bool {.discardable.} =
+        return false
 
-    @staticmethod
-    def isJ2SE() -> bool:
-        return False
-    
+proc isJ2SE*(t: typedesc[J2MEUtil]): bool {.discardable.} =
+        return false
 
-    @staticmethod
-    def isHTML() -> bool:
-        return True
+proc isHTML*(t: typedesc[J2MEUtil]): bool {.discardable.} =
+        return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckJ2MEUtil() {.used.} =
+        discard J2MEUtil.isJ2ME()
+        discard J2MEUtil.isJ2SE()
+        discard J2MEUtil.isHTML()
 
 

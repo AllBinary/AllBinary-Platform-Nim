@@ -33,6 +33,7 @@ proc initGameCanvasNonBotPaintable*(this: GameCanvasNonBotPaintable, gameCanvas:
 method paint*(this: GameCanvasNonBotPaintable, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameCanvasNonBotPaintable(this: GameCanvasNonBotPaintable) =
     

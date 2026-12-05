@@ -1,100 +1,119 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/installer/Portion as PortionModule
+export PortionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/BasicTable as BasicTableModule
+export BasicTableModule
 
-from admin.taghelpers.BasicTable import BasicTable
+type
+    LogHelper* = ref object of BasicTable
+        logUtil*: LogUtil
+        portion*: Portion
+
+proc newLogHelper*(hashMap: HashMap, pageContext: PageContext): LogHelper
+proc initLogHelper*(this: LogHelper, hashMap: HashMap, pageContext: PageContext)
+method drop*(this: LogHelper): string {.discardable.}
+method create*(this: LogHelper): string {.discardable.}
+method restore*(this: LogHelper): string {.discardable.}
+method backup*(this: LogHelper): string {.discardable.}
+
+import org/allbinary/data/tables/log/LogTableEntity as LogTableEntityModule
+export LogTableEntityModule
+import org/allbinary/data/tables/log/LogTableEntityFactory as LogTableEntityFactoryModule
+export LogTableEntityFactoryModule
+import org/allbinary/logic/communication/sql/AbSqlTableUtil as AbSqlTableUtilModule
+export AbSqlTableUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class LogHelper(BasicTable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.portion: Portion = None
+# Java field initializers run after the base initializer
+proc initFieldsLogHelper(this: LogHelper) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.installer.Portion import Portion
-        super().__init__()
-        self._init_fields()
-        self.portion = Portion(hashMap)
-    
+proc initLogHelper*(this: LogHelper, hashMap: HashMap, pageContext: PageContext) =
+        initBasicTable(this)
+        this.initFieldsLogHelper()
+        this.portion = newPortion(hashMap)
 
-    def drop(self) -> str:
-        from org.allbinary.data.tables.log.LogTableEntityFactory import LogTableEntityFactory
+proc newLogHelper*(hashMap: HashMap, pageContext: PageContext): LogHelper =
+    result = LogHelper()
+    initLogHelper(result, hashMap, pageContext)
+
+method drop*(this: LogHelper): string {.discardable.} =
         try:
             return LogTableEntityFactory.getInstance().getLogTableEntityInstance().dropTable()
-        except Exception as e:
-            error: str = "Failed to drop log table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to drop log table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
             return error
-    
 
-    def create(self) -> str:
-        from org.allbinary.data.tables.log.LogTableEntityFactory import LogTableEntityFactory
+method create*(this: LogHelper): string {.discardable.} =
         try:
             return LogTableEntityFactory.getInstance().getLogTableEntityInstance().createTable()
-        except Exception as e:
-            error: str = "Failed to create new log table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "create()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to create new log table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
             return error
-    
 
-    def restore(self) -> str:
-        from org.allbinary.data.tables.log.LogTableEntity import LogTableEntity
-        from org.allbinary.data.tables.log.LogTableEntityFactory import LogTableEntityFactory
-        from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
+method restore*(this: LogHelper): string {.discardable.} =
         try:
-            success: str = "Restore Successful"
-            logTableEntity: LogTableEntity = LogTableEntityFactory.getInstance().getLogTableEntityInstance()
-            result: str = AbSqlTableUtil.getInstance().restoreTable(logTableEntity, self.portion)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "restore()")
-            return result
-        except Exception as e:
-            error: str = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "restore()", e)
+            let success: string = "Restore Successful"
+            let logTableEntity: LogTableEntity = LogTableEntityFactory.getInstance().getLogTableEntityInstance()
+            let jresult: string = AbSqlTableUtil.getInstance().restoreTable(logTableEntity, this.portion)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "restore()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to restore backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
             return error
-    
 
-    def backup(self) -> str:
-        from org.allbinary.data.tables.log.LogTableEntityFactory import LogTableEntityFactory
-        from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
+method backup*(this: LogHelper): string {.discardable.} =
         try:
-            success: str = "Backup Successful"
-            result: str = AbSqlTableUtil.getInstance().backupTable(LogTableEntityFactory.getInstance().getLogTableEntityInstance())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "backup()")
-            return result
-        except Exception as e:
-            error: str = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
+            let success: string = "Backup Successful"
+            let jresult: string = AbSqlTableUtil.getInstance().backupTable(LogTableEntityFactory.getInstance().getLogTableEntityInstance())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "backup()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to make backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.installer.Portion import Portion
-# from org.allbinary.data.tables.log.LogTableEntity import LogTableEntity
-# from org.allbinary.data.tables.log.LogTableEntityFactory import LogTableEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
 
+when declared(newLogHelperHook2):
+    newLogHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): BasicTable = newLogHelper(hashMap, pageContext)
 

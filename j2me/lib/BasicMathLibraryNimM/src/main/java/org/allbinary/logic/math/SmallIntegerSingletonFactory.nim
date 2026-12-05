@@ -41,6 +41,7 @@ method getAt*(this: SmallIntegerSingletonFactory, index: int32): int32 {.base, d
 method getAtNoThrow*(this: SmallIntegerSingletonFactory, index: int32): int32 {.base, discardable.}
 method createInstance*(this: SmallIntegerSingletonFactory, index: int32): int32 {.base, discardable.}
 method getString*(this: SmallIntegerSingletonFactory, index: int32): string {.base, discardable.}
+
 import org/allbinary/AndroidUtil as AndroidUtilModule
 export AndroidUtilModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -58,12 +59,13 @@ proc instance*(t: typedesc[SmallIntegerSingletonFactory]): SmallIntegerSingleton
         SmallIntegerSingletonFactory_instanceValue = newSmallIntegerSingletonFactory()
     SmallIntegerSingletonFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSmallIntegerSingletonFactory(this: SmallIntegerSingletonFactory) =
     this.NEGATIVE_MAX = 500
     this.POSITIVE_MAX = 0x2D1
     this.INTEGER_ARRAY = newJArray[int32](this.NEGATIVE_MAX +% this.POSITIVE_MAX, default(int32))
-    this.STRING_ARRAY = newJArray[string](this.NEGATIVE_MAX +% this.POSITIVE_MAX, default(string))
+    this.STRING_ARRAY = newJArray[system.string](this.NEGATIVE_MAX +% this.POSITIVE_MAX, "")
     this.MIN = 0
     this.lastMin = 0
     this.lastNegativeMin = 0
@@ -81,6 +83,7 @@ method getMin*(this: SmallIntegerSingletonFactory): int32 {.base, discardable.} 
                 let logUtil: LogUtil = LogUtil.getInstance()
                 logUtil.putF(newStringMaker().append("Android InputFactory was initialized before GameMidlet: ").appendint(this.MIN).toString(), this, "getMin")
                 this.initWithRange(0x291, 6)
+                discard
             else:
                 let logUtil: LogUtil = LogUtil.getInstance()
                 logUtil.putF(newStringMaker().append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ").appendint(this.MIN).toString(), this, "getMin")
@@ -149,7 +152,7 @@ method getAtNoThrow*(this: SmallIntegerSingletonFactory, index: int32): int32 {.
         return this.INTEGER_ARRAY[index +% this.NEGATIVE_MAX]
 
 method createInstance*(this: SmallIntegerSingletonFactory, index: int32): int32 {.base, discardable.} =
-        var integer: int32 = this.getAt(index)
+        var integer: int32 = jUnboxInteger(this.getAt(index))
         if (jIsNil(integer)):
             integer = index
         return integer
@@ -159,4 +162,10 @@ method getString*(this: SmallIntegerSingletonFactory, index: int32): string {.ba
         if (jIsNil(this.STRING_ARRAY[i])):
             this.STRING_ARRAY[i] = this.INTEGER_ARRAY[i].toString()
         return this.STRING_ARRAY[i]
+
+when defined(jStaticCheck):
+    proc jStaticCheckSmallIntegerSingletonFactory() {.used.} =
+        discard SmallIntegerSingletonFactory.getInstance()
+        discard SmallIntegerSingletonFactory.instance
+
 

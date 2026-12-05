@@ -23,6 +23,9 @@ export BasicVelocityInterfaceModule
 type
     VelocityInterface* = ref object of BasicVelocityInterface
 
+proc newVelocityInterface*(): VelocityInterface = VelocityInterface()
+
+
 
 method getMaxForwardVelocity*(this: VelocityInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getMaxForwardVelocity")

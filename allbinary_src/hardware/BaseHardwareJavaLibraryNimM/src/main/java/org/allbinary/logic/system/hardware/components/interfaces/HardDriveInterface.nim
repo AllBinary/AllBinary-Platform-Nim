@@ -21,4 +21,7 @@ import allbinary_java
 type
     HardDriveInterface* = ref object of JObject
 
+proc newHardDriveInterface*(): HardDriveInterface = HardDriveInterface()
+
+
 

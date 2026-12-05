@@ -1,167 +1,193 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
 
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    BasicItemValidation* = ref object of Validation
+        logUtil*: LogUtil
+        MAXWEIGHT*: int32
+        MAXPRICE*: int32
+        itemInterface*: ItemInterface
+
+proc newBasicItemValidation*(itemInterface: ItemInterface): BasicItemValidation
+proc initBasicItemValidation*(this: BasicItemValidation, itemInterface: ItemInterface)
+method isValid*(this: BasicItemValidation): bool {.discardable.}
+method validationInfo*(this: BasicItemValidation): string {.discardable.}
+method toValidationInfoDoc*(this: BasicItemValidation): Document {.discardable.}
+method toValidationInfoNode*(this: BasicItemValidation, document: Document): Node {.discardable.}
+
+import org/allbinary/logic/communication/sql/AbSqlData as AbSqlDataModule
+export AbSqlDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasicItemValidation(Validation):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.MAXWEIGHT: int = 14
-        self.MAXPRICE: int = 14
-        self.itemInterface: ItemInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicItemValidation(this: BasicItemValidation) =
+    this.logUtil = LogUtil.getInstance()
+    this.MAXWEIGHT = 14
+    this.MAXPRICE = 14
     
+    discard
 
-    def __init__(self, itemInterface: ItemInterface) -> None:
-        super().__init__()
-        self._init_fields()
-        self.itemInterface = itemInterface
-    
+proc initBasicItemValidation*(this: BasicItemValidation, itemInterface: ItemInterface) =
+        initValidation(this)
+        this.initFieldsBasicItemValidation()
+        this.itemInterface = itemInterface
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+proc newBasicItemValidation*(itemInterface: ItemInterface): BasicItemValidation =
+    result = BasicItemValidation()
+    initBasicItemValidation(result, itemInterface)
+
+method isValid*(this: BasicItemValidation): bool {.discardable.} =
         try:
-            if self.itemInterface.getId() is None or self.itemInterface.getId().length() < 1 or self.itemInterface.getId().length() > AbSqlData.MAXNUM:
-                return False
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            if self.itemInterface.getId() is not None and not stringValidationUtil.isNumber(self.itemInterface.getId()):
-                return False
-            if self.itemInterface.getNumber() is None or self.itemInterface.getNumber().length() < 1 or self.itemInterface.getNumber().length() > AbSqlData.MAXNUM:
-                return False
-            if self.itemInterface.getNumber() is not None and not stringValidationUtil.isNumber(self.itemInterface.getNumber()):
-                return False
-            if self.itemInterface.getInBaskets() is None or self.itemInterface.getInBaskets().length() < 1 or self.itemInterface.getInBaskets().length() > AbSqlData.MAXNUM:
-                return False
-            if self.itemInterface.getInBaskets() is not None and not stringValidationUtil.isNumber(self.itemInterface.getInBaskets()):
-                return False
-            if self.itemInterface.getWeight() is None or self.itemInterface.getWeight().length() < 1 or self.itemInterface.getWeight().length() > self.MAXWEIGHT:
-                return False
-            if self.itemInterface.getWeight() is not None and not stringValidationUtil.isNumber(self.itemInterface.getWeight()):
-                return False
-            if self.itemInterface.getEnabled() is None or self.itemInterface.getEnabled().length() < 1 or self.itemInterface.getEnabled().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.itemInterface.getNewOrUsed() is None or self.itemInterface.getNewOrUsed().length() < 1 or self.itemInterface.getNewOrUsed().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.itemInterface.getSummary() is None or self.itemInterface.getSummary().length() < 1 or self.itemInterface.getSummary().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.itemInterface.getDescription() is None or self.itemInterface.getDescription().length() < 1 or self.itemInterface.getDescription().length() > AbSqlData.MAXBLOB:
-                return False
-            if self.itemInterface.getKeywords() is None or self.itemInterface.getKeywords().length() < 1 or self.itemInterface.getKeywords().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.itemInterface.getCategory() is None or self.itemInterface.getCategory().length() < 1 or self.itemInterface.getCategory().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.itemInterface.getType() is None or self.itemInterface.getType().length() < 1 or self.itemInterface.getType().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.itemInterface.getPrice() is None or not self.itemInterface.getPrice().isValid():
-                return False
-            if self.itemInterface.getCustoms() is None or self.itemInterface.getCustoms().length() < 1 or self.itemInterface.getCustoms().length() > AbSqlData.MAXNUM:
-                return False
-            if self.itemInterface.getDownloads() is None or self.itemInterface.getDownloads().length() < 1 or self.itemInterface.getDownloads().length() > AbSqlData.MAXNUM:
-                return False
-            if self.itemInterface.getGroups() is None or self.itemInterface.getGroups().length() < 1 or self.itemInterface.getGroups().length() > AbSqlData.MAXNUM:
-                return False
-            if self.itemInterface.getOptions() is None or self.itemInterface.getOptions().length() < 1 or self.itemInterface.getOptions().length() > AbSqlData.MAXNUM:
-                return False
-            if self.itemInterface.getPermissions() is None or self.itemInterface.getPermissions().length() < 1 or self.itemInterface.getPermissions().length() > AbSqlData.MAXNUM:
-                return False
-            if self.itemInterface.getSpecials() is None or self.itemInterface.getSpecials().length() < 1 or self.itemInterface.getSpecials().length() > AbSqlData.MAXNUM:
-                return False
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+            if (jIsNil(this.itemInterface.getId())) or this.itemInterface.getId().length() < 1 or this.itemInterface.getId().length() > AbSqlData.MAXNUM:
+                return false
+            var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            if (not jIsNil(this.itemInterface.getId())) and (not stringValidationUtil.isNumber(this.itemInterface.getId())):
+                return false
+            if (jIsNil(this.itemInterface.getNumber())) or this.itemInterface.getNumber().length() < 1 or this.itemInterface.getNumber().length() > AbSqlData.MAXNUM:
+                return false
+            if (not jIsNil(this.itemInterface.getNumber())) and (not stringValidationUtil.isNumber(this.itemInterface.getNumber())):
+                return false
+            if (jIsNil(this.itemInterface.getInBaskets())) or this.itemInterface.getInBaskets().length() < 1 or this.itemInterface.getInBaskets().length() > AbSqlData.MAXNUM:
+                return false
+            if (not jIsNil(this.itemInterface.getInBaskets())) and (not stringValidationUtil.isNumber(this.itemInterface.getInBaskets())):
+                return false
+            if (jIsNil(this.itemInterface.getWeight())) or this.itemInterface.getWeight().length() < 1 or this.itemInterface.getWeight().length() > this.MAXWEIGHT:
+                return false
+            if (not jIsNil(this.itemInterface.getWeight())) and (not stringValidationUtil.isNumber(this.itemInterface.getWeight())):
+                return false
+            if (jIsNil(this.itemInterface.getEnabled())) or this.itemInterface.getEnabled().length() < 1 or this.itemInterface.getEnabled().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.itemInterface.getNewOrUsed())) or this.itemInterface.getNewOrUsed().length() < 1 or this.itemInterface.getNewOrUsed().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.itemInterface.getSummary())) or this.itemInterface.getSummary().length() < 1 or this.itemInterface.getSummary().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.itemInterface.getDescription())) or this.itemInterface.getDescription().length() < 1 or this.itemInterface.getDescription().length() > AbSqlData.MAXBLOB:
+                return false
+            if (jIsNil(this.itemInterface.getKeywords())) or this.itemInterface.getKeywords().length() < 1 or this.itemInterface.getKeywords().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.itemInterface.getCategory())) or this.itemInterface.getCategory().length() < 1 or this.itemInterface.getCategory().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.itemInterface.getType())) or this.itemInterface.getType().length() < 1 or this.itemInterface.getType().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.itemInterface.getPrice())) or (not this.itemInterface.getPrice().isValid()):
+                return false
+            if (jIsNil(this.itemInterface.getCustoms())) or this.itemInterface.getCustoms().length() < 1 or this.itemInterface.getCustoms().length() > AbSqlData.MAXNUM:
+                return false
+            if (jIsNil(this.itemInterface.getDownloads())) or this.itemInterface.getDownloads().length() < 1 or this.itemInterface.getDownloads().length() > AbSqlData.MAXNUM:
+                return false
+            if (jIsNil(this.itemInterface.getGroups())) or this.itemInterface.getGroups().length() < 1 or this.itemInterface.getGroups().length() > AbSqlData.MAXNUM:
+                return false
+            if (jIsNil(this.itemInterface.getOptions())) or this.itemInterface.getOptions().length() < 1 or this.itemInterface.getOptions().length() > AbSqlData.MAXNUM:
+                return false
+            if (jIsNil(this.itemInterface.getPermissions())) or this.itemInterface.getPermissions().length() < 1 or this.itemInterface.getPermissions().length() > AbSqlData.MAXNUM:
+                return false
+            if (jIsNil(this.itemInterface.getSpecials())) or this.itemInterface.getSpecials().length() < 1 or this.itemInterface.getSpecials().length() > AbSqlData.MAXNUM:
+                return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method validationInfo*(this: BasicItemValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if self.itemInterface.getId() is None or self.itemInterface.getId().length() < 1 or self.itemInterface.getId().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Id is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            if self.itemInterface.getId() is not None and not stringValidationUtil.isNumber(self.itemInterface.getId()):
+            var stringBuffer: StringMaker = newStringMaker()
+            if (jIsNil(this.itemInterface.getId())) or this.itemInterface.getId().length() < 1 or this.itemInterface.getId().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Id is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            if (not jIsNil(this.itemInterface.getId())) and (not stringValidationUtil.isNumber(this.itemInterface.getId())):
                 stringBuffer.append("Id is invalid. Must be > 0.<br />")
-            if self.itemInterface.getNumber() is None or self.itemInterface.getNumber().length() < 1 or self.itemInterface.getNumber().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Number of items is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getNumber() is not None and not stringValidationUtil.isNumber(self.itemInterface.getNumber()):
+            if (jIsNil(this.itemInterface.getNumber())) or this.itemInterface.getNumber().length() < 1 or this.itemInterface.getNumber().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Number of items is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            if (not jIsNil(this.itemInterface.getNumber())) and (not stringValidationUtil.isNumber(this.itemInterface.getNumber())):
                 stringBuffer.append("Number of items value is not a valid number.<br />")
-            if self.itemInterface.getInBaskets() is None or self.itemInterface.getInBaskets().length() < 1 or self.itemInterface.getInBaskets().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Number in baskets is invalid. Must be < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getInBaskets() is not None and not stringValidationUtil.isNumber(self.itemInterface.getInBaskets()):
+            if (jIsNil(this.itemInterface.getInBaskets())) or this.itemInterface.getInBaskets().length() < 1 or this.itemInterface.getInBaskets().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Number in baskets is invalid. Must be < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            if (not jIsNil(this.itemInterface.getInBaskets())) and (not stringValidationUtil.isNumber(this.itemInterface.getInBaskets())):
                 stringBuffer.append("In Baskets value is not a valid number.<br />")
-            if self.itemInterface.getWeight() is None or self.itemInterface.getWeight().length() < 1 or self.itemInterface.getWeight().length() > self.MAXWEIGHT:
-                stringBuffer.append("Weight value is invalid. Must be < " + str(self.MAXWEIGHT) + " and > 0 digits.<br />")
-            if self.itemInterface.getWeight() is not None and not stringValidationUtil.isNumber(self.itemInterface.getWeight()):
+            if (jIsNil(this.itemInterface.getWeight())) or this.itemInterface.getWeight().length() < 1 or this.itemInterface.getWeight().length() > this.MAXWEIGHT:
+                stringBuffer.append(jstr(jstr("Weight value is invalid. Must be < ") & jstr(this.MAXWEIGHT)) & jstr(" and > 0 digits.<br />"))
+            if (not jIsNil(this.itemInterface.getWeight())) and (not stringValidationUtil.isNumber(this.itemInterface.getWeight())):
                 stringBuffer.append("Weight value is not a valid number.<br />")
-            if self.itemInterface.getEnabled() is None or self.itemInterface.getEnabled().length() < 1 or self.itemInterface.getEnabled().length() > AbSqlData.MAXSTRING:
-                stringBuffer.append("For Sale value is invalid. Must be < " + str(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getNewOrUsed() is None or self.itemInterface.getNewOrUsed().length() < 1 or self.itemInterface.getNewOrUsed().length() > AbSqlData.MAXSTRING:
-                stringBuffer.append("New Or Used value is invalid. Must be < " + str(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getSummary() is None or self.itemInterface.getSummary().length() < 1 or self.itemInterface.getSummary().length() > AbSqlData.MAXSTRING:
-                stringBuffer.append("Summary value is invalid. Must be < " + str(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getDescription() is None or self.itemInterface.getDescription().length() < 1 or self.itemInterface.getDescription().length() > AbSqlData.MAXBLOB:
-                stringBuffer.append("Description value is invalid. Must be < " + str(AbSqlData.MAXBLOB) + " and > 0 characters long.<br />")
-            if self.itemInterface.getKeywords() is None or self.itemInterface.getKeywords().length() < 1 or self.itemInterface.getKeywords().length() > AbSqlData.MAXSTRING:
-                stringBuffer.append("Keywords value is invalid. Must be < " + str(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getCategory() is None or self.itemInterface.getCategory().length() < 1 or self.itemInterface.getCategory().length() > AbSqlData.MAXSTRING:
-                stringBuffer.append("Category value is invalid. Must be < " + str(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getType() is None or self.itemInterface.getType().length() < 1 or self.itemInterface.getType().length() > AbSqlData.MAXSTRING:
-                stringBuffer.append("Type value is invalid. Must be < " + str(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />")
-            if self.itemInterface.getPrice() is None or not self.itemInterface.getPrice().isValid():
-                stringBuffer.append("Price value is invalid. Must be < " + str(self.MAXPRICE) + " and > 0 in length.<br />")
-            if self.itemInterface.getCustoms() is None or self.itemInterface.getCustoms().length() < 1 or self.itemInterface.getCustoms().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Custom items value is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getDownloads() is None or self.itemInterface.getDownloads().length() < 1 or self.itemInterface.getDownloads().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Downloadable item value is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getGroups() is None or self.itemInterface.getGroups().length() < 1 or self.itemInterface.getGroups().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Group item value is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getOptions() is None or self.itemInterface.getOptions().length() < 1 or self.itemInterface.getOptions().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Option item value is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getPermissions() is None or self.itemInterface.getPermissions().length() < 1 or self.itemInterface.getPermissions().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Permission item value is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            if self.itemInterface.getSpecials() is None or self.itemInterface.getSpecials().length() < 1 or self.itemInterface.getSpecials().length() > AbSqlData.MAXNUM:
-                stringBuffer.append("Special item value is invalid. Must be number < " + str(AbSqlData.MAXNUM) + " and > 0 digits.<br />")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            if (jIsNil(this.itemInterface.getEnabled())) or this.itemInterface.getEnabled().length() < 1 or this.itemInterface.getEnabled().length() > AbSqlData.MAXSTRING:
+                stringBuffer.append(jstr(jstr("For Sale value is invalid. Must be < ") & jstr(AbSqlData.MAXSTRING)) & jstr(" and > 0 characters long.<br />"))
+            if (jIsNil(this.itemInterface.getNewOrUsed())) or this.itemInterface.getNewOrUsed().length() < 1 or this.itemInterface.getNewOrUsed().length() > AbSqlData.MAXSTRING:
+                stringBuffer.append(jstr(jstr("New Or Used value is invalid. Must be < ") & jstr(AbSqlData.MAXSTRING)) & jstr(" and > 0 characters long.<br />"))
+            if (jIsNil(this.itemInterface.getSummary())) or this.itemInterface.getSummary().length() < 1 or this.itemInterface.getSummary().length() > AbSqlData.MAXSTRING:
+                stringBuffer.append(jstr(jstr("Summary value is invalid. Must be < ") & jstr(AbSqlData.MAXSTRING)) & jstr(" and > 0 characters long.<br />"))
+            if (jIsNil(this.itemInterface.getDescription())) or this.itemInterface.getDescription().length() < 1 or this.itemInterface.getDescription().length() > AbSqlData.MAXBLOB:
+                stringBuffer.append(jstr(jstr("Description value is invalid. Must be < ") & jstr(AbSqlData.MAXBLOB)) & jstr(" and > 0 characters long.<br />"))
+            if (jIsNil(this.itemInterface.getKeywords())) or this.itemInterface.getKeywords().length() < 1 or this.itemInterface.getKeywords().length() > AbSqlData.MAXSTRING:
+                stringBuffer.append(jstr(jstr("Keywords value is invalid. Must be < ") & jstr(AbSqlData.MAXSTRING)) & jstr(" and > 0 characters long.<br />"))
+            if (jIsNil(this.itemInterface.getCategory())) or this.itemInterface.getCategory().length() < 1 or this.itemInterface.getCategory().length() > AbSqlData.MAXSTRING:
+                stringBuffer.append(jstr(jstr("Category value is invalid. Must be < ") & jstr(AbSqlData.MAXSTRING)) & jstr(" and > 0 characters long.<br />"))
+            if (jIsNil(this.itemInterface.getType())) or this.itemInterface.getType().length() < 1 or this.itemInterface.getType().length() > AbSqlData.MAXSTRING:
+                stringBuffer.append(jstr(jstr("Type value is invalid. Must be < ") & jstr(AbSqlData.MAXSTRING)) & jstr(" and > 0 characters long.<br />"))
+            if (jIsNil(this.itemInterface.getPrice())) or (not this.itemInterface.getPrice().isValid()):
+                stringBuffer.append(jstr(jstr("Price value is invalid. Must be < ") & jstr(this.MAXPRICE)) & jstr(" and > 0 in length.<br />"))
+            if (jIsNil(this.itemInterface.getCustoms())) or this.itemInterface.getCustoms().length() < 1 or this.itemInterface.getCustoms().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Custom items value is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            if (jIsNil(this.itemInterface.getDownloads())) or this.itemInterface.getDownloads().length() < 1 or this.itemInterface.getDownloads().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Downloadable item value is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            if (jIsNil(this.itemInterface.getGroups())) or this.itemInterface.getGroups().length() < 1 or this.itemInterface.getGroups().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Group item value is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            if (jIsNil(this.itemInterface.getOptions())) or this.itemInterface.getOptions().length() < 1 or this.itemInterface.getOptions().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Option item value is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            if (jIsNil(this.itemInterface.getPermissions())) or this.itemInterface.getPermissions().length() < 1 or this.itemInterface.getPermissions().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Permission item value is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            if (jIsNil(this.itemInterface.getSpecials())) or this.itemInterface.getSpecials().length() < 1 or this.itemInterface.getSpecials().length() > AbSqlData.MAXNUM:
+                stringBuffer.append(jstr(jstr("Special item value is invalid. Must be number < ") & jstr(AbSqlData.MAXNUM)) & jstr(" and > 0 digits.<br />"))
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: BasicItemValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toValidationInfoNode*(this: BasicItemValidation, document: Document): Node {.discardable.} =
+        return nil
 
+when declared(newBasicItemValidationHook1):
+    newBasicItemValidationHook1 = proc (itemInterface: ItemInterface): Validation = newBasicItemValidation(itemInterface)
 

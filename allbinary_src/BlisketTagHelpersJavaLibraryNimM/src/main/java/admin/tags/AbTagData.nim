@@ -1,27 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    AbTagData* = ref object of JObject
+
+proc newAbTagData*(): AbTagData
+proc initAbTagData*(this: AbTagData)
+
+var AbTagData_PARENTValue: string
+var AbTagData_PARENTSet = false
+proc PARENT*(t: typedesc[AbTagData]): string =
+    if not AbTagData_PARENTSet:
+        AbTagData_PARENTSet = true
+        AbTagData_PARENTValue = "TAG_PARENT"
+    AbTagData_PARENTValue
 
 
 
-class AbTagData:
-    PARENT: str = "TAG_PARENT"
-    
+proc initAbTagData*(this: AbTagData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newAbTagData*(): AbTagData =
+    result = AbTagData()
+    initAbTagData(result)
 

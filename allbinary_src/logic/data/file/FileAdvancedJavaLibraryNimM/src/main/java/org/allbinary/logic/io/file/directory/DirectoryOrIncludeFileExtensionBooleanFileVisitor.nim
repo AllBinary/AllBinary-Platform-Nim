@@ -1,58 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.directory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/visitor/IncludeFileExtensionsBooleanFileVisitor as IncludeFileExtensionsBooleanFileVisitorModule
+export IncludeFileExtensionsBooleanFileVisitorModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor import IncludeFileExtensionsBooleanFileVisitor
+type
+    DirectoryOrIncludeFileExtensionBooleanFileVisitor* = ref object of IncludeFileExtensionsBooleanFileVisitor
+        includesString*: string
+
+proc newDirectoryOrIncludeFileExtensionBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): DirectoryOrIncludeFileExtensionBooleanFileVisitor
+proc newDirectoryOrIncludeFileExtensionBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList, includesString: string): DirectoryOrIncludeFileExtensionBooleanFileVisitor
+proc initDirectoryOrIncludeFileExtensionBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList)
+proc initDirectoryOrIncludeFileExtensionBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList, includesString: string)
+method visit*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, file: AbFile): bool {.discardable.}
 
 
-class DirectoryOrIncludeFileExtensionBooleanFileVisitor(IncludeFileExtensionsBooleanFileVisitor):
 
-    def _init_fields(self) -> None:
-        self.includesString: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsDirectoryOrIncludeFileExtensionBooleanFileVisitor(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor) =
     
+    discard
 
-    def _constructor1(self, filterStringBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().__init__(filterStringBasicArrayList)
-        self._init_fields()
-        self.includesString = None
-    
+proc initDirectoryOrIncludeFileExtensionBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList) =
+        initIncludeFileExtensionsBooleanFileVisitor(this, filterStringBasicArrayList)
+        this.initFieldsDirectoryOrIncludeFileExtensionBooleanFileVisitor()
+        this.includesString = nil
 
-    def _constructor2(self, filterStringBasicArrayList: BasicArrayList, includesString: str) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().__init__(filterStringBasicArrayList)
-        self._init_fields()
-        self.includesString = includesString
-    
+proc newDirectoryOrIncludeFileExtensionBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): DirectoryOrIncludeFileExtensionBooleanFileVisitor =
+    result = DirectoryOrIncludeFileExtensionBooleanFileVisitor()
+    initDirectoryOrIncludeFileExtensionBooleanFileVisitor(result, filterStringBasicArrayList)
 
-    def visit(self, file: AbFile) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
+proc initDirectoryOrIncludeFileExtensionBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList, includesString: string) =
+        initIncludeFileExtensionsBooleanFileVisitor(this, filterStringBasicArrayList)
+        this.initFieldsDirectoryOrIncludeFileExtensionBooleanFileVisitor()
+        this.includesString = includesString
+
+proc newDirectoryOrIncludeFileExtensionBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList, includesString: string): DirectoryOrIncludeFileExtensionBooleanFileVisitor =
+    result = DirectoryOrIncludeFileExtensionBooleanFileVisitor()
+    initDirectoryOrIncludeFileExtensionBooleanFileVisitor(result, filterStringBasicArrayList, includesString)
+
+method visit*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, file: AbFile): bool {.discardable.} =
         if file.isDirectory():
-            return True
-        if self.includesString is None or file.getAbsolutePath().indexOf(self.includesString) >= 0:
-            return super().visit(file)
+            return true
+        if (jIsNil(this.includesString)) or file.getAbsolutePath().indexOf(this.includesString) >= 0:
+            return procCall IncludeFileExtensionsBooleanFileVisitor(this).visit(file)
         else:
-            return False
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+            return false
 
+when declared(newDirectoryOrIncludeFileExtensionBooleanFileVisitorHook1):
+    newDirectoryOrIncludeFileExtensionBooleanFileVisitorHook1 = proc (filterStringBasicArrayList: BasicArrayList): IncludeFileExtensionsBooleanFileVisitor = newDirectoryOrIncludeFileExtensionBooleanFileVisitor(filterStringBasicArrayList)
+
+when declared(newDirectoryOrIncludeFileExtensionBooleanFileVisitorHook2):
+    newDirectoryOrIncludeFileExtensionBooleanFileVisitorHook2 = proc (filterStringBasicArrayList: BasicArrayList, includesString: string): IncludeFileExtensionsBooleanFileVisitor = newDirectoryOrIncludeFileExtensionBooleanFileVisitor(filterStringBasicArrayList, includesString)
 

@@ -79,6 +79,12 @@ method getString*(this: Unit2DecalGameResources): string {.discardable.} =
         else:
             return procCall BasicGameResources(this).getString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckUnit2DecalGameResources() {.used.} =
+        discard Unit2DecalGameResources.getInstance()
+        discard Unit2DecalGameResources.instance
+
+
 when declared(newUnit2DecalGameResourcesHook0):
     newUnit2DecalGameResourcesHook0 = proc (): BasicGameResources = newUnit2DecalGameResources()
 

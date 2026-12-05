@@ -25,6 +25,7 @@ proc newTextChangeListener*(): TextChangeListener
 proc getInstance*(t: typedesc[TextChangeListener]): TextChangeListener {.discardable.}
 method onMeasure*(this: TextChangeListener) {.base.}
 
+
 var TextChangeListener_instanceValue: TextChangeListener
 var TextChangeListener_instanceSet = false
 proc instance*(t: typedesc[TextChangeListener]): TextChangeListener =
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[TextChangeListener]): TextChangeListener =
         TextChangeListener_instanceSet = true
         TextChangeListener_instanceValue = newTextChangeListener()
     TextChangeListener_instanceValue
+
 
 proc initTextChangeListener*(this: TextChangeListener) =
     discard
@@ -45,4 +47,10 @@ proc getInstance*(t: typedesc[TextChangeListener]): TextChangeListener {.discard
 
 method onMeasure*(this: TextChangeListener) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckTextChangeListener() {.used.} =
+        discard TextChangeListener.getInstance()
+        discard TextChangeListener.instance
+
 

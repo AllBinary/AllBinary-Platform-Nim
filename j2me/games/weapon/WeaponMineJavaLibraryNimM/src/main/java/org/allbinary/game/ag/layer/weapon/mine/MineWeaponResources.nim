@@ -29,6 +29,7 @@ type
 proc newMineWeaponResources*(): MineWeaponResources
 proc initMineWeaponResources*(this: MineWeaponResources)
 proc getInstance*(t: typedesc[MineWeaponResources]): MineWeaponResources {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[MineWeaponResources]): JObject =
 proc `instance=`*(t: typedesc[MineWeaponResources], value: JObject) =
     MineWeaponResources_instanceSet = true
     MineWeaponResources_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMineWeaponResources(this: MineWeaponResources) =
@@ -70,6 +72,12 @@ proc initMineWeaponResources*(this: MineWeaponResources) =
 proc newMineWeaponResources*(): MineWeaponResources =
     result = MineWeaponResources()
     initMineWeaponResources(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMineWeaponResources() {.used.} =
+        discard MineWeaponResources.getInstance()
+        discard MineWeaponResources.instance
+
 
 when declared(newMineWeaponResourcesHook0):
     newMineWeaponResourcesHook0 = proc (): BasicGameResources = newMineWeaponResources()

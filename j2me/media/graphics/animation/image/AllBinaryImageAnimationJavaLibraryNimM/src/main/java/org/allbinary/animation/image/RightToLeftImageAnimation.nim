@@ -39,6 +39,7 @@ method previousFrame*(this: RightToLeftImageAnimation)
 method setFrame*(this: RightToLeftImageAnimation, index: int32)
 method update*(this: RightToLeftImageAnimation) {.base.}
 method paintXY*(this: RightToLeftImageAnimation, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/graphics/Anchor as AnchorModule

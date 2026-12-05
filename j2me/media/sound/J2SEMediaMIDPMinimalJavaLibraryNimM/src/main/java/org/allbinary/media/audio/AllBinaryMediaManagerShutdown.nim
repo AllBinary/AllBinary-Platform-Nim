@@ -55,3 +55,9 @@ proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterfac
         logUtil.putF(commonStrings.START, AllBinaryMediaManagerShutdown.instance, "shutdown")
         AllBinaryMediaManager.shutdown(soundsFactoryInterface)
 
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManagerShutdown() {.used.} =
+        AllBinaryMediaManagerShutdown.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManagerShutdown.instance
+
+

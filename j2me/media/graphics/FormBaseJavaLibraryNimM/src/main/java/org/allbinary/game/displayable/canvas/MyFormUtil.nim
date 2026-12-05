@@ -36,6 +36,7 @@ proc newMyFormUtil*(): MyFormUtil
 proc getInstance*(t: typedesc[MyFormUtil]): MyFormUtil {.discardable.}
 method updateMeasurement*(this: MyFormUtil, graphics: Graphics) {.base.}
 method getPopupMenuRectangle*(this: MyFormUtil): Rectangle {.base, discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
@@ -60,6 +61,7 @@ proc instance*(t: typedesc[MyFormUtil]): MyFormUtil =
         MyFormUtil_instanceSet = true
         MyFormUtil_instanceValue = newMyFormUtil()
     MyFormUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMyFormUtil(this: MyFormUtil) =
@@ -88,9 +90,16 @@ method updateMeasurement*(this: MyFormUtil, graphics: Graphics) {.base.} =
         let pointFactory: PointFactory = PointFactory.getInstance()
         if displayInfo.getLastHeight() < 320:
             this.popupMenuRectangle = newRectangle(pointFactory.createXY(0, 25), width, (font.getHeight() *% 4) +% 2)
+            discard
         else:
             this.popupMenuRectangle = newRectangle(pointFactory.createXY(0, displayInfo.getLastHalfHeight() -% 70), width, (font.getHeight() *% 5))
 
 method getPopupMenuRectangle*(this: MyFormUtil): Rectangle {.base, discardable.} =
         return this.popupMenuRectangle
+
+when defined(jStaticCheck):
+    proc jStaticCheckMyFormUtil() {.used.} =
+        discard MyFormUtil.getInstance()
+        discard MyFormUtil.instance
+
 

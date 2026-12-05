@@ -26,6 +26,7 @@ type
 proc newRollLeftOrientationInputToGameKeyEventAction*(): RollLeftOrientationInputToGameKeyEventAction
 proc initRollLeftOrientationInputToGameKeyEventAction*(this: RollLeftOrientationInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[RollLeftOrientationInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/gyro/OrientationMotionGestureFactory as OrientationMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[RollLeftOrientationInputToGameKeyEventAction], val
     RollLeftOrientationInputToGameKeyEventAction_instanceSet = true
     RollLeftOrientationInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[RollLeftOrientationInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if RollLeftOrientationInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             RollLeftOrientationInputToGameKeyEventAction.instance = newRollLeftOrientationInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initRollLeftOrientationInputToGameKeyEventAction*(this: RollLeftOrientation
 proc newRollLeftOrientationInputToGameKeyEventAction*(): RollLeftOrientationInputToGameKeyEventAction =
     result = RollLeftOrientationInputToGameKeyEventAction()
     initRollLeftOrientationInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckRollLeftOrientationInputToGameKeyEventAction() {.used.} =
+        discard RollLeftOrientationInputToGameKeyEventAction.getInstance()
+        discard RollLeftOrientationInputToGameKeyEventAction.instance
+
 
 when declared(newRollLeftOrientationInputToGameKeyEventActionHook0):
     newRollLeftOrientationInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newRollLeftOrientationInputToGameKeyEventAction()

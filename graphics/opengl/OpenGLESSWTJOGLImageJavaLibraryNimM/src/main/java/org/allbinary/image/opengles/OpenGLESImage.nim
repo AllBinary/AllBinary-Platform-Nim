@@ -1,145 +1,180 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-from javax.microedition.lcdui.Image import Image
-from org.allbinary.image.opengles.OpenGLSurfaceChangedInterface import OpenGLSurfaceChangedInterface
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL as GLModule
+export GLModule
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/platform/graphics/PlatformBitmapBase as PlatformBitmapBaseModule
+export PlatformBitmapBaseModule
+import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
+export PlatformBitmapBaseFactoryModule
+import org/allbinary/platform/opengles/PlatformTextureBaseFactory as PlatformTextureBaseFactoryModule
+export PlatformTextureBaseFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/image/opengles/OpenGLSurfaceChangedInterface as OpenGLSurfaceChangedInterfaceModule
+export OpenGLSurfaceChangedInterfaceModule
+import org/allbinary/image/opengles/OpenGLESImageProcessor as OpenGLESImageProcessorModule
+export OpenGLESImageProcessorModule
+import org/allbinary/image/opengles/OpenGLESImageTranslate as OpenGLESImageTranslateModule
+export OpenGLESImageTranslateModule
+import org/allbinary/image/opengles/OpenGLESImageProperties as OpenGLESImagePropertiesModule
+export OpenGLESImagePropertiesModule
 
 #OpenGLESSWTJOGLImageJavaLibrary
-class OpenGLESImage(Image, OpenGLSurfaceChangedInterface):
-    NULL_OPENGL_IMAGE: OpenGLESImage = None
-    texture2dList: BasicArrayList = None
-    TYPE: int = 4
+type
+    OpenGLESImage* = ref object of Image
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        textureFactory*: PlatformTextureBaseFactory
+        openGLBitmap*: PlatformBitmapBase
+        imageProcessor*: OpenGLESImageProcessor
+        openGLESImageTranslate*: OpenGLESImageTranslate
+        openGLESImageProperties*: OpenGLESImageProperties
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
-        from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.textureFactory: PlatformTextureBaseFactory = None
-        self.openGLBitmap: PlatformBitmapBase = None
-        self.imageProcessor: OpenGLESImageProcessor = OpenGLESImageProcessor.getInstance()
-        self.openGLESImageTranslate: OpenGLESImageTranslate = OpenGLESImageTranslate.getInstance()
-        self.openGLESImageProperties: OpenGLESImageProperties = OpenGLESImageProperties()
+converter jAsOpenGLSurfaceChangedInterface*(value: OpenGLESImage): OpenGLSurfaceChangedInterface = cast[OpenGLSurfaceChangedInterface](value)
+proc newOpenGLESImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage
+proc initOpenGLESImage*(this: OpenGLESImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
+method getHeight*(this: OpenGLESImage): int32 {.discardable.}
+method getWidth*(this: OpenGLESImage): int32 {.discardable.}
+method set*(this: OpenGLESImage, gl: GL) {.base.}
+method initTexture*(this: OpenGLESImage, gl: GL10): bool {.base, discardable.}
+method drawRegion*(this: OpenGLESImage, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) {.base.}
+method draw*(this: OpenGLESImage, gl: GL10, x: int32, y: int32, z: int32) {.base.}
+method getType*(this: OpenGLESImage): int32 {.discardable.}
+method toString*(this: OpenGLESImage): string {.discardable.}
+
+var OpenGLESImage_TYPEValue: int32
+var OpenGLESImage_TYPESet = false
+proc TYPE*(t: typedesc[OpenGLESImage]): int32 =
+    if not OpenGLESImage_TYPESet:
+        OpenGLESImage_TYPESet = true
+        OpenGLESImage_TYPEValue = 4
+    OpenGLESImage_TYPEValue
+
+import javax/microedition/lcdui/NullImage as NullImageModule
+export NullImageModule
+import javax/microedition/lcdui/OpenGLESPostLoadPlatformImage as OpenGLESPostLoadPlatformImageModule
+export OpenGLESPostLoadPlatformImageModule
+import javax/microedition/lcdui/PostLoadImageProcessor as PostLoadImageProcessorModule
+export PostLoadImageProcessorModule
+import org/allbinary/graphics/GraphicsStrings as GraphicsStringsModule
+export GraphicsStringsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/image/opengles/OpenGLImageCacheFactory as OpenGLImageCacheFactoryModule
+export OpenGLImageCacheFactoryModule
+
+var OpenGLESImage_NULL_OPENGL_IMAGEValue: OpenGLESImage
+var OpenGLESImage_NULL_OPENGL_IMAGESet = false
+proc NULL_OPENGL_IMAGE*(t: typedesc[OpenGLESImage]): OpenGLESImage =
+    if not OpenGLESImage_NULL_OPENGL_IMAGESet:
+        OpenGLESImage_NULL_OPENGL_IMAGESet = true
+        OpenGLESImage_NULL_OPENGL_IMAGEValue = newOpenGLESImage(NullImage.NULL_IMAGEStatic, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY)
+    OpenGLESImage_NULL_OPENGL_IMAGEValue
+
+var OpenGLESImage_texture2dListValue: BasicArrayList
+var OpenGLESImage_texture2dListSet = false
+proc texture2dList*(t: typedesc[OpenGLESImage]): BasicArrayList =
+    if not OpenGLESImage_texture2dListSet:
+        OpenGLESImage_texture2dListSet = true
+        OpenGLESImage_texture2dListValue = newBasicArrayListD()
+    OpenGLESImage_texture2dListValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLESImage(this: OpenGLESImage) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) -> None:
-        from org.allbinary.image.opengles.OpenGLImageCacheFactory import OpenGLImageCacheFactory
-        from javax.microedition.lcdui.OpenGLESPostLoadPlatformImage import OpenGLESPostLoadPlatformImage
-        from javax.microedition.lcdui.PostLoadImageProcessor import PostLoadImageProcessor
-        from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-        from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-        super().__init__(image.getName(), PostLoadImageProcessor.NULL_POST_LOAD_IMAGE_PROCESSOR)
-        self._init_fields()
-        self.openGLBitmap = bitmapFactory.createBitmap(image)
-        self.textureFactory = textureFactory
-        OpenGLImageCacheFactory.getInstance().init(self)
-        self.platformImage = OpenGLESPostLoadPlatformImage.getInstance()
     
+    this.imageProcessor = OpenGLESImageProcessor.getInstance()
+    this.openGLESImageTranslate = OpenGLESImageTranslate.getInstance()
+    this.openGLESImageProperties = newOpenGLESImageProperties()
+    discard
 
-    def getHeight(self) -> int:
-        return int((self.openGLBitmap.getHeight() * self.openGLESImageProperties.scaleY2))
-    
+proc initOpenGLESImage*(this: OpenGLESImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
+        initImage(this, image.getName(), PostLoadImageProcessor.NULL_POST_LOAD_IMAGE_PROCESSOR)
+        this.initFieldsOpenGLESImage()
+        this.openGLBitmap = bitmapFactory.createBitmap(image)
+        this.textureFactory = textureFactory
+        OpenGLImageCacheFactory.getInstance().init(this)
+        this.platformImage = OpenGLESPostLoadPlatformImage.getInstance()
 
-    def getWidth(self) -> int:
-        return int((self.openGLBitmap.getWidth() * self.openGLESImageProperties.scaleX2))
-    
+proc newOpenGLESImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage =
+    result = OpenGLESImage()
+    initOpenGLESImage(result, image, bitmapFactory, textureFactory)
 
-    # throws Exception
-    def set(self, gl: GL) -> None:
-        from javax.microedition.khronos.opengles.GL import GL
-        raise Exception(self.commonStrings.NOT_IMPLEMENTED)
-    
+method getHeight*(this: OpenGLESImage): int32 {.discardable.} =
+        return int32((this.openGLBitmap.getHeight() * this.openGLESImageProperties.scaleY2))
 
-    def initTexture(self, gl: GL10) -> bool:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        if not OpenGLESImage.texture2dList.contains(self):
-            OpenGLESImage.texture2dList.add(self)
-            textures: list[int] = [0] * (1)
-            gl.glEnable(self.GL10.GL_TEXTURE_2D)
-            if self.openGLESImageProperties.textureID != -1:
-                textures[0] = self.openGLESImageProperties.textureID
+method getWidth*(this: OpenGLESImage): int32 {.discardable.} =
+        return int32((this.openGLBitmap.getWidth() * this.openGLESImageProperties.scaleX2))
+
+method set*(this: OpenGLESImage, gl: GL) {.base.} =
+        raise newJException("Exception", this.commonStrings.NOT_IMPLEMENTED)
+
+method initTexture*(this: OpenGLESImage, gl: GL10): bool {.base, discardable.} =
+        if (not OpenGLESImage.texture2dList.contains(this)):
+            OpenGLESImage.texture2dList.add(this)
+            let textures: JArray[int32] = newJArray[int32](1, default(int32))
+            gl.glEnable(GL10.GL_TEXTURE_2D)
+            if this.openGLESImageProperties.textureID != -1:
+                textures[0] = this.openGLESImageProperties.textureID
                 gl.glDeleteTextures(1, textures, 0)
             gl.glGenTextures(1, textures, 0)
-            self.openGLESImageProperties.textureID = textures[0]
-            gl.glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-            gl.glTexParameterf(self.GL10.GL_TEXTURE_2D, self.GL10.GL_TEXTURE_MIN_FILTER, self.GL10.GL_NEAREST)
-            gl.glTexParameterf(self.GL10.GL_TEXTURE_2D, self.GL10.GL_TEXTURE_WRAP_S, self.GL10.GL_CLAMP_TO_EDGE)
-            gl.glTexParameterf(self.GL10.GL_TEXTURE_2D, self.GL10.GL_TEXTURE_WRAP_T, self.GL10.GL_CLAMP_TO_EDGE)
-            return True
-        return False
-    
+            this.openGLESImageProperties.textureID = textures[0]
+            gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.textureID)
+            gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_MIN_FILTER, float32(GL10.GL_NEAREST))
+            gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_S, float32(GL10.GL_CLAMP_TO_EDGE))
+            gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_T, float32(GL10.GL_CLAMP_TO_EDGE))
+            return true
+        return false
 
-    def drawRegion(self, gl: GL10, viewHeight: int, x_src: float, y_src: float, width: float, height: float, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        pass
-    
+method drawRegion*(this: OpenGLESImage, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) {.base.} =
+        discard
 
-    def draw(self, gl: GL10, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        pass
-    
+method draw*(this: OpenGLESImage, gl: GL10, x: int32, y: int32, z: int32) {.base.} =
+        discard
 
-    def getType(self) -> int:
+method getType*(this: OpenGLESImage): int32 {.discardable.} =
         return OpenGLESImage.TYPE
-    
 
-    def toString(self) -> str:
-        from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()
-        return str(StringMaker().append(self.getName()).append(str(super())).append(graphicsStrings.OPACITY).appendfloat(float(self.openGLESImageProperties.alphaf)))
+method toString*(this: OpenGLESImage): string {.discardable.} =
+        let graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()
+        return newStringMaker().append(this.getName()).append(procCall Image(this).toString()).append(graphicsStrings.OPACITY).appendfloat(this.openGLESImageProperties.alphaf).toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-# from javax.microedition.khronos.opengles.GL import GL
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.NullImage import NullImage
-# from javax.microedition.lcdui.OpenGLESPostLoadPlatformImage import OpenGLESPostLoadPlatformImage
-# from javax.microedition.lcdui.PostLoadImageProcessor import PostLoadImageProcessor
-# from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
-# from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-# from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-from org.allbinary.image.opengles.OpenGLESImageProcessor import OpenGLESImageProcessor
-from org.allbinary.image.opengles.OpenGLESImageTranslate import OpenGLESImageTranslate
-from org.allbinary.image.opengles.OpenGLESImageProperties import OpenGLESImageProperties
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESImage() {.used.} =
+        discard OpenGLESImage.NULL_OPENGL_IMAGE
+        discard OpenGLESImage.texture2dList
 
 
-def _OpenGLESImage_NULL_OPENGL_IMAGE() -> object:
-    from javax.microedition.lcdui.NullImage import NullImage
-    from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-    from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-    return OpenGLESImage(NullImage.NULL_IMAGE, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY)
-
-lazy_static(OpenGLESImage, "NULL_OPENGL_IMAGE", _OpenGLESImage_NULL_OPENGL_IMAGE)
-
-def _OpenGLESImage_texture2dList() -> object:
-    from org.allbinary.util.BasicArrayList import BasicArrayList
-    from org.allbinary.util.BasicArrayListD import BasicArrayListD
-    return BasicArrayListD()
-
-lazy_static(OpenGLESImage, "texture2dList", _OpenGLESImage_texture2dList)
+when declared(newOpenGLESImageHook3):
+    newOpenGLESImageHook3 = proc (image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image = newOpenGLESImage(image, bitmapFactory, textureFactory)
 

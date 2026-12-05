@@ -1,40 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property.font
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyView as CssPropertyViewModule
+export CssPropertyViewModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyView import CssPropertyView
+type
+    FontFamilyView* = ref object of CssPropertyView
+
+proc newFontFamilyView*(): FontFamilyView
+proc newFontFamilyView*(node: Node): FontFamilyView
+proc initFontFamilyView*(this: FontFamilyView)
+proc initFontFamilyView*(this: FontFamilyView, node: Node)
+
+import org/allbinary/logic/visual/dhtml/style/css/property/CssProperty as CssPropertyModule
+export CssPropertyModule
+import org/allbinary/logic/visual/dhtml/style/css/property/font/FontFamilyData as FontFamilyDataModule
+export FontFamilyDataModule
 
 
-class FontFamilyView(CssPropertyView):
+proc initFontFamilyView*(this: FontFamilyView) =
+        initCssPropertyView(this, newCssProperty(FontFamilyData.getInstance().VALUE))
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc newFontFamilyView*(): FontFamilyView =
+    result = FontFamilyView()
+    initFontFamilyView(result)
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyData import FontFamilyData
-        super().__init__(FontFamilyData.getInstance().VALUE)
-    
+proc initFontFamilyView*(this: FontFamilyView, node: Node) =
+        initCssPropertyView(this, newCssProperty(node))
 
-    def _constructor1(self, node: Node) -> None:
-        from org.w3c.dom.Node import Node
-        super().__init__(node)
-# from org.w3c.dom.Node import Node
+proc newFontFamilyView*(node: Node): FontFamilyView =
+    result = FontFamilyView()
+    initFontFamilyView(result, node)
 
+when declared(newFontFamilyViewHook0):
+    newFontFamilyViewHook0 = proc (): CssPropertyView = newFontFamilyView()
+
+when declared(newFontFamilyViewHook1):
+    newFontFamilyViewHook1 = proc (node: Node): CssPropertyView = newFontFamilyView(node)
 

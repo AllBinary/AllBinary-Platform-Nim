@@ -27,6 +27,7 @@ method getAsTextureSize*(this: TrueTypeFontUtilBase, textureSize: int32): int32 
 method getCellSize*(this: TrueTypeFontUtilBase, cellSize: int32): int32 {.base, discardable.}
 
 
+
 proc initTrueTypeFontUtilBase*(this: TrueTypeFontUtilBase, scale: int32) =
         discard
         discard

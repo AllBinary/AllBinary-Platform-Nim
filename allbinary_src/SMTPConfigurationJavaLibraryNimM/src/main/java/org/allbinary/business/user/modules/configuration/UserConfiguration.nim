@@ -1,97 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/time/created/TimeCreated as TimeCreatedModule
+export TimeCreatedModule
+import org/allbinary/business/time/modified/TimeLastModified as TimeLastModifiedModule
+export TimeLastModifiedModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationInterface as UserEmailConfigurationInterfaceModule
+export UserEmailConfigurationInterfaceModule
+import org/allbinary/business/user/modules/configuration/UserConfigurationInterface as UserConfigurationInterfaceModule
+export UserConfigurationInterfaceModule
 
-from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
+type
+    UserConfiguration* = ref object of UserConfigurationInterface
+        userEmailConfigurationInterface*: UserEmailConfigurationInterface
+        timeCreated*: TimeCreated
+        timeLastModified*: TimeLastModified
+
+proc newUserConfiguration*(): UserConfiguration
+proc newUserConfiguration*(hashMap: HashMap): UserConfiguration
+proc initUserConfiguration*(this: UserConfiguration)
+proc initUserConfiguration*(this: UserConfiguration, hashMap: HashMap)
+method getUserEmailConfigurationInterface*(this: UserConfiguration): UserEmailConfigurationInterface {.discardable.}
+method setUserEmailConfigurationInterface*(this: UserConfiguration, userEmailConfigurationInterface: UserEmailConfigurationInterface)
+method getTimeCreated*(this: UserConfiguration): TimeCreated {.discardable.}
+method getTimeLastModified*(this: UserConfiguration): TimeLastModified {.discardable.}
+method setTimeCreated*(this: UserConfiguration, timeCreated: TimeCreated)
+method setTimeLastModified*(this: UserConfiguration, timeLastModified: TimeLastModified)
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfiguration as UserEmailConfigurationModule
+export UserEmailConfigurationModule
 
 
-class UserConfiguration(UserConfigurationInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.time.created.TimeCreated import TimeCreated
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-        self.userEmailConfigurationInterface: UserEmailConfigurationInterface = None
-        self.timeCreated: TimeCreated = None
-        self.timeLastModified: TimeLastModified = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsUserConfiguration(this: UserConfiguration) =
     
-
-    def _constructor0(self) -> None:
-        from org.allbinary.business.time.created.TimeCreated import TimeCreated
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration import UserEmailConfiguration
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-        self._init_fields()
-        self.userEmailConfigurationInterface = UserEmailConfiguration()
-        self.timeCreated = TimeCreated(0)
-        self.timeLastModified = TimeLastModified(0)
     
-
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.time.created.TimeCreated import TimeCreated
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration import UserEmailConfiguration
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-        self._init_fields()
-        self.userEmailConfigurationInterface = UserEmailConfiguration(hashMap)
-        self.timeCreated = TimeCreated(hashMap.get(EntryData.getInstance().TIMECREATED))
-        self.timeLastModified = TimeLastModified(hashMap.get(EntryData.getInstance().LASTMODIFIED))
     
+    discard
 
-    def getUserEmailConfigurationInterface(self) -> UserEmailConfigurationInterface:
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-        return self.userEmailConfigurationInterface
-    
+proc initUserConfiguration*(this: UserConfiguration) =
+        this.initFieldsUserConfiguration()
+        this.userEmailConfigurationInterface = UserEmailConfigurationInterface(JObject(newUserEmailConfiguration()))
+        this.timeCreated = newTimeCreated(0)
+        this.timeLastModified = newTimeLastModified(0)
 
-    def setUserEmailConfigurationInterface(self, userEmailConfigurationInterface: UserEmailConfigurationInterface) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-        self.userEmailConfigurationInterface = userEmailConfigurationInterface
-    
+proc newUserConfiguration*(): UserConfiguration =
+    result = UserConfiguration()
+    initUserConfiguration(result)
 
-    def getTimeCreated(self) -> TimeCreated:
-        from org.allbinary.business.time.created.TimeCreated import TimeCreated
-        return self.timeCreated
-    
+proc initUserConfiguration*(this: UserConfiguration, hashMap: HashMap) =
+        this.initFieldsUserConfiguration()
+        this.userEmailConfigurationInterface = UserEmailConfigurationInterface(JObject(newUserEmailConfiguration(hashMap)))
+        this.timeCreated = newTimeCreated(jstr(hashMap.get(EntryData.getInstance().TIMECREATED)))
+        this.timeLastModified = newTimeLastModified(jstr(hashMap.get(EntryData.getInstance().LASTMODIFIED)))
 
-    def getTimeLastModified(self) -> TimeLastModified:
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        return self.timeLastModified
-    
+proc newUserConfiguration*(hashMap: HashMap): UserConfiguration =
+    result = UserConfiguration()
+    initUserConfiguration(result, hashMap)
 
-    def setTimeCreated(self, timeCreated: TimeCreated) -> None:
-        from org.allbinary.business.time.created.TimeCreated import TimeCreated
-        self.timeCreated = timeCreated
-    
+method getUserEmailConfigurationInterface*(this: UserConfiguration): UserEmailConfigurationInterface {.discardable.} =
+        return this.userEmailConfigurationInterface
 
-    def setTimeLastModified(self, timeLastModified: TimeLastModified) -> None:
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        self.timeLastModified = timeLastModified
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.time.created.TimeCreated import TimeCreated
-# from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-# from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration import UserEmailConfiguration
-# from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
+method setUserEmailConfigurationInterface*(this: UserConfiguration, userEmailConfigurationInterface: UserEmailConfigurationInterface) =
+        this.userEmailConfigurationInterface = userEmailConfigurationInterface
 
+method getTimeCreated*(this: UserConfiguration): TimeCreated {.discardable.} =
+        return this.timeCreated
+
+method getTimeLastModified*(this: UserConfiguration): TimeLastModified {.discardable.} =
+        return this.timeLastModified
+
+method setTimeCreated*(this: UserConfiguration, timeCreated: TimeCreated) =
+        this.timeCreated = timeCreated
+
+method setTimeLastModified*(this: UserConfiguration, timeLastModified: TimeLastModified) =
+        this.timeLastModified = timeLastModified
 

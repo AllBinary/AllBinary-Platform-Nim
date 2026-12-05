@@ -27,6 +27,7 @@ type
 proc newAbPathData*(): AbPathData
 proc initAbPathData*(this: AbPathData)
 proc getInstance*(t: typedesc[AbPathData]): AbPathData {.discardable.}
+
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[AbPathData]): AbPathData =
         AbPathData_instanceSet = true
         AbPathData_instanceValue = newAbPathData()
     AbPathData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAbPathData(this: AbPathData) =
@@ -55,4 +57,10 @@ proc initAbPathData*(this: AbPathData) =
 proc newAbPathData*(): AbPathData =
     result = AbPathData()
     initAbPathData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbPathData() {.used.} =
+        discard AbPathData.getInstance()
+        discard AbPathData.instance
+
 

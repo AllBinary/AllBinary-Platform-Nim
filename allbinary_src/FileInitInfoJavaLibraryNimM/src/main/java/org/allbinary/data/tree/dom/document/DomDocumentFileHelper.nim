@@ -1,75 +1,85 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom.document
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+
+type
+    DomDocumentFileHelper* = ref object of JObject
+
+proc newDomDocumentFileHelper*(): DomDocumentFileHelper
+proc initDomDocumentFileHelper*(this: DomDocumentFileHelper)
+proc createDocument*(t: typedesc[DomDocumentFileHelper], xmlFile: AbFile): Document {.discardable.}
+proc save*(t: typedesc[DomDocumentFileHelper], file: AbFile, document: Document)
+
+import org/allbinary/logic/io/AbDataOutputStream as AbDataOutputStreamModule
+export AbDataOutputStreamModule
+import org/allbinary/logic/io/AbFileInputStream as AbFileInputStreamModule
+export AbFileInputStreamModule
+import org/allbinary/logic/io/DataOutputStreamFactory as DataOutputStreamFactoryModule
+export DataOutputStreamFactoryModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
 
 
+proc initDomDocumentFileHelper*(this: DomDocumentFileHelper) =
+        discard
+        discard
 
-class DomDocumentFileHelper:
-    
+proc newDomDocumentFileHelper*(): DomDocumentFileHelper =
+    result = DomDocumentFileHelper()
+    initDomDocumentFileHelper(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def createDocument(xmlFile: AbFile) -> Document:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.w3c.dom.Document import Document
+proc createDocument*(t: typedesc[DomDocumentFileHelper], xmlFile: AbFile): Document {.discardable.} =
         try:
             return DomDocumentHelper.create(AbFileInputStream.createFromAbFile(xmlFile))
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    @staticmethod
-    def save(file: AbFile, document: Document) -> None:
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.w3c.dom.Document import Document
-        dataOutputStream: AbDataOutputStream = None
+proc save*(t: typedesc[DomDocumentFileHelper], file: AbFile, document: Document) =
+        var dataOutputStream: AbDataOutputStream = nil
         try:
-            copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
-            copyTransformer: Transformer = copyTransformerFactory.newTransformer()
-            domSource: DOMSource = DOMSource(document)
+            var copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            var copyTransformer: Transformer = copyTransformerFactory.newTransformer()
+            var domSource: DOMSource = newDOMSource(document)
             if file.isFile():
                 file.delete()
             file.createNewFile()
             dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
-            streamResult: StreamResult = StreamResult(dataOutputStream)
+            var streamResult: StreamResult = newStreamResult(dataOutputStream)
             copyTransformer.transform(domSource, streamResult)
             dataOutputStream.flush()
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
         finally:
             StreamUtil.getInstance().close(dataOutputStream)
-# from javax.xml.transform.Transformer import Transformer
-# from javax.xml.transform.TransformerFactory import TransformerFactory
-# from javax.xml.transform.dom.DOMSource import DOMSource
-# from javax.xml.transform.stream.StreamResult import StreamResult
-# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-# from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-# from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.w3c.dom.Document import Document
+
+when defined(jStaticCheck):
+    proc jStaticCheckDomDocumentFileHelper() {.used.} =
+        discard DomDocumentFileHelper.createDocument(default(AbFile))
+        DomDocumentFileHelper.save(default(AbFile), default(Document))
 
 

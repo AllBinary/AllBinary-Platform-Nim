@@ -30,6 +30,7 @@ method xorByte*(this: ByteUtil, array: JArray[int8], index: int32): JArray[int8]
 method compare*(this: ByteUtil, newByteArray: JArray[int8], oldByteArray: JArray[int8]): bool {.base, discardable.}
 method compareWithStats*(this: ByteUtil, newByteArray: JArray[int8], newSize: int32, oldByteArray: JArray[int8], stats: JArray[int32]): bool {.base, discardable.}
 
+
 var ByteUtil_instanceValue: ByteUtil
 var ByteUtil_instanceSet = false
 proc instance*(t: typedesc[ByteUtil]): ByteUtil =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[ByteUtil]): ByteUtil =
         ByteUtil_instanceSet = true
         ByteUtil_instanceValue = newByteUtil()
     ByteUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[ByteUtil]): ByteUtil {.discardable.} =
         return ByteUtil.instance
@@ -121,4 +123,10 @@ method compareWithStats*(this: ByteUtil, newByteArray: JArray[int8], newSize: in
                     return false
                 stats[1] = stats[1] +% 1
         return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckByteUtil() {.used.} =
+        discard ByteUtil.getInstance()
+        discard ByteUtil.instance
+
 

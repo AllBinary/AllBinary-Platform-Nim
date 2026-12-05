@@ -34,6 +34,8 @@ proc `RESOURCE=`*(t: typedesc[MidletIcon], value: string) =
     MidletIcon_RESOURCESet = true
     MidletIcon_RESOURCEValue = value
 
+
+
 proc initMidletIcon*(this: MidletIcon) =
     discard
 

@@ -27,6 +27,7 @@ type
 
 proc newIndexedAnimationToImageArrayUtil*(): IndexedAnimationToImageArrayUtil
 proc getInstance*(t: typedesc[IndexedAnimationToImageArrayUtil], width: int32, height: int32, sequentialAnimationInterface: IndexedAnimation): JArray[Image] {.discardable.}
+
 import org/allbinary/image/AnimationFrameToImageUtil as AnimationFrameToImageUtilModule
 export AnimationFrameToImageUtilModule
 
@@ -48,4 +49,9 @@ proc getInstance*(t: typedesc[IndexedAnimationToImageArrayUtil], width: int32, h
                 sequentialAnimationInterface.setFrame(index)
                 imageArray[index] = AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, sequentialAnimationInterface)
         return imageArray
+
+when defined(jStaticCheck):
+    proc jStaticCheckIndexedAnimationToImageArrayUtil() {.used.} =
+        discard IndexedAnimationToImageArrayUtil.getInstance(default(int32), default(int32), default(IndexedAnimation))
+
 

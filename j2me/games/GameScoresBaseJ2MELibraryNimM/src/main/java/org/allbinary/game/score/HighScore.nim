@@ -44,6 +44,7 @@ method getGameInfo*(this: HighScore): GameInfo {.base, discardable.}
 method getScoreString*(this: HighScore): string {.base, discardable.}
 method setName*(this: HighScore, name: string) {.base.}
 method toString*(this: HighScore): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonSeps as CommonSepsModule

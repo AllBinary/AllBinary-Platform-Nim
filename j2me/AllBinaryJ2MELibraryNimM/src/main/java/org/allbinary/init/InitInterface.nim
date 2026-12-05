@@ -21,6 +21,9 @@ import allbinary_java
 type
     InitInterface* = ref object of JObject
 
+proc newInitInterface*(): InitInterface = InitInterface()
+
+
 
 method init*(this: InitInterface) {.base.} =
         raise newJException("AbstractMethodError", "init")

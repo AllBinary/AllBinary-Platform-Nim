@@ -1,77 +1,108 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2009 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2009 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/view/MotionEvent as MotionEventModule
+export MotionEventModule
+import org/allbinary/game/input/motion/action/SingleKeyPressGameKeyFromMotionGestureEventListener as SingleKeyPressGameKeyFromMotionGestureEventListenerModule
+export SingleKeyPressGameKeyFromMotionGestureEventListenerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/android/input/motion/MotionEventProcessor as MotionEventProcessorModule
+export MotionEventProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.input.motion.MotionEventProcessor import MotionEventProcessor
+type
+    TrackballGameInputMotionEventProcessor* = ref object of MotionEventProcessor
+        logUtil*: LogUtil
+        listener*: SingleKeyPressGameKeyFromMotionGestureEventListener
+        commonStrings*: CommonStrings
+
+proc newTrackballGameInputMotionEventProcessor*(): TrackballGameInputMotionEventProcessor
+proc initTrackballGameInputMotionEventProcessor*(this: TrackballGameInputMotionEventProcessor)
+proc getInstance*(t: typedesc[TrackballGameInputMotionEventProcessor]): TrackballGameInputMotionEventProcessor {.discardable.}
+method process*(this: TrackballGameInputMotionEventProcessor, motionEvent: MotionEvent)
+
+import org/allbinary/input/motion/trackball/action/DownTrackballInputToGameKeyEventAction as DownTrackballInputToGameKeyEventActionModule
+export DownTrackballInputToGameKeyEventActionModule
+import org/allbinary/input/motion/trackball/action/LeftTrackballInputToGameKeyEventAction as LeftTrackballInputToGameKeyEventActionModule
+export LeftTrackballInputToGameKeyEventActionModule
+import org/allbinary/input/motion/trackball/action/RightTrackballInputToGameKeyEventAction as RightTrackballInputToGameKeyEventActionModule
+export RightTrackballInputToGameKeyEventActionModule
+import org/allbinary/input/motion/trackball/action/UpTrackballInputToGameKeyEventAction as UpTrackballInputToGameKeyEventActionModule
+export UpTrackballInputToGameKeyEventActionModule
+
+var TrackballGameInputMotionEventProcessor_PROCESSORValue: TrackballGameInputMotionEventProcessor
+var TrackballGameInputMotionEventProcessor_PROCESSORSet = false
+proc PROCESSOR*(t: typedesc[TrackballGameInputMotionEventProcessor]): TrackballGameInputMotionEventProcessor =
+    if not TrackballGameInputMotionEventProcessor_PROCESSORSet:
+        TrackballGameInputMotionEventProcessor_PROCESSORSet = true
+        TrackballGameInputMotionEventProcessor_PROCESSORValue = newTrackballGameInputMotionEventProcessor()
+    TrackballGameInputMotionEventProcessor_PROCESSORValue
+proc `PROCESSOR=`*(t: typedesc[TrackballGameInputMotionEventProcessor], value: TrackballGameInputMotionEventProcessor) =
+    TrackballGameInputMotionEventProcessor_PROCESSORSet = true
+    TrackballGameInputMotionEventProcessor_PROCESSORValue = value
 
 
-class TrackballGameInputMotionEventProcessor(MotionEventProcessor):
-    PROCESSOR: TrackballGameInputMotionEventProcessor = None
+# Java field initializers run after the base initializer
+proc initFieldsTrackballGameInputMotionEventProcessor(this: TrackballGameInputMotionEventProcessor) =
+    this.logUtil = LogUtil.getInstance()
+    this.listener = newSingleKeyPressGameKeyFromMotionGestureEventListener()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener import SingleKeyPressGameKeyFromMotionGestureEventListener
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.listener: SingleKeyPressGameKeyFromMotionGestureEventListener = SingleKeyPressGameKeyFromMotionGestureEventListener()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> TrackballGameInputMotionEventProcessor:
+proc getInstance*(t: typedesc[TrackballGameInputMotionEventProcessor]): TrackballGameInputMotionEventProcessor {.discardable.} =
         return TrackballGameInputMotionEventProcessor.PROCESSOR
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initTrackballGameInputMotionEventProcessor*(this: TrackballGameInputMotionEventProcessor) =
+        initMotionEventProcessor(this)
+        this.initFieldsTrackballGameInputMotionEventProcessor()
+        discard
 
-    def process(self, motionEvent: MotionEvent) -> None:
-        from android.view.MotionEvent import MotionEvent
-        from org.allbinary.input.motion.trackball.action.DownTrackballInputToGameKeyEventAction import DownTrackballInputToGameKeyEventAction
-        from org.allbinary.input.motion.trackball.action.LeftTrackballInputToGameKeyEventAction import LeftTrackballInputToGameKeyEventAction
-        from org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction import RightTrackballInputToGameKeyEventAction
-        from org.allbinary.input.motion.trackball.action.UpTrackballInputToGameKeyEventAction import UpTrackballInputToGameKeyEventAction
+proc newTrackballGameInputMotionEventProcessor*(): TrackballGameInputMotionEventProcessor =
+    result = TrackballGameInputMotionEventProcessor()
+    initTrackballGameInputMotionEventProcessor(result)
+
+method process*(this: TrackballGameInputMotionEventProcessor, motionEvent: MotionEvent) =
         try:
-            x: float = motionEvent.getX()
-            y: float = motionEvent.getY()
-            if x < 0.0:
-                self.listener.onCompleteMotionGestureInputEvent(LeftTrackballInputToGameKeyEventAction.getInstance())
-            elif x > 0.0:
-                self.listener.onCompleteMotionGestureInputEvent(RightTrackballInputToGameKeyEventAction.getInstance())
-            if y < 0.0:
-                self.listener.onCompleteMotionGestureInputEvent(UpTrackballInputToGameKeyEventAction.getInstance())
-            elif y > 0.0:
-                self.listener.onCompleteMotionGestureInputEvent(DownTrackballInputToGameKeyEventAction.getInstance())
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-# from android.view.MotionEvent import MotionEvent
-# from org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener import SingleKeyPressGameKeyFromMotionGestureEventListener
-# from org.allbinary.input.motion.trackball.action.DownTrackballInputToGameKeyEventAction import DownTrackballInputToGameKeyEventAction
-# from org.allbinary.input.motion.trackball.action.LeftTrackballInputToGameKeyEventAction import LeftTrackballInputToGameKeyEventAction
-# from org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction import RightTrackballInputToGameKeyEventAction
-# from org.allbinary.input.motion.trackball.action.UpTrackballInputToGameKeyEventAction import UpTrackballInputToGameKeyEventAction
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            var x: float32 = motionEvent.getX()
+            var y: float32 = motionEvent.getY()
+            if x < 0'f32:
+                this.listener.onCompleteMotionGestureInputEvent(LeftTrackballInputToGameKeyEventAction.getInstance())
+                discard
+            elif x > 0'f32:
+                this.listener.onCompleteMotionGestureInputEvent(RightTrackballInputToGameKeyEventAction.getInstance())
+            if y < 0'f32:
+                this.listener.onCompleteMotionGestureInputEvent(UpTrackballInputToGameKeyEventAction.getInstance())
+                discard
+            elif y > 0'f32:
+                this.listener.onCompleteMotionGestureInputEvent(DownTrackballInputToGameKeyEventAction.getInstance())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTrackballGameInputMotionEventProcessor() {.used.} =
+        discard TrackballGameInputMotionEventProcessor.getInstance()
+        discard TrackballGameInputMotionEventProcessor.PROCESSOR
 
 
-def _TrackballGameInputMotionEventProcessor_PROCESSOR() -> object:
-    return TrackballGameInputMotionEventProcessor()
-
-lazy_static(TrackballGameInputMotionEventProcessor, "PROCESSOR", _TrackballGameInputMotionEventProcessor_PROCESSOR)
+when declared(newTrackballGameInputMotionEventProcessorHook0):
+    newTrackballGameInputMotionEventProcessorHook0 = proc (): MotionEventProcessor = newTrackballGameInputMotionEventProcessor()
 

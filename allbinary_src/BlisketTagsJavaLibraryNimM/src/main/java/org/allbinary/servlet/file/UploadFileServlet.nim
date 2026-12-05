@@ -1,157 +1,173 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.servlet.file
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-# from javax.servlet.http.HttpServlet import HttpServlet
+type
+    UploadFileServlet* = ref object of HttpServlet
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        requestHashMap*: HashMap
+        fileName*: string
+
+proc newUploadFileServlet*(): UploadFileServlet
+method processRequest*(this: UploadFileServlet, request: HttpServletRequest, response: HttpServletResponse)
+method saveFile*(this: UploadFileServlet, filePath: string)
+method doGet*(this: UploadFileServlet, request: HttpServletRequest, response: HttpServletResponse)
+method doPost*(this: UploadFileServlet, request: HttpServletRequest, response: HttpServletResponse)
+method getServletInfo*(this: UploadFileServlet): string {.discardable.}
+
+import admin/taghelpers/AuthenticationHelper as AuthenticationHelperModule
+export AuthenticationHelperModule
+import admin/taghelpers/AuthenticationHelperFactory as AuthenticationHelperFactoryModule
+export AuthenticationHelperFactoryModule
+import admin/taghelpers/AuthenticationHelperUtil as AuthenticationHelperUtilModule
+export AuthenticationHelperUtilModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/file/upload/FileUploadData as FileUploadDataModule
+export FileUploadDataModule
+import org/allbinary/logic/communication/http/file/upload/HttpFileUploadUtil as HttpFileUploadUtilModule
+export HttpFileUploadUtilModule
+import org/allbinary/logic/communication/http/request/HttpRequestUtil as HttpRequestUtilModule
+export HttpRequestUtilModule
+import org/allbinary/logic/communication/http/request/MultipartRequestParams as MultipartRequestParamsModule
+export MultipartRequestParamsModule
+import org/allbinary/logic/io/AbFileOutputStream as AbFileOutputStreamModule
+export AbFileOutputStreamModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/servlet/BlisketServletUtil as BlisketServletUtilModule
+export BlisketServletUtilModule
+import org/apache/commons/fileupload/FileItem as FileItemModule
+export FileItemModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class UploadFileServlet(HttpServlet):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.requestHashMap: HashMap = None
-        self.fileName: str = None
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
+# Java field initializers run after the base initializer
+proc initFieldsUploadFileServlet(this: UploadFileServlet) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    this.fileName = ""
+    discard
 
-    # throws ServletException, IOException
-    def processRequest(self, request: HttpServletRequest, response: HttpServletResponse) -> None:
-        from java.io.InputStream import InputStream
-        from java.util.HashMap import HashMap
-        from admin.taghelpers.AuthenticationHelper import AuthenticationHelper
-        from admin.taghelpers.AuthenticationHelperFactory import AuthenticationHelperFactory
-        from admin.taghelpers.AuthenticationHelperUtil import AuthenticationHelperUtil
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.http.file.upload.FileUploadData import FileUploadData
-        from org.allbinary.logic.communication.http.request.MultipartRequestParams import MultipartRequestParams
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.servlet.BlisketServletUtil import BlisketServletUtil
-        isError: bool = False
-        inputStream: InputStream = None
+proc initUploadFileServlet*(this: UploadFileServlet) =
+    when declared(initHttpServlet): initHttpServlet(this)
+    this.initFieldsUploadFileServlet()
+
+proc newUploadFileServlet*(): UploadFileServlet =
+    result = UploadFileServlet()
+    initUploadFileServlet(result)
+
+method processRequest*(this: UploadFileServlet, request: HttpServletRequest, response: HttpServletResponse) =
+        var isError: bool = false
+        var inputStream: InputStream = nil
         try:
             BlisketServletUtil.getInstance().init(request)
-            self.requestHashMap = MultipartRequestParams(request).toHashMap()
-            filePath: str = self.requestHashMap.get(FileUploadData.getInstance().UPLOAD_TO_FILE_PATH)
-            if filePath is None:
-                isError = True
+            this.requestHashMap = newMultipartRequestParams(request).toHashMap()
+            var filePath: string = jstr(this.requestHashMap.get(FileUploadData.getInstance().UPLOAD_TO_FILE_PATH))
+            if (jIsNil(filePath)):
+                isError = true
                 response.sendError(HttpServletResponse.SC_NOT_FOUND)
                 return
-            hashMap: HashMap = StdUtil.getInstance().createHashMap()
-            authenticationHelper: AuthenticationHelper = AuthenticationHelperFactory().getInstance(hashMap, request)
+            var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var authenticationHelper: AuthenticationHelper = AuthenticationHelper(JObject(newAuthenticationHelperFactory().getInstance(hashMap, request)))
             if authenticationHelper.isAuthenticated():
                 if AuthenticationHelperUtil.getInstance().isAuthorized(authenticationHelper, filePath):
-                    self.saveFile(filePath)
+                    this.saveFile(filePath)
                     response.setContentType("text/plain")
-                    response.getOutputStream().write(list("OK!".encode()))
+                    response.getOutputStream().write(jGetBytes("OK!"))
+                    discard
                 else:
-                    isError = True
+                    isError = true
                     response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "You are not Authorized")
             else:
-                isError = True
+                isError = true
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Please Login")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "processRequest()", e)
-            isError = True
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "processRequest()", e)
+            isError = true
             response.sendError(HttpServletResponse.SC_NOT_FOUND)
         finally:
-            if not isError:
+            if (not isError):
                 StreamUtil.getInstance().close(response.getOutputStream())
-            if not StreamUtil.getInstance().close(inputStream):
-                pass
-    
+            if (not StreamUtil.getInstance().close(inputStream)):
+                discard
 
-    # throws Exception
-    def saveFile(self, filePath: str) -> None:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.http.file.upload.FileUploadData import FileUploadData
-        from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-        from org.allbinary.logic.communication.http.request.HttpRequestUtil import HttpRequestUtil
-        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.apache.commons.fileupload.FileItem import FileItem
-        fileOutputStream: AbFileOutputStream = None
+method saveFile*(this: UploadFileServlet, filePath: string) =
+        var filePath = filePath
+        var fileOutputStream: AbFileOutputStream = nil
         try:
-            fileItem: FileItem = self.requestHashMap.get(FileUploadData.getInstance().FILE_DATA)
-            if fileItem is not None and fileItem.getSize() > 1:
-                self.fileName = HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
-                if filePath.endswith("/") or filePath.endswith("\\"):
-                    filePath = filePath + self.fileName
-                file: AbFile = AbFile.createAbFile(str(self.URLGLOBALS.getWebappPath()) + filePath)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                    stringBuffer: StringMaker = StringMaker()
+            var fileItem: FileItem = FileItem(JObject(this.requestHashMap.get(FileUploadData.getInstance().FILE_DATA)))
+            if (not jIsNil(fileItem)) and fileItem.getSize() > 1:
+                this.fileName = HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
+                if jEndsWith(filePath, "/") or jEndsWith(filePath, "\\"):
+                    filePath = jstr(filePath) & jstr(this.fileName)
+                let file: AbFile = AbFile.createAbFile(jstr(URLGLOBALS.getWebappPath()) & jstr(filePath))
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+                    let stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Uploaded File: ")
-                    stringBuffer.append(self.fileName)
+                    stringBuffer.append(this.fileName)
                     stringBuffer.append(" New File: ")
                     stringBuffer.append(file.getPath())
-                    self.logUtil.putF(str(stringBuffer), self, "saveFile()")
+                    this.logUtil.putF(stringBuffer.toString(), this, "saveFile()")
                 HttpFileUploadUtil.log(fileItem)
-                byteArray: list[int] = fileItem.get()
+                let byteArray: JArray[int8] = fileItem.get()
                 if file.isFile():
                     file.delete()
                     file.createNewFile()
                 fileOutputStream = AbFileOutputStream.createFromAbFile(file)
                 fileOutputStream.write(byteArray)
         finally:
-            if fileOutputStream is not None:
+            if (not jIsNil(fileOutputStream)):
                 fileOutputStream.close()
-    
 
-    # throws ServletException, IOException
-    def doGet(self, request: HttpServletRequest, response: HttpServletResponse) -> None:
-        self.processRequest(request, response)
-    
+method doGet*(this: UploadFileServlet, request: HttpServletRequest, response: HttpServletResponse) =
+        this.processRequest(request, response)
 
-    # throws ServletException, IOException
-    def doPost(self, request: HttpServletRequest, response: HttpServletResponse) -> None:
-        self.processRequest(request, response)
-    
+method doPost*(this: UploadFileServlet, request: HttpServletRequest, response: HttpServletResponse) =
+        this.processRequest(request, response)
 
-    def getServletInfo(self) -> str:
+method getServletInfo*(this: UploadFileServlet): string {.discardable.} =
         return "Upload Cloud Files"
-# from java.io.IOException import IOException
-# from java.io.InputStream import InputStream
-# from java.util.HashMap import HashMap
-# from javax.servlet.ServletException import ServletException
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.http.HttpServletResponse import HttpServletResponse
-# from admin.taghelpers.AuthenticationHelper import AuthenticationHelper
-# from admin.taghelpers.AuthenticationHelperFactory import AuthenticationHelperFactory
-# from admin.taghelpers.AuthenticationHelperUtil import AuthenticationHelperUtil
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.file.upload.FileUploadData import FileUploadData
-# from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-# from org.allbinary.logic.communication.http.request.HttpRequestUtil import HttpRequestUtil
-# from org.allbinary.logic.communication.http.request.MultipartRequestParams import MultipartRequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.servlet.BlisketServletUtil import BlisketServletUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.apache.commons.fileupload.FileItem import FileItem
 
+when declared(newUploadFileServletHook0):
+    newUploadFileServletHook0 = proc (): HttpServlet = newUploadFileServlet()
 

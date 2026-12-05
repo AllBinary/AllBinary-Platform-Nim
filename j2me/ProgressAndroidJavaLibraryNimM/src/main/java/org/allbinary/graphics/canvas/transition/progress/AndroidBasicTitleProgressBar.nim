@@ -1,338 +1,394 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/graphics/displayable/event/DisplayChangeEvent as DisplayChangeEventModule
+export DisplayChangeEventModule
+import org/allbinary/graphics/displayable/event/DisplayChangeEventListener as DisplayChangeEventListenerModule
+export DisplayChangeEventListenerModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/thread/ARunnable as ARunnableModule
+export ARunnableModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
+export ProgressCanvasModule
 
-from org.allbinary.graphics.displayable.event.DisplayChangeEventListener import DisplayChangeEventListener
-from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
+type
+    AndroidBasicTitleProgressBar* = ref object of ProgressCanvas
+        showTitleProgressBarRunnable*: ARunnable
+        dismissTitleProgressBarRunnable*: ARunnable
+        titleProgressDialogPortionSetProgressRunnable*: ARunnable
+        titleProgressDialogSetProgressRunnable*: ARunnable
+        midletActivity*: Activity
+        portion*: int32
+        IMAGE*: JArray[Image]
+        image*: Image
+        animation*: Animation
+
+converter jAsDisplayChangeEventListener*(value: AndroidBasicTitleProgressBar): DisplayChangeEventListener = cast[DisplayChangeEventListener](value)
+converter jAsEventListenerInterface*(value: AndroidBasicTitleProgressBar): EventListenerInterface = cast[EventListenerInterface](value)
+proc newAndroidBasicTitleProgressBar*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): AndroidBasicTitleProgressBar
+proc initAndroidBasicTitleProgressBar*(this: AndroidBasicTitleProgressBar, title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
+method init*(this: AndroidBasicTitleProgressBar) {.base.}
+method initActivity*(this: AndroidBasicTitleProgressBar, activity: Activity) {.base.}
+method updateCurrent*(this: AndroidBasicTitleProgressBar) {.base.}
+method onEvent*(this: AndroidBasicTitleProgressBar, eventObject: AllBinaryEventObject)
+method onDisplayChangeEvent*(this: AndroidBasicTitleProgressBar, displayChangeEvent: DisplayChangeEvent)
+method loadProgressImages*(this: AndroidBasicTitleProgressBar) {.base.}
+method isInitialized*(this: AndroidBasicTitleProgressBar): bool {.base, discardable.}
+method start*(this: AndroidBasicTitleProgressBar)
+method `end`*(this: AndroidBasicTitleProgressBar)
+method addEarlyPortion*(this: AndroidBasicTitleProgressBar, value: int32, text: string, index: int32)
+method addPortion*(this: AndroidBasicTitleProgressBar, value: int32, text: string, index: int32)
+method addNormalPortion*(this: AndroidBasicTitleProgressBar, value: int32, text: string)
+method setValue*(this: AndroidBasicTitleProgressBar, value: int32)
+method waitUntilDisplayed*(this: AndroidBasicTitleProgressBar) {.base.}
+method setImages*(this: AndroidBasicTitleProgressBar, index: int32, lastWidth: int32, lastHeight: int32) {.base.}
+method initOpenGL*(this: AndroidBasicTitleProgressBar, graphics: Graphics) {.base.}
+method update*(this: AndroidBasicTitleProgressBar, graphics: Graphics)
+method getImage*(this: AndroidBasicTitleProgressBar, index: int32): Image {.base, discardable.}
+method paint2*(this: AndroidBasicTitleProgressBar, graphics: Graphics)
+proc setBackgroundResource*(t: typedesc[AndroidBasicTitleProgressBar], background: int32)
+method setBackground*(this: AndroidBasicTitleProgressBar, background: bool)
+method setPortion*(this: AndroidBasicTitleProgressBar, portion: int32) {.base.}
+method getPortion*(this: AndroidBasicTitleProgressBar): int32 {.base, discardable.}
+
+var AndroidBasicTitleProgressBar_RESOURCEValue: string
+var AndroidBasicTitleProgressBar_RESOURCESet = false
+proc RESOURCE*(t: typedesc[AndroidBasicTitleProgressBar]): string =
+    if not AndroidBasicTitleProgressBar_RESOURCESet:
+        AndroidBasicTitleProgressBar_RESOURCESet = true
+        AndroidBasicTitleProgressBar_RESOURCEValue = "ProgressImage"
+    AndroidBasicTitleProgressBar_RESOURCEValue
+
+import javax/microedition/lcdui/NullImage as NullImageModule
+export NullImageModule
+import org/allbinary/AndroidUtil as AndroidUtilModule
+export AndroidUtilModule
+import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
+export GameFeatureImageCacheFactoryModule
+import org/allbinary/image/PreResourceImageUtil as PreResourceImageUtilModule
+export PreResourceImageUtilModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/logic/java/exception/ExceptionUtil as ExceptionUtilModule
+export ExceptionUtilModule
+import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
+export NullAnimationFactoryModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule
+export MainFeatureFactoryModule
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
+import org/allbinary/graphics/displayable/event/DisplayChangeEventHandler as DisplayChangeEventHandlerModule
+export DisplayChangeEventHandlerModule
+import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
+export ImageCacheFactoryModule
+import org/allbinary/media/image/ImageScaleUtil as ImageScaleUtilModule
+export ImageScaleUtilModule
+import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
+export AnimationBehaviorModule
+import org/allbinary/animation/image/ImageAnimation as ImageAnimationModule
+export ImageAnimationModule
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/logic/util/event/EventStrings as EventStringsModule
+export EventStringsModule
+import org/allbinary/thread/NullRunnable as NullRunnableModule
+export NullRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/ShowTitleProgressBarRunnable as ShowTitleProgressBarRunnableModule
+export ShowTitleProgressBarRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/DismissTitleProgressBarRunnable as DismissTitleProgressBarRunnableModule
+export DismissTitleProgressBarRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/TitleProgressBarSetProgressRunnable as TitleProgressBarSetProgressRunnableModule
+export TitleProgressBarSetProgressRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/TitleProgressBarPortionSetProgressRunnable as TitleProgressBarPortionSetProgressRunnableModule
+export TitleProgressBarPortionSetProgressRunnableModule
+
+var AndroidBasicTitleProgressBar_backgroundValue: int32
+var AndroidBasicTitleProgressBar_backgroundSet = false
+proc background*(t: typedesc[AndroidBasicTitleProgressBar]): int32 =
+    if not AndroidBasicTitleProgressBar_backgroundSet:
+        AndroidBasicTitleProgressBar_backgroundSet = true
+        AndroidBasicTitleProgressBar_backgroundValue = 0
+    AndroidBasicTitleProgressBar_backgroundValue
+proc `background=`*(t: typedesc[AndroidBasicTitleProgressBar], value: int32) =
+    AndroidBasicTitleProgressBar_backgroundSet = true
+    AndroidBasicTitleProgressBar_backgroundValue = value
 
 
-class AndroidBasicTitleProgressBar(ProgressCanvas, DisplayChangeEventListener):
-    RESOURCE: str = "ProgressImage"
-    background: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsAndroidBasicTitleProgressBar(this: AndroidBasicTitleProgressBar) =
+    this.showTitleProgressBarRunnable = NullRunnable.getInstance()
+    this.dismissTitleProgressBarRunnable = NullRunnable.getInstance()
+    this.titleProgressDialogPortionSetProgressRunnable = NullRunnable.getInstance()
+    this.titleProgressDialogSetProgressRunnable = NullRunnable.getInstance()
+    this.midletActivity = AndroidUtil.NULL_ACTIVITY
+    this.portion = 0
+    this.IMAGE = newJArray[Image](4, default(Image))
+    this.image = NullImage.NULL_IMAGEStatic
+    this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+    discard
 
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from android.app.Activity import Activity
-        from org.allbinary.AndroidUtil import AndroidUtil
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.thread.ARunnable import ARunnable
-        from org.allbinary.thread.NullRunnable import NullRunnable
-        self.showTitleProgressBarRunnable: ARunnable = NullRunnable.getInstance()
-        self.dismissTitleProgressBarRunnable: ARunnable = NullRunnable.getInstance()
-        self.titleProgressDialogPortionSetProgressRunnable: ARunnable = NullRunnable.getInstance()
-        self.titleProgressDialogSetProgressRunnable: ARunnable = NullRunnable.getInstance()
-        self.midletActivity: Activity = AndroidUtil.NULL_ACTIVITY
-        self.portion: int = 0
-        self.IMAGE: list[Image] = [None] * (4)
-        self.image: Image = NullImage.NULL_IMAGE
-        self.animation: Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-    
+proc initAndroidBasicTitleProgressBar*(this: AndroidBasicTitleProgressBar, title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) =
+        initProgressCanvas(this, title, backgroundBasicColor, foregroundBasicColor)
+        this.initFieldsAndroidBasicTitleProgressBar()
+        this.init()
+        DisplayChangeEventHandler.getInstance().addListenerInterface(this)
+        let size: int32 = this.IMAGE.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                this.IMAGE[index] = NullImage.NULL_IMAGEStatic
 
-    def __init__(self, title: str, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.displayable.event.DisplayChangeEventHandler import DisplayChangeEventHandler
-        super().__init__(title, backgroundBasicColor, foregroundBasicColor)
-        self._init_fields()
-        self.init()
-        DisplayChangeEventHandler.getInstance().addListenerInterface(self)
-        size: int = len(self.IMAGE)
-        for index in range(0, size):
-            self.IMAGE[index] = NullImage.NULL_IMAGE
-    
+proc newAndroidBasicTitleProgressBar*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): AndroidBasicTitleProgressBar =
+    result = AndroidBasicTitleProgressBar()
+    initAndroidBasicTitleProgressBar(result, title, backgroundBasicColor, foregroundBasicColor)
 
-    def init(self) -> None:
-        from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-        from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
+method init*(this: AndroidBasicTitleProgressBar) {.base.} =
         try:
             if AndroidBasicTitleProgressBar.background != 0:
-                ResourceUtil.getInstance().addResource(AndroidBasicTitleProgressBar.RESOURCE, int(AndroidBasicTitleProgressBar.background))
+                ResourceUtil.getInstance().addResource(AndroidBasicTitleProgressBar.RESOURCE, AndroidBasicTitleProgressBar.background)
                 GameFeatureImageCacheFactory.init()
-                self.image = ImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.RESOURCE)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-    
+                this.image = ImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.RESOURCE)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
 
-    def initActivity(self, activity: Activity) -> None:
-        from org.allbinary.graphics.canvas.transition.progress.ShowTitleProgressBarRunnable import ShowTitleProgressBarRunnable
-        from org.allbinary.graphics.canvas.transition.progress.DismissTitleProgressBarRunnable import DismissTitleProgressBarRunnable
-        from org.allbinary.graphics.canvas.transition.progress.TitleProgressBarSetProgressRunnable import TitleProgressBarSetProgressRunnable
-        from org.allbinary.graphics.canvas.transition.progress.TitleProgressBarPortionSetProgressRunnable import TitleProgressBarPortionSetProgressRunnable
-        from android.app.Activity import Activity
+method initActivity*(this: AndroidBasicTitleProgressBar, activity: Activity) {.base.} =
         try:
-            if self.midletActivity != activity:
-                self.midletActivity = activity
-                self.showTitleProgressBarRunnable = ShowTitleProgressBarRunnable(self.midletActivity, self)
-                self.dismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable(self.midletActivity, self)
-                self.titleProgressDialogSetProgressRunnable = TitleProgressBarSetProgressRunnable(self.midletActivity, self)
-                self.titleProgressDialogPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable(self.midletActivity, self)
-                self.loadProgressImages()
-            self.updateCurrent()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-    
+            if this.midletActivity != activity:
+                this.midletActivity = activity
+                this.showTitleProgressBarRunnable = newShowTitleProgressBarRunnable(this.midletActivity, this)
+                this.dismissTitleProgressBarRunnable = newDismissTitleProgressBarRunnable(this.midletActivity, this)
+                this.titleProgressDialogSetProgressRunnable = newTitleProgressBarSetProgressRunnable(this.midletActivity, this)
+                this.titleProgressDialogPortionSetProgressRunnable = newTitleProgressBarPortionSetProgressRunnable(this.midletActivity, this)
+                this.loadProgressImages()
+            this.updateCurrent()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
 
-    def updateCurrent(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-        from org.allbinary.animation.image.ImageAnimation import ImageAnimation
+method updateCurrent*(this: AndroidBasicTitleProgressBar) {.base.} =
         try:
-            if not self.isBackground():
-                self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+            if (not this.isBackground()):
+                this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+                discard
             elif AndroidBasicTitleProgressBar.background != 0:
-                displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-                currentImage: Image = None
+                var displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+                var currentImage: Image = nil
                 if displayInfo.isPortrait():
-                    currentImage = self.getImage(0)
+                    currentImage = this.getImage(0)
+                    discard
                 else:
-                    currentImage = self.getImage(2)
-                if currentImage is None:
-                    self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+                    currentImage = this.getImage(2)
+                if (jIsNil(currentImage)):
+                    this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+                    discard
                 else:
-                    self.animation = ImageAnimation(currentImage, AnimationBehavior.getInstance())
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
-    
+                    this.animation = newImageAnimation(currentImage, AnimationBehavior.getInstance())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.UPDATE, e)
 
-    def onEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-    
+method onEvent*(this: AndroidBasicTitleProgressBar, eventObject: AllBinaryEventObject) =
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
 
-    def onDisplayChangeEvent(self, displayChangeEvent: DisplayChangeEvent) -> None:
-        from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
+method onDisplayChangeEvent*(this: AndroidBasicTitleProgressBar, displayChangeEvent: DisplayChangeEvent) =
         try:
-            self.loadProgressImages()
-            self.updateCurrent()
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION_LABEL + ExceptionUtil.getInstance().getStackTrace(e), self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
-            self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-    
+            this.loadProgressImages()
+            this.updateCurrent()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(jstr(this.commonStrings.EXCEPTION_LABEL) & jstr(ExceptionUtil.getInstance().getStackTrace(e)), this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
+            this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
 
-    def loadProgressImages(self) -> None:
-        from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+method loadProgressImages*(this: AndroidBasicTitleProgressBar) {.base.} =
         try:
-            displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-            lastWidth: int = displayInfo.getLastWidth()
-            lastHeight: int = displayInfo.getLastHeight()
+            var displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+            var lastWidth: int32 = displayInfo.getLastWidth()
+            var lastHeight: int32 = displayInfo.getLastHeight()
             if displayInfo.isPortraitWH(lastWidth, lastHeight):
-                self.setImages(0, lastWidth, lastHeight)
+                this.setImages(0, lastWidth, lastHeight)
+                discard
             else:
-                self.setImages(2, lastWidth, lastHeight)
-        except ValueError as e:
-            self.logUtil.putF("IllegalArgumentException " + str(ExceptionUtil.getInstance().getStackTrace(e)), self, "loadProgressImages")
-            self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION_LABEL + ExceptionUtil.getInstance().getStackTrace(e), self, "loadProgressImages")
-            self.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-    
+                this.setImages(2, lastWidth, lastHeight)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "IllegalArgumentException"):
+                let e = jexception
+                this.logUtil.putF(jstr("IllegalArgumentException ") & jstr(ExceptionUtil.getInstance().getStackTrace(e)), this, "loadProgressImages")
+                this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+            else:
+                let e = jexception
+                this.logUtil.putF(jstr(this.commonStrings.EXCEPTION_LABEL) & jstr(ExceptionUtil.getInstance().getStackTrace(e)), this, "loadProgressImages")
+                this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
 
-    def isInitialized(self) -> bool:
-        from org.allbinary.AndroidUtil import AndroidUtil
-        if self.midletActivity != AndroidUtil.NULL_ACTIVITY:
-            return True
+method isInitialized*(this: AndroidBasicTitleProgressBar): bool {.base, discardable.} =
+        if (not jSame(this.midletActivity, AndroidUtil.NULL_ACTIVITY)):
+            return true
         else:
-            return False
-    
+            return false
 
-    def start(self) -> None:
+method start*(this: AndroidBasicTitleProgressBar) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.START_METHOD_NAME)
-            super().start()
-            self.midletActivity.runOnUiThread(self.showTitleProgressBarRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START_METHOD_NAME)
+            jSuperStatement(procCall ProgressCanvas(this).start())
+            this.midletActivity.runOnUiThread(this.showTitleProgressBarRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.START_METHOD_NAME, e)
 
-    def end(self) -> None:
+method `end`*(this: AndroidBasicTitleProgressBar) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.END_METHOD_NAME)
-            self.midletActivity.runOnUiThread(self.dismissTitleProgressBarRunnable)
-            super().end()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME, e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.END_METHOD_NAME)
+            this.midletActivity.runOnUiThread(this.dismissTitleProgressBarRunnable)
+            jSuperStatement(procCall ProgressCanvas(this).`end`())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.END_METHOD_NAME, e)
 
-    def addEarlyPortion(self, value: int, text: str, index: int) -> None:
-        from org.allbinary.AndroidUtil import AndroidUtil
+method addEarlyPortion*(this: AndroidBasicTitleProgressBar, value: int32, text: string, index: int32) =
         try:
-            self.portion = value
-            super().addEarlyPortion(value, text, index)
-            if self.midletActivity != AndroidUtil.NULL_ACTIVITY:
-                self.midletActivity.runOnUiThread(self.titleProgressDialogPortionSetProgressRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
-    
+            this.portion = value
+            jSuperStatement(procCall ProgressCanvas(this).addEarlyPortion(value, text, index))
+            if (not jSame(this.midletActivity, AndroidUtil.NULL_ACTIVITY)):
+                this.midletActivity.runOnUiThread(this.titleProgressDialogPortionSetProgressRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.ADD_PORTION, e)
 
-    def addPortion(self, value: int, text: str, index: int) -> None:
+method addPortion*(this: AndroidBasicTitleProgressBar, value: int32, text: string, index: int32) =
         try:
-            self.portion = value
-            super().addPortion(value, text, index)
-            self.midletActivity.runOnUiThread(self.titleProgressDialogPortionSetProgressRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
-    
+            this.portion = value
+            jSuperStatement(procCall ProgressCanvas(this).addPortion(value, text, index))
+            this.midletActivity.runOnUiThread(this.titleProgressDialogPortionSetProgressRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.ADD_PORTION, e)
 
-    def addNormalPortion(self, value: int, text: str) -> None:
+method addNormalPortion*(this: AndroidBasicTitleProgressBar, value: int32, text: string) =
         try:
-            self.portion = value
-            super().addNormalPortion(value, text)
-            self.midletActivity.runOnUiThread(self.titleProgressDialogPortionSetProgressRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
-    
+            this.portion = value
+            jSuperStatement(procCall ProgressCanvas(this).addNormalPortion(value, text))
+            this.midletActivity.runOnUiThread(this.titleProgressDialogPortionSetProgressRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.ADD_PORTION, e)
 
-    def setValue(self, value: int) -> None:
+method setValue*(this: AndroidBasicTitleProgressBar, value: int32) =
         try:
-            super().setValue(value)
-            self.midletActivity.runOnUiThread(self.titleProgressDialogSetProgressRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "setValue", e)
-    
+            jSuperStatement(procCall ProgressCanvas(this).setValue(value))
+            this.midletActivity.runOnUiThread(this.titleProgressDialogSetProgressRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "setValue", e)
 
-    def waitUntilDisplayed(self) -> None:
-        pass
-    
+method waitUntilDisplayed*(this: AndroidBasicTitleProgressBar) {.base.} =
+        discard
 
-    # throws Exception
-    def setImages(self, index: int, lastWidth: int, lastHeight: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-        from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-        from org.allbinary.media.image.ImageScaleUtil import ImageScaleUtil
-        image: Image = self.image
-        if image != NullImage.NULL_IMAGE:
+method setImages*(this: AndroidBasicTitleProgressBar, index: int32, lastWidth: int32, lastHeight: int32) {.base.} =
+        let image: Image = this.image
+        if (not jSame(image, NullImage.NULL_IMAGEStatic)):
             if Features.getInstance().isFeature(MainFeatureFactory.getInstance().FULL_SCREEN):
-                if self.IMAGE[index] == NullImage.NULL_IMAGE:
-                    self.IMAGE[index] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float(lastWidth), float(image.getWidth()), float(lastHeight) - 20.0, float(image.getHeight()), False)
+                if this.IMAGE[index] == NullImage.NULL_IMAGEStatic:
+                    this.IMAGE[index] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float32(lastWidth), float32(image.getWidth()), float32(lastHeight) - float32(20'f32), float32(image.getHeight()), false)
             else:
-                nextIndex: int = index + 1
-                if self.IMAGE[nextIndex] == NullImage.NULL_IMAGE:
-                    self.IMAGE[nextIndex] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float(lastWidth), float(image.getWidth()), float(lastHeight) - 28.0, float(image.getHeight()), False)
-    
+                var nextIndex: int32 = index +% 1
+                if this.IMAGE[nextIndex] == NullImage.NULL_IMAGEStatic:
+                    this.IMAGE[nextIndex] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, float32(lastWidth), float32(image.getWidth()), float32(lastHeight) - float32(28'f32), float32(image.getHeight()), false)
 
-    # throws Exception
-    def initOpenGL(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.INIT)
-        self.image = GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.RESOURCE)
-        preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-        size: int = len(self.IMAGE)
-        for index in range(0, size):
-            if self.IMAGE[index] != NullImage.NULL_IMAGE:
-                self.IMAGE[index] = preResourceImageUtil.encapsulate(self.IMAGE[index])
-        self.updateCurrent()
-    
+method initOpenGL*(this: AndroidBasicTitleProgressBar, graphics: Graphics) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT)
+        this.image = GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.RESOURCE)
+        var preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
+        var size: int32 = this.IMAGE.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                if this.IMAGE[index] != NullImage.NULL_IMAGEStatic:
+                    this.IMAGE[index] = preResourceImageUtil.encapsulate(this.IMAGE[index])
+        this.updateCurrent()
 
-    # throws Exception
-    def update(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.UPDATE)
-        self.initOpenGL(graphics)
-        self.image = GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.RESOURCE)
-        preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-        size: int = len(self.IMAGE)
-        for index in range(0, size):
-            if self.IMAGE[index] != NullImage.NULL_IMAGE:
-                preResourceImageUtil.update(graphics, self.IMAGE[index])
-    
+method update*(this: AndroidBasicTitleProgressBar, graphics: Graphics) =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.UPDATE)
+        this.initOpenGL(graphics)
+        this.image = GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.RESOURCE)
+        var preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
+        var size: int32 = this.IMAGE.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                if this.IMAGE[index] != NullImage.NULL_IMAGEStatic:
+                    preResourceImageUtil.update(graphics, this.IMAGE[index])
 
-    # throws Exception
-    def getImage(self, index: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-        image: Image = NullImage.NULL_IMAGE
+method getImage*(this: AndroidBasicTitleProgressBar, index: int32): Image {.base, discardable.} =
+        var image: Image = NullImage.NULL_IMAGEStatic
         if Features.getInstance().isFeature(MainFeatureFactory.getInstance().FULL_SCREEN):
-            image = self.IMAGE[index]
+            image = this.IMAGE[index]
+            discard
         else:
-            image = self.IMAGE[index + 1]
+            image = this.IMAGE[index +% 1]
         return image
-    
 
-    def paint2(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
+method paint2*(this: AndroidBasicTitleProgressBar, graphics: Graphics) =
         try:
-            self.animation.paintXY(graphics, 0, 20)
-            super().paint2(graphics)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.PAINT, e)
-    
+            this.animation.paintXY(graphics, 0, 20)
+            jSuperStatement(procCall ProgressCanvas(this).paint2(graphics))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.canvasStrings.PAINT, e)
 
-    @staticmethod
-    def setBackgroundResource(background: int) -> None:
+proc setBackgroundResource*(t: typedesc[AndroidBasicTitleProgressBar], background: int32) =
         AndroidBasicTitleProgressBar.background = background
-    
 
-    def setBackground(self, background: bool) -> None:
-        super().setBackground(background)
-        self.updateCurrent()
-    
+method setBackground*(this: AndroidBasicTitleProgressBar, background: bool) =
+        jSuperStatement(procCall ProgressCanvas(this).setBackground(background))
+        this.updateCurrent()
 
-    def setPortion(self, portion: int) -> None:
-        self.portion = portion
-    
+method setPortion*(this: AndroidBasicTitleProgressBar, portion: int32) {.base.} =
+        this.portion = portion
 
-    def getPortion(self) -> int:
-        return self.portion
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from android.app.Activity import Activity
-# from org.allbinary.AndroidUtil import AndroidUtil
-# from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-# from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
-# from org.allbinary.graphics.displayable.event.DisplayChangeEventHandler import DisplayChangeEventHandler
-# from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-# from org.allbinary.media.image.ImageScaleUtil import ImageScaleUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-# from org.allbinary.animation.image.ImageAnimation import ImageAnimation
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
-# from org.allbinary.thread.ARunnable import ARunnable
-# from org.allbinary.thread.NullRunnable import NullRunnable
+method getPortion*(this: AndroidBasicTitleProgressBar): int32 {.base, discardable.} =
+        return this.portion
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidBasicTitleProgressBar() {.used.} =
+        AndroidBasicTitleProgressBar.setBackgroundResource(default(int32))
+        discard AndroidBasicTitleProgressBar.background
+
+
+when declared(newAndroidBasicTitleProgressBarHook3):
+    newAndroidBasicTitleProgressBarHook3 = proc (title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ProgressCanvas = newAndroidBasicTitleProgressBar(title, backgroundBasicColor, foregroundBasicColor)
 

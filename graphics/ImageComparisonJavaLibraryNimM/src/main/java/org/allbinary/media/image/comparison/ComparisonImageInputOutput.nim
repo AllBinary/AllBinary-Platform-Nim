@@ -1,96 +1,123 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/io/ImageIOInterface as ImageIOInterfaceModule
+export ImageIOInterfaceModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
 
-from org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
+type
+    ComparisonImageInputOutput* = ref object of ImageIOInterface
+        logUtil*: LogUtil
+
+proc newComparisonImageInputOutput*(): ComparisonImageInputOutput
+proc initComparisonImageInputOutput*(this: ComparisonImageInputOutput)
+method save*(this: ComparisonImageInputOutput, frame: int64)
+method save*(this: ComparisonImageInputOutput, imageComparisonResult: ImageComparisonResult, frame: int64) {.base.}
+
+var ComparisonImageInputOutput_ROOT_NAMEValue: string
+var ComparisonImageInputOutput_ROOT_NAMESet = false
+proc ROOT_NAMEPrivate*(t: typedesc[ComparisonImageInputOutput]): string =
+    if not ComparisonImageInputOutput_ROOT_NAMESet:
+        ComparisonImageInputOutput_ROOT_NAMESet = true
+        ComparisonImageInputOutput_ROOT_NAMEValue = "_Changed_"
+    ComparisonImageInputOutput_ROOT_NAMEValue
+
+import org/allbinary/input/automation/ImageOutputData as ImageOutputDataModule
+export ImageOutputDataModule
+import org/allbinary/logic/java/number/LongUtil as LongUtilModule
+export LongUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/util/cache/AutomaticCacheInterface as AutomaticCacheInterfaceModule
+export AutomaticCacheInterfaceModule
+import org/allbinary/logic/visual/media/MediaDataFactory as MediaDataFactoryModule
+export MediaDataFactoryModule
+import org/allbinary/media/image/ImagePersistanceUtil as ImagePersistanceUtilModule
+export ImagePersistanceUtilModule
+import org/allbinary/media/image/cache/BufferedImageCacheable as BufferedImageCacheableModule
+export BufferedImageCacheableModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/comparison/ImageComparisonResultCacheSingleton as ImageComparisonResultCacheSingletonModule
+export ImageComparisonResultCacheSingletonModule
+import org/allbinary/media/image/comparison/ImageComparisonResultFrameCacheable as ImageComparisonResultFrameCacheableModule
+export ImageComparisonResultFrameCacheableModule
+import org/allbinary/media/image/comparison/ChangedPixelsUtil as ChangedPixelsUtilModule
+export ChangedPixelsUtilModule
 
 
-class ComparisonImageInputOutput(ImageIOInterface):
-    ROOT_NAME: str = "_Changed_"
+# Java field initializers run after the base initializer
+proc initFieldsComparisonImageInputOutput(this: ComparisonImageInputOutput) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initComparisonImageInputOutput*(this: ComparisonImageInputOutput) =
+        this.initFieldsComparisonImageInputOutput()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newComparisonImageInputOutput*(): ComparisonImageInputOutput =
+    result = ComparisonImageInputOutput()
+    initComparisonImageInputOutput(result)
 
-    # throws Exception
-    def save(self, frame: int) -> None:
-        from org.allbinary.media.image.comparison.ImageComparisonResultCacheSingleton import ImageComparisonResultCacheSingleton
-        from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
+method save*(this: ComparisonImageInputOutput, frame: int64) =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
         if frame > 0:
-            imageComparisonResultFrameCacheable: ImageComparisonResultFrameCacheable = (ImageComparisonResultCacheSingleton.getInstance()).get(frame)
-            if imageComparisonResultFrameCacheable is not None:
-                imageComparisonResult: ImageComparisonResult = imageComparisonResultFrameCacheable.getImageComparisonResult()
-                self.save(imageComparisonResult, imageComparisonResultFrameCacheable.getFrame())
+            let imageComparisonResultFrameCacheable: ImageComparisonResultFrameCacheable = ImageComparisonResultFrameCacheable(JObject((AutomaticCacheInterface(JObject(ImageComparisonResultCacheSingleton.getInstance()))).get(frame)))
+            if (not jIsNil(imageComparisonResultFrameCacheable)):
+                let imageComparisonResult: ImageComparisonResult = imageComparisonResultFrameCacheable.getImageComparisonResult()
+                this.save(imageComparisonResult, imageComparisonResultFrameCacheable.getFrame())
+                discard
             else:
-                self.logUtil.putF("Comparison Results Not Available for Output: " + str(frame), self, commonStrings.SAVE)
+                this.logUtil.putF(jstr("Comparison Results Not Available for Output: ") & jstr(frame), this, commonStrings.SAVE)
         else:
-            self.logUtil.putF("No Comparison Results: for first frame: " + str(frame), self, commonStrings.SAVE)
-    
+            this.logUtil.putF(jstr("No Comparison Results: for first frame: ") & jstr(frame), this, commonStrings.SAVE)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def save(self, imageComparisonResult: ImageComparisonResult, frame: int) -> None:
-        from org.allbinary.media.image.comparison.ChangedPixelsUtil import ChangedPixelsUtil
-        from org.allbinary.input.automation.ImageOutputData import ImageOutputData
-        from org.allbinary.logic.java.number.LongUtil import LongUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
-        from org.allbinary.media.image.ImagePersistanceUtil import ImagePersistanceUtil
-        from org.allbinary.media.image.cache.BufferedImageCacheable import BufferedImageCacheable
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        filePathStringBuffer: StringMaker = StringMaker()
+method save*(this: ComparisonImageInputOutput, imageComparisonResult: ImageComparisonResult, frame: int64) {.base.} =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let filePathStringBuffer: StringMaker = newStringMaker()
         filePathStringBuffer.append(ImageOutputData.SAVE_PATH)
-        filePathStringBuffer.append(LongUtil.fillIn(str(frame)))
-        filePathStringBuffer.append(ComparisonImageInputOutput.ROOT_NAME)
-        filePathStringBuffer1: StringMaker = StringMaker()
-        filePathStringBuffer1.append(str(filePathStringBuffer))
+        filePathStringBuffer.append(LongUtil.fillIn(frame.toString()))
+        filePathStringBuffer.append(ComparisonImageInputOutput.ROOT_NAMEPrivate)
+        let filePathStringBuffer1: StringMaker = newStringMaker()
+        filePathStringBuffer1.append(filePathStringBuffer.toString())
         filePathStringBuffer1.append("_1")
         filePathStringBuffer1.append(MediaDataFactory.getInstance().JPG.getExtension())
-        filePath1: str = str(filePathStringBuffer1)
-        filePathStringBuffer2: StringMaker = StringMaker()
-        filePathStringBuffer2.append(str(filePathStringBuffer))
+        var filePath1: string = filePathStringBuffer1.toString()
+        let filePathStringBuffer2: StringMaker = newStringMaker()
+        filePathStringBuffer2.append(filePathStringBuffer.toString())
         filePathStringBuffer2.append("_2")
         filePathStringBuffer2.append(MediaDataFactory.getInstance().JPG.getExtension())
-        filePath2: str = str(filePathStringBuffer2)
-        bufferedImageCacheables: list[BufferedImageCacheable] = ChangedPixelsUtil.generateBufferedImageChacheables(imageComparisonResult)
-        self.logUtil.putF("Comparison Image File Path 1: " + filePath1, self, commonStrings.SAVE)
-        self.logUtil.putF("Comparison Image File Path 2: " + filePath2, self, commonStrings.SAVE)
-        bufferedImageArray: list[BufferedImage] = [None] * (2)
+        var filePath2: string = filePathStringBuffer2.toString()
+        let bufferedImageCacheables: JArray[BufferedImageCacheable] = ChangedPixelsUtil.generateBufferedImageChacheables(imageComparisonResult)
+        this.logUtil.putF(jstr("Comparison Image File Path 1: ") & jstr(filePath1), this, commonStrings.SAVE)
+        this.logUtil.putF(jstr("Comparison Image File Path 2: ") & jstr(filePath2), this, commonStrings.SAVE)
+        let bufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](2, default(BufferedImage))
         bufferedImageArray[0] = bufferedImageCacheables[0].getBufferedImage()
         bufferedImageArray[1] = bufferedImageCacheables[1].getBufferedImage()
-        imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
+        let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
         imagePersistanceUtil.saveWithImageIO(filePath1, bufferedImageArray[0])
         imagePersistanceUtil.saveWithImageIO(filePath2, bufferedImageArray[1])
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.input.automation.ImageOutputData import ImageOutputData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.number.LongUtil import LongUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-# from org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
-# from org.allbinary.media.image.ImagePersistanceUtil import ImagePersistanceUtil
-# from org.allbinary.media.image.cache.BufferedImageCacheable import BufferedImageCacheable
-# from org.allbinary.string.CommonStrings import CommonStrings
-
 

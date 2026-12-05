@@ -1,34 +1,35 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    PointsInterface* = ref object of JObject
+
+proc newPointsInterface*(): PointsInterface = PointsInterface()
 
 
 
-# Java interface
-class PointsInterface:
-    
+method getPoints*(this: PointsInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPoints")
 
-    def getPoints(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
-
-    def addPoints(self, vector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+method addPoints*(this: PointsInterface, vector: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "addPoints")
 

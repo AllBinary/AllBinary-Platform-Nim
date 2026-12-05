@@ -29,6 +29,7 @@ type
 proc newRepaintRunnable*(canvas: Canvas): RepaintRunnable
 proc initRepaintRunnable*(this: RepaintRunnable, canvas: Canvas)
 method run*(this: RepaintRunnable)
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule

@@ -1,47 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.proxy
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import java/lang/reflect/Proxy as ProxyModule
+export ProxyModule
+import java/lang/reflect/InvocationHandler as InvocationHandlerModule
+export InvocationHandlerModule
 
-from org.allbinary.logic.java.proxy.InvocationHandler import InvocationHandler
+type
+    InterfaceCastProxy* = ref object of InvocationHandler
+        anyType*: JObject
+
+proc newInterfaceCastProxy*(anyType: JObject): InterfaceCastProxy
+proc initInterfaceCastProxy*(this: InterfaceCastProxy, anyType: JObject)
+proc newInstance*(t: typedesc[InterfaceCastProxy], anyType: JObject): JObject {.discardable.}
+method invoke*(this: InterfaceCastProxy, proxyObject: JObject, proxyMethod: Method, proxyArgs: JArray[JObject]): JObject {.discardable.}
 
 
-class InterfaceCastProxy(InvocationHandler):
 
-    def _init_fields(self) -> None:
-        self.anyType: object = None
+# Java field initializers run after the base initializer
+proc initFieldsInterfaceCastProxy(this: InterfaceCastProxy) =
     
+    discard
 
-    def __init__(self, anyType: object) -> None:
-        self._init_fields()
-        self.anyType = anyType
-    
+proc initInterfaceCastProxy*(this: InterfaceCastProxy, anyType: JObject) =
+        this.initFieldsInterfaceCastProxy()
+        this.anyType = anyType
 
-    @staticmethod
-    def newInstance(anyType: object) -> object:
-        return Proxy.newProxyInstance(type(anyType).getClassLoader(), type(anyType).getInterfaces(), InterfaceCastProxy(anyType))
-    
+proc newInterfaceCastProxy*(anyType: JObject): InterfaceCastProxy =
+    result = InterfaceCastProxy()
+    initInterfaceCastProxy(result, anyType)
 
-    # throws Throwable
-    def invoke(self, proxyObject: object, proxyMethod: Method, proxyArgs: list[object]) -> object:
-        methodName: str = proxyMethod.getName()
-        realMethod: Method = type(self.anyType).getMethod(methodName, proxyMethod.getParameterTypes())
-        if not realMethod.isAccessible():
-            realMethod.setAccessible(True)
-        return proxyMethod.invoke(self.anyType, proxyArgs)
-# from java.lang.reflect.Method import Method
-# from java.lang.reflect.Proxy import Proxy
+proc newInstance*(t: typedesc[InterfaceCastProxy], anyType: JObject): JObject {.discardable.} =
+        return Proxy.newProxyInstance(jClassName(anyType).getClassLoader(), jClassName(anyType).getInterfaces(), newInterfaceCastProxy(anyType))
+
+method invoke*(this: InterfaceCastProxy, proxyObject: JObject, proxyMethod: Method, proxyArgs: JArray[JObject]): JObject {.discardable.} =
+        var methodName: string = proxyMethod.getName()
+        var realMethod: Method = jClassName(this.anyType).getMethod(methodName, proxyMethod.getParameterTypes())
+        if (not realMethod.isAccessible()):
+            realMethod.setAccessible(true)
+        return proxyMethod.invoke(this.anyType, proxyArgs)
+
+when defined(jStaticCheck):
+    proc jStaticCheckInterfaceCastProxy() {.used.} =
+        discard InterfaceCastProxy.newInstance(default(JObject))
 
 

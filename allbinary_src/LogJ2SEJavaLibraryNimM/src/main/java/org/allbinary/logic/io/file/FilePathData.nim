@@ -29,6 +29,7 @@ proc newFilePathData*(): FilePathData
 proc initFilePathData*(this: FilePathData)
 proc getInstance*(t: typedesc[FilePathData]): FilePathData {.discardable.}
 
+
 var FilePathData_instanceValue: FilePathData
 var FilePathData_instanceSet = false
 proc instance*(t: typedesc[FilePathData]): FilePathData =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[FilePathData]): FilePathData =
         FilePathData_instanceSet = true
         FilePathData_instanceValue = newFilePathData()
     FilePathData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFilePathData(this: FilePathData) =
@@ -54,4 +56,10 @@ proc initFilePathData*(this: FilePathData) =
 proc newFilePathData*(): FilePathData =
     result = FilePathData()
     initFilePathData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFilePathData() {.used.} =
+        discard FilePathData.getInstance()
+        discard FilePathData.instance
+
 

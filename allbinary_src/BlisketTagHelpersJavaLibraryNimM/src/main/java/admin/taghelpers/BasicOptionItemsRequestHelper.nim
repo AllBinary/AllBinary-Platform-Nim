@@ -1,186 +1,214 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/ModifyTable as ModifyTableModule
+export ModifyTableModule
 
-import datetime
-from admin.taghelpers.ModifyTable import ModifyTable
+type
+    BasicOptionItemsRequestHelper* = ref object of ModifyTable
+        logUtil*: LogUtil
+        basicItemData*: BasicItemData
+        request*: HttpServletRequest
+        id*: string
+        optionOneTitle*: string
+        defaultOptionItem*: string
+        defaultOptionValue*: string
+        optionItem*: BasicArrayList
+        optionValue*: BasicArrayList
+        timeEntered*: string
+        lastModified*: string
+
+proc newBasicOptionItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): BasicOptionItemsRequestHelper
+proc initBasicOptionItemsRequestHelper*(this: BasicOptionItemsRequestHelper, hashMap: HashMap, pageContext: PageContext)
+method getFormData*(this: BasicOptionItemsRequestHelper) {.base.}
+method getHashMap*(this: BasicOptionItemsRequestHelper): HashMap {.base, discardable.}
+method insert*(this: BasicOptionItemsRequestHelper): string {.discardable.}
+method delete*(this: BasicOptionItemsRequestHelper): string {.discardable.}
+method update*(this: BasicOptionItemsRequestHelper): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/commerce/inventory/item/option/BasicOptionItemData as BasicOptionItemDataModule
+export BasicOptionItemDataModule
+import org/allbinary/data/tables/user/commerce/inventory/item/options/BasicOptionItemsEntityFactory as BasicOptionItemsEntityFactoryModule
+export BasicOptionItemsEntityFactoryModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasicOptionItemsRequestHelper(ModifyTable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.request: HttpServletRequest = None
-        self.id: str = None
-        self.optionOneTitle: str = None
-        self.defaultOptionItem: str = None
-        self.defaultOptionValue: str = None
-        self.optionItem: BasicArrayList = None
-        self.optionValue: BasicArrayList = None
-        self.timeEntered: str = None
-        self.lastModified: str = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicOptionItemsRequestHelper(this: BasicOptionItemsRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
-
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        self.request = pageContext.getRequest()
-        self.getFormData()
+    this.id = ""
+    this.optionOneTitle = ""
+    this.defaultOptionItem = ""
+    this.defaultOptionValue = ""
     
-
-    def getFormData(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.item.option.BasicOptionItemData import BasicOptionItemData
-        self.optionItem = BasicArrayListD()
-        self.optionValue = BasicArrayListD()
-        self.id = self.request.getParameter(self.basicItemData.ID)
-        self.optionOneTitle = self.request.getParameter(BasicOptionItemData.OPTION_ONE_TITLE)
-        self.defaultOptionItem = self.request.getParameter(BasicOptionItemData.DEFAULT_OPTION_ITEM)
-        self.defaultOptionValue = self.request.getParameter(BasicOptionItemData.DEFAULT_OPTION_VALUE)
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_ONE_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_ONE_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_TWO_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_TWO_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_THREE_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_THREE_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_FOUR_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_FOUR_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_FIVE_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_FIVE_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_SIX_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_SIX_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_SEVEN_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_SEVEN_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_EIGHT_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_EIGHT_VALUE))
-        self.optionItem.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_NINE_ITEM))
-        self.optionValue.add(self.request.getParameter(BasicOptionItemData.OPTION_ONE_NINE_VALUE))
-        self.timeEntered = self.request.getParameter(EntryData.getInstance().TIMECREATED)
-        self.lastModified = self.request.getParameter(EntryData.getInstance().LASTMODIFIED)
     
+    this.timeEntered = ""
+    this.lastModified = ""
+    discard
 
-    def getHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.item.option.BasicOptionItemData import BasicOptionItemData
-        from org.allbinary.logic.StdUtil import StdUtil
-        values: HashMap = StdUtil.getInstance().createHashMap()
-        values.put(self.basicItemData.ID, self.id)
-        values.put(BasicOptionItemData.OPTION_ONE_ONE_ITEM, self.optionItem.get(0))
-        values.put(BasicOptionItemData.OPTION_ONE_ONE_VALUE, self.optionValue.get(0))
-        values.put(BasicOptionItemData.OPTION_ONE_TWO_ITEM, self.optionItem.get(1))
-        values.put(BasicOptionItemData.OPTION_ONE_TWO_VALUE, self.optionValue.get(1))
-        values.put(BasicOptionItemData.OPTION_ONE_THREE_ITEM, self.optionItem.get(2))
-        values.put(BasicOptionItemData.OPTION_ONE_THREE_VALUE, self.optionValue.get(2))
-        values.put(BasicOptionItemData.OPTION_ONE_FOUR_ITEM, self.optionItem.get(3))
-        values.put(BasicOptionItemData.OPTION_ONE_FOUR_VALUE, self.optionValue.get(3))
-        values.put(BasicOptionItemData.OPTION_ONE_FIVE_ITEM, self.optionItem.get(4))
-        values.put(BasicOptionItemData.OPTION_ONE_FIVE_VALUE, self.optionValue.get(4))
-        values.put(BasicOptionItemData.OPTION_ONE_SIX_ITEM, self.optionItem.get(5))
-        values.put(BasicOptionItemData.OPTION_ONE_SIX_VALUE, self.optionValue.get(5))
-        values.put(BasicOptionItemData.OPTION_ONE_SEVEN_ITEM, self.optionItem.get(6))
-        values.put(BasicOptionItemData.OPTION_ONE_SEVEN_VALUE, self.optionValue.get(6))
-        values.put(BasicOptionItemData.OPTION_ONE_EIGHT_ITEM, self.optionItem.get(7))
-        values.put(BasicOptionItemData.OPTION_ONE_EIGHT_VALUE, self.optionValue.get(7))
-        values.put(BasicOptionItemData.OPTION_ONE_NINE_ITEM, self.optionItem.get(8))
-        values.put(BasicOptionItemData.OPTION_ONE_NINE_VALUE, self.optionValue.get(8))
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+proc initBasicOptionItemsRequestHelper*(this: BasicOptionItemsRequestHelper, hashMap: HashMap, pageContext: PageContext) =
+        initModifyTable(this)
+        this.initFieldsBasicOptionItemsRequestHelper()
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.getFormData()
+
+proc newBasicOptionItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): BasicOptionItemsRequestHelper =
+    result = BasicOptionItemsRequestHelper()
+    initBasicOptionItemsRequestHelper(result, hashMap, pageContext)
+
+method getFormData*(this: BasicOptionItemsRequestHelper) {.base.} =
+        this.optionItem = newBasicArrayListD()
+        this.optionValue = newBasicArrayListD()
+        this.id = this.request.getParameter(this.basicItemData.ID)
+        this.optionOneTitle = this.request.getParameter(BasicOptionItemData.OPTION_ONE_TITLE)
+        this.defaultOptionItem = this.request.getParameter(BasicOptionItemData.DEFAULT_OPTION_ITEM)
+        this.defaultOptionValue = this.request.getParameter(BasicOptionItemData.DEFAULT_OPTION_VALUE)
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_ONE_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_ONE_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_TWO_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_TWO_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_THREE_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_THREE_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_FOUR_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_FOUR_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_FIVE_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_FIVE_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_SIX_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_SIX_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_SEVEN_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_SEVEN_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_EIGHT_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_EIGHT_VALUE))
+        this.optionItem.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_NINE_ITEM))
+        this.optionValue.add(this.request.getParameter(BasicOptionItemData.OPTION_ONE_NINE_VALUE))
+        this.timeEntered = this.request.getParameter(EntryData.getInstance().TIMECREATED)
+        this.lastModified = this.request.getParameter(EntryData.getInstance().LASTMODIFIED)
+
+method getHashMap*(this: BasicOptionItemsRequestHelper): HashMap {.base, discardable.} =
+        let values: HashMap = StdUtil.getInstance().createHashMap()
+        values.put(this.basicItemData.ID, this.id)
+        values.put(BasicOptionItemData.OPTION_ONE_ONE_ITEM, this.optionItem.get(0))
+        values.put(BasicOptionItemData.OPTION_ONE_ONE_VALUE, this.optionValue.get(0))
+        values.put(BasicOptionItemData.OPTION_ONE_TWO_ITEM, this.optionItem.get(1))
+        values.put(BasicOptionItemData.OPTION_ONE_TWO_VALUE, this.optionValue.get(1))
+        values.put(BasicOptionItemData.OPTION_ONE_THREE_ITEM, this.optionItem.get(2))
+        values.put(BasicOptionItemData.OPTION_ONE_THREE_VALUE, this.optionValue.get(2))
+        values.put(BasicOptionItemData.OPTION_ONE_FOUR_ITEM, this.optionItem.get(3))
+        values.put(BasicOptionItemData.OPTION_ONE_FOUR_VALUE, this.optionValue.get(3))
+        values.put(BasicOptionItemData.OPTION_ONE_FIVE_ITEM, this.optionItem.get(4))
+        values.put(BasicOptionItemData.OPTION_ONE_FIVE_VALUE, this.optionValue.get(4))
+        values.put(BasicOptionItemData.OPTION_ONE_SIX_ITEM, this.optionItem.get(5))
+        values.put(BasicOptionItemData.OPTION_ONE_SIX_VALUE, this.optionValue.get(5))
+        values.put(BasicOptionItemData.OPTION_ONE_SEVEN_ITEM, this.optionItem.get(6))
+        values.put(BasicOptionItemData.OPTION_ONE_SEVEN_VALUE, this.optionValue.get(6))
+        values.put(BasicOptionItemData.OPTION_ONE_EIGHT_ITEM, this.optionItem.get(7))
+        values.put(BasicOptionItemData.OPTION_ONE_EIGHT_VALUE, this.optionValue.get(7))
+        values.put(BasicOptionItemData.OPTION_ONE_NINE_ITEM, this.optionItem.get(8))
+        values.put(BasicOptionItemData.OPTION_ONE_NINE_VALUE, this.optionValue.get(8))
+        let calendar: Calendar = Calendar.getInstance()
+        let time: string = jNewString(calendar.getTimeInMillis().toString())
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
-    
 
-    def insert(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
+method insert*(this: BasicOptionItemsRequestHelper): string {.discardable.} =
         try:
-            calendar: datetime.datetime = datetime.datetime.now()
-            time: str = str(str(int(calendar.getTimeInMillis())))
-            values: BasicArrayList = BasicArrayListD()
-            values.add(self.id)
-            size: int = self.optionValue.size()
-            for index in range(0, size):
-                values.add(self.optionValue.get(index))
-                values.add(self.optionItem.get(index))
+            let calendar: Calendar = Calendar.getInstance()
+            let time: string = jNewString(calendar.getTimeInMillis().toString())
+            let values: BasicArrayList = newBasicArrayListD()
+            values.add(this.id)
+            let size: int32 = this.optionValue.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    values.add(this.optionValue.get(index))
+                    values.add(this.optionItem.get(index))
             values.add(time)
             values.add(time)
             BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().insert(values)
-            success: str = "Successfully inserted " + self.id + " into items table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "insert()")
+            let success: string = jstr(jstr("Successfully inserted ") & jstr(this.id)) & jstr(" into items table")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "insert()")
             return success
-        except Exception as e:
-            error: str = "Failed to insert " + self.id + " into items table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "inserts()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = jstr(jstr("Failed to insert ") & jstr(this.id)) & jstr(" into items table")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "inserts()", e)
             return error
-    
 
-    def delete(self) -> str:
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
+method delete*(this: BasicOptionItemsRequestHelper): string {.discardable.} =
         try:
-            BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().delete(self.id)
-            success: str = "Successfully deleted"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "delete()")
+            BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().delete(this.id)
+            var success: string = "Successfully deleted"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "delete()")
             return success
-        except Exception as e:
-            error: str = "Failed to delete"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to delete"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-    
 
-    def update(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
+method update*(this: BasicOptionItemsRequestHelper): string {.discardable.} =
         try:
-            success: str = "Update Pricing Successful"
-            values: HashMap = self.getHashMap()
+            var success: string = "Update Pricing Successful"
+            var values: HashMap = this.getHashMap()
             BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().update(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(str(StringMaker().append(self.id).append(CommonSeps.getInstance().SPACE).append(success)), self, "update()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(newStringMaker().append(this.id).append(CommonSeps.getInstance().SPACE).append(success).toString(), this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to update: " + self.id
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = jstr("Failed to update: ") & jstr(this.id)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.option.BasicOptionItemData import BasicOptionItemData
-# from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
 
+when declared(newBasicOptionItemsRequestHelperHook2):
+    newBasicOptionItemsRequestHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): ModifyTable = newBasicOptionItemsRequestHelper(hashMap, pageContext)
 

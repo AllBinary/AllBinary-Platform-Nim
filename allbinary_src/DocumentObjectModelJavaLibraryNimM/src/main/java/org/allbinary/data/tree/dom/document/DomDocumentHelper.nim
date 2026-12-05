@@ -1,85 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom.document
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/ClassLoader as ClassLoaderModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import java/io/StringBufferInputStream as StringBufferInputStreamModule
+export StringBufferInputStreamModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+
+type
+    DomDocumentHelper* = ref object of JObject
+
+proc newDomDocumentHelper*(): DomDocumentHelper
+proc initDomDocumentHelper*(this: DomDocumentHelper)
+proc init*(t: typedesc[DomDocumentHelper])
+proc create*(t: typedesc[DomDocumentHelper]): Document {.discardable.}
+proc create*(t: typedesc[DomDocumentHelper], inputStream: InputStream): Document {.discardable.}
+proc create*(t: typedesc[DomDocumentHelper], xmlString: string): Document {.discardable.}
+
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
 
 
+proc initDomDocumentHelper*(this: DomDocumentHelper) =
+        discard
+        discard
 
-class DomDocumentHelper:
-    
+proc newDomDocumentHelper*(): DomDocumentHelper =
+    result = DomDocumentHelper()
+    initDomDocumentHelper(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def init() -> None:
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()
+proc init*(t: typedesc[DomDocumentHelper]) =
+        let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()
         System.setProperty("jdk.xml.maxElementDepth", commonPhoneStrings.ZERO)
         System.setProperty("jdk.xml.xpathExprOpLimit", commonPhoneStrings.ZERO)
         System.setProperty("jdk.xml.xpathTotalOpLimit", commonPhoneStrings.ZERO)
-        LIMIT: str = "500000"
+        let LIMIT: string = "500000"
         System.setProperty("jdk.xml.maxGeneralEntitySizeLimit", LIMIT)
         System.setProperty("jdk.xml.totalEntitySizeLimit", LIMIT)
-    
 
-    @staticmethod
-    def create() -> Document:
-        from org.w3c.dom.Document import Document
+proc create*(t: typedesc[DomDocumentHelper]): Document {.discardable.} =
         try:
-            factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
-            builder: DocumentBuilder = factory.newDocumentBuilder()
-            document: Document = builder.newDocument()
+            var factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
+            var builder: DocumentBuilder = factory.newDocumentBuilder()
+            var document: Document = builder.newDocument()
             return document
-        except Exception as e:
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return nil
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def create(inputStream: InputStream) -> Document:
-        from java.io.InputStream import InputStream
-        from org.w3c.dom.Document import Document
+proc create*(t: typedesc[DomDocumentHelper], inputStream: InputStream): Document {.discardable.} =
         try:
-            factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
-            builder: DocumentBuilder = factory.newDocumentBuilder()
-            document: Document = builder.parse(inputStream)
+            var factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
+            var builder: DocumentBuilder = factory.newDocumentBuilder()
+            var document: Document = builder.parse(inputStream)
             return document
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def create(xmlString: str) -> Document:
-        from org.w3c.dom.Document import Document
+proc create*(t: typedesc[DomDocumentHelper], xmlString: string): Document {.discardable.} =
         try:
-            factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
-            builder: DocumentBuilder = factory.newDocumentBuilder()
-            document: Document = builder.parse(StringBufferInputStream(xmlString))
+            var factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
+            var builder: DocumentBuilder = factory.newDocumentBuilder()
+            var document: Document = builder.parse(newStringBufferInputStream(xmlString))
             return document
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-# from java.io.InputStream import InputStream
-# from java.io.StringBufferInputStream import StringBufferInputStream
-# from javax.xml.parsers.DocumentBuilder import DocumentBuilder
-# from javax.xml.parsers.DocumentBuilderFactory import DocumentBuilderFactory
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.w3c.dom.Document import Document
+
+when defined(jStaticCheck):
+    proc jStaticCheckDomDocumentHelper() {.used.} =
+        DomDocumentHelper.init()
+        discard DomDocumentHelper.create()
+        discard DomDocumentHelper.create(default(InputStream))
+        discard DomDocumentHelper.create(default(string))
 
 

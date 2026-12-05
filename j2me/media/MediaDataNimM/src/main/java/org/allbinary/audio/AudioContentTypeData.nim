@@ -27,6 +27,7 @@ proc initAudioContentTypeData*(this: AudioContentTypeData, name: string)
 method getName*(this: AudioContentTypeData): string {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAudioContentTypeData(this: AudioContentTypeData) =
     

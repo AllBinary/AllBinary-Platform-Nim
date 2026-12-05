@@ -1,122 +1,124 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/http/request/RequestMapInterface as RequestMapInterfaceModule
+export RequestMapInterfaceModule
+import tags/HelperTag as HelperTagModule
+export HelperTagModule
+import views/admin/inventory/InventoryItemView as InventoryItemViewModule
+export InventoryItemViewModule
+import views/admin/inventory/download/DownloadableInventoryItemView as DownloadableInventoryItemViewModule
+export DownloadableInventoryItemViewModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InventoryItemViewParentTagHelper* = ref object of JObject
+
+proc newInventoryItemViewParentTagHelper*(): InventoryItemViewParentTagHelper
+proc getInstance*(t: typedesc[InventoryItemViewParentTagHelper]): InventoryItemViewParentTagHelper {.discardable.}
+method getInventoryItemView*(this: InventoryItemViewParentTagHelper, inventoryTag: HelperTag): InventoryItemView {.base, discardable.}
+method getDownloadableInventoryItemView*(this: InventoryItemViewParentTagHelper, inventoryTag: HelperTag): DownloadableInventoryItemView {.base, discardable.}
+method getRequestMapInterface*(this: InventoryItemViewParentTagHelper, inventoryTag: HelperTag): RequestMapInterface {.base, discardable.}
+method checkForValidationViewHelper*(this: InventoryItemViewParentTagHelper, helperObject: JObject) {.base.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import taghelpers/ValidationViewHelper as ValidationViewHelperModule
+export ValidationViewHelperModule
+
+var InventoryItemViewParentTagHelper_instanceValue: InventoryItemViewParentTagHelper
+var InventoryItemViewParentTagHelper_instanceSet = false
+proc instance*(t: typedesc[InventoryItemViewParentTagHelper]): InventoryItemViewParentTagHelper =
+    if not InventoryItemViewParentTagHelper_instanceSet:
+        InventoryItemViewParentTagHelper_instanceSet = true
+        InventoryItemViewParentTagHelper_instanceValue = newInventoryItemViewParentTagHelper()
+    InventoryItemViewParentTagHelper_instanceValue
 
 
-class InventoryItemViewParentTagHelper:
-    instance: InventoryItemViewParentTagHelper = None
-    
+proc initInventoryItemViewParentTagHelper*(this: InventoryItemViewParentTagHelper) =
+    discard
 
-    @staticmethod
-    def getInstance() -> InventoryItemViewParentTagHelper:
+proc newInventoryItemViewParentTagHelper*(): InventoryItemViewParentTagHelper =
+    result = InventoryItemViewParentTagHelper()
+    initInventoryItemViewParentTagHelper(result)
+
+proc getInstance*(t: typedesc[InventoryItemViewParentTagHelper]): InventoryItemViewParentTagHelper {.discardable.} =
         return InventoryItemViewParentTagHelper.instance
-    
 
-    # throws Exception
-    def getInventoryItemView(self, inventoryTag: HelperTag) -> InventoryItemView:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-        from taghelpers.ValidationViewHelper import ValidationViewHelper
-        from tags.HelperTag import HelperTag
-        from views.admin.inventory.InventoryItemView import InventoryItemView
-        if inventoryTag is not None:
-            self.checkForValidationViewHelper(inventoryTag.getHelper())
-            validationViewHelper: ValidationViewHelper = inventoryTag.getHelper()
-            viewObject: TransformInterface = validationViewHelper.getViewObject()
+method getInventoryItemView*(this: InventoryItemViewParentTagHelper, inventoryTag: HelperTag): InventoryItemView {.base, discardable.} =
+        if (not jIsNil(inventoryTag)):
+            this.checkForValidationViewHelper(inventoryTag.getHelper())
+            var validationViewHelper: ValidationViewHelper = ValidationViewHelper(JObject(inventoryTag.getHelper()))
+            var viewObject: TransformInterface = validationViewHelper.getViewObject()
             if viewObject.getTypeId() != InventoryItemView.TYPE_ID:
-                stringBuffer: StringMaker = StringMaker()
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Must have ")
                 stringBuffer.append("InventoryItemView and not: ")
-                stringBuffer.append(type(inventoryTag.getHelper()).__module__ + "." + type(inventoryTag.getHelper()).__qualname__)
-                raise Exception(str(stringBuffer))
-            return viewObject
+                stringBuffer.append(jClassName(inventoryTag.getHelper()))
+                raise newJException("Exception", stringBuffer.toString())
+            return InventoryItemView(JObject(viewObject))
         else:
-            raise Exception("Must have parent tag.")
-    
+            raise newJException("Exception", "Must have parent tag.")
 
-    # throws Exception
-    def getDownloadableInventoryItemView(self, inventoryTag: HelperTag) -> DownloadableInventoryItemView:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-        from taghelpers.ValidationViewHelper import ValidationViewHelper
-        from tags.HelperTag import HelperTag
-        from views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
-        if inventoryTag is not None:
-            self.checkForValidationViewHelper(inventoryTag.getHelper())
-            validationViewHelper: ValidationViewHelper = inventoryTag.getHelper()
-            viewObject: TransformInterface = validationViewHelper.getViewObject()
+method getDownloadableInventoryItemView*(this: InventoryItemViewParentTagHelper, inventoryTag: HelperTag): DownloadableInventoryItemView {.base, discardable.} =
+        if (not jIsNil(inventoryTag)):
+            this.checkForValidationViewHelper(inventoryTag.getHelper())
+            var validationViewHelper: ValidationViewHelper = ValidationViewHelper(JObject(inventoryTag.getHelper()))
+            var viewObject: TransformInterface = validationViewHelper.getViewObject()
             if viewObject.getTypeId() != DownloadableInventoryItemView.TYPE_ID:
-                stringBuffer: StringMaker = StringMaker()
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Must have ")
                 stringBuffer.append("DownloadableInventoryItemView and not: ")
-                stringBuffer.append(type(inventoryTag.getHelper()).__module__ + "." + type(inventoryTag.getHelper()).__qualname__)
-                raise Exception(str(stringBuffer))
-            return viewObject
+                stringBuffer.append(jClassName(inventoryTag.getHelper()))
+                raise newJException("Exception", stringBuffer.toString())
+            return DownloadableInventoryItemView(JObject(viewObject))
         else:
-            raise Exception("Must have parent tag.")
-    
+            raise newJException("Exception", "Must have parent tag.")
 
-    # throws Exception
-    def getRequestMapInterface(self, inventoryTag: HelperTag) -> RequestMapInterface:
-        from org.allbinary.logic.communication.http.request.RequestMapInterface import RequestMapInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-        from taghelpers.ValidationViewHelper import ValidationViewHelper
-        from tags.HelperTag import HelperTag
-        from views.admin.inventory.InventoryItemView import InventoryItemView
-        from views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
-        if inventoryTag is not None:
-            self.checkForValidationViewHelper(inventoryTag.getHelper())
-            validationViewHelper: ValidationViewHelper = inventoryTag.getHelper()
-            viewObject: TransformInterface = validationViewHelper.getViewObject()
+method getRequestMapInterface*(this: InventoryItemViewParentTagHelper, inventoryTag: HelperTag): RequestMapInterface {.base, discardable.} =
+        if (not jIsNil(inventoryTag)):
+            this.checkForValidationViewHelper(inventoryTag.getHelper())
+            var validationViewHelper: ValidationViewHelper = ValidationViewHelper(JObject(inventoryTag.getHelper()))
+            var viewObject: TransformInterface = validationViewHelper.getViewObject()
             if viewObject.getTypeId() != InventoryItemView.TYPE_ID and viewObject.getTypeId() != DownloadableInventoryItemView.TYPE_ID:
-                stringBuffer: StringMaker = StringMaker()
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Must have ")
                 stringBuffer.append("specific TYPE_ID and not: ")
-                stringBuffer.append(type(inventoryTag.getHelper()).__module__ + "." + type(inventoryTag.getHelper()).__qualname__)
-                raise Exception(str(stringBuffer))
-            return viewObject
+                stringBuffer.append(jClassName(inventoryTag.getHelper()))
+                raise newJException("Exception", stringBuffer.toString())
+            return RequestMapInterface(JObject(viewObject))
         else:
-            raise Exception("Must have parent tag.")
-    
+            raise newJException("Exception", "Must have parent tag.")
 
-    # throws Exception
-    def checkForValidationViewHelper(self, helperObject: object) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from taghelpers.ValidationViewHelper import ValidationViewHelper
-        if not (isinstance(helperObject, ValidationViewHelper)):
-            stringBuffer: StringMaker = StringMaker()
+method checkForValidationViewHelper*(this: InventoryItemViewParentTagHelper, helperObject: JObject) {.base.} =
+        if (not ((helperObject of ValidationViewHelper))):
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Must have ")
             stringBuffer.append("ValidationViewHelper")
             stringBuffer.append("and not: ")
-            stringBuffer.append(type(helperObject).__module__ + "." + type(helperObject).__qualname__)
-            raise Exception(str(stringBuffer))
-# from org.allbinary.logic.communication.http.request.RequestMapInterface import RequestMapInterface
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-# from taghelpers.ValidationViewHelper import ValidationViewHelper
-# from tags.HelperTag import HelperTag
-# from views.admin.inventory.InventoryItemView import InventoryItemView
-# from views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
+            stringBuffer.append(jClassName(helperObject))
+            raise newJException("Exception", stringBuffer.toString())
 
+when defined(jStaticCheck):
+    proc jStaticCheckInventoryItemViewParentTagHelper() {.used.} =
+        discard InventoryItemViewParentTagHelper.getInstance()
+        discard InventoryItemViewParentTagHelper.instance
 
-def _InventoryItemViewParentTagHelper_instance() -> object:
-    return InventoryItemViewParentTagHelper()
-
-lazy_static(InventoryItemViewParentTagHelper, "instance", _InventoryItemViewParentTagHelper_instance)
 

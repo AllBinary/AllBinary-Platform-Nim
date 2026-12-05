@@ -30,6 +30,7 @@ proc initAllBinaryCollisionManager*(this: AllBinaryCollisionManager)
 proc getInstance*(t: typedesc[AllBinaryCollisionManager]): AllBinaryCollisionManager {.discardable.}
 method process*(this: AllBinaryCollisionManager, layerManager: LayerManager, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface, startIndex: int32) {.base.}
 method collide*(this: AllBinaryCollisionManager, layerManager: LayerManager, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2: CollidableInterfaceCompositeInterface) {.base.}
+
 import org/allbinary/game/collision/CollidableBaseBehavior as CollidableBaseBehaviorModule
 export CollidableBaseBehaviorModule
 import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule
@@ -45,6 +46,7 @@ proc allBinaryCollisionManager*(t: typedesc[AllBinaryCollisionManager]): AllBina
 proc `allBinaryCollisionManager=`*(t: typedesc[AllBinaryCollisionManager], value: AllBinaryCollisionManager) =
     AllBinaryCollisionManager_allBinaryCollisionManagerSet = true
     AllBinaryCollisionManager_allBinaryCollisionManagerValue = value
+
 
 proc initAllBinaryCollisionManager*(this: AllBinaryCollisionManager) =
         discard
@@ -73,4 +75,10 @@ method collide*(this: AllBinaryCollisionManager, layerManager: LayerManager, col
             if collidableBase.isCollisionInterface(CollidableCompositeLayer(JObject(collidableInterfaceCompositeInterface)), collidableInterfaceCompositeInterface2):
                 collidableBase.collideInterface(CollidableCompositeLayer(JObject(collidableInterfaceCompositeInterface)), collidableInterfaceCompositeInterface2)
                 collidableBase2.collideInterface(CollidableCompositeLayer(JObject(collidableInterfaceCompositeInterface)), collidableInterfaceCompositeInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryCollisionManager() {.used.} =
+        discard AllBinaryCollisionManager.getInstance()
+        discard AllBinaryCollisionManager.allBinaryCollisionManager
+
 

@@ -27,6 +27,7 @@ type
 
 proc newImageArraySingletonAnimationInterfaceFactory*(imageArray: JArray[Image]): ImageArraySingletonAnimationInterfaceFactory
 proc initImageArraySingletonAnimationInterfaceFactory*(this: ImageArraySingletonAnimationInterfaceFactory, imageArray: JArray[Image])
+
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/image/ImageArrayAnimation as ImageArrayAnimationModule

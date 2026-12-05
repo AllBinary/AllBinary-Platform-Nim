@@ -37,6 +37,7 @@ method getP1*(this: Line): GPoint {.base, discardable.}
 method getP2*(this: Line): GPoint {.base, discardable.}
 method setP1*(this: Line, p1: GPoint) {.base.}
 method setP2*(this: Line, p2: GPoint) {.base.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 
@@ -64,8 +65,8 @@ method getGradient*(this: Line): float64 {.base, discardable.} =
         return this.getDeltaY() / this.getDeltaX()
 
 method update*(this: Line) {.base.} =
-        this.deltaX = float64(this.getP1().getX()) - float64(this.getP2().getX())
-        this.deltaY = float64(this.getP1().getY()) - float64(this.getP2().getY())
+        this.deltaX = float64(this.getP1().getX()) - float64(float64(this.getP2().getX()))
+        this.deltaY = float64(this.getP1().getY()) - float64(float64(this.getP2().getY()))
 
 method getDeltaX*(this: Line): float64 {.base, discardable.} =
         return this.deltaX

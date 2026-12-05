@@ -36,6 +36,7 @@ method getInstanceByName*(this: GameConfigurationSingleton, name: string): GameC
 method getOptionsBasicArrayList*(this: GameConfigurationSingleton): BasicArrayList {.base, discardable.}
 method add*(this: GameConfigurationSingleton, gameConfiguration: GameConfiguration) {.base.}
 method getHashtable*(this: GameConfigurationSingleton): ABHashtable {.base, discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -51,6 +52,7 @@ proc SINGLETON*(t: typedesc[GameConfigurationSingleton]): GameConfigurationSingl
 proc `SINGLETON=`*(t: typedesc[GameConfigurationSingleton], value: GameConfigurationSingleton) =
     GameConfigurationSingleton_SINGLETONSet = true
     GameConfigurationSingleton_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameConfigurationSingleton(this: GameConfigurationSingleton) =
@@ -81,4 +83,10 @@ method add*(this: GameConfigurationSingleton, gameConfiguration: GameConfigurati
 
 method getHashtable*(this: GameConfigurationSingleton): ABHashtable {.base, discardable.} =
         return this.hashtable
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameConfigurationSingleton() {.used.} =
+        discard GameConfigurationSingleton.getInstance()
+        discard GameConfigurationSingleton.SINGLETON
+
 

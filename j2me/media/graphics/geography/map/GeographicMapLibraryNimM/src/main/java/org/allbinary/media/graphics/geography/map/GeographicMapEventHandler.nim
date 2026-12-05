@@ -95,6 +95,12 @@ method fireEvent*(this: GeographicMapEventHandler) {.base.} =
                     let e = jToException(jcaught)
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapEventHandler() {.used.} =
+        discard GeographicMapEventHandler.getInstance()
+        discard GeographicMapEventHandler.instance
+
+
 when declared(newGeographicMapEventHandlerHook0):
     newGeographicMapEventHandlerHook0 = proc (): BasicEventHandler = newGeographicMapEventHandler()
 

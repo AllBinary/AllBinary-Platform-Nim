@@ -1,56 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package workflows.template.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    Properties* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        propertiesHashMap*: HashMap
+
+proc newProperties*(): Properties
+proc initProperties*(this: Properties)
+method getPropertiesHashMap*(this: Properties): HashMap {.base, discardable.}
+method doEndTag*(this: Properties): int32 {.base, discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class Properties:
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.propertiesHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsProperties(this: Properties) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF("Start/Tag", self, self.commonStrings.CONSTRUCTOR)
-        self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-    
+proc initProperties*(this: Properties) =
+        this.initFieldsProperties()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtil.putF("Start/Tag", this, this.commonStrings.CONSTRUCTOR)
+        this.propertiesHashMap = StdUtil.getInstance().createHashMap()
 
-    def getPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.propertiesHashMap
-    
+proc newProperties*(): Properties =
+    result = Properties()
+    initProperties(result)
 
-    def doEndTag(self) -> int:
-        from org.allbinary.logic.StdUtil import StdUtil
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF("Tag Ended", self, "doEndTag")
-        self.propertiesHashMap = StdUtil.getInstance().createHashMap()
+method getPropertiesHashMap*(this: Properties): HashMap {.base, discardable.} =
+        return this.propertiesHashMap
+
+method doEndTag*(this: Properties): int32 {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtil.putF("Tag Ended", this, "doEndTag")
+        this.propertiesHashMap = StdUtil.getInstance().createHashMap()
         return TagSupport.EVAL_PAGE
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.tagext.TagSupport import TagSupport
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
 

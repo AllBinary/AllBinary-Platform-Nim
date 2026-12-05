@@ -34,6 +34,7 @@ proc newLifeLayer*(): LifeLayer
 proc initLifeLayer*(this: LifeLayer)
 method paint*(this: LifeLayer, graphics: Graphics)
 method visit*(this: LifeLayer, lifeInterface: Life)
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/Rectangle as RectangleModule

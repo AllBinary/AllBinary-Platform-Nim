@@ -1,27 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    DynamicObjectData* = ref object of JObject
+
+proc newDynamicObjectData*(): DynamicObjectData
+proc initDynamicObjectData*(this: DynamicObjectData)
+
+var DynamicObjectData_NAMEValue: string
+var DynamicObjectData_NAMESet = false
+proc NAME*(t: typedesc[DynamicObjectData]): string =
+    if not DynamicObjectData_NAMESet:
+        DynamicObjectData_NAMESet = true
+        DynamicObjectData_NAMEValue = "DYNAMICCOMPONENT_NAME"
+    DynamicObjectData_NAMEValue
 
 
 
-class DynamicObjectData:
-    NAME: str = "DYNAMICCOMPONENT_NAME"
-    
+proc initDynamicObjectData*(this: DynamicObjectData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newDynamicObjectData*(): DynamicObjectData =
+    result = DynamicObjectData()
+    initDynamicObjectData(result)
 

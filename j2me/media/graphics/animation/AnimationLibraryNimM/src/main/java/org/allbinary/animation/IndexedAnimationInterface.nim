@@ -23,6 +23,9 @@ export SequentialAnimationInterfaceModule
 type
     IndexedAnimationInterface* = ref object of SequentialAnimationInterface
 
+proc newIndexedAnimationInterface*(): IndexedAnimationInterface = IndexedAnimationInterface()
+
+
 
 method reset*(this: IndexedAnimationInterface) {.base.} =
         raise newJException("AbstractMethodError", "reset")

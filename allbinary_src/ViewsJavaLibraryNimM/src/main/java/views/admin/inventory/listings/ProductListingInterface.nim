@@ -1,34 +1,33 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.inventory.listings
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    ProductListingInterface* = ref object of JObject
+
+proc newProductListingInterface*(): ProductListingInterface = ProductListingInterface()
 
 
 
-# Java interface
-class ProductListingInterface:
-    
+method generateAll*(this: ProductListingInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "generateAll")
 
-    # throws Exception
-    def generateAll(self) -> str:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def generateAll(self, storeName: str) -> str:
-        raise NotImplementedError()
-
+method generateAll*(this: ProductListingInterface, storeName: string): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "generateAll")
 

@@ -1,50 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.canvas.BaseGameStatistics import BaseGameStatistics
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/canvas/BaseGameStatistics as BaseGameStatisticsModule
+export BaseGameStatisticsModule
 
 #NoPlatform
-class GameStatisticsFactory(BaseGameStatistics):
-    instance: GameStatisticsFactory = None
+type
+    GameStatisticsFactory* = ref object of BaseGameStatistics
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newGameStatisticsFactory*(): GameStatisticsFactory
+proc getInstance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory {.discardable.}
+method add*(this: GameStatisticsFactory, string: string)
+method toString*(this: GameStatisticsFactory): string {.discardable.}
 
-    @staticmethod
-    def getInstance() -> GameStatisticsFactory:
+
+var GameStatisticsFactory_instanceValue: GameStatisticsFactory
+var GameStatisticsFactory_instanceSet = false
+proc instance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory =
+    if not GameStatisticsFactory_instanceSet:
+        GameStatisticsFactory_instanceSet = true
+        GameStatisticsFactory_instanceValue = newGameStatisticsFactory()
+    GameStatisticsFactory_instanceValue
+
+
+proc initGameStatisticsFactory*(this: GameStatisticsFactory) =
+    initBaseGameStatistics(this)
+
+proc newGameStatisticsFactory*(): GameStatisticsFactory =
+    result = GameStatisticsFactory()
+    initGameStatisticsFactory(result)
+
+proc getInstance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory {.discardable.} =
         return GameStatisticsFactory.instance
-    
 
-    def add(self, string: str) -> None:
-        pass
-    
+method add*(this: GameStatisticsFactory, string: string) =
+        discard
 
-    def toString(self) -> str:
-        raise RuntimeError()
+method toString*(this: GameStatisticsFactory): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def __str__(self) -> str:
-        return self.toString()
+when defined(jStaticCheck):
+    proc jStaticCheckGameStatisticsFactory() {.used.} =
+        discard GameStatisticsFactory.getInstance()
+        discard GameStatisticsFactory.instance
 
 
-def _GameStatisticsFactory_instance() -> object:
-    return GameStatisticsFactory()
-
-lazy_static(GameStatisticsFactory, "instance", _GameStatisticsFactory_instance)
+when declared(newGameStatisticsFactoryHook0):
+    newGameStatisticsFactoryHook0 = proc (): BaseGameStatistics = newGameStatisticsFactory()
 

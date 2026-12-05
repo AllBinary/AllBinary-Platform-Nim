@@ -34,6 +34,7 @@ method paint*(this: PaintableComposite, graphics: Graphics)
 method paintThreed*(this: PaintableComposite, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPaintableComposite(this: PaintableComposite) =
     

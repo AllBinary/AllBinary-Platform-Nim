@@ -32,6 +32,7 @@ proc initStoreAppClientInformation*(this: StoreAppClientInformation, name: strin
 method getLongArrayIdentifier*(this: StoreAppClientInformation): JArray[int64] {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsStoreAppClientInformation(this: StoreAppClientInformation) =
     

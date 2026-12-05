@@ -31,6 +31,7 @@ proc getInstance*(t: typedesc[FileStreamFactory]): FileStreamFactory {.discardab
 method getFileInputStreamInstance*(this: FileStreamFactory, path: string, fileName: string): AbFileInputStream {.base, discardable.}
 method getFileOutputStreamInstance*(this: FileStreamFactory, path: string, fileName: string): AbFileOutputStream {.base, discardable.}
 method delete*(this: FileStreamFactory, path: string, fileName: string) {.base.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/io/file/AbFile as AbFileModule
@@ -48,6 +49,7 @@ proc SINGLETON*(t: typedesc[FileStreamFactory]): JObject =
 proc `SINGLETON=`*(t: typedesc[FileStreamFactory], value: JObject) =
     FileStreamFactory_SINGLETONSet = true
     FileStreamFactory_SINGLETONValue = value
+
 
 proc getInstance*(t: typedesc[FileStreamFactory]): FileStreamFactory {.discardable.} =
         if FileStreamFactory.SINGLETON == NullUtil.getInstance().NULL_OBJECT:
@@ -79,4 +81,10 @@ method delete*(this: FileStreamFactory, path: string, fileName: string) {.base.}
         let FILEABPATH: AbPath = newAbPath(path, fileName)
         let file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
         file.delete()
+
+when defined(jStaticCheck):
+    proc jStaticCheckFileStreamFactory() {.used.} =
+        discard FileStreamFactory.getInstance()
+        discard FileStreamFactory.SINGLETON
+
 

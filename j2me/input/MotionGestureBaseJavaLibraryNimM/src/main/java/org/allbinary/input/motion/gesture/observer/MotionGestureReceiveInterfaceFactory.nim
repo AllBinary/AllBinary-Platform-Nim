@@ -25,6 +25,7 @@ type
 
 proc newMotionGestureReceiveInterfaceFactory*(): MotionGestureReceiveInterfaceFactory
 proc getInstance*(t: typedesc[MotionGestureReceiveInterfaceFactory]): CompleteMotionGestureListenerInterface {.discardable.}
+
 import org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration as MotionGestureConfigurationModule
 export MotionGestureConfigurationModule
 import org/allbinary/input/motion/gesture/configuration/MotionGestureConfigurationFactory as MotionGestureConfigurationFactoryModule
@@ -48,4 +49,9 @@ proc getInstance*(t: typedesc[MotionGestureReceiveInterfaceFactory]): CompleteMo
             return newNullCompleteMotionGestureReceiver()
         else:
             return newResolveCompleteMotionGestureListener()
+
+when defined(jStaticCheck):
+    proc jStaticCheckMotionGestureReceiveInterfaceFactory() {.used.} =
+        discard MotionGestureReceiveInterfaceFactory.getInstance()
+
 

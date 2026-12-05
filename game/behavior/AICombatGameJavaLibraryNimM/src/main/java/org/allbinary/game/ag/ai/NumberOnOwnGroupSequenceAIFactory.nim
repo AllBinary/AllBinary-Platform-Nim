@@ -36,6 +36,7 @@ type
 
 proc newNumberOnOwnGroupSequenceAIFactory*(): NumberOnOwnGroupSequenceAIFactory
 method getInstance*(this: NumberOnOwnGroupSequenceAIFactory, hashtable: ABHashtable, artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -69,7 +70,7 @@ method getInstance*(this: NumberOnOwnGroupSequenceAIFactory, hashtable: ABHashta
             var index: int32 = 0
             while index < integerArray.length:
                 defer: index = index +% 1
-                var integerCanBeNull: JObject = hashtable.get(JObject(JObject(integerArray[index])))
+                var integerCanBeNull: JObject = JObject(JObject(hashtable.get(JObject(JObject(integerArray[index])))))
                 if (jIsNil(integerCanBeNull)):
                     break
                 list.add(integerCanBeNull)

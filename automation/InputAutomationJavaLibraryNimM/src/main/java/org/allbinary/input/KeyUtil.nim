@@ -1,36 +1,51 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+
+type
+    KeyUtil* = ref object of JObject
+
+proc newKeyUtil*(): KeyUtil
+proc initKeyUtil*(this: KeyUtil)
+proc isNormallyDisplayed*(t: typedesc[KeyUtil], keyCode: int32): bool {.discardable.}
 
 
 
-class KeyUtil:
-    
+proc initKeyUtil*(this: KeyUtil) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newKeyUtil*(): KeyUtil =
+    result = KeyUtil()
+    initKeyUtil(result)
 
-    @staticmethod
-    def isNormallyDisplayed(keyCode: int) -> bool:
-        switch_value = keyCode
-        if switch_value in (KeyEvent.VK_SPACE, KeyEvent.VK_COMMA, KeyEvent.VK_MINUS, KeyEvent.VK_PERIOD, KeyEvent.VK_SLASH, KeyEvent.VK_0, KeyEvent.VK_1, KeyEvent.VK_2, KeyEvent.VK_3, KeyEvent.VK_4, KeyEvent.VK_5, KeyEvent.VK_6, KeyEvent.VK_7, KeyEvent.VK_8, KeyEvent.VK_9, KeyEvent.VK_SEMICOLON, KeyEvent.VK_EQUALS, KeyEvent.VK_A, KeyEvent.VK_B, KeyEvent.VK_C, KeyEvent.VK_D, KeyEvent.VK_E, KeyEvent.VK_F, KeyEvent.VK_G, KeyEvent.VK_H, KeyEvent.VK_I, KeyEvent.VK_J, KeyEvent.VK_K, KeyEvent.VK_L, KeyEvent.VK_M, KeyEvent.VK_N, KeyEvent.VK_O, KeyEvent.VK_P, KeyEvent.VK_Q, KeyEvent.VK_R, KeyEvent.VK_S, KeyEvent.VK_T, KeyEvent.VK_U, KeyEvent.VK_V, KeyEvent.VK_W, KeyEvent.VK_X, KeyEvent.VK_Y, KeyEvent.VK_Z, KeyEvent.VK_OPEN_BRACKET, KeyEvent.VK_BACK_SLASH, KeyEvent.VK_CLOSE_BRACKET, KeyEvent.VK_NUMPAD0, KeyEvent.VK_NUMPAD1, KeyEvent.VK_NUMPAD2, KeyEvent.VK_NUMPAD3, KeyEvent.VK_NUMPAD4, KeyEvent.VK_NUMPAD5, KeyEvent.VK_NUMPAD6, KeyEvent.VK_NUMPAD7, KeyEvent.VK_NUMPAD8, KeyEvent.VK_NUMPAD9, KeyEvent.VK_MULTIPLY, KeyEvent.VK_ADD, KeyEvent.VK_SEPARATER, KeyEvent.VK_SUBTRACT, KeyEvent.VK_DECIMAL, KeyEvent.VK_DIVIDE):
-                return True
+proc isNormallyDisplayed*(t: typedesc[KeyUtil], keyCode: int32): bool {.discardable.} =
+        let jswitch_N65656 = keyCode
+        if jswitch_N65656 == KeyEvent.VK_SPACE or jswitch_N65656 == KeyEvent.VK_COMMA or jswitch_N65656 == KeyEvent.VK_MINUS or jswitch_N65656 == KeyEvent.VK_PERIOD or jswitch_N65656 == KeyEvent.VK_SLASH or jswitch_N65656 == KeyEvent.VK_0 or jswitch_N65656 == KeyEvent.VK_1 or jswitch_N65656 == KeyEvent.VK_2 or jswitch_N65656 == KeyEvent.VK_3 or jswitch_N65656 == KeyEvent.VK_4 or jswitch_N65656 == KeyEvent.VK_5 or jswitch_N65656 == KeyEvent.VK_6 or jswitch_N65656 == KeyEvent.VK_7 or jswitch_N65656 == KeyEvent.VK_8 or jswitch_N65656 == KeyEvent.VK_9 or jswitch_N65656 == KeyEvent.VK_SEMICOLON or jswitch_N65656 == KeyEvent.VK_EQUALS or jswitch_N65656 == KeyEvent.VK_A or jswitch_N65656 == KeyEvent.VK_B or jswitch_N65656 == KeyEvent.VK_C or jswitch_N65656 == KeyEvent.VK_D or jswitch_N65656 == KeyEvent.VK_E or jswitch_N65656 == KeyEvent.VK_F or jswitch_N65656 == KeyEvent.VK_G or jswitch_N65656 == KeyEvent.VK_H or jswitch_N65656 == KeyEvent.VK_I or jswitch_N65656 == KeyEvent.VK_J or jswitch_N65656 == KeyEvent.VK_K or jswitch_N65656 == KeyEvent.VK_L or jswitch_N65656 == KeyEvent.VK_M or jswitch_N65656 == KeyEvent.VK_N or jswitch_N65656 == KeyEvent.VK_O or jswitch_N65656 == KeyEvent.VK_P or jswitch_N65656 == KeyEvent.VK_Q or jswitch_N65656 == KeyEvent.VK_R or jswitch_N65656 == KeyEvent.VK_S or jswitch_N65656 == KeyEvent.VK_T or jswitch_N65656 == KeyEvent.VK_U or jswitch_N65656 == KeyEvent.VK_V or jswitch_N65656 == KeyEvent.VK_W or jswitch_N65656 == KeyEvent.VK_X or jswitch_N65656 == KeyEvent.VK_Y or jswitch_N65656 == KeyEvent.VK_Z or jswitch_N65656 == KeyEvent.VK_OPEN_BRACKET or jswitch_N65656 == KeyEvent.VK_BACK_SLASH or jswitch_N65656 == KeyEvent.VK_CLOSE_BRACKET or jswitch_N65656 == KeyEvent.VK_NUMPAD0 or jswitch_N65656 == KeyEvent.VK_NUMPAD1 or jswitch_N65656 == KeyEvent.VK_NUMPAD2 or jswitch_N65656 == KeyEvent.VK_NUMPAD3 or jswitch_N65656 == KeyEvent.VK_NUMPAD4 or jswitch_N65656 == KeyEvent.VK_NUMPAD5 or jswitch_N65656 == KeyEvent.VK_NUMPAD6 or jswitch_N65656 == KeyEvent.VK_NUMPAD7 or jswitch_N65656 == KeyEvent.VK_NUMPAD8 or jswitch_N65656 == KeyEvent.VK_NUMPAD9 or jswitch_N65656 == KeyEvent.VK_MULTIPLY or jswitch_N65656 == KeyEvent.VK_ADD or jswitch_N65656 == KeyEvent.VK_SEPARATER or jswitch_N65656 == KeyEvent.VK_SUBTRACT or jswitch_N65656 == KeyEvent.VK_DECIMAL or jswitch_N65656 == KeyEvent.VK_DIVIDE:
+                return true
         else:
-                return False
-# from java.awt.event.KeyEvent import KeyEvent
+                return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckKeyUtil() {.used.} =
+        discard KeyUtil.isNormallyDisplayed(default(int32))
 
 

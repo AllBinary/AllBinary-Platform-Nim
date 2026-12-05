@@ -39,6 +39,8 @@ import org/allbinary/graphics/paint/PaintableInterface as PaintableInterfaceModu
 export PaintableInterfaceModule
 import org/allbinary/midlet/AllBinaryMidlet as AllBinaryMidletModule
 export AllBinaryMidletModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 as ProgressCanvas_Anon_IN_GAME_PROCESSOR_1Module
+export ProgressCanvas_Anon_IN_GAME_PROCESSOR_1Module
 import org/allbinary/graphics/canvas/transition/progress/ProgressEndListener as ProgressEndListenerModule
 export ProgressEndListenerModule
 
@@ -95,6 +97,7 @@ method setText*(this: ProgressCanvas, text: string) {.base.}
 method getText*(this: ProgressCanvas): string {.base, discardable.}
 method setBackground*(this: ProgressCanvas, background: bool) {.base.}
 method isBackground*(this: ProgressCanvas): bool {.base, discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
@@ -141,11 +144,7 @@ proc initFieldsProgressCanvas(this: ProgressCanvas) =
     this.background = true
     this.paintable = this.GAUGE_PAINTABLE
     this.inProgress = false
-    this.IN_GAME_PROCESSOR = newProcessor() #[ Java anonymous class body: implement it as a named subclass
-        this.pathFindingThreadPool = PathFindingThreadPool.getInstance()
-        
-method process*(this: ProgressCanvas) =
-            this.pathFindingThreadPool.runAPriorityTask() ]#
+    this.IN_GAME_PROCESSOR = newProgressCanvas_Anon_IN_GAME_PROCESSOR_1()
     this.inGameProcessor = Processor.getInstance()
     this.progressEndListener = ProgressEndListener.instance
     this.backgroundLabel = "Background AI Game Loading..."
@@ -232,18 +231,18 @@ method endIfPaintedSinceStart*(this: ProgressCanvas) {.base.} =
 
 method addEarlyPortion*(this: ProgressCanvas, value: int32, text: string, index: int32) {.base.} =
         this.setText(newStringMaker().append(text).append(SmallIntegerSingletonFactory.getInstance().getAt(index).toString()).toString())
-        this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / float32(value))
+        this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / float32(float32(value)))
 
 method addPortion*(this: ProgressCanvas, value: int32, text: string, index: int32) {.base.} =
         this.setText(newStringMaker().append(text).append(SmallIntegerSingletonFactory.getInstance().getAt(index).toString()).toString())
         PreLogUtil.put(this.text, this, this.ADD_PORTION)
-        this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / float32(value))
+        this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / float32(float32(value)))
 
 method addNormalPortion*(this: ProgressCanvas, value: int32, text: string) {.base.} =
         if this.text != text:
             PreLogUtil.put(text, this, this.ADD_PORTION)
         this.setText(text)
-        this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / float32(value))
+        this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / float32(float32(value)))
 
 method setValue*(this: ProgressCanvas, value: int32) {.base.} =
         this.value = float32(value)

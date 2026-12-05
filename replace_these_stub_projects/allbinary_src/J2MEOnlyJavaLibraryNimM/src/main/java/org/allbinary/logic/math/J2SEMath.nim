@@ -27,6 +27,7 @@ method round*(this: J2SEMath, value: float32): int32 {.base, discardable.}
 method abs*(this: J2SEMath, value: float32): float32 {.base, discardable.}
 method absdouble*(this: J2SEMath, value: float64): float64 {.base, discardable.}
 
+
 var J2SEMath_instanceValue: J2SEMath
 var J2SEMath_instanceSet = false
 proc instance*(t: typedesc[J2SEMath]): J2SEMath =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[J2SEMath]): J2SEMath =
         J2SEMath_instanceSet = true
         J2SEMath_instanceValue = newJ2SEMath()
     J2SEMath_instanceValue
+
 
 proc initJ2SEMath*(this: J2SEMath) =
     discard
@@ -53,4 +55,10 @@ method abs*(this: J2SEMath, value: float32): float32 {.base, discardable.} =
 
 method absdouble*(this: J2SEMath, value: float64): float64 {.base, discardable.} =
         return (if (value < 0.0): -value else: value)
+
+when defined(jStaticCheck):
+    proc jStaticCheckJ2SEMath() {.used.} =
+        discard J2SEMath.getInstance()
+        discard J2SEMath.instance
+
 

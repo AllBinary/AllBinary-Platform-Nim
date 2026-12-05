@@ -1,118 +1,152 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/CustomTagSupport as CustomTagSupportModule
+export CustomTagSupportModule
 
-from tags.CustomTagSupport import CustomTagSupport
+type
+    OrderTag* = ref object of CustomTagSupport
+        logUtil*: LogUtil
+        command*: string
+        storeName*: string
+        propertiesHashMap*: HashMap
+
+proc newOrderTag*(): OrderTag
+proc initOrderTag*(this: OrderTag)
+method setCommand*(this: OrderTag, command: string)
+method setStoreName*(this: OrderTag, value: string)
+method process*(this: OrderTag): string {.discardable.}
+method setPaymentGateway*(this: OrderTag): bool {.discardable.}
+method doStartTag*(this: OrderTag): int32 {.discardable.}
+
+import admin/taghelpers/OrderHelperFactory as OrderHelperFactoryModule
+export OrderHelperFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class OrderTag(CustomTagSupport):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.command: str = None
-        self.storeName: str = None
-        self.propertiesHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsOrderTag(this: OrderTag) =
+    this.logUtil = LogUtil.getInstance()
+    this.command = ""
+    this.storeName = ""
     
+    discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initOrderTag*(this: OrderTag) =
+        initCustomTagSupport(this)
+        this.initFieldsOrderTag()
+        discard
 
-    def setCommand(self, command: str) -> None:
-        self.command = command
-    
+proc newOrderTag*(): OrderTag =
+    result = OrderTag()
+    initOrderTag(result)
 
-    def setStoreName(self, value: str) -> None:
-        self.storeName = value
-    
+method setCommand*(this: OrderTag, command: string) =
+        this.command = command
 
-    # throws LicensingException
-    def process(self) -> str:
-        from admin.taghelpers.OrderHelperFactory import OrderHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method setStoreName*(this: OrderTag, value: string) =
+        this.storeName = value
+
+method process*(this: OrderTag): string {.discardable.} =
         try:
-            anyType: object = OrderHelperFactory().getInstance(self.propertiesHashMap, self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod(self.commonStrings.PROCESS, None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to Process Order: "
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-            return error
-    
+            var anyType: JObject = newOrderHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod(this.commonStrings.PROCESS, nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to Process Order: "
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+                return error
 
-    # throws LicensingException
-    def setPaymentGateway(self) -> bool:
-        from admin.taghelpers.OrderHelperFactory import OrderHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method setPaymentGateway*(this: OrderTag): bool {.discardable.} =
         try:
-            anyType: object = OrderHelperFactory().getInstance(self.propertiesHashMap, self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("setPaymentGateway", None)
-            result: bool = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to setPaymentGateway for Order"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setPaymentGateway()", e)
-            return False
-    
+            var anyType: JObject = newOrderHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("setPaymentGateway", nil)
+            var jresult: bool = jUnboxBoolean(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to setPaymentGateway for Order"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, "setPaymentGateway()", e)
+                return false
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: OrderTag): int32 {.discardable.} =
         try:
-            if self.command is not None:
-                self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-                self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
-                if ((self.command > org.allbinary.globals.GLOBALS2.PROCESS) - (self.command < org.allbinary.globals.GLOBALS2.PROCESS)) == 0:
-                    self.process()
-                elif ((self.command > str(PaymentGatewayData.NAME)) - (self.command < str(PaymentGatewayData.NAME))) == 0:
-                    if self.setPaymentGateway() == True:
+            if (not jIsNil(this.command)):
+                this.propertiesHashMap = StdUtil.getInstance().createHashMap()
+                this.propertiesHashMap.put(StoreFrontData.getInstance().NAME, this.storeName)
+                if jCompareTo(this.command, GLOBALS2.PROCESS) == 0:
+                    this.process()
+                    discard
+                elif jCompareTo(this.command, PaymentGatewayData.NAME.toString()) == 0:
+                    if this.setPaymentGateway() == true:
                         return TagSupport.EVAL_BODY_INCLUDE
             return TagSupport.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from javax.servlet.jsp.tagext.TagSupport import TagSupport
-# from admin.taghelpers.OrderHelperFactory import OrderHelperFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return CustomTagSupport.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return CustomTagSupport.SKIP_BODY
 
+when declared(newOrderTagHook0):
+    newOrderTagHook0 = proc (): CustomTagSupport = newOrderTag()
 

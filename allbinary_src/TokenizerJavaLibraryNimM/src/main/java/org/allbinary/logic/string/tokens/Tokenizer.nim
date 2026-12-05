@@ -34,6 +34,7 @@ method setEndSep*(this: Tokenizer, endSep: string) {.base.}
 method getInsideSep*(this: Tokenizer, string: string): BasicArrayList {.base, discardable.}
 method getTokensFromString*(this: Tokenizer, string: string, tokenVector: BasicArrayList): BasicArrayList {.base, discardable.}
 method getTokens*(this: Tokenizer, stringVector: BasicArrayList): ABHashtable {.base, discardable.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/StdUtil as StdUtilModule
@@ -77,6 +78,7 @@ method getInsideSep*(this: Tokenizer, string: string): BasicArrayList {.base, di
                 if `end` != -1:
                     tokenList.add(jSubstring(string, index +% jLength(this.sep), `end` -% (jLength(this.endSep) -% 1)))
                     index = `end` +% jLength(this.endSep)
+                    discard
                 else:
                     discard
             else:
@@ -91,6 +93,7 @@ method getTokensFromString*(this: Tokenizer, string: string, tokenVector: BasicA
             if `end` != -1:
                 tokenVector.add(jSubstring(string, index, `end`))
                 index = `end` +% jLength(this.sep)
+                discard
             else:
                 tokenVector.add(jSubstring(string, index, jLength(string)))
                 break

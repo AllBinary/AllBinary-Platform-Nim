@@ -41,6 +41,7 @@ method getPlayerGameInput*(this: PlayerGameInputGameLayer): PlayerGameInput {.di
 method initInputProcessors*(this: PlayerGameInputGameLayer)
 method processInput*(this: PlayerGameInputGameLayer, myManager: AllBinaryLayerManager)
 method paint*(this: PlayerGameInputGameLayer, graphics: Graphics)
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/Rectangle as RectangleModule

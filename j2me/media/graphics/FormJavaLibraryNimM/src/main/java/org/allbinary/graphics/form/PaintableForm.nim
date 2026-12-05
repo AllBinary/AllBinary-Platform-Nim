@@ -29,6 +29,7 @@ proc initPaintableForm*(this: PaintableForm, title: string, items: JArray[ABCust
 proc getNullPaintableForm*(t: typedesc[PaintableForm]): PaintableForm {.discardable.}
 method init*(this: PaintableForm, rectangle: Rectangle, formType: FormType) {.base.}
 method getWidth*(this: PaintableForm): int32 {.discardable.}
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 import org/allbinary/graphics/RectangleFactory as RectangleFactoryModule
@@ -52,6 +53,7 @@ proc NULL_PAINTABLE_FORM*(t: typedesc[PaintableForm]): JObject =
 proc `NULL_PAINTABLE_FORM=`*(t: typedesc[PaintableForm], value: JObject) =
     PaintableForm_NULL_PAINTABLE_FORMSet = true
     PaintableForm_NULL_PAINTABLE_FORMValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPaintableForm(this: PaintableForm) =
@@ -85,6 +87,12 @@ method init*(this: PaintableForm, rectangle: Rectangle, formType: FormType) {.ba
 
 method getWidth*(this: PaintableForm): int32 {.discardable.} =
         return this.rectangle.getWidth()
+
+when defined(jStaticCheck):
+    proc jStaticCheckPaintableForm() {.used.} =
+        discard PaintableForm.getNullPaintableForm()
+        discard PaintableForm.NULL_PAINTABLE_FORM
+
 
 when declared(newPaintableFormHook4):
     newPaintableFormHook4 = proc (title: string, items: JArray[ABCustomItem], backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomForm = newPaintableForm(title, items, backgroundBasicColor, foregroundBasicColor)

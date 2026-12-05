@@ -48,6 +48,7 @@ method updateExclusiveForChoiceGroup*(this: GameFeatureUtil, choiceGroup: Choice
 method isExclusive*(this: GameFeatureUtil, itemLabel: string): bool {.base, discardable.}
 method updateExclusive*(this: GameFeatureUtil, selectedChoiceLabel: string) {.base.}
 method updateExclusiveList*(this: GameFeatureUtil, gameFeature: Feature, list: BasicArrayList) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule
@@ -68,6 +69,7 @@ proc instance*(t: typedesc[GameFeatureUtil]): GameFeatureUtil =
         GameFeatureUtil_instanceSet = true
         GameFeatureUtil_instanceValue = newGameFeatureUtil()
     GameFeatureUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameFeatureUtil(this: GameFeatureUtil) =
@@ -115,6 +117,7 @@ method setDefault*(this: GameFeatureUtil, choiceGroup: ChoiceGroup) {.base.} =
                 if features.isDefault(gameFeature):
                     features.add(gameFeature)
                     choiceGroup.setSelectedIndex(index, true)
+                    discard
                 else:
                     features.remove(gameFeature)
                     choiceGroup.setSelectedIndex(index, false)
@@ -145,6 +148,7 @@ method updateMultiple*(this: GameFeatureUtil, choiceGroup: ChoiceGroup) {.base.}
                 var gameFeature: Feature = Feature.getInstance(selectedChoiceLabel)
                 if (not isSelected) and features.isFeature(gameFeature):
                     features.remove(gameFeature)
+                    discard
                 elif isSelected and (not features.isFeature(gameFeature)):
                     features.add(gameFeature)
 
@@ -209,6 +213,13 @@ method updateExclusiveList*(this: GameFeatureUtil, gameFeature: Feature, list: B
                     defer: index = index +% 1
                     if addIndex != index:
                         features.remove(Feature(JObject(list.objectArray[index])))
+                        discard
                     else:
                         features.add(Feature(JObject(list.objectArray[index])))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameFeatureUtil() {.used.} =
+        discard GameFeatureUtil.getInstance()
+        discard GameFeatureUtil.instance
+
 

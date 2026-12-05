@@ -193,3 +193,9 @@ method setSimpleTiledLayer*(this: VisibleCellPositionsSingleton, simpleTiledLaye
 method getSimpleTiledLayer*(this: VisibleCellPositionsSingleton): SimpleTiledLayer {.base, discardable.} =
         return this.simpleTiledLayer
 
+when defined(jStaticCheck):
+    proc jStaticCheckVisibleCellPositionsSingleton() {.used.} =
+        discard VisibleCellPositionsSingleton.getInstance()
+        discard VisibleCellPositionsSingleton.instance
+
+

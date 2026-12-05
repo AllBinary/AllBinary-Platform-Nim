@@ -27,6 +27,9 @@ export AllBinaryLayerManagerModule
 type
     SpecialGameInputInterface* = ref object of PaintableInterface
 
+proc newSpecialGameInputInterface*(): SpecialGameInputInterface = SpecialGameInputInterface()
+
+
 
 method up*(this: SpecialGameInputInterface) {.base.} =
         raise newJException("AbstractMethodError", "up")

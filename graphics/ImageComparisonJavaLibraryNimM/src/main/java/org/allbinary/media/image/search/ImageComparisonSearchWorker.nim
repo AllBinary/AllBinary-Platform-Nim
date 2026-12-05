@@ -1,105 +1,122 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.search
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsEvent as ImageComparisonResultsEventModule
+export ImageComparisonResultsEventModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsListener as ImageComparisonResultsListenerModule
+export ImageComparisonResultsListenerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/search/ImageComparisonSearchConstraintsInterface as ImageComparisonSearchConstraintsInterfaceModule
+export ImageComparisonSearchConstraintsInterfaceModule
 
-import threading
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
-from org.allbinary.media.image.comparison.ImageComparisonResultsListener import ImageComparisonResultsListener
+type
+    ImageComparisonSearchWorker* = ref object of BasicEventHandler
+        logUtilOfImageComparisonSearchWorker*: LogUtil
+        commonStringsOfImageComparisonSearchWorker*: CommonStrings
+        imageComparisonInfoVector*: BasicArrayList
+        index*: int64
+        running*: bool
+        imageSearchConstraintsInterface*: ImageComparisonSearchConstraintsInterface
+
+converter jAsImageComparisonResultsListener*(value: ImageComparisonSearchWorker): ImageComparisonResultsListener = cast[ImageComparisonResultsListener](value)
+converter jAsBasicEventListenerInterface*(value: ImageComparisonSearchWorker): BasicEventListenerInterface = cast[BasicEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: ImageComparisonSearchWorker): EventListenerInterface = cast[EventListenerInterface](value)
+proc newImageComparisonSearchWorker*(imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface): ImageComparisonSearchWorker
+proc initImageComparisonSearchWorker*(this: ImageComparisonSearchWorker, imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface)
+method onImageComparisonResultsEvent*(this: ImageComparisonSearchWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) {.base.}
+method onEvent*(this: ImageComparisonSearchWorker, allBinaryEventObject: AllBinaryEventObject) {.base.}
+method isRunning*(this: ImageComparisonSearchWorker): bool {.base, discardable.}
+method setRunning*(this: ImageComparisonSearchWorker, running: bool) {.base.}
+method run*(this: ImageComparisonSearchWorker)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
 
 
-class ImageComparisonSearchWorker(BasicEventHandler, ImageComparisonResultsListener):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageComparisonInfoVector: BasicArrayList = None
-        self.index: int = 0
-        self.running: bool = False
-        self.imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsImageComparisonSearchWorker(this: ImageComparisonSearchWorker) =
+    this.logUtilOfImageComparisonSearchWorker = LogUtil.getInstance()
+    this.commonStringsOfImageComparisonSearchWorker = CommonStrings.getInstance()
     
-
-    def __init__(self, imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        super().__init__()
-        self._init_fields()
-        self.imageComparisonInfoVector = BasicArrayListD()
-        self.imageSearchConstraintsInterface = imageSearchConstraintsInterface
+    this.index = 0
+    this.running = false
     
+    discard
 
-    def onImageComparisonResultsEvent(self, imageComparisonResultsEvent: ImageComparisonResultsEvent) -> None:
-        from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-        self.imageComparisonInfoVector.add(imageComparisonResultsEvent.getImageComparisonResult())
-        self.run()
-    
+proc initImageComparisonSearchWorker*(this: ImageComparisonSearchWorker, imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface) =
+        initBasicEventHandler(this)
+        this.initFieldsImageComparisonSearchWorker()
+        this.imageComparisonInfoVector = newBasicArrayListD()
+        this.imageSearchConstraintsInterface = imageSearchConstraintsInterface
 
-    def onEvent(self, allBinaryEventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-        self.onImageComparisonResultsEvent(allBinaryEventObject)
-    
+proc newImageComparisonSearchWorker*(imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface): ImageComparisonSearchWorker =
+    result = ImageComparisonSearchWorker()
+    initImageComparisonSearchWorker(result, imageSearchConstraintsInterface)
 
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
+method onImageComparisonResultsEvent*(this: ImageComparisonSearchWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) {.base.} =
+        this.imageComparisonInfoVector.add(imageComparisonResultsEvent.getImageComparisonResult())
+        this.run()
 
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
-    
+method onEvent*(this: ImageComparisonSearchWorker, allBinaryEventObject: AllBinaryEventObject) {.base.} =
+        this.onImageComparisonResultsEvent(ImageComparisonResultsEvent(JObject(allBinaryEventObject)))
 
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
+method isRunning*(this: ImageComparisonSearchWorker): bool {.base, discardable.} =
+        return this.running
 
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
-    
+method setRunning*(this: ImageComparisonSearchWorker, running: bool) {.base.} =
+        this.running = running
 
-    def run(self) -> None:
-        from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+method run*(this: ImageComparisonSearchWorker) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
+            this.logUtilOfImageComparisonSearchWorker.putF(this.commonStringsOfImageComparisonSearchWorker.START, this, this.commonStringsOfImageComparisonSearchWorker.RUN)
+            this.setRunning(true)
+            var timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            imageComparisonInfo: ImageComparisonResult = self.imageComparisonInfoVector.get(0)
-            self.logUtil.putF(str(imageComparisonInfo), self, self.commonStrings.RUN)
-            latestBufferedImage: BufferedImage = imageComparisonInfo.getBufferedImages()[1]
-            self.imageComparisonInfoVector.remove(imageComparisonInfo)
-            self.index += 1
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
-            self.setRunning(False)
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-# from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+            var imageComparisonInfo: ImageComparisonResult = ImageComparisonResult(JObject(this.imageComparisonInfoVector.get(0)))
+            this.logUtilOfImageComparisonSearchWorker.putF(imageComparisonInfo.toString(), this, this.commonStringsOfImageComparisonSearchWorker.RUN)
+            var latestBufferedImage: BufferedImage = imageComparisonInfo.getBufferedImages()[1]
+            this.imageComparisonInfoVector.remove(imageComparisonInfo)
+            this.index = this.index +% 1
+            this.logUtilOfImageComparisonSearchWorker.putF(jstr(CommonLabels.getInstance().ELAPSED) & jstr(timeHelper.getElapsedTNT()), this, this.commonStringsOfImageComparisonSearchWorker.RUN)
+            this.setRunning(false)
+            this.logUtilOfImageComparisonSearchWorker.putF(this.commonStringsOfImageComparisonSearchWorker.END, this, this.commonStringsOfImageComparisonSearchWorker.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfImageComparisonSearchWorker.put(this.commonStringsOfImageComparisonSearchWorker.EXCEPTION, this, this.commonStringsOfImageComparisonSearchWorker.RUN, e)
 
+when declared(newImageComparisonSearchWorkerHook1):
+    newImageComparisonSearchWorkerHook1 = proc (imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface): BasicEventHandler = newImageComparisonSearchWorker(imageSearchConstraintsInterface)
 

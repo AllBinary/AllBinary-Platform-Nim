@@ -66,6 +66,31 @@ method updateMeasurement*(this: InputMappingHelpPaintable, graphics: Graphics)
 method update*(this: InputMappingHelpPaintable, selectedGameKey: GameKey, selectedInput: Input) {.base.}
 method get*(this: InputMappingHelpPaintable, keyList: BasicArrayList): string {.base, discardable.}
 method paint*(this: InputMappingHelpPaintable, graphics: Graphics)
+
+var InputMappingHelpPaintable_ANDValue: string
+var InputMappingHelpPaintable_ANDSet = false
+proc AND*(t: typedesc[InputMappingHelpPaintable]): string =
+    if not InputMappingHelpPaintable_ANDSet:
+        InputMappingHelpPaintable_ANDSet = true
+        InputMappingHelpPaintable_ANDValue = " and "
+    InputMappingHelpPaintable_ANDValue
+
+var InputMappingHelpPaintable_SEPValue: string
+var InputMappingHelpPaintable_SEPSet = false
+proc SEP*(t: typedesc[InputMappingHelpPaintable]): string =
+    if not InputMappingHelpPaintable_SEPSet:
+        InputMappingHelpPaintable_SEPSet = true
+        InputMappingHelpPaintable_SEPValue = ", "
+    InputMappingHelpPaintable_SEPValue
+
+var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue: string
+var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet = false
+proc MORE_THAN_TWO_IN_LIST_ANDPrivate*(t: typedesc[InputMappingHelpPaintable]): string =
+    if not InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet:
+        InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet = true
+        InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue = ", and "
+    InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/game/input/GameKeyFactory as GameKeyFactoryModule
@@ -81,27 +106,6 @@ export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule
 export CommonLabelsModule
 
-var InputMappingHelpPaintable_ANDValue: string
-var InputMappingHelpPaintable_ANDSet = false
-proc AND*(t: typedesc[InputMappingHelpPaintable]): string =
-    if not InputMappingHelpPaintable_ANDSet:
-        InputMappingHelpPaintable_ANDSet = true
-        InputMappingHelpPaintable_ANDValue = " and "
-    InputMappingHelpPaintable_ANDValue
-var InputMappingHelpPaintable_SEPValue: string
-var InputMappingHelpPaintable_SEPSet = false
-proc SEP*(t: typedesc[InputMappingHelpPaintable]): string =
-    if not InputMappingHelpPaintable_SEPSet:
-        InputMappingHelpPaintable_SEPSet = true
-        InputMappingHelpPaintable_SEPValue = ", "
-    InputMappingHelpPaintable_SEPValue
-var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue: string
-var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet = false
-proc MORE_THAN_TWO_IN_LIST_AND*(t: typedesc[InputMappingHelpPaintable]): string =
-    if not InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet:
-        InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet = true
-        InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue = ", and "
-    InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue
 
 # Java field initializers run after the base initializer
 proc initFieldsInputMappingHelpPaintable(this: InputMappingHelpPaintable) =
@@ -127,6 +131,7 @@ proc initInputMappingHelpPaintable*(this: InputMappingHelpPaintable, gameInputMa
         this.update(this.NONE, this.NONE)
         if (jSame(backgroundBasicColor, this.basicColorFactory.WHITE)) or (jSame(basicColor, this.basicColorFactory.WHITE)):
             this.selectedBasicColor = this.basicColorFactory.RED
+            discard
         else:
             this.selectedBasicColor = this.basicColorFactory.WHITE
 
@@ -141,11 +146,11 @@ method updateMeasurement*(this: InputMappingHelpPaintable, graphics: Graphics) =
         let stringMaker: StringMaker = newStringMaker()
         let inputInfo: JArray[string] = this.inputInfo
         let size: int32 = inputInfo.length
-        updateMyFontProperties.actionStringArray = newJArray[string](size, default(string))
+        updateMyFontProperties.actionStringArray = newJArray[system.string](size, "")
         updateMyFontProperties.keymappingBeginWidthArray = newJArray[int32](size, default(int32))
         updateMyFontProperties.actionStringDeltaXArray = newJArray[int32](size, default(int32))
         updateMyFontProperties.inputDeltaXArray = newJArrayOf[JArray[int32]](size, proc (): JArray[int32] = newJArray[int32](0, default(int32)))
-        updateMyFontProperties.sepArray = newJArrayOf[JArray[string]](size, proc (): JArray[string] = newJArray[string](0, default(string)))
+        updateMyFontProperties.sepArray = newJArrayOf[JArray[string]](size, proc (): JArray[string] = newJArray[system.string](0, ""))
         updateMyFontProperties.sepWidthArray = newJArrayOf[JArray[int32]](size, proc (): JArray[int32] = newJArray[int32](0, default(int32)))
         var list: BasicArrayList = nil
         var keyMappings: string = ""
@@ -166,7 +171,7 @@ method updateMeasurement*(this: InputMappingHelpPaintable, graphics: Graphics) =
                 updateMyFontProperties.actionStringDeltaXArray[index] = font.stringWidth(actionString)
                 size2 = list.size()
                 updateMyFontProperties.inputDeltaXArray[index] = newJArray[int32](size2, default(int32))
-                updateMyFontProperties.sepArray[index] = newJArray[string](size2, default(string))
+                updateMyFontProperties.sepArray[index] = newJArray[system.string](size2, "")
                 updateMyFontProperties.sepWidthArray[index] = newJArray[int32](size2, default(int32))
                 block:
                     var index2: int32 = 0
@@ -178,9 +183,11 @@ method updateMeasurement*(this: InputMappingHelpPaintable, graphics: Graphics) =
                         if index2 +% 1 < list.size():
                             if list.size() == 2:
                                 updateMyFontProperties.sepArray[index][index2] = InputMappingHelpPaintable.AND
+                                discard
                             else:
                                 if index2 +% 2 == list.size():
-                                    updateMyFontProperties.sepArray[index][index2] = InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND
+                                    updateMyFontProperties.sepArray[index][index2] = InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_ANDPrivate
+                                    discard
                                 else:
                                     updateMyFontProperties.sepArray[index][index2] = InputMappingHelpPaintable.SEP
                         if updateMyFontProperties.sepArray[index][index2] != this.EMPTY_STRING:
@@ -193,7 +200,7 @@ method update*(this: InputMappingHelpPaintable, selectedGameKey: GameKey, select
         this.logUtil.putF(stringMaker.append(CommonLabels.getInstance().START_LABEL).append("selected GameKey: ").append(this.stringUtil.toString(selectedGameKey)).append(" Input: ").append(this.stringUtil.toString(selectedInput)).toString(), this, this.commonStrings.UPDATE)
         let gameKeyMapping: PersistentInputMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance()
         let size: int32 = this.gameInputMappingArray.length
-        let keyInfo: JArray[string] = newJArray[string](size, default(string))
+        let keyInfo: JArray[string] = newJArray[system.string](size, "")
         let keyMappingArray: JArray[BasicArrayList] = newJArray[BasicArrayList](size, default(BasicArrayList))
         let actionBasicColor: JArray[BasicColor] = newJArray[BasicColor](size, default(BasicColor))
         let inputBasicColorArray: JArray[JArray[BasicColor]] = newJArray[JArray[BasicColor]](size, nil)
@@ -246,9 +253,11 @@ method get*(this: InputMappingHelpPaintable, keyList: BasicArrayList): string {.
                 if index +% 1 < keyList.size():
                     if keyList.size() == 2:
                         stringBuffer.append(InputMappingHelpPaintable.AND)
+                        discard
                     else:
                         if index +% 2 == keyList.size():
-                            stringBuffer.append(InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND)
+                            stringBuffer.append(InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_ANDPrivate)
+                            discard
                         else:
                             stringBuffer.append(InputMappingHelpPaintable.SEP)
         return stringBuffer.toString()

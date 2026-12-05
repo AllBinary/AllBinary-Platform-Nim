@@ -25,6 +25,7 @@ type
 
 proc newOptimizedGameInputLayerManager*(): OptimizedGameInputLayerManager
 proc initOptimizedGameInputLayerManager*(this: OptimizedGameInputLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

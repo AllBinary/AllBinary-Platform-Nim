@@ -51,6 +51,7 @@ method getScaled*(this: BasicDecimal): int32 {.base, discardable.}
 method toString*(this: BasicDecimal): string {.discardable.}
 method getScaledFactor*(this: BasicDecimal): int32 {.base, discardable.}
 method getScaledFactorValue*(this: BasicDecimal): int32 {.base, discardable.}
+
 import org/allbinary/logic/math/ScaleFactorFactory as ScaleFactorFactoryModule
 export ScaleFactorFactoryModule
 
@@ -61,6 +62,7 @@ proc ZERO_BIGDECIMAL*(t: typedesc[BasicDecimal]): BasicDecimal =
         BasicDecimal_ZERO_BIGDECIMALSet = true
         BasicDecimal_ZERO_BIGDECIMALValue = newBasicDecimal(0)
     BasicDecimal_ZERO_BIGDECIMALValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicDecimal(this: BasicDecimal) =
@@ -159,4 +161,10 @@ method getScaledFactor*(this: BasicDecimal): int32 {.base, discardable.} =
 
 method getScaledFactorValue*(this: BasicDecimal): int32 {.base, discardable.} =
         return this.factorValue
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicDecimal() {.used.} =
+        discard BasicDecimal.createBigDecimal(default(BasicDecimal))
+        discard BasicDecimal.ZERO_BIGDECIMAL
+
 

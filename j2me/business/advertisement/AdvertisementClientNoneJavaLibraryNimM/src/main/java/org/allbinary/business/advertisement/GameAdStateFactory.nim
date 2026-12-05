@@ -22,6 +22,7 @@ proc getInstance*(t: typedesc[GameAdStateFactory]): GameAdStateFactory {.discard
 method getCurrentInstance*(this: GameAdStateFactory): GameAdState {.base, discardable.}
 method getInstanceForApp*(this: GameAdStateFactory, softwareInformation: SoftwareInformation): GameAdStateBase {.discardable.}
 method isEnabled*(this: GameAdStateFactory): bool {.base, discardable.}
+
 import org/allbinary/business/advertisement/AppNameLicensingAdConfiguration as AppNameLicensingAdConfigurationModule
 export AppNameLicensingAdConfigurationModule
 
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[GameAdStateFactory]): GameAdStateFactory =
         GameAdStateFactory_instanceSet = true
         GameAdStateFactory_instanceValue = newGameAdStateFactory()
     GameAdStateFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameAdStateFactory(this: GameAdStateFactory) =
@@ -58,4 +60,10 @@ method getInstanceForApp*(this: GameAdStateFactory, softwareInformation: Softwar
 
 method isEnabled*(this: GameAdStateFactory): bool {.base, discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameAdStateFactory() {.used.} =
+        discard GameAdStateFactory.getInstance()
+        discard GameAdStateFactory.instance
+
 

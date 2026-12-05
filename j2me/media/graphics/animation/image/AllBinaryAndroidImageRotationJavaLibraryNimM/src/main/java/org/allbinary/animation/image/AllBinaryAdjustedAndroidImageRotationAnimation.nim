@@ -1,67 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
+export AnimationBehaviorModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/animation/image/AllBinaryFlickerAndroidImageRotationAnimation as AllBinaryFlickerAndroidImageRotationAnimationModule
+export AllBinaryFlickerAndroidImageRotationAnimationModule
 
-from org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation import AllBinaryFlickerAndroidImageRotationAnimation
+type
+    AllBinaryAdjustedAndroidImageRotationAnimation* = ref object of AllBinaryFlickerAndroidImageRotationAnimation
+        dx*: int32
+        dy*: int32
+
+proc newAllBinaryAdjustedAndroidImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedAndroidImageRotationAnimation
+proc initAllBinaryAdjustedAndroidImageRotationAnimation*(this: AllBinaryAdjustedAndroidImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior)
+method init*(this: AllBinaryAdjustedAndroidImageRotationAnimation, dx: int32, dy: int32) {.base.}
+method setDx*(this: AllBinaryAdjustedAndroidImageRotationAnimation, dx: int32)
+method getDx*(this: AllBinaryAdjustedAndroidImageRotationAnimation): int32 {.discardable.}
+method setDy*(this: AllBinaryAdjustedAndroidImageRotationAnimation, dy: int32)
+method getDy*(this: AllBinaryAdjustedAndroidImageRotationAnimation): int32 {.discardable.}
+method paintXY*(this: AllBinaryAdjustedAndroidImageRotationAnimation, graphics: Graphics, x: int32, y: int32)
 
 
-class AllBinaryAdjustedAndroidImageRotationAnimation(AllBinaryFlickerAndroidImageRotationAnimation):
 
-    def _init_fields(self) -> None:
-        self.dx: int = 0
-        self.dy: int = 0
-    
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryAdjustedAndroidImageRotationAnimation(this: AllBinaryAdjustedAndroidImageRotationAnimation) =
+    this.dx = 0
+    this.dy = 0
+    discard
 
-    def __init__(self, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int, dx: int, dy: int, animationBehavior: AnimationBehavior) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-        from org.allbinary.math.AngleInfo import AngleInfo
-        super().__init__(originalImage, image, angleInfo, totalAngle, animationBehavior)
-        self._init_fields()
-        self.init(dx, dy)
-    
+proc initAllBinaryAdjustedAndroidImageRotationAnimation*(this: AllBinaryAdjustedAndroidImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
+        initAllBinaryFlickerAndroidImageRotationAnimation(this, originalImage, image, angleInfo, totalAngle, animationBehavior)
+        this.initFieldsAllBinaryAdjustedAndroidImageRotationAnimation()
+        this.init(dx, dy)
 
-    # throws Exception
-    def init(self, dx: int, dy: int) -> None:
-        self.dx = dx
-        self.dy = dy
-    
+proc newAllBinaryAdjustedAndroidImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedAndroidImageRotationAnimation =
+    result = AllBinaryAdjustedAndroidImageRotationAnimation()
+    initAllBinaryAdjustedAndroidImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)
 
-    def setDx(self, dx: int) -> None:
-        self.dx = dx
-    
+method init*(this: AllBinaryAdjustedAndroidImageRotationAnimation, dx: int32, dy: int32) {.base.} =
+        this.dx = dx
+        this.dy = dy
 
-    def getDx(self) -> int:
-        return self.dx
-    
+method setDx*(this: AllBinaryAdjustedAndroidImageRotationAnimation, dx: int32) =
+        this.dx = dx
 
-    def setDy(self, dy: int) -> None:
-        self.dy = dy
-    
+method getDx*(this: AllBinaryAdjustedAndroidImageRotationAnimation): int32 {.discardable.} =
+        return this.dx
 
-    def getDy(self) -> int:
-        return self.dy
-    
+method setDy*(this: AllBinaryAdjustedAndroidImageRotationAnimation, dy: int32) =
+        this.dy = dy
 
-    def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paintXY(graphics, x + self.dx, y + self.dy)
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-# from org.allbinary.math.AngleInfo import AngleInfo
+method getDy*(this: AllBinaryAdjustedAndroidImageRotationAnimation): int32 {.discardable.} =
+        return this.dy
 
+method paintXY*(this: AllBinaryAdjustedAndroidImageRotationAnimation, graphics: Graphics, x: int32, y: int32) =
+        jSuperStatement(procCall AllBinaryFlickerAndroidImageRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
+
+when declared(newAllBinaryAdjustedAndroidImageRotationAnimationHook7):
+    newAllBinaryAdjustedAndroidImageRotationAnimationHook7 = proc (originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryFlickerAndroidImageRotationAnimation = newAllBinaryAdjustedAndroidImageRotationAnimation(originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)
 

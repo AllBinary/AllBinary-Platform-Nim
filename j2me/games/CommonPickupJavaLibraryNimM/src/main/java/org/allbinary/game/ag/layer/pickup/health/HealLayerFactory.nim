@@ -27,6 +27,7 @@ type
 
 proc newHealLayerFactory*(): HealLayerFactory
 method getInstance*(this: HealLayerFactory): AllBinaryLayer {.discardable.}
+
 import org/allbinary/game/ag/layer/pickup/health/HealLayer as HealLayerModule
 export HealLayerModule
 

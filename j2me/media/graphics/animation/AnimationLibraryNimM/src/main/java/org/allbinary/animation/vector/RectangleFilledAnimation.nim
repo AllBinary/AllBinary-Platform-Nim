@@ -43,6 +43,7 @@ method getBasicColorP*(this: RectangleFilledAnimation): BasicColor {.discardable
 method setBasicColorP*(this: RectangleFilledAnimation, basicColor: BasicColor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRectangleFilledAnimation(this: RectangleFilledAnimation) =
     

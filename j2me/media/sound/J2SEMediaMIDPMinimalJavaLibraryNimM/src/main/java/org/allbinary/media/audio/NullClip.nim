@@ -184,3 +184,8 @@ method addLineListener*(this: NullClip, listener: LineListener) =
 method removeLineListener*(this: NullClip, listener: LineListener) =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullClip() {.used.} =
+        discard NullClip.NULL_CONTROL
+
+

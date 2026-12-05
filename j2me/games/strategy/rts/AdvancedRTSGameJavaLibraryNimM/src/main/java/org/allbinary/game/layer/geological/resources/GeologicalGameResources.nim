@@ -79,6 +79,12 @@ method getString*(this: GeologicalGameResources): string {.discardable.} =
         else:
             return procCall BasicGameResources(this).getString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeologicalGameResources() {.used.} =
+        discard GeologicalGameResources.getInstance()
+        discard GeologicalGameResources.instance
+
+
 when declared(newGeologicalGameResourcesHook0):
     newGeologicalGameResourcesHook0 = proc (): BasicGameResources = newGeologicalGameResources()
 

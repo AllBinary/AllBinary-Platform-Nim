@@ -27,6 +27,7 @@ proc newPCGameKey*(keyCode: int32, name: string): PCGameKey
 proc initPCGameKey*(this: PCGameKey, keyCode: int32, name: string)
 method toString*(this: PCGameKey): string {.discardable.}
 proc getString*(t: typedesc[PCGameKey], keyCode: int32): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/game/input/InputFactory as InputFactoryModule
@@ -52,6 +53,11 @@ proc getString*(t: typedesc[PCGameKey], keyCode: int32): string {.discardable.} 
             return input.getName()
         else:
             return StringUtil.getInstance().EMPTY_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckPCGameKey() {.used.} =
+        discard PCGameKey.getString(default(int32))
+
 
 when declared(newPCGameKeyHook2):
     newPCGameKeyHook2 = proc (keyCode: int32, name: string): Input = newPCGameKey(keyCode, name)

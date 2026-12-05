@@ -26,6 +26,7 @@ type
 proc newUpTouchInputToGameKeyEventAction*(): UpTouchInputToGameKeyEventAction
 proc initUpTouchInputToGameKeyEventAction*(this: UpTouchInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[UpTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[UpTouchInputToGameKeyEventAction], value: JObject)
     UpTouchInputToGameKeyEventAction_instanceSet = true
     UpTouchInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[UpTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if UpTouchInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             UpTouchInputToGameKeyEventAction.instance = newUpTouchInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initUpTouchInputToGameKeyEventAction*(this: UpTouchInputToGameKeyEventActio
 proc newUpTouchInputToGameKeyEventAction*(): UpTouchInputToGameKeyEventAction =
     result = UpTouchInputToGameKeyEventAction()
     initUpTouchInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckUpTouchInputToGameKeyEventAction() {.used.} =
+        discard UpTouchInputToGameKeyEventAction.getInstance()
+        discard UpTouchInputToGameKeyEventAction.instance
+
 
 when declared(newUpTouchInputToGameKeyEventActionHook0):
     newUpTouchInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newUpTouchInputToGameKeyEventAction()

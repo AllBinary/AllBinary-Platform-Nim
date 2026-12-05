@@ -63,8 +63,6 @@ method threadStarted*(this: ThreadPool) {.base.}
 method threadStopped*(this: ThreadPool) {.base.}
 method startTask*(this: ThreadPool, task: Runnable) {.base.}
 method completedTask*(this: ThreadPool, task: Runnable) {.base.}
-import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
-export BasicArrayListDModule
 
 var ThreadPool_NORMAL_PRIORITYValue: int32
 var ThreadPool_NORMAL_PRIORITYSet = false
@@ -73,6 +71,10 @@ proc NORMAL_PRIORITY*(t: typedesc[ThreadPool]): int32 =
         ThreadPool_NORMAL_PRIORITYSet = true
         ThreadPool_NORMAL_PRIORITYValue = 5
     ThreadPool_NORMAL_PRIORITYValue
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
 
 # Java field initializers run after the base initializer
 proc initFieldsThreadPool(this: ThreadPool) =
@@ -99,6 +101,7 @@ proc newThreadPool*(poolName: string, numThreads: int32, priority: int32): Threa
 method runAPriorityTask*(this: ThreadPool) {.base.} =
         if (not this.currentPriorityRunnable.isDone()):
             this.currentPriorityRunnable.run()
+            discard
         else:
             let runnable: Runnable = this.getTask()
             if (jSame(runnable, this.NULL_RUNNABLE)):
@@ -135,6 +138,7 @@ method runTaskWithPriority*(this: ThreadPool, task: PriorityRunnable) {.base.} =
                         break
             if (jSame(lowerPriorityRunnable, this.threadObjectUtil.NULL_PRIORITY_RUNNABLE)):
                 this.taskQueue.add(task)
+                discard
             else:
                 let index: int32 = this.taskQueue.indexOf(lowerPriorityRunnable)
                 this.taskQueue.addAt(index, task)

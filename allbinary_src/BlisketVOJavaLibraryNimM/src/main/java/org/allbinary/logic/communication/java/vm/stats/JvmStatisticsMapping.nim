@@ -1,83 +1,87 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.java.vm.stats
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/communication/java/vm/stats/JvmStatistics as JvmStatisticsModule
+export JvmStatisticsModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-from org.allbinary.logic.communication.java.vm.stats.JvmStatistics import JvmStatistics
+type
+    JvmStatisticsMapping* = ref object of JvmStatistics
+
+converter jAsTableMappingInterface*(value: JvmStatisticsMapping): TableMappingInterface = cast[TableMappingInterface](value)
+proc newJvmStatisticsMapping*(): JvmStatisticsMapping
+proc initJvmStatisticsMapping*(this: JvmStatisticsMapping)
+method toHashMap*(this: JvmStatisticsMapping): HashMap {.base, discardable.}
+method getKey*(this: JvmStatisticsMapping): JObject {.base, discardable.}
+method toVector*(this: JvmStatisticsMapping): BasicArrayList {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/java/vm/stats/JvmStatisticsData as JvmStatisticsDataModule
+export JvmStatisticsDataModule
 
 
-class JvmStatisticsMapping(JvmStatistics, TableMappingInterface):
-    
+proc initJvmStatisticsMapping*(this: JvmStatisticsMapping) =
+        initJvmStatistics(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newJvmStatisticsMapping*(): JvmStatisticsMapping =
+    result = JvmStatisticsMapping()
+    initJvmStatisticsMapping(result)
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(JvmStatisticsData.FREE_MEMORY_BYTES, self.getFreeMemoryBytesString())
-        hashMap.put(JvmStatisticsData.FREE_MEMORY_KILOBYTES, self.getFreeMemoryKilobytesString())
-        hashMap.put(JvmStatisticsData.FREE_MEMORY_MEGABYTES, self.getFreeMemoryMegabytesString())
-        hashMap.put(JvmStatisticsData.MAX_MEMORY_BYTES, self.getMaxMemoryBytesString())
-        hashMap.put(JvmStatisticsData.MAX_MEMORY_KILOBYTES, self.getMaxMemoryKilobytesString())
-        hashMap.put(JvmStatisticsData.MAX_MEMORY_MEGABYTES, self.getMaxMemoryMegabytesString())
-        hashMap.put(JvmStatisticsData.NUMBER_OF_THREADS, self.getNumberOfThreadsString())
-        hashMap.put(JvmStatisticsData.TOTAL_MEMORY_BYTES, self.getTotalMemoryBytesString())
-        hashMap.put(JvmStatisticsData.TOTAL_MEMORY_KILOBYTES, self.getTotalMemoryKilobytesString())
-        hashMap.put(JvmStatisticsData.TOTAL_MEMORY_MEGABYTES, self.getTotalMemoryMegabytesString())
+method toHashMap*(this: JvmStatisticsMapping): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(JvmStatisticsData.FREE_MEMORY_BYTES, this.getFreeMemoryBytesString())
+        hashMap.put(JvmStatisticsData.FREE_MEMORY_KILOBYTES, this.getFreeMemoryKilobytesString())
+        hashMap.put(JvmStatisticsData.FREE_MEMORY_MEGABYTES, this.getFreeMemoryMegabytesString())
+        hashMap.put(JvmStatisticsData.MAX_MEMORY_BYTES, this.getMaxMemoryBytesString())
+        hashMap.put(JvmStatisticsData.MAX_MEMORY_KILOBYTES, this.getMaxMemoryKilobytesString())
+        hashMap.put(JvmStatisticsData.MAX_MEMORY_MEGABYTES, this.getMaxMemoryMegabytesString())
+        hashMap.put(JvmStatisticsData.NUMBER_OF_THREADS, this.getNumberOfThreadsString())
+        hashMap.put(JvmStatisticsData.TOTAL_MEMORY_BYTES, this.getTotalMemoryBytesString())
+        hashMap.put(JvmStatisticsData.TOTAL_MEMORY_KILOBYTES, this.getTotalMemoryKilobytesString())
+        hashMap.put(JvmStatisticsData.TOTAL_MEMORY_MEGABYTES, this.getTotalMemoryMegabytesString())
         return hashMap
-    
 
-    # throws Exception
-    def getKey(self) -> object:
-        from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData import JvmStatisticsData
+method getKey*(this: JvmStatisticsMapping): JObject {.base, discardable.} =
         return JvmStatisticsData.NAME
-    
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        vector: BasicArrayList = BasicArrayListD()
-        vector.add(self.getFreeMemoryBytesString())
-        vector.add(self.getFreeMemoryKilobytesString())
-        vector.add(self.getFreeMemoryMegabytesString())
-        vector.add(self.getMaxMemoryBytesString())
-        vector.add(self.getMaxMemoryKilobytesString())
-        vector.add(self.getMaxMemoryMegabytesString())
-        vector.add(self.getNumberOfThreadsString())
-        vector.add(self.getTotalMemoryBytesString())
-        vector.add(self.getTotalMemoryKilobytesString())
-        vector.add(self.getTotalMemoryMegabytesString())
+method toVector*(this: JvmStatisticsMapping): BasicArrayList {.base, discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
+        vector.add(this.getFreeMemoryBytesString())
+        vector.add(this.getFreeMemoryKilobytesString())
+        vector.add(this.getFreeMemoryMegabytesString())
+        vector.add(this.getMaxMemoryBytesString())
+        vector.add(this.getMaxMemoryKilobytesString())
+        vector.add(this.getMaxMemoryMegabytesString())
+        vector.add(this.getNumberOfThreadsString())
+        vector.add(this.getTotalMemoryBytesString())
+        vector.add(this.getTotalMemoryKilobytesString())
+        vector.add(this.getTotalMemoryMegabytesString())
         return vector
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
 
+when declared(newJvmStatisticsMappingHook0):
+    newJvmStatisticsMappingHook0 = proc (): JvmStatistics = newJvmStatisticsMapping()
 

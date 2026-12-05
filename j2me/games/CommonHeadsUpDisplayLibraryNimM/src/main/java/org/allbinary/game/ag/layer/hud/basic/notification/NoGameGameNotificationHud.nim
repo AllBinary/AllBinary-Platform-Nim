@@ -25,6 +25,7 @@ type
 
 proc newNoGameGameNotificationHud*(): NoGameGameNotificationHud
 proc initNoGameGameNotificationHud*(this: NoGameGameNotificationHud)
+
 import org/allbinary/game/graphics/hud/BasicHudFactory as BasicHudFactoryModule
 export BasicHudFactoryModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule

@@ -28,6 +28,7 @@ proc newLogFactory*(): LogFactory
 proc getInstanceD*(t: typedesc[LogFactory]): Log {.discardable.}
 proc getInstance*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string, exception: JObject): Log {.discardable.}
 proc getInstanceF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string): Log {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -40,6 +41,7 @@ proc LOG*(t: typedesc[LogFactory]): Log =
         LogFactory_LOGSet = true
         LogFactory_LOGValue = newLog(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
     LogFactory_LOGValue
+
 
 proc initLogFactory*(this: LogFactory) =
     discard
@@ -58,4 +60,12 @@ proc getInstance*(t: typedesc[LogFactory], specialMessage: string, anyType: JObj
 
 proc getInstanceF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string): Log {.discardable.} =
         return LogFactory.LOG
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogFactory() {.used.} =
+        discard LogFactory.getInstanceD()
+        discard LogFactory.getInstance(default(string), default(JObject), default(string), default(JObject))
+        discard LogFactory.getInstanceF(default(string), default(JObject), default(string))
+        discard LogFactory.LOG
+
 

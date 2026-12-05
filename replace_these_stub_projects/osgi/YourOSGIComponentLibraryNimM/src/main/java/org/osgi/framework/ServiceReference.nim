@@ -1,19 +1,19 @@
 # Generated Code Do Not Modify
 # package org.osgi.framework
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    ServiceReference* = ref object of Comparable
+
+proc newServiceReference*(): ServiceReference = ServiceReference()
 
 
 
-# Java interface
-class ServiceReference(object):
-    
+method getProperty*(this: ServiceReference, key: string): JObject {.discardable.} =
+        raise newJException("AbstractMethodError", "getProperty")
 
-    def getProperty(self, key: str) -> object:
-        raise NotImplementedError()
-    
-
-    def getPropertyKeys(self) -> list[str]:
-        raise NotImplementedError()
-
+method getPropertyKeys*(this: ServiceReference): JArray[string] {.discardable.} =
+        raise newJException("AbstractMethodError", "getPropertyKeys")
 

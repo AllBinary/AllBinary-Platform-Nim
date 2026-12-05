@@ -11,6 +11,7 @@ proc newEGLConfig*(): EGLConfig
 proc initEGLConfig*(this: EGLConfig)
 
 
+
 proc initEGLConfig*(this: EGLConfig) =
         raise newJException("RuntimeException", "")
 

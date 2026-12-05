@@ -36,8 +36,10 @@ proc initWeaponLayerCircularPool*(this: WeaponLayerCircularPool)
 method getInstanceWeaponLayer*(this: WeaponLayerCircularPool, sourceLayerInterface: AllBinaryLayer, x: int32, y: int32, z: int32, angle: int32, otherAngle: int32, weaponProperties: WeaponProperties, scoreable: ScoreableInterface): WeaponLayer {.base, discardable.}
 
 
+
 proc initWeaponLayerCircularPool*(this: WeaponLayerCircularPool) =
         initAllBinaryLayerCircularPool(this)
+        discard
         discard
 
 proc newWeaponLayerCircularPool*(): WeaponLayerCircularPool =

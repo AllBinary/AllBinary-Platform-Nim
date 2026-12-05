@@ -34,6 +34,15 @@ method initXYZ*(this: MineLayer, x: int32, y: int32, z: int32)
 method damage*(this: MineLayer, damage: int32, damageType: int32)
 method getDamage*(this: MineLayer, damageType: int32): int32 {.discardable.}
 method setDestroyed*(this: MineLayer, destroyed: bool)
+
+var MineLayer_NAMEValue: string
+var MineLayer_NAMESet = false
+proc NAME*(t: typedesc[MineLayer]): string =
+    if not MineLayer_NAMESet:
+        MineLayer_NAMESet = true
+        MineLayer_NAMEValue = "MineLayer"
+    MineLayer_NAMEValue
+
 import org/allbinary/ag/weapon/media/audio/DropWeaponSound as DropWeaponSoundModule
 export DropWeaponSoundModule
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
@@ -53,13 +62,6 @@ export NoMovementFactoryModule
 import org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources as MineWeaponResourcesModule
 export MineWeaponResourcesModule
 
-var MineLayer_NAMEValue: string
-var MineLayer_NAMESet = false
-proc NAME*(t: typedesc[MineLayer]): string =
-    if not MineLayer_NAMESet:
-        MineLayer_NAMESet = true
-        MineLayer_NAMEValue = "MineLayer"
-    MineLayer_NAMEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsMineLayer(this: MineLayer) =

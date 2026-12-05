@@ -35,6 +35,7 @@ method clear*(this: ArtificialIntelligenceInterfaceFactoryInterfaceFactory) {.ba
 proc getInstance*(t: typedesc[ArtificialIntelligenceInterfaceFactoryInterfaceFactory]): ArtificialIntelligenceInterfaceFactoryInterfaceFactory {.discardable.}
 method getInstanceFromCollection*(this: ArtificialIntelligenceInterfaceFactoryInterfaceFactory, hashtable: ABHashtable): ArtificialIntelligenceInterfaceFactoryInterface {.base, discardable.}
 method add*(this: ArtificialIntelligenceInterfaceFactoryInterfaceFactory, artificialIntelligenceInterfaceFactoryInterface: ArtificialIntelligenceInterfaceFactoryInterface) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
@@ -52,6 +53,7 @@ proc SINGLETON*(t: typedesc[ArtificialIntelligenceInterfaceFactoryInterfaceFacto
 proc `SINGLETON=`*(t: typedesc[ArtificialIntelligenceInterfaceFactoryInterfaceFactory], value: ArtificialIntelligenceInterfaceFactoryInterfaceFactory) =
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet = true
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsArtificialIntelligenceInterfaceFactoryInterfaceFactory(this: ArtificialIntelligenceInterfaceFactoryInterfaceFactory) =
@@ -79,4 +81,10 @@ method getInstanceFromCollection*(this: ArtificialIntelligenceInterfaceFactoryIn
 
 method add*(this: ArtificialIntelligenceInterfaceFactoryInterfaceFactory, artificialIntelligenceInterfaceFactoryInterface: ArtificialIntelligenceInterfaceFactoryInterface) {.base.} =
         this.list.add(artificialIntelligenceInterfaceFactoryInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckArtificialIntelligenceInterfaceFactoryInterfaceFactory() {.used.} =
+        discard ArtificialIntelligenceInterfaceFactoryInterfaceFactory.getInstance()
+        discard ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON
+
 

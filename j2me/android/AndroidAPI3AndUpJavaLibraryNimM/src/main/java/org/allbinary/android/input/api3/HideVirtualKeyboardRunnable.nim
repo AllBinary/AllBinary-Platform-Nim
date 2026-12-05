@@ -1,67 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.api3
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+
+type
+    HideVirtualKeyboardRunnable* = ref object of Runnable
+        logUtil*: LogUtil
+        activity*: Activity
+
+proc newHideVirtualKeyboardRunnable*(activity: Activity): HideVirtualKeyboardRunnable
+proc initHideVirtualKeyboardRunnable*(this: HideVirtualKeyboardRunnable, activity: Activity)
+method run*(this: HideVirtualKeyboardRunnable)
+
+import android/content/Context as ContextModule
+export ContextModule
+import android/os/IBinder as IBinderModule
+export IBinderModule
+import android/view/View as ViewModule
+export ViewModule
+import android/view/inputmethod/InputMethodManager as InputMethodManagerModule
+export InputMethodManagerModule
+import org/allbinary/android/activity/ViewCompositeInterface as ViewCompositeInterfaceModule
+export ViewCompositeInterfaceModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
-
-class HideVirtualKeyboardRunnable(object):
-
-    def _init_fields(self) -> None:
-        from android.app.Activity import Activity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.activity: Activity = None
+# Java field initializers run after the base initializer
+proc initFieldsHideVirtualKeyboardRunnable(this: HideVirtualKeyboardRunnable) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        self._init_fields()
-        self.activity = activity
-    
+proc initHideVirtualKeyboardRunnable*(this: HideVirtualKeyboardRunnable, activity: Activity) =
+        this.initFieldsHideVirtualKeyboardRunnable()
+        this.activity = activity
 
-    def run(self) -> None:
-        from android.content.Context import Context
-        from android.os.IBinder import IBinder
-        from android.view.View import View
-        from android.view.inputmethod.InputMethodManager import InputMethodManager
-        from org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
+proc newHideVirtualKeyboardRunnable*(activity: Activity): HideVirtualKeyboardRunnable =
+    result = HideVirtualKeyboardRunnable()
+    initHideVirtualKeyboardRunnable(result, activity)
+
+method run*(this: HideVirtualKeyboardRunnable) =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
         try:
-            inputMethodManager: InputMethodManager = self.activity.getSystemService(Context.INPUT_METHOD_SERVICE)
-            viewCompositeInterface: ViewCompositeInterface = self.activity
-            if viewCompositeInterface is None:
-                ForcedLogUtil.log("Activity Null", self)
-            view: View = viewCompositeInterface.getView()
-            if view.getWindowToken() is None:
-                self.logUtil.putF("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", self, commonStrings.RUN)
+            let inputMethodManager: InputMethodManager = InputMethodManager(JObject(this.activity.getSystemService(Context.INPUT_METHOD_SERVICE)))
+            let viewCompositeInterface: ViewCompositeInterface = ViewCompositeInterface(JObject(this.activity))
+            if (jIsNil(viewCompositeInterface)):
+                ForcedLogUtil.log("Activity Null", this)
+            let view: View = viewCompositeInterface.getView()
+            if (jIsNil(view.getWindowToken())):
+                this.logUtil.putF("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", this, commonStrings.RUN)
                 return
-            token: IBinder = view.getWindowToken()
+            let token: IBinder = view.getWindowToken()
             inputMethodManager.hideSoftInputFromWindow(token, 0)
-        except Exception as e:
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-# from android.app.Activity import Activity
-# from android.content.Context import Context
-# from android.os.IBinder import IBinder
-# from android.view.View import View
-# from android.view.inputmethod.InputMethodManager import InputMethodManager
-# from org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
 

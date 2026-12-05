@@ -61,6 +61,7 @@ type
 proc newShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor): ShaderComposite
 proc initShaderComposite*(this: ShaderComposite, requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor)
 method init*(this: ShaderComposite, gl: GL10) {.base.}
+
 import org/allbinary/graphics/opengles/NullOpenGLProcessorFactory as NullOpenGLProcessorFactoryModule
 export NullOpenGLProcessorFactoryModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

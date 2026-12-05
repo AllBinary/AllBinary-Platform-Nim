@@ -17,10 +17,11 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 import org/allbinary/image/PreResourceImageUtil as PreResourceImageUtilModule
@@ -41,9 +42,9 @@ type
 proc newTrueTypeFontUtil*(): TrueTypeFontUtil
 proc initTrueTypeFontUtil*(this: TrueTypeFontUtil)
 proc getInstance*(t: typedesc[TrueTypeFontUtil]): TrueTypeFontUtil {.discardable.}
-method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.}
+method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.}
-method getFontBitmap*(this: TrueTypeFontUtil, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.}
+method getFontBitmap*(this: TrueTypeFontUtil, filename: string, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32): JArray[int32] {.base, discardable.}
 
 import javax/microedition/lcdui/Graphics as GraphicsModule
@@ -62,8 +63,8 @@ import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
 export ResourceUtilModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
-import org/allbinary/graphics/Rectangle as RectangleModule
-export RectangleModule
+import org/allbinary/graphics/Rectangle as JQ_org_allbinary_graphics_RectangleModule
+export JQ_org_allbinary_graphics_RectangleModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/graphics/displayable/CanvasStrings as CanvasStringsModule
@@ -111,26 +112,26 @@ proc newTrueTypeFontUtil*(): TrueTypeFontUtil =
     result = TrueTypeFontUtil()
     initTrueTypeFontUtil(result)
 
-method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.} =
+method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         try:
             if (jSame(this.fontImage, OpenGLESImage.NULL_OPENGL_IMAGE)):
                 let canvasStrings: CanvasStrings = CanvasStrings.getInstance()
                 let openGLCapabilities: OpenGLCapabilities = OpenGLCapabilities.getInstance()
                 if openGLCapabilities.isTextureSizeValid(1024) and this.scale == 2:
                     let FONT_ATLAS_1024: string = "/font_1024.png"
-                    let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
+                    let image: JQ_javax_microedition_lcdui_ImageModule.Image = JQ_javax_microedition_lcdui_ImageModule.Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = OpenGLESImage(JObject(this.preResourceImageUtil.encapsulate(image)))
                     discard
                 elif openGLCapabilities.isTextureSizeValid(512):
                     let FONT_ATLAS_512: string = "/font_512.png"
-                    let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    let image: JQ_javax_microedition_lcdui_ImageModule.Image = JQ_javax_microedition_lcdui_ImageModule.Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = OpenGLESImage(JObject(this.preResourceImageUtil.encapsulate(image)))
                     discard
                 else:
                     let FONT_ATLAS_512: string = "/font_512.png"
-                    let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    let image: JQ_javax_microedition_lcdui_ImageModule.Image = JQ_javax_microedition_lcdui_ImageModule.Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = OpenGLESImage(JObject(this.preResourceImageUtil.encapsulate(image)))
                 return this.fontImage
@@ -143,7 +144,7 @@ method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cell
             raise newJException("RuntimeException", "")
 
 method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.} =
-        let image: Image = this.getFontBitmap(nil, this.cellSize, BasicColorFactory.getInstance().WHITE)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getFontBitmap(nil, this.cellSize, BasicColorFactory.getInstance().WHITE)
         let imageLoader: ImageLoader = newImageLoader()
         let width: int32 = image.getWidth()
         let height: int32 = image.getHeight()
@@ -164,18 +165,18 @@ method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.} =
         imageLoader.data = newJArrayFromRefs[ImageData](imageData)
         imageLoader.save(jstr(CommonSeps.getInstance().PERIOD) & jstr(CanvasStrings.getInstance().FONT_ATLAS), SWT.IMAGE_PNG)
 
-method getFontBitmap*(this: TrueTypeFontUtil, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.} =
+method getFontBitmap*(this: TrueTypeFontUtil, filename: string, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         let cellsPerRow2: int32 = this.CELLS_PER_ROW *% 2
         let cellsPerRow3: int32 = this.CELLS_PER_ROW *% 3
         let cellsPerRow4: int32 = this.CELLS_PER_ROW *% 4
         let cellsPerRow5: int32 = this.CELLS_PER_ROW *% 5
         let cellsPerRow6: int32 = this.CELLS_PER_ROW *% 6
         let cellsPerRow7: int32 = this.CELLS_PER_ROW *% 7
-        let image: Image = Image.createImageWH(this.textureSize, this.textureSize)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = Image.createImageWH(this.textureSize, this.textureSize)
         let graphics: Graphics = image.getGraphics()
         graphics.setColor(basicColor.intValue())
         var biggestHeight: int32 = 0
-        let bounds: Rectangle = newRectangle(PointFactory.getInstance().createXY(0, 0), cellSize, cellSize)
+        let bounds: JQ_org_allbinary_graphics_RectangleModule.Rectangle = JQ_org_allbinary_graphics_RectangleModule.newRectangle(PointFactory.getInstance().createXY(0, 0), cellSize, cellSize)
         var x: int32 = 0
         var y: int32 = 0
         block:
@@ -237,6 +238,12 @@ method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32)
                         this.U_characterWidth[index] = this.U_characterWidth[index] - 2
                 this.U_characterWidth[index] = int32((this.U_characterWidth[index] * this.widthScale))
         return this.U_characterWidth
+
+when defined(jStaticCheck):
+    proc jStaticCheckTrueTypeFontUtil() {.used.} =
+        discard TrueTypeFontUtil.getInstance()
+        discard TrueTypeFontUtil.instance
+
 
 when declared(newTrueTypeFontUtilHook0):
     newTrueTypeFontUtilHook0 = proc (): TrueTypeFontUtilBase = newTrueTypeFontUtil()

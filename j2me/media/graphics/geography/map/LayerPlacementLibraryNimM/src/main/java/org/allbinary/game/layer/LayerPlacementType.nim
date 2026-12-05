@@ -28,6 +28,7 @@ method getType*(this: LayerPlacementType): int32 {.base, discardable.}
 method setType*(this: LayerPlacementType, `type`: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLayerPlacementType(this: LayerPlacementType) =
     

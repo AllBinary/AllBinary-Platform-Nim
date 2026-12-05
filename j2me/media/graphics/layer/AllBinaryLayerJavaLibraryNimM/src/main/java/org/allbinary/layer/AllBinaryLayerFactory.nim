@@ -31,6 +31,7 @@ type
 proc newAllBinaryLayerFactory*(rectangle: Rectangle): AllBinaryLayerFactory
 proc initAllBinaryLayerFactory*(this: AllBinaryLayerFactory, rectangle: Rectangle)
 method getInstance*(this: AllBinaryLayerFactory): AllBinaryLayer {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/view/ViewPosition as ViewPositionModule

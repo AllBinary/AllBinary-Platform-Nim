@@ -47,16 +47,6 @@ proc initCountedLayersHudPaintable*(this: CountedLayersHudPaintable, partInterfa
 method updateMeasurement*(this: CountedLayersHudPaintable, graphics: Graphics)
 method paint*(this: CountedLayersHudPaintable, graphics: Graphics)
 method paintThreed*(this: CountedLayersHudPaintable, graphics: Graphics)
-import javax/microedition/lcdui/Font as FontModule
-export FontModule
-import org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface as PickedUpLayerInterfaceFactoryInterfaceModule
-export PickedUpLayerInterfaceFactoryInterfaceModule
-import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
-export UpdateMyFontProcessorModule
-import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
-export AllBinaryLayerModule
-import org/allbinary/game/part/CountedLayerInterfaceFactoryPart as CountedLayerInterfaceFactoryPartModule
-export CountedLayerInterfaceFactoryPartModule
 
 var CountedLayersHudPaintable_XXStringWidthValue: int32
 var CountedLayersHudPaintable_XXStringWidthSet = false
@@ -68,6 +58,18 @@ proc XXStringWidth*(t: typedesc[CountedLayersHudPaintable]): int32 =
 proc `XXStringWidth=`*(t: typedesc[CountedLayersHudPaintable], value: int32) =
     CountedLayersHudPaintable_XXStringWidthSet = true
     CountedLayersHudPaintable_XXStringWidthValue = value
+
+import javax/microedition/lcdui/Font as FontModule
+export FontModule
+import org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface as PickedUpLayerInterfaceFactoryInterfaceModule
+export PickedUpLayerInterfaceFactoryInterfaceModule
+import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
+export UpdateMyFontProcessorModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/game/part/CountedLayerInterfaceFactoryPart as CountedLayerInterfaceFactoryPartModule
+export CountedLayerInterfaceFactoryPartModule
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCountedLayersHudPaintable(this: CountedLayersHudPaintable) =

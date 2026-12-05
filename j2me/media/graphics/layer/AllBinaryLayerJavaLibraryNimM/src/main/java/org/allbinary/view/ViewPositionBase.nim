@@ -30,6 +30,7 @@ method getY2*(this: ViewPositionBase): int32 {.base, discardable.}
 method getZ2*(this: ViewPositionBase): int32 {.base, discardable.}
 method setAllbinaryLayer*(this: ViewPositionBase, allbinaryLayer: JObject) {.base.}
 
+
 var ViewPositionBase_NULL_VIEW_POSITIONValue: ViewPositionBase
 var ViewPositionBase_NULL_VIEW_POSITIONSet = false
 proc NULL_VIEW_POSITION*(t: typedesc[ViewPositionBase]): ViewPositionBase =
@@ -37,6 +38,7 @@ proc NULL_VIEW_POSITION*(t: typedesc[ViewPositionBase]): ViewPositionBase =
         ViewPositionBase_NULL_VIEW_POSITIONSet = true
         ViewPositionBase_NULL_VIEW_POSITIONValue = newViewPositionBase(0, 0, 0)
     ViewPositionBase_NULL_VIEW_POSITIONValue
+
 
 proc initViewPositionBase*(this: ViewPositionBase, x: int32, y: int32, z: int32) =
         initGPoint(this, x, y, z)
@@ -56,6 +58,11 @@ method getZ2*(this: ViewPositionBase): int32 {.base, discardable.} =
 
 method setAllbinaryLayer*(this: ViewPositionBase, allbinaryLayer: JObject) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckViewPositionBase() {.used.} =
+        discard ViewPositionBase.NULL_VIEW_POSITION
+
 
 when declared(newViewPositionBaseHook3):
     newViewPositionBaseHook3 = proc (x: int32, y: int32, z: int32): GPoint = newViewPositionBase(x, y, z)

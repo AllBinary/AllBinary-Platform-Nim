@@ -36,6 +36,7 @@ proc newDelayedConstantVelocityMovement*(basicDecimal: BasicDecimal, velocityPro
 proc initDelayedConstantVelocityMovement*(this: DelayedConstantVelocityMovement, basicDecimal: BasicDecimal, velocityProperties: BasicVelocityProperties)
 method init*(this: DelayedConstantVelocityMovement, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32)
 method process*(this: DelayedConstantVelocityMovement, layer: AllBinaryGameLayer)
+
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule
 export GameTickTimeDelayHelperFactoryModule
 

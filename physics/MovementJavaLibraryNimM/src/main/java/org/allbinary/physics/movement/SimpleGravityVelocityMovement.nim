@@ -33,6 +33,7 @@ type
 proc newSimpleGravityVelocityMovement*(speedBasicDecimal: BasicDecimal): SimpleGravityVelocityMovement
 proc initSimpleGravityVelocityMovement*(this: SimpleGravityVelocityMovement, speedBasicDecimal: BasicDecimal)
 method process*(this: SimpleGravityVelocityMovement, layer: AllBinaryGameLayer)
+
 import org/allbinary/game/physics/velocity/VelocityProperties as VelocityPropertiesModule
 export VelocityPropertiesModule
 

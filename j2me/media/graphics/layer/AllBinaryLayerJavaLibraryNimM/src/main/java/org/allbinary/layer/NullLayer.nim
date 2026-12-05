@@ -30,6 +30,7 @@ proc initNullLayer*(this: NullLayer)
 proc getInstance*(t: typedesc[NullLayer]): NullLayer {.discardable.}
 method paint*(this: NullLayer, graphics: Graphics)
 
+
 var NullLayer_instanceValue: NullLayer
 var NullLayer_instanceSet = false
 proc instance*(t: typedesc[NullLayer]): NullLayer =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[NullLayer]): NullLayer =
         NullLayer_instanceSet = true
         NullLayer_instanceValue = newNullLayer()
     NullLayer_instanceValue
+
 
 proc getInstance*(t: typedesc[NullLayer]): NullLayer {.discardable.} =
         return NullLayer.instance
@@ -50,6 +52,12 @@ proc newNullLayer*(): NullLayer =
 
 method paint*(this: NullLayer, graphics: Graphics) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullLayer() {.used.} =
+        discard NullLayer.getInstance()
+        discard NullLayer.instance
+
 
 when declared(newNullLayerHook0):
     newNullLayerHook0 = proc (): Layer = newNullLayer()

@@ -30,6 +30,7 @@ method getArch*(this: SystemProperties): string {.base, discardable.}
 method getVersion*(this: SystemProperties): string {.base, discardable.}
 method getUserHomePath*(this: SystemProperties): string {.base, discardable.}
 
+
 var SystemProperties_instanceValue: SystemProperties
 var SystemProperties_instanceSet = false
 proc instance*(t: typedesc[SystemProperties]): SystemProperties =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[SystemProperties]): SystemProperties =
         SystemProperties_instanceSet = true
         SystemProperties_instanceValue = newSystemProperties()
     SystemProperties_instanceValue
+
 
 proc getInstance*(t: typedesc[SystemProperties]): SystemProperties {.discardable.} =
         return SystemProperties.instance
@@ -60,4 +62,10 @@ method getVersion*(this: SystemProperties): string {.base, discardable.} =
 
 method getUserHomePath*(this: SystemProperties): string {.base, discardable.} =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckSystemProperties() {.used.} =
+        discard SystemProperties.getInstance()
+        discard SystemProperties.instance
+
 

@@ -34,6 +34,7 @@ method getLayerType*(this: BasicLayerPlacement): LayerPlacementType {.base, disc
 method setLayerType*(this: BasicLayerPlacement, layerType: LayerPlacementType) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBasicLayerPlacement(this: BasicLayerPlacement) =
     

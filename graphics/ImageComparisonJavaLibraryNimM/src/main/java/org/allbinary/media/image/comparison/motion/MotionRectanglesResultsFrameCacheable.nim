@@ -1,58 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import org/allbinary/logic/util/cache/CacheableInterface as CacheableInterfaceModule
+export CacheableInterfaceModule
+import org/allbinary/media/image/comparison/motion/MotionRectangles as MotionRectanglesModule
+export MotionRectanglesModule
 
-from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+type
+    MotionRectanglesResultsFrameCacheable* = ref object of CacheableInterface
+        motionRectangles*: MotionRectangles
+        frame*: int64
+
+proc newMotionRectanglesResultsFrameCacheable*(motionRectangles: MotionRectangles, frame: int64): MotionRectanglesResultsFrameCacheable
+proc initMotionRectanglesResultsFrameCacheable*(this: MotionRectanglesResultsFrameCacheable, motionRectangles: MotionRectangles, frame: int64)
+method getKey*(this: MotionRectanglesResultsFrameCacheable): JObject {.discardable.}
+method getMotionRectangles*(this: MotionRectanglesResultsFrameCacheable): MotionRectangles {.base, discardable.}
+method setMotionRectangles*(this: MotionRectanglesResultsFrameCacheable, motionRectangles: MotionRectangles) {.base.}
+method toString*(this: MotionRectanglesResultsFrameCacheable): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class MotionRectanglesResultsFrameCacheable(CacheableInterface):
-
-    def _init_fields(self) -> None:
-        self.motionRectangles: MotionRectangles = None
-        self.frame: int = None
+# Java field initializers run after the base initializer
+proc initFieldsMotionRectanglesResultsFrameCacheable(this: MotionRectanglesResultsFrameCacheable) =
     
-
-    def __init__(self, motionRectangles: MotionRectangles, frame: int) -> None:
-        self._init_fields()
-        self.frame = frame
-        self.setMotionRectangles(motionRectangles)
     
+    discard
 
-    def getKey(self) -> object:
-        return self.frame
-    
+proc initMotionRectanglesResultsFrameCacheable*(this: MotionRectanglesResultsFrameCacheable, motionRectangles: MotionRectangles, frame: int64) =
+        this.initFieldsMotionRectanglesResultsFrameCacheable()
+        this.frame = frame
+        this.setMotionRectangles(motionRectangles)
 
-    def getMotionRectangles(self) -> MotionRectangles:
-        return self.motionRectangles
-    
+proc newMotionRectanglesResultsFrameCacheable*(motionRectangles: MotionRectangles, frame: int64): MotionRectanglesResultsFrameCacheable =
+    result = MotionRectanglesResultsFrameCacheable()
+    initMotionRectanglesResultsFrameCacheable(result, motionRectangles, frame)
 
-    def setMotionRectangles(self, motionRectangles: MotionRectangles) -> None:
-        self.motionRectangles = motionRectangles
-    
+method getKey*(this: MotionRectanglesResultsFrameCacheable): JObject {.discardable.} =
+        return this.frame
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(type(self).__module__ + "." + type(self).__qualname__)
+method getMotionRectangles*(this: MotionRectanglesResultsFrameCacheable): MotionRectangles {.base, discardable.} =
+        return this.motionRectangles
+
+method setMotionRectangles*(this: MotionRectanglesResultsFrameCacheable, motionRectangles: MotionRectangles) {.base.} =
+        this.motionRectangles = motionRectangles
+
+method toString*(this: MotionRectanglesResultsFrameCacheable): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(jClassName(this))
         stringBuffer.append(" Frame: ")
-        stringBuffer.append(str(self.getKey()))
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
-
+        stringBuffer.append(this.getKey().toString())
+        return stringBuffer.toString()
 

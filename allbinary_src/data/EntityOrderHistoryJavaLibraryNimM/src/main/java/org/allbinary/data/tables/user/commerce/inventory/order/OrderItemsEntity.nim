@@ -1,289 +1,342 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.order
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketReview as BasketReviewModule
+export BasketReviewModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderItemsEntityInterface as OrderItemsEntityInterfaceModule
+export OrderItemsEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityInterface import OrderItemsEntityInterface
+type
+    OrderItemsEntity* = ref object of AbSqlBean
+        logUtilOfOrderItemsEntity*: LogUtil
+        basicItemData*: BasicItemData
+        tableNameOfOrderItemsEntity*: string
+
+converter jAsOrderItemsEntityInterface*(value: OrderItemsEntity): OrderItemsEntityInterface = cast[OrderItemsEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: OrderItemsEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newOrderItemsEntity*(): OrderItemsEntity
+proc initOrderItemsEntity*(this: OrderItemsEntity)
+method insert*(this: OrderItemsEntity, userName: string, order: OrderInterface) {.base.}
+method setStatus*(this: OrderItemsEntity, orderId: string, groupId: string, status: string) {.base.}
+method isEverythingShipped*(this: OrderItemsEntity, orderId: string): bool {.base, discardable.}
+method getBasketReview*(this: OrderItemsEntity, orderId: string): BasketReview {.base, discardable.}
+method createTableStatement*(this: OrderItemsEntity): string {.base, discardable.}
+method createTable*(this: OrderItemsEntity): string {.base, discardable.}
+method dropTable*(this: OrderItemsEntity): string {.discardable.}
+method insert*(this: OrderItemsEntity, values: BasicArrayList)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/HistoryDbInitInfo as HistoryDbInitInfoModule
+export HistoryDbInitInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/address/ShippingAddressData as ShippingAddressDataModule
+export ShippingAddressDataModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketInterface as BasketInterfaceModule
+export BasketInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/Item as ItemModule
+export ItemModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/business/user/commerce/inventory/order/OrderData as OrderDataModule
+export OrderDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodData as ShippingMethodDataModule
+export ShippingMethodDataModule
+import org/allbinary/data/generator/OrderItemIdGenerator as OrderItemIdGeneratorModule
+export OrderItemIdGeneratorModule
+import org/allbinary/data/tables/TableDataFactory as TableDataFactoryModule
+export TableDataFactoryModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class OrderItemsEntity(AbSqlBean, OrderItemsEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsOrderItemsEntity(this: OrderItemsEntity) =
+    this.logUtilOfOrderItemsEntity = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
+    this.tableNameOfOrderItemsEntity = "orderitems"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.tableName: str = "orderitems"
-    
+proc initOrderItemsEntity*(this: OrderItemsEntity) =
+        initAbSqlBean(this, newHistoryDbInitInfo())
+        this.initFieldsOrderItemsEntity()
+        this.setTableName(this.tableNameOfOrderItemsEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.HistoryDbInitInfo import HistoryDbInitInfo
-        super().__init__(HistoryDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newOrderItemsEntity*(): OrderItemsEntity =
+    result = OrderItemsEntity()
+    initOrderItemsEntity(result)
 
-    def insert(self, userName: str, order: OrderInterface) -> None:
-        from java.util.Set import Set
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-        from org.allbinary.data.generator.OrderItemIdGenerator import OrderItemIdGenerator
-        from org.allbinary.data.tables.TableDataFactory import TableDataFactory
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        vector: BasicArrayList = BasicArrayListD()
+method insert*(this: OrderItemsEntity, userName: string, order: OrderInterface) {.base.} =
+        var vector: BasicArrayList = newBasicArrayListD()
         try:
-            basket: BasketInterface = order.getBasket()
-            items: Set = basket.getIds()
-            ZERO_STRING: str = TableDataFactory.getInstance().ZERO_STRING
-            EMPTY_STRING: str = StringUtil.getInstance().EMPTY_STRING
-            inventoryEntity: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            itemsArray: list[object] = items.toArray()
-            itemsSize: int = len(itemsArray)
-            for i in range(0, itemsSize):
-                item: str = itemsArray[i]
-                itemInterface: ItemInterface = inventoryEntity.getItem(item)
-                vector = BasicArrayListD()
-                vector.add(OrderItemIdGenerator().getNext())
-                vector.add(order.getId())
-                vector.add(TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING)
-                vector.add(userName)
-                vector.add(order.getStoreName())
-                vector.add(itemInterface.getId())
-                vector.add(str(basket.getNumberOf(item)))
-                vector.add(itemInterface.getNewOrUsed())
-                vector.add(itemInterface.getSummary())
-                vector.add(itemInterface.getDistributor())
-                vector.add(itemInterface.getIdUsedByDistributor())
-                vector.add(itemInterface.getProducedBy())
-                vector.add(itemInterface.getProductionDate())
-                vector.add(itemInterface.getStartProductionDate())
-                vector.add(itemInterface.getDescription())
-                vector.add(itemInterface.getKeywords())
-                vector.add(itemInterface.getCategory())
-                vector.add(itemInterface.getType())
-                vector.add(itemInterface.getSmallImage())
-                vector.add(itemInterface.getMediumImage())
-                vector.add(itemInterface.getLargeImage())
-                vector.add(itemInterface.getWeight())
-                vector.add(str(itemInterface.getPrice()))
-                vector.add(itemInterface.getComment())
-                vector.add(itemInterface.getCustoms())
-                vector.add(itemInterface.getDownloads())
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(ZERO_STRING)
-                vector.add(ZERO_STRING)
-                vector.add(ZERO_STRING)
-                vector.add(ZERO_STRING)
-                self.insert(vector)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF("Command Success Added: " + str(items.size()), self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put("Command Failed: " + str(vector), self, self.INSERT, e)
-    
+            var basket: BasketInterface = order.getBasket()
+            var items: Set = basket.getIds()
+            let ZERO_STRING: string = TableDataFactory.getInstance().ZERO_STRING
+            let EMPTY_STRING: string = StringUtil.getInstance().EMPTY_STRING
+            var inventoryEntity: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            var itemsArray: JArray[JObject] = items.toArray()
+            var itemsSize: int32 = itemsArray.length
+            block:
+                var i: int32 = 0
+                while i < itemsSize:
+                    defer: i = i +% 1
+                    var item: string = jstr(itemsArray[i])
+                    var itemInterface: ItemInterface = inventoryEntity.getItem(item)
+                    vector = newBasicArrayListD()
+                    vector.add(newOrderItemIdGenerator().getNext())
+                    vector.add(order.getId())
+                    vector.add(TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING)
+                    vector.add(userName)
+                    vector.add(order.getStoreName())
+                    vector.add(itemInterface.getId())
+                    vector.add(basket.getNumberOf(item).toString())
+                    vector.add(itemInterface.getNewOrUsed())
+                    vector.add(itemInterface.getSummary())
+                    vector.add(itemInterface.getDistributor())
+                    vector.add(itemInterface.getIdUsedByDistributor())
+                    vector.add(itemInterface.getProducedBy())
+                    vector.add(itemInterface.getProductionDate())
+                    vector.add(itemInterface.getStartProductionDate())
+                    vector.add(itemInterface.getDescription())
+                    vector.add(itemInterface.getKeywords())
+                    vector.add(itemInterface.getCategory())
+                    vector.add(itemInterface.getType())
+                    vector.add(itemInterface.getSmallImage())
+                    vector.add(itemInterface.getMediumImage())
+                    vector.add(itemInterface.getLargeImage())
+                    vector.add(itemInterface.getWeight())
+                    vector.add(itemInterface.getPrice().toString())
+                    vector.add(itemInterface.getComment())
+                    vector.add(itemInterface.getCustoms())
+                    vector.add(itemInterface.getDownloads())
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(EMPTY_STRING)
+                    vector.add(ZERO_STRING)
+                    vector.add(ZERO_STRING)
+                    vector.add(ZERO_STRING)
+                    vector.add(ZERO_STRING)
+                    this.insert(vector)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfOrderItemsEntity.putF(jstr("Command Success Added: ") & jstr(items.size()), this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfOrderItemsEntity.put(jstr("Command Failed: ") & jstr(vector.toString()), this, this.INSERT, e)
 
-    def setStatus(self, orderId: str, groupId: str, status: str) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
+method setStatus*(this: OrderItemsEntity, orderId: string, groupId: string, status: string) {.base.} =
         try:
-            whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            updateHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var updateHashMap: HashMap = StdUtil.getInstance().createHashMap()
             whereHashMap.put(OrderData.ID, orderId)
             whereHashMap.put(ShippingMethodData.GROUP, groupId)
             updateHashMap.put(OrderHistoryData.STATUS, status)
-            super().updateWhere(whereHashMap, updateHashMap)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "setStatus", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereHashMap, updateHashMap))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfOrderItemsEntity.put(this.commonStrings.FAILURE, this, "setStatus", e)
 
-    def isEverythingShipped(self, orderId: str) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
+method isEverythingShipped*(this: OrderItemsEntity, orderId: string): bool {.base, discardable.} =
         try:
-            itemStatusVector: BasicArrayList = super().getColumnWhere(OrderHistoryData.STATUS, OrderData.ID, orderId)
-            size: int = itemStatusVector.size()
-            for index in range(0, size):
-                status: str = itemStatusVector.get(index)
-                if ((status > OrderHistoryData.SHIPPED) - (status < OrderHistoryData.SHIPPED)) != 0:
-                    return False
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "isEverythingShipped", e)
-            return False
-    
+            let itemStatusVector: BasicArrayList = procCall AbSqlBean(this).getColumnWhere(OrderHistoryData.STATUS, OrderData.ID, orderId)
+            let size: int32 = itemStatusVector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var status: string = jstr(itemStatusVector.get(index))
+                    if jCompareTo(status, OrderHistoryData.SHIPPED) != 0:
+                        return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfOrderItemsEntity.put(this.commonStrings.FAILURE, this, "isEverythingShipped", e)
+            return false
 
-    def getBasketReview(self, orderId: str) -> BasketReview:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.business.user.commerce.inventory.basket.BasketReview import BasketReview
-        from org.allbinary.business.user.commerce.inventory.item.Item import Item
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method getBasketReview*(this: OrderItemsEntity, orderId: string): BasketReview {.base, discardable.} =
         try:
-            basketReview: BasketReview = BasketReview()
-            keyValues: HashMap = StdUtil.getInstance().createHashMap()
+            var basketReview: BasketReview = newBasketReview()
+            var keyValues: HashMap = StdUtil.getInstance().createHashMap()
             keyValues.put(OrderData.ID, orderId)
-            items: BasicArrayList = super().getRows(keyValues)
-            entryData: EntryData = EntryData.getInstance()
-            if items is not None and items.size() > 0:
-                EMPTY_STRING: str = StringUtil.getInstance().EMPTY_STRING
-                itemsArray: list[object] = items.toArray()
-                itemsSize: int = len(itemsArray)
-                for i in range(0, itemsSize):
-                    itemHashMap: HashMap = itemsArray[i]
-                    itemHashMap.put(self.basicItemData.INBASKETS, EMPTY_STRING)
-                    itemHashMap.put(entryData.ENABLE, EMPTY_STRING)
-                    itemHashMap.put(entryData.TIMECREATED, EMPTY_STRING)
-                    itemHashMap.put(entryData.LASTMODIFIED, EMPTY_STRING)
-                    itemHashMap.put(self.basicItemData.GROUPS, EMPTY_STRING)
-                    itemHashMap.put(self.basicItemData.OPTIONS, EMPTY_STRING)
-                    itemHashMap.put(self.basicItemData.PERMISSIONS, EMPTY_STRING)
-                    itemHashMap.put(self.basicItemData.SPECIALS, EMPTY_STRING)
-                    item: Item = Item(itemHashMap)
-                    basketReview.addItem(item)
+            var items: BasicArrayList = procCall AbSqlBean(this).getRows(keyValues)
+            var entryData: EntryData = EntryData.getInstance()
+            if (not jIsNil(items)) and items.size() > 0:
+                let EMPTY_STRING: string = StringUtil.getInstance().EMPTY_STRING
+                var itemsArray: JArray[JObject] = items.toArray()
+                var itemsSize: int32 = itemsArray.length
+                block:
+                    var i: int32 = 0
+                    while i < itemsSize:
+                        defer: i = i +% 1
+                        var itemHashMap: HashMap = HashMap(JObject(itemsArray[i]))
+                        itemHashMap.put(this.basicItemData.INBASKETS, EMPTY_STRING)
+                        itemHashMap.put(entryData.ENABLE, EMPTY_STRING)
+                        itemHashMap.put(entryData.TIMECREATED, EMPTY_STRING)
+                        itemHashMap.put(entryData.LASTMODIFIED, EMPTY_STRING)
+                        itemHashMap.put(this.basicItemData.GROUPS, EMPTY_STRING)
+                        itemHashMap.put(this.basicItemData.OPTIONS, EMPTY_STRING)
+                        itemHashMap.put(this.basicItemData.PERMISSIONS, EMPTY_STRING)
+                        itemHashMap.put(this.basicItemData.SPECIALS, EMPTY_STRING)
+                        var item: Item = newItem(itemHashMap)
+                        basketReview.addItem(item)
                 return basketReview
             else:
-                return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "getBasketReview", e)
-            return None
-    
+                return nil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfOrderItemsEntity.put(this.commonStrings.FAILURE, this, "getBasketReview", e)
+            return nil
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        entryData: EntryData = EntryData.getInstance()
-        stringBuffer: StringMaker = StringMaker()
+method createTableStatement*(this: OrderItemsEntity): string {.base, discardable.} =
+        var entryData: EntryData = EntryData.getInstance()
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("CREATE TABLE ")
-        stringBuffer.append(self.tableName)
+        stringBuffer.append(this.tableNameOfOrderItemsEntity)
         stringBuffer.append(" (")
         stringBuffer.append(entryData.ID)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(OrderData.ID)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(ShippingMethodData.GROUP)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(UserData.USERNAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(StoreFrontData.getInstance().NAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.ID)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.NUMBER)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.NEWORUSED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.SUMMARY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.DISTRIBUTOR)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.IDUSEDBYDISTRIBUTOR)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.PRODUCEDBY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.PRODUCTIONDATE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.STARTPRODUCTIONDATE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.DESCRIPTION)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer.append(self.basicItemData.KEYWORDS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.CATEGORY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.TYPE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.SMALLIMAGE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.MEDIUMIMAGE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.LARGEIMAGE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.WEIGHT)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.PRICE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.ID)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.NUMBER)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.NEWORUSED)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.SUMMARY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.DISTRIBUTOR)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.IDUSEDBYDISTRIBUTOR)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.PRODUCEDBY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.PRODUCTIONDATE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.STARTPRODUCTIONDATE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.DESCRIPTION)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.basicItemData.KEYWORDS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.CATEGORY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.TYPE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.SMALLIMAGE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.MEDIUMIMAGE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.LARGEIMAGE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.WEIGHT)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.PRICE)
         stringBuffer.append(" VARCHAR(20) NOT NULL,")
-        stringBuffer.append(self.basicItemData.COMMENT)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer.append(self.basicItemData.CUSTOMS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.DOWNLOADS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.COMMENT)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.basicItemData.CUSTOMS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.DOWNLOADS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(ShippingMethodData.COST)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(OrderHistoryData.TAX)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingAddressData.NAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingAddressData.STREET)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingAddressData.CITY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingAddressData.STATE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingAddressData.CODE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingAddressData.COUNTRY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingMethodData.NAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(entryData.SPECIAL)
         stringBuffer.append(" VARCHAR(255) ,")
         stringBuffer.append(OrderHistoryData.STATUS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(OrderHistoryData.CANCELINFO)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(OrderHistoryData.CANCELTYPE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(OrderHistoryData.SHIPPEDDATE)
         stringBuffer.append(" BIGINT(19) UNSIGNED ,")
         stringBuffer.append(OrderHistoryData.ORDERDATE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(OrderHistoryData.TRANSDATE)
         stringBuffer.append(" BIGINT(19) UNSIGNED ,")
         stringBuffer.append(OrderHistoryData.CANCELDATE)
@@ -291,47 +344,17 @@ class OrderItemsEntity(AbSqlBean, OrderItemsEntityInterface):
         stringBuffer.append("PRIMARY KEY(")
         stringBuffer.append(entryData.ID)
         stringBuffer.append(") )")
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: OrderItemsEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-    
+method dropTable*(this: OrderItemsEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
-    # Java overloaded method: Python keeps the last definition
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().insert(values)
-# from java.util.HashMap import HashMap
-# from java.util.ListIterator import ListIterator
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.HistoryDbInitInfo import HistoryDbInitInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-# from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-# from org.allbinary.business.user.commerce.inventory.basket.BasketReview import BasketReview
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.Item import Item
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-# from org.allbinary.data.generator.OrderItemIdGenerator import OrderItemIdGenerator
-# from org.allbinary.data.tables.TableDataFactory import TableDataFactory
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method insert*(this: OrderItemsEntity, values: BasicArrayList) =
+        jSuperStatement(procCall AbSqlBean(this).insert(values))
 
+when declared(newOrderItemsEntityHook0):
+    newOrderItemsEntityHook0 = proc (): AbSqlBean = newOrderItemsEntity()
 

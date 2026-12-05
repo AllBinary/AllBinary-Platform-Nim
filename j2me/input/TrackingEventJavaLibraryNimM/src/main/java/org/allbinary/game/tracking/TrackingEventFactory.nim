@@ -28,6 +28,7 @@ type
 proc newTrackingEventFactory*(): TrackingEventFactory
 proc initTrackingEventFactory*(this: TrackingEventFactory)
 method getInstance*(this: TrackingEventFactory): AllBinaryEventObject {.discardable.}
+
 import org/allbinary/game/tracking/TrackingEvent as TrackingEventModule
 export TrackingEventModule
 import org/allbinary/game/tracking/TrackingEventHandler as TrackingEventHandlerModule

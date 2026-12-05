@@ -17,6 +17,7 @@ proc initNullDisplayable*(this: NullDisplayable)
 proc getInstance*(t: typedesc[NullDisplayable]): NullDisplayable {.discardable.}
 method paint*(this: NullDisplayable, graphics: Graphics)
 
+
 var NullDisplayable_SINGLETONValue: NullDisplayable
 var NullDisplayable_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NullDisplayable]): NullDisplayable =
@@ -25,11 +26,13 @@ proc SINGLETON*(t: typedesc[NullDisplayable]): NullDisplayable =
         NullDisplayable_SINGLETONValue = newNullDisplayable()
     NullDisplayable_SINGLETONValue
 
+
 proc getInstance*(t: typedesc[NullDisplayable]): NullDisplayable {.discardable.} =
         return NullDisplayable.SINGLETON
 
 proc initNullDisplayable*(this: NullDisplayable) =
         initCanvas(this)
+        discard
         discard
 
 proc newNullDisplayable*(): NullDisplayable =
@@ -38,6 +41,12 @@ proc newNullDisplayable*(): NullDisplayable =
 
 method paint*(this: NullDisplayable, graphics: Graphics) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullDisplayable() {.used.} =
+        discard NullDisplayable.getInstance()
+        discard NullDisplayable.SINGLETON
+
 
 when declared(newNullDisplayableHook0):
     newNullDisplayableHook0 = proc (): Canvas = newNullDisplayable()

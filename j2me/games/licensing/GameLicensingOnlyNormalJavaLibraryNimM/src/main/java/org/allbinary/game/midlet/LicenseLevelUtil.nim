@@ -25,6 +25,7 @@ proc newLicenseLevelUtil*(): LicenseLevelUtil
 proc getInstance*(t: typedesc[LicenseLevelUtil]): LicenseLevelUtil {.discardable.}
 method getMaxLevel*(this: LicenseLevelUtil, maxLevel: int32, demoLevel: int32): int32 {.base, discardable.}
 
+
 var LicenseLevelUtil_instanceValue: LicenseLevelUtil
 var LicenseLevelUtil_instanceSet = false
 proc instance*(t: typedesc[LicenseLevelUtil]): LicenseLevelUtil =
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[LicenseLevelUtil]): LicenseLevelUtil =
         LicenseLevelUtil_instanceSet = true
         LicenseLevelUtil_instanceValue = newLicenseLevelUtil()
     LicenseLevelUtil_instanceValue
+
 
 proc initLicenseLevelUtil*(this: LicenseLevelUtil) =
     discard
@@ -45,4 +47,10 @@ proc getInstance*(t: typedesc[LicenseLevelUtil]): LicenseLevelUtil {.discardable
 
 method getMaxLevel*(this: LicenseLevelUtil, maxLevel: int32, demoLevel: int32): int32 {.base, discardable.} =
         return maxLevel
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseLevelUtil() {.used.} =
+        discard LicenseLevelUtil.getInstance()
+        discard LicenseLevelUtil.instance
+
 

@@ -1,44 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.advertisement
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/advertisement/AdvertisementsEntityInterface as AdvertisementsEntityInterfaceModule
+export AdvertisementsEntityInterfaceModule
+
+type
+    AdvertisementsEntityFactory* = ref object of JObject
+
+proc newAdvertisementsEntityFactory*(): AdvertisementsEntityFactory
+proc initAdvertisementsEntityFactory*(this: AdvertisementsEntityFactory)
+proc getInstance*(t: typedesc[AdvertisementsEntityFactory]): AdvertisementsEntityInterface {.discardable.}
+
+var AdvertisementsEntityFactory_CLASSNAMEValue: string
+var AdvertisementsEntityFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[AdvertisementsEntityFactory]): string =
+    if not AdvertisementsEntityFactory_CLASSNAMESet:
+        AdvertisementsEntityFactory_CLASSNAMESet = true
+        AdvertisementsEntityFactory_CLASSNAMEValue = "org.allbinary.data.tables.AdvertisementEntity"
+    AdvertisementsEntityFactory_CLASSNAMEValue
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/data/tables/advertisement/AdvertisementsEntity as AdvertisementsEntityModule
+export AdvertisementsEntityModule
 
 
+proc initAdvertisementsEntityFactory*(this: AdvertisementsEntityFactory) =
+        discard
+        discard
 
-class AdvertisementsEntityFactory:
-    CLASSNAME: str = "org.allbinary.data.tables.AdvertisementEntity"
-    
+proc newAdvertisementsEntityFactory*(): AdvertisementsEntityFactory =
+    result = AdvertisementsEntityFactory()
+    initAdvertisementsEntityFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def getInstance() -> AdvertisementsEntityInterface:
-        from org.allbinary.data.tables.advertisement.AdvertisementsEntity import AdvertisementsEntity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[AdvertisementsEntityFactory]): AdvertisementsEntityInterface {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            return AdvertisementsEntity()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
+            return AdvertisementsEntityInterface(JObject(newAdvertisementsEntity()))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
                 logUtil.put(commonStrings.EXCEPTION, "AdvertisementEntityFactory", commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckAdvertisementsEntityFactory() {.used.} =
+        discard AdvertisementsEntityFactory.getInstance()
 
 

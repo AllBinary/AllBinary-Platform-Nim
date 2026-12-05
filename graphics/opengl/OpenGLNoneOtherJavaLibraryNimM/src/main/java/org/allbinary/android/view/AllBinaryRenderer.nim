@@ -28,6 +28,7 @@ proc getInstance*(t: typedesc[AllBinaryRenderer]): AllBinaryRenderer {.discardab
 method setRunnable*(this: AllBinaryRenderer, runnable: Runnable) {.base.}
 method clearRunnable*(this: AllBinaryRenderer) {.base.}
 
+
 var AllBinaryRenderer_instanceValue: AllBinaryRenderer
 var AllBinaryRenderer_instanceSet = false
 proc instance*(t: typedesc[AllBinaryRenderer]): AllBinaryRenderer =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[AllBinaryRenderer]): AllBinaryRenderer =
         AllBinaryRenderer_instanceSet = true
         AllBinaryRenderer_instanceValue = newAllBinaryRenderer()
     AllBinaryRenderer_instanceValue
+
 
 proc initAllBinaryRenderer*(this: AllBinaryRenderer) =
     discard
@@ -51,4 +53,10 @@ method setRunnable*(this: AllBinaryRenderer, runnable: Runnable) {.base.} =
 
 method clearRunnable*(this: AllBinaryRenderer) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryRenderer() {.used.} =
+        discard AllBinaryRenderer.getInstance()
+        discard AllBinaryRenderer.instance
+
 

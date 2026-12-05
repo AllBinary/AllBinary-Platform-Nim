@@ -1,147 +1,167 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Iterator as IteratorModule
+export IteratorModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/input/automation/actions/script/condition/processors/BasicProfileActionScriptProcessor as BasicProfileActionScriptProcessorModule
+export BasicProfileActionScriptProcessorModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/ProfileActionScriptInputInterface as ProfileActionScriptInputInterfaceModule
+export ProfileActionScriptInputInterfaceModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor import BasicProfileActionScriptProcessor
-from org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface import ProfileActionScriptInputInterface
+type
+    BasicProfileActionScriptInput* = ref object of BasicProfileActionScriptProcessor
+        logUtilOfBasicProfileActionScriptInput*: LogUtil
+        inputRobotInterface*: InputRobotInterface
+        time*: int32
+
+converter jAsProfileActionScriptInputInterface*(value: BasicProfileActionScriptInput): ProfileActionScriptInputInterface = cast[ProfileActionScriptInputInterface](value)
+converter jAsProfileActionScriptProcessorInterface*(value: BasicProfileActionScriptInput): ProfileActionScriptProcessorInterface = cast[ProfileActionScriptProcessorInterface](value)
+converter jAsCustomTreeNodeInterface*(value: BasicProfileActionScriptInput): CustomTreeNodeInterface = cast[CustomTreeNodeInterface](value)
+converter jAsMutableTreeNode*(value: BasicProfileActionScriptInput): MutableTreeNode = cast[MutableTreeNode](value)
+converter jAsDomNodeInterface*(value: BasicProfileActionScriptInput): DomNodeInterface = cast[DomNodeInterface](value)
+converter jAsProfileActionScriptItemInterface*(value: BasicProfileActionScriptInput): ProfileActionScriptItemInterface = cast[ProfileActionScriptItemInterface](value)
+proc newBasicProfileActionScriptInput*(label: string, node: Node): BasicProfileActionScriptInput
+proc newBasicProfileActionScriptInput*(label: string): BasicProfileActionScriptInput
+proc initBasicProfileActionScriptInput*(this: BasicProfileActionScriptInput, label: string, node: Node)
+proc initBasicProfileActionScriptInput*(this: BasicProfileActionScriptInput, label: string)
+method getTime*(this: BasicProfileActionScriptInput): int32 {.discardable.}
+method setTime*(this: BasicProfileActionScriptInput, time: int32)
+method BasicProfileActionScriptInput_toHashMap*(this: BasicProfileActionScriptInput): HashMap {.discardable.}
+method toXmlNode*(this: BasicProfileActionScriptInput, document: Document): Node {.discardable.}
+method setInputRobotInterface*(this: BasicProfileActionScriptInput, inputRobotInterface: InputRobotInterface)
+method getInputRobotInterface*(this: BasicProfileActionScriptInput): InputRobotInterface {.discardable.}
+method toString*(this: BasicProfileActionScriptInput): string {.discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/GenericProfileActionScriptInputData as GenericProfileActionScriptInputDataModule
+export GenericProfileActionScriptInputDataModule
 
 
-class BasicProfileActionScriptInput(BasicProfileActionScriptProcessor, ProfileActionScriptInputInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.inputRobotInterface: InputRobotInterface = None
-        self.time: int = 0
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsBasicProfileActionScriptInput(this: BasicProfileActionScriptInput) =
+    this.logUtilOfBasicProfileActionScriptInput = LogUtil.getInstance()
     
+    this.time = 0
+    discard
 
-    def _constructor2(self, label: str, node: Node) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.w3c.dom.Node import Node
-        super().__init__(label, node)
-        self._init_fields()
-        self.logUtil.putF(str(self.commonStrings.START) + label, self, self.commonStrings.CONSTRUCTOR)
-        actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node.getChildNodes())
-        inputTypeString: str = DomNodeHelper.getTextNodeValue(actionNode)
-        timeNode: Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes())
-        if timeNode is not None:
-            delayString: str = DomNodeHelper.getTextNodeValue(timeNode)
-            self.setTime(int(str(delayString)))
+proc initBasicProfileActionScriptInput*(this: BasicProfileActionScriptInput, label: string, node: Node) =
+        initBasicProfileActionScriptProcessor(this, label, node)
+        this.initFieldsBasicProfileActionScriptInput()
+        this.logUtilOfBasicProfileActionScriptInput.putF(jstr(this.commonStrings.START) & jstr(label), this, this.commonStrings.CONSTRUCTOR)
+        let actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node.getChildNodes())
+        let inputTypeString: string = DomNodeHelper.getTextNodeValue(actionNode)
+        let timeNode: Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes())
+        if (not jIsNil(timeNode)):
+            let delayString: string = DomNodeHelper.getTextNodeValue(timeNode)
+            this.setTime(jValueOfInt(delayString).intValue())
+            discard
         else:
-            self.setTime(0)
-        self.setInputRobotInterface(InputRobotFactory.getInstance().get(inputTypeString))
-    
+            this.setTime(0)
+        this.setInputRobotInterface(InputRobotFactory.getInstance().get(inputTypeString))
 
-    def _constructor1(self, label: str) -> None:
-        from java.util.Iterator import Iterator
-        from java.util.Set import Set
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.util.ABHashtable import ABHashtable
-        super().__init__(label)
-        self._init_fields()
-        self.logUtil.putF(str(self.commonStrings.START) + label, self, self.commonStrings.CONSTRUCTOR)
-        inputRobotFactory: InputRobotFactory = InputRobotFactory.getInstance()
-        hashtable: ABHashtable[object, object] = inputRobotFactory.get()
-        set: Set = hashtable.keySet()
-        iterator: Iterator = set.iterator()
-        self.setInputRobotInterface(inputRobotFactory.get(iterator.next()))
-        self.setTime(0)
-    
+proc newBasicProfileActionScriptInput*(label: string, node: Node): BasicProfileActionScriptInput =
+    result = BasicProfileActionScriptInput()
+    initBasicProfileActionScriptInput(result, label, node)
 
-    def getTime(self) -> int:
-        return self.time
-    
+proc initBasicProfileActionScriptInput*(this: BasicProfileActionScriptInput, label: string) =
+        initBasicProfileActionScriptProcessor(this, label)
+        this.initFieldsBasicProfileActionScriptInput()
+        this.logUtilOfBasicProfileActionScriptInput.putF(jstr(this.commonStrings.START) & jstr(label), this, this.commonStrings.CONSTRUCTOR)
+        let inputRobotFactory: InputRobotFactory = InputRobotFactory.getInstance()
+        let hashtable: ABHashtable = ABHashtable(JObject(inputRobotFactory.get()))
+        let set: Set = hashtable.keySet()
+        let `iterator`: Iterator = set.`iterator`()
+        this.setInputRobotInterface(inputRobotFactory.get(jstr(`iterator`.next())))
+        this.setTime(0)
 
-    def setTime(self, time: int) -> None:
-        self.time = time
-    
+proc newBasicProfileActionScriptInput*(label: string): BasicProfileActionScriptInput =
+    result = BasicProfileActionScriptInput()
+    initBasicProfileActionScriptInput(result, label)
 
-    def BasicProfileActionScriptInput_toHashMap(self) -> HashMap:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(GenericProfileActionScriptInputData.TYPE, self.getInputRobotInterface().getName())
-        hashMap.put(GenericProfileActionScriptInputData.DELAY, str(self.getTime()))
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+method getTime*(this: BasicProfileActionScriptInput): int32 {.discardable.} =
+        return this.time
+
+method setTime*(this: BasicProfileActionScriptInput, time: int32) =
+        this.time = time
+
+method BasicProfileActionScriptInput_toHashMap*(this: BasicProfileActionScriptInput): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(GenericProfileActionScriptInputData.TYPE, this.getInputRobotInterface().getName())
+        hashMap.put(GenericProfileActionScriptInputData.DELAY, jstr(this.getTime()))
+        this.logUtilOfBasicProfileActionScriptInput.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, "toHashMap()")
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, self.BasicProfileActionScriptInput_toHashMap())
+method toXmlNode*(this: BasicProfileActionScriptInput, document: Document): Node {.discardable.} =
+        var node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, this.BasicProfileActionScriptInput_toHashMap())
         return node
-    
 
-    def setInputRobotInterface(self, inputRobotInterface: InputRobotInterface) -> None:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        self.inputRobotInterface = inputRobotInterface
-    
+method setInputRobotInterface*(this: BasicProfileActionScriptInput, inputRobotInterface: InputRobotInterface) =
+        this.inputRobotInterface = inputRobotInterface
 
-    def getInputRobotInterface(self) -> InputRobotInterface:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        return self.inputRobotInterface
-    
+method getInputRobotInterface*(this: BasicProfileActionScriptInput): InputRobotInterface {.discardable.} =
+        return this.inputRobotInterface
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(str(super()))
+method toString*(this: BasicProfileActionScriptInput): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(procCall BasicProfileActionScriptProcessor(this).toString())
         stringBuffer.append(" Input Type: ")
-        if self.getInputRobotInterface() is not None:
-            stringBuffer.append(self.getInputRobotInterface().getName())
+        if (not jIsNil(this.getInputRobotInterface())):
+            stringBuffer.append(this.getInputRobotInterface().getName())
+            discard
         else:
             stringBuffer.append(StringUtil.getInstance().NULL_STRING)
         stringBuffer.append(" Time: ")
-        stringBuffer.appendlong(self.getTime())
-        return str(stringBuffer)
+        stringBuffer.appendlong(int64(this.getTime()))
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-# from java.util.HashMap import HashMap
-# from java.util.Iterator import Iterator
-# from java.util.Set import Set
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+when declared(newBasicProfileActionScriptInputHook2):
+    newBasicProfileActionScriptInputHook2 = proc (label: string, node: Node): BasicProfileActionScriptProcessor = newBasicProfileActionScriptInput(label, node)
 
+when declared(newBasicProfileActionScriptInputHook1):
+    newBasicProfileActionScriptInputHook1 = proc (label: string): BasicProfileActionScriptProcessor = newBasicProfileActionScriptInput(label)
 

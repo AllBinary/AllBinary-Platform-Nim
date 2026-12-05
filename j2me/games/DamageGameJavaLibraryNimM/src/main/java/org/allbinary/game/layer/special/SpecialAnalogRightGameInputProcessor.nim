@@ -34,6 +34,7 @@ proc initSpecialAnalogRightGameInputProcessor*(this: SpecialAnalogRightGameInput
 method processAnalog*(this: SpecialAnalogRightGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent, xAnalogValue: int32)
 
 
+
 proc initSpecialAnalogRightGameInputProcessor*(this: SpecialAnalogRightGameInputProcessor, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer) =
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 

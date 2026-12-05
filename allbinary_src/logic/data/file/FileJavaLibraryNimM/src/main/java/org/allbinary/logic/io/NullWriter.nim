@@ -33,16 +33,18 @@ method write*(this: NullWriter, str: string, off: int32, len: int32)
 method flush*(this: NullWriter)
 method close*(this: NullWriter)
 
-var NullWriter_NULL_WRITERValue: NullWriter
-var NullWriter_NULL_WRITERSet = false
+
+var NullWriter_NULL_WRITERStaticValue: NullWriter
+var NullWriter_NULL_WRITERStaticSet = false
 proc NULL_WRITERStatic*(t: typedesc[NullWriter]): NullWriter =
-    if not NullWriter_NULL_WRITERSet:
-        NullWriter_NULL_WRITERSet = true
-        NullWriter_NULL_WRITERValue = newNullWriter()
-    NullWriter_NULL_WRITERValue
+    if not NullWriter_NULL_WRITERStaticSet:
+        NullWriter_NULL_WRITERStaticSet = true
+        NullWriter_NULL_WRITERStaticValue = newNullWriter()
+    NullWriter_NULL_WRITERStaticValue
+
 
 proc initNullWriter*(this: NullWriter) =
-    initWriter(this)
+    when declared(initWriter): initWriter(this)
 
 proc newNullWriter*(): NullWriter =
     result = NullWriter()
@@ -65,6 +67,11 @@ method flush*(this: NullWriter) =
 
 method close*(this: NullWriter) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullWriter() {.used.} =
+        discard NullWriter.NULL_WRITERStatic
+
 
 when declared(newNullWriterHook0):
     newNullWriterHook0 = proc (): Writer = newNullWriter()

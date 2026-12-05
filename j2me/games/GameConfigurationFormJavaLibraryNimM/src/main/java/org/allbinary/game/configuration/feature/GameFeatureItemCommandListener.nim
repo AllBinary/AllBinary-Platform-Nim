@@ -36,6 +36,7 @@ type
 proc newGameFeatureItemCommandListener*(gameOptionsForm: GameOptionsForm): GameFeatureItemCommandListener
 proc initGameFeatureItemCommandListener*(this: GameFeatureItemCommandListener, gameOptionsForm: GameOptionsForm)
 method commandAction*(this: GameFeatureItemCommandListener, command: Command, item: Item)
+
 import org/allbinary/game/configuration/GameConfigurationGauge as GameConfigurationGaugeModule
 export GameConfigurationGaugeModule
 import org/allbinary/game/configuration/GameConfigurationUtil as GameConfigurationUtilModule

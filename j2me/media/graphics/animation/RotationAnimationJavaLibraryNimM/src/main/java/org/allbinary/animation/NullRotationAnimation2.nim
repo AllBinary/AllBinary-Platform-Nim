@@ -28,6 +28,7 @@ type
 proc newNullRotationAnimation2*(): NullRotationAnimation2
 proc initNullRotationAnimation2*(this: NullRotationAnimation2)
 method paintXY*(this: NullRotationAnimation2, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 import org/allbinary/math/AngleInfo as AngleInfoModule

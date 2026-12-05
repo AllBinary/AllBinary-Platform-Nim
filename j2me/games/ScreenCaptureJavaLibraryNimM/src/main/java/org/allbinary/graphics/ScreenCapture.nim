@@ -27,6 +27,7 @@ method startRecording*(this: ScreenCapture) {.base.}
 method endRecording*(this: ScreenCapture) {.base.}
 
 
+
 proc initScreenCapture*(this: ScreenCapture) =
     discard
 

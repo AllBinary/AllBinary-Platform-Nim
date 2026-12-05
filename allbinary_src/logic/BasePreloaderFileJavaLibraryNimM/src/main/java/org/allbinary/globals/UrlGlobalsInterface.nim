@@ -26,6 +26,7 @@ method getMainPath*(this: UrlGlobalsInterface): string {.base, discardable.}
 method getTestHtmlPath*(this: UrlGlobalsInterface): string {.base, discardable.}
 method getWebappPath*(this: UrlGlobalsInterface): string {.base, discardable.}
 method isTestingMode*(this: UrlGlobalsInterface): bool {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

@@ -1,84 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import taghelpers/ViewHelper as ViewHelperModule
+export ViewHelperModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from taghelpers.ViewHelper import ViewHelper
+type
+    ValidationViewHelper* = ref object of ViewHelper
+        logUtilOfValidationViewHelper*: LogUtil
+        viewInterface*: ValidationComponentInterface
+
+converter jAsValidationComponentInterface*(value: ValidationViewHelper): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: ValidationViewHelper): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: ValidationViewHelper): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: ValidationViewHelper): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: ValidationViewHelper): ValidationInterface = cast[ValidationInterface](value)
+proc newValidationViewHelper*(hashMap: HashMap, pageContext: PageContext): ValidationViewHelper
+proc initValidationViewHelper*(this: ValidationViewHelper, hashMap: HashMap, pageContext: PageContext)
+method isValid*(this: ValidationViewHelper): bool {.base, discardable.}
+method validationInfo*(this: ValidationViewHelper): string {.base, discardable.}
+method toValidationInfoDoc*(this: ValidationViewHelper): Document {.base, discardable.}
+method toValidationInfoNode*(this: ValidationViewHelper, document: Document): Node {.base, discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ValidationViewHelper(ViewHelper, ValidationComponentInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.viewInterface: ValidationComponentInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsValidationViewHelper(this: ValidationViewHelper) =
+    this.logUtilOfValidationViewHelper = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(hashMap, pageContext)
-        self._init_fields()
-        self.viewInterface = self.getViewObject()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    
+proc initValidationViewHelper*(this: ValidationViewHelper, hashMap: HashMap, pageContext: PageContext) =
+        initViewHelper(this, hashMap, pageContext)
+        this.initFieldsValidationViewHelper()
+        this.viewInterface = ValidationComponentInterface(JObject(this.getViewObject()))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+            this.logUtilOfValidationViewHelper.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
-    def isValid(self) -> bool:
+proc newValidationViewHelper*(hashMap: HashMap, pageContext: PageContext): ValidationViewHelper =
+    result = ValidationViewHelper()
+    initValidationViewHelper(result, hashMap, pageContext)
+
+method isValid*(this: ValidationViewHelper): bool {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Started", self, self.commonStrings.IS_VALID)
-            return self.viewInterface.isValid()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.IS_VALID, e)
-            return False
-    
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtilOfValidationViewHelper.putF("Started", this, this.commonStrings.IS_VALID)
+            return this.viewInterface.isValid()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfValidationViewHelper.put(this.commonStrings.EXCEPTION, this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
+method validationInfo*(this: ValidationViewHelper): string {.base, discardable.} =
         try:
-            return self.viewInterface.validationInfo()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "validationInfo()", e)
+            return this.viewInterface.validationInfo()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfValidationViewHelper.put(this.commonStrings.EXCEPTION, this, "validationInfo()", e)
             return "Unknown Validation Error"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
+method toValidationInfoDoc*(this: ValidationViewHelper): Document {.base, discardable.} =
         try:
-            return self.viewInterface.toValidationInfoDoc()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toValidationInfoDoc()", e)
-            return None
-    
+            return this.viewInterface.toValidationInfoDoc()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfValidationViewHelper.put(this.commonStrings.EXCEPTION, this, "toValidationInfoDoc()", e)
+            return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method toValidationInfoNode*(this: ValidationViewHelper, document: Document): Node {.base, discardable.} =
         try:
-            return self.viewInterface.toValidationInfoNode(document)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toValidationInfoNode()", e)
-            return None
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+            return this.viewInterface.toValidationInfoNode(document)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfValidationViewHelper.put(this.commonStrings.EXCEPTION, this, "toValidationInfoNode()", e)
+            return nil
 
+when declared(newValidationViewHelperHook2):
+    newValidationViewHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): ViewHelper = newValidationViewHelper(hashMap, pageContext)
 

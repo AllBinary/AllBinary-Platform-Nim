@@ -25,6 +25,9 @@ export EventListenerInterfaceModule
 type
     UpKeyEventListenerInterface* = ref object of EventListenerInterface
 
+proc newUpKeyEventListenerInterface*(): UpKeyEventListenerInterface = UpKeyEventListenerInterface()
+
+
 
 method onUpKeyEvent*(this: UpKeyEventListenerInterface, keyAsInteger: int32) {.base.} =
         raise newJException("AbstractMethodError", "onUpKeyEvent")

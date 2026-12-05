@@ -26,13 +26,15 @@ type
 proc newNullHealthListener*(): NullHealthListener
 method onHealthChange*(this: NullHealthListener)
 
-var NullHealthListener_NULL_HEALTH_LISTENERValue: NullHealthListener
-var NullHealthListener_NULL_HEALTH_LISTENERSet = false
+
+var NullHealthListener_NULL_HEALTH_LISTENERStaticValue: NullHealthListener
+var NullHealthListener_NULL_HEALTH_LISTENERStaticSet = false
 proc NULL_HEALTH_LISTENERStatic*(t: typedesc[NullHealthListener]): NullHealthListener =
-    if not NullHealthListener_NULL_HEALTH_LISTENERSet:
-        NullHealthListener_NULL_HEALTH_LISTENERSet = true
-        NullHealthListener_NULL_HEALTH_LISTENERValue = newNullHealthListener()
-    NullHealthListener_NULL_HEALTH_LISTENERValue
+    if not NullHealthListener_NULL_HEALTH_LISTENERStaticSet:
+        NullHealthListener_NULL_HEALTH_LISTENERStaticSet = true
+        NullHealthListener_NULL_HEALTH_LISTENERStaticValue = newNullHealthListener()
+    NullHealthListener_NULL_HEALTH_LISTENERStaticValue
+
 
 proc initNullHealthListener*(this: NullHealthListener) =
     discard
@@ -43,4 +45,9 @@ proc newNullHealthListener*(): NullHealthListener =
 
 method onHealthChange*(this: NullHealthListener) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullHealthListener() {.used.} =
+        discard NullHealthListener.NULL_HEALTH_LISTENERStatic
+
 

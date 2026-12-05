@@ -1,145 +1,152 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    NameSpaceRequestParam* = ref object of JObject
+        logUtil*: LogUtil
+        nameSpaceVector*: BasicArrayList
+        nameSpacePropertiesHashMap*: HashMap
+        value*: string
+
+proc newNameSpaceRequestParam*(nameSpace: string, value: string): NameSpaceRequestParam
+proc initNameSpaceRequestParam*(this: NameSpaceRequestParam, nameSpace: string, value: string)
+method getPackages*(this: NameSpaceRequestParam): BasicArrayList {.base, discardable.}
+method getPackageProperties*(this: NameSpaceRequestParam, packageIndex: int32): HashMap {.base, discardable.}
+method getValue*(this: NameSpaceRequestParam): string {.base, discardable.}
+method generatePackagePropertiesHashMap*(this: NameSpaceRequestParam, properties: string): HashMap {.base, discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/tokens/Tokenizer as TokenizerModule
+export TokenizerModule
+import org/allbinary/logic/visual/dhtml/html/name/HtmlNameMathData as HtmlNameMathDataModule
+export HtmlNameMathDataModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/http/request/NameSpaceRequestParamData as NameSpaceRequestParamDataModule
+export NameSpaceRequestParamDataModule
 
 
-
-class NameSpaceRequestParam:
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.nameSpaceVector: BasicArrayList = None
-        self.nameSpacePropertiesHashMap: HashMap = None
-        self.value: str = None
+# Java field initializers run after the base initializer
+proc initFieldsNameSpaceRequestParam(this: NameSpaceRequestParam) =
+    this.logUtil = LogUtil.getInstance()
     
+    
+    
+    discard
 
-    def __init__(self, nameSpace: str, value: str) -> None:
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParamData import NameSpaceRequestParamData
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParamData import NameSpaceRequestParamData
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParamData import NameSpaceRequestParamData
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParamData import NameSpaceRequestParamData
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParamData import NameSpaceRequestParamData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.nameSpaceVector = BasicArrayListD()
-        self.nameSpacePropertiesHashMap = StdUtil.getInstance().createHashMap()
-        self.value = value
-        beginIndex: int = nameSpace.find(NameSpaceRequestParamData.NAME)
+proc initNameSpaceRequestParam*(this: NameSpaceRequestParam, nameSpace: string, value: string) =
+        this.initFieldsNameSpaceRequestParam()
+        this.nameSpaceVector = newBasicArrayListD()
+        this.nameSpacePropertiesHashMap = StdUtil.getInstance().createHashMap()
+        this.value = value
+        var beginIndex: int32 = jIndexOf(nameSpace, NameSpaceRequestParamData.NAME)
         if beginIndex < 0:
-            raise Exception("Not a NameSpaceRequest")
-        packages: str = nameSpace[beginIndex + NameSpaceRequestParamData.NAME.length() + NameSpaceRequestParamData.SEP.length():]
-        sepTokenizer: Tokenizer = Tokenizer(NameSpaceRequestParamData.SEP)
-        nameSpaceWithPropertiesVector: BasicArrayList = sepTokenizer.getTokensFromString(packages, BasicArrayListD())
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("\nSep Tokens: " + str(nameSpaceWithPropertiesVector), self, "NameSpaceRequestParam()")
-        nameSpaceAndPropertiesTokenizer: Tokenizer = Tokenizer(NameSpaceRequestParamData.PROPERTIES)
-        packageIndex: int = 0
-        list_: BasicArrayList = BasicArrayListD()
-        index: int = 0
-        size: int = nameSpaceWithPropertiesVector.size()
+            raise newJException("Exception", "Not a NameSpaceRequest")
+        var packages: string = jSubstring(nameSpace, beginIndex +% NameSpaceRequestParamData.NAME.length() +% NameSpaceRequestParamData.SEP.length())
+        var sepTokenizer: Tokenizer = newTokenizer(NameSpaceRequestParamData.SEP)
+        var nameSpaceWithPropertiesVector: BasicArrayList = sepTokenizer.getTokensFromString(packages, newBasicArrayListD())
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+            this.logUtil.putF(jstr("\nSep Tokens: ") & jstr(nameSpaceWithPropertiesVector.toString()), this, "NameSpaceRequestParam()")
+        var nameSpaceAndPropertiesTokenizer: Tokenizer = newTokenizer(NameSpaceRequestParamData.PROPERTIES)
+        var packageIndex: int32 = 0
+        let list: BasicArrayList = newBasicArrayListD()
+        var index: int32 = 0
+        var size: int32 = nameSpaceWithPropertiesVector.size()
         while index < size:
-            nameSpaceWithProperties: str = nameSpaceWithPropertiesVector.get(((index := index + 1) - 1))
-            list_.clear()
-            nameSpaceAndPropertiesVector: BasicArrayList = nameSpaceAndPropertiesTokenizer.getTokensFromString(nameSpaceWithProperties, list_)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                self.logUtil.putF("\nPackageName and PackageName Properties Tokens: " + str(nameSpaceAndPropertiesVector), self, "NameSpaceRequestParam()")
+            var nameSpaceWithProperties: string = jstr(nameSpaceWithPropertiesVector.get(jPostIncrement(index)))
+            list.clear()
+            var nameSpaceAndPropertiesVector: BasicArrayList = nameSpaceAndPropertiesTokenizer.getTokensFromString(nameSpaceWithProperties, list)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+                this.logUtil.putF(jstr("\nPackageName and PackageName Properties Tokens: ") & jstr(nameSpaceAndPropertiesVector.toString()), this, "NameSpaceRequestParam()")
             if nameSpaceAndPropertiesVector.size() > 0:
-                packageName: str = nameSpaceAndPropertiesVector.get(0)
-                if packageName is None:
-                    raise Exception("Package Name Is Null")
-                self.nameSpaceVector.add(packageName)
+                var packageName: string = jstr(nameSpaceAndPropertiesVector.get(0))
+                if (jIsNil(packageName)):
+                    raise newJException("Exception", "Package Name Is Null")
+                this.nameSpaceVector.add(packageName)
                 if nameSpaceAndPropertiesVector.size() > 1:
-                    properties: str = nameSpaceAndPropertiesVector.get(1)
-                    packagePropertiesHashMap: HashMap = self.generatePackagePropertiesHashMap(properties)
-                    self.nameSpacePropertiesHashMap.put(str(packageIndex), packagePropertiesHashMap)
-                packageIndex += 1
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("NameSpace: " + str(self.nameSpaceVector), self, "NameSpaceRequestParam()")
-    
+                    var properties: string = jstr(nameSpaceAndPropertiesVector.get(1))
+                    var packagePropertiesHashMap: HashMap = this.generatePackagePropertiesHashMap(properties)
+                    this.nameSpacePropertiesHashMap.put(jstr(packageIndex), packagePropertiesHashMap)
+                packageIndex = packageIndex +% 1
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+            this.logUtil.putF(jstr("NameSpace: ") & jstr(this.nameSpaceVector.toString()), this, "NameSpaceRequestParam()")
 
-    def getPackages(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("NameSpace: " + str(self.nameSpaceVector), self, "getPackages()")
-        return self.nameSpaceVector
-    
+proc newNameSpaceRequestParam*(nameSpace: string, value: string): NameSpaceRequestParam =
+    result = NameSpaceRequestParam()
+    initNameSpaceRequestParam(result, nameSpace, value)
 
-    def getPackageProperties(self, packageIndex: int) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        packagePropertiesHashMap: HashMap = self.nameSpacePropertiesHashMap.get(str(packageIndex))
-        if packagePropertiesHashMap is None:
+method getPackages*(this: NameSpaceRequestParam): BasicArrayList {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+            this.logUtil.putF(jstr("NameSpace: ") & jstr(this.nameSpaceVector.toString()), this, "getPackages()")
+        return this.nameSpaceVector
+
+method getPackageProperties*(this: NameSpaceRequestParam, packageIndex: int32): HashMap {.base, discardable.} =
+        var packagePropertiesHashMap: HashMap = HashMap(JObject(this.nameSpacePropertiesHashMap.get(jstr(packageIndex))))
+        if (jIsNil(packagePropertiesHashMap)):
             packagePropertiesHashMap = StdUtil.getInstance().createHashMap()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("Package Properties: " + str(packagePropertiesHashMap), self, "getPackagesProperties()")
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+            this.logUtil.putF(jstr("Package Properties: ") & jstr(packagePropertiesHashMap.toString()), this, "getPackagesProperties()")
         return packagePropertiesHashMap
-    
 
-    def getValue(self) -> str:
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-            self.logUtil.putF("\nValue: " + self.value, self, "getValue()")
-        return self.value
-    
+method getValue*(this: NameSpaceRequestParam): string {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+            this.logUtil.putF(jstr("\nValue: ") & jstr(this.value), this, "getValue()")
+        return this.value
 
-    # throws Exception
-    def generatePackagePropertiesHashMap(self, properties: str) -> HashMap:
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParamData import NameSpaceRequestParamData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-        from org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData import HtmlNameMathData
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        propertiesTokenizer: Tokenizer = Tokenizer(NameSpaceRequestParamData.PROPERTIESSEPARATOR)
-        packagePropertiesHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        propertyVector: BasicArrayList = propertiesTokenizer.getTokensFromString(properties, BasicArrayListD())
-        list_: BasicArrayList = BasicArrayListD()
-        propertyTokenizer: Tokenizer = Tokenizer(HtmlNameMathData.getInstance().EQUALS)
-        index: int = 0
-        size: int = propertyVector.size()
+method generatePackagePropertiesHashMap*(this: NameSpaceRequestParam, properties: string): HashMap {.base, discardable.} =
+        var propertiesTokenizer: Tokenizer = newTokenizer(NameSpaceRequestParamData.PROPERTIESSEPARATOR)
+        var packagePropertiesHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        var propertyVector: BasicArrayList = propertiesTokenizer.getTokensFromString(properties, newBasicArrayListD())
+        let list: BasicArrayList = newBasicArrayListD()
+        let propertyTokenizer: Tokenizer = newTokenizer(HtmlNameMathData.getInstance().EQUALS)
+        var index: int32 = 0
+        var size: int32 = propertyVector.size()
         while index < size:
-            property: str = propertyVector.get(index)
-            list_.clear()
-            propertyNameValueVector: BasicArrayList = propertyTokenizer.getTokensFromString(property, list_)
-            index2: int = 0
+            var property: string = jstr(propertyVector.get(index))
+            list.clear()
+            var propertyNameValueVector: BasicArrayList = propertyTokenizer.getTokensFromString(property, list)
+            var index2: int32 = 0
             while index2 < propertyNameValueVector.size():
-                propertyName: str = propertyNameValueVector.get(((index2 := index2 + 1) - 1))
+                var propertyName: string = jstr(propertyNameValueVector.get(jPostIncrement(index2)))
                 if propertyNameValueVector.size() > 1:
-                    propertyValue: str = propertyNameValueVector.get(((index2 := index2 + 1) - 1))
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                        self.logUtil.putF("\nProperty Name: " + propertyName + "\nProperty Value: " + propertyValue, self, "generatePackagePropertiesHashMap()")
+                    var propertyValue: string = jstr(propertyNameValueVector.get(jPostIncrement(index2)))
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
+                        this.logUtil.putF(jstr(jstr(jstr("\nProperty Name: ") & jstr(propertyName)) & jstr("\nProperty Value: ")) & jstr(propertyValue), this, "generatePackagePropertiesHashMap()")
                     packagePropertiesHashMap.put(propertyName, propertyValue)
+                    discard
                 else:
                     packagePropertiesHashMap.put(propertyName, StringUtil.getInstance().EMPTY_STRING)
         return packagePropertiesHashMap
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-# from org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData import HtmlNameMathData
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
 

@@ -34,6 +34,7 @@ method process*(this: GameCanvasPaintHelper)
 method paint*(this: GameCanvasPaintHelper, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameCanvasPaintHelper(this: GameCanvasPaintHelper) =
     

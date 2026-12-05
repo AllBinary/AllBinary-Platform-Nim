@@ -1,44 +1,59 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    BasicErrorNodeUtil* = ref object of JObject
+
+proc newBasicErrorNodeUtil*(): BasicErrorNodeUtil
+proc initBasicErrorNodeUtil*(this: BasicErrorNodeUtil)
+proc get*(t: typedesc[BasicErrorNodeUtil], document: Document, errorText: string): Node {.discardable.}
+
+import org/allbinary/business/error/ErrorData as ErrorDataModule
+export ErrorDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
 
 
+proc initBasicErrorNodeUtil*(this: BasicErrorNodeUtil) =
+        discard
+        discard
 
-class BasicErrorNodeUtil:
-    
+proc newBasicErrorNodeUtil*(): BasicErrorNodeUtil =
+    result = BasicErrorNodeUtil()
+    initBasicErrorNodeUtil(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def get(document: Document, errorText: str) -> Node:
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.business.error.ErrorData import ErrorData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc get*(t: typedesc[BasicErrorNodeUtil], document: Document, errorText: string): Node {.discardable.} =
         try:
-            node: Node = document.createElement(ErrorData.getInstance().NAME)
+            var node: Node = document.createElement(ErrorData.getInstance().NAME)
             node.appendChild(ModDomHelper.createNameValueNodes(document, ErrorData.getInstance().TEXT, errorText))
             return node
-        except Exception as e:
-            raise Exception("Error Node Creation Failure")
-# from org.allbinary.business.error.ErrorData import ErrorData
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            raise newJException("Exception", "Error Node Creation Failure")
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicErrorNodeUtil() {.used.} =
+        discard BasicErrorNodeUtil.get(default(Document), default(string))
 
 

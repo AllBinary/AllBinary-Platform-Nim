@@ -26,6 +26,7 @@ type
 proc newScreenCaptureNoneFactory*(): ScreenCaptureNoneFactory
 proc getInstance*(t: typedesc[ScreenCaptureNoneFactory]): ScreenCapture {.discardable.}
 
+
 var ScreenCaptureNoneFactory_instanceValue: ScreenCapture
 var ScreenCaptureNoneFactory_instanceSet = false
 proc instance*(t: typedesc[ScreenCaptureNoneFactory]): ScreenCapture =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[ScreenCaptureNoneFactory]): ScreenCapture =
         ScreenCaptureNoneFactory_instanceSet = true
         ScreenCaptureNoneFactory_instanceValue = newScreenCapture()
     ScreenCaptureNoneFactory_instanceValue
+
 
 proc initScreenCaptureNoneFactory*(this: ScreenCaptureNoneFactory) =
     discard
@@ -43,4 +45,10 @@ proc newScreenCaptureNoneFactory*(): ScreenCaptureNoneFactory =
 
 proc getInstance*(t: typedesc[ScreenCaptureNoneFactory]): ScreenCapture {.discardable.} =
         return ScreenCaptureNoneFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckScreenCaptureNoneFactory() {.used.} =
+        discard ScreenCaptureNoneFactory.getInstance()
+        discard ScreenCaptureNoneFactory.instance
+
 

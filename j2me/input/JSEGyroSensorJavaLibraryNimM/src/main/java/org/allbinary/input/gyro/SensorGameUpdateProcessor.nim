@@ -31,6 +31,7 @@ method process*(this: SensorGameUpdateProcessor, anyType: JObject) {.base.}
 method sendNotifications*(this: SensorGameUpdateProcessor, anyType: JObject) {.base.}
 method isAnySensor*(this: SensorGameUpdateProcessor): bool {.base, discardable.}
 method setNoSensors*(this: SensorGameUpdateProcessor) {.base.}
+
 import org/allbinary/game/input/motion/action/NoCompleteMotionGestureInputEventListener as NoCompleteMotionGestureInputEventListenerModule
 export NoCompleteMotionGestureInputEventListenerModule
 import org/allbinary/input/NoAllBinarySensor as NoAllBinarySensorModule

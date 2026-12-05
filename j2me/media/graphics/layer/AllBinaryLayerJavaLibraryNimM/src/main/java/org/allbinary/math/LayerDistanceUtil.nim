@@ -34,6 +34,7 @@ method getDistance*(this: LayerDistanceUtil, layerInterface: AllBinaryLayer, lay
 method getDistance3D*(this: LayerDistanceUtil, layerInterface: AllBinaryLayer, layerInterface2: AllBinaryLayer): int32 {.base, discardable.}
 method getDistanceAt*(this: LayerDistanceUtil, layerInterface: AllBinaryLayer, point: GPoint): int32 {.base, discardable.}
 
+
 var LayerDistanceUtil_instanceValue: LayerDistanceUtil
 var LayerDistanceUtil_instanceSet = false
 proc instance*(t: typedesc[LayerDistanceUtil]): LayerDistanceUtil =
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[LayerDistanceUtil]): LayerDistanceUtil =
         LayerDistanceUtil_instanceSet = true
         LayerDistanceUtil_instanceValue = newLayerDistanceUtil()
     LayerDistanceUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLayerDistanceUtil(this: LayerDistanceUtil) =
@@ -72,4 +74,10 @@ method getDistanceAt*(this: LayerDistanceUtil, layerInterface: AllBinaryLayer, p
         let dx: int32 = layerInterface.getXP() -% point.getX()
         let dy: int32 = layerInterface.getYP() -% point.getY()
         return this.mathUtil.sqrt((dx *% dx) +% (dy *% dy))
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayerDistanceUtil() {.used.} =
+        discard LayerDistanceUtil.getInstance()
+        discard LayerDistanceUtil.instance
+
 

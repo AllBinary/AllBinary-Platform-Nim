@@ -50,6 +50,7 @@ method addAt*(this: PickupBehavior, countedPickedUpLayerInterfaceFactoryInterfac
 method getFirstAvailableCountedLayerInterfaceFactory*(this: PickupBehavior, pickedUpLayerTypeArray: JArray[PickedUpLayerType]): CountedLayerInterfaceFactoryPart {.base, discardable.}
 method getCountedLayerInterfaceFactoryForSlot*(this: PickupBehavior, slotIndex: int32): CountedLayerInterfaceFactoryPart {.base, discardable.}
 method getCountedIndex*(this: PickupBehavior): int32 {.base, discardable.}
+
 import org/allbinary/game/health/HealthInterfaceCompositeInterface as HealthInterfaceCompositeInterfaceModule
 export HealthInterfaceCompositeInterfaceModule
 import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
@@ -79,6 +80,7 @@ proc NULL_PICKUP_BEHAVIOR*(t: typedesc[PickupBehavior]): JObject =
 proc `NULL_PICKUP_BEHAVIOR=`*(t: typedesc[PickupBehavior], value: JObject) =
     PickupBehavior_NULL_PICKUP_BEHAVIORSet = true
     PickupBehavior_NULL_PICKUP_BEHAVIORValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPickupBehavior(this: PickupBehavior) =
@@ -118,9 +120,11 @@ method doPickupLayer*(this: PickupBehavior, pickupLayerInterface: PickedUpLayerI
             let pickedUpLayerTypeFactory: PickedUpLayerTypeFactory = PickedUpLayerTypeFactory.getInstance()
             if (jSame(pickedUpLayerType, pickedUpLayerTypeFactory.BEAM)) or (jSame(pickedUpLayerType, pickedUpLayerTypeFactory.MINE)) or (jSame(pickedUpLayerType, pickedUpLayerTypeFactory.PROJECTILE)) or (jSame(pickedUpLayerType, pickedUpLayerTypeFactory.ENHANCEMENT)):
                 this.add(CountedPickedUpLayerInterfaceFactoryInterface(JObject(pickedUpLayerInterfaceFactoryInterface)))
+                discard
             elif pickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType() == pickedUpLayerTypeFactory.PART:
                 let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(JObject(this.ownerLayerInterface))
                 collidableDestroyableDamageableLayer.addPart(pickedUpLayerInterfaceFactoryInterface)
+                discard
             elif (jSame(pickedUpLayerType, pickedUpLayerTypeFactory.NONE)):
                 discard
             else:
@@ -181,4 +185,10 @@ method getCountedLayerInterfaceFactoryForSlot*(this: PickupBehavior, slotIndex: 
 
 method getCountedIndex*(this: PickupBehavior): int32 {.base, discardable.} =
         return this.countedIndex
+
+when defined(jStaticCheck):
+    proc jStaticCheckPickupBehavior() {.used.} =
+        discard PickupBehavior.getNullInstance()
+        discard PickupBehavior.NULL_PICKUP_BEHAVIOR
+
 

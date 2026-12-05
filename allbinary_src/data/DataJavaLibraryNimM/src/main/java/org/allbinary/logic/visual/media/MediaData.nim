@@ -1,96 +1,114 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.media
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MediaData* = ref object of JObject
+        name*: string
+        `type`*: string
+        extension*: string
+
+proc newMediaData*(a_Name: string): MediaData
+proc initMediaData*(this: MediaData, a_Name: string)
+method getName*(this: MediaData): string {.base, discardable.}
+method getType*(this: MediaData): string {.base, discardable.}
+method getExtension*(this: MediaData): string {.base, discardable.}
+method isConvertableTo*(this: MediaData, mediaData: MediaData): bool {.base, discardable.}
+method toString*(this: MediaData): string {.discardable.}
+proc get*(t: typedesc[MediaData], a_Name: string): MediaData {.discardable.}
+proc getDefault*(t: typedesc[MediaData]): MediaData {.discardable.}
+proc toHashMap*(t: typedesc[MediaData]): HashMap {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/visual/media/MediaTypeData as MediaTypeDataModule
+export MediaTypeDataModule
+import org/allbinary/logic/visual/media/MediaDataFactory as MediaDataFactoryModule
+export MediaDataFactoryModule
+
+var MediaData_hashMapValue: HashMap
+var MediaData_hashMapSet = false
+proc hashMap*(t: typedesc[MediaData]): HashMap =
+    if not MediaData_hashMapSet:
+        MediaData_hashMapSet = true
+        MediaData_hashMapValue = StdUtil.getInstance().createHashMap()
+    MediaData_hashMapValue
+proc `hashMap=`*(t: typedesc[MediaData], value: HashMap) =
+    MediaData_hashMapSet = true
+    MediaData_hashMapValue = value
 
 
-class MediaData:
-    hashMap: HashMap = None
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.type_: str = None
-        self.extension: str = None
+# Java field initializers run after the base initializer
+proc initFieldsMediaData(this: MediaData) =
     
-
-    def __init__(self, a_Name: str) -> None:
-        from org.allbinary.logic.visual.media.MediaTypeData import MediaTypeData
-        self._init_fields()
-        self.name = a_Name
-        self.extension = "." + self.name
-        self.type_ = MediaTypeData.getInstance().NOT_RESIZABLE_MEDIA
-        MediaData.hashMap.put(a_Name, self)
     
-
-    def getName(self) -> str:
-        return self.name
     
+    discard
 
-    def getType(self) -> str:
-        return self.type_
-    
+proc initMediaData*(this: MediaData, a_Name: string) =
+        this.initFieldsMediaData()
+        this.name = a_Name
+        this.extension = jstr(".") & jstr(this.name)
+        this.`type` = MediaTypeData.getInstance().NOT_RESIZABLE_MEDIA
+        MediaData.hashMap.put(a_Name, this)
 
-    def getExtension(self) -> str:
-        return self.extension
-    
+proc newMediaData*(a_Name: string): MediaData =
+    result = MediaData()
+    initMediaData(result, a_Name)
 
-    def isConvertableTo(self, mediaData: MediaData) -> bool:
-        from org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
-        from org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
-        if self == MediaDataFactory.getInstance().GIF and mediaData == MediaDataFactory.getInstance().JPG:
-            return True
-        return False
-    
+method getName*(this: MediaData): string {.base, discardable.} =
+        return this.name
 
-    def toString(self) -> str:
-        return self.getName()
+method getType*(this: MediaData): string {.base, discardable.} =
+        return this.`type`
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method getExtension*(this: MediaData): string {.base, discardable.} =
+        return this.extension
 
-    # throws Exception
-    @staticmethod
-    def get(a_Name: str) -> MediaData:
-        mediaData: MediaData = MediaData.hashMap.get(a_Name)
-        if mediaData is not None:
+method isConvertableTo*(this: MediaData, mediaData: MediaData): bool {.base, discardable.} =
+        if (jSame(this, MediaDataFactory.getInstance().GIF)) and (jSame(mediaData, MediaDataFactory.getInstance().JPG)):
+            return true
+        return false
+
+method toString*(this: MediaData): string {.discardable.} =
+        return this.getName()
+
+proc get*(t: typedesc[MediaData], a_Name: string): MediaData {.discardable.} =
+        var mediaData: MediaData = MediaData(JObject(MediaData.hashMap.get(a_Name)))
+        if (not jIsNil(mediaData)):
             return mediaData
         else:
-            raise Exception("No Such MediaData")
-    
+            raise newJException("Exception", "No Such MediaData")
 
-    @staticmethod
-    def getDefault() -> MediaData:
-        from org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
+proc getDefault*(t: typedesc[MediaData]): MediaData {.discardable.} =
         return MediaDataFactory.getInstance().JPG
-    
 
-    @staticmethod
-    def toHashMap() -> HashMap:
-        from java.util.HashMap import HashMap
+proc toHashMap*(t: typedesc[MediaData]): HashMap {.discardable.} =
         return MediaData.hashMap
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckMediaData() {.used.} =
+        discard MediaData.get(default(string))
+        discard MediaData.getDefault()
+        discard MediaData.toHashMap()
+        discard MediaData.hashMap
 
-def _MediaData_hashMap() -> object:
-    from java.util.HashMap import HashMap
-    from org.allbinary.logic.StdUtil import StdUtil
-    return StdUtil.getInstance().createHashMap()
-
-lazy_static(MediaData, "hashMap", _MediaData_hashMap)
 

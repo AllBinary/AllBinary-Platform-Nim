@@ -56,3 +56,9 @@ proc newSensorActionFactory*(): SensorActionFactory =
     result = SensorActionFactory()
     initSensorActionFactory(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckSensorActionFactory() {.used.} =
+        discard SensorActionFactory.getInstance()
+        discard SensorActionFactory.instance
+
+

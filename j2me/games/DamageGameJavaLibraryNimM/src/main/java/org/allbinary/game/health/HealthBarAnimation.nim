@@ -36,6 +36,7 @@ proc newHealthBarAnimation*(layerInterface: AllBinaryLayer, location: int32): He
 proc initHealthBarAnimation*(this: HealthBarAnimation, layerInterface: AllBinaryLayer, location: int32)
 method onHealthChange*(this: HealthBarAnimation, newX2: int32) {.base.}
 method getY*(this: HealthBarAnimation): int32 {.base, discardable.}
+
 import org/allbinary/game/graphics/hud/BasicHudFactory as BasicHudFactoryModule
 export BasicHudFactoryModule
 
@@ -59,8 +60,10 @@ proc initHealthBarAnimation*(this: HealthBarAnimation, layerInterface: AllBinary
             raise newJException("Exception", "Location Not Valid")
         if layerInterface.getWidth() > 40:
             this.thickness = 3
+            discard
         elif layerInterface.getWidth() > 20:
             this.thickness = 2
+            discard
         else:
             this.thickness = 1
 
@@ -74,12 +77,15 @@ method onHealthChange*(this: HealthBarAnimation, newX2: int32) {.base.} =
         if this.x2 > quarter *% 3:
             this.basicColor = this.basicColorFactory.GREEN
             this.colorP = this.basicColor.intValue()
+            discard
         elif this.x2 > quarter *% 2:
             this.basicColor = this.basicColorFactory.YELLOW
             this.colorP = this.basicColor.intValue()
+            discard
         elif this.x2 > quarter:
             this.basicColor = this.basicColorFactory.ORANGE
             this.colorP = this.basicColor.intValue()
+            discard
         else:
             this.basicColor = this.basicColorFactory.RED
             this.colorP = this.basicColor.intValue()

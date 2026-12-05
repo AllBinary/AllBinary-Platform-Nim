@@ -1,38 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/dhtml/html/input/HtmlValueInput as HtmlValueInputModule
+export HtmlValueInputModule
 
-from org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput import HtmlValueInput
+type
+    HtmlRadioInput* = ref object of HtmlValueInput
+        CHECKED*: string
+
+proc newHtmlRadioInput*(before: string, name: string, value: string, after: string): HtmlRadioInput
+proc initHtmlRadioInput*(this: HtmlRadioInput, before: string, name: string, value: string, after: string)
+method setSelected*(this: HtmlRadioInput) {.base.}
+
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/logic/visual/dhtml/html/input/HtmlInputData as HtmlInputDataModule
+export HtmlInputDataModule
 
 
-class HtmlRadioInput(HtmlValueInput):
+# Java field initializers run after the base initializer
+proc initFieldsHtmlRadioInput(this: HtmlRadioInput) =
+    this.CHECKED = "checked"
+    discard
 
-    def _init_fields(self) -> None:
-        self.CHECKED: str = "checked"
-    
+proc initHtmlRadioInput*(this: HtmlRadioInput, before: string, name: string, value: string, after: string) =
+        initHtmlValueInput(this, before, HtmlInputData.getInstance().RADIO, name, value, after)
+        this.initFieldsHtmlRadioInput()
 
-    def __init__(self, before: str, name: str, value: str, after: str) -> None:
-        from org.allbinary.logic.visual.dhtml.html.input.HtmlInputData import HtmlInputData
-        super().__init__(before, HtmlInputData.getInstance().RADIO, name, value, after)
-        self._init_fields()
-    
+proc newHtmlRadioInput*(before: string, name: string, value: string, after: string): HtmlRadioInput =
+    result = HtmlRadioInput()
+    initHtmlRadioInput(result, before, name, value, after)
 
-    def setSelected(self) -> None:
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        super().addAttribute(self.CHECKED, BooleanFactory.getInstance().TRUE_STRING)
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
+method setSelected*(this: HtmlRadioInput) {.base.} =
+        jSuperStatement(procCall HtmlValueInput(this).addAttribute(this.CHECKED, BooleanFactory.getInstance().TRUE_STRING))
 
+when declared(newHtmlRadioInputHook4):
+    newHtmlRadioInputHook4 = proc (before: string, name: string, value: string, after: string): HtmlValueInput = newHtmlRadioInput(before, name, value, after)
 

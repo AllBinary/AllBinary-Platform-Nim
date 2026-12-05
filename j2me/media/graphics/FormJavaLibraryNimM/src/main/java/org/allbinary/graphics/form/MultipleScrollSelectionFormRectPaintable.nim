@@ -33,6 +33,7 @@ proc initMultipleScrollSelectionFormRectPaintable*(this: MultipleScrollSelection
 method paint*(this: MultipleScrollSelectionFormRectPaintable, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsMultipleScrollSelectionFormRectPaintable(this: MultipleScrollSelectionFormRectPaintable) =
     

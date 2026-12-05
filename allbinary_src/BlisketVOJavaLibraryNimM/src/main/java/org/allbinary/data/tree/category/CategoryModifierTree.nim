@@ -1,98 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/CategoryFactoryInterface as CategoryFactoryInterfaceModule
+export CategoryFactoryInterfaceModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/data/tree/category/CategoryPrivateTree as CategoryPrivateTreeModule
+export CategoryPrivateTreeModule
+import org/allbinary/data/tree/category/CategoryModifierTreeInterface as CategoryModifierTreeInterfaceModule
+export CategoryModifierTreeInterfaceModule
 
-import threading
-from org.allbinary.data.tree.category.CategoryPrivateTree import CategoryPrivateTree
-from org.allbinary.data.tree.category.CategoryModifierTreeInterface import CategoryModifierTreeInterface
+type
+    CategoryModifierTree* = ref object of CategoryPrivateTree
+        logUtilOfCategoryModifierTree*: LogUtil
+        commonStrings*: CommonStrings
+        directory*: Directory
+
+converter jAsCategoryModifierTreeInterface*(value: CategoryModifierTree): CategoryModifierTreeInterface = cast[CategoryModifierTreeInterface](value)
+proc newCategoryModifierTree*(categoryFactoryInterface: CategoryFactoryInterface): CategoryModifierTree
+proc initCategoryModifierTree*(this: CategoryModifierTree, categoryFactoryInterface: CategoryFactoryInterface)
+method insert*(this: CategoryModifierTree, parentCategoryInterface: CategoryInterface, newChildCategoryInterface: CategoryInterface) {.base.}
+method delete*(this: CategoryModifierTree, parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface) {.base.}
+
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CategoryModifierTree(CategoryPrivateTree, CategoryModifierTreeInterface):
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsCategoryModifierTree(this: CategoryModifierTree) =
+    this.logUtilOfCategoryModifierTree = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.directory = Directory.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.directory: Directory = Directory.getInstance()
-    
+proc initCategoryModifierTree*(this: CategoryModifierTree, categoryFactoryInterface: CategoryFactoryInterface) =
+        initCategoryPrivateTree(this, categoryFactoryInterface)
+        this.initFieldsCategoryModifierTree()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtilOfCategoryModifierTree.putF(this.commonStrings.START, this, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)")
 
-    def __init__(self, categoryFactoryInterface: CategoryFactoryInterface) -> None:
-        from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-        super().__init__(categoryFactoryInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF(self.commonStrings.START, self, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)")
-    
+proc newCategoryModifierTree*(categoryFactoryInterface: CategoryFactoryInterface): CategoryModifierTree =
+    result = CategoryModifierTree()
+    initCategoryModifierTree(result, categoryFactoryInterface)
 
-    def insert(self, parentCategoryInterface: CategoryInterface, newChildCategoryInterface: CategoryInterface) -> None:
-        with self._lock:
-            return self._insert_unlocked(parentCategoryInterface, newChildCategoryInterface)
-
-    def _insert_unlocked(self, parentCategoryInterface: CategoryInterface, newChildCategoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method insert*(this: CategoryModifierTree, parentCategoryInterface: CategoryInterface, newChildCategoryInterface: CategoryInterface) {.base.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-                self.logUtil.putF("Inserting", self, "insert()")
-            if parentCategoryInterface.isValid():
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+                this.logUtilOfCategoryModifierTree.putF("Inserting", this, "insert()")
+            if parentCategoryInterface.isValid().booleanValue():
                 parentCategoryInterface.addChild(newChildCategoryInterface)
-                directoryToBeCreatedAbPath: AbPath = AbPath(str(newChildCategoryInterface.getRootFilePath()) + str(newChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
-                self.directory.create(directoryToBeCreatedAbPath)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-                    self.logUtil.putF("Saving", self, "insert()")
-                self.save(parentCategoryInterface)
-                self.save(newChildCategoryInterface)
+                var directoryToBeCreatedAbPath: AbPath = newAbPath(jstr(newChildCategoryInterface.getRootFilePath().toString()) & jstr(newChildCategoryInterface.getPath().toString()), StringUtil.getInstance().EMPTY_STRING)
+                this.directory.create(directoryToBeCreatedAbPath)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+                    this.logUtilOfCategoryModifierTree.putF("Saving", this, "insert()")
+                this.save(parentCategoryInterface)
+                this.save(newChildCategoryInterface)
+                discard
             else:
-                raise Exception("Will Not Add Null Category")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "insert", e)
-    
+                raise newJException("Exception", "Will Not Add Null Category")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryModifierTree.put(this.commonStrings.FAILURE, this, "insert", e)
 
-    def delete(self, parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface) -> None:
-        with self._lock:
-            return self._delete_unlocked(parentCategoryInterface, existingChildCategoryInterface)
-
-    def _delete_unlocked(self, parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method delete*(this: CategoryModifierTree, parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface) {.base.} =
         try:
-            if parentCategoryInterface.isValid():
+            if parentCategoryInterface.isValid().booleanValue():
                 parentCategoryInterface.addChild(existingChildCategoryInterface)
-                directoryToBeDeletedAbPath: AbPath = AbPath(str(existingChildCategoryInterface.getRootFilePath()) + str(existingChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
-                self.delete(existingChildCategoryInterface)
+                var directoryToBeDeletedAbPath: AbPath = newAbPath(jstr(existingChildCategoryInterface.getRootFilePath().toString()) & jstr(existingChildCategoryInterface.getPath().toString()), StringUtil.getInstance().EMPTY_STRING)
+                this.delete(existingChildCategoryInterface)
                 parentCategoryInterface.removeChild(existingChildCategoryInterface)
-                self.save(parentCategoryInterface)
-                self.directory.remove(directoryToBeDeletedAbPath)
+                this.save(parentCategoryInterface)
+                this.directory.remove(directoryToBeDeletedAbPath)
+                discard
             else:
-                raise Exception("Will Not Add Null Category")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-# from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+                raise newJException("Exception", "Will Not Add Null Category")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfCategoryModifierTree.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
+when declared(newCategoryModifierTreeHook1):
+    newCategoryModifierTreeHook1 = proc (categoryFactoryInterface: CategoryFactoryInterface): CategoryPrivateTree = newCategoryModifierTree(categoryFactoryInterface)
 

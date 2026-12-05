@@ -18,6 +18,7 @@ method notifyObject*(this: ThreadObjectUtil, anyType: JObject) {.base.}
 method waitObject*(this: ThreadObjectUtil, anyType: JObject) {.base.}
 method waitObjectFor*(this: ThreadObjectUtil, anyType: JObject, delay: int64) {.base.}
 method processThread*(this: ThreadObjectUtil, runnable: Runnable) {.base.}
+
 import org/allbinary/thread/NullPriorityRunnable as NullPriorityRunnableModule
 export NullPriorityRunnableModule
 
@@ -28,6 +29,7 @@ proc instance*(t: typedesc[ThreadObjectUtil]): ThreadObjectUtil =
         ThreadObjectUtil_instanceSet = true
         ThreadObjectUtil_instanceValue = newThreadObjectUtil()
     ThreadObjectUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsThreadObjectUtil(this: ThreadObjectUtil) =
@@ -55,4 +57,10 @@ method waitObjectFor*(this: ThreadObjectUtil, anyType: JObject, delay: int64) {.
 
 method processThread*(this: ThreadObjectUtil, runnable: Runnable) {.base.} =
         runnable.run()
+
+when defined(jStaticCheck):
+    proc jStaticCheckThreadObjectUtil() {.used.} =
+        discard ThreadObjectUtil.getInstance()
+        discard ThreadObjectUtil.instance
+
 

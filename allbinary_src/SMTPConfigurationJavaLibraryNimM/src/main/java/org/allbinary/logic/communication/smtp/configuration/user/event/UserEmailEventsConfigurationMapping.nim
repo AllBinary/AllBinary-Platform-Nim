@@ -1,56 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationInterface as UserEmailEventsConfigurationInterfaceModule
+export UserEmailEventsConfigurationInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    UserEmailEventsConfigurationMapping* = ref object of TableMappingInterface
+        userEmailEventsConfigurationInterface*: UserEmailEventsConfigurationInterface
+
+proc newUserEmailEventsConfigurationMapping*(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): UserEmailEventsConfigurationMapping
+proc initUserEmailEventsConfigurationMapping*(this: UserEmailEventsConfigurationMapping, userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface)
+method toHashMap*(this: UserEmailEventsConfigurationMapping): HashMap {.discardable.}
+method getKey*(this: UserEmailEventsConfigurationMapping): JObject {.discardable.}
+method toVector*(this: UserEmailEventsConfigurationMapping): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationData as UserEmailEventsConfigurationDataModule
+export UserEmailEventsConfigurationDataModule
 
 
-class UserEmailEventsConfigurationMapping(TableMappingInterface):
-
-    def _init_fields(self) -> None:
-        self.userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailEventsConfigurationMapping(this: UserEmailEventsConfigurationMapping) =
     
+    discard
 
-    def __init__(self, userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface) -> None:
-        self._init_fields()
-        self.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
-    
+proc initUserEmailEventsConfigurationMapping*(this: UserEmailEventsConfigurationMapping, userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface) =
+        this.initFieldsUserEmailEventsConfigurationMapping()
+        this.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
+proc newUserEmailEventsConfigurationMapping*(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): UserEmailEventsConfigurationMapping =
+    result = UserEmailEventsConfigurationMapping()
+    initUserEmailEventsConfigurationMapping(result, userEmailEventsConfigurationInterface)
+
+method toHashMap*(this: UserEmailEventsConfigurationMapping): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
         return hashMap
-    
 
-    # throws Exception
-    def getKey(self) -> object:
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationData import UserEmailEventsConfigurationData
+method getKey*(this: UserEmailEventsConfigurationMapping): JObject {.discardable.} =
         return UserEmailEventsConfigurationData.NAME
-    
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        vector: BasicArrayList = BasicArrayListD()
+method toVector*(this: UserEmailEventsConfigurationMapping): BasicArrayList {.discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
         return vector
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-
 

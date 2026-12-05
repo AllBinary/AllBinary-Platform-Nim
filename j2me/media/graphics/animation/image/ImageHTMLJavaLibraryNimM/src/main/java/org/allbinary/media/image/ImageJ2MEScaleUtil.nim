@@ -1,55 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2023 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2023 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageJ2MEScaleUtil* = ref object of JObject
+
+proc newImageJ2MEScaleUtil*(): ImageJ2MEScaleUtil
+proc initImageJ2MEScaleUtil*(this: ImageJ2MEScaleUtil)
+proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discardable.}
+method scaleArray*(this: ImageJ2MEScaleUtil, images: JArray[Image], width: int32, height: int32): JArray[Image] {.base, discardable.}
+method scale*(this: ImageJ2MEScaleUtil, image: Image, width: int32, height: int32): Image {.base, discardable.}
 
 
-class ImageJ2MEScaleUtil:
-    instance: ImageJ2MEScaleUtil = None
-    
+var ImageJ2MEScaleUtil_instanceValue: ImageJ2MEScaleUtil
+var ImageJ2MEScaleUtil_instanceSet = false
+proc instance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil =
+    if not ImageJ2MEScaleUtil_instanceSet:
+        ImageJ2MEScaleUtil_instanceSet = true
+        ImageJ2MEScaleUtil_instanceValue = newImageJ2MEScaleUtil()
+    ImageJ2MEScaleUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> ImageJ2MEScaleUtil:
+
+proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discardable.} =
         return ImageJ2MEScaleUtil.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initImageJ2MEScaleUtil*(this: ImageJ2MEScaleUtil) =
+        discard
+        discard
 
-    # throws Exception
-    def scaleArray(self, images: list[Image], width: int, height: int) -> list[Image]:
-        from javax.microedition.lcdui.Image import Image
-        scaledImages: list[Image] = [None] * (len(images))
-        index = len(images)
-        while (index := index - 1) >= 0:
-            scaledImages[index] = self.scale(images[index], width, height)
+proc newImageJ2MEScaleUtil*(): ImageJ2MEScaleUtil =
+    result = ImageJ2MEScaleUtil()
+    initImageJ2MEScaleUtil(result)
+
+method scaleArray*(this: ImageJ2MEScaleUtil, images: JArray[Image], width: int32, height: int32): JArray[Image] {.base, discardable.} =
+        var scaledImages: JArray[Image] = newJArray[Image](images.length, default(Image))
+        block:
+            var index: int32 = images.length
+            while jPreDecrement(index) >= 0:
+                scaledImages[index] = this.scale(images[index], width, height)
         return scaledImages
-    
 
-    # throws Exception
-    def scale(self, image: Image, width: int, height: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
+method scale*(this: ImageJ2MEScaleUtil, image: Image, width: int32, height: int32): Image {.base, discardable.} =
         return image
-# from javax.microedition.lcdui.Image import Image
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageJ2MEScaleUtil() {.used.} =
+        discard ImageJ2MEScaleUtil.getInstance()
+        discard ImageJ2MEScaleUtil.instance
 
-def _ImageJ2MEScaleUtil_instance() -> object:
-    return ImageJ2MEScaleUtil()
-
-lazy_static(ImageJ2MEScaleUtil, "instance", _ImageJ2MEScaleUtil_instance)
 

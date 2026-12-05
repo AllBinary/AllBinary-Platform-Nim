@@ -41,12 +41,6 @@ method clone*(this: BasicArrayList): JObject {.base, discardable.}
 method toString*(this: BasicArrayList): string {.discardable.}
 
 var newBasicArrayListSHook1*: proc (a0: int32): BasicArrayList
-import org/allbinary/logic/string/StringMaker as StringMakerModule
-export StringMakerModule
-import org/allbinary/string/CommonLabels as CommonLabelsModule
-export CommonLabelsModule
-import org/allbinary/string/CommonSeps as CommonSepsModule
-export CommonSepsModule
 
 var BasicArrayList_SIZEValue: string
 var BasicArrayList_SIZESet = false
@@ -55,6 +49,14 @@ proc SIZE*(t: typedesc[BasicArrayList]): string =
         BasicArrayList_SIZESet = true
         BasicArrayList_SIZEValue = ", Size: "
     BasicArrayList_SIZEValue
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicArrayList(this: BasicArrayList) =
@@ -130,7 +132,7 @@ method remove*(this: BasicArrayList, anyType: JObject): bool {.base, discardable
         return false
 
 method removeAll2*(this: BasicArrayList, list: BasicArrayList): bool {.base, discardable.} =
-        var `result`: bool = true
+        var jresult: bool = true
         let size: int32 = list.size()
         block:
             var index: int32 = 0
@@ -139,8 +141,8 @@ method removeAll2*(this: BasicArrayList, list: BasicArrayList): bool {.base, dis
                 if this.remove(list.get(index)):
                     discard
                 else:
-                    `result` = false
-        return `result`
+                    jresult = false
+        return jresult
 
 method addAll2*(this: BasicArrayList, list: BasicArrayList): bool {.base, discardable.} =
         this.ensureCapacity(this.currentIndex +% list.currentIndex)

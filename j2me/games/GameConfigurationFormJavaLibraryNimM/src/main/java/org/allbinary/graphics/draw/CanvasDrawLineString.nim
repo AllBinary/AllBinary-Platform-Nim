@@ -38,6 +38,7 @@ proc newCanvasDrawLineString*(x: int32, y: int32): CanvasDrawLineString
 proc initCanvasDrawLineString*(this: CanvasDrawLineString, x: int32, y: int32)
 method updateMeasurement*(this: CanvasDrawLineString, graphics: Graphics)
 method paint*(this: CanvasDrawLineString, graphics: Graphics, string: string, line: int32) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
@@ -50,6 +51,7 @@ proc NULL_CANVAS_DRAW_LINE_STRING*(t: typedesc[CanvasDrawLineString]): CanvasDra
         CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGSet = true
         CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGValue = newCanvasDrawLineString(0, 0)
     CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCanvasDrawLineString(this: CanvasDrawLineString) =
@@ -77,4 +79,9 @@ method updateMeasurement*(this: CanvasDrawLineString, graphics: Graphics) =
 method paint*(this: CanvasDrawLineString, graphics: Graphics, string: string, line: int32) {.base.} =
         this.myFontProcessor.process(graphics)
         this.drawStringUtil.drawCenterString(graphics, string, 0, jLength(string), this.x, this.y +% (line *% this.fontHeight))
+
+when defined(jStaticCheck):
+    proc jStaticCheckCanvasDrawLineString() {.used.} =
+        discard CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING
+
 

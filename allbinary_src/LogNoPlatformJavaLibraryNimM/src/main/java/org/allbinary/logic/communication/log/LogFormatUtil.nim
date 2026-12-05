@@ -29,6 +29,7 @@ method get*(this: LogFormatUtil, className: string, functionName: string, specia
 method getS*(this: LogFormatUtil, className: string, functionName: string, specialMessage: string): string {.base, discardable.}
 method getO*(this: LogFormatUtil, exception: JObject): string {.base, discardable.}
 
+
 var LogFormatUtil_instanceValue: LogFormatUtil
 var LogFormatUtil_instanceSet = false
 proc instance*(t: typedesc[LogFormatUtil]): LogFormatUtil =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[LogFormatUtil]): LogFormatUtil =
         LogFormatUtil_instanceSet = true
         LogFormatUtil_instanceValue = newLogFormatUtil()
     LogFormatUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[LogFormatUtil]): LogFormatUtil {.discardable.} =
         return LogFormatUtil.instance
@@ -56,4 +58,10 @@ method getS*(this: LogFormatUtil, className: string, functionName: string, speci
 
 method getO*(this: LogFormatUtil, exception: JObject): string {.base, discardable.} =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogFormatUtil() {.used.} =
+        discard LogFormatUtil.getInstance()
+        discard LogFormatUtil.instance
+
 

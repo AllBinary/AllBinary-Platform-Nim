@@ -1,110 +1,134 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    OrderHistoryRequestHelper* = ref object of TagHelper
+        logUtil*: LogUtil
+        abeClientInformation*: AbeClientInformationInterface
+        request*: HttpServletRequest
+        id*: string
+        groupId*: string
+        status*: string
+
+proc newOrderHistoryRequestHelper*(hashMap: HashMap, pageContext: PageContext): OrderHistoryRequestHelper
+proc initOrderHistoryRequestHelper*(this: OrderHistoryRequestHelper, hashMap: HashMap, pageContext: PageContext)
+method getFormData*(this: OrderHistoryRequestHelper) {.base.}
+method setOrderStatus*(this: OrderHistoryRequestHelper): string {.base, discardable.}
+method setOrderStatus*(this: OrderHistoryRequestHelper, newStatus: string): string {.base, discardable.}
+
+import org/allbinary/business/user/commerce/inventory/order/OrderData as OrderDataModule
+export OrderDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistory as OrderHistoryModule
+export OrderHistoryModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
+import org/allbinary/business/user/commerce/inventory/order/status/OrderStatusEmail as OrderStatusEmailModule
+export OrderStatusEmailModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodData as ShippingMethodDataModule
+export ShippingMethodDataModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory as OrderHistoryEntityFactoryModule
+export OrderHistoryEntityFactoryModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderItemsEntityFactory as OrderItemsEntityFactoryModule
+export OrderItemsEntityFactoryModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class OrderHistoryRequestHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.request: HttpServletRequest = None
-        self.id: str = None
-        self.groupId: str = None
-        self.status: str = None
+# Java field initializers run after the base initializer
+proc initFieldsOrderHistoryRequestHelper(this: OrderHistoryRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
+    this.id = ""
+    this.groupId = ""
+    this.status = ""
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        self.request = pageContext.getRequest()
-        self.getFormData()
-    
+proc initOrderHistoryRequestHelper*(this: OrderHistoryRequestHelper, hashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsOrderHistoryRequestHelper()
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.getFormData()
 
-    def getFormData(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        self.id = self.request.getParameter(OrderData.ID)
-        self.groupId = self.request.getParameter(ShippingMethodData.GROUP)
-        self.status = self.request.getParameter(OrderHistoryData.STATUS)
-    
+proc newOrderHistoryRequestHelper*(hashMap: HashMap, pageContext: PageContext): OrderHistoryRequestHelper =
+    result = OrderHistoryRequestHelper()
+    initOrderHistoryRequestHelper(result, hashMap, pageContext)
 
-    def setOrderStatus(self) -> str:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory import OrderItemsEntityFactory
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
+method getFormData*(this: OrderHistoryRequestHelper) {.base.} =
+        this.id = this.request.getParameter(OrderData.ID)
+        this.groupId = this.request.getParameter(ShippingMethodData.GROUP)
+        this.status = this.request.getParameter(OrderHistoryData.STATUS)
+
+method setOrderStatus*(this: OrderHistoryRequestHelper): string {.base, discardable.} =
         try:
-            if ((self.groupId > CommonPhoneStrings.getInstance().ZERO) - (self.groupId < CommonPhoneStrings.getInstance().ZERO)) != 0:
-                if OrderItemsEntityFactory.getInstance().isEverythingShipped(self.id):
-                    self.status = OrderHistoryData.SHIPPED
+            if jCompareTo(this.groupId, CommonPhoneStrings.getInstance().ZERO) != 0:
+                if OrderItemsEntityFactory.getInstance().isEverythingShipped(this.id):
+                    this.status = OrderHistoryData.SHIPPED
+                    discard
                 else:
-                    self.status = OrderHistoryData.PARTIALLYSHIPPED
-            success: str = "Status successfully set to: " + self.status
-            OrderHistoryEntityFactory.getInstance().setStatus(self.id, self.status)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF("Success", self, "setOrderStatus()")
+                    this.status = OrderHistoryData.PARTIALLYSHIPPED
+            var success: string = jstr("Status successfully set to: ") & jstr(this.status)
+            OrderHistoryEntityFactory.getInstance().setStatus(this.id, this.status)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF("Success", this, "setOrderStatus()")
             return success
-        except Exception as e:
-            error: str = "Failed to set order status"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setOrderStatus()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to set order status"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus()", e)
             return error
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def setOrderStatus(self, newStatus: str) -> str:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-        from org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail import OrderStatusEmail
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
+method setOrderStatus*(this: OrderHistoryRequestHelper, newStatus: string): string {.base, discardable.} =
+        var newStatus = newStatus
         try:
-            if newStatus is None:
-                newStatus = self.status
-            success: str = "Status successfully set to: " + newStatus
-            OrderHistoryEntityFactory.getInstance().setStatus(self.id, newStatus)
-            orderHistory: OrderHistory = OrderHistoryEntityFactory.getInstance().getOrder(self.id)
-            OrderStatusEmail(self.abeClientInformation, orderHistory).process()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF("Success", self, "setOrderStatus()")
+            if (jIsNil(newStatus)):
+                newStatus = this.status
+            var success: string = jstr("Status successfully set to: ") & jstr(newStatus)
+            OrderHistoryEntityFactory.getInstance().setStatus(this.id, newStatus)
+            let orderHistory: OrderHistory = OrderHistoryEntityFactory.getInstance().getOrder(this.id)
+            newOrderStatusEmail(this.abeClientInformation, orderHistory).process()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF("Success", this, "setOrderStatus()")
             return success
-        except Exception as e:
-            error: str = "Failed to view order table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setOrderStatus(newStatus)", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to view order table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus(newStatus)", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-# from org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail import OrderStatusEmail
-# from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory import OrderItemsEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
 
+when declared(newOrderHistoryRequestHelperHook2):
+    newOrderHistoryRequestHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): TagHelper = newOrderHistoryRequestHelper(hashMap, pageContext)
 

@@ -40,6 +40,7 @@ method getInstance*(this: VectorRotationAnimationInterfaceFactory, instanceId: i
 method setBasicColorP*(this: VectorRotationAnimationInterfaceFactory, basicColor: BasicColor) {.base.}
 method getBasicColorP*(this: VectorRotationAnimationInterfaceFactory): BasicColor {.base, discardable.}
 method setInitialScale*(this: VectorRotationAnimationInterfaceFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule

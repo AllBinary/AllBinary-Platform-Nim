@@ -1,86 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+
+type
+    TransformInfoPropertiesDocument* = ref object of JObject
+        logUtil*: LogUtil
+        document*: Document
+
+proc newTransformInfoPropertiesDocument*(filePath: string): TransformInfoPropertiesDocument
+proc initTransformInfoPropertiesDocument*(this: TransformInfoPropertiesDocument, filePath: string)
+method toTransformInfoPropertiesHashMap*(this: TransformInfoPropertiesDocument): HashMap {.base, discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/document/DomDocumentFileHelper as DomDocumentFileHelperModule
+export DomDocumentFileHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfoProperties as TransformInfoPropertiesModule
+export TransformInfoPropertiesModule
+import org/allbinary/logic/visual/transform/info/TransformInfoPropertiesFactory as TransformInfoPropertiesFactoryModule
+export TransformInfoPropertiesFactoryModule
+import org/allbinary/logic/visual/transform/info/TransformInfosData as TransformInfosDataModule
+export TransformInfosDataModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class TransformInfoPropertiesDocument:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.w3c.dom.Document import Document
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.document: Document = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoPropertiesDocument(this: TransformInfoPropertiesDocument) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, filePath: str) -> None:
-        from org.allbinary.data.tree.dom.document.DomDocumentFileHelper import DomDocumentFileHelper
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        self._init_fields()
-        xmlFile: AbFile = AbFile.createAbFile(filePath)
-        self.document = DomDocumentFileHelper.createDocument(xmlFile)
-    
+proc initTransformInfoPropertiesDocument*(this: TransformInfoPropertiesDocument, filePath: string) =
+        this.initFieldsTransformInfoPropertiesDocument()
+        let xmlFile: AbFile = AbFile.createAbFile(filePath)
+        this.document = DomDocumentFileHelper.createDocument(xmlFile)
 
-    def toTransformInfoPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoProperties import TransformInfoProperties
-        from org.allbinary.logic.visual.transform.info.TransformInfoPropertiesFactory import TransformInfoPropertiesFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
+proc newTransformInfoPropertiesDocument*(filePath: string): TransformInfoPropertiesDocument =
+    result = TransformInfoPropertiesDocument()
+    initTransformInfoPropertiesDocument(result, filePath)
+
+method toTransformInfoPropertiesHashMap*(this: TransformInfoPropertiesDocument): HashMap {.base, discardable.} =
         try:
-            transformInfoPropertiesHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            transformInfosNode: Node = self.document.getElementsByTagName(TransformInfosData.getInstance().NAME).item(0)
-            transformInfosChildNodeList: NodeList = transformInfosNode.getChildNodes()
-            transformInfoNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, transformInfosChildNodeList)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Size: " + str(transformInfoNodeVector.size()), self, "toTransformInfoPropertiesHashMap()")
-            size: int = transformInfoNodeVector.size()
-            node: Node = None
-            transformInfoProperties: TransformInfoProperties = None
-            for index in range(0, size):
-                node = transformInfoNodeVector.get(index)
-                transformInfoProperties = TransformInfoPropertiesFactory.getInstance().getInstance(node)
-                transformInfoPropertiesHashMap.put(transformInfoProperties.getName(), transformInfoProperties)
+            let transformInfoPropertiesHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            let transformInfosNode: Node = this.document.getElementsByTagName(TransformInfosData.getInstance().NAME).item(0)
+            let transformInfosChildNodeList: NodeList = transformInfosNode.getChildNodes()
+            let transformInfoNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, transformInfosChildNodeList)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("Size: ") & jstr(transformInfoNodeVector.size()), this, "toTransformInfoPropertiesHashMap()")
+            let size: int32 = transformInfoNodeVector.size()
+            var node: Node = nil
+            var transformInfoProperties: TransformInfoProperties = nil
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    node = Node(JObject(transformInfoNodeVector.get(index)))
+                    transformInfoProperties = TransformInfoPropertiesFactory.getInstance().getInstance(node)
+                    transformInfoPropertiesHashMap.put(transformInfoProperties.getName(), transformInfoProperties)
             return transformInfoPropertiesHashMap
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(commonStrings.EXCEPTION, self, "toTransformInfoPropertiesHashMap()", e)
-            return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.document.DomDocumentFileHelper import DomDocumentFileHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoProperties import TransformInfoProperties
-# from org.allbinary.logic.visual.transform.info.TransformInfoPropertiesFactory import TransformInfoPropertiesFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put(commonStrings.EXCEPTION, this, "toTransformInfoPropertiesHashMap()", e)
+            return nil
 

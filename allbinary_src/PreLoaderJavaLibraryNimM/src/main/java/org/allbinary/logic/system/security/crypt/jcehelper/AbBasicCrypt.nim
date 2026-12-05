@@ -1,104 +1,139 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/security/Provider as ProviderModule
+export ProviderModule
+import java/security/Security as SecurityModule
+export SecurityModule
+import java/security/spec/KeySpec as KeySpecModule
+export KeySpecModule
+import javax/crypto/Cipher as CipherModule
+export CipherModule
+import javax/crypto/SecretKey as SecretKeyModule
+export SecretKeyModule
+import javax/crypto/SecretKeyFactory as SecretKeyFactoryModule
+export SecretKeyFactoryModule
+import org/allbinary/init/crypt/jcehelper/CryptInterface as CryptInterfaceModule
+export CryptInterfaceModule
 
-from org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
+type
+    AbBasicCrypt* = ref object of CryptInterface
+        cipher*: Cipher
+        secretKey*: SecretKey
+        algorithm*: string
+        key*: JArray[int8]
+
+proc newAbBasicCrypt*(algorithm: string, key: string): AbBasicCrypt
+proc initAbBasicCrypt*(this: AbBasicCrypt, algorithm: string, key: string)
+method init*(this: AbBasicCrypt) {.base.}
+method encrypt*(this: AbBasicCrypt, array: JArray[int8]): JArray[int8] {.discardable.}
+method decrypt*(this: AbBasicCrypt, array: JArray[int8]): JArray[int8] {.discardable.}
+
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import com/sun/crypto/provider/SunJCE as SunJCEModule
+export SunJCEModule
+import org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory as KeySpecFactoryModule
+export KeySpecFactoryModule
 
 
-class AbBasicCrypt(CryptInterface):
-
-    def _init_fields(self) -> None:
-        self.cipher: Cipher = None
-        self.secretKey: SecretKey = None
-        self.algorithm: str = None
-        self.key: list[int] = None
+# Java field initializers run after the base initializer
+proc initFieldsAbBasicCrypt(this: AbBasicCrypt) =
     
-
-    def __init__(self, algorithm: str, key: str) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        try:
-            self.algorithm = algorithm
-            self.key = key.getBytes()
-            self.init()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.EXCEPTION, self, "AbCrypt(alg,key)", e)
     
+    this.algorithm = ""
+    
+    discard
 
-    def init(self) -> None:
-        from org.allbinary.logic.system.security.crypt.jcehelper.SunJCE import SunJCE
-        from org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory import KeySpecFactory
-        from java.security.Provider import Provider
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc initAbBasicCrypt*(this: AbBasicCrypt, algorithm: string, key: string) =
+        this.initFieldsAbBasicCrypt()
         try:
-            sunJce: Provider = SunJCE()
+            this.algorithm = algorithm
+            this.key = jGetBytes(key)
+            this.init()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings.EXCEPTION, this, "AbCrypt(alg,key)", e)
+
+proc newAbBasicCrypt*(algorithm: string, key: string): AbBasicCrypt =
+    result = AbBasicCrypt()
+    initAbBasicCrypt(result, algorithm, key)
+
+method init*(this: AbBasicCrypt) {.base.} =
+        try:
+            var sunJce: Provider = newSunJCE()
             Security.addProvider(sunJce)
-            keySpec: KeySpec = KeySpecFactory.getInstance().getInstance(self.algorithm, self.key)
-            keyFactory: SecretKeyFactory = SecretKeyFactory.getInstance(self.algorithm)
-            self.secretKey = keyFactory.generateSecret(keySpec)
-            self.cipher = Cipher.getInstance(self.algorithm)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE("init Failed", self, commonStrings.INIT, e)
-    
+            var keySpec: KeySpec = KeySpecFactory.getInstance().getInstance(this.algorithm, this.key)
+            var keyFactory: SecretKeyFactory = SecretKeyFactory.getInstance(this.algorithm)
+            this.secretKey = keyFactory.generateSecret(keySpec)
+            this.cipher = Cipher.getInstance(this.algorithm)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE("init Failed", this, commonStrings.INIT, e)
 
-    def encrypt(self, array: list[int]) -> list[int]:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+method encrypt*(this: AbBasicCrypt, array: JArray[int8]): JArray[int8] {.discardable.} =
         try:
-            self.cipher.init(Cipher.ENCRYPT_MODE, self.secretKey)
-            ivArray: list[int] = self.secretKey.getEncoded()
-            encrypted: list[int] = self.cipher.doFinal(array)
-            result: list[int] = [0] * (len(ivArray) + len(encrypted))
-            PreLogUtil.put("ivArray Length: " + str(len(ivArray)), self, "encrypt")
-            for index in range(0, len(ivArray)):
-                result[index] = ivArray[index]
-            for index in range(0, len(encrypted)):
-                result[index + len(ivArray)] = encrypted[index]
-            return result
-        except Exception as e:
-            PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
-            return None
-    
+            this.cipher.init(Cipher.ENCRYPT_MODE, this.secretKey)
+            var ivArray: JArray[int8] = this.secretKey.getEncoded()
+            var encrypted: JArray[int8] = this.cipher.doFinal(array)
+            var jresult: JArray[int8] = newJArray[int8](ivArray.length +% encrypted.length, default(int8))
+            PreLogUtil.put(jstr("ivArray Length: ") & jstr(ivArray.length), this, "encrypt")
+            block:
+                var index: int32 = 0
+                while index < ivArray.length:
+                    defer: index = index +% 1
+                    jresult[index] = ivArray[index]
+            block:
+                var index: int32 = 0
+                while index < encrypted.length:
+                    defer: index = index +% 1
+                    jresult[index +% ivArray.length] = encrypted[index]
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            PreLogUtil.putOE("Encrypt Failed", this, "encrypt", e)
+            return nil
 
-    def decrypt(self, array: list[int]) -> list[int]:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+method decrypt*(this: AbBasicCrypt, array: JArray[int8]): JArray[int8] {.discardable.} =
         try:
-            self.cipher.init(Cipher.DECRYPT_MODE, self.secretKey)
-            ivArray: list[int] = [0] * (8)
-            for index in range(0, 8):
-                ivArray[index] = array[index]
-            PreLogUtil.put("ivArray Length: " + str(len(ivArray)), self, "encrypt")
-            result: list[int] = [0] * (len(array) - len(ivArray))
-            for index in range(len(ivArray), len(array)):
-                result[index - len(ivArray)] = array[index]
-            decrypted: list[int] = self.cipher.doFinal(result)
-            return result
-        except Exception as e:
-            PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
-            return None
-# from java.security.Provider import Provider
-# from java.security.Security import Security
-# from java.security.spec.KeySpec import KeySpec
-# from javax.crypto.Cipher import Cipher
-# from javax.crypto.SecretKey import SecretKey
-# from javax.crypto.SecretKeyFactory import SecretKeyFactory
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+            this.cipher.init(Cipher.DECRYPT_MODE, this.secretKey)
+            var ivArray: JArray[int8] = newJArray[int8](8, default(int8))
+            block:
+                var index: int32 = 0
+                while index < 8:
+                    defer: index = index +% 1
+                    ivArray[index] = array[index]
+            PreLogUtil.put(jstr("ivArray Length: ") & jstr(ivArray.length), this, "encrypt")
+            var jresult: JArray[int8] = newJArray[int8](array.length -% ivArray.length, default(int8))
+            block:
+                var index: int32 = ivArray.length
+                while index < array.length:
+                    defer: index = index +% 1
+                    jresult[index -% ivArray.length] = array[index]
+            var decrypted: JArray[int8] = this.cipher.doFinal(jresult)
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            PreLogUtil.putOE("decrypt Failed", this, "decrypt", e)
+            return nil
 

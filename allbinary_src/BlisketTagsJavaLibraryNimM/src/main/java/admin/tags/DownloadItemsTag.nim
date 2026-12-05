@@ -1,55 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    DownloadItemsTag* = ref object of TableTag
+
+proc newDownloadItemsTag*(): DownloadItemsTag
+proc initDownloadItemsTag*(this: DownloadItemsTag)
+method doStartTag*(this: DownloadItemsTag): int32 {.discardable.}
+
+import admin/taghelpers/DownloadItemsHelperFactory as DownloadItemsHelperFactoryModule
+export DownloadItemsHelperFactoryModule
+import admin/taghelpers/DownloadItemsRequestHelperFactory as DownloadItemsRequestHelperFactoryModule
+export DownloadItemsRequestHelperFactoryModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import admin/tags/ParentInventoryTagHelper as ParentInventoryTagHelperModule
+export ParentInventoryTagHelperModule
+import admin/tags/AbTagData as AbTagDataModule
+export AbTagDataModule
 
 
-class DownloadItemsTag(TableTag):
-    
+proc initDownloadItemsTag*(this: DownloadItemsTag) =
+        initTableTag(this)
+        this.setTagHelperFactory(newDownloadItemsHelperFactory())
+        this.setTagRequestHelperFactory(newDownloadItemsRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.DownloadItemsHelperFactory import DownloadItemsHelperFactory
-        from admin.taghelpers.DownloadItemsRequestHelperFactory import DownloadItemsRequestHelperFactory
-        super().__init__()
-        self.setTagHelperFactory(DownloadItemsHelperFactory())
-        self.setTagRequestHelperFactory(DownloadItemsRequestHelperFactory())
-    
+proc newDownloadItemsTag*(): DownloadItemsTag =
+    result = DownloadItemsTag()
+    initDownloadItemsTag(result)
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from admin.tags.ParentInventoryTagHelper import ParentInventoryTagHelper
-        from admin.tags.AbTagData import AbTagData
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+method doStartTag*(this: DownloadItemsTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                if self.getCommand() is not None:
-                    if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.BACKUP) != 0 and self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.RESTORE) != 0 and self.getCommand().compareTo(self.commonStrings.CREATE) != 0 and self.getCommand().compareTo(self.commonStrings.DROP) != 0:
-                        parentTag: Tag = self.getParent()
-                        ParentInventoryTagHelper.getInstance().isValid(self, parentTag)
-                        self.getPropertiesHashMap().put(AbTagData.PARENT, parentTag)
-                    return super().doStartTag()
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from javax.servlet.jsp.tagext.Tag import Tag
-# from admin.taghelpers.DownloadItemsHelperFactory import DownloadItemsHelperFactory
-# from admin.taghelpers.DownloadItemsRequestHelperFactory import DownloadItemsRequestHelperFactory
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+            if this.isEnabled():
+                if (not jIsNil(this.getCommand())):
+                    if this.getCommand().compareTo(GLOBALS2.BACKUP) != 0 and this.getCommand().compareTo(GLOBALS2.RESTORE) != 0 and this.getCommand().compareTo(this.commonStrings.CREATE) != 0 and this.getCommand().compareTo(this.commonStrings.DROP) != 0:
+                        var parentTag: Tag = this.getParent()
+                        ParentInventoryTagHelper.getInstance().isValid(this, parentTag)
+                        this.getPropertiesHashMap().put(AbTagData.PARENT, parentTag)
+                    return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+            return TableTag.SKIP_BODY
 
+when declared(newDownloadItemsTagHook0):
+    newDownloadItemsTagHook0 = proc (): TableTag = newDownloadItemsTag()
 

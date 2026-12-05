@@ -1,58 +1,51 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.server
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    EmailServerConfigurationInterface* = ref object of JObject
+
+proc newEmailServerConfigurationInterface*(): EmailServerConfigurationInterface = EmailServerConfigurationInterface()
 
 
 
-# Java interface
-class EmailServerConfigurationInterface:
-    
+method setSmtpServer*(this: EmailServerConfigurationInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSmtpServer")
 
-    def setSmtpServer(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method getSmtpServer*(this: EmailServerConfigurationInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSmtpServer")
 
-    def getSmtpServer(self) -> str:
-        raise NotImplementedError()
-    
+method getAccountName*(this: EmailServerConfigurationInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAccountName")
 
-    def getAccountName(self) -> str:
-        raise NotImplementedError()
-    
+method setAccountName*(this: EmailServerConfigurationInterface, accountName: string) {.base.} =
+        raise newJException("AbstractMethodError", "setAccountName")
 
-    def setAccountName(self, accountName: str) -> None:
-        raise NotImplementedError()
-    
+method getPassword*(this: EmailServerConfigurationInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPassword")
 
-    def getPassword(self) -> str:
-        raise NotImplementedError()
-    
+method setPassword*(this: EmailServerConfigurationInterface, password: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPassword")
 
-    def setPassword(self, password: str) -> None:
-        raise NotImplementedError()
-    
+method log*(this: EmailServerConfigurationInterface) {.base.} =
+        raise newJException("AbstractMethodError", "log")
 
-    def log(self) -> None:
-        raise NotImplementedError()
-    
-
-    def toString(self) -> str:
-        raise NotImplementedError()
-
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: EmailServerConfigurationInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "toString")
 

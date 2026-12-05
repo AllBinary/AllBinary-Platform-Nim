@@ -136,3 +136,9 @@ method addWaypointFromUser*(this: Waypoint2LogHelper, associatedAdvancedRTSGameL
 method targetMovedSoRetarget*(this: Waypoint2LogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypoint2LogHelper() {.used.} =
+        discard Waypoint2LogHelper.getInstance()
+        discard Waypoint2LogHelper.instance
+
+

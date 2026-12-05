@@ -35,6 +35,7 @@ proc initCompositeShaderUpdater*(this: CompositeShaderUpdater, uniformBlockArray
 proc getInstance*(t: typedesc[CompositeShaderUpdater]): CompositeShaderUpdater {.discardable.}
 method onSurfaceCreated*(this: CompositeShaderUpdater, gl: GL10, eglConfig: EGLConfig, programHandle: int32) {.base.}
 method onSurfaceDestroyed*(this: CompositeShaderUpdater, gl: GL10) {.base.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -47,6 +48,7 @@ proc instanceC*(t: typedesc[CompositeShaderUpdater]): CompositeShaderUpdater =
         CompositeShaderUpdater_instanceCSet = true
         CompositeShaderUpdater_instanceCValue = newCompositeShaderUpdater(StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
     CompositeShaderUpdater_instanceCValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCompositeShaderUpdater(this: CompositeShaderUpdater) =
@@ -70,6 +72,12 @@ method onSurfaceCreated*(this: CompositeShaderUpdater, gl: GL10, eglConfig: EGLC
 
 method onSurfaceDestroyed*(this: CompositeShaderUpdater, gl: GL10) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckCompositeShaderUpdater() {.used.} =
+        discard CompositeShaderUpdater.getInstance()
+        discard CompositeShaderUpdater.instanceC
+
 
 when declared(newCompositeShaderUpdaterHook4):
     newCompositeShaderUpdaterHook4 = proc (uniformBlockArray: JArray[string], uniformArray: JArray[string], attributeArray: JArray[string], attributeHandleArray: JArray[int32]): ShaderUpdater = newCompositeShaderUpdater(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)

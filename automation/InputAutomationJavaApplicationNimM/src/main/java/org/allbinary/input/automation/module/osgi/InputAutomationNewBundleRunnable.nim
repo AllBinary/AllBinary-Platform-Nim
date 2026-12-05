@@ -1,234 +1,268 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/io/File as FileModule
+export FileModule
+import java/io/FileFilter as FileFilterModule
+export FileFilterModule
+import java/io/FileInputStream as FileInputStreamModule
+export FileInputStreamModule
+import java/net/URL as URLModule
+export URLModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import java/util/jar/JarInputStream as JarInputStreamModule
+export JarInputStreamModule
+import java/util/jar/Manifest as ManifestModule
+export ManifestModule
+import org/osgi/framework/Bundle as BundleModule
+export BundleModule
+import bundle/input/automation/InputAutomationBundleActivator as InputAutomationBundleActivatorModule
+export InputAutomationBundleActivatorModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/thread/RunnableInterface as RunnableInterfaceModule
+export RunnableInterfaceModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-import os
-import platform
-import threading
-from org.allbinary.thread.RunnableInterface import RunnableInterface
+type
+    InputAutomationNewBundleRunnable* = ref object of RunnableInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        inputAutomationBundleActivator*: InputAutomationBundleActivator
+        running*: bool
+        fileBasicArrayList*: BasicArrayList
+
+proc newInputAutomationNewBundleRunnable*(inputAutomationBundleActivator: InputAutomationBundleActivator): InputAutomationNewBundleRunnable
+proc initInputAutomationNewBundleRunnable*(this: InputAutomationNewBundleRunnable, inputAutomationBundleActivator: InputAutomationBundleActivator)
+method setThread*(this: InputAutomationNewBundleRunnable, thread: JThread)
+method isRunning*(this: InputAutomationNewBundleRunnable): bool {.discardable.}
+method setRunning*(this: InputAutomationNewBundleRunnable, running: bool)
+method updateModules*(this: InputAutomationNewBundleRunnable)
+method getAllJarSymbolicNameHashMap*(this: InputAutomationNewBundleRunnable): HashMap {.discardable.}
+method getJarModuleFileBasicArrayList*(this: InputAutomationNewBundleRunnable): BasicArrayList {.discardable.}
+method getInstalledJarSymbolicNameBasicArrayList*(this: InputAutomationNewBundleRunnable): BasicArrayList {.discardable.}
+method isInstalled*(this: InputAutomationNewBundleRunnable, symbolicName: string): bool {.discardable.}
+method findNewModules*(this: InputAutomationNewBundleRunnable): BasicArrayList {.discardable.}
+method install*(this: InputAutomationNewBundleRunnable, url: URL): Bundle {.discardable.}
+method run*(this: InputAutomationNewBundleRunnable)
+
+var InputAutomationNewBundleRunnable_FILEValue: string
+var InputAutomationNewBundleRunnable_FILESet = false
+proc FILE*(t: typedesc[InputAutomationNewBundleRunnable]): string =
+    if not InputAutomationNewBundleRunnable_FILESet:
+        InputAutomationNewBundleRunnable_FILESet = true
+        InputAutomationNewBundleRunnable_FILEValue = "file:"
+    InputAutomationNewBundleRunnable_FILEValue
+
+var InputAutomationNewBundleRunnable_JAR_DIR_PROPValue: string
+var InputAutomationNewBundleRunnable_JAR_DIR_PROPSet = false
+proc JAR_DIR_PROPPrivate*(t: typedesc[InputAutomationNewBundleRunnable]): string =
+    if not InputAutomationNewBundleRunnable_JAR_DIR_PROPSet:
+        InputAutomationNewBundleRunnable_JAR_DIR_PROPSet = true
+        InputAutomationNewBundleRunnable_JAR_DIR_PROPValue = "org.knopflerfish.gosg.jars"
+    InputAutomationNewBundleRunnable_JAR_DIR_PROPValue
+
+var InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue: string
+var InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet = false
+proc INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHPrivate*(t: typedesc[InputAutomationNewBundleRunnable]): string =
+    if not InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet:
+        InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet = true
+        InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue = "ia/auto"
+    InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue
+
+var InputAutomationNewBundleRunnable_MODULES_START_LEVELValue: int32
+var InputAutomationNewBundleRunnable_MODULES_START_LEVELSet = false
+proc MODULES_START_LEVELPrivate*(t: typedesc[InputAutomationNewBundleRunnable]): int32 =
+    if not InputAutomationNewBundleRunnable_MODULES_START_LEVELSet:
+        InputAutomationNewBundleRunnable_MODULES_START_LEVELSet = true
+        InputAutomationNewBundleRunnable_MODULES_START_LEVELValue = 8
+    InputAutomationNewBundleRunnable_MODULES_START_LEVELValue
+
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/osgi/framework/Constants as ConstantsModule
+export ConstantsModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/io/file/FileWrapperUtil as FileWrapperUtilModule
+export FileWrapperUtilModule
+import org/allbinary/logic/io/file/directory/SubDirectory as SubDirectoryModule
+export SubDirectoryModule
+import org/allbinary/logic/io/file/filter/BasicFileFilterUtil as BasicFileFilterUtilModule
+export BasicFileFilterUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class InputAutomationNewBundleRunnable(RunnableInterface):
-    FILE: str = "file:"
-    JAR_DIR_PROP: str = "org.knopflerfish.gosg.jars"
-    INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH: str = "ia/auto"
-    MODULES_START_LEVEL: int = 8
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.inputAutomationBundleActivator: InputAutomationBundleActivator = None
-        self.running: bool = False
-        self.fileBasicArrayList: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationNewBundleRunnable(this: InputAutomationNewBundleRunnable) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, inputAutomationBundleActivator: InputAutomationBundleActivator) -> None:
-        from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.inputAutomationBundleActivator = inputAutomationBundleActivator
-        self.fileBasicArrayList = BasicArrayListD()
+    this.running = false
     
+    discard
 
-    # throws Exception
-    def setThread(self, thread: threading.Thread) -> None:
-        pass
-    
+proc initInputAutomationNewBundleRunnable*(this: InputAutomationNewBundleRunnable, inputAutomationBundleActivator: InputAutomationBundleActivator) =
+        this.initFieldsInputAutomationNewBundleRunnable()
+        this.inputAutomationBundleActivator = inputAutomationBundleActivator
+        this.fileBasicArrayList = newBasicArrayListD()
 
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
+proc newInputAutomationNewBundleRunnable*(inputAutomationBundleActivator: InputAutomationBundleActivator): InputAutomationNewBundleRunnable =
+    result = InputAutomationNewBundleRunnable()
+    initInputAutomationNewBundleRunnable(result, inputAutomationBundleActivator)
 
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
-    
+method setThread*(this: InputAutomationNewBundleRunnable, thread: JThread) =
+        discard
 
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
+method isRunning*(this: InputAutomationNewBundleRunnable): bool {.discardable.} =
+        return this.running
 
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
-    
+method setRunning*(this: InputAutomationNewBundleRunnable, running: bool) =
+        this.running = running
 
-    # throws Exception
-    def updateModules(self) -> None:
-        from org.osgi.framework.Bundle import Bundle
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil.putF(self.commonStrings.START, self, "updateModules")
-        list_: BasicArrayList = self.findNewModules()
-        size: int = list_.size()
-        bundle: Bundle = None
-        for index in range(0, size):
-            bundle = self.install(list_.get(index))
-            if bundle is not None:
-                bundle.start(InputAutomationNewBundleRunnable.MODULES_START_LEVEL)
-    
+method updateModules*(this: InputAutomationNewBundleRunnable) =
+        this.logUtil.putF(this.commonStrings.START, this, "updateModules")
+        let list: BasicArrayList = this.findNewModules()
+        let size: int32 = list.size()
+        var bundle: Bundle = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                bundle = this.install(URL(JObject(list.get(index))))
+                if (not jIsNil(bundle)):
+                    bundle.start(InputAutomationNewBundleRunnable.MODULES_START_LEVELPrivate)
 
-    # throws Exception
-    def getAllJarSymbolicNameHashMap(self) -> HashMap:
-        from java.io.FileInputStream import FileInputStream
-        from java.util.HashMap import HashMap
-        from org.osgi.framework.Constants import Constants
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil.putF(self.commonStrings.START, self, "getAllJarSymbolicNameHashMap")
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        jarFileBasicArrayList: BasicArrayList = self.getJarModuleFileBasicArrayList()
-        self.logUtil.putF("Jar Module Files: " + str(jarFileBasicArrayList), self, "getAllJarSymbolicNameHashMap")
-        size: int = jarFileBasicArrayList.size()
-        file: File = None
-        for index in range(0, size):
-            file = jarFileBasicArrayList.get(index)
-            if not file.isDirectory():
-                fileInputStream: FileInputStream = FileInputStream(file)
-                jarInputStream: JarInputStream = JarInputStream(fileInputStream)
-                manifest: Manifest = jarInputStream.getManifest()
-                if manifest is None:
-                    pass
-                else:
-                    symbolicName: str = manifest.getMainAttributes().getValue(Constants.BUNDLE_SYMBOLICNAME)
-                    if symbolicName is not None:
-                        hashMap.put(symbolicName, URL(InputAutomationNewBundleRunnable.FILE + file.getAbsolutePath()))
+method getAllJarSymbolicNameHashMap*(this: InputAutomationNewBundleRunnable): HashMap {.discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, "getAllJarSymbolicNameHashMap")
+        let hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        let jarFileBasicArrayList: BasicArrayList = this.getJarModuleFileBasicArrayList()
+        this.logUtil.putF(jstr("Jar Module Files: ") & jstr(jarFileBasicArrayList), this, "getAllJarSymbolicNameHashMap")
+        let size: int32 = jarFileBasicArrayList.size()
+        var file: JFile = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                file = JFile(JObject(jarFileBasicArrayList.get(index)))
+                if (not file.isDirectory()):
+                    let fileInputStream: FileInputStream = newFileInputStream(file)
+                    let jarInputStream: JarInputStream = newJarInputStream(fileInputStream)
+                    let manifest: Manifest = jarInputStream.getManifest()
+                    if (jIsNil(manifest)):
+                        discard
+                    else:
+                        var symbolicName: string = manifest.getMainAttributes().getValue(Constants.BUNDLE_SYMBOLICNAME)
+                        if (not jIsNil(symbolicName)):
+                            hashMap.put(symbolicName, newURL(jstr(InputAutomationNewBundleRunnable.FILE) & jstr(file.getAbsolutePath())))
         return hashMap
-    
 
-    def getJarModuleFileBasicArrayList(self) -> BasicArrayList:
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-        from org.allbinary.logic.io.file.filter.BasicFileFilterUtil import BasicFileFilterUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil.putF(self.commonStrings.START, self, "getJarModuleFileBasicArrayList")
-        baseJarPath: str = {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get(InputAutomationNewBundleRunnable.JAR_DIR_PROP, os.environ.get(str(InputAutomationNewBundleRunnable.JAR_DIR_PROP)))
-        if baseJarPath.startswith(InputAutomationNewBundleRunnable.FILE):
-            baseJarPath = baseJarPath[InputAutomationNewBundleRunnable.FILE.length():]
-        jarFileFilter: FileFilter = BasicFileFilterUtil.getInstance(".jar")
-        path: str = baseJarPath + str(InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH)
-        self.logUtil.putF("Path: " + path, self, "getJarModuleFileBasicArrayList")
-        file: File = File(path)
-        self.logUtil.putF("File: " + str(file.getAbsolutePath()) + " isDirectory: " + str(file.isDirectory()), self, "getJarModuleFileBasicArrayList")
+method getJarModuleFileBasicArrayList*(this: InputAutomationNewBundleRunnable): BasicArrayList {.discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, "getJarModuleFileBasicArrayList")
+        var baseJarPath: string = System.getProperty(InputAutomationNewBundleRunnable.JAR_DIR_PROPPrivate)
+        if jStartsWith(baseJarPath, InputAutomationNewBundleRunnable.FILE):
+            baseJarPath = jSubstring(baseJarPath, InputAutomationNewBundleRunnable.FILE.length())
+        var jarFileFilter: FileFilter = BasicFileFilterUtil.getInstance(".jar")
+        var path: string = jstr(baseJarPath) & jstr(InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHPrivate)
+        this.logUtil.putF(jstr("Path: ") & jstr(path), this, "getJarModuleFileBasicArrayList")
+        var file: JFile = newJFile(path)
+        this.logUtil.putF(jstr(jstr(jstr("File: ") & jstr(file.getAbsolutePath())) & jstr(" isDirectory: ")) & jstr(file.isDirectory()), this, "getJarModuleFileBasicArrayList")
         return SubDirectory.getInstance().search(jarFileFilter, FileWrapperUtil.wrapFile(file))
-    
 
-    # throws Exception
-    def getInstalledJarSymbolicNameBasicArrayList(self) -> BasicArrayList:
-        from org.osgi.framework.Bundle import Bundle
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.logUtil.putF(self.commonStrings.START, self, "getInstalledJarSymbolicNameBasicArrayList")
-        vector: BasicArrayList = BasicArrayListD()
-        bundleContext: BundleContext = InputAutomationBundleActivator.getBundleContext()
-        bundleArray: list[Bundle] = bundleContext.getBundles()
-        if bundleArray is not None:
-            self.logUtil.putF("bundleArray: " + str(len(bundleArray)), self, "getInputAutomationModuleServices")
-            for index in range(0, len(bundleArray)):
-                bundle: Bundle = bundleArray[index]
-                vector.add(bundle.getSymbolicName())
+method getInstalledJarSymbolicNameBasicArrayList*(this: InputAutomationNewBundleRunnable): BasicArrayList {.discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, "getInstalledJarSymbolicNameBasicArrayList")
+        var vector: BasicArrayList = newBasicArrayListD()
+        var bundleContext: BundleContext = InputAutomationBundleActivator.getBundleContext()
+        var bundleArray: JArray[Bundle] = bundleContext.getBundles()
+        if (not jIsNil(bundleArray)):
+            this.logUtil.putF(jstr("bundleArray: ") & jstr(bundleArray.length), this, "getInputAutomationModuleServices")
+            block:
+                var index: int32 = 0
+                while index < bundleArray.length:
+                    defer: index = index +% 1
+                    var bundle: Bundle = bundleArray[index]
+                    vector.add(bundle.getSymbolicName())
         return vector
-    
 
-    # throws Exception
-    def isInstalled(self, symbolicName: str) -> bool:
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil.putF(str(CommonLabels.getInstance().START) + symbolicName, self, "isInstalled")
-        list_: BasicArrayList = self.getInstalledJarSymbolicNameBasicArrayList()
-        size: int = list_.size()
-        nextSymbolicName: str = None
-        for index in range(0, size):
-            nextSymbolicName = list_.get(index)
-            if ((nextSymbolicName > symbolicName) - (nextSymbolicName < symbolicName)) == 0:
-                return True
-        return False
-    
+method isInstalled*(this: InputAutomationNewBundleRunnable, symbolicName: string): bool {.discardable.} =
+        this.logUtil.putF(jstr(CommonLabels.getInstance().START) & jstr(symbolicName), this, "isInstalled")
+        let list: BasicArrayList = this.getInstalledJarSymbolicNameBasicArrayList()
+        let size: int32 = list.size()
+        var nextSymbolicName: string = ""
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                nextSymbolicName = jstr(list.get(index))
+                if jCompareTo(nextSymbolicName, symbolicName) == 0:
+                    return true
+        return false
 
-    # throws Exception
-    def findNewModules(self) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.logUtil.putF(self.commonStrings.START, self, "findNewModules")
-        vector: BasicArrayList = BasicArrayListD()
-        hashMap: HashMap = self.getAllJarSymbolicNameHashMap()
-        self.logUtil.putF("All: " + str(hashMap), self, "findNewModules")
-        set: Set = hashMap.keySet()
-        symbolicNameArray: list[object] = set.toArray()
-        size: int = len(symbolicNameArray)
-        for index in range(0, size):
-            symbolicName: str = symbolicNameArray[index]
-            if not self.isInstalled(symbolicName):
-                vector.add(hashMap.get(symbolicName))
+method findNewModules*(this: InputAutomationNewBundleRunnable): BasicArrayList {.discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, "findNewModules")
+        var vector: BasicArrayList = newBasicArrayListD()
+        var hashMap: HashMap = this.getAllJarSymbolicNameHashMap()
+        this.logUtil.putF(jstr("All: ") & jstr(hashMap), this, "findNewModules")
+        var set: Set = hashMap.keySet()
+        let symbolicNameArray: JArray[JObject] = set.toArray()
+        let size: int32 = symbolicNameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var symbolicName: string = jstr(symbolicNameArray[index])
+                if (not this.isInstalled(symbolicName)):
+                    vector.add(hashMap.get(symbolicName))
         return vector
-    
 
-    # throws Exception
-    def install(self, url: URL) -> Bundle:
-        from org.osgi.framework.Bundle import Bundle
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
-        from org.allbinary.string.CommonLabels import CommonLabels
-        self.logUtil.putF(CommonLabels.getInstance().START + url, self, "install")
-        bundleContext: BundleContext = InputAutomationBundleActivator.getBundleContext()
-        return bundleContext.installBundle(str(url))
-    
+method install*(this: InputAutomationNewBundleRunnable, url: URL): Bundle {.discardable.} =
+        this.logUtil.putF(jstr(CommonLabels.getInstance().START) & jstr(url), this, "install")
+        var bundleContext: BundleContext = InputAutomationBundleActivator.getBundleContext()
+        return bundleContext.installBundle(url.toString())
 
-    def run(self) -> None:
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+method run*(this: InputAutomationNewBundleRunnable) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
-            while self.isRunning():
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN)
+            this.setRunning(true)
+            var timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
+            while this.isRunning():
                 timeHelper.setStartTimeTNT()
-                self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
-                self.updateModules()
+                this.logUtil.putF(jstr(CommonLabels.getInstance().ELAPSED) & jstr(timeHelper.getElapsedTNT()), this, this.commonStrings.RUN)
+                this.updateModules()
                 break
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-# from java.io.File import File
-# from java.io.FileFilter import FileFilter
-# from java.io.FileInputStream import FileInputStream
-# from java.net.URL import URL
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from java.util.jar.JarInputStream import JarInputStream
-# from java.util.jar.Manifest import Manifest
-# from org.osgi.framework.Bundle import Bundle
-# from org.osgi.framework.BundleContext import BundleContext
-# from org.osgi.framework.Constants import Constants
-# from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-# from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-# from org.allbinary.logic.io.file.filter.BasicFileFilterUtil import BasicFileFilterUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e)
 

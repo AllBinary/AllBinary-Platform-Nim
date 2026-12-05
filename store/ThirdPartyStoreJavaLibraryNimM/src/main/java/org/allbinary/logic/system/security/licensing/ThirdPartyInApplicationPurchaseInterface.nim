@@ -23,6 +23,9 @@ export LockableFeatureModule
 type
     ThirdPartyInApplicationPurchaseInterface* = ref object of JObject
 
+proc newThirdPartyInApplicationPurchaseInterface*(): ThirdPartyInApplicationPurchaseInterface = ThirdPartyInApplicationPurchaseInterface()
+
+
 
 method isPurchased*(this: ThirdPartyInApplicationPurchaseInterface, lockableFeature: LockableFeature): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isPurchased")

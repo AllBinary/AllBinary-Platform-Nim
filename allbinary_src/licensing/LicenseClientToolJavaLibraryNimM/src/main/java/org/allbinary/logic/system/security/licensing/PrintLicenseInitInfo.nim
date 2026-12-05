@@ -1,70 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import org/allbinary/business/init/LicenseInitInfo as LicenseInitInfoModule
+export LicenseInitInfoModule
 
-import traceback
+type
+    PrintLicenseInitInfo* = ref object of JObject
+
+proc newPrintLicenseInitInfo*(options: JArray[string]): PrintLicenseInitInfo
+proc initPrintLicenseInitInfo*(this: PrintLicenseInitInfo, options: JArray[string])
+method getLicenseInitInfo*(this: PrintLicenseInitInfo): LicenseInitInfo {.base, discardable.}
+method printInitInfo*(this: PrintLicenseInitInfo) {.base.}
+proc main*(t: typedesc[PrintLicenseInitInfo], args: JArray[string])
+
+var PrintLicenseInitInfo_PATHValue: string
+var PrintLicenseInitInfo_PATHSet = false
+proc PATH*(t: typedesc[PrintLicenseInitInfo]): string =
+    if not PrintLicenseInitInfo_PATHSet:
+        PrintLicenseInitInfo_PATHSet = true
+        PrintLicenseInitInfo_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+    PrintLicenseInitInfo_PATHValue
+
+import org/allbinary/business/init/LicenseInitInfoUtil as LicenseInitInfoUtilModule
+export LicenseInitInfoUtilModule
+import org/allbinary/logic/io/file/FileFactory as FileFactoryModule
+export FileFactoryModule
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
 
-class PrintLicenseInitInfo:
-    PATH: str = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
-    
+proc initPrintLicenseInitInfo*(this: PrintLicenseInitInfo, options: JArray[string]) =
+        LicenseInitInfoUtil.getInstance().setFilePath(jstr(PrintLicenseInitInfo.PATH) & jstr(PATH_GLOBALS.getInstance().INIT_PATH))
 
-    def __init__(self, options: list[str]) -> None:
-        from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo.PATH + self.PATH_GLOBALS.getInstance().INIT_PATH)
-    
+proc newPrintLicenseInitInfo*(options: JArray[string]): PrintLicenseInitInfo =
+    result = PrintLicenseInitInfo()
+    initPrintLicenseInitInfo(result, options)
 
-    # throws Exception
-    def getLicenseInitInfo(self) -> LicenseInitInfo:
-        from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
-        from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
-        from org.allbinary.logic.io.file.FileFactory import FileFactory
-        licenseInitInfoUtil: LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
+method getLicenseInitInfo*(this: PrintLicenseInitInfo): LicenseInitInfo {.base, discardable.} =
+        let licenseInitInfoUtil: LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
         if FileFactory.getInstance().isFile(licenseInitInfoUtil.getFilePath()):
             return licenseInitInfoUtil.read()
         else:
-            print("No Licence File at: " + str(licenseInitInfoUtil.getFilePath()))
-            return LicenseInitInfo()
-    
+            echo jstr(jstr("No Licence File at: ") & jstr(licenseInitInfoUtil.getFilePath()))
+            return newLicenseInitInfo()
 
-    def printInitInfo(self) -> None:
-        from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method printInitInfo*(this: PrintLicenseInitInfo) {.base.} =
         try:
-            licenseInitInfo: LicenseInitInfo = self.getLicenseInitInfo()
-            print("License ID: " + str(licenseInitInfo.getLicenseId()))
-            list_: BasicArrayList = licenseInitInfo.getServerList()
-            size: int = list_.size()
-            for index in range(0, size):
-                print("Lic Serv: " + str(list_.get(index)))
-        except Exception as e:
-            print("Error: " + str(e), end="")
-            traceback.print_exception(e)
-    
+            let licenseInitInfo: LicenseInitInfo = this.getLicenseInitInfo()
+            echo jstr(jstr("License ID: ") & jstr(licenseInitInfo.getLicenseId()))
+            let list: BasicArrayList = licenseInitInfo.getServerList()
+            let size: int32 = list.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    echo jstr(jstr("Lic Serv: ") & jstr(list.get(index)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            echo jstr(jstr("Error: ") & jstr(e))
+            e.printStackTrace()
 
-    # throws Exception
-    @staticmethod
-    def main(args: list[str]) -> None:
-        initInfo: PrintLicenseInitInfo = PrintLicenseInitInfo(args)
+proc main*(t: typedesc[PrintLicenseInitInfo], args: JArray[string]) =
+        let initInfo: PrintLicenseInitInfo = newPrintLicenseInitInfo(args)
         initInfo.printInitInfo()
-# from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
-# from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
-# from org.allbinary.logic.io.file.FileFactory import FileFactory
-# from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+
+when defined(jStaticCheck):
+    proc jStaticCheckPrintLicenseInitInfo() {.used.} =
+        PrintLicenseInitInfo.main(default(JArray[string]))
 
 

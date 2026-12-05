@@ -54,3 +54,9 @@ proc setApplet*(t: typedesc[AppletUtil]) =
 proc isAppletLoader*(t: typedesc[AppletUtil], anyType: JObject): bool {.discardable.} =
         return AppletUtil.applet
 
+when defined(jStaticCheck):
+    proc jStaticCheckAppletUtil() {.used.} =
+        AppletUtil.setApplet()
+        discard AppletUtil.isAppletLoader(default(JObject))
+
+

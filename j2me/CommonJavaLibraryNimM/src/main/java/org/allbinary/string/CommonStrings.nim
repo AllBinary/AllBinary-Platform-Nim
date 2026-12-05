@@ -76,6 +76,7 @@ type
 proc newCommonStrings*(): CommonStrings
 proc getInstance*(t: typedesc[CommonStrings]): CommonStrings {.discardable.}
 
+
 var CommonStrings_instanceValue: CommonStrings
 var CommonStrings_instanceSet = false
 proc instance*(t: typedesc[CommonStrings]): CommonStrings =
@@ -83,6 +84,7 @@ proc instance*(t: typedesc[CommonStrings]): CommonStrings =
         CommonStrings_instanceSet = true
         CommonStrings_instanceValue = newCommonStrings()
     CommonStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommonStrings(this: CommonStrings) =
@@ -149,4 +151,10 @@ proc newCommonStrings*(): CommonStrings =
 
 proc getInstance*(t: typedesc[CommonStrings]): CommonStrings {.discardable.} =
         return CommonStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommonStrings() {.used.} =
+        discard CommonStrings.getInstance()
+        discard CommonStrings.instance
+
 

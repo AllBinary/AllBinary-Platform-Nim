@@ -49,3 +49,8 @@ proc init*(t: typedesc[TileLayerPositionIntoViewPositionUtil], gameCanvasInterfa
         let tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         viewPosition.setTiledLayer(tiledLayer)
 
+when defined(jStaticCheck):
+    proc jStaticCheckTileLayerPositionIntoViewPositionUtil() {.used.} =
+        TileLayerPositionIntoViewPositionUtil.init(default(AllBinaryGameCanvas), default(TileLayerPositionIntoViewPosition))
+
+

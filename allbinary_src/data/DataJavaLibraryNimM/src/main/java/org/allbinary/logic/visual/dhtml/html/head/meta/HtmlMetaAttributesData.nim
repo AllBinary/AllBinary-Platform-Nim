@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.head.meta
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HtmlMetaAttributesData* = ref object of JObject
+        NAME_VALUE*: string
+        HTTP_EQUIV_VALUE*: string
+
+proc newHtmlMetaAttributesData*(): HtmlMetaAttributesData
+proc initHtmlMetaAttributesData*(this: HtmlMetaAttributesData)
+proc getInstance*(t: typedesc[HtmlMetaAttributesData]): HtmlMetaAttributesData {.discardable.}
 
 
-class HtmlMetaAttributesData:
-    instance: HtmlMetaAttributesData = None
+var HtmlMetaAttributesData_instanceValue: HtmlMetaAttributesData
+var HtmlMetaAttributesData_instanceSet = false
+proc instance*(t: typedesc[HtmlMetaAttributesData]): HtmlMetaAttributesData =
+    if not HtmlMetaAttributesData_instanceSet:
+        HtmlMetaAttributesData_instanceSet = true
+        HtmlMetaAttributesData_instanceValue = newHtmlMetaAttributesData()
+    HtmlMetaAttributesData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME_VALUE: str = "name"
-        self.HTTP_EQUIV_VALUE: str = "http-equiv"
-    
 
-    @staticmethod
-    def getInstance() -> HtmlMetaAttributesData:
+# Java field initializers run after the base initializer
+proc initFieldsHtmlMetaAttributesData(this: HtmlMetaAttributesData) =
+    this.NAME_VALUE = "name"
+    this.HTTP_EQUIV_VALUE = "http-equiv"
+    discard
+
+proc getInstance*(t: typedesc[HtmlMetaAttributesData]): HtmlMetaAttributesData {.discardable.} =
         return HtmlMetaAttributesData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initHtmlMetaAttributesData*(this: HtmlMetaAttributesData) =
+        this.initFieldsHtmlMetaAttributesData()
+        discard
 
+proc newHtmlMetaAttributesData*(): HtmlMetaAttributesData =
+    result = HtmlMetaAttributesData()
+    initHtmlMetaAttributesData(result)
 
-def _HtmlMetaAttributesData_instance() -> object:
-    return HtmlMetaAttributesData()
+when defined(jStaticCheck):
+    proc jStaticCheckHtmlMetaAttributesData() {.used.} =
+        discard HtmlMetaAttributesData.getInstance()
+        discard HtmlMetaAttributesData.instance
 
-lazy_static(HtmlMetaAttributesData, "instance", _HtmlMetaAttributesData_instance)
 

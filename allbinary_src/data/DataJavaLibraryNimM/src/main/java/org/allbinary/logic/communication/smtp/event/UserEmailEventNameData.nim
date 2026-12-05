@@ -1,232 +1,317 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    UserEmailEventNameData* = ref object of JObject
+        eventNameId*: int32
+        eventHandlerName*: string
+
+proc newUserEmailEventNameData*(eventHandlerName: string): UserEmailEventNameData
+proc initUserEmailEventNameData*(this: UserEmailEventNameData, eventHandlerName: string)
+method initNextId*(this: UserEmailEventNameData) {.base.}
+method isEvent*(this: UserEmailEventNameData, userEmailEventNameString: string): bool {.base, discardable.}
+proc getInstance*(t: typedesc[UserEmailEventNameData], userEmailEventNameString: string): UserEmailEventNameData {.discardable.}
+method toString*(this: UserEmailEventNameData): string {.discardable.}
+
+var UserEmailEventNameData_nextIdValue: int32
+var UserEmailEventNameData_nextIdSet = false
+proc nextId*(t: typedesc[UserEmailEventNameData]): int32 =
+    if not UserEmailEventNameData_nextIdSet:
+        UserEmailEventNameData_nextIdSet = true
+        UserEmailEventNameData_nextIdValue = 0
+    UserEmailEventNameData_nextIdValue
+proc `nextId=`*(t: typedesc[UserEmailEventNameData], value: int32) =
+    UserEmailEventNameData_nextIdSet = true
+    UserEmailEventNameData_nextIdValue = value
+
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+
+var UserEmailEventNameData_userNameEvenNameHashMapValue: HashMap
+var UserEmailEventNameData_userNameEvenNameHashMapSet = false
+proc userNameEvenNameHashMap*(t: typedesc[UserEmailEventNameData]): HashMap =
+    if not UserEmailEventNameData_userNameEvenNameHashMapSet:
+        UserEmailEventNameData_userNameEvenNameHashMapSet = true
+        UserEmailEventNameData_userNameEvenNameHashMapValue = StdUtil.getInstance().createHashMap()
+    UserEmailEventNameData_userNameEvenNameHashMapValue
+proc `userNameEvenNameHashMap=`*(t: typedesc[UserEmailEventNameData], value: HashMap) =
+    UserEmailEventNameData_userNameEvenNameHashMapSet = true
+    UserEmailEventNameData_userNameEvenNameHashMapValue = value
+
+var UserEmailEventNameData_INSTALLERValue: UserEmailEventNameData
+var UserEmailEventNameData_INSTALLERSet = false
+proc INSTALLER*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_INSTALLERSet:
+        UserEmailEventNameData_INSTALLERSet = true
+        UserEmailEventNameData_INSTALLERValue = newUserEmailEventNameData("Installer")
+    UserEmailEventNameData_INSTALLERValue
+
+var UserEmailEventNameData_EXCEPTIONValue: UserEmailEventNameData
+var UserEmailEventNameData_EXCEPTIONSet = false
+proc EXCEPTION*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_EXCEPTIONSet:
+        UserEmailEventNameData_EXCEPTIONSet = true
+        UserEmailEventNameData_EXCEPTIONValue = newUserEmailEventNameData("Exception")
+    UserEmailEventNameData_EXCEPTIONValue
+
+var UserEmailEventNameData_LOGGEDEXCEPTIONValue: UserEmailEventNameData
+var UserEmailEventNameData_LOGGEDEXCEPTIONSet = false
+proc LOGGEDEXCEPTION*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_LOGGEDEXCEPTIONSet:
+        UserEmailEventNameData_LOGGEDEXCEPTIONSet = true
+        UserEmailEventNameData_LOGGEDEXCEPTIONValue = newUserEmailEventNameData("Logged Exception")
+    UserEmailEventNameData_LOGGEDEXCEPTIONValue
+
+var UserEmailEventNameData_ERRORValue: UserEmailEventNameData
+var UserEmailEventNameData_ERRORSet = false
+proc ERROR*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_ERRORSet:
+        UserEmailEventNameData_ERRORSet = true
+        UserEmailEventNameData_ERRORValue = newUserEmailEventNameData("Error")
+    UserEmailEventNameData_ERRORValue
+
+var UserEmailEventNameData_OUTOFMEMORYValue: UserEmailEventNameData
+var UserEmailEventNameData_OUTOFMEMORYSet = false
+proc OUTOFMEMORY*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_OUTOFMEMORYSet:
+        UserEmailEventNameData_OUTOFMEMORYSet = true
+        UserEmailEventNameData_OUTOFMEMORYValue = newUserEmailEventNameData("Out Of Memory Error")
+    UserEmailEventNameData_OUTOFMEMORYValue
+
+var UserEmailEventNameData_ADMINGENERATINGSTATICPAGESValue: UserEmailEventNameData
+var UserEmailEventNameData_ADMINGENERATINGSTATICPAGESSet = false
+proc ADMINGENERATINGSTATICPAGES*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_ADMINGENERATINGSTATICPAGESSet:
+        UserEmailEventNameData_ADMINGENERATINGSTATICPAGESSet = true
+        UserEmailEventNameData_ADMINGENERATINGSTATICPAGESValue = newUserEmailEventNameData("Admin Generating Static Pages")
+    UserEmailEventNameData_ADMINGENERATINGSTATICPAGESValue
+
+var UserEmailEventNameData_STOREERROROCCURREDValue: UserEmailEventNameData
+var UserEmailEventNameData_STOREERROROCCURREDSet = false
+proc STOREERROROCCURRED*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_STOREERROROCCURREDSet:
+        UserEmailEventNameData_STOREERROROCCURREDSet = true
+        UserEmailEventNameData_STOREERROROCCURREDValue = newUserEmailEventNameData("Store Error Occurred")
+    UserEmailEventNameData_STOREERROROCCURREDValue
+
+var UserEmailEventNameData_STOREOUTOFMEMORYValue: UserEmailEventNameData
+var UserEmailEventNameData_STOREOUTOFMEMORYSet = false
+proc STOREOUTOFMEMORY*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_STOREOUTOFMEMORYSet:
+        UserEmailEventNameData_STOREOUTOFMEMORYSet = true
+        UserEmailEventNameData_STOREOUTOFMEMORYValue = newUserEmailEventNameData("Store Out Of Memory Error")
+    UserEmailEventNameData_STOREOUTOFMEMORYValue
+
+var UserEmailEventNameData_STORECREATEDValue: UserEmailEventNameData
+var UserEmailEventNameData_STORECREATEDSet = false
+proc STORECREATED*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_STORECREATEDSet:
+        UserEmailEventNameData_STORECREATEDSet = true
+        UserEmailEventNameData_STORECREATEDValue = newUserEmailEventNameData("Store Created")
+    UserEmailEventNameData_STORECREATEDValue
+
+var UserEmailEventNameData_STOREOPENEDValue: UserEmailEventNameData
+var UserEmailEventNameData_STOREOPENEDSet = false
+proc STOREOPENED*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_STOREOPENEDSet:
+        UserEmailEventNameData_STOREOPENEDSet = true
+        UserEmailEventNameData_STOREOPENEDValue = newUserEmailEventNameData("Store Opened")
+    UserEmailEventNameData_STOREOPENEDValue
+
+var UserEmailEventNameData_STORECLOSEDValue: UserEmailEventNameData
+var UserEmailEventNameData_STORECLOSEDSet = false
+proc STORECLOSED*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_STORECLOSEDSet:
+        UserEmailEventNameData_STORECLOSEDSet = true
+        UserEmailEventNameData_STORECLOSEDValue = newUserEmailEventNameData("Store Closed")
+    UserEmailEventNameData_STORECLOSEDValue
+
+var UserEmailEventNameData_STOREGENERATINGSTATICPAGESValue: UserEmailEventNameData
+var UserEmailEventNameData_STOREGENERATINGSTATICPAGESSet = false
+proc STOREGENERATINGSTATICPAGES*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_STOREGENERATINGSTATICPAGESSet:
+        UserEmailEventNameData_STOREGENERATINGSTATICPAGESSet = true
+        UserEmailEventNameData_STOREGENERATINGSTATICPAGESValue = newUserEmailEventNameData("Store Generating Static Pages")
+    UserEmailEventNameData_STOREGENERATINGSTATICPAGESValue
+
+var UserEmailEventNameData_PRODUCTISOUTValue: UserEmailEventNameData
+var UserEmailEventNameData_PRODUCTISOUTSet = false
+proc PRODUCTISOUT*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_PRODUCTISOUTSet:
+        UserEmailEventNameData_PRODUCTISOUTSet = true
+        UserEmailEventNameData_PRODUCTISOUTValue = newUserEmailEventNameData("Product Is Out")
+    UserEmailEventNameData_PRODUCTISOUTValue
+
+var UserEmailEventNameData_PRODUCTISAVAILABLEValue: UserEmailEventNameData
+var UserEmailEventNameData_PRODUCTISAVAILABLESet = false
+proc PRODUCTISAVAILABLE*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_PRODUCTISAVAILABLESet:
+        UserEmailEventNameData_PRODUCTISAVAILABLESet = true
+        UserEmailEventNameData_PRODUCTISAVAILABLEValue = newUserEmailEventNameData("Product Is Available")
+    UserEmailEventNameData_PRODUCTISAVAILABLEValue
+
+var UserEmailEventNameData_PRODUCTISOLDValue: UserEmailEventNameData
+var UserEmailEventNameData_PRODUCTISOLDSet = false
+proc PRODUCTISOLD*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_PRODUCTISOLDSet:
+        UserEmailEventNameData_PRODUCTISOLDSet = true
+        UserEmailEventNameData_PRODUCTISOLDValue = newUserEmailEventNameData("Product Is Old")
+    UserEmailEventNameData_PRODUCTISOLDValue
+
+var UserEmailEventNameData_PRODUCTISONSALEValue: UserEmailEventNameData
+var UserEmailEventNameData_PRODUCTISONSALESet = false
+proc PRODUCTISONSALE*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_PRODUCTISONSALESet:
+        UserEmailEventNameData_PRODUCTISONSALESet = true
+        UserEmailEventNameData_PRODUCTISONSALEValue = newUserEmailEventNameData("Product Is On Sale")
+    UserEmailEventNameData_PRODUCTISONSALEValue
+
+var UserEmailEventNameData_PRODUCTSALEISOVERValue: UserEmailEventNameData
+var UserEmailEventNameData_PRODUCTSALEISOVERSet = false
+proc PRODUCTSALEISOVER*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_PRODUCTSALEISOVERSet:
+        UserEmailEventNameData_PRODUCTSALEISOVERSet = true
+        UserEmailEventNameData_PRODUCTSALEISOVERValue = newUserEmailEventNameData("Product Sale Is Over")
+    UserEmailEventNameData_PRODUCTSALEISOVERValue
+
+var UserEmailEventNameData_ORDERPREPROCESSINGValue: UserEmailEventNameData
+var UserEmailEventNameData_ORDERPREPROCESSINGSet = false
+proc ORDERPREPROCESSING*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_ORDERPREPROCESSINGSet:
+        UserEmailEventNameData_ORDERPREPROCESSINGSet = true
+        UserEmailEventNameData_ORDERPREPROCESSINGValue = newUserEmailEventNameData(OrderHistoryData.PREPROCESSING)
+    UserEmailEventNameData_ORDERPREPROCESSINGValue
+
+var UserEmailEventNameData_ORDERPROCESSINGValue: UserEmailEventNameData
+var UserEmailEventNameData_ORDERPROCESSINGSet = false
+proc ORDERPROCESSING*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_ORDERPROCESSINGSet:
+        UserEmailEventNameData_ORDERPROCESSINGSet = true
+        UserEmailEventNameData_ORDERPROCESSINGValue = newUserEmailEventNameData(OrderHistoryData.PROCESSING)
+    UserEmailEventNameData_ORDERPROCESSINGValue
+
+var UserEmailEventNameData_ORDERCANCELLEDValue: UserEmailEventNameData
+var UserEmailEventNameData_ORDERCANCELLEDSet = false
+proc ORDERCANCELLED*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_ORDERCANCELLEDSet:
+        UserEmailEventNameData_ORDERCANCELLEDSet = true
+        UserEmailEventNameData_ORDERCANCELLEDValue = newUserEmailEventNameData(OrderHistoryData.CANCELLED)
+    UserEmailEventNameData_ORDERCANCELLEDValue
+
+var UserEmailEventNameData_ORDERPARTIALLYSHIPPEDValue: UserEmailEventNameData
+var UserEmailEventNameData_ORDERPARTIALLYSHIPPEDSet = false
+proc ORDERPARTIALLYSHIPPED*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_ORDERPARTIALLYSHIPPEDSet:
+        UserEmailEventNameData_ORDERPARTIALLYSHIPPEDSet = true
+        UserEmailEventNameData_ORDERPARTIALLYSHIPPEDValue = newUserEmailEventNameData(OrderHistoryData.PARTIALLYSHIPPED)
+    UserEmailEventNameData_ORDERPARTIALLYSHIPPEDValue
+
+var UserEmailEventNameData_ORDERSHIPPEDValue: UserEmailEventNameData
+var UserEmailEventNameData_ORDERSHIPPEDSet = false
+proc ORDERSHIPPED*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_ORDERSHIPPEDSet:
+        UserEmailEventNameData_ORDERSHIPPEDSet = true
+        UserEmailEventNameData_ORDERSHIPPEDValue = newUserEmailEventNameData(OrderHistoryData.SHIPPED)
+    UserEmailEventNameData_ORDERSHIPPEDValue
+
+var UserEmailEventNameData_QUOTEREQUESTValue: UserEmailEventNameData
+var UserEmailEventNameData_QUOTEREQUESTSet = false
+proc QUOTEREQUEST*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_QUOTEREQUESTSet:
+        UserEmailEventNameData_QUOTEREQUESTSet = true
+        UserEmailEventNameData_QUOTEREQUESTValue = newUserEmailEventNameData("Quote Request")
+    UserEmailEventNameData_QUOTEREQUESTValue
+
+var UserEmailEventNameData_NEWPASSWORDValue: UserEmailEventNameData
+var UserEmailEventNameData_NEWPASSWORDSet = false
+proc NEWPASSWORD*(t: typedesc[UserEmailEventNameData]): UserEmailEventNameData =
+    if not UserEmailEventNameData_NEWPASSWORDSet:
+        UserEmailEventNameData_NEWPASSWORDSet = true
+        UserEmailEventNameData_NEWPASSWORDValue = newUserEmailEventNameData("New Password")
+    UserEmailEventNameData_NEWPASSWORDValue
 
 
-class UserEmailEventNameData:
-    userNameEvenNameHashMap: HashMap = None
-    nextId: int = 0
-    INSTALLER: UserEmailEventNameData = None
-    EXCEPTION: UserEmailEventNameData = None
-    LOGGEDEXCEPTION: UserEmailEventNameData = None
-    ERROR: UserEmailEventNameData = None
-    OUTOFMEMORY: UserEmailEventNameData = None
-    ADMINGENERATINGSTATICPAGES: UserEmailEventNameData = None
-    STOREERROROCCURRED: UserEmailEventNameData = None
-    STOREOUTOFMEMORY: UserEmailEventNameData = None
-    STORECREATED: UserEmailEventNameData = None
-    STOREOPENED: UserEmailEventNameData = None
-    STORECLOSED: UserEmailEventNameData = None
-    STOREGENERATINGSTATICPAGES: UserEmailEventNameData = None
-    PRODUCTISOUT: UserEmailEventNameData = None
-    PRODUCTISAVAILABLE: UserEmailEventNameData = None
-    PRODUCTISOLD: UserEmailEventNameData = None
-    PRODUCTISONSALE: UserEmailEventNameData = None
-    PRODUCTSALEISOVER: UserEmailEventNameData = None
-    ORDERPREPROCESSING: UserEmailEventNameData = None
-    ORDERPROCESSING: UserEmailEventNameData = None
-    ORDERCANCELLED: UserEmailEventNameData = None
-    ORDERPARTIALLYSHIPPED: UserEmailEventNameData = None
-    ORDERSHIPPED: UserEmailEventNameData = None
-    QUOTEREQUEST: UserEmailEventNameData = None
-    NEWPASSWORD: UserEmailEventNameData = None
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        self.eventNameId: int = 0
-        self.eventHandlerName: str = None
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailEventNameData(this: UserEmailEventNameData) =
+    this.eventNameId = 0
     
+    discard
 
-    def __init__(self, eventHandlerName: str) -> None:
-        self._init_fields()
-        self.eventHandlerName = eventHandlerName
-        self.initNextId()
-        UserEmailEventNameData.userNameEvenNameHashMap.put(self.eventHandlerName, self)
-    
+proc initUserEmailEventNameData*(this: UserEmailEventNameData, eventHandlerName: string) =
+        this.initFieldsUserEmailEventNameData()
+        this.eventHandlerName = eventHandlerName
+        this.initNextId()
+        UserEmailEventNameData.userNameEvenNameHashMap.put(this.eventHandlerName, this)
 
-    def initNextId(self) -> None:
-        with self._lock:
-            return self._initNextId_unlocked()
+proc newUserEmailEventNameData*(eventHandlerName: string): UserEmailEventNameData =
+    result = UserEmailEventNameData()
+    initUserEmailEventNameData(result, eventHandlerName)
 
-    def _initNextId_unlocked(self) -> None:
-        self.eventNameId = UserEmailEventNameData.nextId
-        UserEmailEventNameData.nextId += 1
-    
+method initNextId*(this: UserEmailEventNameData) {.base.} =
+        this.eventNameId = UserEmailEventNameData.nextId
+        UserEmailEventNameData.nextId = UserEmailEventNameData.nextId +% 1
 
-    def isEvent(self, userEmailEventNameString: str) -> bool:
+method isEvent*(this: UserEmailEventNameData, userEmailEventNameString: string): bool {.base, discardable.} =
         return UserEmailEventNameData.userNameEvenNameHashMap.containsKey(userEmailEventNameString)
-    
 
-    # throws Exception
-    @staticmethod
-    def getInstance(userEmailEventNameString: str) -> UserEmailEventNameData:
-        with UserEmailEventNameData._lock:
-            return UserEmailEventNameData._getInstance_unlocked(userEmailEventNameString)
-
-    @staticmethod
-    def _getInstance_unlocked(userEmailEventNameString: str) -> UserEmailEventNameData:
-        userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap.get(userEmailEventNameString)
-        if userEmailEventNameData is None:
-            raise Exception()
+proc getInstance*(t: typedesc[UserEmailEventNameData], userEmailEventNameString: string): UserEmailEventNameData {.discardable.} =
+        var userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData(JObject(UserEmailEventNameData.userNameEvenNameHashMap.get(userEmailEventNameString)))
+        if (jIsNil(userEmailEventNameData)):
+            raise newJException("Exception", "")
         else:
             return userEmailEventNameData
-    
 
-    def toString(self) -> str:
-        return self.eventHandlerName
+method toString*(this: UserEmailEventNameData): string {.discardable.} =
+        return this.eventHandlerName
 
-    def __str__(self) -> str:
-        return self.toString()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-# from org.allbinary.logic.StdUtil import StdUtil
+when defined(jStaticCheck):
+    proc jStaticCheckUserEmailEventNameData() {.used.} =
+        discard UserEmailEventNameData.getInstance(default(string))
+        discard UserEmailEventNameData.userNameEvenNameHashMap
+        discard UserEmailEventNameData.INSTALLER
+        discard UserEmailEventNameData.EXCEPTION
+        discard UserEmailEventNameData.LOGGEDEXCEPTION
+        discard UserEmailEventNameData.ERROR
+        discard UserEmailEventNameData.OUTOFMEMORY
+        discard UserEmailEventNameData.ADMINGENERATINGSTATICPAGES
+        discard UserEmailEventNameData.STOREERROROCCURRED
+        discard UserEmailEventNameData.STOREOUTOFMEMORY
+        discard UserEmailEventNameData.STORECREATED
+        discard UserEmailEventNameData.STOREOPENED
+        discard UserEmailEventNameData.STORECLOSED
+        discard UserEmailEventNameData.STOREGENERATINGSTATICPAGES
+        discard UserEmailEventNameData.PRODUCTISOUT
+        discard UserEmailEventNameData.PRODUCTISAVAILABLE
+        discard UserEmailEventNameData.PRODUCTISOLD
+        discard UserEmailEventNameData.PRODUCTISONSALE
+        discard UserEmailEventNameData.PRODUCTSALEISOVER
+        discard UserEmailEventNameData.ORDERPREPROCESSING
+        discard UserEmailEventNameData.ORDERPROCESSING
+        discard UserEmailEventNameData.ORDERCANCELLED
+        discard UserEmailEventNameData.ORDERPARTIALLYSHIPPED
+        discard UserEmailEventNameData.ORDERSHIPPED
+        discard UserEmailEventNameData.QUOTEREQUEST
+        discard UserEmailEventNameData.NEWPASSWORD
 
-
-def _UserEmailEventNameData_userNameEvenNameHashMap() -> object:
-    from java.util.HashMap import HashMap
-    from org.allbinary.logic.StdUtil import StdUtil
-    return StdUtil.getInstance().createHashMap()
-
-lazy_static(UserEmailEventNameData, "userNameEvenNameHashMap", _UserEmailEventNameData_userNameEvenNameHashMap)
-
-def _UserEmailEventNameData_INSTALLER() -> object:
-    return UserEmailEventNameData("Installer")
-
-lazy_static(UserEmailEventNameData, "INSTALLER", _UserEmailEventNameData_INSTALLER)
-
-def _UserEmailEventNameData_EXCEPTION() -> object:
-    return UserEmailEventNameData("Exception")
-
-lazy_static(UserEmailEventNameData, "EXCEPTION", _UserEmailEventNameData_EXCEPTION)
-
-def _UserEmailEventNameData_LOGGEDEXCEPTION() -> object:
-    return UserEmailEventNameData("Logged Exception")
-
-lazy_static(UserEmailEventNameData, "LOGGEDEXCEPTION", _UserEmailEventNameData_LOGGEDEXCEPTION)
-
-def _UserEmailEventNameData_ERROR() -> object:
-    return UserEmailEventNameData("Error")
-
-lazy_static(UserEmailEventNameData, "ERROR", _UserEmailEventNameData_ERROR)
-
-def _UserEmailEventNameData_OUTOFMEMORY() -> object:
-    return UserEmailEventNameData("Out Of Memory Error")
-
-lazy_static(UserEmailEventNameData, "OUTOFMEMORY", _UserEmailEventNameData_OUTOFMEMORY)
-
-def _UserEmailEventNameData_ADMINGENERATINGSTATICPAGES() -> object:
-    return UserEmailEventNameData("Admin Generating Static Pages")
-
-lazy_static(UserEmailEventNameData, "ADMINGENERATINGSTATICPAGES", _UserEmailEventNameData_ADMINGENERATINGSTATICPAGES)
-
-def _UserEmailEventNameData_STOREERROROCCURRED() -> object:
-    return UserEmailEventNameData("Store Error Occurred")
-
-lazy_static(UserEmailEventNameData, "STOREERROROCCURRED", _UserEmailEventNameData_STOREERROROCCURRED)
-
-def _UserEmailEventNameData_STOREOUTOFMEMORY() -> object:
-    return UserEmailEventNameData("Store Out Of Memory Error")
-
-lazy_static(UserEmailEventNameData, "STOREOUTOFMEMORY", _UserEmailEventNameData_STOREOUTOFMEMORY)
-
-def _UserEmailEventNameData_STORECREATED() -> object:
-    return UserEmailEventNameData("Store Created")
-
-lazy_static(UserEmailEventNameData, "STORECREATED", _UserEmailEventNameData_STORECREATED)
-
-def _UserEmailEventNameData_STOREOPENED() -> object:
-    return UserEmailEventNameData("Store Opened")
-
-lazy_static(UserEmailEventNameData, "STOREOPENED", _UserEmailEventNameData_STOREOPENED)
-
-def _UserEmailEventNameData_STORECLOSED() -> object:
-    return UserEmailEventNameData("Store Closed")
-
-lazy_static(UserEmailEventNameData, "STORECLOSED", _UserEmailEventNameData_STORECLOSED)
-
-def _UserEmailEventNameData_STOREGENERATINGSTATICPAGES() -> object:
-    return UserEmailEventNameData("Store Generating Static Pages")
-
-lazy_static(UserEmailEventNameData, "STOREGENERATINGSTATICPAGES", _UserEmailEventNameData_STOREGENERATINGSTATICPAGES)
-
-def _UserEmailEventNameData_PRODUCTISOUT() -> object:
-    return UserEmailEventNameData("Product Is Out")
-
-lazy_static(UserEmailEventNameData, "PRODUCTISOUT", _UserEmailEventNameData_PRODUCTISOUT)
-
-def _UserEmailEventNameData_PRODUCTISAVAILABLE() -> object:
-    return UserEmailEventNameData("Product Is Available")
-
-lazy_static(UserEmailEventNameData, "PRODUCTISAVAILABLE", _UserEmailEventNameData_PRODUCTISAVAILABLE)
-
-def _UserEmailEventNameData_PRODUCTISOLD() -> object:
-    return UserEmailEventNameData("Product Is Old")
-
-lazy_static(UserEmailEventNameData, "PRODUCTISOLD", _UserEmailEventNameData_PRODUCTISOLD)
-
-def _UserEmailEventNameData_PRODUCTISONSALE() -> object:
-    return UserEmailEventNameData("Product Is On Sale")
-
-lazy_static(UserEmailEventNameData, "PRODUCTISONSALE", _UserEmailEventNameData_PRODUCTISONSALE)
-
-def _UserEmailEventNameData_PRODUCTSALEISOVER() -> object:
-    return UserEmailEventNameData("Product Sale Is Over")
-
-lazy_static(UserEmailEventNameData, "PRODUCTSALEISOVER", _UserEmailEventNameData_PRODUCTSALEISOVER)
-
-def _UserEmailEventNameData_ORDERPREPROCESSING() -> object:
-    from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-    return UserEmailEventNameData(OrderHistoryData.PREPROCESSING)
-
-lazy_static(UserEmailEventNameData, "ORDERPREPROCESSING", _UserEmailEventNameData_ORDERPREPROCESSING)
-
-def _UserEmailEventNameData_ORDERPROCESSING() -> object:
-    from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-    return UserEmailEventNameData(OrderHistoryData.PROCESSING)
-
-lazy_static(UserEmailEventNameData, "ORDERPROCESSING", _UserEmailEventNameData_ORDERPROCESSING)
-
-def _UserEmailEventNameData_ORDERCANCELLED() -> object:
-    from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-    return UserEmailEventNameData(OrderHistoryData.CANCELLED)
-
-lazy_static(UserEmailEventNameData, "ORDERCANCELLED", _UserEmailEventNameData_ORDERCANCELLED)
-
-def _UserEmailEventNameData_ORDERPARTIALLYSHIPPED() -> object:
-    from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-    return UserEmailEventNameData(OrderHistoryData.PARTIALLYSHIPPED)
-
-lazy_static(UserEmailEventNameData, "ORDERPARTIALLYSHIPPED", _UserEmailEventNameData_ORDERPARTIALLYSHIPPED)
-
-def _UserEmailEventNameData_ORDERSHIPPED() -> object:
-    from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-    return UserEmailEventNameData(OrderHistoryData.SHIPPED)
-
-lazy_static(UserEmailEventNameData, "ORDERSHIPPED", _UserEmailEventNameData_ORDERSHIPPED)
-
-def _UserEmailEventNameData_QUOTEREQUEST() -> object:
-    return UserEmailEventNameData("Quote Request")
-
-lazy_static(UserEmailEventNameData, "QUOTEREQUEST", _UserEmailEventNameData_QUOTEREQUEST)
-
-def _UserEmailEventNameData_NEWPASSWORD() -> object:
-    return UserEmailEventNameData("New Password")
-
-lazy_static(UserEmailEventNameData, "NEWPASSWORD", _UserEmailEventNameData_NEWPASSWORD)
 

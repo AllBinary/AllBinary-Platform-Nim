@@ -1,65 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/Bundle as BundleModule
+export BundleModule
+import org/osgi/framework/ServiceFactory as ServiceFactoryModule
+export ServiceFactoryModule
+import org/osgi/framework/ServiceRegistration as ServiceRegistrationModule
+export ServiceRegistrationModule
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from org.osgi.framework.ServiceFactory import ServiceFactory
+type
+    InputAutomationModuleServiceFactory* = ref object of ServiceFactory
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        inputAutomationModuleInterfaceArray*: JArray[InputAutomationModuleFactoryInterface]
+
+proc newInputAutomationModuleServiceFactory*(): InputAutomationModuleServiceFactory
+proc initInputAutomationModuleServiceFactory*(this: InputAutomationModuleServiceFactory)
+method getService*(this: InputAutomationModuleServiceFactory, bundle: Bundle, registration: ServiceRegistration): JObject {.base, discardable.}
+method ungetService*(this: InputAutomationModuleServiceFactory, bundle: Bundle, registration: ServiceRegistration, service: JObject) {.base.}
+method getInputAutomationModuleInterfaceArray*(this: InputAutomationModuleServiceFactory): JArray[InputAutomationModuleFactoryInterface] {.base, discardable.}
+method setInputAutomationModuleInterfaceArray*(this: InputAutomationModuleServiceFactory, inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]) {.base.}
+
+import bundle/input/automation/module/InputAutomationModuleService as InputAutomationModuleServiceModule
+export InputAutomationModuleServiceModule
 
 
-class InputAutomationModuleServiceFactory(ServiceFactory):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.inputAutomationModuleInterfaceArray: list[InputAutomationModuleFactoryInterface] = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationModuleServiceFactory(this: InputAutomationModuleServiceFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initInputAutomationModuleServiceFactory*(this: InputAutomationModuleServiceFactory) =
+        this.initFieldsInputAutomationModuleServiceFactory()
+        discard
 
-    def getService(self, bundle: Bundle, registration: ServiceRegistration) -> object:
-        from org.osgi.framework.Bundle import Bundle
-        from org.osgi.framework.ServiceRegistration import ServiceRegistration
-        from bundle.input.automation.module.InputAutomationModuleService import InputAutomationModuleService
-        self.logUtil.putF(self.commonStrings.START, self, "getService")
-        return InputAutomationModuleService(self.getInputAutomationModuleInterfaceArray())
-    
+proc newInputAutomationModuleServiceFactory*(): InputAutomationModuleServiceFactory =
+    result = InputAutomationModuleServiceFactory()
+    initInputAutomationModuleServiceFactory(result)
 
-    def ungetService(self, bundle: Bundle, registration: ServiceRegistration, service: object) -> None:
-        from org.osgi.framework.Bundle import Bundle
-        from org.osgi.framework.ServiceRegistration import ServiceRegistration
-        pass
-    
+method getService*(this: InputAutomationModuleServiceFactory, bundle: Bundle, registration: ServiceRegistration): JObject {.base, discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, "getService")
+        return newInputAutomationModuleService(this.getInputAutomationModuleInterfaceArray())
 
-    def getInputAutomationModuleInterfaceArray(self) -> list[InputAutomationModuleFactoryInterface]:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        return self.inputAutomationModuleInterfaceArray
-    
+method ungetService*(this: InputAutomationModuleServiceFactory, bundle: Bundle, registration: ServiceRegistration, service: JObject) {.base.} =
+        discard
 
-    def setInputAutomationModuleInterfaceArray(self, inputAutomationModuleInterfaceArray: list[InputAutomationModuleFactoryInterface]) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self.inputAutomationModuleInterfaceArray = inputAutomationModuleInterfaceArray
-# from org.osgi.framework.Bundle import Bundle
-# from org.osgi.framework.ServiceRegistration import ServiceRegistration
-# from bundle.input.automation.module.InputAutomationModuleService import InputAutomationModuleService
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method getInputAutomationModuleInterfaceArray*(this: InputAutomationModuleServiceFactory): JArray[InputAutomationModuleFactoryInterface] {.base, discardable.} =
+        return this.inputAutomationModuleInterfaceArray
 
+method setInputAutomationModuleInterfaceArray*(this: InputAutomationModuleServiceFactory, inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]) {.base.} =
+        this.inputAutomationModuleInterfaceArray = inputAutomationModuleInterfaceArray
 

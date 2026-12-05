@@ -29,6 +29,7 @@ proc newChangedGameFeatureListener*(): ChangedGameFeatureListener
 proc getInstance*(t: typedesc[ChangedGameFeatureListener]): ChangedGameFeatureListener {.discardable.}
 method isChangedGameConfiguration*(this: ChangedGameFeatureListener, gameConfiguration: GameConfiguration): bool {.base, discardable.}
 
+
 var ChangedGameFeatureListener_gameFeatureListenerValue: ChangedGameFeatureListener
 var ChangedGameFeatureListener_gameFeatureListenerSet = false
 proc gameFeatureListener*(t: typedesc[ChangedGameFeatureListener]): ChangedGameFeatureListener =
@@ -36,6 +37,7 @@ proc gameFeatureListener*(t: typedesc[ChangedGameFeatureListener]): ChangedGameF
         ChangedGameFeatureListener_gameFeatureListenerSet = true
         ChangedGameFeatureListener_gameFeatureListenerValue = newChangedGameFeatureListener()
     ChangedGameFeatureListener_gameFeatureListenerValue
+
 
 proc initChangedGameFeatureListener*(this: ChangedGameFeatureListener) =
     initBaseChangedGameFeatureListener(this)
@@ -49,6 +51,12 @@ proc getInstance*(t: typedesc[ChangedGameFeatureListener]): ChangedGameFeatureLi
 
 method isChangedGameConfiguration*(this: ChangedGameFeatureListener, gameConfiguration: GameConfiguration): bool {.base, discardable.} =
         return this.list.contains(gameConfiguration)
+
+when defined(jStaticCheck):
+    proc jStaticCheckChangedGameFeatureListener() {.used.} =
+        discard ChangedGameFeatureListener.getInstance()
+        discard ChangedGameFeatureListener.gameFeatureListener
+
 
 when declared(newChangedGameFeatureListenerHook0):
     newChangedGameFeatureListenerHook0 = proc (): BaseChangedGameFeatureListener = newChangedGameFeatureListener()

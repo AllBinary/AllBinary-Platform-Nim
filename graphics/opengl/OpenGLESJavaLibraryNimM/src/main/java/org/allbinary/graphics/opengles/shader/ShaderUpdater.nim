@@ -64,3 +64,9 @@ proc getInstance*(t: typedesc[ShaderUpdater]): ShaderUpdater {.discardable.} =
 method onSurfaceCreated*(this: ShaderUpdater, gl: GL10, eglConfig: EGLConfig) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckShaderUpdater() {.used.} =
+        discard ShaderUpdater.getInstance()
+        discard ShaderUpdater.instance
+
+

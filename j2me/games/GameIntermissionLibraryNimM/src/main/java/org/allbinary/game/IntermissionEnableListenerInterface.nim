@@ -21,6 +21,9 @@ import allbinary_java
 type
     IntermissionEnableListenerInterface* = ref object of JObject
 
+proc newIntermissionEnableListenerInterface*(): IntermissionEnableListenerInterface = IntermissionEnableListenerInterface()
+
+
 
 method notifyIntermission*(this: IntermissionEnableListenerInterface, enable: bool) {.base.} =
         raise newJException("AbstractMethodError", "notifyIntermission")

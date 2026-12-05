@@ -1,325 +1,356 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/sql/Connection as ConnectionModule
+export ConnectionModule
+import java/sql/DriverManager as DriverManagerModule
+export DriverManagerModule
+import java/sql/ResultSet as ResultSetModule
+export ResultSetModule
+import java/sql/ResultSetMetaData as ResultSetMetaDataModule
+export ResultSetMetaDataModule
+import java/sql/SQLException as SQLExceptionModule
+export SQLExceptionModule
+import java/sql/Statement as StatementModule
+export StatementModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/init/db/DatabaseConnectionInfoInterface as DatabaseConnectionInfoInterfaceModule
+export DatabaseConnectionInfoInterfaceModule
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/sql/SqlStrings as SqlStringsModule
+export SqlStringsModule
+import org/allbinary/logic/communication/sql/SqlTypeStrings as SqlTypeStringsModule
+export SqlTypeStringsModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-import threading
+type
+    InitSql* = ref object of JObject
+        stringUtil*: StringUtil
+        commonSeps*: CommonSeps
+        sqlTypeStrings*: SqlTypeStrings
+        sqlStrings*: SqlStrings
+        stdUtil*: StdUtil
+        INSERT*: string
+        UPDATE*: string
+        databaseConnectionInfoInterface*: DbConnectionInfo
+        userid*: string
+        password*: string
+        tableName*: string
+        conn*: Connection
+        useridAndPassword*: bool
+        SUCCESS_SQL_STATEMENT*: string
+        FAILED_SQL_STATEMENT*: string
+        INIT_SQL*: string
+        commonStrings*: CommonStrings
+        EQUAL_QUOTE*: string
+        METHOD_GET_ROW*: string
+        METHOD_UPDATE_WHERE*: string
+        ROW_VALUE_LABEL*: string
+        NO_RESULTS_IN_RESULT_SET*: string
+        INSERT_END*: string
+
+proc newInitSql*(databaseConnectionInfoInterface: DbConnectionInfo): InitSql
+proc initInitSql*(this: InitSql, databaseConnectionInfoInterface: DbConnectionInfo)
+method setTable*(this: InitSql, tableName: string) {.base.}
+method setDatabaseConnectionInfoInterface*(this: InitSql, databaseConnectionInfoInterface: DbConnectionInfo) {.base.}
+method createTable*(this: InitSql, tableData: string): bool {.base, discardable.}
+method dropTable*(this: InitSql): bool {.base, discardable.}
+method getRow*(this: InitSql, keysAndValues: HashMap): HashMap {.base, discardable.}
+method updateWhere*(this: InitSql, key: string, value: string, updatedKeyValuePairs: HashMap) {.base.}
+method insert*(this: InitSql, values: BasicArrayList) {.base.}
+method getValue*(this: InitSql, value: string): string {.base, discardable.}
+method executeSQLStatement*(this: InitSql, statement: string): ResultSet {.base, discardable.}
+method createConnection*(this: InitSql) {.base.}
+method initialize*(this: InitSql) {.base.}
+method getDatabaseConnectionInfoInterface*(this: InitSql): DatabaseConnectionInfoInterface {.base, discardable.}
+
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
 
 
-class InitSql:
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
-        from org.allbinary.logic.communication.sql.SqlTypeStrings import SqlTypeStrings
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.sqlTypeStrings: SqlTypeStrings = SqlTypeStrings.getInstance()
-        self.sqlStrings: SqlStrings = SqlStrings.getInstance()
-        self.stdUtil: StdUtil = StdUtil.getInstance()
-        self.INSERT: str = "insert"
-        self.UPDATE: str = "update"
-        self.databaseConnectionInfoInterface: DbConnectionInfo = None
-        self.userid: str = None
-        self.password: str = None
-        self.tableName: str = None
-        self.conn: Connection = None
-        self.useridAndPassword: bool = False
-        self.SUCCESS_SQL_STATEMENT: str = "Success\nSQL Statement: "
-        self.FAILED_SQL_STATEMENT: str = "Failed\nSQL Statement: "
-        self.INIT_SQL: str = "InitSql"
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.EQUAL_QUOTE: str = "=\""
-        self.METHOD_GET_ROW: str = "getRow()"
-        self.METHOD_UPDATE_WHERE: str = "updateWhere()"
-        self.ROW_VALUE_LABEL: str = "Row Value: "
-        self.NO_RESULTS_IN_RESULT_SET: str = "No Results in ResultSet"
-        self.INSERT_END: str = "')"
+# Java field initializers run after the base initializer
+proc initFieldsInitSql(this: InitSql) =
+    this.stringUtil = StringUtil.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.sqlTypeStrings = SqlTypeStrings.getInstance()
+    this.sqlStrings = SqlStrings.getInstance()
+    this.stdUtil = StdUtil.getInstance()
+    this.INSERT = "insert"
+    this.UPDATE = "update"
     
-
-    def __init__(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        self._init_fields()
-        self.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface)
+    this.userid = ""
+    this.password = ""
+    this.tableName = ""
     
+    this.useridAndPassword = false
+    this.SUCCESS_SQL_STATEMENT = "Success\nSQL Statement: "
+    this.FAILED_SQL_STATEMENT = "Failed\nSQL Statement: "
+    this.INIT_SQL = "InitSql"
+    this.commonStrings = CommonStrings.getInstance()
+    this.EQUAL_QUOTE = "=\""
+    this.METHOD_GET_ROW = "getRow()"
+    this.METHOD_UPDATE_WHERE = "updateWhere()"
+    this.ROW_VALUE_LABEL = "Row Value: "
+    this.NO_RESULTS_IN_RESULT_SET = "No Results in ResultSet"
+    this.INSERT_END = "')"
+    discard
 
-    def setTable(self, tableName: str) -> None:
-        self.tableName = tableName
-    
+proc initInitSql*(this: InitSql, databaseConnectionInfoInterface: DbConnectionInfo) =
+        this.initFieldsInitSql()
+        this.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface)
 
-    def setDatabaseConnectionInfoInterface(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        self.databaseConnectionInfoInterface = databaseConnectionInfoInterface
-    
+proc newInitSql*(databaseConnectionInfoInterface: DbConnectionInfo): InitSql =
+    result = InitSql()
+    initInitSql(result, databaseConnectionInfoInterface)
 
-    def createTable(self, tableData: str) -> bool:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method setTable*(this: InitSql, tableName: string) {.base.} =
+        this.tableName = tableName
+
+method setDatabaseConnectionInfoInterface*(this: InitSql, databaseConnectionInfoInterface: DbConnectionInfo) {.base.} =
+        this.databaseConnectionInfoInterface = databaseConnectionInfoInterface
+
+method createTable*(this: InitSql, tableData: string): bool {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Creating Table: ")
             stringBuffer.append(tableData)
-            PreLogUtil.put(str(stringBuffer), self.INIT_SQL, "createTable()")
-            self.executeSQLStatement(tableData)
-            return True
-        except Exception as e:
+            PreLogUtil.put(stringBuffer.toString(), this.INIT_SQL, "createTable()")
+            this.executeSQLStatement(tableData)
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "createTable()", e)
-            return False
-    
+                PreLogUtil.putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, "createTable()", e)
+            return false
 
-    def dropTable(self) -> bool:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        sqlStatement: str = str(self.sqlStrings.DROP_TABLE) + self.tableName
+method dropTable*(this: InitSql): bool {.base, discardable.} =
+        var sqlStatement: string = jstr(this.sqlStrings.DROP_TABLE) & jstr(this.tableName)
         try:
-            self.executeSQLStatement(sqlStatement)
-            return True
-        except Exception as e:
+            this.executeSQLStatement(sqlStatement)
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "dropTables()", e)
-            return False
-    
+                PreLogUtil.putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, "dropTables()", e)
+            return false
 
-    def getRow(self, keysAndValues: HashMap) -> HashMap:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.SELECT_ALL_FROM)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.WHERE)
+method getRow*(this: InitSql, keysAndValues: HashMap): HashMap {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.SELECT_ALL_FROM)
+        stringBuffer.append(this.tableName)
+        stringBuffer.append(this.sqlStrings.WHERE)
         try:
-            result: HashMap = None
-            set: Set = keysAndValues.keySet()
-            keyArray: list[object] = set.toArray()
-            size: int = len(keyArray)
-            for i in range(0, size):
-                key: str = keyArray[i]
-                value: str = str(keysAndValues.get(key))
-                stringBuffer.append(key)
-                stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-                stringBuffer.append(self.getValue(value))
-                stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
-                    stringBuffer.append(self.sqlStrings.AND)
-            sqlStatement: str = str(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                PreLogUtil.put(str(self.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, self.INIT_SQL, self.METHOD_GET_ROW)
-            rset: ResultSet = self.executeSQLStatement(sqlStatement)
-            resultSetMetaData: ResultSetMetaData = rset.getMetaData()
+            var jresult: HashMap = nil
+            var set: Set = keysAndValues.keySet()
+            var keyArray: JArray[JObject] = set.toArray()
+            var size: int32 = keyArray.length
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    var key: string = jstr(keyArray[i])
+                    var value: string = jNewString(jstr(keysAndValues.get(key)))
+                    stringBuffer.append(key)
+                    stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
+                    stringBuffer.append(this.getValue(value))
+                    stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+                    if i < size -% 1:
+                        stringBuffer.append(this.sqlStrings.AND)
+            var sqlStatement: string = stringBuffer.toString()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                PreLogUtil.put(jstr(this.sqlStrings.SQL_STATEMENT_LABEL) & jstr(sqlStatement), this.INIT_SQL, this.METHOD_GET_ROW)
+            var rset: ResultSet = this.executeSQLStatement(sqlStatement)
+            var resultSetMetaData: ResultSetMetaData = rset.getMetaData()
             while rset.next():
-                result = self.stdUtil.createHashMap()
-                columnCount: int = resultSetMetaData.getColumnCount()
-                for index in range(1, columnCount + 1):
-                    columnName: str = resultSetMetaData.getColumnName(index)
-                    field: str = rset.getString(columnName)
-                    result.put(columnName, field)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    PreLogUtil.put(self.ROW_VALUE_LABEL + str(result), self.INIT_SQL, self.METHOD_GET_ROW)
-                return result
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.put(self.NO_RESULTS_IN_RESULT_SET, self.INIT_SQL, self.METHOD_GET_ROW)
-            return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT + str(stringBuffer), self.INIT_SQL, self.METHOD_GET_ROW, e)
-            return None
-    
+                jresult = this.stdUtil.createHashMap()
+                var columnCount: int32 = resultSetMetaData.getColumnCount()
+                block:
+                    var index: int32 = 1
+                    while index <= columnCount:
+                        defer: index = index +% 1
+                        var columnName: string = resultSetMetaData.getColumnName(index)
+                        var field: string = rset.getString(columnName)
+                        jresult.put(columnName, field)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    PreLogUtil.put(jstr(this.ROW_VALUE_LABEL) & jstr(jresult.toString()), this.INIT_SQL, this.METHOD_GET_ROW)
+                return jresult
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                PreLogUtil.put(this.NO_RESULTS_IN_RESULT_SET, this.INIT_SQL, this.METHOD_GET_ROW)
+            return nil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                PreLogUtil.putOE(jstr(this.FAILED_SQL_STATEMENT) & jstr(stringBuffer), this.INIT_SQL, this.METHOD_GET_ROW, e)
+            return nil
 
-    def updateWhere(self, key: str, value: str, updatedKeyValuePairs: HashMap) -> None:
-        with self._lock:
-            return self._updateWhere_unlocked(key, value, updatedKeyValuePairs)
-
-    def _updateWhere_unlocked(self, key: str, value: str, updatedKeyValuePairs: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.UPDATE)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.SET)
+method updateWhere*(this: InitSql, key: string, value: string, updatedKeyValuePairs: HashMap) {.base.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.UPDATE)
+        stringBuffer.append(this.tableName)
+        stringBuffer.append(this.sqlStrings.SET)
         try:
-            columnArray: list[object] = updatedKeyValuePairs.keySet().toArray()
-            size: int = len(columnArray)
-            for i in range(0, size):
-                columnName: str = str(columnArray[i])
-                stringBuffer.append(self.commonSeps.SPACE)
-                stringBuffer.append(columnName)
-                stringBuffer.append(self.EQUAL_QUOTE)
-                columnValue: str = updatedKeyValuePairs.get(columnName)
-                if columnValue is None:
-                    columnValue = self.stringUtil.EMPTY_STRING
-                else:
-                    pass
-                stringBuffer.append(self.getValue(columnValue))
-                stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
-                    stringBuffer.append(self.commonSeps.COMMA)
-            stringBuffer.append(self.sqlStrings.WHERE)
+            var columnArray: JArray[JObject] = updatedKeyValuePairs.keySet().toArray()
+            var size: int32 = columnArray.length
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    var columnName: string = columnArray[i].toString()
+                    stringBuffer.append(this.commonSeps.SPACE)
+                    stringBuffer.append(columnName)
+                    stringBuffer.append(this.EQUAL_QUOTE)
+                    var columnValue: string = jstr(updatedKeyValuePairs.get(columnName))
+                    if (jIsNil(columnValue)):
+                        columnValue = this.stringUtil.EMPTY_STRING
+                        discard
+                    else:
+                        discard
+                    stringBuffer.append(this.getValue(columnValue))
+                    stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+                    if i < size -% 1:
+                        stringBuffer.append(this.commonSeps.COMMA)
+            stringBuffer.append(this.sqlStrings.WHERE)
             stringBuffer.append(key)
-            stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
-            stringBuffer.append(self.getValue(value))
-            stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-            sqlStatement: str = str(stringBuffer)
-            self.executeSQLStatement(sqlStatement)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                PreLogUtil.put(self.SUCCESS_SQL_STATEMENT + sqlStatement, self.INIT_SQL, self.METHOD_UPDATE_WHERE)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT + str(stringBuffer), self.INIT_SQL, self.METHOD_UPDATE_WHERE, e)
-    
+            stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
+            stringBuffer.append(this.getValue(value))
+            stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
+            var sqlStatement: string = stringBuffer.toString()
+            this.executeSQLStatement(sqlStatement)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                PreLogUtil.put(jstr(this.SUCCESS_SQL_STATEMENT) & jstr(sqlStatement), this.INIT_SQL, this.METHOD_UPDATE_WHERE)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                PreLogUtil.putOE(jstr(this.FAILED_SQL_STATEMENT) & jstr(stringBuffer), this.INIT_SQL, this.METHOD_UPDATE_WHERE, e)
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.INSERT_INTO)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.VALUES)
+method insert*(this: InitSql, values: BasicArrayList) {.base.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.INSERT_INTO)
+        stringBuffer.append(this.tableName)
+        stringBuffer.append(this.sqlStrings.VALUES)
         try:
-            size: int = values.size()
-            for i in range(0, size - 1):
-                value: str = self.getValue(values.get(i))
-                stringBuffer.append(value)
-                stringBuffer.append(self.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
-            value: str = self.getValue(values.get(values.size() - 1))
+            let size: int32 = values.size()
+            block:
+                var i: int32 = 0
+                while i < size -% 1:
+                    defer: i = i +% 1
+                    var value: string = this.getValue(jstr(values.get(i)))
+                    stringBuffer.append(value)
+                    stringBuffer.append(this.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
+            let value: string = this.getValue(jstr(values.get(values.size() -% 1)))
             stringBuffer.append(value)
-            stringBuffer.append(self.INSERT_END)
-            sqlStatement: str = str(stringBuffer)
-            self.executeSQLStatement(sqlStatement)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                PreLogUtil.put(self.SUCCESS_SQL_STATEMENT + sqlStatement, self.INIT_SQL, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT + str(stringBuffer), self.INIT_SQL, self.INSERT, e)
-    
+            stringBuffer.append(this.INSERT_END)
+            let sqlStatement: string = stringBuffer.toString()
+            this.executeSQLStatement(sqlStatement)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                PreLogUtil.put(jstr(this.SUCCESS_SQL_STATEMENT) & jstr(sqlStatement), this.INIT_SQL, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                PreLogUtil.putOE(jstr(this.FAILED_SQL_STATEMENT) & jstr(stringBuffer.toString()), this.INIT_SQL, this.INSERT, e)
 
-    def getValue(self, value: str) -> str:
-        with self._lock:
-            return self._getValue_unlocked(value)
-
-    def _getValue_unlocked(self, value: str) -> str:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method getValue*(this: InitSql, value: string): string {.base, discardable.} =
         if StringValidationUtil.getInstance().isEmpty(value):
-            return self.stringUtil.EMPTY_STRING
+            return this.stringUtil.EMPTY_STRING
         else:
             return value
-    
 
-    # throws Exception, SQLException
-    def executeSQLStatement(self, statement: str) -> ResultSet:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+method executeSQLStatement*(this: InitSql, statement: string): ResultSet {.base, discardable.} =
         try:
-            if self.conn is None:
-                self.initialize()
-            stmt: Statement = self.conn.createStatement()
+            if (jIsNil(this.conn)):
+                this.initialize()
+            var stmt: Statement = this.conn.createStatement()
             stmt.execute(statement)
-            rset: ResultSet = stmt.getResultSet()
+            var rset: ResultSet = stmt.getResultSet()
             stmt.close()
             return rset
-        except SQLException as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "executeSQLStatement()", e)
-            raise e
-        except Exception as e:
-            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "executeSQLStatement()", e)
-            raise e
-    
-
-    # throws SQLException
-    def createConnection(self) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        try:
-            if self.useridAndPassword == True:
-                self.conn = DriverManager.getConnection(self.databaseConnectionInfoInterface.getUrl(), self.userid, self.password)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "SQLException"):
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, "executeSQLStatement()", e)
+                raise e
             else:
-                self.conn = DriverManager.getConnection(self.databaseConnectionInfoInterface.getUrl())
-        except SQLException as se:
-            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "createConnection()", se)
-            raise se
-    
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, "executeSQLStatement()", e)
+                raise e
 
-    # throws Exception
-    def initialize(self) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method createConnection*(this: InitSql) {.base.} =
+        try:
+            if this.useridAndPassword == true:
+                this.conn = DriverManager.getConnection(this.databaseConnectionInfoInterface.getUrl(), this.userid, this.password)
+                discard
+            else:
+                this.conn = DriverManager.getConnection(this.databaseConnectionInfoInterface.getUrl())
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "SQLException"):
+                let se = jexception
+                PreLogUtil.putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, "createConnection()", se)
+                raise se
+            else:
+                raise jcaught
+
+method initialize*(this: InitSql) {.base.} =
         try:
             try:
-                jdbcDriver: str = self.databaseConnectionInfoInterface.getJdbcDriver()
-                PreLogUtil.put(str(StringMaker().append("Loading DbConnnectionInfo: ").append(type(self.databaseConnectionInfoInterface).__module__ + "." + type(self.databaseConnectionInfoInterface).__qualname__).append(" Driver: ").append(jdbcDriver)), self.INIT_SQL, "initialize()")
-                Class.forName(jdbcDriver).newInstance()
-            except Exception as e:
+                let jdbcDriver: string = this.databaseConnectionInfoInterface.getJdbcDriver()
+                PreLogUtil.put(newStringMaker().append("Loading DbConnnectionInfo: ").append(jClassName(this.databaseConnectionInfoInterface)).append(" Driver: ").append(jdbcDriver).toString(), this.INIT_SQL, "initialize()")
+                jClassForName(jdbcDriver).newInstance()
+            except CatchableError as jcaught:
+                let e = jToException(jcaught)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                    PreLogUtil.putOE("LoadDriver Failed: " + str(self.databaseConnectionInfoInterface.getJdbcDriver()), self.INIT_SQL, "initialize()", e)
+                    PreLogUtil.putOE(jstr("LoadDriver Failed: ") & jstr(this.databaseConnectionInfoInterface.getJdbcDriver()), this.INIT_SQL, "initialize()", e)
                 raise e
-            if self.userid is None and self.password is None:
-                self.useridAndPassword = True
-            self.createConnection()
-        except Exception as se:
+            if (jIsNil(this.userid)) and (jIsNil(this.password)):
+                this.useridAndPassword = true
+            this.createConnection()
+        except CatchableError as jcaught:
+            let se = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "initialize()", se)
+                PreLogUtil.putOE(this.commonStrings.EXCEPTION, this.INIT_SQL, "initialize()", se)
             raise se
-    
 
-    def getDatabaseConnectionInfoInterface(self) -> DatabaseConnectionInfoInterface:
-        from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-        return self.databaseConnectionInfoInterface
-# from java.sql.Connection import Connection
-# from java.sql.DriverManager import DriverManager
-# from java.sql.ResultSet import ResultSet
-# from java.sql.ResultSetMetaData import ResultSetMetaData
-# from java.sql.SQLException import SQLException
-# from java.sql.Statement import Statement
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
-# from org.allbinary.logic.communication.sql.SqlTypeStrings import SqlTypeStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method getDatabaseConnectionInfoInterface*(this: InitSql): DatabaseConnectionInfoInterface {.base, discardable.} =
+        return this.databaseConnectionInfoInterface
 

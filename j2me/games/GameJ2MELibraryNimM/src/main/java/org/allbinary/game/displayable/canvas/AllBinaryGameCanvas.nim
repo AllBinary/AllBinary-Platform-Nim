@@ -237,7 +237,6 @@ converter jAsDisplayableInterface*(value: AllBinaryGameCanvas): DisplayableInter
 converter jAsGameCanvasRunnableInterface*(value: AllBinaryGameCanvas): GameCanvasRunnableInterface = cast[GameCanvasRunnableInterface](value)
 converter jAsRunnableInterface*(value: AllBinaryGameCanvas): RunnableInterface = cast[RunnableInterface](value)
 converter jAsPaintableInterface*(value: AllBinaryGameCanvas): PaintableInterface = cast[PaintableInterface](value)
-converter jAsItemStateListener*(value: AllBinaryGameCanvas): ItemStateListener = cast[ItemStateListener](value)
 converter jAsGameStateCompositeInterface*(value: AllBinaryGameCanvas): GameStateCompositeInterface = cast[GameStateCompositeInterface](value)
 converter jAsMenuListener*(value: AllBinaryGameCanvas): MenuListener = cast[MenuListener](value)
 converter jAsGameKeyEventSourceInterface*(value: AllBinaryGameCanvas): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
@@ -410,6 +409,23 @@ method isRunningInAnotherThread*(this: AllBinaryGameCanvas): bool {.base, discar
 method getType*(this: AllBinaryGameCanvas): int32 {.discardable.}
 method getTitle*(this: AllBinaryGameCanvas): string {.discardable.}
 method isPaused*(this: AllBinaryGameCanvas): bool {.discardable.}
+
+var AllBinaryGameCanvas_idValue: int32
+var AllBinaryGameCanvas_idSet = false
+proc id*(t: typedesc[AllBinaryGameCanvas]): int32 =
+    if not AllBinaryGameCanvas_idSet:
+        AllBinaryGameCanvas_idSet = true
+        AllBinaryGameCanvas_idValue = 0
+    AllBinaryGameCanvas_idValue
+
+var AllBinaryGameCanvas_TYPEValue: int32
+var AllBinaryGameCanvas_TYPESet = false
+proc TYPE*(t: typedesc[AllBinaryGameCanvas]): int32 =
+    if not AllBinaryGameCanvas_TYPESet:
+        AllBinaryGameCanvas_TYPESet = true
+        AllBinaryGameCanvas_TYPEValue = 2
+    AllBinaryGameCanvas_TYPEValue
+
 import javax/microedition/lcdui/ChoiceGroup as ChoiceGroupModule
 export ChoiceGroupModule
 import javax/microedition/lcdui/Font as FontModule
@@ -593,20 +609,6 @@ export FormInputProcessorModule
 import org/allbinary/game/displayable/canvas/SaveHighScoreRunnable as SaveHighScoreRunnableModule
 export SaveHighScoreRunnableModule
 
-var AllBinaryGameCanvas_idValue: int32
-var AllBinaryGameCanvas_idSet = false
-proc id*(t: typedesc[AllBinaryGameCanvas]): int32 =
-    if not AllBinaryGameCanvas_idSet:
-        AllBinaryGameCanvas_idSet = true
-        AllBinaryGameCanvas_idValue = 0
-    AllBinaryGameCanvas_idValue
-var AllBinaryGameCanvas_TYPEValue: int32
-var AllBinaryGameCanvas_TYPESet = false
-proc TYPE*(t: typedesc[AllBinaryGameCanvas]): int32 =
-    if not AllBinaryGameCanvas_TYPESet:
-        AllBinaryGameCanvas_TYPESet = true
-        AllBinaryGameCanvas_TYPEValue = 2
-    AllBinaryGameCanvas_TYPEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinaryGameCanvas(this: AllBinaryGameCanvas) =
@@ -701,6 +703,7 @@ proc initAllBinaryGameCanvas*(this: AllBinaryGameCanvas, commandListener: Comman
         if this.gameLayerManager.getGameInfo().getGameType() == this.gameTypeFactory.BOT or this.gameLayerManager.getGameInfo().getGameType() == this.gameTypeFactory.NONE:
             this.gameBehavior = DemoGameBehavior.getInstance()
             this.menuBehavior = BaseMenuBehavior.getInstance()
+            discard
         else:
             this.gameBehavior = BaseGameBehavior.getInstance()
             this.menuBehavior = this.getInGameMenuBehavior()
@@ -736,6 +739,7 @@ method getInGameMenuBehavior*(this: AllBinaryGameCanvas): BaseMenuBehavior {.bas
 method setCurrentThread*(this: AllBinaryGameCanvas) =
         if J2MEUtil.isHTML():
             jSuperStatement(procCall RunnableCanvas(this).setCurrentThreadFake())
+            discard
         else:
             jSuperStatement(procCall RunnableCanvas(this).setCurrentThread())
 
@@ -796,11 +800,13 @@ method initMenu2*(this: AllBinaryGameCanvas) {.base.} =
         let features: Features = Features.getInstance()
         if features.isFeature(this.touchFeatureFactory.TOUCH_ENABLED):
             this.mainMenuInputProcessor = newPopupCommandFormInputProcessor(newBasicArrayListD(), -1, this, scrollSelectionForm, PopupMenuInputProcessor(JObject(this.getPopupMenuInputProcessor())))
+            discard
         else:
             discard
         this.setMenuInputProcessor(this.getPopupMenuInputProcessor())
         if (not jSame(scrollSelectionForm, ScrollSelectionFormNoneFactory.getInstance())):
             this.setFormPaintable(newFormPaintable(scrollSelectionForm))
+            discard
         else:
             discard
         this.closeMenu()
@@ -865,6 +871,7 @@ method toggleMenu*(this: AllBinaryGameCanvas) =
             this.pause()
             this.updateMenu()
             this.popupMenu()
+            discard
         elif this.getMenuPaintable() == this.getFormPaintable():
             this.primaryPlayerQueue.add(SelectSound.getInstance())
             this.unPause()
@@ -905,6 +912,7 @@ method init*(this: AllBinaryGameCanvas, gameLayerManager: AllBinaryGameLayerMana
         if (not buffered):
             let BUFF_MESSAGE: string = "XXX Not Buffering Causes Concurrency Issues XXX"
             this.logUtil.putF(BUFF_MESSAGE, this, this.commonStrings.CONSTRUCTOR)
+            discard
         else:
             raise newJException("Exception", "Buffering is disabled")
         this.setGameInputProcessor(Processor.getInstance())
@@ -913,6 +921,7 @@ method init*(this: AllBinaryGameCanvas, gameLayerManager: AllBinaryGameLayerMana
             this.isCheating = true
             this.cheatProcessor = newCheatGameInputProcessor(this)
             this.gameKeyEventHandler.addListener(this.cheatProcessor)
+            discard
         else:
             this.isCheating = false
             this.cheatProcessor = NoPlayerGameInput.getInstance()
@@ -928,10 +937,12 @@ method init*(this: AllBinaryGameCanvas, gameLayerManager: AllBinaryGameLayerMana
 method notifyIntermission*(this: AllBinaryGameCanvas, enable: bool) =
         if enable:
             this.startIntermissionProcessor = this.realStartIntermissionProcessor
+            discard
         else:
             this.startIntermissionProcessor = Processor.getInstance()
         if enable:
             this.setIntermissionPaintable(this.getStartIntermissionPaintable())
+            discard
         else:
             this.setIntermissionPaintable(NullPaintable.getInstance())
 
@@ -1024,6 +1035,7 @@ method itemStateChanged*(this: AllBinaryGameCanvas, item: Item) =
                 let gameFeatureUtil: GameFeatureUtil = GameFeatureUtil.getInstance()
                 if gameFeatureUtil.isExclusive(itemLabel):
                     gameFeatureUtil.updateExclusiveForChoiceGroup(ChoiceGroup(JObject(item)))
+                    discard
                 else:
                     gameFeatureUtil.updateMultiple(ChoiceGroup(JObject(item)))
             this.sensorGameUpdateProcessor.process(this.gameLayerManager)
@@ -1042,10 +1054,13 @@ method updateScreenButtonPaintable2*(this: AllBinaryGameCanvas) {.base.} =
         if features.isFeature(this.touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS):
             this.setTouchPaintableP(this.getTouchButtonsPaintable())
             this.setStartLevel(this.gameLayerManager.getGameInfo().getCurrentLevel())
+            discard
         elif features.isFeature(this.touchFeatureFactory.SHOW_SCREEN_BUTTONS):
             this.setTouchPaintableP(this.getTouchButtonsPaintable())
+            discard
         elif features.isFeature(this.touchFeatureFactory.HIDE_SCREEN_BUTTONS):
             this.setTouchPaintableP(NullPaintable.getInstance())
+            discard
         else:
             this.setTouchPaintableP(NullPaintable.getInstance())
 
@@ -1125,6 +1140,7 @@ method updateEndGameProcessor*(this: AllBinaryGameCanvas) {.base.} =
 method updateEndGameProcessor2*(this: AllBinaryGameCanvas) {.base.} =
         if this.getGameState() == this.gameStateFactory.SHOW_END_RESULT_GAME_STATE or this.getGameState() == this.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE:
             this.setEndGameProcessor(this.realEndGameProcessor)
+            discard
         else:
             this.setEndGameProcessor(Processor.getInstance())
 
@@ -1183,6 +1199,7 @@ method buildGame*(this: AllBinaryGameCanvas, portion: int32) {.base.} =
         if this.getCustomCommandListener() == NullCommandListener.NULL_COMMAND_LISTENERStatic:
             this.logUtil.putF("Show Game Paintable in DemoCanvas Thread", this, this.BUILD_GAME)
             this.gameCanvasStartListener.showGamePaintable()
+            discard
         else:
             this.logUtil.putF("No GameCanvasStartListener", this, this.BUILD_GAME)
         this.colorFillPaintable.setBasicColorP(this.gameLayerManager.getBackgroundBasicColor())
@@ -1365,12 +1382,14 @@ method run2*(this: AllBinaryGameCanvas) {.base.} =
             currentDisplayableFactory.setRunnable(this.gameRunnable)
             currentDisplayableFactory.setDisplayable(this)
             OpenGLThreadUtil.getInstance().onResume()
+            discard
         elif features.isDefault(this.openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS):
             this.logUtil.putF(this.openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName(), this, this.commonStrings.RUN)
             OpenGLThreadUtil.getInstance().onResume()
             while this.isRunning():
                 this.run3()
             this.`end`()
+            discard
         else:
             this.logUtil.putF("this thread", this, this.commonStrings.RUN)
             while this.isRunning():

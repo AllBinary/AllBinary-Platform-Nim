@@ -23,6 +23,9 @@ export ArtificialIntelligenceInterfaceModule
 type
     ArtificialIntelligenceCompositeInterface* = ref object of JObject
 
+proc newArtificialIntelligenceCompositeInterface*(): ArtificialIntelligenceCompositeInterface = ArtificialIntelligenceCompositeInterface()
+
+
 
 method getArtificialIntelligenceInterface*(this: ArtificialIntelligenceCompositeInterface): ArtificialIntelligenceInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getArtificialIntelligenceInterface")

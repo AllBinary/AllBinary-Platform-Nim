@@ -40,6 +40,7 @@ method initDXY*(this: AllBinaryArrayImageRotationAnimationFactory, dx: int32, dy
 method getInstance*(this: AllBinaryArrayImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setImageArray*(this: AllBinaryArrayImageRotationAnimationFactory, imageArray: JArray[Image]) {.base.}
 method getAngleIncrement*(this: AllBinaryArrayImageRotationAnimationFactory): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
@@ -113,6 +114,12 @@ method setImageArray*(this: AllBinaryArrayImageRotationAnimationFactory, imageAr
 
 method getAngleIncrement*(this: AllBinaryArrayImageRotationAnimationFactory): int32 {.base, discardable.} =
         return this.angleIncrement
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryArrayImageRotationAnimationFactory() {.used.} =
+        discard AllBinaryArrayImageRotationAnimationFactory.createFactory(default(Image), default(int32), default(int32))
+        discard AllBinaryArrayImageRotationAnimationFactory.createFactoryA(default(Image), default(int32), default(int32), default(int32))
+
 
 when declared(newAllBinaryArrayImageRotationAnimationFactoryHook5):
     newAllBinaryArrayImageRotationAnimationFactoryHook5 = proc (image: Image, width: int32, height: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinaryArrayImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory)

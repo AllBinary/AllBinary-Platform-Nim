@@ -27,6 +27,7 @@ proc newTouchFeature*(name: string): TouchFeature
 proc initTouchFeature*(this: TouchFeature, name: string)
 
 
+
 proc initTouchFeature*(this: TouchFeature, name: string) =
         initFeature(this, name)
 

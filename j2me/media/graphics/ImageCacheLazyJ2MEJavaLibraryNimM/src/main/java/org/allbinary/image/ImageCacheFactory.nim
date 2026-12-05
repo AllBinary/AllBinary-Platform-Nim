@@ -50,3 +50,10 @@ proc getInstance*(t: typedesc[ImageCacheFactory]): ImageCache {.discardable.} =
 proc init*(t: typedesc[ImageCacheFactory]) =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageCacheFactory() {.used.} =
+        discard ImageCacheFactory.getInstance()
+        ImageCacheFactory.init()
+        discard ImageCacheFactory.IMAGE_CACHEPrivate
+
+

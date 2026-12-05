@@ -27,6 +27,7 @@ type
 proc newDemoLimitedCommandTextItemArrayFactory*(): DemoLimitedCommandTextItemArrayFactory
 proc getInstance*(t: typedesc[DemoLimitedCommandTextItemArrayFactory]): DemoLimitedCommandTextItemArrayFactory {.discardable.}
 method getCommandTextItemArrayFactory*(this: DemoLimitedCommandTextItemArrayFactory): CommandTextItemArrayFactory {.base, discardable.}
+
 import org/allbinary/graphics/form/item/LimitCommandsVisitor as LimitCommandsVisitorModule
 export LimitCommandsVisitorModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[DemoLimitedCommandTextItemArrayFactory]): DemoLimited
         DemoLimitedCommandTextItemArrayFactory_instanceSet = true
         DemoLimitedCommandTextItemArrayFactory_instanceValue = newDemoLimitedCommandTextItemArrayFactory()
     DemoLimitedCommandTextItemArrayFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDemoLimitedCommandTextItemArrayFactory(this: DemoLimitedCommandTextItemArrayFactory) =
@@ -55,4 +57,10 @@ proc getInstance*(t: typedesc[DemoLimitedCommandTextItemArrayFactory]): DemoLimi
 
 method getCommandTextItemArrayFactory*(this: DemoLimitedCommandTextItemArrayFactory): CommandTextItemArrayFactory {.base, discardable.} =
         return this.commandTextItemArrayFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckDemoLimitedCommandTextItemArrayFactory() {.used.} =
+        discard DemoLimitedCommandTextItemArrayFactory.getInstance()
+        discard DemoLimitedCommandTextItemArrayFactory.instance
+
 

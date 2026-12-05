@@ -35,6 +35,7 @@ method write*(this: LicenseInitInfoUtil, initData: LicenseInitInfo) {.base.}
 method read*(this: LicenseInitInfoUtil): LicenseInitInfo {.base, discardable.}
 method readAgain*(this: LicenseInitInfoUtil, initializeCounter: int32): LicenseInitInfo {.base, discardable.}
 
+
 var LicenseInitInfoUtil_instanceValue: LicenseInitInfoUtil
 var LicenseInitInfoUtil_instanceSet = false
 proc instance*(t: typedesc[LicenseInitInfoUtil]): LicenseInitInfoUtil =
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[LicenseInitInfoUtil]): LicenseInitInfoUtil =
         LicenseInitInfoUtil_instanceSet = true
         LicenseInitInfoUtil_instanceValue = newLicenseInitInfoUtil()
     LicenseInitInfoUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLicenseInitInfoUtil(this: LicenseInitInfoUtil) =
@@ -76,4 +78,10 @@ method readAgain*(this: LicenseInitInfoUtil, initializeCounter: int32): LicenseI
         licenseInitInfo.clearServers()
         licenseInitInfo.addServer(this.OFFICIAL_ALLBINARY_SERVICES_SERVER)
         return licenseInitInfo
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseInitInfoUtil() {.used.} =
+        discard LicenseInitInfoUtil.getInstance()
+        discard LicenseInitInfoUtil.instance
+
 

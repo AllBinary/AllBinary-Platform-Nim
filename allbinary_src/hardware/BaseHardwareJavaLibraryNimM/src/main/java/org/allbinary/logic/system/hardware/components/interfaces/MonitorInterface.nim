@@ -21,4 +21,7 @@ import allbinary_java
 type
     MonitorInterface* = ref object of JObject
 
+proc newMonitorInterface*(): MonitorInterface = MonitorInterface()
+
+
 

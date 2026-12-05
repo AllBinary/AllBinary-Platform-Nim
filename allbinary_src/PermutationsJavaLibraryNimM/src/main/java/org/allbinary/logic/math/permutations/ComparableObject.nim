@@ -23,6 +23,7 @@ type
 
 proc newComparableObject*(): ComparableObject
 method compareTo*(this: ComparableObject, anyType: JObject): int32 {.discardable.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 

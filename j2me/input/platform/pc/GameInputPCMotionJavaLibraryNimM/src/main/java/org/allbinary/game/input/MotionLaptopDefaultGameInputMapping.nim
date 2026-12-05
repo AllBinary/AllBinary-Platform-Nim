@@ -25,6 +25,7 @@ type
 
 proc newMotionLaptopDefaultGameInputMapping*(): MotionLaptopDefaultGameInputMapping
 proc initMotionLaptopDefaultGameInputMapping*(this: MotionLaptopDefaultGameInputMapping)
+
 import org/allbinary/game/configuration/persistance/GamePersistanceStrings as GamePersistanceStringsModule
 export GamePersistanceStringsModule
 import org/allbinary/game/input/mapping/InputToGameKeyMapping as InputToGameKeyMappingModule

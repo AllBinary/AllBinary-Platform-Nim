@@ -33,6 +33,7 @@ proc initIconLayer*(this: IconLayer, animationInterface: Animation, width: int32
 method paint*(this: IconLayer, graphics: Graphics)
 method paintThreed*(this: IconLayer, graphics: Graphics)
 method getAnimationInterface*(this: IconLayer): Animation {.base, discardable.}
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule
@@ -51,6 +52,7 @@ proc NULL_ICON_LAYER*(t: typedesc[IconLayer]): IconLayer =
         IconLayer_NULL_ICON_LAYERSet = true
         IconLayer_NULL_ICON_LAYERValue = newIconLayer(NullAnimationFactory.getFactoryInstance().getInstance(0), 0, 0)
     IconLayer_NULL_ICON_LAYERValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsIconLayer(this: IconLayer) =
@@ -74,6 +76,11 @@ method paintThreed*(this: IconLayer, graphics: Graphics) =
 
 method getAnimationInterface*(this: IconLayer): Animation {.base, discardable.} =
         return this.animationInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckIconLayer() {.used.} =
+        discard IconLayer.NULL_ICON_LAYER
+
 
 when declared(newIconLayerHook3):
     newIconLayerHook3 = proc (animationInterface: Animation, width: int32, height: int32): AllBinaryLayer = newIconLayer(animationInterface, width, height)

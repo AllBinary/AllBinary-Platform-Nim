@@ -27,6 +27,9 @@ export AllBinaryLayerManagerModule
 type
     SalvoInterface* = ref object of JObject
 
+proc newSalvoInterface*(): SalvoInterface = SalvoInterface()
+
+
 
 method process*(this: SalvoInterface, allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16) {.base.} =
         raise newJException("AbstractMethodError", "process")

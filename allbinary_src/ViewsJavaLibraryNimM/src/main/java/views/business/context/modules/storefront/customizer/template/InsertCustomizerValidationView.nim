@@ -1,179 +1,210 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.template
 
-from __future__ import annotations
-
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
 #Sets Template Type
-class InsertCustomizerValidationView(HttpStoreComponentView, ValidationComponentInterface):
+type
+    InsertCustomizerValidationView* = ref object of HttpStoreComponentView
+        logUtilOfInsertCustomizerValidationView*: LogUtil
+        viewName*: string
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.viewName: str = None
+converter jAsValidationComponentInterface*(value: InsertCustomizerValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: InsertCustomizerValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: InsertCustomizerValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: InsertCustomizerValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: InsertCustomizerValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newInsertCustomizerValidationView*(transformInfoInterface: TransformInfoInterface): InsertCustomizerValidationView
+proc initInsertCustomizerValidationView*(this: InsertCustomizerValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: InsertCustomizerValidationView): bool {.base, discardable.}
+method validationInfo*(this: InsertCustomizerValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: InsertCustomizerValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: InsertCustomizerValidationView, document: Document): Node {.base, discardable.}
+method view*(this: InsertCustomizerValidationView): string {.discardable.}
+method getTransformInfoInterface*(this: InsertCustomizerValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/transform/info/TransformInfoEntityBuilder as TransformInfoEntityBuilderModule
+export TransformInfoEntityBuilderModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/transform/TransformFactory as TransformFactoryModule
+export TransformFactoryModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/info/GeneratorTransformInfoData as GeneratorTransformInfoDataModule
+export GeneratorTransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfo as TransformInfoModule
+export TransformInfoModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfosData as TransformInfosDataModule
+export TransformInfosDataModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import views/business/context/modules/storefront/customizer/template/objectConfig/InsertTemplateCustomizerTransformInfoObjectConfig as InsertTemplateCustomizerTransformInfoObjectConfigModule
+export InsertTemplateCustomizerTransformInfoObjectConfigModule
+import views/business/context/modules/storefront/customizer/template/objectConfig/NoTemplateTransformInfoObjectConfig as NoTemplateTransformInfoObjectConfigModule
+export NoTemplateTransformInfoObjectConfigModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/ValidationOnlyTempUtil as ValidationOnlyTempUtilModule
+export ValidationOnlyTempUtilModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsInsertCustomizerValidationView(this: InsertCustomizerValidationView) =
+    this.logUtilOfInsertCustomizerValidationView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
-        requestHashMap: HashMap = RequestParams(self.getPageContext()).toHashMap()
-        self.viewName = requestHashMap.get(TransformInfoData.getInstance().NAME)
-    
+proc initInsertCustomizerValidationView*(this: InsertCustomizerValidationView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsInsertCustomizerValidationView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfInsertCustomizerValidationView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStrings.CONSTRUCTOR)
+        var requestHashMap: HashMap = newRequestParams(this.getPageContext()).toHashMap()
+        this.viewName = jstr(requestHashMap.get(TransformInfoData.getInstance().NAME))
 
-    def isValid(self) -> bool:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-        from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-        from org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData import GeneratorTransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig import InsertTemplateCustomizerTransformInfoObjectConfig
-        from views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig import NoTemplateTransformInfoObjectConfig
+proc newInsertCustomizerValidationView*(transformInfoInterface: TransformInfoInterface): InsertCustomizerValidationView =
+    result = InsertCustomizerValidationView()
+    initInsertCustomizerValidationView(result, transformInfoInterface)
+
+method isValid*(this: InsertCustomizerValidationView): bool {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Started Validation", self, self.commonStrings.IS_VALID)
-            isValid: bool = True
-            if StringValidationUtil.getInstance().isEmpty(self.viewName):
-                isValid = False
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfInsertCustomizerValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID)
+            var isValid: bool = true
+            if StringValidationUtil.getInstance().isEmpty(this.viewName):
+                isValid = false
+                discard
             else:
-                objectConfig: NoTemplateTransformInfoObjectConfig = NoTemplateTransformInfoObjectConfig(self.getTransformInfoInterface(), self.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
-                componentVector: BasicArrayList = objectConfig.getGroupTransforms()
-                size: int = componentVector.size()
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    stringBuffer: StringMaker = StringMaker()
+                var objectConfig: NoTemplateTransformInfoObjectConfig = newNoTemplateTransformInfoObjectConfig(this.getTransformInfoInterface(), this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
+                let componentVector: BasicArrayList = objectConfig.getGroupTransforms()
+                let size: int32 = componentVector.size()
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Pointing ")
                     stringBuffer.appendint(componentVector.size())
                     stringBuffer.append(" Components")
-                    self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-                for index in range(0, size):
-                    transformInfo: TransformInfo = componentVector.get(index)
-                    transformInfoName: str = transformInfo.getName()
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Setting Template Component with ViewName: " + transformInfoName, self, self.commonStrings.IS_VALID)
-                    componentInterface: TransformInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, transformInfoName, self.getTransformInfoInterface())
-                    templateViewObjectConfig: InsertTemplateCustomizerTransformInfoObjectConfig = InsertTemplateCustomizerTransformInfoObjectConfig(componentInterface.getTransformInfoInterface(), componentInterface.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
-                    storeName: str = self.getTransformInfoInterface().getStoreName()
-                    endIndex: int = self.viewName.find(storeName) + len(storeName)
-                    storePrepend: str = self.viewName[0:endIndex]
-                    viewNamePostfix: str = self.viewName[endIndex:len(self.viewName)]
-                    newViewNameStringBuffer: StringMaker = StringMaker()
-                    newViewNameStringBuffer.append(storePrepend)
-                    commonSeps: CommonSeps = CommonSeps.getInstance()
-                    transformInfosData: TransformInfosData = TransformInfosData.getInstance()
-                    if transformInfoName.find(transformInfosData.SMALL_PREVIEW) >= 0:
+                    this.logUtilOfInsertCustomizerValidationView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var transformInfo: TransformInfo = TransformInfo(JObject(componentVector.get(index)))
+                        var transformInfoName: string = transformInfo.getName()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                            this.logUtilOfInsertCustomizerValidationView.putF(jstr("Setting Template Component with ViewName: ") & jstr(transformInfoName), this, this.commonStrings.IS_VALID)
+                        var componentInterface: TransformInterface = TransformFactory.getInstance().getInstance(this.abeClientInformation, transformInfoName, this.getTransformInfoInterface())
+                        var templateViewObjectConfig: InsertTemplateCustomizerTransformInfoObjectConfig = newInsertTemplateCustomizerTransformInfoObjectConfig(componentInterface.getTransformInfoInterface(), componentInterface.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
+                        var storeName: string = this.getTransformInfoInterface().getStoreName()
+                        var endIndex: int32 = jIndexOf(this.viewName, storeName) +% jLength(storeName)
+                        var storePrepend: string = jSubstring(this.viewName, 0, endIndex)
+                        var viewNamePostfix: string = jSubstring(this.viewName, endIndex, jLength(this.viewName))
+                        var newViewNameStringBuffer: StringMaker = newStringMaker()
+                        newViewNameStringBuffer.append(storePrepend)
+                        var commonSeps: CommonSeps = CommonSeps.getInstance()
+                        var transformInfosData: TransformInfosData = TransformInfosData.getInstance()
+                        if jIndexOf(transformInfoName, transformInfosData.SMALL_PREVIEW) >= 0:
+                            newViewNameStringBuffer.append(commonSeps.SPACE)
+                            newViewNameStringBuffer.append(transformInfosData.SMALL_PREVIEW)
+                            discard
+                        elif jIndexOf(transformInfoName, transformInfosData.PREVIEW) >= 0:
+                            newViewNameStringBuffer.append(commonSeps.SPACE)
+                            newViewNameStringBuffer.append(transformInfosData.PREVIEW)
                         newViewNameStringBuffer.append(commonSeps.SPACE)
-                        newViewNameStringBuffer.append(transformInfosData.SMALL_PREVIEW)
-                    elif transformInfoName.find(transformInfosData.PREVIEW) >= 0:
-                        newViewNameStringBuffer.append(commonSeps.SPACE)
-                        newViewNameStringBuffer.append(transformInfosData.PREVIEW)
-                    newViewNameStringBuffer.append(commonSeps.SPACE)
-                    newViewNameStringBuffer.append(viewNamePostfix)
-                    if transformInfoName.find(GeneratorTransformInfoData.NAME) >= 0:
-                        newViewNameStringBuffer.append(commonSeps.SPACE)
-                        newViewNameStringBuffer.append(GeneratorTransformInfoData.NAME)
-                    newViewName: str = str(newViewNameStringBuffer)
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                        stringBuffer: StringMaker = StringMaker()
-                        stringBuffer.append("Template Component: ")
-                        stringBuffer.append(transformInfoName)
-                        stringBuffer.append("\n Now Pointing To View Name: ")
-                        stringBuffer.append(newViewName)
-                        self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-                    templateViewObjectConfig.set(newViewName)
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                        stringBuffer: StringMaker = StringMaker()
-                        stringBuffer.append("Template Component: ")
-                        stringBuffer.append(transformInfoName)
-                        stringBuffer.append("\n with ObjectConfig: ")
-                        stringBuffer.append(str(templateViewObjectConfig))
-                        self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-                    componentInterface.getTransformInfoInterface().setObjectConfigInterface(templateViewObjectConfig)
-                    updatedTransformInfoHashMap: HashMap = componentInterface.getTransformInfoInterface().toHashMap()
-                    TransformInfoEntityBuilder.getInstance().update(updatedTransformInfoHashMap)
+                        newViewNameStringBuffer.append(viewNamePostfix)
+                        if jIndexOf(transformInfoName, GeneratorTransformInfoData.NAME) >= 0:
+                            newViewNameStringBuffer.append(commonSeps.SPACE)
+                            newViewNameStringBuffer.append(GeneratorTransformInfoData.NAME)
+                        let newViewName: string = newViewNameStringBuffer.toString()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                            var stringBuffer: StringMaker = newStringMaker()
+                            stringBuffer.append("Template Component: ")
+                            stringBuffer.append(transformInfoName)
+                            stringBuffer.append("\n Now Pointing To View Name: ")
+                            stringBuffer.append(newViewName)
+                            this.logUtilOfInsertCustomizerValidationView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+                        templateViewObjectConfig.set(newViewName)
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                            var stringBuffer: StringMaker = newStringMaker()
+                            stringBuffer.append("Template Component: ")
+                            stringBuffer.append(transformInfoName)
+                            stringBuffer.append("\n with ObjectConfig: ")
+                            stringBuffer.append(templateViewObjectConfig.toString())
+                            this.logUtilOfInsertCustomizerValidationView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+                        componentInterface.getTransformInfoInterface().setObjectConfigInterface(templateViewObjectConfig)
+                        var updatedTransformInfoHashMap: HashMap = componentInterface.getTransformInfoInterface().toHashMap()
+                        TransformInfoEntityBuilder.getInstance().update(updatedTransformInfoHashMap)
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertCustomizerValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: InsertCustomizerValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Error: Template Name Is Empty.")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertCustomizerValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: InsertCustomizerValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: InsertCustomizerValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def view(self) -> str:
-        return self.views.ValidationOnlyTempUtil.getInstance().view(self)
-    
+method view*(this: InsertCustomizerValidationView): string {.discardable.} =
+        return ValidationOnlyTempUtil.getInstance().view(this)
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-# from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-# from org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData import GeneratorTransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig import InsertTemplateCustomizerTransformInfoObjectConfig
-# from views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig import NoTemplateTransformInfoObjectConfig
+method getTransformInfoInterface*(this: InsertCustomizerValidationView): TransformInfoInterface {.discardable.} =
+        return procCall HttpStoreComponentView(this).getTransformInfoInterface()
 
+when declared(newInsertCustomizerValidationViewHook1):
+    newInsertCustomizerValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newInsertCustomizerValidationView(transformInfoInterface)
 

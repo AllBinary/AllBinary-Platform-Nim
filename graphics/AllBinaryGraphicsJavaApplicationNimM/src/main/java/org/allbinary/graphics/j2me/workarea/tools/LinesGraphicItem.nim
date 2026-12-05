@@ -1,407 +1,465 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Double as DoubleModule
+export DoubleModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/input/GameInputStrings as GameInputStringsModule
+export GameInputStringsModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasDom as CanvasDomModule
+export CanvasDomModule
+import org/allbinary/graphics/j2me/workarea/canvas/IntegerDimension as IntegerDimensionModule
+export IntegerDimensionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemInterface as GraphicItemInterfaceModule
+export GraphicItemInterfaceModule
+import org/allbinary/graphics/j2me/workarea/tools/Color as ColorModule
+export ColorModule
+import org/allbinary/graphics/j2me/workarea/tools/Points as PointsModule
+export PointsModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
 
-import math
-import threading
-from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
+type
+    LinesGraphicItem* = ref object of GraphicItemInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        gameInputStrings*: GameInputStrings
+        treeNode*: DefaultMutableTreeNode
+        pointTreeNodeVector*: BasicArrayList
+        currentMousePoint*: GPoint
+        fulcrumPoint*: GPoint
+        active*: bool
+        theta*: float64
+        color*: Color
+        points*: Points
+
+proc newLinesGraphicItem*(): LinesGraphicItem
+proc newLinesGraphicItem*(linesNode: Node): LinesGraphicItem
+proc initLinesGraphicItem*(this: LinesGraphicItem)
+proc initLinesGraphicItem*(this: LinesGraphicItem, linesNode: Node)
+method init*(this: LinesGraphicItem) {.base.}
+method translate*(this: LinesGraphicItem, x: int32, y: int32)
+method setRotate*(this: LinesGraphicItem, theta: float64)
+method addRotate*(this: LinesGraphicItem, theta: float64)
+method setAngle*(this: LinesGraphicItem, angle: float64)
+method addAngle*(this: LinesGraphicItem, angle: float64)
+method getTreeNode*(this: LinesGraphicItem): MutableTreeNode {.discardable.}
+method getName*(this: LinesGraphicItem): string {.discardable.}
+proc getStaticName*(t: typedesc[LinesGraphicItem]): string {.discardable.}
+method addPoint*(this: LinesGraphicItem, pointNodes: NodeList)
+method addPoint*(this: LinesGraphicItem, point: GPoint)
+method removePoint*(this: LinesGraphicItem): GPoint {.discardable.}
+method isActive*(this: LinesGraphicItem): bool {.discardable.}
+method deactivate*(this: LinesGraphicItem)
+method activate*(this: LinesGraphicItem)
+method duplicatePoints*(this: LinesGraphicItem, list: BasicArrayList) {.base.}
+method duplicate*(this: LinesGraphicItem): GraphicItemInterface {.discardable.}
+method getAngle*(this: LinesGraphicItem): float64 {.discardable.}
+method setFulcrumPoint*(this: LinesGraphicItem, point: GPoint)
+method paint*(this: LinesGraphicItem, g: Graphics, canvasAngle: float64, dimension: IntegerDimension, x: int32, y: int32)
+method toDom*(this: LinesGraphicItem, canvasDom: CanvasDom): Node {.discardable.}
+method isValid*(this: LinesGraphicItem): bool {.discardable.}
+method getPointsInterface*(this: LinesGraphicItem): Points {.discardable.}
+method setPointsInterface*(this: LinesGraphicItem, points: Points)
+method getColor*(this: LinesGraphicItem): Color {.base, discardable.}
+method setColor*(this: LinesGraphicItem, color: Color)
+method mouseClicked*(this: LinesGraphicItem, mouseEvent: MouseEvent, x: int32, y: int32)
+method mouseEntered*(this: LinesGraphicItem, mouseEvent: MouseEvent)
+method mouseExited*(this: LinesGraphicItem, mouseEvent: MouseEvent)
+method mousePressed*(this: LinesGraphicItem, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method mouseReleased*(this: LinesGraphicItem, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method mouseDragged*(this: LinesGraphicItem, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method mouseMoved*(this: LinesGraphicItem, mouseEvent: MouseEvent, x: int32, y: int32)
+method keyPressed*(this: LinesGraphicItem, keyEvent: KeyEvent)
+method keyReleased*(this: LinesGraphicItem, keyEvent: KeyEvent)
+method keyTyped*(this: LinesGraphicItem, keyEvent: KeyEvent)
+
+var LinesGraphicItem_RECTValue: string
+var LinesGraphicItem_RECTSet = false
+proc RECT*(t: typedesc[LinesGraphicItem]): string =
+    if not LinesGraphicItem_RECTSet:
+        LinesGraphicItem_RECTSet = true
+        LinesGraphicItem_RECTValue = "rect"
+    LinesGraphicItem_RECTValue
+
+var LinesGraphicItem_ARCValue: string
+var LinesGraphicItem_ARCSet = false
+proc ARC*(t: typedesc[LinesGraphicItem]): string =
+    if not LinesGraphicItem_ARCSet:
+        LinesGraphicItem_ARCSet = true
+        LinesGraphicItem_ARCValue = "arc"
+    LinesGraphicItem_ARCValue
+
+var LinesGraphicItem_STRINGStaticValue: string
+var LinesGraphicItem_STRINGStaticSet = false
+proc STRINGStatic*(t: typedesc[LinesGraphicItem]): string =
+    if not LinesGraphicItem_STRINGStaticSet:
+        LinesGraphicItem_STRINGStaticSet = true
+        LinesGraphicItem_STRINGStaticValue = "string"
+    LinesGraphicItem_STRINGStaticValue
+
+var LinesGraphicItem_CHARValue: string
+var LinesGraphicItem_CHARSet = false
+proc CHAR*(t: typedesc[LinesGraphicItem]): string =
+    if not LinesGraphicItem_CHARSet:
+        LinesGraphicItem_CHARSet = true
+        LinesGraphicItem_CHARValue = "char"
+    LinesGraphicItem_CHARValue
+
+var LinesGraphicItem_IMAGEValue: string
+var LinesGraphicItem_IMAGESet = false
+proc IMAGE*(t: typedesc[LinesGraphicItem]): string =
+    if not LinesGraphicItem_IMAGESet:
+        LinesGraphicItem_IMAGESet = true
+        LinesGraphicItem_IMAGEValue = "image"
+    LinesGraphicItem_IMAGEValue
+
+var LinesGraphicItem_itemValue: int32
+var LinesGraphicItem_itemSet = false
+proc item*(t: typedesc[LinesGraphicItem]): int32 =
+    if not LinesGraphicItem_itemSet:
+        LinesGraphicItem_itemSet = true
+        LinesGraphicItem_itemValue = 0
+    LinesGraphicItem_itemValue
+proc `item=`*(t: typedesc[LinesGraphicItem], value: int32) =
+    LinesGraphicItem_itemSet = true
+    LinesGraphicItem_itemValue = value
+
+var LinesGraphicItem_NAMEValue: string
+var LinesGraphicItem_NAMESet = false
+proc NAME*(t: typedesc[LinesGraphicItem]): string =
+    if not LinesGraphicItem_NAMESet:
+        LinesGraphicItem_NAMESet = true
+        LinesGraphicItem_NAMEValue = "Line Tool"
+    LinesGraphicItem_NAMEValue
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/dom/DomHelper as DomHelperModule
+export DomHelperModule
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/graphics/j2me/StatusFactory as StatusFactoryModule
+export StatusFactoryModule
+import org/allbinary/graphics/pipeline/BasicGraphicsPipeline as BasicGraphicsPipelineModule
+export BasicGraphicsPipelineModule
+import org/allbinary/math/PositionStrings as PositionStringsModule
+export PositionStringsModule
+import org/allbinary/graphics/j2me/workarea/tools/PointsDomUtil as PointsDomUtilModule
+export PointsDomUtilModule
+import org/allbinary/graphics/j2me/workarea/tools/Graphics2D as Graphics2DModule
+export Graphics2DModule
+import org/allbinary/graphics/j2me/workarea/tools/BasicStroke as BasicStrokeModule
+export BasicStrokeModule
+import org/allbinary/graphics/j2me/workarea/tools/PointsUtil as PointsUtilModule
+export PointsUtilModule
 
 
-class LinesGraphicItem(GraphicItemInterface):
-    RECT: str = "rect"
-    ARC: str = "arc"
-    STRING: str = "string"
-    CHAR: str = "char"
-    IMAGE: str = "image"
-    item: int = 0
-    NAME: str = "Line Tool"
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.input.GameInputStrings import GameInputStrings
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.gameInputStrings: GameInputStrings = GameInputStrings.getInstance()
-        self.treeNode: DefaultMutableTreeNode = None
-        self.pointTreeNodeVector: BasicArrayList = None
-        self.currentMousePoint: GPoint = None
-        self.fulcrumPoint: GPoint = None
-        self.active: bool = False
-        self.theta: float = 0.0
-        self.color: Color = Color(int(BasicColorFactory.getInstance().WHITE))
-        self.points: Points = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsLinesGraphicItem(this: LinesGraphicItem) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.gameInputStrings = GameInputStrings.getInstance()
     
+    
+    
+    
+    this.active = false
+    this.theta = 0.0
+    this.color = newColor(BasicColorFactory.getInstance().WHITE.intValue())
+    
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.Points import Points
-        self._init_fields()
-        self.points = Points()
+proc initLinesGraphicItem*(this: LinesGraphicItem) =
+        this.initFieldsLinesGraphicItem()
+        this.points = newPoints()
         try:
-            self.init()
-            self.active = True
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-    
+            this.init()
+            this.active = true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
-    def _constructor1(self, linesNode: Node) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.Points import Points
-        from org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
-        from org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.points = Points()
-        self.init()
-        self.active = False
-        lineNodes: BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(linesNode.getChildNodes())
-        numberOfLines: int = lineNodes.size()
-        for index in range(0, numberOfLines):
-            lineNode: Node = lineNodes.get(index)
-            pointNodes: BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(lineNode.getChildNodes())
-            pointOneNode: Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTONE, pointNodes)
-            self.addPoint(pointOneNode.getChildNodes())
-            if index == numberOfLines - 1:
-                pointTwoNode: Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTTWO, pointNodes)
-                self.addPoint(pointTwoNode.getChildNodes())
+proc newLinesGraphicItem*(): LinesGraphicItem =
+    result = LinesGraphicItem()
+    initLinesGraphicItem(result)
+
+proc initLinesGraphicItem*(this: LinesGraphicItem, linesNode: Node) =
+        this.initFieldsLinesGraphicItem()
+        this.points = newPoints()
+        this.init()
+        this.active = false
+        var lineNodes: BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(linesNode.getChildNodes())
+        var numberOfLines: int32 = lineNodes.size()
+        block:
+            var index: int32 = 0
+            while index < numberOfLines:
+                defer: index = index +% 1
+                var lineNode: Node = Node(JObject(lineNodes.get(index)))
+                var pointNodes: BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(lineNode.getChildNodes())
+                var pointOneNode: Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTONE, pointNodes)
+                this.addPoint(pointOneNode.getChildNodes())
+                if index == numberOfLines -% 1:
+                    var pointTwoNode: Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTTWO, pointNodes)
+                    this.addPoint(pointTwoNode.getChildNodes())
         if numberOfLines == 0:
-            raise Exception("Lines node does not contain a line")
-    
+            raise newJException("Exception", "Lines node does not contain a line")
 
-    # throws Exception
-    def init(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.graphics.PointFactory import PointFactory
-        self.treeNode = DefaultMutableTreeNode(PointsDomUtil.getInstance().LINES + LinesGraphicItem.item)
-        LinesGraphicItem.item += 1
-        self.points.init()
-        self.pointTreeNodeVector = BasicArrayListD()
-        self.fulcrumPoint = PointFactory.getInstance().createXY(0, 0)
-    
+proc newLinesGraphicItem*(linesNode: Node): LinesGraphicItem =
+    result = LinesGraphicItem()
+    initLinesGraphicItem(result, linesNode)
 
-    # throws Exception
-    def translate(self, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.Points import Points
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
-        StatusFactory.getInstance().setStatus("Translating: " + str(self.points.getPoints()))
-        basicGraphicsPipeline: BasicGraphicsPipeline = BasicGraphicsPipeline(self.points.getPoints())
+method init*(this: LinesGraphicItem) {.base.} =
+        this.treeNode = newDefaultMutableTreeNode(jstr(PointsDomUtil.getInstance().LINES) & jstr(LinesGraphicItem.item))
+        LinesGraphicItem.item = LinesGraphicItem.item +% 1
+        this.points.init()
+        this.pointTreeNodeVector = newBasicArrayListD()
+        this.fulcrumPoint = PointFactory.getInstance().createXY(0, 0)
+
+method translate*(this: LinesGraphicItem, x: int32, y: int32) =
+        StatusFactory.getInstance().setStatus(jstr("Translating: ") & jstr(this.points.getPoints()))
+        var basicGraphicsPipeline: BasicGraphicsPipeline = newBasicGraphicsPipeline(this.points.getPoints())
         basicGraphicsPipeline.translate(x, y)
-        self.points = Points()
-        self.points.addPoints(basicGraphicsPipeline.getMatrix())
-    
+        this.points = newPoints()
+        this.points.addPoints(basicGraphicsPipeline.getMatrix())
 
-    def setRotate(self, theta: float) -> None:
-        while theta > 2 * Math.PI:
-            theta -= 2 * Math.PI
+method setRotate*(this: LinesGraphicItem, theta: float64) =
+        var theta = theta
+        while theta > 2 *% Math.PI:
+            theta = theta - (2 *% Math.PI)
         while theta < 0.0:
-            theta += 2 * Math.PI
-        self.theta = theta
-    
+            theta = theta + (2 *% Math.PI)
+        this.theta = theta
 
-    def addRotate(self, theta: float) -> None:
-        self.setRotate(self.theta + theta)
-    
+method addRotate*(this: LinesGraphicItem, theta: float64) =
+        this.setRotate(this.theta + theta)
 
-    def setAngle(self, angle: float) -> None:
-        self.setRotate(math.radians(angle))
-    
+method setAngle*(this: LinesGraphicItem, angle: float64) =
+        this.setRotate(jtoRadians(angle))
 
-    def addAngle(self, angle: float) -> None:
-        self.setRotate(self.theta + math.radians(angle))
-    
+method addAngle*(this: LinesGraphicItem, angle: float64) =
+        this.setRotate(this.theta + jtoRadians(angle))
 
-    def getTreeNode(self) -> MutableTreeNode:
-        return self.treeNode
-    
+method getTreeNode*(this: LinesGraphicItem): MutableTreeNode {.discardable.} =
+        return MutableTreeNode(JObject(this.treeNode))
 
-    def getName(self) -> str:
+method getName*(this: LinesGraphicItem): string {.discardable.} =
         return LinesGraphicItem.NAME
-    
 
-    @staticmethod
-    def getStaticName() -> str:
+proc getStaticName*(t: typedesc[LinesGraphicItem]): string {.discardable.} =
         return LinesGraphicItem.NAME
-    
 
-    # throws Exception
-    def addPoint(self, pointNodes: NodeList) -> None:
-        with self._lock:
-            return self._addPoint_unlocked(pointNodes)
+method addPoint*(this: LinesGraphicItem, pointNodes: NodeList) =
+        var list: BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(pointNodes)
+        var xNode: Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list)
+        var xTextNode: Node = xNode.getFirstChild()
+        var xInteger: int32 = xTextNode.getNodeValue()
+        var yNode: Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().Y, list)
+        var yTextNode: Node = yNode.getFirstChild()
+        var yInteger: int32 = yTextNode.getNodeValue()
+        var point: GPoint = PointFactory.getInstance().createXY(xInteger.intValue(), yInteger.intValue())
+        this.addPoint(point)
 
-    def _addPoint_unlocked(self, pointNodes: NodeList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.math.PositionStrings import PositionStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        list_: BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(pointNodes)
-        xNode: Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list_)
-        xTextNode: Node = xNode.getFirstChild()
-        xInteger: int = int(xTextNode.getNodeValue())
-        yNode: Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().Y, list_)
-        yTextNode: Node = yNode.getFirstChild()
-        yInteger: int = int(yTextNode.getNodeValue())
-        point: GPoint = PointFactory.getInstance().createXY(int(xInteger), int(yInteger))
-        self.addPoint(point)
-    
+method addPoint*(this: LinesGraphicItem, point: GPoint) =
+        this.points.getPoints().add(point)
+        this.logUtil.putF(point.toString(), this, "addPoint")
+        this.pointTreeNodeVector.add(newDefaultMutableTreeNode(point.toString()))
+        this.treeNode.add(DefaultMutableTreeNode(JObject(this.pointTreeNodeVector.get(this.pointTreeNodeVector.size() -% 1))))
 
-    # Java overloaded method: Python keeps the last definition
-    def addPoint(self, point: GPoint) -> None:
-        with self._lock:
-            return self._addPoint_unlocked(point)
-
-    def _addPoint_unlocked(self, point: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        self.points.getPoints().add(point)
-        self.logUtil.putF(str(point), self, "addPoint")
-        self.pointTreeNodeVector.add(DefaultMutableTreeNode(str(point)))
-        self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
-    
-
-    def removePoint(self) -> GPoint:
-        with self._lock:
-            return self._removePoint_unlocked()
-
-    def _removePoint_unlocked(self) -> GPoint:
-        from org.allbinary.graphics.GPoint import GPoint
-        point: GPoint = None
-        if self.points.getSize() > 0:
-            lastPoint: int = self.points.getSize() - 1
-            point = self.points.getPoints().removeAt(lastPoint)
-            index: int = self.pointTreeNodeVector.size() - 1
+method removePoint*(this: LinesGraphicItem): GPoint {.discardable.} =
+        var point: GPoint = nil
+        if this.points.getSize() > 0:
+            var lastPoint: int32 = this.points.getSize() -% 1
+            point = GPoint(JObject(this.points.getPoints().removeAt(lastPoint)))
+            var index: int32 = this.pointTreeNodeVector.size() -% 1
             if index > 0:
-                self.treeNode.remove(self.pointTreeNodeVector.get(index))
-                self.pointTreeNodeVector.remove(index)
+                this.treeNode.remove(DefaultMutableTreeNode(JObject(this.pointTreeNodeVector.get(index))))
+                this.pointTreeNodeVector.remove(index)
         return point
-    
 
-    def isActive(self) -> bool:
-        return self.active
-    
+method isActive*(this: LinesGraphicItem): bool {.discardable.} =
+        return this.active
 
-    def deactivate(self) -> None:
-        self.active = False
-    
+method deactivate*(this: LinesGraphicItem) =
+        this.active = false
 
-    def activate(self) -> None:
-        self.active = True
-    
+method activate*(this: LinesGraphicItem) =
+        this.active = true
 
-    # throws Exception
-    def duplicatePoints(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        size: int = list_.size()
-        for index in range(0, size):
-            point: GPoint = list_.get(index)
-            if point is not None:
-                self.points.getPoints().add(PointFactory.getInstance().createXY(point.getX(), point.getY()))
-                self.pointTreeNodeVector.add(DefaultMutableTreeNode(str(point)))
-                self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
-    
+method duplicatePoints*(this: LinesGraphicItem, list: BasicArrayList) {.base.} =
+        var size: int32 = list.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var point: GPoint = GPoint(JObject(list.get(index)))
+                if (not jIsNil(point)):
+                    this.points.getPoints().add(PointFactory.getInstance().createXY(point.getX(), point.getY()))
+                    this.pointTreeNodeVector.add(newDefaultMutableTreeNode(point.toString()))
+                    this.treeNode.add(DefaultMutableTreeNode(JObject(this.pointTreeNodeVector.get(this.pointTreeNodeVector.size() -% 1))))
 
-    # throws Exception
-    def duplicate(self) -> GraphicItemInterface:
-        linesGraphicItem: LinesGraphicItem = LinesGraphicItem()
-        linesGraphicItem.duplicatePoints(self.points.getPoints())
+method duplicate*(this: LinesGraphicItem): GraphicItemInterface {.discardable.} =
+        var linesGraphicItem: LinesGraphicItem = newLinesGraphicItem()
+        linesGraphicItem.duplicatePoints(this.points.getPoints())
         linesGraphicItem.deactivate()
         return linesGraphicItem
-    
 
-    def getAngle(self) -> float:
-        return math.degrees(self.theta)
-    
+method getAngle*(this: LinesGraphicItem): float64 {.discardable.} =
+        return jtoDegrees(this.theta)
 
-    def setFulcrumPoint(self, point: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        self.fulcrumPoint = point
-    
+method setFulcrumPoint*(this: LinesGraphicItem, point: GPoint) =
+        this.fulcrumPoint = point
 
-    def paint(self, g: Graphics, canvasAngle: float, dimension: IntegerDimension, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.BasicStroke import BasicStroke
-        from org.allbinary.graphics.j2me.workarea.tools.PointsUtil import PointsUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method paint*(this: LinesGraphicItem, g: Graphics, canvasAngle: float64, dimension: IntegerDimension, x: int32, y: int32) =
         try:
-            graphics: Graphics2D = g
-            graphics.setColor(self.getColor())
-            graphics.setStroke(BasicStroke(x))
-            if self.isActive() and self.currentMousePoint is not None:
-                self.points.getPoints().add(self.currentMousePoint)
-            tempPointVector: BasicArrayList = PointsUtil.getInstance().doTransforms(self.points.getPoints(), canvasAngle, PointFactory.getInstance().createXY(dimension.getWidth(), dimension.getHeight()))
-            if self.isActive() and self.currentMousePoint is not None:
-                self.currentMousePoint = self.points.getPoints().removeAt(self.points.getSize() - 1)
-            size: int = tempPointVector.size()
-            firstPoint: GPoint = None
+            var graphics: Graphics2D = Graphics2D(JObject(g))
+            graphics.setColor(this.getColor())
+            graphics.setStroke(newBasicStroke(x))
+            if this.isActive() and (not jIsNil(this.currentMousePoint)):
+                this.points.getPoints().add(this.currentMousePoint)
+            var tempPointVector: BasicArrayList = PointsUtil.getInstance().doTransforms(this.points.getPoints(), canvasAngle, PointFactory.getInstance().createXY(dimension.getWidth(), dimension.getHeight()))
+            if this.isActive() and (not jIsNil(this.currentMousePoint)):
+                this.currentMousePoint = GPoint(JObject(this.points.getPoints().removeAt(this.points.getSize() -% 1)))
+            var size: int32 = tempPointVector.size()
+            var firstPoint: GPoint = nil
             if size > 0:
-                firstPoint = tempPointVector.get(0)
-            for index in range(1, size):
-                secondPoint: GPoint = tempPointVector.get(index)
-                graphics.drawLine((firstPoint.getX() * x) - (int(x / 4)), (firstPoint.getY() * y) - (int(y / 4)), (secondPoint.getX() * x) - (int(x / 4)), (secondPoint.getY() * y) - (int(y / 4)))
-                firstPoint = secondPoint
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
-    
+                firstPoint = GPoint(JObject(tempPointVector.get(0)))
+            block:
+                var index: int32 = 1
+                while index < size:
+                    defer: index = index +% 1
+                    var secondPoint: GPoint = GPoint(JObject(tempPointVector.get(index)))
+                    graphics.drawLine((firstPoint.getX() *% x) -% (x div 4), (firstPoint.getY() *% y) -% (y div 4), (secondPoint.getX() *% x) -% (x div 4), (secondPoint.getY() *% y) -% (y div 4))
+                    firstPoint = secondPoint
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseMoved", e)
 
-    # throws Exception
-    def toDom(self, canvasDom: CanvasDom) -> Node:
-        from org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-        from org.w3c.dom.Node import Node
-        return PointsDomUtil.getInstance().toDom(canvasDom, self.points.getPoints())
-    
+method toDom*(this: LinesGraphicItem, canvasDom: CanvasDom): Node {.discardable.} =
+        return PointsDomUtil.getInstance().toDom(canvasDom, this.points.getPoints())
 
-    def isValid(self) -> bool:
-        return self.points.isValid()
-    
+method isValid*(this: LinesGraphicItem): bool {.discardable.} =
+        return this.points.isValid()
 
-    def getPointsInterface(self) -> Points:
-        return self.points
-    
+method getPointsInterface*(this: LinesGraphicItem): Points {.discardable.} =
+        return this.points
 
-    def setPointsInterface(self, points: Points) -> None:
-        self.points = points
-    
+method setPointsInterface*(this: LinesGraphicItem, points: Points) =
+        this.points = points
 
-    def getColor(self) -> Color:
-        return self.color
-    
+method getColor*(this: LinesGraphicItem): Color {.base, discardable.} =
+        return this.color
 
-    def setColor(self, color: Color) -> None:
-        self.color = color
-    
+method setColor*(this: LinesGraphicItem, color: Color) =
+        this.color = color
 
-    def mouseClicked(self, mouseEvent: MouseEvent, x: int, y: int) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
+method mouseClicked*(this: LinesGraphicItem, mouseEvent: MouseEvent, x: int32, y: int32) =
         try:
-            mousePoint: GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
-            if (mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK:
-                point: GPoint = PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
-                StatusFactory.getInstance().setStatus("Line Point Added: " + str(point))
-                self.addPoint(point)
-            elif (mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK:
+            var mousePoint: GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
+            if (mouseEvent.getModifiers() and mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK:
+                var point: GPoint = PointFactory.getInstance().createXY(mousePoint.getX() div x, mousePoint.getY() div y)
+                StatusFactory.getInstance().setStatus(jstr("Line Point Added: ") & jstr(point.toString()))
+                this.addPoint(point)
+                discard
+            elif (mouseEvent.getModifiers() and mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK:
                 StatusFactory.getInstance().setStatus("Line Point Removed")
-                self.removePoint()
-            self.currentMousePoint = mousePoint
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
-    
+                this.removePoint()
+            this.currentMousePoint = mousePoint
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseMoved", e)
 
-    def mouseEntered(self, mouseEvent: MouseEvent) -> None:
-        pass
-    
+method mouseEntered*(this: LinesGraphicItem, mouseEvent: MouseEvent) =
+        discard
 
-    def mouseExited(self, mouseEvent: MouseEvent) -> None:
-        pass
-    
+method mouseExited*(this: LinesGraphicItem, mouseEvent: MouseEvent) =
+        discard
 
-    def mousePressed(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        pass
-    
+method mousePressed*(this: LinesGraphicItem, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        discard
 
-    def mouseReleased(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        pass
-    
+method mouseReleased*(this: LinesGraphicItem, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        discard
 
-    def mouseDragged(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        pass
-    
+method mouseDragged*(this: LinesGraphicItem, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        discard
 
-    def mouseMoved(self, mouseEvent: MouseEvent, x: int, y: int) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
+method mouseMoved*(this: LinesGraphicItem, mouseEvent: MouseEvent, x: int32, y: int32) =
         try:
-            mousePoint: GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
-            point: GPoint = PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
-            self.currentMousePoint = point
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
-    
+            var mousePoint: GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
+            var point: GPoint = PointFactory.getInstance().createXY(mousePoint.getX() div x, mousePoint.getY() div y)
+            this.currentMousePoint = point
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseMoved", e)
 
-    def keyPressed(self, keyEvent: KeyEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
+method keyPressed*(this: LinesGraphicItem, keyEvent: KeyEvent) =
         try:
-            keyCode: int = keyEvent.getKeyCode()
+            var keyCode: int32 = keyEvent.getKeyCode()
             if keyCode == keyEvent.VK_ESCAPE:
                 StatusFactory.getInstance().setStatus("Deactivated")
-                self.deactivate()
+                this.deactivate()
+                discard
             elif keyCode == keyEvent.VK_UP:
-                self.translate(0, -1)
+                this.translate(0, -1)
+                discard
             elif keyCode == keyEvent.VK_DOWN:
-                self.translate(0, 1)
+                this.translate(0, 1)
+                discard
             elif keyCode == keyEvent.VK_LEFT:
-                self.translate(-1, 0)
+                this.translate(-1, 0)
+                discard
             elif keyCode == keyEvent.VK_RIGHT:
-                self.translate(1, 0)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
-    
+                this.translate(1, 0)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.KEY_PRESSED, e)
 
-    def keyReleased(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyReleased*(this: LinesGraphicItem, keyEvent: KeyEvent) =
+        discard
 
-    def keyTyped(self, keyEvent: KeyEvent) -> None:
-        pass
-# from java.awt import *
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
-# from org.allbinary.dom.DomHelper import DomHelper
-# from org.allbinary.game.input.GameInputStrings import GameInputStrings
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-# from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-# from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-# from org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.math.PositionStrings import PositionStrings
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-from org.allbinary.graphics.j2me.workarea.tools.Color import Color
+method keyTyped*(this: LinesGraphicItem, keyEvent: KeyEvent) =
+        discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckLinesGraphicItem() {.used.} =
+        discard LinesGraphicItem.getStaticName()
 
 

@@ -82,3 +82,9 @@ method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, d
 method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.} =
         return this.isScreenChange(fullScreenInterface.isFullScreenMode())
 
+when defined(jStaticCheck):
+    proc jStaticCheckFullScreenUtil() {.used.} =
+        discard FullScreenUtil.getInstance()
+        discard FullScreenUtil.instance
+
+

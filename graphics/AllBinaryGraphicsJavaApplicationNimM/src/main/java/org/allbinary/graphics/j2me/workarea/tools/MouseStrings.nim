@@ -1,51 +1,78 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MouseStrings* = ref object of JObject
+        MOUSE_PRESSED*: string
+        MOUSE_RELEASED*: string
+        MOUSE_CLICKED*: string
+        MOUSE_DRAGGED*: string
+        MOUSE_MOVED*: string
+        MOUSE_PRESSED_LABEL*: string
+        MOUSE_RELEASED_LABEL*: string
+        MOUSE_CLICKED_LABEL*: string
+        MOUSE_DRAGGED_LABEL*: string
+        MOUSE_MOVED_LABEL*: string
+
+proc newMouseStrings*(): MouseStrings
+proc getInstance*(t: typedesc[MouseStrings]): MouseStrings {.discardable.}
+
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+
+var MouseStrings_instanceValue: MouseStrings
+var MouseStrings_instanceSet = false
+proc instance*(t: typedesc[MouseStrings]): MouseStrings =
+    if not MouseStrings_instanceSet:
+        MouseStrings_instanceSet = true
+        MouseStrings_instanceValue = newMouseStrings()
+    MouseStrings_instanceValue
 
 
-class MouseStrings:
-    instance: MouseStrings = None
+# Java field initializers run after the base initializer
+proc initFieldsMouseStrings(this: MouseStrings) =
+    this.MOUSE_PRESSED = "mousePressed"
+    this.MOUSE_RELEASED = "mouseReleased"
+    this.MOUSE_CLICKED = "mouseClicked"
+    this.MOUSE_DRAGGED = "mouseDragged"
+    this.MOUSE_MOVED = "mouseMoved"
+    this.MOUSE_PRESSED_LABEL = jstr("MousePressed") & jstr(CommonSeps.getInstance().COLON_SEP)
+    this.MOUSE_RELEASED_LABEL = jstr("MouseReleased") & jstr(CommonSeps.getInstance().COLON_SEP)
+    this.MOUSE_CLICKED_LABEL = jstr("MouseClicked") & jstr(CommonSeps.getInstance().COLON_SEP)
+    this.MOUSE_DRAGGED_LABEL = jstr("MouseDragged") & jstr(CommonSeps.getInstance().COLON_SEP)
+    this.MOUSE_MOVED_LABEL = jstr("MouseMoved") & jstr(CommonSeps.getInstance().COLON_SEP)
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.MOUSE_PRESSED: str = "mousePressed"
-        self.MOUSE_RELEASED: str = "mouseReleased"
-        self.MOUSE_CLICKED: str = "mouseClicked"
-        self.MOUSE_DRAGGED: str = "mouseDragged"
-        self.MOUSE_MOVED: str = "mouseMoved"
-        self.MOUSE_PRESSED_LABEL: str = "MousePressed" + str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_RELEASED_LABEL: str = "MouseReleased" + str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_CLICKED_LABEL: str = "MouseClicked" + str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_DRAGGED_LABEL: str = "MouseDragged" + str(CommonSeps.getInstance().COLON_SEP)
-        self.MOUSE_MOVED_LABEL: str = "MouseMoved" + str(CommonSeps.getInstance().COLON_SEP)
+proc initMouseStrings*(this: MouseStrings) =
+    this.initFieldsMouseStrings()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newMouseStrings*(): MouseStrings =
+    result = MouseStrings()
+    initMouseStrings(result)
 
-    @staticmethod
-    def getInstance() -> MouseStrings:
+proc getInstance*(t: typedesc[MouseStrings]): MouseStrings {.discardable.} =
         return MouseStrings.instance
-# from org.allbinary.string.CommonSeps import CommonSeps
 
+when defined(jStaticCheck):
+    proc jStaticCheckMouseStrings() {.used.} =
+        discard MouseStrings.getInstance()
+        discard MouseStrings.instance
 
-def _MouseStrings_instance() -> object:
-    return MouseStrings()
-
-lazy_static(MouseStrings, "instance", _MouseStrings_instance)
 

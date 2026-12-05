@@ -21,6 +21,9 @@ import allbinary_java
 type
     AllBinaryObjectFactoryInterface* = ref object of JObject
 
+proc newAllBinaryObjectFactoryInterface*(): AllBinaryObjectFactoryInterface = AllBinaryObjectFactoryInterface()
+
+
 
 method getInstance*(this: AllBinaryObjectFactoryInterface): JObject {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

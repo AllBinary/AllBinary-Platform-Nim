@@ -1,133 +1,160 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/automation/actions/script/ProfileActionScriptNodeInterface as ProfileActionScriptNodeInterfaceModule
+export ProfileActionScriptNodeInterfaceModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionJPanel as GenericProfileActionJPanelModule
+export GenericProfileActionJPanelModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-# from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
-from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
+type
+    GenericProfileActionScript* = ref object of DefaultMutableTreeNode
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        genericProfileActionJPanel*: GenericProfileActionJPanel
+        profileActionConditionInterfaceVector*: BasicArrayList
+
+converter jAsProfileActionScriptNodeInterface*(value: GenericProfileActionScript): ProfileActionScriptNodeInterface = cast[ProfileActionScriptNodeInterface](value)
+converter jAsDomNodeInterface*(value: GenericProfileActionScript): DomNodeInterface = cast[DomNodeInterface](value)
+converter jAsMutableTreeNode*(value: GenericProfileActionScript): MutableTreeNode = cast[MutableTreeNode](value)
+proc newGenericProfileActionScript*(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): GenericProfileActionScript
+proc newGenericProfileActionScript*(genericProfileActionJPanel: GenericProfileActionJPanel): GenericProfileActionScript
+proc initGenericProfileActionScript*(this: GenericProfileActionScript, genericProfileActionJPanel: GenericProfileActionJPanel, node: Node)
+proc initGenericProfileActionScript*(this: GenericProfileActionScript, genericProfileActionJPanel: GenericProfileActionJPanel)
+method addCondition*(this: GenericProfileActionScript, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface)
+method removeCondition*(this: GenericProfileActionScript, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface)
+method toHashMap*(this: GenericProfileActionScript): HashMap {.discardable.}
+method getProfileActionConditionInterfaceVector*(this: GenericProfileActionScript): BasicArrayList {.discardable.}
+method setProfileActionConditionInterfaceVector*(this: GenericProfileActionScript, profileActionConditionInterfaceVector: BasicArrayList)
+method toXmlNode*(this: GenericProfileActionScript, document: Document): Node {.discardable.}
+
+var GenericProfileActionScript_NAMEValue: string
+var GenericProfileActionScript_NAMESet = false
+proc NAME*(t: typedesc[GenericProfileActionScript]): string =
+    if not GenericProfileActionScript_NAMESet:
+        GenericProfileActionScript_NAMESet = true
+        GenericProfileActionScript_NAMEValue = "Root"
+    GenericProfileActionScript_NAMEValue
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionFactory as ProfileActionScriptConditionFactoryModule
+export ProfileActionScriptConditionFactoryModule
+import org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionInterface as ProfileActionScriptConditionInterfaceModule
+export ProfileActionScriptConditionInterfaceModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionData as GenericProfileActionDataModule
+export GenericProfileActionDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
 
 
-class GenericProfileActionScript(DefaultMutableTreeNode, ProfileActionScriptNodeInterface):
-    NAME: str = "Root"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel import GenericProfileActionJPanel
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.genericProfileActionJPanel: GenericProfileActionJPanel = None
-        self.profileActionConditionInterfaceVector: BasicArrayList = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsGenericProfileActionScript(this: GenericProfileActionScript) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    
+    discard
 
-    def _constructor2(self, genericProfileActionJPanel: GenericProfileActionJPanel, node: Node) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionFactory import ProfileActionScriptConditionFactory
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel import GenericProfileActionJPanel
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__(GenericProfileActionScript.NAME)
-        self._init_fields()
-        self.genericProfileActionJPanel = genericProfileActionJPanel
-        self.setProfileActionConditionInterfaceVector(BasicArrayListD())
-        actionScriptNode: Node = DomSearchHelper.getNode(GenericProfileActionData.SCRIPT, node.getChildNodes())
-        if actionScriptNode is not None:
-            nodeList: NodeList = actionScriptNode.getChildNodes()
-            for index in range(0, nodeList.getLength()):
-                actionConditionNode: Node = nodeList.item(index)
-                if actionConditionNode.getNodeType() == Node.ELEMENT_NODE:
-                    self.addCondition(ProfileActionScriptConditionFactory.getInstance(actionConditionNode))
+proc initGenericProfileActionScript*(this: GenericProfileActionScript, genericProfileActionJPanel: GenericProfileActionJPanel, node: Node) =
+        initDefaultMutableTreeNode(this, GenericProfileActionScript.NAME)
+        this.initFieldsGenericProfileActionScript()
+        this.genericProfileActionJPanel = genericProfileActionJPanel
+        this.setProfileActionConditionInterfaceVector(newBasicArrayListD())
+        var actionScriptNode: Node = DomSearchHelper.getNode(GenericProfileActionData.SCRIPT, node.getChildNodes())
+        if (not jIsNil(actionScriptNode)):
+            var nodeList: NodeList = actionScriptNode.getChildNodes()
+            block:
+                var index: int32 = 0
+                while index < nodeList.getLength():
+                    defer: index = index +% 1
+                    var actionConditionNode: Node = nodeList.item(index)
+                    if actionConditionNode.getNodeType() == Node.ELEMENT_NODE:
+                        this.addCondition(ProfileActionScriptConditionFactory.getInstance(actionConditionNode))
         else:
-            raise Exception("Profile Action Script Node Null")
-    
+            raise newJException("Exception", "Profile Action Script Node Null")
 
-    def _constructor1(self, genericProfileActionJPanel: GenericProfileActionJPanel) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel import GenericProfileActionJPanel
-        super().__init__()
-        self._init_fields()
-        self.genericProfileActionJPanel = genericProfileActionJPanel
-        self.setProfileActionConditionInterfaceVector(BasicArrayListD())
-    
+proc newGenericProfileActionScript*(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): GenericProfileActionScript =
+    result = GenericProfileActionScript()
+    initGenericProfileActionScript(result, genericProfileActionJPanel, node)
 
-    def addCondition(self, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) -> None:
-        self.logUtil.putF(self.commonStrings.START, self, "addCondition")
-        self.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
-        self.add(profileActionScriptNodeInterface)
-    
+proc initGenericProfileActionScript*(this: GenericProfileActionScript, genericProfileActionJPanel: GenericProfileActionJPanel) =
+        when declared(initDefaultMutableTreeNode): initDefaultMutableTreeNode(this)
+        this.initFieldsGenericProfileActionScript()
+        this.genericProfileActionJPanel = genericProfileActionJPanel
+        this.setProfileActionConditionInterfaceVector(newBasicArrayListD())
 
-    def removeCondition(self, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) -> None:
-        self.logUtil.putF(self.commonStrings.START, self, "removeCondition")
-        self.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
-        self.remove(profileActionScriptNodeInterface)
-    
+proc newGenericProfileActionScript*(genericProfileActionJPanel: GenericProfileActionJPanel): GenericProfileActionScript =
+    result = GenericProfileActionScript()
+    initGenericProfileActionScript(result, genericProfileActionJPanel)
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+method addCondition*(this: GenericProfileActionScript, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) =
+        this.logUtil.putF(this.commonStrings.START, this, "addCondition")
+        this.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
+        this.add(profileActionScriptNodeInterface)
+
+method removeCondition*(this: GenericProfileActionScript, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) =
+        this.logUtil.putF(this.commonStrings.START, this, "removeCondition")
+        this.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
+        this.remove(profileActionScriptNodeInterface)
+
+method toHashMap*(this: GenericProfileActionScript): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        this.logUtil.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, "toHashMap()")
         return hashMap
-    
 
-    def getProfileActionConditionInterfaceVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.profileActionConditionInterfaceVector
-    
+method getProfileActionConditionInterfaceVector*(this: GenericProfileActionScript): BasicArrayList {.discardable.} =
+        return this.profileActionConditionInterfaceVector
 
-    def setProfileActionConditionInterfaceVector(self, profileActionConditionInterfaceVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
-    
+method setProfileActionConditionInterfaceVector*(this: GenericProfileActionScript, profileActionConditionInterfaceVector: BasicArrayList) =
+        this.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(GenericProfileActionData.SCRIPT)
-        vector: BasicArrayList = self.getProfileActionConditionInterfaceVector()
-        size: int = vector.size()
-        for index in range(0, size):
-            profileActionConditionInterface: ProfileActionScriptConditionInterface = vector.get(index)
-            node.appendChild(profileActionConditionInterface.toXmlNode(document))
+method toXmlNode*(this: GenericProfileActionScript, document: Document): Node {.discardable.} =
+        var node: Node = document.createElement(GenericProfileActionData.SCRIPT)
+        let vector: BasicArrayList = this.getProfileActionConditionInterfaceVector()
+        let size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var profileActionConditionInterface: ProfileActionScriptConditionInterface = ProfileActionScriptConditionInterface(JObject(vector.get(index)))
+                node.appendChild(profileActionConditionInterface.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionFactory import ProfileActionScriptConditionFactory
-# from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel import GenericProfileActionJPanel
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
 
+when declared(newGenericProfileActionScriptHook2):
+    newGenericProfileActionScriptHook2 = proc (genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): DefaultMutableTreeNode = newGenericProfileActionScript(genericProfileActionJPanel, node)
+
+when declared(newGenericProfileActionScriptHook1):
+    newGenericProfileActionScriptHook1 = proc (genericProfileActionJPanel: GenericProfileActionJPanel): DefaultMutableTreeNode = newGenericProfileActionScript(genericProfileActionJPanel)
 

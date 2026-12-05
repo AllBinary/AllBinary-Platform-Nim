@@ -29,6 +29,9 @@ export CollisionTypeModule
 type
     CollidableInterface* = ref object of NamedInterface
 
+proc newCollidableInterface*(): CollidableInterface = CollidableInterface()
+
+
 
 method isCollidable*(this: CollidableInterface, ownerLayer: CollidableCompositeLayer): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isCollidable")

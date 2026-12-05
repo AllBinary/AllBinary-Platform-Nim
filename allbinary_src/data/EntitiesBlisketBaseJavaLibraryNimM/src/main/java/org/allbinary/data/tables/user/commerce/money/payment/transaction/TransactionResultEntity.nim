@@ -1,142 +1,165 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.money.payment.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/TransactionResultInterface as TransactionResultInterfaceModule
+export TransactionResultInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/commerce/money/payment/transaction/TransactionResultEntityInterface as TransactionResultEntityInterfaceModule
+export TransactionResultEntityInterfaceModule
 
-import datetime
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntityInterface import TransactionResultEntityInterface
+type
+    TransactionResultEntity* = ref object of AbSqlBean
+        logUtilOfTransactionResultEntity*: LogUtil
+        tableNameOfTransactionResultEntity*: string
+
+converter jAsTransactionResultEntityInterface*(value: TransactionResultEntity): TransactionResultEntityInterface = cast[TransactionResultEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: TransactionResultEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newTransactionResultEntity*(): TransactionResultEntity
+proc initTransactionResultEntity*(this: TransactionResultEntity)
+method remove*(this: TransactionResultEntity, userName: string, orderNumber: string) {.base.}
+method add*(this: TransactionResultEntity, userName: string, orderNumber: string, transactionResultInterface: TransactionResultInterface) {.base.}
+method getTransactionResultInterface*(this: TransactionResultEntity, orderNumber: string): TransactionResultInterface {.base, discardable.}
+method createTableStatement*(this: TransactionResultEntity): string {.base, discardable.}
+method createTable*(this: TransactionResultEntity): string {.base, discardable.}
+method dropTable*(this: TransactionResultEntity): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderData as OrderDataModule
+export OrderDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionKeysFactory as PaymentTransactionKeysFactoryModule
+export PaymentTransactionKeysFactoryModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/TransactionResult as TransactionResultModule
+export TransactionResultModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransactionResultEntity(AbSqlBean, TransactionResultEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsTransactionResultEntity(this: TransactionResultEntity) =
+    this.logUtilOfTransactionResultEntity = LogUtil.getInstance()
+    this.tableNameOfTransactionResultEntity = "vresults"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "vresults"
-    
+proc initTransactionResultEntity*(this: TransactionResultEntity) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsTransactionResultEntity()
+        this.setTableName(this.tableNameOfTransactionResultEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newTransactionResultEntity*(): TransactionResultEntity =
+    result = TransactionResultEntity()
+    initTransactionResultEntity(result)
 
-    def remove(self, userName: str, orderNumber: str) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.logic.StdUtil import StdUtil
+method remove*(this: TransactionResultEntity, userName: string, orderNumber: string) {.base.} =
         try:
-            whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            whereHashMap.put(OrderData.ID, orderNumber)
+            var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            whereHashMap.put(OrderData.ID, jstr(orderNumber))
             whereHashMap.put(UserData.USERNAME, userName)
-            super().deleteWhere(whereHashMap)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "remove")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "remove", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "remove")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransactionResultEntity.put(this.commonStrings.FAILURE, this, "remove", e)
 
-    def add(self, userName: str, orderNumber: str, transactionResultInterface: TransactionResultInterface) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResultInterface import TransactionResultInterface
+method add*(this: TransactionResultEntity, userName: string, orderNumber: string, transactionResultInterface: TransactionResultInterface) {.base.} =
         try:
-            values: BasicArrayList = BasicArrayListD()
+            var values: BasicArrayList = newBasicArrayListD()
             values.add(orderNumber)
             values.add(userName)
             values.addAllList(transactionResultInterface.getValues())
-            calendar: datetime.datetime = datetime.datetime.now()
-            time: str = str(int(calendar.getTimeInMillis()))
+            var calendar: Calendar = Calendar.getInstance()
+            var time: string = calendar.getTimeInMillis().toString()
             values.add(time)
             values.add(time)
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "add")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "add", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "add")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransactionResultEntity.put(this.commonStrings.FAILURE, this, "add", e)
 
-    def getTransactionResultInterface(self, orderNumber: str) -> TransactionResultInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult import TransactionResult
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResultInterface import TransactionResultInterface
-        from org.allbinary.logic.StdUtil import StdUtil
+method getTransactionResultInterface*(this: TransactionResultEntity, orderNumber: string): TransactionResultInterface {.base, discardable.} =
         try:
-            resultHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
+            var resultHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             updateKeyAndValue.put(OrderData.ID, orderNumber)
-            resultHashMap = super().getRow(updateKeyAndValue)
-            if resultHashMap is not None:
-                transactionResult: TransactionResult = TransactionResult(resultHashMap)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.commonStrings.SUCCESS, self, "getTransactionResultInterface")
-                return transactionResult
+            resultHashMap = procCall AbSqlBean(this).getRow(updateKeyAndValue)
+            if (not jIsNil(resultHashMap)):
+                var transactionResult: TransactionResult = newTransactionResult(resultHashMap)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtilOfTransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "getTransactionResultInterface")
+                return TransactionResultInterface(JObject(transactionResult))
             else:
-                return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "getTransactionResultInterface", e)
-            return None
-    
+                return nil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfTransactionResultEntity.put(this.commonStrings.FAILURE, this, "getTransactionResultInterface", e)
+            return nil
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        paymentTransactionKeysFactory: PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(OrderData.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.RESULT)).append(self.sqlTypeStrings.MAX_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.PNREF)).append(self.sqlTypeStrings.TWELVE_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.RESPMSG)).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(str(paymentTransactionKeysFactory.AUTHCODE)).append(self.sqlTypeStrings.SIX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.AVSADDR)).append(self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.AVSZIP)).append(self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ORIGRESULT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.STATUS)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.FRAUDCODE)).append(self.sqlTypeStrings.TWO_INT_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.FRAUDMSG)).append(self.sqlTypeStrings.MAX_INT_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.ERRCODE)).append(self.sqlTypeStrings.MAX_INT_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.SCORE)).append(self.sqlTypeStrings.THREE_INT_NOT_NULL)
-        stringBuffer.append(str(paymentTransactionKeysFactory.REASON1)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.REASON2)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.REASON3))
-        stringBuffer.append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.EXCEPTION1)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.EXCEPTION2)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.EXCEPTION3)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.EXCEPTION4)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.EXCEPTION5)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.EXCEPTION6)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.EXCEPTION7)).append(self.sqlTypeStrings.FOUR_INT_NOT_NULL).append(EntryData.getInstance().LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(OrderData.ID).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: TransactionResultEntity): string {.base, discardable.} =
+        let paymentTransactionKeysFactory: PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(this.tableNameOfTransactionResultEntity).append(this.sqlStrings.START).append(OrderData.ID).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.RESULT.toString()).append(this.sqlTypeStrings.MAX_INT_NOT_NULL).append(paymentTransactionKeysFactory.PNREF.toString()).append(this.sqlTypeStrings.TWELVE_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.RESPMSG.toString()).append(this.sqlTypeStrings.BLOB_NOT_NULL).append(paymentTransactionKeysFactory.AUTHCODE.toString()).append(this.sqlTypeStrings.SIX_CHAR_COLUMN_NOT_NULL).append(paymentTransactionKeysFactory.AVSADDR.toString()).append(this.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.AVSZIP.toString()).append(this.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL).append(paymentTransactionKeysFactory.ORIGRESULT.toString()).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(paymentTransactionKeysFactory.STATUS.toString()).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.FRAUDCODE.toString()).append(this.sqlTypeStrings.TWO_INT_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.FRAUDMSG.toString()).append(this.sqlTypeStrings.MAX_INT_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.ERRCODE.toString()).append(this.sqlTypeStrings.MAX_INT_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.SCORE.toString()).append(this.sqlTypeStrings.THREE_INT_NOT_NULL)
+        stringBuffer.append(paymentTransactionKeysFactory.REASON1.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.REASON2.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.REASON3.toString())
+        stringBuffer.append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.EXCEPTION1.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.EXCEPTION2.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.EXCEPTION3.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.EXCEPTION4.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.EXCEPTION5.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.EXCEPTION6.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(paymentTransactionKeysFactory.EXCEPTION7.toString()).append(this.sqlTypeStrings.FOUR_INT_NOT_NULL).append(EntryData.getInstance().LASTMODIFIED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(OrderData.ID).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: TransactionResultEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-# from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-# from org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult import TransactionResult
-# from org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResultInterface import TransactionResultInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method dropTable*(this: TransactionResultEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
+when declared(newTransactionResultEntityHook0):
+    newTransactionResultEntityHook0 = proc (): AbSqlBean = newTransactionResultEntity()
 

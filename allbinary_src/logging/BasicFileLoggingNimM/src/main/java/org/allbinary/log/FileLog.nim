@@ -1,224 +1,300 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.log
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/io/BufferedReader as BufferedReaderModule
+export BufferedReaderModule
+import java/io/BufferedWriter as BufferedWriterModule
+export BufferedWriterModule
+import java/io/File as FileModule
+export FileModule
+import java/io/FileReader as FileReaderModule
+export FileReaderModule
+import java/io/FileWriter as FileWriterModule
+export FileWriterModule
+import java/io/RandomAccessFile as RandomAccessFileModule
+export RandomAccessFileModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileLog* = ref object of JObject
+
+proc newFileLog*(): FileLog
+proc initFileLog*(this: FileLog)
+proc createLogFile*(t: typedesc[FileLog]): bool {.discardable.}
+proc createLogFileBackup*(t: typedesc[FileLog]): bool {.discardable.}
+proc put*(t: typedesc[FileLog], specialMessage: string, anyType: JObject, functionName: string): string {.discardable.}
+proc put*(t: typedesc[FileLog], specialMessage: string, anyType: JObject, functionName: string, exception: JException): string {.discardable.}
+proc put*(t: typedesc[FileLog], specialMessage: string, className: string, functionName: string): string {.discardable.}
+proc put*(t: typedesc[FileLog], specialMessage: string, className: string, functionName: string, exception: JException): string {.discardable.}
+proc getFilePath*(t: typedesc[FileLog]): string {.discardable.}
+
+var FileLog_logLengthValue: int64
+var FileLog_logLengthSet = false
+proc logLength*(t: typedesc[FileLog]): int64 =
+    if not FileLog_logLengthSet:
+        FileLog_logLengthSet = true
+        FileLog_logLengthValue = 33000000'i64
+    FileLog_logLengthValue
+
+var FileLog_logPathValue: string
+var FileLog_logPathSet = false
+proc logPath*(t: typedesc[FileLog]): string =
+    if not FileLog_logPathSet:
+        FileLog_logPathSet = true
+        FileLog_logPathValue = "g:\\log\\"
+    FileLog_logPathValue
+
+var FileLog_ORG_ALLBINARYValue: string
+var FileLog_ORG_ALLBINARYSet = false
+proc ORG_ALLBINARYPrivate*(t: typedesc[FileLog]): string =
+    if not FileLog_ORG_ALLBINARYSet:
+        FileLog_ORG_ALLBINARYSet = true
+        FileLog_ORG_ALLBINARYValue = "org.allbinary: "
+    FileLog_ORG_ALLBINARYValue
+
+var FileLog_firstTimeValue: bool
+var FileLog_firstTimeSet = false
+proc firstTime*(t: typedesc[FileLog]): bool =
+    if not FileLog_firstTimeSet:
+        FileLog_firstTimeSet = true
+        FileLog_firstTimeValue = true
+    FileLog_firstTimeValue
+proc `firstTime=`*(t: typedesc[FileLog], value: bool) =
+    FileLog_firstTimeSet = true
+    FileLog_firstTimeValue = value
+
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/LogFormatUtil as LogFormatUtilModule
+export LogFormatUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+
+var FileLog_stringUtilValue: StringUtil
+var FileLog_stringUtilSet = false
+proc stringUtil*(t: typedesc[FileLog]): StringUtil =
+    if not FileLog_stringUtilSet:
+        FileLog_stringUtilSet = true
+        FileLog_stringUtilValue = StringUtil.getInstance()
+    FileLog_stringUtilValue
+
+var FileLog_extensionValue: string
+var FileLog_extensionSet = false
+proc extension*(t: typedesc[FileLog]): string =
+    if not FileLog_extensionSet:
+        FileLog_extensionSet = true
+        FileLog_extensionValue = jNewString("dat")
+    FileLog_extensionValue
+
+var FileLog_fileNameValue: string
+var FileLog_fileNameSet = false
+proc fileName*(t: typedesc[FileLog]): string =
+    if not FileLog_fileNameSet:
+        FileLog_fileNameSet = true
+        FileLog_fileNameValue = jNewString(jstr("log.") & jstr(FileLog.extension))
+    FileLog_fileNameValue
+
+var FileLog_backupFileNameValue: string
+var FileLog_backupFileNameSet = false
+proc backupFileName*(t: typedesc[FileLog]): string =
+    if not FileLog_backupFileNameSet:
+        FileLog_backupFileNameSet = true
+        FileLog_backupFileNameValue = FileLog.fileName.concat(".bak")
+    FileLog_backupFileNameValue
+
+var FileLog_logFileValue: JFile
+var FileLog_logFileSet = false
+proc logFile*(t: typedesc[FileLog]): JFile =
+    if not FileLog_logFileSet:
+        FileLog_logFileSet = true
+        FileLog_logFileValue = newJFile(FileLog.logPath, FileLog.fileName)
+    FileLog_logFileValue
+proc `logFile=`*(t: typedesc[FileLog], value: JFile) =
+    FileLog_logFileSet = true
+    FileLog_logFileValue = value
+
+var FileLog_logFileBakValue: JFile
+var FileLog_logFileBakSet = false
+proc logFileBak*(t: typedesc[FileLog]): JFile =
+    if not FileLog_logFileBakSet:
+        FileLog_logFileBakSet = true
+        FileLog_logFileBakValue = nil
+    FileLog_logFileBakValue
+proc `logFileBak=`*(t: typedesc[FileLog], value: JFile) =
+    FileLog_logFileBakSet = true
+    FileLog_logFileBakValue = value
+
+var FileLog_fileOutValue: BufferedWriter
+var FileLog_fileOutSet = false
+proc fileOut*(t: typedesc[FileLog]): BufferedWriter =
+    if not FileLog_fileOutSet:
+        FileLog_fileOutSet = true
+        FileLog_fileOutValue = nil
+    FileLog_fileOutValue
+proc `fileOut=`*(t: typedesc[FileLog], value: BufferedWriter) =
+    FileLog_fileOutSet = true
+    FileLog_fileOutValue = value
+
+var FileLog_backupIndexValue: int32
+var FileLog_backupIndexSet = false
+proc backupIndex*(t: typedesc[FileLog]): int32 =
+    if not FileLog_backupIndexSet:
+        FileLog_backupIndexSet = true
+        FileLog_backupIndexValue = 0
+    FileLog_backupIndexValue
+proc `backupIndex=`*(t: typedesc[FileLog], value: int32) =
+    FileLog_backupIndexSet = true
+    FileLog_backupIndexValue = value
 
 
-class FileLog:
-    stringUtil: StringUtil = None
-    logLength: int = 33000000
-    logPath: str = "g:\\log\\"
-    extension: str = None
-    fileName: str = None
-    backupFileName: str = None
-    ORG_ALLBINARY: str = "org.allbinary: "
-    firstTime: bool = True
-    logFile: File = None
-    logFileBak: File = None
-    fileOut: BufferedWriter = None
-    backupIndex: int = 0
-    _lock = threading.RLock()
-    
+proc initFileLog*(this: FileLog) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newFileLog*(): FileLog =
+    result = FileLog()
+    initFileLog(result)
 
-    @staticmethod
-    def createLogFile() -> bool:
-        with FileLog._lock:
-            return FileLog._createLogFile_unlocked()
-
-    @staticmethod
-    def _createLogFile_unlocked() -> bool:
+proc createLogFile*(t: typedesc[FileLog]): bool {.discardable.} =
         try:
-            FileLog.logFile = File(FileLog.logPath, FileLog.fileName)
-            if not FileLog.firstTime:
-                FileLog.fileOut = BufferedWriter(FileWriter(FileLog.logFile))
+            FileLog.logFile = newJFile(FileLog.logPath, FileLog.fileName)
+            if (not FileLog.firstTime):
+                FileLog.fileOut = newBufferedWriter(newFileWriter(FileLog.logFile))
+                discard
             else:
-                FileLog.firstTime = False
-                raFile: RandomAccessFile = RandomAccessFile(FileLog.logFile, "rw")
+                FileLog.firstTime = false
+                var raFile: RandomAccessFile = newRandomAccessFile(FileLog.logFile, "rw")
                 raFile.seek(raFile.length())
-                FileLog.fileOut = BufferedWriter(FileWriter(raFile.getFD()))
-            canWrite: bool = FileLog.logFile.canWrite()
+                FileLog.fileOut = newBufferedWriter(newFileWriter(raFile.getFD()))
+            var canWrite: bool = FileLog.logFile.canWrite()
             return canWrite
-        except Exception as e:
-            print("Error Creating Log: " + str(e))
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            echo jstr(jstr("Error Creating Log: ") & jstr(e))
+            return false
 
-    @staticmethod
-    def createLogFileBackup() -> bool:
-        with FileLog._lock:
-            return FileLog._createLogFileBackup_unlocked()
-
-    @staticmethod
-    def _createLogFileBackup_unlocked() -> bool:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringMaker import StringMaker
+proc createLogFileBackup*(t: typedesc[FileLog]): bool {.discardable.} =
         try:
-            stringMaker: StringMaker = StringMaker()
-            FileLog.logFileBak = File(FileLog.logPath, str(stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex)))
+            let stringMaker: StringMaker = newStringMaker()
+            FileLog.logFileBak = newJFile(FileLog.logPath, stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex).toString())
             while FileLog.logFileBak.isFile():
-                FileLog.backupIndex += 1
+                FileLog.backupIndex = FileLog.backupIndex +% 1
                 stringMaker.delete(0, stringMaker.length())
-                FileLog.logFileBak = File(FileLog.logPath, str(stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex)))
-            line: str = ""
-            tmpOut: BufferedWriter = BufferedWriter(FileWriter(FileLog.logFileBak))
-            tmpIn: BufferedReader = BufferedReader(FileReader(FileLog.logFile))
+                FileLog.logFileBak = newJFile(FileLog.logPath, stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex).toString())
+            var line: string = ""
+            var tmpOut: BufferedWriter = newBufferedWriter(newFileWriter(FileLog.logFileBak))
+            var tmpIn: BufferedReader = newBufferedReader(newFileReader(FileLog.logFile))
             while tmpIn.ready():
                 line = tmpIn.readLine()
-                tmpOut.write(line, 0, len(line))
+                tmpOut.write(line, 0, jLength(line))
                 tmpOut.newLine()
             tmpOut.flush()
             tmpOut.close()
             tmpIn.close()
             FileLog.logFile.delete()
-            return True
-        except Exception as e:
-            print("Error Creating Backup: " + str(e))
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            echo jstr(jstr("Error Creating Backup: ") & jstr(e))
+            return false
 
-    @staticmethod
-    def put(specialMessage: str, anyType: object, functionName: str) -> str:
-        with FileLog._lock:
-            return FileLog._put_unlocked(specialMessage, anyType, functionName)
+proc put*(t: typedesc[FileLog], specialMessage: string, anyType: JObject, functionName: string): string {.discardable.} =
+        return FileLog.put(specialMessage, anyType, functionName, nil)
 
-    @staticmethod
-    def _put_unlocked(specialMessage: str, anyType: object, functionName: str) -> str:
-        return FileLog.put(specialMessage, anyType, functionName, None)
-    
-
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def put(specialMessage: str, anyType: object, functionName: str, exception: BaseException) -> str:
-        with FileLog._lock:
-            return FileLog._put_unlocked(specialMessage, anyType, functionName, exception)
-
-    @staticmethod
-    def _put_unlocked(specialMessage: str, anyType: object, functionName: str, exception: BaseException) -> str:
-        from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+proc put*(t: typedesc[FileLog], specialMessage: string, anyType: JObject, functionName: string, exception: JException): string {.discardable.} =
+        var specialMessage = specialMessage
+        var functionName = functionName
         try:
-            if FileLog.firstTime == True:
+            if FileLog.firstTime == true:
                 FileLog.createLogFileBackup()
-                if FileLog.createLogFile() == False:
-                    return str("Log File Creation Error")
-            length: int = FileLog.logFile.length()
+                if FileLog.createLogFile() == false:
+                    return jNewString("Log File Creation Error")
+            var length: int64 = int64(FileLog.logFile.length())
             if length > FileLog.logLength:
-                if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
-                    return str("Couldn't Create a Backup file")
-            className: str = str(FileLog.stringUtil.NULL_STRING)
-            if functionName is None:
-                functionName = str(FileLog.stringUtil.NULL_STRING)
-            if specialMessage is None:
-                specialMessage = str(FileLog.stringUtil.NULL_STRING)
-            if type(anyType).__module__ + "." + type(anyType).__qualname__ is not None:
-                className = str(type(anyType).__module__ + "." + type(anyType).__qualname__)
-            message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-            FileLog.fileOut.write(message, 0, len(message))
+                if (not (FileLog.createLogFileBackup())) or FileLog.createLogFile() == false:
+                    return jNewString("Couldn't Create a Backup file")
+            var className: string = jNewString(FileLog.stringUtil.NULL_STRING)
+            if (jIsNil(functionName)):
+                functionName = jNewString(FileLog.stringUtil.NULL_STRING)
+            if (jIsNil(specialMessage)):
+                specialMessage = jNewString(FileLog.stringUtil.NULL_STRING)
+            if (not jIsNil(jClassName(anyType))):
+                className = jNewString(jClassName(anyType))
+            let message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+            FileLog.fileOut.write(message, 0, jLength(message))
             FileLog.fileOut.newLine()
             FileLog.fileOut.flush()
-            return str(str(FileLog.ORG_ALLBINARY) + message)
-        except Exception as e:
-            return str("Error: " + str(e))
-    
+            return jNewString(jstr(FileLog.ORG_ALLBINARYPrivate) & jstr(message))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return jNewString(jstr("Error: ") & jstr(e))
 
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def put(specialMessage: str, className: str, functionName: str) -> str:
-        with FileLog._lock:
-            return FileLog._put_unlocked(specialMessage, className, functionName)
+proc put*(t: typedesc[FileLog], specialMessage: string, className: string, functionName: string): string {.discardable.} =
+        return FileLog.put(specialMessage, className, functionName, nil)
 
-    @staticmethod
-    def _put_unlocked(specialMessage: str, className: str, functionName: str) -> str:
-        return FileLog.put(specialMessage, className, functionName, None)
-    
-
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def put(specialMessage: str, className: str, functionName: str, exception: Exception) -> str:
-        with FileLog._lock:
-            return FileLog._put_unlocked(specialMessage, className, functionName, exception)
-
-    @staticmethod
-    def _put_unlocked(specialMessage: str, className: str, functionName: str, exception: Exception) -> str:
-        from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+proc put*(t: typedesc[FileLog], specialMessage: string, className: string, functionName: string, exception: JException): string {.discardable.} =
+        var specialMessage = specialMessage
+        var functionName = functionName
         try:
-            if FileLog.firstTime == True:
+            if FileLog.firstTime == true:
                 FileLog.createLogFileBackup()
-                if FileLog.createLogFile() == False:
-                    return str("Log File Creation Error")
-            length: int = FileLog.logFile.length()
+                if FileLog.createLogFile() == false:
+                    return jNewString("Log File Creation Error")
+            var length: int64 = int64(FileLog.logFile.length())
             if length > FileLog.logLength:
-                if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
-                    return str("Couldn't Create a Backup file")
-            if functionName is None:
-                functionName = str(FileLog.stringUtil.NULL_STRING)
-            if specialMessage is None:
-                specialMessage = str(FileLog.stringUtil.NULL_STRING)
-            message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-            FileLog.fileOut.write(message, 0, len(message))
+                if (not (FileLog.createLogFileBackup())) or FileLog.createLogFile() == false:
+                    return jNewString("Couldn't Create a Backup file")
+            if (jIsNil(functionName)):
+                functionName = jNewString(FileLog.stringUtil.NULL_STRING)
+            if (jIsNil(specialMessage)):
+                specialMessage = jNewString(FileLog.stringUtil.NULL_STRING)
+            let message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+            FileLog.fileOut.write(message, 0, jLength(message))
             FileLog.fileOut.newLine()
             FileLog.fileOut.flush()
-            return str(str(FileLog.ORG_ALLBINARY) + message)
-        except Exception as e:
-            return str("Error: " + str(e))
-    
+            return jNewString(jstr(FileLog.ORG_ALLBINARYPrivate) & jstr(message))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return jNewString(jstr("Error: ") & jstr(e))
 
-    @staticmethod
-    def getFilePath() -> str:
-        return FileLog.logPath + FileLog.fileName
-# from java.io.BufferedReader import BufferedReader
-# from java.io.BufferedWriter import BufferedWriter
-# from java.io.File import File
-# from java.io.FileReader import FileReader
-# from java.io.FileWriter import FileWriter
-# from java.io.RandomAccessFile import RandomAccessFile
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+proc getFilePath*(t: typedesc[FileLog]): string {.discardable.} =
+        return jstr(FileLog.logPath) & jstr(FileLog.fileName)
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileLog() {.used.} =
+        discard FileLog.createLogFile()
+        discard FileLog.createLogFileBackup()
+        discard FileLog.put(default(string), default(JObject), default(string))
+        discard FileLog.put(default(string), default(JObject), default(string), default(JException))
+        discard FileLog.put(default(string), default(string), default(string))
+        discard FileLog.put(default(string), default(string), default(string), default(JException))
+        discard FileLog.getFilePath()
+        discard FileLog.stringUtil
+        discard FileLog.extension
+        discard FileLog.fileName
+        discard FileLog.backupFileName
+        discard FileLog.logFile
+        discard FileLog.logFileBak
+        discard FileLog.fileOut
+        discard FileLog.backupIndex
 
-def _FileLog_stringUtil() -> object:
-    from org.allbinary.logic.string.StringUtil import StringUtil
-    return StringUtil.getInstance()
-
-lazy_static(FileLog, "stringUtil", _FileLog_stringUtil)
-
-def _FileLog_extension() -> object:
-    return str("dat")
-
-lazy_static(FileLog, "extension", _FileLog_extension)
-
-def _FileLog_fileName() -> object:
-    return str("log." + str(FileLog.extension))
-
-lazy_static(FileLog, "fileName", _FileLog_fileName)
-
-def _FileLog_backupFileName() -> object:
-    return FileLog.fileName.concat(".bak")
-
-lazy_static(FileLog, "backupFileName", _FileLog_backupFileName)
-
-def _FileLog_logFile() -> object:
-    return File(FileLog.logPath, FileLog.fileName)
-
-lazy_static(FileLog, "logFile", _FileLog_logFile)
 

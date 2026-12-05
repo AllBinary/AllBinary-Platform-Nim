@@ -29,6 +29,7 @@ proc newHardwareFactory*(): HardwareFactory
 proc initHardwareFactory*(this: HardwareFactory)
 proc getInstance*(t: typedesc[HardwareFactory]): HardwareFactory {.discardable.}
 proc getInstance*(t: typedesc[HardwareFactory], os: GenericOperatingSystem): HardwareInterface {.discardable.}
+
 import org/allbinary/logic/system/os/OperatingSystems as OperatingSystemsModule
 export OperatingSystemsModule
 import org/allbinary/logic/system/hardware/linux/LinuxHardware as LinuxHardwareModule
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[HardwareFactory]): HardwareFactory =
         HardwareFactory_instanceSet = true
         HardwareFactory_instanceValue = newHardwareFactory()
     HardwareFactory_instanceValue
+
 
 proc getInstance*(t: typedesc[HardwareFactory]): HardwareFactory {.discardable.} =
         return HardwareFactory.instance
@@ -66,4 +68,11 @@ proc getInstance*(t: typedesc[HardwareFactory], os: GenericOperatingSystem): Har
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             raise e
+
+when defined(jStaticCheck):
+    proc jStaticCheckHardwareFactory() {.used.} =
+        discard HardwareFactory.getInstance()
+        discard HardwareFactory.getInstance(default(GenericOperatingSystem))
+        discard HardwareFactory.instance
+
 

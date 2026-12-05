@@ -48,3 +48,9 @@ proc getInstance*(t: typedesc[ModelViewProjection]): ModelViewProjection {.disca
 method get*(this: ModelViewProjection): JArray[float32] {.base, discardable.} =
         return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckModelViewProjection() {.used.} =
+        discard ModelViewProjection.getInstance()
+        discard ModelViewProjection.instance
+
+

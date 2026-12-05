@@ -39,6 +39,7 @@ proc init*(t: typedesc[HealPickedUpLayerInterfaceFactory])
 method getTotal*(this: HealPickedUpLayerInterfaceFactory): int32 {.base, discardable.}
 proc getInstance*(t: typedesc[HealPickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface {.discardable.}
 method process*(this: HealPickedUpLayerInterfaceFactory, sourceLayerInterface: AllBinaryLayer)
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory as CountedPickedUpLayerInterfaceFactoryModule
@@ -62,6 +63,7 @@ proc pickedUpLayerInterfaceFactoryInterface*(t: typedesc[HealPickedUpLayerInterf
 proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[HealPickedUpLayerInterfaceFactory], value: PickedUpLayerInterfaceFactoryInterface) =
     HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
     HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHealPickedUpLayerInterfaceFactory(this: HealPickedUpLayerInterfaceFactory) =
@@ -87,6 +89,13 @@ proc getInstance*(t: typedesc[HealPickedUpLayerInterfaceFactory]): PickedUpLayer
 
 method process*(this: HealPickedUpLayerInterfaceFactory, sourceLayerInterface: AllBinaryLayer) =
         this.pool.visit(sourceLayerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckHealPickedUpLayerInterfaceFactory() {.used.} =
+        HealPickedUpLayerInterfaceFactory.init()
+        discard HealPickedUpLayerInterfaceFactory.getInstance()
+        discard HealPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
 
 when declared(newHealPickedUpLayerInterfaceFactoryHook0):
     newHealPickedUpLayerInterfaceFactoryHook0 = proc (): PickedUpLayerInterfaceFactory = newHealPickedUpLayerInterfaceFactory()

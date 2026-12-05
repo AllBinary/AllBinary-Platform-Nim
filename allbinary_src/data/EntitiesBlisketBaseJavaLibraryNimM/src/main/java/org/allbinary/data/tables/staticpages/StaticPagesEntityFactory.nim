@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.staticpages
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/staticpages/StaticPagesEntity as StaticPagesEntityModule
+export StaticPagesEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StaticPagesEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newStaticPagesEntityFactory*(): StaticPagesEntityFactory
+proc initStaticPagesEntityFactory*(this: StaticPagesEntityFactory)
+proc getInstance*(t: typedesc[StaticPagesEntityFactory]): StaticPagesEntityFactory {.discardable.}
+method getStaticPagesEntityInstance*(this: StaticPagesEntityFactory): StaticPagesEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var StaticPagesEntityFactory_instanceValue: StaticPagesEntityFactory
+var StaticPagesEntityFactory_instanceSet = false
+proc instance*(t: typedesc[StaticPagesEntityFactory]): StaticPagesEntityFactory =
+    if not StaticPagesEntityFactory_instanceSet:
+        StaticPagesEntityFactory_instanceSet = true
+        StaticPagesEntityFactory_instanceValue = newStaticPagesEntityFactory()
+    StaticPagesEntityFactory_instanceValue
 
 
-class StaticPagesEntityFactory:
-    instance: StaticPagesEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsStaticPagesEntityFactory(this: StaticPagesEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> StaticPagesEntityFactory:
+proc getInstance*(t: typedesc[StaticPagesEntityFactory]): StaticPagesEntityFactory {.discardable.} =
         return StaticPagesEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initStaticPagesEntityFactory*(this: StaticPagesEntityFactory) =
+        this.initFieldsStaticPagesEntityFactory()
+        discard
 
-    def getStaticPagesEntityInstance(self) -> StaticPagesEntity:
-        from org.allbinary.data.tables.staticpages.StaticPagesEntity import StaticPagesEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newStaticPagesEntityFactory*(): StaticPagesEntityFactory =
+    result = StaticPagesEntityFactory()
+    initStaticPagesEntityFactory(result)
+
+method getStaticPagesEntityInstance*(this: StaticPagesEntityFactory): StaticPagesEntity {.base, discardable.} =
         try:
-            return StaticPagesEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newStaticPagesEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckStaticPagesEntityFactory() {.used.} =
+        discard StaticPagesEntityFactory.getInstance()
+        discard StaticPagesEntityFactory.instance
 
-def _StaticPagesEntityFactory_instance() -> object:
-    return StaticPagesEntityFactory()
-
-lazy_static(StaticPagesEntityFactory, "instance", _StaticPagesEntityFactory_instance)
 

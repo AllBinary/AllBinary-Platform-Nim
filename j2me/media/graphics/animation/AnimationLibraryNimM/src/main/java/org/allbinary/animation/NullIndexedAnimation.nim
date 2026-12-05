@@ -16,6 +16,7 @@ proc initNullIndexedAnimation*(this: NullIndexedAnimation, animationBehavior: An
 method getAnimationSize*(this: NullIndexedAnimation): int32 {.discardable.}
 
 
+
 proc initNullIndexedAnimation*(this: NullIndexedAnimation, animationBehavior: AnimationBehavior) =
         initIndexedAnimation(this, animationBehavior)
 

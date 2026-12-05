@@ -1,95 +1,119 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/transform/info/TransformInfoTag as TransformInfoTagModule
+export TransformInfoTagModule
 
-from tags.transform.info.TransformInfoTag import TransformInfoTag
+type
+    TransformTag* = ref object of TransformInfoTag
+        logUtilOfTransformTag*: LogUtil
+
+proc newTransformTag*(): TransformTag
+proc newTransformTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): TransformTag
+proc initTransformTag*(this: TransformTag)
+proc initTransformTag*(this: TransformTag, tagHelperFactoryInterface: TagHelperFactoryInterface)
+method view*(this: TransformTag): string {.discardable.}
+method doStartTag*(this: TransformTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import taghelpers/ViewHelperFactory as ViewHelperFactoryModule
+export ViewHelperFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransformTag(TransformInfoTag):
+# Java field initializers run after the base initializer
+proc initFieldsTransformTag(this: TransformTag) =
+    this.logUtilOfTransformTag = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initTransformTag*(this: TransformTag) =
+        initTransformInfoTag(this, newViewHelperFactory())
+        this.initFieldsTransformTag()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtilOfTransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc newTransformTag*(): TransformTag =
+    result = TransformTag()
+    initTransformTag(result)
 
-    def _constructor0(self) -> None:
-        from taghelpers.ViewHelperFactory import ViewHelperFactory
-        super().__init__(ViewHelperFactory())
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    
+proc initTransformTag*(this: TransformTag, tagHelperFactoryInterface: TagHelperFactoryInterface) =
+        initTransformInfoTag(this, tagHelperFactoryInterface)
+        this.initFieldsTransformTag()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtilOfTransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
-    def _constructor1(self, tagHelperFactoryInterface: TagHelperFactoryInterface) -> None:
-        from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-        super().__init__(tagHelperFactoryInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    
+proc newTransformTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): TransformTag =
+    result = TransformTag()
+    initTransformTag(result, tagHelperFactoryInterface)
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: TransformTag): string {.discardable.} =
         try:
-            result: str = type(self.getHelper()).getMethod("view", None).invoke(self.getHelper(), None)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            var jresult: string = jstr(jClassName(this.getHelper()).getMethod("view", nil).invoke(this.getHelper(), nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR):
+                this.logUtilOfTransformTag.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: TransformTag): int32 {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                self.logUtil.putF("Creating with: \n" + str(self.getPropertiesHashMap()), self, self.tagStrings.DO_START_TAG)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                this.logUtilOfTransformTag.putF(jstr("Creating with: \n") & jstr(this.getPropertiesHashMap().toString()), this, this.tagStrings.DO_START_TAG)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("ViewTag Start For: ")
-                stringBuffer.append(self.getName())
+                stringBuffer.append(this.getName())
                 stringBuffer.append("\nViewFile: ")
-                stringBuffer.append(self.getObjectFile())
-                self.logUtil.putF(str(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            self.setHelper()
-            self.pageContext.getOut().print_(self.view())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                self.logUtil.putF("Tag End", self, self.tagStrings.DO_START_TAG)
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from taghelpers.ViewHelperFactory import ViewHelperFactory
+                stringBuffer.append(this.getObjectFile())
+                this.logUtilOfTransformTag.putF(stringBuffer.toString(), this, this.tagStrings.DO_START_TAG)
+            this.setHelper()
+            this.pageContext.getOut().print(this.view())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                this.logUtilOfTransformTag.putF("Tag End", this, this.tagStrings.DO_START_TAG)
+            return TransformInfoTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TransformInfoTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TransformInfoTag.SKIP_BODY
 
+when declared(newTransformTagHook0):
+    newTransformTagHook0 = proc (): TransformInfoTag = newTransformTag()
+
+when declared(newTransformTagHook1):
+    newTransformTagHook1 = proc (tagHelperFactoryInterface: TagHelperFactoryInterface): TransformInfoTag = newTransformTag(tagHelperFactoryInterface)
 

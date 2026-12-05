@@ -26,6 +26,7 @@ type
 proc newStatePaintableFactory*(): StatePaintableFactory
 proc getInstance*(t: typedesc[StatePaintableFactory]): StatePaintable {.discardable.}
 
+
 var StatePaintableFactory_instanceValue: StatePaintable
 var StatePaintableFactory_instanceSet = false
 proc instance*(t: typedesc[StatePaintableFactory]): StatePaintable =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[StatePaintableFactory]): StatePaintable =
         StatePaintableFactory_instanceSet = true
         StatePaintableFactory_instanceValue = newStatePaintable()
     StatePaintableFactory_instanceValue
+
 
 proc initStatePaintableFactory*(this: StatePaintableFactory) =
     discard
@@ -43,4 +45,10 @@ proc newStatePaintableFactory*(): StatePaintableFactory =
 
 proc getInstance*(t: typedesc[StatePaintableFactory]): StatePaintable {.discardable.} =
         return StatePaintableFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckStatePaintableFactory() {.used.} =
+        discard StatePaintableFactory.getInstance()
+        discard StatePaintableFactory.instance
+
 

@@ -26,6 +26,7 @@ type
 proc newThrustAIVisitorFactory*(): ThrustAIVisitorFactory
 proc getInstance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor {.discardable.}
 
+
 var ThrustAIVisitorFactory_instanceValue: ThrustAIVisitor
 var ThrustAIVisitorFactory_instanceSet = false
 proc instance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor =
         ThrustAIVisitorFactory_instanceSet = true
         ThrustAIVisitorFactory_instanceValue = newThrustAIVisitor()
     ThrustAIVisitorFactory_instanceValue
+
 
 proc initThrustAIVisitorFactory*(this: ThrustAIVisitorFactory) =
     discard
@@ -43,4 +45,10 @@ proc newThrustAIVisitorFactory*(): ThrustAIVisitorFactory =
 
 proc getInstance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor {.discardable.} =
         return ThrustAIVisitorFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckThrustAIVisitorFactory() {.used.} =
+        discard ThrustAIVisitorFactory.getInstance()
+        discard ThrustAIVisitorFactory.instance
+
 

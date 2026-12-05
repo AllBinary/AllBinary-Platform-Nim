@@ -36,6 +36,7 @@ method processAnalog*(this: GameInputProcessor, allbinaryLayerManager: AllBinary
 method process*(this: GameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, keyAsInteger: int32) {.base.}
 method processReleased*(this: GameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, keyAsInteger: int32) {.base.}
 
+
 var GameInputProcessor_instanceValue: GameInputProcessor
 var GameInputProcessor_instanceSet = false
 proc instance*(t: typedesc[GameInputProcessor]): GameInputProcessor =
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[GameInputProcessor]): GameInputProcessor =
         GameInputProcessor_instanceSet = true
         GameInputProcessor_instanceValue = newGameInputProcessor()
     GameInputProcessor_instanceValue
+
 
 proc getInstance*(t: typedesc[GameInputProcessor]): GameInputProcessor {.discardable.} =
         return GameInputProcessor.instance
@@ -69,4 +71,10 @@ method process*(this: GameInputProcessor, allbinaryLayerManager: AllBinaryLayerM
 
 method processReleased*(this: GameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, keyAsInteger: int32) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInputProcessor() {.used.} =
+        discard GameInputProcessor.getInstance()
+        discard GameInputProcessor.instance
+
 

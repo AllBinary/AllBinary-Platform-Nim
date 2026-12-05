@@ -28,6 +28,7 @@ method size*(this: OnDemandResourcesFactory): int32 {.base, discardable.}
 method remove*(this: OnDemandResourcesFactory, layerId: int32): OnDemandResources {.base, discardable.}
 
 
+
 proc initOnDemandResourcesFactory*(this: OnDemandResourcesFactory) =
     discard
 

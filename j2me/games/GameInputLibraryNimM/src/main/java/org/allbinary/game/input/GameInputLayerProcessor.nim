@@ -31,6 +31,7 @@ proc newGameInputLayerProcessor*(): GameInputLayerProcessor
 proc initGameInputLayerProcessor*(this: GameInputLayerProcessor)
 method processAt*(this: GameInputLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32)
 method isProcessorLayer*(this: GameInputLayerProcessor, layerInterface: AllBinaryLayer): bool {.discardable.}
+
 import org/allbinary/game/input/GameInputLayerManager as GameInputLayerManagerModule
 export GameInputLayerManagerModule
 import org/allbinary/game/input/GameInputInterface as GameInputInterfaceModule

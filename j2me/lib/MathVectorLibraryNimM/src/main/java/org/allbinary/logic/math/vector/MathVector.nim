@@ -1,51 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.vector
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule
+export BasicDecimalModule
+import org/allbinary/logic/math/vector/MathVectorInterface as MathVectorInterfaceModule
+export MathVectorInterfaceModule
 
-from org.allbinary.logic.math.vector.MathVectorInterface import MathVectorInterface
+type
+    MathVector* = ref object of MathVectorInterface
+        magnitudeBasicDecimal*: BasicDecimal
+        direction*: int32
+        resultBasicDecimal*: BasicDecimal
+
+proc newMathVector*(magnitudeBasicDecimal: BasicDecimal, direction: int32): MathVector
+proc initMathVector*(this: MathVector, magnitudeBasicDecimal: BasicDecimal, direction: int32)
+method getMagnitude*(this: MathVector): BasicDecimal {.discardable.}
+method getDirection*(this: MathVector): int32 {.discardable.}
+method getResult*(this: MathVector): BasicDecimal {.discardable.}
 
 
-class MathVector(MathVectorInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        self.magnitudeBasicDecimal: BasicDecimal = None
-        self.direction: int = None
-        self.resultBasicDecimal: BasicDecimal = None
+# Java field initializers run after the base initializer
+proc initFieldsMathVector(this: MathVector) =
     
-
-    def __init__(self, magnitudeBasicDecimal: BasicDecimal, direction: int) -> None:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        self._init_fields()
-        self.magnitudeBasicDecimal = magnitudeBasicDecimal
-        self.direction = direction
     
-
-    def getMagnitude(self) -> BasicDecimal:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        return self.magnitudeBasicDecimal
     
+    discard
 
-    def getDirection(self) -> int:
-        return self.direction
-    
+proc initMathVector*(this: MathVector, magnitudeBasicDecimal: BasicDecimal, direction: int32) =
+        this.initFieldsMathVector()
+        this.magnitudeBasicDecimal = magnitudeBasicDecimal
+        this.direction = direction
 
-    def getResult(self) -> BasicDecimal:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        return self.resultBasicDecimal
-# from org.allbinary.logic.math.BasicDecimal import BasicDecimal
+proc newMathVector*(magnitudeBasicDecimal: BasicDecimal, direction: int32): MathVector =
+    result = MathVector()
+    initMathVector(result, magnitudeBasicDecimal, direction)
 
+method getMagnitude*(this: MathVector): BasicDecimal {.discardable.} =
+        return this.magnitudeBasicDecimal
+
+method getDirection*(this: MathVector): int32 {.discardable.} =
+        return this.direction
+
+method getResult*(this: MathVector): BasicDecimal {.discardable.} =
+        return this.resultBasicDecimal
 

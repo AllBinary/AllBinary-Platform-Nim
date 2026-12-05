@@ -1,56 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.analysis
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/image/analysis/ColorRange as ColorRangeModule
+export ColorRangeModule
+import org/allbinary/media/image/analysis/ColorAverage as ColorAverageModule
+export ColorAverageModule
+
+type
+    ImageColorResults* = ref object of JObject
+        colorRange*: ColorRange
+        colorAverage*: ColorAverage
+
+proc newImageColorResults*(): ImageColorResults
+proc initImageColorResults*(this: ImageColorResults)
+method getColorRange*(this: ImageColorResults): ColorRange {.base, discardable.}
+method setColorRange*(this: ImageColorResults, colorRange: ColorRange) {.base.}
+method getColorAverage*(this: ImageColorResults): ColorAverage {.base, discardable.}
+method setColorAverage*(this: ImageColorResults, colorAverage: ColorAverage) {.base.}
 
 
 
-class ImageColorResults:
-
-    def _init_fields(self) -> None:
-        self.colorRange: ColorRange = None
-        self.colorAverage: ColorAverage = None
+# Java field initializers run after the base initializer
+proc initFieldsImageColorResults(this: ImageColorResults) =
     
-
-    def __init__(self) -> None:
-        from org.allbinary.media.image.analysis.ColorRange import ColorRange
-        from org.allbinary.media.image.analysis.ColorAverage import ColorAverage
-        self._init_fields()
-        self.setColorRange(ColorRange())
-        self.getColorRange().setMaxRed(-1)
-        self.getColorRange().setMaxGreen(-1)
-        self.getColorRange().setMaxBlue(-1)
-        self.getColorRange().setMinRed(256)
-        self.getColorRange().setMinGreen(256)
-        self.getColorRange().setMinBlue(256)
-        self.setColorAverage(ColorAverage())
     
+    discard
 
-    def getColorRange(self) -> ColorRange:
-        return self.colorRange
-    
+proc initImageColorResults*(this: ImageColorResults) =
+        this.initFieldsImageColorResults()
+        this.setColorRange(newColorRange())
+        this.getColorRange().setMaxRed(-1)
+        this.getColorRange().setMaxGreen(-1)
+        this.getColorRange().setMaxBlue(-1)
+        this.getColorRange().setMinRed(256)
+        this.getColorRange().setMinGreen(256)
+        this.getColorRange().setMinBlue(256)
+        this.setColorAverage(newColorAverage())
 
-    def setColorRange(self, colorRange: ColorRange) -> None:
-        self.colorRange = colorRange
-    
+proc newImageColorResults*(): ImageColorResults =
+    result = ImageColorResults()
+    initImageColorResults(result)
 
-    def getColorAverage(self) -> ColorAverage:
-        return self.colorAverage
-    
+method getColorRange*(this: ImageColorResults): ColorRange {.base, discardable.} =
+        return this.colorRange
 
-    def setColorAverage(self, colorAverage: ColorAverage) -> None:
-        self.colorAverage = colorAverage
+method setColorRange*(this: ImageColorResults, colorRange: ColorRange) {.base.} =
+        this.colorRange = colorRange
 
+method getColorAverage*(this: ImageColorResults): ColorAverage {.base, discardable.} =
+        return this.colorAverage
+
+method setColorAverage*(this: ImageColorResults, colorAverage: ColorAverage) {.base.} =
+        this.colorAverage = colorAverage
 

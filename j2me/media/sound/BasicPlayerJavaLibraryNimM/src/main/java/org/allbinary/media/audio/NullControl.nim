@@ -26,6 +26,7 @@ type
 proc newNullControl*(): NullControl
 
 
+
 proc initNullControl*(this: NullControl) =
     discard
 

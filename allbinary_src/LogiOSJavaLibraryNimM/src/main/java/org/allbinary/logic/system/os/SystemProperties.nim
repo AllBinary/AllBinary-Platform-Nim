@@ -1,62 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os
 
-from __future__ import annotations
-
-import os
-import platform
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
 
 #ActualPlatform
-class SystemProperties:
-    instance: SystemProperties = None
+type
+    SystemProperties* = ref object of JObject
+        OS_NAME*: string
+        OS_ARCH*: string
+        OS_VERSION*: string
 
-    def _init_fields(self) -> None:
-        self.OS_NAME: str = "os.name"
-        self.OS_ARCH: str = "os.arch"
-        self.OS_VERSION: str = "os.version"
-    
+proc newSystemProperties*(): SystemProperties
+proc initSystemProperties*(this: SystemProperties)
+proc getInstance*(t: typedesc[SystemProperties]): SystemProperties {.discardable.}
+method getName*(this: SystemProperties): string {.base, discardable.}
+method getArch*(this: SystemProperties): string {.base, discardable.}
+method getVersion*(this: SystemProperties): string {.base, discardable.}
+method getUserHomePath*(this: SystemProperties): string {.base, discardable.}
 
-    @staticmethod
-    def getInstance() -> SystemProperties:
+
+var SystemProperties_instanceValue: SystemProperties
+var SystemProperties_instanceSet = false
+proc instance*(t: typedesc[SystemProperties]): SystemProperties =
+    if not SystemProperties_instanceSet:
+        SystemProperties_instanceSet = true
+        SystemProperties_instanceValue = newSystemProperties()
+    SystemProperties_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsSystemProperties(this: SystemProperties) =
+    this.OS_NAME = "os.name"
+    this.OS_ARCH = "os.arch"
+    this.OS_VERSION = "os.version"
+    discard
+
+proc getInstance*(t: typedesc[SystemProperties]): SystemProperties {.discardable.} =
         return SystemProperties.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initSystemProperties*(this: SystemProperties) =
+        this.initFieldsSystemProperties()
+        discard
 
-    def getName(self) -> str:
-        return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get(self.OS_NAME, os.environ.get(str(self.OS_NAME)))
-    
+proc newSystemProperties*(): SystemProperties =
+    result = SystemProperties()
+    initSystemProperties(result)
 
-    def getArch(self) -> str:
-        return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get(self.OS_ARCH, os.environ.get(str(self.OS_ARCH)))
-    
+method getName*(this: SystemProperties): string {.base, discardable.} =
+        return System.getProperty(this.OS_NAME)
 
-    def getVersion(self) -> str:
-        return {"os.name": platform.system(), "os.arch": platform.machine(), "os.version": platform.version(), "user.home": os.path.expanduser("~")}.get(self.OS_VERSION, os.environ.get(str(self.OS_VERSION)))
-    
+method getArch*(this: SystemProperties): string {.base, discardable.} =
+        return System.getProperty(this.OS_ARCH)
 
-    def getUserHomePath(self) -> str:
-        raise RuntimeError()
+method getVersion*(this: SystemProperties): string {.base, discardable.} =
+        return System.getProperty(this.OS_VERSION)
 
+method getUserHomePath*(this: SystemProperties): string {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-def _SystemProperties_instance() -> object:
-    return SystemProperties()
+when defined(jStaticCheck):
+    proc jStaticCheckSystemProperties() {.used.} =
+        discard SystemProperties.getInstance()
+        discard SystemProperties.instance
 
-lazy_static(SystemProperties, "instance", _SystemProperties_instance)
 

@@ -51,6 +51,12 @@ proc newBuildingSound*(): BuildingSound =
 proc getInstance*(t: typedesc[BuildingSound]): Sound {.discardable.} =
         return BuildingSound.soundInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckBuildingSound() {.used.} =
+        discard BuildingSound.getInstance()
+        discard BuildingSound.soundInterface
+
+
 when declared(newBuildingSoundHook0):
     newBuildingSoundHook0 = proc (): CompositeSound = newBuildingSound()
 

@@ -35,6 +35,7 @@ proc getInstance*(t: typedesc[GameGraphicsResourceUtil]): GameGraphicsResourceUt
 method getString*(this: GameGraphicsResourceUtil): string {.base, discardable.}
 method getStringForFeature*(this: GameGraphicsResourceUtil, graphicsFeature: GraphicsFeature): string {.base, discardable.}
 method getName*(this: GameGraphicsResourceUtil): string {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GraphicsFeatureFactory as GraphicsFeatureFactoryModule
@@ -62,6 +63,7 @@ proc instance*(t: typedesc[GameGraphicsResourceUtil]): JObject =
 proc `instance=`*(t: typedesc[GameGraphicsResourceUtil], value: JObject) =
     GameGraphicsResourceUtil_instanceSet = true
     GameGraphicsResourceUtil_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameGraphicsResourceUtil(this: GameGraphicsResourceUtil) =
@@ -95,10 +97,13 @@ method getString*(this: GameGraphicsResourceUtil): string {.base, discardable.} 
         let features: Features = Features.getInstance()
         if features.isFeature(graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS):
             graphicsFeature = graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS
+            discard
         elif features.isFeature(graphicsFeatureFactory.SPRITE_FULL_GRAPHICS):
             graphicsFeature = graphicsFeatureFactory.SPRITE_FULL_GRAPHICS
+            discard
         elif features.isFeature(graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS):
             graphicsFeature = graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS
+            discard
         elif features.isFeature(graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY):
             graphicsFeature = graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY
         return this.getStringForFeature(graphicsFeature)
@@ -115,17 +120,26 @@ method getStringForFeature*(this: GameGraphicsResourceUtil, graphicsFeature: Gra
                 discard
             elif (jSame(graphicsFeature, graphicsFeatureFactory.SPRITE_FULL_GRAPHICS)):
                 stringBuffer.append(this.SPRITE)
+                discard
             elif (jSame(graphicsFeature, graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS)):
                 stringBuffer.append(this.QUARTER)
                 stringBuffer.append(this.SPRITE)
+                discard
             else:
                 raise newJException("Exception", "None/Unknown Sub Image Resource Type Specified")
         elif OpenGLFeatureUtil.getInstance().isAnyThreed():
             stringBuffer.append(CanvasStrings.getInstance().OBJ_MODEL)
+            discard
         else:
             raise newJException("Exception", "None/Unknown Main Image Resource Type Specified")
         return stringBuffer.toString()
 
 method getName*(this: GameGraphicsResourceUtil): string {.base, discardable.} =
         return this.name
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameGraphicsResourceUtil() {.used.} =
+        discard GameGraphicsResourceUtil.getInstance()
+        discard GameGraphicsResourceUtil.instance
+
 

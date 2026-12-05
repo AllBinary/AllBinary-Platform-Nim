@@ -1,31 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    PaymentTransactionResultTag* = ref object of TableTag
+
+proc newPaymentTransactionResultTag*(): PaymentTransactionResultTag
+proc initPaymentTransactionResultTag*(this: PaymentTransactionResultTag)
+
+import admin/taghelpers/PaymentTransactionResultHelperFactory as PaymentTransactionResultHelperFactoryModule
+export PaymentTransactionResultHelperFactoryModule
 
 
-class PaymentTransactionResultTag(TableTag):
-    
+proc initPaymentTransactionResultTag*(this: PaymentTransactionResultTag) =
+        initTableTag(this)
+        this.setTagHelperFactory(newPaymentTransactionResultHelperFactory())
+        this.setTagRequestHelperFactory(newPaymentTransactionResultHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.PaymentTransactionResultHelperFactory import PaymentTransactionResultHelperFactory
-        super().__init__()
-        self.setTagHelperFactory(PaymentTransactionResultHelperFactory())
-        self.setTagRequestHelperFactory(PaymentTransactionResultHelperFactory())
-# from admin.taghelpers.PaymentTransactionResultHelperFactory import PaymentTransactionResultHelperFactory
+proc newPaymentTransactionResultTag*(): PaymentTransactionResultTag =
+    result = PaymentTransactionResultTag()
+    initPaymentTransactionResultTag(result)
 
+when declared(newPaymentTransactionResultTagHook0):
+    newPaymentTransactionResultTagHook0 = proc (): TableTag = newPaymentTransactionResultTag()
 

@@ -35,6 +35,7 @@ type
 proc newCheatGameInputProcessor*(gameCanvas: AllBinaryGameCanvas): CheatGameInputProcessor
 proc initCheatGameInputProcessor*(this: CheatGameInputProcessor, gameCanvas: AllBinaryGameCanvas)
 method update*(this: CheatGameInputProcessor)
+
 import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
 export GameKeyEventModule
 import org/allbinary/game/input/event/GameKeyEventUtil as GameKeyEventUtilModule
@@ -58,6 +59,7 @@ proc inputProcessor*(t: typedesc[CheatGameInputProcessor]): SpecialGameInputInte
 proc `inputProcessor=`*(t: typedesc[CheatGameInputProcessor], value: SpecialGameInputInterface) =
     CheatGameInputProcessor_inputProcessorSet = true
     CheatGameInputProcessor_inputProcessorValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCheatGameInputProcessor(this: CheatGameInputProcessor) =
@@ -114,6 +116,11 @@ method update*(this: CheatGameInputProcessor) =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.UPDATE, e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCheatGameInputProcessor() {.used.} =
+        discard CheatGameInputProcessor.inputProcessor
+
 
 when declared(newCheatGameInputProcessorHook1):
     newCheatGameInputProcessorHook1 = proc (gameCanvas: AllBinaryGameCanvas): PlayerGameInput = newCheatGameInputProcessor(gameCanvas)

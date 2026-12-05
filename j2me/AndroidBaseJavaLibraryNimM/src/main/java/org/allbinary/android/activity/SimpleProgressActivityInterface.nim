@@ -1,42 +1,41 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.activity
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+
+type
+    SimpleProgressActivityInterface* = ref object of JObject
+
+proc newSimpleProgressActivityInterface*(): SimpleProgressActivityInterface = SimpleProgressActivityInterface()
 
 
 
-# Java interface
-class SimpleProgressActivityInterface:
-    
+method runOnUiThread*(this: SimpleProgressActivityInterface, action: Runnable) {.base.} =
+        raise newJException("AbstractMethodError", "runOnUiThread")
 
-    def runOnUiThread(self, action: object) -> None:
-        raise NotImplementedError()
-    
+method onSetProgress*(this: SimpleProgressActivityInterface, value: int32, text: string) {.base.} =
+        raise newJException("AbstractMethodError", "onSetProgress")
 
-    # throws Exception
-    def onSetProgress(self, value: int, text: str) -> None:
-        raise NotImplementedError()
-    
+method onDismissProgress*(this: SimpleProgressActivityInterface, animationSequence: JArray[int32]) {.base.} =
+        raise newJException("AbstractMethodError", "onDismissProgress")
 
-    # throws Exception
-    def onDismissProgress(self, animationSequence: list[int]) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def onShowProgress(self, indeterminate: bool, animationSequence: list[int]) -> None:
-        raise NotImplementedError()
-
+method onShowProgress*(this: SimpleProgressActivityInterface, indeterminate: bool, animationSequence: JArray[int32]) {.base.} =
+        raise newJException("AbstractMethodError", "onShowProgress")
 

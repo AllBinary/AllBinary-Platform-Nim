@@ -1,117 +1,154 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImagesRatioUtil* = ref object of JObject
+        logUtil*: LogUtil
+        imageUtil*: ImageUtil
+
+proc newImagesRatioUtil*(): ImagesRatioUtil
+proc initImagesRatioUtil*(this: ImagesRatioUtil)
+proc getInstance*(t: typedesc[ImagesRatioUtil]): ImagesRatioUtil {.discardable.}
+method isEqual*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], totalImages: int32): bool {.base, discardable.}
+method getAverage*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], totalImages: int32): float64 {.base, discardable.}
+method fudge*(this: ImagesRatioUtil, bufferedImage: BufferedImage, ratio: float64): BufferedImage {.base, discardable.}
+method fudge*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], totalImages: int32, ratio: float64): JArray[BufferedImage] {.base, discardable.}
+
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/media/image/Point as PointModule
+export PointModule
+import org/allbinary/media/image/Graphics2D as Graphics2DModule
+export Graphics2DModule
+
+var ImagesRatioUtil_instanceValue: ImagesRatioUtil
+var ImagesRatioUtil_instanceSet = false
+proc instance*(t: typedesc[ImagesRatioUtil]): ImagesRatioUtil =
+    if not ImagesRatioUtil_instanceSet:
+        ImagesRatioUtil_instanceSet = true
+        ImagesRatioUtil_instanceValue = newImagesRatioUtil()
+    ImagesRatioUtil_instanceValue
 
 
-class ImagesRatioUtil:
-    instance: ImagesRatioUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImagesRatioUtil(this: ImagesRatioUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.imageUtil = ImageUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.imageUtil: ImageUtil = ImageUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> ImagesRatioUtil:
+proc getInstance*(t: typedesc[ImagesRatioUtil]): ImagesRatioUtil {.discardable.} =
         return ImagesRatioUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImagesRatioUtil*(this: ImagesRatioUtil) =
+        this.initFieldsImagesRatioUtil()
+        discard
 
-    def isEqual(self, bufferedImageArray: list[BufferedImage], totalImages: int) -> bool:
-        end: int = totalImages
-        if len(bufferedImageArray) < totalImages:
-            end = len(bufferedImageArray)
-        ratio: float = (float(bufferedImageArray[0].getWidth()) / bufferedImageArray[0].getHeight())
-        for index in range(1, end):
-            if ratio != (float(bufferedImageArray[index].getWidth()) / bufferedImageArray[index].getHeight()):
-                return False
-        return True
-    
+proc newImagesRatioUtil*(): ImagesRatioUtil =
+    result = ImagesRatioUtil()
+    initImagesRatioUtil(result)
 
-    def getAverage(self, bufferedImageArray: list[BufferedImage], totalImages: int) -> float:
-        ratio: float = 0.0
-        end: int = totalImages
-        if len(bufferedImageArray) < totalImages:
-            end = len(bufferedImageArray)
-        for index in range(0, end):
-            ratio += (float(bufferedImageArray[index].getWidth()) / bufferedImageArray[index].getHeight())
-        return (ratio / float(end))
-    
+method isEqual*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], totalImages: int32): bool {.base, discardable.} =
+        var `end`: int32 = totalImages
+        if bufferedImageArray.length < totalImages:
+            `end` = bufferedImageArray.length
+        let ratio: float64 = (float64(bufferedImageArray[0].getWidth()) / float64(float64(bufferedImageArray[0].getHeight())))
+        block:
+            var index: int32 = 1
+            while index < `end`:
+                defer: index = index +% 1
+                if ratio != (float64(bufferedImageArray[index].getWidth()) / float64(float64(bufferedImageArray[index].getHeight()))):
+                    return false
+        return true
 
-    # throws Exception
-    def fudge(self, bufferedImage: BufferedImage, ratio: float) -> BufferedImage:
-        from org.allbinary.media.image.Point import Point
-        from org.allbinary.string.CommonLabels import CommonLabels
-        imageRatio: float = (float(bufferedImage.getWidth()) / bufferedImage.getHeight())
-        point: Point = Point()
-        newHeight: int = bufferedImage.getHeight()
-        newWidth: int = bufferedImage.getWidth()
+method getAverage*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], totalImages: int32): float64 {.base, discardable.} =
+        var ratio: float64 = 0.0
+        var `end`: int32 = totalImages
+        if bufferedImageArray.length < totalImages:
+            `end` = bufferedImageArray.length
+        block:
+            var index: int32 = 0
+            while index < `end`:
+                defer: index = index +% 1
+                ratio = ratio + (float64(bufferedImageArray[index].getWidth()) / float64(float64(bufferedImageArray[index].getHeight())))
+        return (ratio / float64(float64(`end`)))
+
+method fudge*(this: ImagesRatioUtil, bufferedImage: BufferedImage, ratio: float64): BufferedImage {.base, discardable.} =
+        var imageRatio: float64 = (float64(bufferedImage.getWidth()) / float64(float64(bufferedImage.getHeight())))
+        var point: Point = newPoint()
+        var newHeight: int32 = bufferedImage.getHeight()
+        var newWidth: int32 = bufferedImage.getWidth()
         if ratio > imageRatio:
-            newWidth = int((float(bufferedImage.getHeight()) * ratio))
-            point.x = (newWidth - bufferedImage.getWidth()) / 2
+            newWidth = jToInt32(float64((float64(bufferedImage.getHeight()) * ratio)))
+            point.x = (newWidth -% bufferedImage.getWidth()) div 2
+            discard
         else:
-            newHeight = int((float(bufferedImage.getWidth()) / ratio))
-            point.y = (newHeight - bufferedImage.getHeight()) / 2
-        commonLabels: CommonLabels = CommonLabels.getInstance()
-        self.logUtil.putF(str(commonLabels.WIDTH_LABEL + bufferedImage.getWidth()) + " newWidth: " + str(newWidth) + str(commonLabels.HEIGHT_LABEL) + str(bufferedImage.getHeight()) + " newHeight: " + str(newHeight) + " needed ratio: " + str((float(newWidth) / float(newHeight))), self, "fudge")
-        newBufferedImage: BufferedImage = self.imageUtil.create(newWidth, newHeight)
-        g: Graphics2D = newBufferedImage.createGraphics()
+            newHeight = jToInt32(float64((float64(bufferedImage.getWidth()) / ratio)))
+            point.y = (newHeight -% bufferedImage.getHeight()) div 2
+        let commonLabels: CommonLabels = CommonLabels.getInstance()
+        this.logUtil.putF(jstr(jstr(jstr(jstr(jstr(jstr(jstr(jstr(jstr(commonLabels.WIDTH_LABEL) & jstr(bufferedImage.getWidth())) & jstr(" newWidth: ")) & jstr(newWidth)) & jstr(commonLabels.HEIGHT_LABEL)) & jstr(bufferedImage.getHeight())) & jstr(" newHeight: ")) & jstr(newHeight)) & jstr(" needed ratio: ")) & jstr((float64(newWidth) / float64(float64(newHeight)))), this, "fudge")
+        var newBufferedImage: BufferedImage = this.imageUtil.create(newWidth, newHeight)
+        var g: Graphics2D = newBufferedImage.createGraphics()
         if point.x > 0:
-            firstColumnBufferedImage: BufferedImage = bufferedImage.getSubimage(0, 0, 1, bufferedImage.getHeight())
-            lastColumnBufferedImage: BufferedImage = bufferedImage.getSubimage(bufferedImage.getWidth() - 1, 0, 1, bufferedImage.getHeight())
-            self.logUtil.putF("Draw some columns to fill in gap", self, "fudge")
-            for index in range(0, point.x):
-                g.drawImage(firstColumnBufferedImage, index, 0, None)
-                g.drawImage(lastColumnBufferedImage, newWidth - index, 0, None)
+            var firstColumnBufferedImage: BufferedImage = bufferedImage.getSubimage(0, 0, 1, bufferedImage.getHeight())
+            var lastColumnBufferedImage: BufferedImage = bufferedImage.getSubimage(bufferedImage.getWidth() -% 1, 0, 1, bufferedImage.getHeight())
+            this.logUtil.putF("Draw some columns to fill in gap", this, "fudge")
+            block:
+                var index: int32 = 0
+                while index < point.x:
+                    defer: index = index +% 1
+                    g.drawImage(firstColumnBufferedImage, index, 0, nil)
+                    g.drawImage(lastColumnBufferedImage, newWidth -% index, 0, nil)
         if point.y > 0:
-            firstRowBufferedImage: BufferedImage = bufferedImage.getSubimage(0, 0, bufferedImage.getWidth(), 1)
-            lastRowBufferedImage: BufferedImage = bufferedImage.getSubimage(0, bufferedImage.getHeight() - 1, bufferedImage.getWidth(), 1)
-            self.logUtil.putF("Draw some rows to fill in gap", self, "fudge")
-            for index in range(0, point.y):
-                g.drawImage(firstRowBufferedImage, 0, index, None)
-                g.drawImage(lastRowBufferedImage, 0, newHeight - index, None)
-        g.drawImage(bufferedImage, point.x, point.y, bufferedImage.getWidth(), bufferedImage.getHeight(), None)
+            var firstRowBufferedImage: BufferedImage = bufferedImage.getSubimage(0, 0, bufferedImage.getWidth(), 1)
+            var lastRowBufferedImage: BufferedImage = bufferedImage.getSubimage(0, bufferedImage.getHeight() -% 1, bufferedImage.getWidth(), 1)
+            this.logUtil.putF("Draw some rows to fill in gap", this, "fudge")
+            block:
+                var index: int32 = 0
+                while index < point.y:
+                    defer: index = index +% 1
+                    g.drawImage(firstRowBufferedImage, 0, index, nil)
+                    g.drawImage(lastRowBufferedImage, 0, newHeight -% index, nil)
+        g.drawImage(bufferedImage, point.x, point.y, bufferedImage.getWidth(), bufferedImage.getHeight(), nil)
         return newBufferedImage
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def fudge(self, bufferedImageArray: list[BufferedImage], totalImages: int, ratio: float) -> list[BufferedImage]:
-        end: int = totalImages
-        if len(bufferedImageArray) < totalImages:
-            end = len(bufferedImageArray)
-        fudgedBufferedImageArray: list[BufferedImage] = [None] * (end)
-        for index in range(0, end):
-            fudgedBufferedImageArray[index] = self.fudge(bufferedImageArray[index], ratio)
+method fudge*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], totalImages: int32, ratio: float64): JArray[BufferedImage] {.base, discardable.} =
+        var `end`: int32 = totalImages
+        if bufferedImageArray.length < totalImages:
+            `end` = bufferedImageArray.length
+        let fudgedBufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](`end`, default(BufferedImage))
+        block:
+            var index: int32 = 0
+            while index < `end`:
+                defer: index = index +% 1
+                fudgedBufferedImageArray[index] = this.fudge(bufferedImageArray[index], ratio)
         return fudgedBufferedImageArray
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-from org.allbinary.media.image.ImageUtil import ImageUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckImagesRatioUtil() {.used.} =
+        discard ImagesRatioUtil.getInstance()
+        discard ImagesRatioUtil.instance
 
-def _ImagesRatioUtil_instance() -> object:
-    return ImagesRatioUtil()
-
-lazy_static(ImagesRatioUtil, "instance", _ImagesRatioUtil_instance)
 

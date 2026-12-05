@@ -1,38 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.magnetic.field
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/AllBinarySensorListener as AllBinarySensorListenerModule
+export AllBinarySensorListenerModule
+import org/allbinary/logic/math/Orientation as OrientationModule
+export OrientationModule
+import org/allbinary/input/magnetic/field/AllBinaryMagneticFieldSensor as AllBinaryMagneticFieldSensorModule
+export AllBinaryMagneticFieldSensorModule
 
-from org.allbinary.input.AllBinarySensorListener import AllBinarySensorListener
-from org.allbinary.input.magnetic.field.AllBinaryMagneticFieldSensor import AllBinaryMagneticFieldSensor
+type
+    NoMagneticFieldSensor* = ref object of AllBinaryMagneticFieldSensor
+
+converter jAsAllBinarySensorListener*(value: NoMagneticFieldSensor): AllBinarySensorListener = cast[AllBinarySensorListener](value)
+proc newNoMagneticFieldSensor*(): NoMagneticFieldSensor
+method getOrientation*(this: NoMagneticFieldSensor): Orientation {.base, discardable.}
+method onSensorChange*(this: NoMagneticFieldSensor)
 
 
-class NoMagneticFieldSensor(AllBinaryMagneticFieldSensor, AllBinarySensorListener):
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initNoMagneticFieldSensor*(this: NoMagneticFieldSensor) =
+    initAllBinaryMagneticFieldSensor(this)
 
-    # throws Exception
-    def getOrientation(self) -> Orientation:
-        from org.allbinary.logic.math.Orientation import Orientation
+proc newNoMagneticFieldSensor*(): NoMagneticFieldSensor =
+    result = NoMagneticFieldSensor()
+    initNoMagneticFieldSensor(result)
+
+method getOrientation*(this: NoMagneticFieldSensor): Orientation {.base, discardable.} =
         return Orientation.NONE
-    
 
-    def onSensorChange(self) -> None:
-        pass
-# from org.allbinary.logic.math.Orientation import Orientation
+method onSensorChange*(this: NoMagneticFieldSensor) =
+        discard
 
+when declared(newNoMagneticFieldSensorHook0):
+    newNoMagneticFieldSensorHook0 = proc (): AllBinaryMagneticFieldSensor = newNoMagneticFieldSensor()
 

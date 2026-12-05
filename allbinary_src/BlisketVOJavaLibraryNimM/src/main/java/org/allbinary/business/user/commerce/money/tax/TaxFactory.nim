@@ -1,121 +1,147 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.tax
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/money/tax/modules/TaxModuleInterface as TaxModuleInterfaceModule
+export TaxModuleInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TaxFactory* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        TAXATIONFILENAME*: string
+
+proc newTaxFactory*(): TaxFactory
+proc initTaxFactory*(this: TaxFactory)
+proc getInstance*(t: typedesc[TaxFactory]): TaxFactory {.discardable.}
+method getInstance*(this: TaxFactory, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): TaxModuleInterface {.base, discardable.}
+
+import org/allbinary/business/DynamicObjectData as DynamicObjectDataModule
+export DynamicObjectDataModule
+import org/allbinary/business/user/commerce/money/tax/components/TaxData as TaxDataModule
+export TaxDataModule
+import org/allbinary/business/user/commerce/money/tax/modules/SimpleStateTaxModule as SimpleStateTaxModuleModule
+export SimpleStateTaxModuleModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/control/crypt/file/CryptFileReader as CryptFileReaderModule
+export CryptFileReaderModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/loader/AbeFactory as AbeFactoryModule
+export AbeFactoryModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData as TransformInfoObjectConfigDataModule
+export TransformInfoObjectConfigDataModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var TaxFactory_instanceValue: TaxFactory
+var TaxFactory_instanceSet = false
+proc instance*(t: typedesc[TaxFactory]): TaxFactory =
+    if not TaxFactory_instanceSet:
+        TaxFactory_instanceSet = true
+        TaxFactory_instanceValue = newTaxFactory()
+    TaxFactory_instanceValue
 
 
-class TaxFactory:
-    instance: TaxFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsTaxFactory(this: TaxFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.TAXATIONFILENAME = "taxationMethod.xml"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.TAXATIONFILENAME: str = "taxationMethod.xml"
-    
-
-    @staticmethod
-    def getInstance() -> TaxFactory:
+proc getInstance*(t: typedesc[TaxFactory]): TaxFactory {.discardable.} =
         return TaxFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTaxFactory*(this: TaxFactory) =
+        this.initFieldsTaxFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface) -> TaxModuleInterface:
-        from org.allbinary.business.DynamicObjectData import DynamicObjectData
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.money.tax.components.TaxData import TaxData
-        from org.allbinary.business.user.commerce.money.tax.modules.SimpleStateTaxModule import SimpleStateTaxModule
-        from org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface import TaxModuleInterface
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getMainPath())
-        stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+proc newTaxFactory*(): TaxFactory =
+    result = TaxFactory()
+    initTaxFactory(result)
+
+method getInstance*(this: TaxFactory, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): TaxModuleInterface {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
         stringBuffer.append(storeFrontInterface.getName())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
         stringBuffer.append("generic")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
         stringBuffer.append("taxes")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        abPath: AbPath = AbPath(str(stringBuffer), self.TAXATIONFILENAME)
-        transformInfoObjectConfigData: TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        data: str = CryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.ENCRYPTED_EXTENSION).get(abPath)
-        document: Document = DomDocumentHelper.create(data)
-        taxNameNodeList: NodeList = document.getElementsByTagName(TaxData.NAME)
-        for index in range(0, taxNameNodeList.getLength()):
-            node: Node = taxNameNodeList.item(index)
-            nodeList: NodeList = node.getChildNodes()
-            if nodeList is not None:
-                classNameNode: Node = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList)
-                if classNameNode is not None:
-                    className: str = DomNodeHelper.getTextNodeValue(classNameNode)
-                    return AbeFactory.getInstance().getInstance(abeClientInformation, className)
+        let abPath: AbPath = newAbPath(stringBuffer.toString(), this.TAXATIONFILENAME)
+        let transformInfoObjectConfigData: TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
+        let data: string = newCryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.ENCRYPTED_EXTENSION).get(abPath)
+        let document: Document = DomDocumentHelper.create(data)
+        let taxNameNodeList: NodeList = document.getElementsByTagName(TaxData.NAME)
+        block:
+            var index: int32 = 0
+            while index < taxNameNodeList.getLength():
+                defer: index = index +% 1
+                let node: Node = taxNameNodeList.item(index)
+                let nodeList: NodeList = node.getChildNodes()
+                if (not jIsNil(nodeList)):
+                    let classNameNode: Node = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList)
+                    if (not jIsNil(classNameNode)):
+                        let className: string = DomNodeHelper.getTextNodeValue(classNameNode)
+                        return TaxModuleInterface(JObject(AbeFactory.getInstance().getInstance(abeClientInformation, className)))
+                    else:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX):
+                            this.logUtil.putF("Class Node Null", this, this.commonStrings.GET_INSTANCE)
                 else:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAX):
-                        self.logUtil.putF("Class Node Null", self, self.commonStrings.GET_INSTANCE)
-            else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAX):
-                    self.logUtil.putF("Tax Name Node Node Children", self, self.commonStrings.GET_INSTANCE)
-        return SimpleStateTaxModule()
-# from org.allbinary.business.DynamicObjectData import DynamicObjectData
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.money.tax.components.TaxData import TaxData
-# from org.allbinary.business.user.commerce.money.tax.modules.SimpleStateTaxModule import SimpleStateTaxModule
-# from org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface import TaxModuleInterface
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX):
+                        this.logUtil.putF("Tax Name Node Node Children", this, this.commonStrings.GET_INSTANCE)
+        return TaxModuleInterface(JObject(newSimpleStateTaxModule()))
 
+when defined(jStaticCheck):
+    proc jStaticCheckTaxFactory() {.used.} =
+        discard TaxFactory.getInstance()
+        discard TaxFactory.instance
 
-def _TaxFactory_instance() -> object:
-    return TaxFactory()
-
-lazy_static(TaxFactory, "instance", _TaxFactory_instance)
 

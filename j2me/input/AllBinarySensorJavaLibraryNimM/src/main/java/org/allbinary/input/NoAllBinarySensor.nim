@@ -27,6 +27,7 @@ proc newNoAllBinarySensor*(): NoAllBinarySensor
 proc initNoAllBinarySensor*(this: NoAllBinarySensor)
 proc getInstance*(t: typedesc[NoAllBinarySensor]): NoAllBinarySensor {.discardable.}
 
+
 var NoAllBinarySensor_instanceValue: NoAllBinarySensor
 var NoAllBinarySensor_instanceSet = false
 proc instance*(t: typedesc[NoAllBinarySensor]): NoAllBinarySensor =
@@ -35,16 +36,24 @@ proc instance*(t: typedesc[NoAllBinarySensor]): NoAllBinarySensor =
         NoAllBinarySensor_instanceValue = newNoAllBinarySensor()
     NoAllBinarySensor_instanceValue
 
+
 proc getInstance*(t: typedesc[NoAllBinarySensor]): NoAllBinarySensor {.discardable.} =
         return NoAllBinarySensor.instance
 
 proc initNoAllBinarySensor*(this: NoAllBinarySensor) =
         initAllBinarySensor(this)
         discard
+        discard
 
 proc newNoAllBinarySensor*(): NoAllBinarySensor =
     result = NoAllBinarySensor()
     initNoAllBinarySensor(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoAllBinarySensor() {.used.} =
+        discard NoAllBinarySensor.getInstance()
+        discard NoAllBinarySensor.instance
+
 
 when declared(newNoAllBinarySensorHook0):
     newNoAllBinarySensorHook0 = proc (): AllBinarySensor = newNoAllBinarySensor()

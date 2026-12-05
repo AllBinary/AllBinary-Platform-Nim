@@ -1,66 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import org/allbinary/logic/util/cache/CacheableInterface as CacheableInterfaceModule
+export CacheableInterfaceModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
 
-from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+type
+    ImageComparisonResultFrameCacheable* = ref object of CacheableInterface
+        frame*: int64
+        imageComparisonResult*: ImageComparisonResult
+
+proc newImageComparisonResultFrameCacheable*(imageComparisonResult: ImageComparisonResult, frame: int64): ImageComparisonResultFrameCacheable
+proc initImageComparisonResultFrameCacheable*(this: ImageComparisonResultFrameCacheable, imageComparisonResult: ImageComparisonResult, frame: int64)
+method getKey*(this: ImageComparisonResultFrameCacheable): JObject {.discardable.}
+method getFrame*(this: ImageComparisonResultFrameCacheable): int64 {.base, discardable.}
+method setFrame*(this: ImageComparisonResultFrameCacheable, frame: int64) {.base.}
+method getImageComparisonResult*(this: ImageComparisonResultFrameCacheable): ImageComparisonResult {.base, discardable.}
+method setImageComparisonResult*(this: ImageComparisonResultFrameCacheable, imageComparisonResult: ImageComparisonResult) {.base.}
+method toString*(this: ImageComparisonResultFrameCacheable): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class ImageComparisonResultFrameCacheable(CacheableInterface):
-
-    def _init_fields(self) -> None:
-        self.frame: int = None
-        self.imageComparisonResult: ImageComparisonResult = None
+# Java field initializers run after the base initializer
+proc initFieldsImageComparisonResultFrameCacheable(this: ImageComparisonResultFrameCacheable) =
     
-
-    def __init__(self, imageComparisonResult: ImageComparisonResult, frame: int) -> None:
-        self._init_fields()
-        self.setImageComparisonResult(imageComparisonResult)
-        self.frame = frame
     
+    discard
 
-    def getKey(self) -> object:
-        return self.frame
-    
+proc initImageComparisonResultFrameCacheable*(this: ImageComparisonResultFrameCacheable, imageComparisonResult: ImageComparisonResult, frame: int64) =
+        this.initFieldsImageComparisonResultFrameCacheable()
+        this.setImageComparisonResult(imageComparisonResult)
+        this.frame = frame
 
-    def getFrame(self) -> int:
-        return self.frame
-    
+proc newImageComparisonResultFrameCacheable*(imageComparisonResult: ImageComparisonResult, frame: int64): ImageComparisonResultFrameCacheable =
+    result = ImageComparisonResultFrameCacheable()
+    initImageComparisonResultFrameCacheable(result, imageComparisonResult, frame)
 
-    def setFrame(self, frame: int) -> None:
-        self.frame = frame
-    
+method getKey*(this: ImageComparisonResultFrameCacheable): JObject {.discardable.} =
+        return this.frame
 
-    def getImageComparisonResult(self) -> ImageComparisonResult:
-        return self.imageComparisonResult
-    
+method getFrame*(this: ImageComparisonResultFrameCacheable): int64 {.base, discardable.} =
+        return this.frame
 
-    def setImageComparisonResult(self, imageComparisonResult: ImageComparisonResult) -> None:
-        self.imageComparisonResult = imageComparisonResult
-    
+method setFrame*(this: ImageComparisonResultFrameCacheable, frame: int64) {.base.} =
+        this.frame = frame
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(type(self).__module__ + "." + type(self).__qualname__)
+method getImageComparisonResult*(this: ImageComparisonResultFrameCacheable): ImageComparisonResult {.base, discardable.} =
+        return this.imageComparisonResult
+
+method setImageComparisonResult*(this: ImageComparisonResultFrameCacheable, imageComparisonResult: ImageComparisonResult) {.base.} =
+        this.imageComparisonResult = imageComparisonResult
+
+method toString*(this: ImageComparisonResultFrameCacheable): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(jClassName(this))
         stringBuffer.append(" Frame: ")
-        stringBuffer.appendlong(self.getFrame())
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
-
+        stringBuffer.appendlong(this.getFrame())
+        return stringBuffer.toString()
 

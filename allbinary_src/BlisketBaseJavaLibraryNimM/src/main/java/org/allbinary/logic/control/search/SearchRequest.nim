@@ -1,100 +1,118 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.search
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/AbContext as AbContextModule
+export AbContextModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/control/search/SearchParams as SearchParamsModule
+export SearchParamsModule
 
-from org.allbinary.business.context.AbContext import AbContext
+type
+    SearchRequest* = ref object of AbContext
+        xslFile*: string
+        pageName*: string
+        contentType*: string
+        searchParams*: SearchParams
+        storeFront*: StoreFrontInterface
+
+proc newSearchRequest*(storeFront: StoreFrontInterface, searchParams: SearchParams, xslFile: string, contentType: string, propertiesHashMap: HashMap, pageContext: PageContext): SearchRequest
+proc initSearchRequest*(this: SearchRequest, storeFront: StoreFrontInterface, searchParams: SearchParams, xslFile: string, contentType: string, propertiesHashMap: HashMap, pageContext: PageContext)
+method setStoreFront*(this: SearchRequest, storeFront: StoreFrontInterface) {.base.}
+method setParams*(this: SearchRequest, searchParams: SearchParams) {.base.}
+method setXslFile*(this: SearchRequest, value: string) {.base.}
+method setFileBaseName*(this: SearchRequest, value: string) {.base.}
+method setContentType*(this: SearchRequest, value: string) {.base.}
+method getStoreFront*(this: SearchRequest): StoreFrontInterface {.base, discardable.}
+method getParams*(this: SearchRequest): SearchParams {.base, discardable.}
+method getXslFile*(this: SearchRequest): string {.base, discardable.}
+method getFileBaseName*(this: SearchRequest): string {.base, discardable.}
+method getContentType*(this: SearchRequest): string {.base, discardable.}
+method getFileBaseNameNode*(this: SearchRequest, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
 
 
-class SearchRequest(AbContext):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        self.xslFile: str = None
-        self.pageName: str = None
-        self.contentType: str = None
-        self.searchParams: SearchParams = None
-        self.storeFront: StoreFrontInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsSearchRequest(this: SearchRequest) =
     
-
-    def __init__(self, storeFront: StoreFrontInterface, searchParams: SearchParams, xslFile: str, contentType: str, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        super().__init__(propertiesHashMap, pageContext)
-        self._init_fields()
-        self.storeFront = storeFront
-        self.searchParams = searchParams
-        self.xslFile = xslFile
-        self.pageName = self.pageName
-        self.contentType = contentType
     
-
-    def setStoreFront(self, storeFront: StoreFrontInterface) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        self.storeFront = storeFront
     
-
-    def setParams(self, searchParams: SearchParams) -> None:
-        self.searchParams = searchParams
     
-
-    def setXslFile(self, value: str) -> None:
-        self.xslFile = value
     
+    discard
 
-    def setFileBaseName(self, value: str) -> None:
-        self.pageName = value
-    
+proc initSearchRequest*(this: SearchRequest, storeFront: StoreFrontInterface, searchParams: SearchParams, xslFile: string, contentType: string, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initAbContext(this, propertiesHashMap, pageContext)
+        this.initFieldsSearchRequest()
+        this.storeFront = storeFront
+        this.searchParams = searchParams
+        this.xslFile = xslFile
+        this.pageName = this.pageName
+        this.contentType = contentType
 
-    def setContentType(self, value: str) -> None:
-        self.contentType = value
-    
+proc newSearchRequest*(storeFront: StoreFrontInterface, searchParams: SearchParams, xslFile: string, contentType: string, propertiesHashMap: HashMap, pageContext: PageContext): SearchRequest =
+    result = SearchRequest()
+    initSearchRequest(result, storeFront, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
 
-    def getStoreFront(self) -> StoreFrontInterface:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        return self.storeFront
-    
+method setStoreFront*(this: SearchRequest, storeFront: StoreFrontInterface) {.base.} =
+        this.storeFront = storeFront
 
-    def getParams(self) -> SearchParams:
-        return self.searchParams
-    
+method setParams*(this: SearchRequest, searchParams: SearchParams) {.base.} =
+        this.searchParams = searchParams
 
-    def getXslFile(self) -> str:
-        return self.xslFile
-    
+method setXslFile*(this: SearchRequest, value: string) {.base.} =
+        this.xslFile = value
 
-    def getFileBaseName(self) -> str:
-        return self.pageName
-    
+method setFileBaseName*(this: SearchRequest, value: string) {.base.} =
+        this.pageName = value
 
-    def getContentType(self) -> str:
-        return self.contentType
-    
+method setContentType*(this: SearchRequest, value: string) {.base.} =
+        this.contentType = value
 
-    # throws Exception
-    def getFileBaseNameNode(self, document: Document) -> Node:
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self.getFileBaseName())
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getStoreFront*(this: SearchRequest): StoreFrontInterface {.base, discardable.} =
+        return this.storeFront
 
+method getParams*(this: SearchRequest): SearchParams {.base, discardable.} =
+        return this.searchParams
+
+method getXslFile*(this: SearchRequest): string {.base, discardable.} =
+        return this.xslFile
+
+method getFileBaseName*(this: SearchRequest): string {.base, discardable.} =
+        return this.pageName
+
+method getContentType*(this: SearchRequest): string {.base, discardable.} =
+        return this.contentType
+
+method getFileBaseNameNode*(this: SearchRequest, document: Document): Node {.base, discardable.} =
+        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, this.getFileBaseName())
+
+when declared(newSearchRequestHook6):
+    newSearchRequestHook6 = proc (storeFront: StoreFrontInterface, searchParams: SearchParams, xslFile: string, contentType: string, propertiesHashMap: HashMap, pageContext: PageContext): AbContext = newSearchRequest(storeFront, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
 

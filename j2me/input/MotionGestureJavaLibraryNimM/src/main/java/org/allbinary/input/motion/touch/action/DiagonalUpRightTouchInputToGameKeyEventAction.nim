@@ -26,6 +26,7 @@ type
 proc newDiagonalUpRightTouchInputToGameKeyEventAction*(): DiagonalUpRightTouchInputToGameKeyEventAction
 proc initDiagonalUpRightTouchInputToGameKeyEventAction*(this: DiagonalUpRightTouchInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[DiagonalUpRightTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[DiagonalUpRightTouchInputToGameKeyEventAction], va
     DiagonalUpRightTouchInputToGameKeyEventAction_instanceSet = true
     DiagonalUpRightTouchInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[DiagonalUpRightTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if DiagonalUpRightTouchInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             DiagonalUpRightTouchInputToGameKeyEventAction.instance = newDiagonalUpRightTouchInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initDiagonalUpRightTouchInputToGameKeyEventAction*(this: DiagonalUpRightTou
 proc newDiagonalUpRightTouchInputToGameKeyEventAction*(): DiagonalUpRightTouchInputToGameKeyEventAction =
     result = DiagonalUpRightTouchInputToGameKeyEventAction()
     initDiagonalUpRightTouchInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDiagonalUpRightTouchInputToGameKeyEventAction() {.used.} =
+        discard DiagonalUpRightTouchInputToGameKeyEventAction.getInstance()
+        discard DiagonalUpRightTouchInputToGameKeyEventAction.instance
+
 
 when declared(newDiagonalUpRightTouchInputToGameKeyEventActionHook0):
     newDiagonalUpRightTouchInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newDiagonalUpRightTouchInputToGameKeyEventAction()

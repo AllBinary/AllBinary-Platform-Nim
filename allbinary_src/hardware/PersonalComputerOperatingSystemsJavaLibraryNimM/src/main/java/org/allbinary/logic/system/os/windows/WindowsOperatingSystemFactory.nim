@@ -30,6 +30,7 @@ proc newWindowsOperatingSystemFactory*(): WindowsOperatingSystemFactory
 proc initWindowsOperatingSystemFactory*(this: WindowsOperatingSystemFactory)
 proc getInstance*(t: typedesc[WindowsOperatingSystemFactory]): WindowsOperatingSystemFactory {.discardable.}
 method getOperatingSystemInstance*(this: WindowsOperatingSystemFactory): GenericOperatingSystem {.base, discardable.}
+
 import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
 export LogConfigTypeFactoryModule
 import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[WindowsOperatingSystemFactory]): WindowsOperatingSyst
         WindowsOperatingSystemFactory_instanceSet = true
         WindowsOperatingSystemFactory_instanceValue = newWindowsOperatingSystemFactory()
     WindowsOperatingSystemFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsWindowsOperatingSystemFactory(this: WindowsOperatingSystemFactory) =
@@ -76,19 +78,26 @@ method getOperatingSystemInstance*(this: WindowsOperatingSystemFactory): Generic
             var operatingSystemInterface: GenericOperatingSystem = nil
             if jCompareTo(osName, operatingSystems.WINDOWS_NT) == 0:
                 operatingSystemInterface = newWindowsOS()
+                discard
             elif jCompareTo(osName, operatingSystems.WINDOWS_10) == 0:
                 operatingSystemInterface = newWindowsOS()
+                discard
             elif jCompareTo(osName, operatingSystems.WINDOWS_11) == 0:
                 operatingSystemInterface = newWindowsOS()
+                discard
             elif jCompareTo(osName, operatingSystems.WINDOWS2000) == 0:
                 operatingSystemInterface = newWindowsOS()
+                discard
             elif jCompareTo(osName, operatingSystems.WINDOWS_XP) == 0:
                 operatingSystemInterface = newWindowsOS()
+                discard
             elif jCompareTo(osName, operatingSystems.WINDOWS_VISTA) == 0:
                 operatingSystemInterface = newWindowsOS()
+                discard
             else:
                 if operatingSystems.isUnknownSpecificOSAllowed():
                     operatingSystemInterface = newWindowsOS()
+                    discard
                 else:
                     raise newJException("Exception", jstr("Specific Windows OS Not Supported: ") & jstr(osName))
             return operatingSystemInterface
@@ -98,4 +107,10 @@ method getOperatingSystemInstance*(this: WindowsOperatingSystemFactory): Generic
                 let commonStrings: CommonStrings = CommonStrings.getInstance()
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             return NoOperatingSystem.NO_OPERATING_SYSTEMStatic
+
+when defined(jStaticCheck):
+    proc jStaticCheckWindowsOperatingSystemFactory() {.used.} =
+        discard WindowsOperatingSystemFactory.getInstance()
+        discard WindowsOperatingSystemFactory.instance
+
 

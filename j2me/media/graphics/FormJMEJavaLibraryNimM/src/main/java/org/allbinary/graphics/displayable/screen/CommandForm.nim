@@ -58,6 +58,7 @@ method update*(this: CommandForm) {.base.}
 method getSourceId*(this: CommandForm): int32 {.discardable.}
 method addCommand*(this: CommandForm, command: Command)
 method removeAllCommands*(this: CommandForm)
+
 import javax/microedition/lcdui/NullCommandListener as NullCommandListenerModule
 export NullCommandListenerModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -81,6 +82,7 @@ proc NULL_COMMAND_FORM*(t: typedesc[CommandForm]): JObject =
 proc `NULL_COMMAND_FORM=`*(t: typedesc[CommandForm], value: JObject) =
     CommandForm_NULL_COMMAND_FORMSet = true
     CommandForm_NULL_COMMAND_FORMValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommandForm(this: CommandForm) =
@@ -135,6 +137,12 @@ method removeAllCommands*(this: CommandForm) =
             while index < size:
                 defer: index = index +% 1
                 jSuperStatement(procCall Form(this).removeCommand(Command(JObject(this.commandStack.pop()))))
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommandForm() {.used.} =
+        discard CommandForm.getNullCommandForm()
+        discard CommandForm.NULL_COMMAND_FORM
+
 
 when declared(newCommandFormHook4):
     newCommandFormHook4 = proc (commandListener: CommandListener, formTitle: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): Form = newCommandForm(commandListener, formTitle, backgrounBasicColor, foregroundBasicColor)

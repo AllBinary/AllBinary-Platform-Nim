@@ -31,7 +31,8 @@ type
 proc newGameRunnable*(): GameRunnable
 proc initGameRunnable*(this: GameRunnable)
 method run*(this: GameRunnable)
-method processLoopSleep*(this: GameRunnable) {.base.}
+method processLoopSleep*(this: GameRunnable)
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 
@@ -54,6 +55,6 @@ proc newGameRunnable*(): GameRunnable =
 method run*(this: GameRunnable) =
         DisplayInfoSingleton.getInstance().process()
 
-method processLoopSleep*(this: GameRunnable) {.base.} =
+method processLoopSleep*(this: GameRunnable) =
         JThread.sleep(this.waitInMillis)
 

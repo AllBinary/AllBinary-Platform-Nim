@@ -42,6 +42,7 @@ proc newTerrainPatrolAI*(hashtable: ABHashtable, ownerLayerInterface: AllBinaryL
 proc initTerrainPatrolAI*(this: TerrainPatrolAI, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method update*(this: TerrainPatrolAI)
 method changeDirectionIfCliffReached*(this: TerrainPatrolAI) {.base.}
+
 import org/allbinary/game/terrain/TerrainEvent as TerrainEventModule
 export TerrainEventModule
 import org/allbinary/game/terrain/TerrainEventCircularStaticPool as TerrainEventCircularStaticPoolModule

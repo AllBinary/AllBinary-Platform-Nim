@@ -32,6 +32,7 @@ proc initSmallBasicColorCacheFactory*(this: SmallBasicColorCacheFactory)
 proc getInstance*(t: typedesc[SmallBasicColorCacheFactory]): SmallBasicColorCacheFactory {.discardable.}
 method add*(this: SmallBasicColorCacheFactory, basicDefaultColor: BasicColor) {.base.}
 method getAndOrCreate*(this: SmallBasicColorCacheFactory, colorAsInt: int32): BasicColor {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[SmallBasicColorCacheFactory]): SmallBasicColorCacheFa
         SmallBasicColorCacheFactory_instanceSet = true
         SmallBasicColorCacheFactory_instanceValue = newSmallBasicColorCacheFactory()
     SmallBasicColorCacheFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSmallBasicColorCacheFactory(this: SmallBasicColorCacheFactory) =
@@ -81,4 +83,10 @@ method getAndOrCreate*(this: SmallBasicColorCacheFactory, colorAsInt: int32): Ba
         basicColor = BasicColorFactory.getInstance().createInstanceAN(colorAsInt and ALPHA_MASK, colorAsInt and 0x00FFFFFF, StringUtil.getInstance().EMPTY_STRING)
         this.add(basicColor)
         return basicColor
+
+when defined(jStaticCheck):
+    proc jStaticCheckSmallBasicColorCacheFactory() {.used.} =
+        discard SmallBasicColorCacheFactory.getInstance()
+        discard SmallBasicColorCacheFactory.instance
+
 

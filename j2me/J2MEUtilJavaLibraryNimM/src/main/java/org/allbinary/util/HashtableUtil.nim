@@ -35,6 +35,7 @@ proc getInstance*(t: typedesc[HashtableUtil]): HashtableUtil {.discardable.}
 method putAll*(this: HashtableUtil, fromHashtable: ABHashtable, hashtable: ABHashtable) {.base.}
 method getKeysAsArray*(this: HashtableUtil, hashtable: ABHashtable): JArray[JObject] {.base, discardable.}
 method getKeysAsList*(this: HashtableUtil, hashtable: ABHashtable): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
 export BasicArrayListSModule
 
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[HashtableUtil]): HashtableUtil =
         HashtableUtil_instanceSet = true
         HashtableUtil_instanceValue = newHashtableUtil()
     HashtableUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHashtableUtil(this: HashtableUtil) =
@@ -87,4 +89,10 @@ method getKeysAsList*(this: HashtableUtil, hashtable: ABHashtable): BasicArrayLi
         while this.enumerationUtil.hasMoreElements(enumeration):
             list.add(this.enumerationUtil.nextElement(enumeration))
         return list
+
+when defined(jStaticCheck):
+    proc jStaticCheckHashtableUtil() {.used.} =
+        discard HashtableUtil.getInstance()
+        discard HashtableUtil.instance
+
 

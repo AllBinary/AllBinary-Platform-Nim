@@ -39,6 +39,7 @@ method add*(this: ThirdPartyInApplicationPurchase, lockableFeature: LockableFeat
 method getUserName*(this: ThirdPartyInApplicationPurchase): string {.discardable.}
 method isEnabled*(this: ThirdPartyInApplicationPurchase): bool {.discardable.}
 method requestProducts*(this: ThirdPartyInApplicationPurchase) {.base.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

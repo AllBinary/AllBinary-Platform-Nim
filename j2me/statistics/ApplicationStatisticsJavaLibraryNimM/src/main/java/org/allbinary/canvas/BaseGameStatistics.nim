@@ -58,6 +58,7 @@ method to2DCharArray*(this: BaseGameStatistics): JArray[JArray[uint16]] {.base, 
 method toStringArray*(this: BaseGameStatistics): JArray[string] {.base, discardable.}
 method toStringAt*(this: BaseGameStatistics, totalTime: int64): string {.base, discardable.}
 method toString*(this: BaseGameStatistics): string {.discardable.}
+
 import org/allbinary/logic/math/ScaleFactorFactory as ScaleFactorFactoryModule
 export ScaleFactorFactoryModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -132,11 +133,13 @@ method to2DCharArray*(this: BaseGameStatistics): JArray[JArray[uint16]] {.base, 
             if framesPerSec < 10:
                 this.CHAR_ARRAY[1][0] = this.SPACE_CHAR
                 this.CHAR_ARRAY[1][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec]
+                discard
             elif framesPerSec < 100:
                 var tens: int32 = framesPerSec div 10
                 var removeTens: int32 = tens *% 10
                 this.CHAR_ARRAY[1][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[tens]
                 this.CHAR_ARRAY[1][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec -% removeTens]
+                discard
             else:
                 this.CHAR_ARRAY[1][0] = this.PLUS_CHAR
                 this.CHAR_ARRAY[1][1] = this.PLUS_CHAR
@@ -144,11 +147,13 @@ method to2DCharArray*(this: BaseGameStatistics): JArray[JArray[uint16]] {.base, 
             if refreshesPerSec < 10:
                 this.CHAR_ARRAY[3][0] = this.X_CHAR
                 this.CHAR_ARRAY[3][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec]
+                discard
             elif refreshesPerSec < 100:
                 var tens: int32 = refreshesPerSec div 10
                 var removeTens: int32 = tens *% 10
                 this.CHAR_ARRAY[3][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec div 10]
                 this.CHAR_ARRAY[3][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec -% removeTens]
+                discard
             else:
                 this.CHAR_ARRAY[3][0] = this.PLUS_CHAR
                 this.CHAR_ARRAY[3][1] = this.PLUS_CHAR
@@ -163,6 +168,7 @@ method toStringArray*(this: BaseGameStatistics): JArray[string] {.base, discarda
             this.STRING_ARRAY[5] = jstr(this.totalFrames div totalTime)
             this.STRING_ARRAY[7] = jstr(this.totalRefreshes)
             this.STRING_ARRAY[9] = jstr(this.totalRefreshes div totalTime)
+            discard
         else:
             var string: string = this.EMPTY_STRING
             this.STRING_ARRAY[1] = string

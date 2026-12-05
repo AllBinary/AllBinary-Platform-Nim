@@ -34,6 +34,7 @@ proc initAutomaticCacheInterfaceFactory*(this: AutomaticCacheInterfaceFactory)
 proc getInstance*(t: typedesc[AutomaticCacheInterfaceFactory], cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface, cacheType: CacheType, cachePolicy: CachePolicy): AutomaticCacheInterface {.discardable.}
 
 
+
 proc initAutomaticCacheInterfaceFactory*(this: AutomaticCacheInterfaceFactory) =
         discard
         discard
@@ -44,4 +45,9 @@ proc newAutomaticCacheInterfaceFactory*(): AutomaticCacheInterfaceFactory =
 
 proc getInstance*(t: typedesc[AutomaticCacheInterfaceFactory], cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface, cacheType: CacheType, cachePolicy: CachePolicy): AutomaticCacheInterface {.discardable.} =
         raise newJException("Exception", jstr("No such ") & jstr(cacheType.toString()))
+
+when defined(jStaticCheck):
+    proc jStaticCheckAutomaticCacheInterfaceFactory() {.used.} =
+        discard AutomaticCacheInterfaceFactory.getInstance(default(CacheableInterfaceFactoryInterface), default(CacheType), default(CachePolicy))
+
 

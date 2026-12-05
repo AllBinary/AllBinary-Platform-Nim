@@ -1,40 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    BasicTextEmailHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newBasicTextEmailHelperFactory*(): BasicTextEmailHelperFactory
+proc initBasicTextEmailHelperFactory*(this: BasicTextEmailHelperFactory)
+method getInstance*(this: BasicTextEmailHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var BasicTextEmailHelperFactory_CLASSNAMEValue: string
+var BasicTextEmailHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[BasicTextEmailHelperFactory]): string =
+    if not BasicTextEmailHelperFactory_CLASSNAMESet:
+        BasicTextEmailHelperFactory_CLASSNAMESet = true
+        BasicTextEmailHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasicTextEmailHelper"
+    BasicTextEmailHelperFactory_CLASSNAMEValue
+
+var BasicTextEmailHelperFactory_FACTORYNAMEValue: string
+var BasicTextEmailHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[BasicTextEmailHelperFactory]): string =
+    if not BasicTextEmailHelperFactory_FACTORYNAMESet:
+        BasicTextEmailHelperFactory_FACTORYNAMESet = true
+        BasicTextEmailHelperFactory_FACTORYNAMEValue = "BasicTextEmailHelperFactory"
+    BasicTextEmailHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class BasicTextEmailHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.BasicTextEmailHelper"
-    FACTORYNAME: str = "BasicTextEmailHelperFactory"
-    
+proc initBasicTextEmailHelperFactory*(this: BasicTextEmailHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newBasicTextEmailHelperFactory*(): BasicTextEmailHelperFactory =
+    result = BasicTextEmailHelperFactory()
+    initBasicTextEmailHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: BasicTextEmailHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(BasicTextEmailHelperFactory.FACTORYNAME, BasicTextEmailHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

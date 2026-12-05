@@ -1,38 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.robot.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/robot/osgi/InputAutomationRobotInterfaceWrapper as InputAutomationRobotInterfaceWrapperModule
+export InputAutomationRobotInterfaceWrapperModule
+
+type
+    InputAutomationRobotChangeEvent* = ref object of JObject
+        inputAutomationRobotInterfaceWrapper*: InputAutomationRobotInterfaceWrapper
+
+proc newInputAutomationRobotChangeEvent*(inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper): InputAutomationRobotChangeEvent
+proc initInputAutomationRobotChangeEvent*(this: InputAutomationRobotChangeEvent, inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper)
+method getInputAutomationRobotInterfaceWrapper*(this: InputAutomationRobotChangeEvent): InputAutomationRobotInterfaceWrapper {.base, discardable.}
+method setInputAutomationRobotInterfaceWrapper*(this: InputAutomationRobotChangeEvent, inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper) {.base.}
 
 
 
-class InputAutomationRobotChangeEvent:
-
-    def _init_fields(self) -> None:
-        self.inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationRobotChangeEvent(this: InputAutomationRobotChangeEvent) =
     
+    discard
 
-    def __init__(self, inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper) -> None:
-        self._init_fields()
-        self.setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper)
-    
+proc initInputAutomationRobotChangeEvent*(this: InputAutomationRobotChangeEvent, inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper) =
+        this.initFieldsInputAutomationRobotChangeEvent()
+        this.setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper)
 
-    def getInputAutomationRobotInterfaceWrapper(self) -> InputAutomationRobotInterfaceWrapper:
-        return self.inputAutomationRobotInterfaceWrapper
-    
+proc newInputAutomationRobotChangeEvent*(inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper): InputAutomationRobotChangeEvent =
+    result = InputAutomationRobotChangeEvent()
+    initInputAutomationRobotChangeEvent(result, inputAutomationRobotInterfaceWrapper)
 
-    def setInputAutomationRobotInterfaceWrapper(self, inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper) -> None:
-        self.inputAutomationRobotInterfaceWrapper = inputAutomationRobotInterfaceWrapper
+method getInputAutomationRobotInterfaceWrapper*(this: InputAutomationRobotChangeEvent): InputAutomationRobotInterfaceWrapper {.base, discardable.} =
+        return this.inputAutomationRobotInterfaceWrapper
 
+method setInputAutomationRobotInterfaceWrapper*(this: InputAutomationRobotChangeEvent, inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper) {.base.} =
+        this.inputAutomationRobotInterfaceWrapper = inputAutomationRobotInterfaceWrapper
 

@@ -1,76 +1,104 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2022 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-# 
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2022 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import javax/microedition/lcdui/Canvas as CanvasModule
+export CanvasModule
+import javax/microedition/lcdui/Command as CommandModule
+export CommandModule
+import javax/microedition/lcdui/CommandListener as CommandListenerModule
+export CommandListenerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/graphics/displayable/screen/AboutCommandProcessor as AboutCommandProcessorModule
+export AboutCommandProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    WebCommandProcessor* = ref object of JObject
+        logUtil*: LogUtil
+        aboutCommandProcessor*: AboutCommandProcessor
+        WEB_VIEW_ACTIVITY*: string
+        list*: BasicArrayList
+
+proc newWebCommandProcessor*(): WebCommandProcessor
+proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.}
+method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.}
+
+import android/content/Context as ContextModule
+export ContextModule
+import android/content/Intent as IntentModule
+export IntentModule
+import org/allbinary/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var WebCommandProcessor_instanceValue: WebCommandProcessor
+var WebCommandProcessor_instanceSet = false
+proc instance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor =
+    if not WebCommandProcessor_instanceSet:
+        WebCommandProcessor_instanceSet = true
+        WebCommandProcessor_instanceValue = newWebCommandProcessor()
+    WebCommandProcessor_instanceValue
 
 
-class WebCommandProcessor:
-    instance: WebCommandProcessor = None
+# Java field initializers run after the base initializer
+proc initFieldsWebCommandProcessor(this: WebCommandProcessor) =
+    this.logUtil = LogUtil.getInstance()
+    this.aboutCommandProcessor = AboutCommandProcessor.getInstance()
+    this.WEB_VIEW_ACTIVITY = "org.allbinary.android.activity.WebViewActivity"
+    this.list = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.aboutCommandProcessor: AboutCommandProcessor = AboutCommandProcessor.getInstance()
-        self.WEB_VIEW_ACTIVITY: str = "org.allbinary.android.activity.WebViewActivity"
-        self.list_: BasicArrayList = BasicArrayListD()
+proc initWebCommandProcessor*(this: WebCommandProcessor) =
+    this.initFieldsWebCommandProcessor()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newWebCommandProcessor*(): WebCommandProcessor =
+    result = WebCommandProcessor()
+    initWebCommandProcessor(result)
 
-    @staticmethod
-    def getInstance() -> WebCommandProcessor:
+proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.} =
         return WebCommandProcessor.instance
-    
 
-    def process(self, midletCommandListener: CommandListener, command: Command, canvas: Canvas) -> None:
-        from android.content.Context import Context
-        from javax.microedition.lcdui.Canvas import Canvas
-        from javax.microedition.lcdui.Command import Command
-        from javax.microedition.lcdui.CommandListener import CommandListener
-        from android.content.Intent import Intent
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.} =
         try:
-            context: Context = self.aboutCommandProcessor.getContext()
-            intent: Intent = Intent(context, TsUtil.getInstance().getClassClassLoader(self).loadClass(self.WEB_VIEW_ACTIVITY))
-            intent.putExtra(self.aboutCommandProcessor.URL, self.list_.removeAt(0))
+            let context: Context = Context(JObject(this.aboutCommandProcessor.getContext()))
+            let intent: Intent = newIntent(context, TsUtil.getInstance().getClassClassLoader(this).loadClass(this.WEB_VIEW_ACTIVITY))
+            intent.putExtra(this.aboutCommandProcessor.URL, jstr(this.list.removeAt(0)))
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(intent)
-        except ClassNotFoundException as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, "process", e)
-# from android.content.Context import Context
-# from javax.microedition.lcdui.Canvas import Canvas
-# from javax.microedition.lcdui.Command import Command
-# from javax.microedition.lcdui.CommandListener import CommandListener
-# from android.content.Intent import Intent
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-from org.allbinary.graphics.displayable.screen.AboutCommandProcessor import AboutCommandProcessor
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "ClassNotFoundException"):
+                let e = jexception
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put(commonStrings.EXCEPTION, this, "process", e)
+            else:
+                raise jcaught
 
+when defined(jStaticCheck):
+    proc jStaticCheckWebCommandProcessor() {.used.} =
+        discard WebCommandProcessor.getInstance()
+        discard WebCommandProcessor.instance
 
-def _WebCommandProcessor_instance() -> object:
-    return WebCommandProcessor()
-
-lazy_static(WebCommandProcessor, "instance", _WebCommandProcessor_instance)
 

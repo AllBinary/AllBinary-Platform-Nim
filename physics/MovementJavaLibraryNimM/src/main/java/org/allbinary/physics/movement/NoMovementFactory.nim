@@ -28,6 +28,7 @@ proc newNoMovementFactory*(): NoMovementFactory
 proc getInstance*(t: typedesc[NoMovementFactory]): NoMovementFactory {.discardable.}
 method getMovmentInstance*(this: NoMovementFactory): Movement {.base, discardable.}
 
+
 var NoMovementFactory_instanceValue: NoMovementFactory
 var NoMovementFactory_instanceSet = false
 proc instance*(t: typedesc[NoMovementFactory]): NoMovementFactory =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[NoMovementFactory]): NoMovementFactory =
         NoMovementFactory_instanceSet = true
         NoMovementFactory_instanceValue = newNoMovementFactory()
     NoMovementFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNoMovementFactory(this: NoMovementFactory) =
@@ -53,4 +55,10 @@ proc getInstance*(t: typedesc[NoMovementFactory]): NoMovementFactory {.discardab
 
 method getMovmentInstance*(this: NoMovementFactory): Movement {.base, discardable.} =
         return this.movement
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoMovementFactory() {.used.} =
+        discard NoMovementFactory.getInstance()
+        discard NoMovementFactory.instance
+
 

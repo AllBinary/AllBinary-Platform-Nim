@@ -30,6 +30,7 @@ proc newSolarisOperatingSystemFactory*(): SolarisOperatingSystemFactory
 proc initSolarisOperatingSystemFactory*(this: SolarisOperatingSystemFactory)
 proc getInstance*(t: typedesc[SolarisOperatingSystemFactory]): SolarisOperatingSystemFactory {.discardable.}
 method getOperatingSystemInstance*(this: SolarisOperatingSystemFactory): GenericOperatingSystem {.base, discardable.}
+
 import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
 export LogConfigTypeFactoryModule
 import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[SolarisOperatingSystemFactory]): SolarisOperatingSyst
         SolarisOperatingSystemFactory_instanceSet = true
         SolarisOperatingSystemFactory_instanceValue = newSolarisOperatingSystemFactory()
     SolarisOperatingSystemFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSolarisOperatingSystemFactory(this: SolarisOperatingSystemFactory) =
@@ -76,9 +78,11 @@ method getOperatingSystemInstance*(this: SolarisOperatingSystemFactory): Generic
             var operatingSystemInterface: GenericOperatingSystem = nil
             if jCompareTo(osName, operatingSystems.SOLARIS) == 0:
                 operatingSystemInterface = newSolarisOS()
+                discard
             else:
                 if operatingSystems.isUnknownSpecificOSAllowed():
                     operatingSystemInterface = newSolarisOS()
+                    discard
                 else:
                     raise newJException("Exception", jstr("Specific Solaris OS Not Supported: ") & jstr(osName))
             return operatingSystemInterface
@@ -88,4 +92,10 @@ method getOperatingSystemInstance*(this: SolarisOperatingSystemFactory): Generic
                 let commonStrings: CommonStrings = CommonStrings.getInstance()
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             return NoOperatingSystem.NO_OPERATING_SYSTEMStatic
+
+when defined(jStaticCheck):
+    proc jStaticCheckSolarisOperatingSystemFactory() {.used.} =
+        discard SolarisOperatingSystemFactory.getInstance()
+        discard SolarisOperatingSystemFactory.instance
+
 

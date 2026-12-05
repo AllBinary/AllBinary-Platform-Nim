@@ -30,6 +30,7 @@ type
 proc newMotionInputMappingEventListener*(): MotionInputMappingEventListener
 method onEvent*(this: MotionInputMappingEventListener, eventObject: AllBinaryEventObject)
 method onInputMappingEvent*(this: MotionInputMappingEventListener, inputMappingEvent: InputMappingEvent)
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule

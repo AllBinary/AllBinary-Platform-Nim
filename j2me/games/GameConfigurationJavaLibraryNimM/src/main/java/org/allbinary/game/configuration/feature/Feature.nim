@@ -30,6 +30,7 @@ proc getInstance*(t: typedesc[Feature], name: string): Feature {.discardable.}
 proc add*(t: typedesc[Feature], name: string, gameFeature: Feature)
 method toString*(this: Feature): string {.discardable.}
 method getName*(this: Feature): string {.base, discardable.}
+
 import org/allbinary/game/configuration/event/ChangedGameFeatureListener as ChangedGameFeatureListenerModule
 export ChangedGameFeatureListenerModule
 import org/allbinary/logic/StdUtil as StdUtilModule
@@ -45,6 +46,7 @@ proc hashtable*(t: typedesc[Feature]): ABHashtable =
 proc `hashtable=`*(t: typedesc[Feature], value: ABHashtable) =
     Feature_hashtableSet = true
     Feature_hashtableValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFeature(this: Feature) =
@@ -72,4 +74,11 @@ method toString*(this: Feature): string {.discardable.} =
 
 method getName*(this: Feature): string {.base, discardable.} =
         return this.name
+
+when defined(jStaticCheck):
+    proc jStaticCheckFeature() {.used.} =
+        discard Feature.getInstance(default(string))
+        Feature.add(default(string), default(Feature))
+        discard Feature.hashtable
+
 

@@ -1,205 +1,228 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityInterface as InventoryEntityInterfaceModule
+export InventoryEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface import InventoryEntityInterface
+type
+    InventoryEntity* = ref object of AbSqlBean
+        logUtilOfInventoryEntity*: LogUtil
+        basicItemData*: BasicItemData
+        tableNameOfInventoryEntity*: string
+
+converter jAsInventoryEntityInterface*(value: InventoryEntity): InventoryEntityInterface = cast[InventoryEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: InventoryEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newInventoryEntity*(): InventoryEntity
+proc initInventoryEntity*(this: InventoryEntity)
+method insert*(this: InventoryEntity, values: BasicArrayList)
+method delete*(this: InventoryEntity, value: string) {.base.}
+method getItems*(this: InventoryEntity, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.}
+method getItem*(this: InventoryEntity, id: string): ItemInterface {.base, discardable.}
+method getWeight*(this: InventoryEntity, id: string): string {.base, discardable.}
+method createTableStatement*(this: InventoryEntity): string {.base, discardable.}
+method createTable*(this: InventoryEntity): string {.base, discardable.}
+method update*(this: InventoryEntity, updatedValues: HashMap) {.base.}
+method dropTable*(this: InventoryEntity): string {.discardable.}
+method deleteWhere*(this: InventoryEntity, key: string, value: string)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/InventoryDbInitInfo as InventoryDbInitInfoModule
+export InventoryDbInitInfoModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItem as BasicItemModule
+export BasicItemModule
+import org/allbinary/business/user/commerce/money/MoneyException as MoneyExceptionModule
+export MoneyExceptionModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InventoryEntity(AbSqlBean, InventoryEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsInventoryEntity(this: InventoryEntity) =
+    this.logUtilOfInventoryEntity = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
+    this.tableNameOfInventoryEntity = "basicinventory"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.tableName: str = "basicinventory"
-    
+proc initInventoryEntity*(this: InventoryEntity) =
+        initAbSqlBean(this, newInventoryDbInitInfo())
+        this.initFieldsInventoryEntity()
+        this.setTableName(this.tableNameOfInventoryEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-        super().__init__(InventoryDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newInventoryEntity*(): InventoryEntity =
+    result = InventoryEntity()
+    initInventoryEntity(result)
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method insert*(this: InventoryEntity, values: BasicArrayList) =
         try:
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfInventoryEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfInventoryEntity.put(this.commonStrings.FAILURE, this, this.INSERT, e)
 
-    def delete(self, value: str) -> None:
+method delete*(this: InventoryEntity, value: string) {.base.} =
         try:
-            super().deleteWhere(self.basicItemData.ID, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.ID, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfInventoryEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfInventoryEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
-    # throws Exception
-    def getItems(self, storeFrontInterface: StoreFrontInterface) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Getting Items For: " + storeFrontInterface.getName(), self, "getItems")
-        itemVector: BasicArrayList = BasicArrayListD()
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
-        itemHashMapVector: BasicArrayList = super().getRows(keysAndValues)
-        size: int = itemHashMapVector.size()
-        for i in range(0, size):
-            itemHashMap: HashMap = itemHashMapVector.get(i)
-            if itemHashMap is not None:
-                category: str = itemHashMap.get(self.basicItemData.CATEGORY)
-                if not StringValidationUtil.getInstance().isEmpty(category) and category.startswith(storeFrontInterface.getCategoryPath()):
-                    itemVector.add(BasicItem(itemHashMap))
+method getItems*(this: InventoryEntity, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+            this.logUtilOfInventoryEntity.putF(jstr("Getting Items For: ") & jstr(storeFrontInterface.getName()), this, "getItems")
+        var itemVector: BasicArrayList = newBasicArrayListD()
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+        var itemHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var size: int32 = itemHashMapVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var itemHashMap: HashMap = HashMap(JObject(itemHashMapVector.get(i)))
+                if (not jIsNil(itemHashMap)):
+                    var category: string = jstr(itemHashMap.get(this.basicItemData.CATEGORY))
+                    if (not StringValidationUtil.getInstance().isEmpty(category)) and jStartsWith(category, storeFrontInterface.getCategoryPath()):
+                        itemVector.add(newBasicItem(itemHashMap))
         return itemVector
-    
 
-    # throws MoneyException
-    def getItem(self, id: str) -> ItemInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        from org.allbinary.logic.StdUtil import StdUtil
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
-        keysAndValues.put(self.basicItemData.ID, id)
-        itemHashMap: HashMap = super().getRow(keysAndValues)
-        if itemHashMap is not None:
-            return BasicItem(itemHashMap)
+method getItem*(this: InventoryEntity, id: string): ItemInterface {.base, discardable.} =
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+        keysAndValues.put(this.basicItemData.ID, id)
+        var itemHashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        if (not jIsNil(itemHashMap)):
+            return newBasicItem(itemHashMap)
         else:
-            return None
-    
+            return nil
 
-    def getWeight(self, id: str) -> str:
-        return super().getField(self.basicItemData.ID, id, self.basicItemData.WEIGHT)
-    
+method getWeight*(this: InventoryEntity, id: string): string {.base, discardable.} =
+        return procCall AbSqlBean(this).getField(this.basicItemData.ID, id, this.basicItemData.WEIGHT)
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.START)
-        stringBuffer.append(self.basicItemData.ID)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.NUMBER)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.INBASKETS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.WEIGHT)
+method createTableStatement*(this: InventoryEntity): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE)
+        stringBuffer.append(this.tableNameOfInventoryEntity)
+        stringBuffer.append(this.sqlStrings.START)
+        stringBuffer.append(this.basicItemData.ID)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.NUMBER)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.INBASKETS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.WEIGHT)
         stringBuffer.append(" VARCHAR(20) NOT NULL,")
         stringBuffer.append(EntryData.getInstance().ENABLE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.NEWORUSED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.SUMMARY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.DISTRIBUTOR)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.IDUSEDBYDISTRIBUTOR)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.PRODUCEDBY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.PRODUCTIONDATE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.STARTPRODUCTIONDATE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.DESCRIPTION)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer.append(self.basicItemData.KEYWORDS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.CATEGORY)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.TYPE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.SMALLIMAGE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.MEDIUMIMAGE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(self.basicItemData.LARGEIMAGE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.NEWORUSED)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.SUMMARY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.DISTRIBUTOR)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.IDUSEDBYDISTRIBUTOR)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.PRODUCEDBY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.PRODUCTIONDATE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.STARTPRODUCTIONDATE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.DESCRIPTION)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.basicItemData.KEYWORDS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.CATEGORY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.TYPE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.SMALLIMAGE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.MEDIUMIMAGE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.basicItemData.LARGEIMAGE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().LASTMODIFIED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().TIMECREATED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.PRICE)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.PRICE)
         stringBuffer.append(" VARCHAR(20) NOT NULL,")
-        stringBuffer.append(self.basicItemData.COMMENT)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer.append(self.basicItemData.CUSTOMS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.DOWNLOADS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.GROUPS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.OPTIONS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.PERMISSIONS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.basicItemData.SPECIALS)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.sqlStrings.PRIMARY_KEY)
-        stringBuffer.append(self.basicItemData.ID)
-        stringBuffer.append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.basicItemData.COMMENT)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.basicItemData.CUSTOMS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.DOWNLOADS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.GROUPS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.OPTIONS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.PERMISSIONS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.basicItemData.SPECIALS)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlStrings.PRIMARY_KEY)
+        stringBuffer.append(this.basicItemData.ID)
+        stringBuffer.append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: InventoryEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().updateWhere(self.basicItemData.ID, updatedValues.get(self.basicItemData.ID), updatedValues)
-    
+method update*(this: InventoryEntity, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.ID, jstr(updatedValues.get(this.basicItemData.ID)), updatedValues))
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-    
+method dropTable*(this: InventoryEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
-    def deleteWhere(self, key: str, value: str) -> None:
-        super().deleteWhere(key, value)
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-# from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method deleteWhere*(this: InventoryEntity, key: string, value: string) =
+        jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
 
+when declared(newInventoryEntityHook0):
+    newInventoryEntityHook0 = proc (): AbSqlBean = newInventoryEntity()
 

@@ -1,63 +1,59 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.area
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/advertisement/area/AdvertisementAreaConstraintsInterface as AdvertisementAreaConstraintsInterfaceModule
+export AdvertisementAreaConstraintsInterfaceModule
+
+type
+    AdvertisementAreaInterface* = ref object of JObject
+
+proc newAdvertisementAreaInterface*(): AdvertisementAreaInterface = AdvertisementAreaInterface()
 
 
 
-# Java interface
-class AdvertisementAreaInterface:
-    
+method getName*(this: AdvertisementAreaInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getStoreName*(this: AdvertisementAreaInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreName")
 
-    def getStoreName(self) -> str:
-        raise NotImplementedError()
-    
+method getDescription*(this: AdvertisementAreaInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDescription")
 
-    def getDescription(self) -> str:
-        raise NotImplementedError()
-    
+method getConstraints*(this: AdvertisementAreaInterface): AdvertisementAreaConstraintsInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getConstraints")
 
-    def getConstraints(self) -> AdvertisementAreaConstraintsInterface:
-        raise NotImplementedError()
-    
+method getCampaign*(this: AdvertisementAreaInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCampaign")
 
-    def getCampaign(self) -> str:
-        raise NotImplementedError()
-    
+method setName*(this: AdvertisementAreaInterface, name: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
 
-    def setName(self, name: str) -> None:
-        raise NotImplementedError()
-    
+method setStoreName*(this: AdvertisementAreaInterface, storeName: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStoreName")
 
-    def setStoreName(self, storeName: str) -> None:
-        raise NotImplementedError()
-    
+method setDescription*(this: AdvertisementAreaInterface, description: string) {.base.} =
+        raise newJException("AbstractMethodError", "setDescription")
 
-    def setDescription(self, description: str) -> None:
-        raise NotImplementedError()
-    
+method setConstraints*(this: AdvertisementAreaInterface, advertisementConstraintsInterface: AdvertisementAreaConstraintsInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setConstraints")
 
-    def setConstraints(self, advertisementConstraintsInterface: AdvertisementAreaConstraintsInterface) -> None:
-        raise NotImplementedError()
-    
-
-    def setCampaign(self, campaign: str) -> None:
-        raise NotImplementedError()
-
+method setCampaign*(this: AdvertisementAreaInterface, campaign: string) {.base.} =
+        raise newJException("AbstractMethodError", "setCampaign")
 

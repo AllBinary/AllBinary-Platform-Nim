@@ -29,6 +29,7 @@ type
 
 proc newTouchButtonsPaintableCompositeFactory*(): TouchButtonsPaintableCompositeFactory
 proc getInstance*(t: typedesc[TouchButtonsPaintableCompositeFactory], inputMappingInterface: InputMappingInterface, basicColor: BasicColor): ProcessPaintable {.discardable.}
+
 import org/allbinary/input/motion/button/TouchButtonsPaintableComposite as TouchButtonsPaintableCompositeModule
 export TouchButtonsPaintableCompositeModule
 
@@ -42,4 +43,9 @@ proc newTouchButtonsPaintableCompositeFactory*(): TouchButtonsPaintableComposite
 
 proc getInstance*(t: typedesc[TouchButtonsPaintableCompositeFactory], inputMappingInterface: InputMappingInterface, basicColor: BasicColor): ProcessPaintable {.discardable.} =
         return newTouchButtonsPaintableComposite(inputMappingInterface, basicColor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonsPaintableCompositeFactory() {.used.} =
+        discard TouchButtonsPaintableCompositeFactory.getInstance(default(InputMappingInterface), default(BasicColor))
+
 

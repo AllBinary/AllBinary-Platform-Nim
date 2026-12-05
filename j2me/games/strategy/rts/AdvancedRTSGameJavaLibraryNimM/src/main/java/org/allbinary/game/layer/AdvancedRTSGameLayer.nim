@@ -327,6 +327,11 @@ method onDestroyed*(this: AdvancedRTSGameLayer, destroyedEvent: DestroyedEvent) 
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "onDestroyed", e)
 
+when defined(jStaticCheck):
+    proc jStaticCheckAdvancedRTSGameLayer() {.used.} =
+        discard AdvancedRTSGameLayer.createSimulated()
+
+
 when declared(newAdvancedRTSGameLayerHook18):
     newAdvancedRTSGameLayerHook18 = proc (remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): RTSLayer = newAdvancedRTSGameLayer(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
 

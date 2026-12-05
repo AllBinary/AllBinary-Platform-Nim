@@ -68,3 +68,8 @@ proc toString*(t: typedesc[LayerUtil], hashtable: ABHashtable, x: int32, y: int3
         stringBuffer.appendint(z)
         return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckLayerUtil() {.used.} =
+        discard LayerUtil.toString(default(ABHashtable), default(int32), default(int32), default(int32))
+
+

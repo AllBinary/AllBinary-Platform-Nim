@@ -1,202 +1,335 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/android/ActivityFractureUtil as ActivityFractureUtilModule
+export ActivityFractureUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/game/input/AndroidGameKey as AndroidGameKeyModule
+export AndroidGameKeyModule
+import org/allbinary/game/input/Input as InputModule
+export InputModule
 
-from org.allbinary.android.ActivityFractureUtil import ActivityFractureUtil
+type
+    AndroidKeyFactory* = ref object of ActivityFractureUtil
+        logUtil*: LogUtil
+        UNKNOWN*: AndroidGameKey
+        KEYCODE_BUTTON_L1*: AndroidGameKey
+        KEYCODE_BUTTON_R1*: AndroidGameKey
+        KEYCODE_BUTTON_THUMBR*: AndroidGameKey
+        KEYCODE_BUTTON_THUMBL*: AndroidGameKey
+        KEYCODE_BUTTON_START*: AndroidGameKey
+        KEYCODE_BUTTON_MODE*: AndroidGameKey
+        KEYCODE_BUTTON_B*: AndroidGameKey
+        KEYCODE_BUTTON_A*: AndroidGameKey
+        KEYCODE_BUTTON_X*: AndroidGameKey
+        KEYCODE_BUTTON_Y*: AndroidGameKey
+        KEYCODE_BUTTON_L2*: AndroidGameKey
+        KEYCODE_BUTTON_R2*: AndroidGameKey
+        KEYCODE_BUTTON_SELECT*: AndroidGameKey
+        KEYCODE_BUTTON_C*: AndroidGameKey
+        KEYCODE_BUTTON_Z*: AndroidGameKey
+        KEYCODE_BUTTON_1*: AndroidGameKey
+        KEYCODE_BUTTON_10*: AndroidGameKey
+        KEYCODE_BUTTON_11*: AndroidGameKey
+        KEYCODE_BUTTON_12*: AndroidGameKey
+        KEYCODE_BUTTON_13*: AndroidGameKey
+        KEYCODE_BUTTON_14*: AndroidGameKey
+        KEYCODE_BUTTON_15*: AndroidGameKey
+        KEYCODE_BUTTON_16*: AndroidGameKey
+        KEYCODE_BUTTON_2*: AndroidGameKey
+        KEYCODE_BUTTON_3*: AndroidGameKey
+        KEYCODE_BUTTON_4*: AndroidGameKey
+        KEYCODE_BUTTON_5*: AndroidGameKey
+        KEYCODE_BUTTON_6*: AndroidGameKey
+        KEYCODE_BUTTON_7*: AndroidGameKey
+        KEYCODE_BUTTON_8*: AndroidGameKey
+        KEYCODE_BUTTON_9*: AndroidGameKey
+        SOFT_LEFT*: AndroidGameKey
+        SOFT_RIGHT*: AndroidGameKey
+        HOME*: AndroidGameKey
+        BACK*: AndroidGameKey
+        CALL*: AndroidGameKey
+        ENDCALL*: AndroidGameKey
+        ZERO*: AndroidGameKey
+        ONE*: AndroidGameKey
+        TWO*: AndroidGameKey
+        THREE*: AndroidGameKey
+        FOUR*: AndroidGameKey
+        FIVE*: AndroidGameKey
+        SIX*: AndroidGameKey
+        SEVEN*: AndroidGameKey
+        EIGHT*: AndroidGameKey
+        NINE*: AndroidGameKey
+        STAR*: AndroidGameKey
+        POUND*: AndroidGameKey
+        DPAD_UP*: AndroidGameKey
+        DPAD_DOWN*: AndroidGameKey
+        DPAD_LEFT*: AndroidGameKey
+        DPAD_RIGHT*: AndroidGameKey
+        DPAD_CENTER*: AndroidGameKey
+        VOLUME_UP*: AndroidGameKey
+        VOLUME_DOWN*: AndroidGameKey
+        POWER*: AndroidGameKey
+        CAMERA*: AndroidGameKey
+        CLEAR*: AndroidGameKey
+        A*: AndroidGameKey
+        B*: AndroidGameKey
+        C*: AndroidGameKey
+        D*: AndroidGameKey
+        E*: AndroidGameKey
+        F*: AndroidGameKey
+        G*: AndroidGameKey
+        H*: AndroidGameKey
+        I*: AndroidGameKey
+        J*: AndroidGameKey
+        K*: AndroidGameKey
+        L*: AndroidGameKey
+        M*: AndroidGameKey
+        N*: AndroidGameKey
+        O*: AndroidGameKey
+        P*: AndroidGameKey
+        Q*: AndroidGameKey
+        R*: AndroidGameKey
+        S*: AndroidGameKey
+        T*: AndroidGameKey
+        U*: AndroidGameKey
+        V*: AndroidGameKey
+        W*: AndroidGameKey
+        X*: AndroidGameKey
+        Y*: AndroidGameKey
+        Z*: AndroidGameKey
+        COMMA*: AndroidGameKey
+        PERIOD*: AndroidGameKey
+        ALT_LEFT*: AndroidGameKey
+        ALT_RIGHT*: AndroidGameKey
+        SHIFT_LEFT*: AndroidGameKey
+        SHIFT_RIGHT*: AndroidGameKey
+        TAB*: AndroidGameKey
+        SPACE*: AndroidGameKey
+        SYM*: AndroidGameKey
+        EXPLORER*: AndroidGameKey
+        ENVELOPE*: AndroidGameKey
+        ENTER*: AndroidGameKey
+        DEL*: AndroidGameKey
+        GRAVE*: AndroidGameKey
+        MINUS*: AndroidGameKey
+        EQUALS*: AndroidGameKey
+        LEFT_BRACKET*: AndroidGameKey
+        RIGHT_BRACKET*: AndroidGameKey
+        BACKSLASH*: AndroidGameKey
+        SEMICOLON*: AndroidGameKey
+        APOSTROPHE*: AndroidGameKey
+        SLASH*: AndroidGameKey
+        AT*: AndroidGameKey
+        NUM*: AndroidGameKey
+        HEADSETHOOK*: AndroidGameKey
+        FOCUS*: AndroidGameKey
+        PLUS*: AndroidGameKey
+        MENU*: AndroidGameKey
+        NOTIFICATION*: AndroidGameKey
+        SEARCH*: AndroidGameKey
+
+proc newAndroidKeyFactory*(): AndroidKeyFactory
+method init*(this: AndroidKeyFactory) {.base.}
+method isSubmission*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+method isDelete*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+method isBackSpace*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+method isLeft*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+method isRight*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+method isUp*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+method isDown*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+method isEnter*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+
+import android/view/KeyEvent as KeyEventModule
+export KeyEventModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
-class AndroidKeyFactory(ActivityFractureUtil):
+# Java field initializers run after the base initializer
+proc initFieldsAndroidKeyFactory(this: AndroidKeyFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.UNKNOWN = newAndroidGameKey(KeyEvent.KEYCODE_UNKNOWN, "UNKNOWN")
+    this.KEYCODE_BUTTON_L1 = this.UNKNOWN
+    this.KEYCODE_BUTTON_R1 = this.UNKNOWN
+    this.KEYCODE_BUTTON_THUMBR = this.UNKNOWN
+    this.KEYCODE_BUTTON_THUMBL = this.UNKNOWN
+    this.KEYCODE_BUTTON_START = this.UNKNOWN
+    this.KEYCODE_BUTTON_MODE = this.UNKNOWN
+    this.KEYCODE_BUTTON_B = this.UNKNOWN
+    this.KEYCODE_BUTTON_A = this.UNKNOWN
+    this.KEYCODE_BUTTON_X = this.UNKNOWN
+    this.KEYCODE_BUTTON_Y = this.UNKNOWN
+    this.KEYCODE_BUTTON_L2 = this.UNKNOWN
+    this.KEYCODE_BUTTON_R2 = this.UNKNOWN
+    this.KEYCODE_BUTTON_SELECT = this.UNKNOWN
+    this.KEYCODE_BUTTON_C = this.UNKNOWN
+    this.KEYCODE_BUTTON_Z = this.UNKNOWN
+    this.KEYCODE_BUTTON_1 = this.UNKNOWN
+    this.KEYCODE_BUTTON_10 = this.UNKNOWN
+    this.KEYCODE_BUTTON_11 = this.UNKNOWN
+    this.KEYCODE_BUTTON_12 = this.UNKNOWN
+    this.KEYCODE_BUTTON_13 = this.UNKNOWN
+    this.KEYCODE_BUTTON_14 = this.UNKNOWN
+    this.KEYCODE_BUTTON_15 = this.UNKNOWN
+    this.KEYCODE_BUTTON_16 = this.UNKNOWN
+    this.KEYCODE_BUTTON_2 = this.UNKNOWN
+    this.KEYCODE_BUTTON_3 = this.UNKNOWN
+    this.KEYCODE_BUTTON_4 = this.UNKNOWN
+    this.KEYCODE_BUTTON_5 = this.UNKNOWN
+    this.KEYCODE_BUTTON_6 = this.UNKNOWN
+    this.KEYCODE_BUTTON_7 = this.UNKNOWN
+    this.KEYCODE_BUTTON_8 = this.UNKNOWN
+    this.KEYCODE_BUTTON_9 = this.UNKNOWN
+    this.SOFT_LEFT = newAndroidGameKey(KeyEvent.KEYCODE_SOFT_LEFT, "SOFT_LEFT")
+    this.SOFT_RIGHT = newAndroidGameKey(KeyEvent.KEYCODE_SOFT_RIGHT, "SOFT_RIGHT")
+    this.HOME = newAndroidGameKey(KeyEvent.KEYCODE_HOME, "HOME")
+    this.BACK = newAndroidGameKey(KeyEvent.KEYCODE_BACK, "BACK")
+    this.CALL = newAndroidGameKey(KeyEvent.KEYCODE_CALL, "CALL")
+    this.ENDCALL = newAndroidGameKey(KeyEvent.KEYCODE_ENDCALL, "ENDCALL")
+    this.ZERO = newAndroidGameKey(KeyEvent.KEYCODE_0, CommonPhoneStrings.getInstance().ZERO)
+    this.ONE = newAndroidGameKey(KeyEvent.KEYCODE_1, CommonPhoneStrings.getInstance().ONE)
+    this.TWO = newAndroidGameKey(KeyEvent.KEYCODE_2, CommonPhoneStrings.getInstance().TWO)
+    this.THREE = newAndroidGameKey(KeyEvent.KEYCODE_3, CommonPhoneStrings.getInstance().THREE)
+    this.FOUR = newAndroidGameKey(KeyEvent.KEYCODE_4, CommonPhoneStrings.getInstance().FOUR)
+    this.FIVE = newAndroidGameKey(KeyEvent.KEYCODE_5, CommonPhoneStrings.getInstance().FIVE)
+    this.SIX = newAndroidGameKey(KeyEvent.KEYCODE_6, CommonPhoneStrings.getInstance().SIX)
+    this.SEVEN = newAndroidGameKey(KeyEvent.KEYCODE_7, CommonPhoneStrings.getInstance().SEVEN)
+    this.EIGHT = newAndroidGameKey(KeyEvent.KEYCODE_8, CommonPhoneStrings.getInstance().EIGHT)
+    this.NINE = newAndroidGameKey(KeyEvent.KEYCODE_9, CommonPhoneStrings.getInstance().NINE)
+    this.STAR = newAndroidGameKey(KeyEvent.KEYCODE_STAR, CommonPhoneStrings.getInstance().STAR)
+    this.POUND = newAndroidGameKey(KeyEvent.KEYCODE_POUND, CommonPhoneStrings.getInstance().POUND)
+    this.DPAD_UP = newAndroidGameKey(KeyEvent.KEYCODE_DPAD_UP, "UP")
+    this.DPAD_DOWN = newAndroidGameKey(KeyEvent.KEYCODE_DPAD_DOWN, "DOWN")
+    this.DPAD_LEFT = newAndroidGameKey(KeyEvent.KEYCODE_DPAD_LEFT, "LEFT")
+    this.DPAD_RIGHT = newAndroidGameKey(KeyEvent.KEYCODE_DPAD_RIGHT, "RIGHT")
+    this.DPAD_CENTER = newAndroidGameKey(KeyEvent.KEYCODE_DPAD_CENTER, "CENTER")
+    this.VOLUME_UP = newAndroidGameKey(KeyEvent.KEYCODE_VOLUME_UP, "VOLUME_UP")
+    this.VOLUME_DOWN = newAndroidGameKey(KeyEvent.KEYCODE_VOLUME_DOWN, "VOLUME_DOWN")
+    this.POWER = newAndroidGameKey(KeyEvent.KEYCODE_POWER, "POWER")
+    this.CAMERA = newAndroidGameKey(KeyEvent.KEYCODE_CAMERA, "CAMERA")
+    this.CLEAR = newAndroidGameKey(KeyEvent.KEYCODE_CLEAR, "CLEAR")
+    this.A = newAndroidGameKey(KeyEvent.KEYCODE_A, "A")
+    this.B = newAndroidGameKey(KeyEvent.KEYCODE_B, "B")
+    this.C = newAndroidGameKey(KeyEvent.KEYCODE_C, "C")
+    this.D = newAndroidGameKey(KeyEvent.KEYCODE_D, "D")
+    this.E = newAndroidGameKey(KeyEvent.KEYCODE_E, "E")
+    this.F = newAndroidGameKey(KeyEvent.KEYCODE_F, "F")
+    this.G = newAndroidGameKey(KeyEvent.KEYCODE_G, "G")
+    this.H = newAndroidGameKey(KeyEvent.KEYCODE_H, "H")
+    this.I = newAndroidGameKey(KeyEvent.KEYCODE_I, "I")
+    this.J = newAndroidGameKey(KeyEvent.KEYCODE_J, "J")
+    this.K = newAndroidGameKey(KeyEvent.KEYCODE_K, "K")
+    this.L = newAndroidGameKey(KeyEvent.KEYCODE_L, "L")
+    this.M = newAndroidGameKey(KeyEvent.KEYCODE_M, "M")
+    this.N = newAndroidGameKey(KeyEvent.KEYCODE_N, "N")
+    this.O = newAndroidGameKey(KeyEvent.KEYCODE_O, "O")
+    this.P = newAndroidGameKey(KeyEvent.KEYCODE_P, "P")
+    this.Q = newAndroidGameKey(KeyEvent.KEYCODE_Q, "Q")
+    this.R = newAndroidGameKey(KeyEvent.KEYCODE_R, "R")
+    this.S = newAndroidGameKey(KeyEvent.KEYCODE_S, "S")
+    this.T = newAndroidGameKey(KeyEvent.KEYCODE_T, "T")
+    this.U = newAndroidGameKey(KeyEvent.KEYCODE_U, "U")
+    this.V = newAndroidGameKey(KeyEvent.KEYCODE_V, "V")
+    this.W = newAndroidGameKey(KeyEvent.KEYCODE_W, "W")
+    this.X = newAndroidGameKey(KeyEvent.KEYCODE_X, "X")
+    this.Y = newAndroidGameKey(KeyEvent.KEYCODE_Y, "Y")
+    this.Z = newAndroidGameKey(KeyEvent.KEYCODE_Z, "Z")
+    this.COMMA = newAndroidGameKey(KeyEvent.KEYCODE_COMMA, "COMMA")
+    this.PERIOD = newAndroidGameKey(KeyEvent.KEYCODE_PERIOD, AbPathData.getInstance().EXTENSION_SEP)
+    this.ALT_LEFT = newAndroidGameKey(KeyEvent.KEYCODE_ALT_LEFT, "ALT_LEFT")
+    this.ALT_RIGHT = newAndroidGameKey(KeyEvent.KEYCODE_ALT_RIGHT, "ALT_RIGHT")
+    this.SHIFT_LEFT = newAndroidGameKey(KeyEvent.KEYCODE_SHIFT_LEFT, "SHIFT_LEFT")
+    this.SHIFT_RIGHT = newAndroidGameKey(KeyEvent.KEYCODE_SHIFT_RIGHT, "SHIFT_RIGHT")
+    this.TAB = newAndroidGameKey(KeyEvent.KEYCODE_TAB, "TAB")
+    this.SPACE = newAndroidGameKey(KeyEvent.KEYCODE_SPACE, "SPACE")
+    this.SYM = newAndroidGameKey(KeyEvent.KEYCODE_SYM, "SYM")
+    this.EXPLORER = newAndroidGameKey(KeyEvent.KEYCODE_EXPLORER, "EXPLORER")
+    this.ENVELOPE = newAndroidGameKey(KeyEvent.KEYCODE_ENVELOPE, "ENVELOPE")
+    this.ENTER = newAndroidGameKey(KeyEvent.KEYCODE_ENTER, "ENTER")
+    this.DEL = newAndroidGameKey(KeyEvent.KEYCODE_DEL, "DEL")
+    this.GRAVE = newAndroidGameKey(KeyEvent.KEYCODE_GRAVE, "GRAVE")
+    this.MINUS = newAndroidGameKey(KeyEvent.KEYCODE_MINUS, "MINUS")
+    this.EQUALS = newAndroidGameKey(KeyEvent.KEYCODE_EQUALS, "EQUALS")
+    this.LEFT_BRACKET = newAndroidGameKey(KeyEvent.KEYCODE_LEFT_BRACKET, "LEFT_BRACKET")
+    this.RIGHT_BRACKET = newAndroidGameKey(KeyEvent.KEYCODE_RIGHT_BRACKET, "RIGHT_BRACKET")
+    this.BACKSLASH = newAndroidGameKey(KeyEvent.KEYCODE_BACKSLASH, "BACKSLASH")
+    this.SEMICOLON = newAndroidGameKey(KeyEvent.KEYCODE_SEMICOLON, "SEMICOLON")
+    this.APOSTROPHE = newAndroidGameKey(KeyEvent.KEYCODE_APOSTROPHE, "APOSTROPHE")
+    this.SLASH = newAndroidGameKey(KeyEvent.KEYCODE_SLASH, "SLASH")
+    this.AT = newAndroidGameKey(KeyEvent.KEYCODE_AT, "AT")
+    this.NUM = newAndroidGameKey(KeyEvent.KEYCODE_NUM, "NUM")
+    this.HEADSETHOOK = newAndroidGameKey(KeyEvent.KEYCODE_HEADSETHOOK, "HEADSETHOOK")
+    this.FOCUS = newAndroidGameKey(KeyEvent.KEYCODE_FOCUS, "FOCUS")
+    this.PLUS = newAndroidGameKey(KeyEvent.KEYCODE_PLUS, "PLUS")
+    this.MENU = newAndroidGameKey(KeyEvent.KEYCODE_MENU, "MENU")
+    this.NOTIFICATION = newAndroidGameKey(KeyEvent.KEYCODE_NOTIFICATION, "NOTIFICATION")
+    this.SEARCH = newAndroidGameKey(KeyEvent.KEYCODE_SEARCH, "SEARCH")
+    discard
 
-    def _init_fields(self) -> None:
-        from android.view.KeyEvent import KeyEvent
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.UNKNOWN: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_UNKNOWN, "UNKNOWN")
-        self.KEYCODE_BUTTON_L1: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_R1: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_THUMBR: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_THUMBL: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_START: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_MODE: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_B: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_A: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_X: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_Y: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_L2: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_R2: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_SELECT: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_C: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_Z: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_1: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_10: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_11: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_12: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_13: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_14: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_15: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_16: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_2: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_3: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_4: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_5: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_6: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_7: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_8: AndroidGameKey = self.UNKNOWN
-        self.KEYCODE_BUTTON_9: AndroidGameKey = self.UNKNOWN
-        self.SOFT_LEFT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SOFT_LEFT, "SOFT_LEFT")
-        self.SOFT_RIGHT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SOFT_RIGHT, "SOFT_RIGHT")
-        self.HOME: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_HOME, "HOME")
-        self.BACK: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_BACK, "BACK")
-        self.CALL: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_CALL, "CALL")
-        self.ENDCALL: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_ENDCALL, "ENDCALL")
-        self.ZERO: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_0, CommonPhoneStrings.getInstance().ZERO)
-        self.ONE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_1, CommonPhoneStrings.getInstance().ONE)
-        self.TWO: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_2, CommonPhoneStrings.getInstance().TWO)
-        self.THREE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_3, CommonPhoneStrings.getInstance().THREE)
-        self.FOUR: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_4, CommonPhoneStrings.getInstance().FOUR)
-        self.FIVE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_5, CommonPhoneStrings.getInstance().FIVE)
-        self.SIX: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_6, CommonPhoneStrings.getInstance().SIX)
-        self.SEVEN: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_7, CommonPhoneStrings.getInstance().SEVEN)
-        self.EIGHT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_8, CommonPhoneStrings.getInstance().EIGHT)
-        self.NINE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_9, CommonPhoneStrings.getInstance().NINE)
-        self.STAR: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_STAR, CommonPhoneStrings.getInstance().STAR)
-        self.POUND: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_POUND, CommonPhoneStrings.getInstance().POUND)
-        self.DPAD_UP: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_DPAD_UP, "UP")
-        self.DPAD_DOWN: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_DPAD_DOWN, "DOWN")
-        self.DPAD_LEFT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_DPAD_LEFT, "LEFT")
-        self.DPAD_RIGHT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_DPAD_RIGHT, "RIGHT")
-        self.DPAD_CENTER: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_DPAD_CENTER, "CENTER")
-        self.VOLUME_UP: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_VOLUME_UP, "VOLUME_UP")
-        self.VOLUME_DOWN: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_VOLUME_DOWN, "VOLUME_DOWN")
-        self.POWER: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_POWER, "POWER")
-        self.CAMERA: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_CAMERA, "CAMERA")
-        self.CLEAR: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_CLEAR, "CLEAR")
-        self.A: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_A, "A")
-        self.B: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_B, "B")
-        self.C: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_C, "C")
-        self.D: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_D, "D")
-        self.E: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_E, "E")
-        self.F: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_F, "F")
-        self.G: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_G, "G")
-        self.H: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_H, "H")
-        self.I: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_I, "I")
-        self.J: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_J, "J")
-        self.K: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_K, "K")
-        self.L: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_L, "L")
-        self.M: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_M, "M")
-        self.N: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_N, "N")
-        self.O: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_O, "O")
-        self.P: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_P, "P")
-        self.Q: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_Q, "Q")
-        self.R: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_R, "R")
-        self.S: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_S, "S")
-        self.T: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_T, "T")
-        self.U: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_U, "U")
-        self.V: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_V, "V")
-        self.W: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_W, "W")
-        self.X: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_X, "X")
-        self.Y: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_Y, "Y")
-        self.Z: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_Z, "Z")
-        self.COMMA: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_COMMA, "COMMA")
-        self.PERIOD: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_PERIOD, AbPathData.getInstance().EXTENSION_SEP)
-        self.ALT_LEFT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_ALT_LEFT, "ALT_LEFT")
-        self.ALT_RIGHT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_ALT_RIGHT, "ALT_RIGHT")
-        self.SHIFT_LEFT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SHIFT_LEFT, "SHIFT_LEFT")
-        self.SHIFT_RIGHT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SHIFT_RIGHT, "SHIFT_RIGHT")
-        self.TAB: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_TAB, "TAB")
-        self.SPACE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SPACE, "SPACE")
-        self.SYM: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SYM, "SYM")
-        self.EXPLORER: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_EXPLORER, "EXPLORER")
-        self.ENVELOPE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_ENVELOPE, "ENVELOPE")
-        self.ENTER: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_ENTER, "ENTER")
-        self.DEL: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_DEL, "DEL")
-        self.GRAVE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_GRAVE, "GRAVE")
-        self.MINUS: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_MINUS, "MINUS")
-        self.EQUALS: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_EQUALS, "EQUALS")
-        self.LEFT_BRACKET: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_LEFT_BRACKET, "LEFT_BRACKET")
-        self.RIGHT_BRACKET: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_RIGHT_BRACKET, "RIGHT_BRACKET")
-        self.BACKSLASH: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_BACKSLASH, "BACKSLASH")
-        self.SEMICOLON: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SEMICOLON, "SEMICOLON")
-        self.APOSTROPHE: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_APOSTROPHE, "APOSTROPHE")
-        self.SLASH: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SLASH, "SLASH")
-        self.AT: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_AT, "AT")
-        self.NUM: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_NUM, "NUM")
-        self.HEADSETHOOK: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_HEADSETHOOK, "HEADSETHOOK")
-        self.FOCUS: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_FOCUS, "FOCUS")
-        self.PLUS: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_PLUS, "PLUS")
-        self.MENU: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_MENU, "MENU")
-        self.NOTIFICATION: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_NOTIFICATION, "NOTIFICATION")
-        self.SEARCH: AndroidGameKey = AndroidGameKey(KeyEvent.KEYCODE_SEARCH, "SEARCH")
+proc initAndroidKeyFactory*(this: AndroidKeyFactory) =
+    initActivityFractureUtil(this)
+    this.initFieldsAndroidKeyFactory()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newAndroidKeyFactory*(): AndroidKeyFactory =
+    result = AndroidKeyFactory()
+    initAndroidKeyFactory(result)
 
-    def init(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.logUtil.putF("Start/End", self, commonStrings.INIT)
-    
+method init*(this: AndroidKeyFactory) {.base.} =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        this.logUtil.putF("Start/End", this, commonStrings.INIT)
 
-    def isSubmission(self, input: Input) -> bool:
-        if input == self.ENTER:
-            return True
-        elif input == self.DPAD_CENTER:
-            return True
-        return False
-    
+method isSubmission*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        if (jSame(input, this.ENTER)):
+            return true
+        elif (jSame(input, this.DPAD_CENTER)):
+            return true
+        return false
 
-    def isDelete(self, input: Input) -> bool:
-        return False
-    
+method isDelete*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        return false
 
-    def isBackSpace(self, input: Input) -> bool:
-        if input == self.DEL:
-            return True
-        return False
-    
+method isBackSpace*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        if (jSame(input, this.DEL)):
+            return true
+        return false
 
-    def isLeft(self, input: Input) -> bool:
-        if input == self.DPAD_LEFT:
-            return True
-        return False
-    
+method isLeft*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        if (jSame(input, this.DPAD_LEFT)):
+            return true
+        return false
 
-    def isRight(self, input: Input) -> bool:
-        if input == self.DPAD_RIGHT:
-            return True
-        return False
-    
+method isRight*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        if (jSame(input, this.DPAD_RIGHT)):
+            return true
+        return false
 
-    def isUp(self, input: Input) -> bool:
-        if input == self.DPAD_UP:
-            return True
-        return False
-    
+method isUp*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        if (jSame(input, this.DPAD_UP)):
+            return true
+        return false
 
-    def isDown(self, input: Input) -> bool:
-        if input == self.DPAD_DOWN:
-            return True
-        return False
-    
+method isDown*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        if (jSame(input, this.DPAD_DOWN)):
+            return true
+        return false
 
-    def isEnter(self, input: Input) -> bool:
-        if input == self.DPAD_CENTER:
-            return True
-        elif input == self.ENTER:
-            return True
-        elif input == self.CALL:
-            return True
-        return False
-# from android.view.KeyEvent import KeyEvent
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
+method isEnter*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.} =
+        if (jSame(input, this.DPAD_CENTER)):
+            return true
+        elif (jSame(input, this.ENTER)):
+            return true
+        elif (jSame(input, this.CALL)):
+            return true
+        return false
 
+when declared(newAndroidKeyFactoryHook0):
+    newAndroidKeyFactoryHook0 = proc (): ActivityFractureUtil = newAndroidKeyFactory()
 

@@ -27,6 +27,7 @@ type
 
 proc newImageAnimationSingletonInterfaceFactory*(animationInterface: Animation, width: int32, height: int32): ImageAnimationSingletonInterfaceFactory
 proc initImageAnimationSingletonInterfaceFactory*(this: ImageAnimationSingletonInterfaceFactory, animationInterface: Animation, width: int32, height: int32)
+
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/image/AnimationFrameToImageUtil as AnimationFrameToImageUtilModule

@@ -1,43 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/UsbInterface as UsbInterfaceModule
+export UsbInterfaceModule
 
-from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-from org.allbinary.logic.system.hardware.components.interfaces.UsbInterface import UsbInterface
+type
+    Usb* = ref object of HardwareComponentInterface
+        data*: string
+
+converter jAsUsbInterface*(value: Usb): UsbInterface = cast[UsbInterface](value)
+proc newUsb*(data: string): Usb
+proc initUsb*(this: Usb, data: string)
+method compareTo*(this: Usb, componentInterface: HardwareComponentInterface): bool {.discardable.}
+method toString*(this: Usb): string {.discardable.}
 
 
-class Usb(HardwareComponentInterface, UsbInterface):
 
-    def _init_fields(self) -> None:
-        self.data: str = None
+# Java field initializers run after the base initializer
+proc initFieldsUsb(this: Usb) =
     
+    discard
 
-    def __init__(self, data: str) -> None:
-        self._init_fields()
-        self.data = data
-    
+proc initUsb*(this: Usb, data: string) =
+        this.initFieldsUsb()
+        this.data = data
 
-    def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
-        return True
-    
+proc newUsb*(data: string): Usb =
+    result = Usb()
+    initUsb(result, data)
 
-    def toString(self) -> str:
-        return self.data
+method compareTo*(this: Usb, componentInterface: HardwareComponentInterface): bool {.discardable.} =
+        return true
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: Usb): string {.discardable.} =
+        return this.data
 

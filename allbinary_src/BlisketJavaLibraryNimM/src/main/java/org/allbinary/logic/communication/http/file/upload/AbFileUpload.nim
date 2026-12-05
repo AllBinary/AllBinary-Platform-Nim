@@ -1,42 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.file.upload
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/apache/commons/fileupload/FileItemFactory as FileItemFactoryModule
+export FileItemFactoryModule
+import org/apache/commons/fileupload/FileItemIterator as FileItemIteratorModule
+export FileItemIteratorModule
+import org/apache/commons/fileupload/FileUpload as FileUploadModule
+export FileUploadModule
 
-from org.apache.commons.fileupload.FileUpload import FileUpload
+type
+    AbFileUpload* = ref object of FileUpload
+
+proc newAbFileUpload*(fileItemFactory: FileItemFactory): AbFileUpload
+proc initAbFileUpload*(this: AbFileUpload, fileItemFactory: FileItemFactory)
+method getItemIterator*(this: AbFileUpload, request: HttpServletRequest): FileItemIterator {.discardable.}
+
+import org/apache/commons/fileupload/FileUploadException as FileUploadExceptionModule
+export FileUploadExceptionModule
+import org/apache/commons/fileupload/servlet/ServletRequestContext as ServletRequestContextModule
+export ServletRequestContextModule
 
 
-class AbFileUpload(FileUpload):
-    
+proc initAbFileUpload*(this: AbFileUpload, fileItemFactory: FileItemFactory) =
+        initFileUpload(this, fileItemFactory)
 
-    def __init__(self, fileItemFactory: FileItemFactory) -> None:
-        from org.apache.commons.fileupload.FileItemFactory import FileItemFactory
-        super().__init__(fileItemFactory)
-    
+proc newAbFileUpload*(fileItemFactory: FileItemFactory): AbFileUpload =
+    result = AbFileUpload()
+    initAbFileUpload(result, fileItemFactory)
 
-    # throws FileUploadException, IOException
-    def getItemIterator(self, request: HttpServletRequest) -> FileItemIterator:
-        from org.apache.commons.fileupload.FileItemIterator import FileItemIterator
-        from org.apache.commons.fileupload.FileUploadException import FileUploadException
-        from org.apache.commons.fileupload.servlet.ServletRequestContext import ServletRequestContext
-        return super().getItemIterator(ServletRequestContext(request))
-# from java.io.IOException import IOException
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.apache.commons.fileupload.FileItemFactory import FileItemFactory
-# from org.apache.commons.fileupload.FileItemIterator import FileItemIterator
-# from org.apache.commons.fileupload.FileUploadException import FileUploadException
-# from org.apache.commons.fileupload.servlet.ServletRequestContext import ServletRequestContext
+method getItemIterator*(this: AbFileUpload, request: HttpServletRequest): FileItemIterator {.discardable.} =
+        return procCall FileUpload(this).getItemIterator(newServletRequestContext(request))
 
+when declared(newAbFileUploadHook1):
+    newAbFileUploadHook1 = proc (fileItemFactory: FileItemFactory): FileUpload = newAbFileUpload(fileItemFactory)
 

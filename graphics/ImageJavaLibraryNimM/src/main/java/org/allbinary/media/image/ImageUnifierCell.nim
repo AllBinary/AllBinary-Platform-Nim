@@ -1,48 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+
+type
+    ImageUnifierCell* = ref object of JObject
+        width*: int32
+        height*: int32
+
+proc newImageUnifierCell*(width: int32, height: int32): ImageUnifierCell
+proc initImageUnifierCell*(this: ImageUnifierCell, width: int32, height: int32)
+method getWidth*(this: ImageUnifierCell): int32 {.base, discardable.}
+method setWidth*(this: ImageUnifierCell, width: int32) {.base.}
+method getHeight*(this: ImageUnifierCell): int32 {.base, discardable.}
+method setHeight*(this: ImageUnifierCell, height: int32) {.base.}
 
 
 
-class ImageUnifierCell:
+# Java field initializers run after the base initializer
+proc initFieldsImageUnifierCell(this: ImageUnifierCell) =
+    this.width = 0
+    this.height = 0
+    discard
 
-    def _init_fields(self) -> None:
-        self.width: int = None
-        self.height: int = None
-    
+proc initImageUnifierCell*(this: ImageUnifierCell, width: int32, height: int32) =
+        this.initFieldsImageUnifierCell()
+        this.setWidth(width)
+        this.setHeight(height)
 
-    def __init__(self, width: int, height: int) -> None:
-        self._init_fields()
-        self.setWidth(width)
-        self.setHeight(height)
-    
+proc newImageUnifierCell*(width: int32, height: int32): ImageUnifierCell =
+    result = ImageUnifierCell()
+    initImageUnifierCell(result, width, height)
 
-    def getWidth(self) -> int:
-        return self.width
-    
+method getWidth*(this: ImageUnifierCell): int32 {.base, discardable.} =
+        return this.width
 
-    def setWidth(self, width: int) -> None:
-        self.width = width
-    
+method setWidth*(this: ImageUnifierCell, width: int32) {.base.} =
+        this.width = width
 
-    def getHeight(self) -> int:
-        return self.height
-    
+method getHeight*(this: ImageUnifierCell): int32 {.base, discardable.} =
+        return this.height
 
-    def setHeight(self, height: int) -> None:
-        self.height = height
-
+method setHeight*(this: ImageUnifierCell, height: int32) {.base.} =
+        this.height = height
 

@@ -27,6 +27,7 @@ proc newGenericTrackingLayerCircularStaticPool*(): GenericTrackingLayerCircularS
 proc initGenericTrackingLayerCircularStaticPool*(this: GenericTrackingLayerCircularStaticPool)
 proc getInstance*(t: typedesc[GenericTrackingLayerCircularStaticPool]): GenericTrackingLayerCircularStaticPool {.discardable.}
 
+
 var GenericTrackingLayerCircularStaticPool_SINGLETONValue: GenericTrackingLayerCircularStaticPool
 var GenericTrackingLayerCircularStaticPool_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[GenericTrackingLayerCircularStaticPool]): GenericTrackingLayerCircularStaticPool =
@@ -38,8 +39,10 @@ proc `SINGLETON=`*(t: typedesc[GenericTrackingLayerCircularStaticPool], value: G
     GenericTrackingLayerCircularStaticPool_SINGLETONSet = true
     GenericTrackingLayerCircularStaticPool_SINGLETONValue = value
 
+
 proc initGenericTrackingLayerCircularStaticPool*(this: GenericTrackingLayerCircularStaticPool) =
         initAllBinaryLayerCircularPool(this)
+        discard
         discard
 
 proc newGenericTrackingLayerCircularStaticPool*(): GenericTrackingLayerCircularStaticPool =
@@ -48,6 +51,12 @@ proc newGenericTrackingLayerCircularStaticPool*(): GenericTrackingLayerCircularS
 
 proc getInstance*(t: typedesc[GenericTrackingLayerCircularStaticPool]): GenericTrackingLayerCircularStaticPool {.discardable.} =
         return GenericTrackingLayerCircularStaticPool.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckGenericTrackingLayerCircularStaticPool() {.used.} =
+        discard GenericTrackingLayerCircularStaticPool.getInstance()
+        discard GenericTrackingLayerCircularStaticPool.SINGLETON
+
 
 when declared(newGenericTrackingLayerCircularStaticPoolHook0):
     newGenericTrackingLayerCircularStaticPoolHook0 = proc (): AllBinaryLayerCircularPool = newGenericTrackingLayerCircularStaticPool()

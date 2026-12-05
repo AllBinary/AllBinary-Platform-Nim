@@ -1,93 +1,120 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.address.shipping
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    ShippingAddressesView* = ref object of HttpStoreComponentView
+        logUtilOfShippingAddressesView*: LogUtil
+        request*: HttpServletRequest
+        streetAddressList*: BasicArrayList
+
+converter jAsDomNodeInterface*(value: ShippingAddressesView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newShippingAddressesView*(transformInfoInterface: TransformInfoInterface): ShippingAddressesView
+proc initShippingAddressesView*(this: ShippingAddressesView, transformInfoInterface: TransformInfoInterface)
+method getRequest*(this: ShippingAddressesView): HttpServletRequest {.base, discardable.}
+method toXmlNode*(this: ShippingAddressesView, document: Document): Node {.base, discardable.}
+method addDomNodeInterfaces*(this: ShippingAddressesView) {.base.}
+method view*(this: ShippingAddressesView): string {.discardable.}
+
+import org/allbinary/business/user/address/ShippingAddressData as ShippingAddressDataModule
+export ShippingAddressDataModule
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/business/user/address/StreetAddressData as StreetAddressDataModule
+export StreetAddressDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ShippingAddressesView(HttpStoreComponentView, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.request: HttpServletRequest = None
-        self.streetAddressList: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsShippingAddressesView(this: ShippingAddressesView) =
+    this.logUtilOfShippingAddressesView = LogUtil.getInstance()
     
-
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        httpTransformInfoInterface: TransformInfoHttpInterface = self.getTransformInfoInterface()
-        self.request = httpTransformInfoInterface.getPageContext().getRequest()
     
+    discard
 
-    def getRequest(self) -> HttpServletRequest:
-        return self.request
-    
+proc initShippingAddressesView*(this: ShippingAddressesView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsShippingAddressesView()
+        var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.getTransformInfoInterface()))
+        this.request = HttpServletRequest(JObject(httpTransformInfoInterface.getPageContext().getRequest()))
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc newShippingAddressesView*(transformInfoInterface: TransformInfoInterface): ShippingAddressesView =
+    result = ShippingAddressesView()
+    initShippingAddressesView(result, transformInfoInterface)
+
+method getRequest*(this: ShippingAddressesView): HttpServletRequest {.base, discardable.} =
+        return this.request
+
+method toXmlNode*(this: ShippingAddressesView, document: Document): Node {.base, discardable.} =
         try:
-            billingAddressesNode: Node = document.createElement(ShippingAddressData.MULTIPLE)
-            size: int = self.streetAddressList.size()
-            for index in range(0, size):
-                streetAddress: StreetAddress = self.streetAddressList.get(index)
-                billingAddressesNode.appendChild(streetAddress.toXmlNode(document))
-            billingAddressesNode.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.NUMBEROFADDRESSES, str(int(self.streetAddressList.size()))))
+            var billingAddressesNode: Node = document.createElement(ShippingAddressData.MULTIPLE)
+            var size: int32 = this.streetAddressList.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var streetAddress: StreetAddress = StreetAddress(JObject(this.streetAddressList.get(index)))
+                    billingAddressesNode.appendChild(streetAddress.toXmlNode(document))
+            billingAddressesNode.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.NUMBEROFADDRESSES, this.streetAddressList.size().toString()))
             return billingAddressesNode
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtilOfShippingAddressesView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
             raise e
-    
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method addDomNodeInterfaces*(this: ShippingAddressesView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: ShippingAddressesView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfShippingAddressesView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-# from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newShippingAddressesViewHook1):
+    newShippingAddressesViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newShippingAddressesView(transformInfoInterface)
 

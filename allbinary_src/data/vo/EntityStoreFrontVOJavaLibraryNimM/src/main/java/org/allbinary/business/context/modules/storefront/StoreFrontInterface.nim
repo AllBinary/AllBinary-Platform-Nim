@@ -1,292 +1,224 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/business/context/configuration/ContextConfigurationInterface as ContextConfigurationInterfaceModule
+export ContextConfigurationInterfaceModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    StoreFrontInterface* = ref object of TableMappingInterface
 
+proc newStoreFrontInterface*(): StoreFrontInterface = StoreFrontInterface()
 
-# Java interface
-class StoreFrontInterface(TableMappingInterface):
-    
 
-    def isNameValid(self) -> bool:
-        raise NotImplementedError()
-    
 
-    def isValid(self) -> bool:
-        raise NotImplementedError()
-    
+method isNameValid*(this: StoreFrontInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isNameValid")
 
-    def nameValidationInfo(self) -> str:
-        raise NotImplementedError()
-    
+method isValid*(this: StoreFrontInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isValid")
 
-    def validationInfo(self) -> str:
-        raise NotImplementedError()
-    
+method nameValidationInfo*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "nameValidationInfo")
 
-    def getTestHtmlPath(self) -> str:
-        raise NotImplementedError()
-    
+method validationInfo*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "validationInfo")
 
-    def getCurrentHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHtmlPath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHtmlPath")
 
-    def getCurrentHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHostName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHostName")
 
-    def getCurrentHomeHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHostNamePath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHostNamePath")
 
-    def getCurrentHomeHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHomeHostName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHomeHostName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHomeHostNamePath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHomeHostNamePath")
 
-    def getBasketName(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getHomeHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getBasketName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getBasketName")
 
-    def getHomeHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getHomeHostName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHomeHostName")
 
-    def getHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getHomeHostNamePath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHomeHostNamePath")
 
-    def getHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getHostName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHostName")
 
-    def getTestHomeHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getHostNamePath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHostNamePath")
 
-    def getTestHomeHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHomeHostName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHomeHostName")
 
-    def getTestHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHomeHostNamePath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHomeHostNamePath")
 
-    def getTestHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHostName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHostName")
 
-    def getStaticPath(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHostNamePath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHostNamePath")
 
-    def getCategoryPath(self) -> str:
-        raise NotImplementedError()
-    
+method getStaticPath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStaticPath")
 
-    # throws Exception
-    def getSubStores(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
-
-    def getTagLocation(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getPackageLocation(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getInventoryControl(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getContextConfigurationInterface(self) -> ContextConfigurationInterface:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        raise NotImplementedError()
-    
-
-    def setContextConfigurationInterface(self, contextConfigurationInterface: ContextConfigurationInterface) -> None:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        raise NotImplementedError()
-    
-
-    def getFtp(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getFtpPath(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getFtpUserName(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getFtpPassword(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getTestFtp(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getTestFtpPath(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getTestFtpUserName(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getTestFtpPassword(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getTimeCreated(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getLastModified(self) -> str:
-        raise NotImplementedError()
-    
-
-    def setName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setBasketName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setHomeHostName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setHomeHostNamePath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setHostName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setHostNamePath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTestHomeHostName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setTestHomeHostNamePath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTestHostName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setTestHostNamePath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setImagePath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setStaticPath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setCategoryPath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setPackageLocation(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setInventoryControl(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setFtp(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setFtpPath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setFtpUserName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setFtpPassword(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTestFtp(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setTestFtpPath(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTestFtpUserName(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTestFtpPassword(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setTimeCreated(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setLastModified(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def install(self, current: int, total: int) -> None:
-        raise NotImplementedError()
-# from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method getCategoryPath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCategoryPath")
 
+method getSubStores*(this: StoreFrontInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSubStores")
+
+method getTagLocation*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTagLocation")
+
+method getPackageLocation*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPackageLocation")
+
+method getInventoryControl*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInventoryControl")
+
+method getContextConfigurationInterface*(this: StoreFrontInterface): ContextConfigurationInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getContextConfigurationInterface")
+
+method setContextConfigurationInterface*(this: StoreFrontInterface, contextConfigurationInterface: ContextConfigurationInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setContextConfigurationInterface")
+
+method getFtp*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtp")
+
+method getFtpPath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtpPath")
+
+method getFtpUserName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtpUserName")
+
+method getFtpPassword*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtpPassword")
+
+method getTestFtp*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtp")
+
+method getTestFtpPath*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtpPath")
+
+method getTestFtpUserName*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtpUserName")
+
+method getTestFtpPassword*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtpPassword")
+
+method getTimeCreated*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeCreated")
+
+method getLastModified*(this: StoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastModified")
+
+method setName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
+
+method setBasketName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setBasketName")
+
+method setHomeHostName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setHomeHostName")
+
+method setHomeHostNamePath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setHomeHostNamePath")
+
+method setHostName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setHostName")
+
+method setHostNamePath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setHostNamePath")
+
+method setTestHomeHostName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestHomeHostName")
+
+method setTestHomeHostNamePath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestHomeHostNamePath")
+
+method setTestHostName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestHostName")
+
+method setTestHostNamePath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestHostNamePath")
+
+method setImagePath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setImagePath")
+
+method setStaticPath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStaticPath")
+
+method setCategoryPath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setCategoryPath")
+
+method setPackageLocation*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPackageLocation")
+
+method setInventoryControl*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setInventoryControl")
+
+method setFtp*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setFtp")
+
+method setFtpPath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setFtpPath")
+
+method setFtpUserName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setFtpUserName")
+
+method setFtpPassword*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setFtpPassword")
+
+method setTestFtp*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestFtp")
+
+method setTestFtpPath*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestFtpPath")
+
+method setTestFtpUserName*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestFtpUserName")
+
+method setTestFtpPassword*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTestFtpPassword")
+
+method setTimeCreated*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTimeCreated")
+
+method setLastModified*(this: StoreFrontInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setLastModified")
+
+method install*(this: StoreFrontInterface, current: int32, total: int32) {.base.} =
+        raise newJException("AbstractMethodError", "install")
 

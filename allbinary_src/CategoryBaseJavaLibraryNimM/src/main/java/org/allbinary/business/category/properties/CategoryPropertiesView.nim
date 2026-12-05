@@ -1,47 +1,61 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.properties
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    CategoryPropertiesView* = ref object of DomNodeInterface
+        categoryPropertiesInterface*: CategoryPropertiesInterface
+
+proc newCategoryPropertiesView*(categoryPropertiesInterface: CategoryPropertiesInterface): CategoryPropertiesView
+proc initCategoryPropertiesView*(this: CategoryPropertiesView, categoryPropertiesInterface: CategoryPropertiesInterface)
+method toXmlNode*(this: CategoryPropertiesView, document: Document): Node {.discardable.}
+
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/w3c/dom/Element as ElementModule
+export ElementModule
 
 
-class CategoryPropertiesView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        self.categoryPropertiesInterface: CategoryPropertiesInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsCategoryPropertiesView(this: CategoryPropertiesView) =
     
+    discard
 
-    def __init__(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> None:
-        self._init_fields()
-        self.categoryPropertiesInterface = categoryPropertiesInterface
-    
+proc initCategoryPropertiesView*(this: CategoryPropertiesView, categoryPropertiesInterface: CategoryPropertiesInterface) =
+        this.initFieldsCategoryPropertiesView()
+        this.categoryPropertiesInterface = categoryPropertiesInterface
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Element import Element
-        from org.w3c.dom.Node import Node
-        categoryNode: Node = document.createElement(CategoryData.getInstance().NAME)
-        newCategoryNode: Element = categoryNode
-        newCategoryNode.setAttribute(CategoryData.getInstance().LABEL, self.categoryPropertiesInterface.getValue())
+proc newCategoryPropertiesView*(categoryPropertiesInterface: CategoryPropertiesInterface): CategoryPropertiesView =
+    result = CategoryPropertiesView()
+    initCategoryPropertiesView(result, categoryPropertiesInterface)
+
+method toXmlNode*(this: CategoryPropertiesView, document: Document): Node {.discardable.} =
+        var categoryNode: Node = document.createElement(CategoryData.getInstance().NAME)
+        var newCategoryNode: Element = Element(JObject(categoryNode))
+        newCategoryNode.setAttribute(CategoryData.getInstance().LABEL, this.categoryPropertiesInterface.getValue())
         return categoryNode
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Element import Element
-# from org.w3c.dom.Node import Node
-
 

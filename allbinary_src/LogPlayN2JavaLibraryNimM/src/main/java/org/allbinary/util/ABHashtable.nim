@@ -1,87 +1,90 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Enumeration as EnumerationModule
+export EnumerationModule
+import java/util/Hashtable as HashtableModule
+export HashtableModule
 
-from java.util.Hashtable import Hashtable
+type
+    ABHashtable* = ref object of Hashtable
+
+proc newABHashtable*(): ABHashtable
+proc initABHashtable*(this: ABHashtable)
+method size*(this: ABHashtable): int32 {.discardable.}
+method isEmpty*(this: ABHashtable): bool {.discardable.}
+method elements*(this: ABHashtable): Enumeration {.discardable.}
+method contains*(this: ABHashtable, value: JObject): bool {.discardable.}
+method containsValue*(this: ABHashtable, value: JObject): bool {.discardable.}
+method containsKey*(this: ABHashtable, key: JObject): bool {.discardable.}
+method get*(this: ABHashtable, key: JObject): JObject {.discardable.}
+method clear*(this: ABHashtable)
+method clone*(this: ABHashtable): JObject {.discardable.}
+method toString*(this: ABHashtable): string {.discardable.}
+method equals*(this: ABHashtable, obj: JObject): bool {.discardable.}
+method hashCode*(this: ABHashtable): int32 {.discardable.}
 
 
-class ABHashtable(Hashtable):
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initABHashtable*(this: ABHashtable) =
+        when declared(initHashtable): initHashtable(this)
 
-    def size(self) -> int:
-        return super().size()
-    
+proc newABHashtable*(): ABHashtable =
+    result = ABHashtable()
+    initABHashtable(result)
 
-    def isEmpty(self) -> bool:
-        return super().isEmpty()
-    
+method size*(this: ABHashtable): int32 {.discardable.} =
+        return procCall Hashtable(this).size()
 
-    def elements(self) -> Enumeration[V]:
-        from java.util.Enumeration import Enumeration
-        return super().elements()
-    
+method isEmpty*(this: ABHashtable): bool {.discardable.} =
+        return procCall Hashtable(this).isEmpty()
 
-    def contains(self, value: object) -> bool:
-        return super().contains(value)
-    
+method elements*(this: ABHashtable): Enumeration {.discardable.} =
+        return procCall Hashtable(this).elements()
 
-    def containsValue(self, value: object) -> bool:
-        return super().containsValue(value)
-    
+method contains*(this: ABHashtable, value: JObject): bool {.discardable.} =
+        return procCall Hashtable(this).contains(value)
 
-    def containsKey(self, key: object) -> bool:
-        return super().containsKey(key)
-    
+method containsValue*(this: ABHashtable, value: JObject): bool {.discardable.} =
+        return procCall Hashtable(this).containsValue(value)
 
-    def get(self, key: object) -> V:
-        return super().get(key)
-    
+method containsKey*(this: ABHashtable, key: JObject): bool {.discardable.} =
+        return procCall Hashtable(this).containsKey(key)
 
-    def clear(self) -> None:
-        super().clear()
-    
+method get*(this: ABHashtable, key: JObject): JObject {.discardable.} =
+        return procCall Hashtable(this).get(key)
 
-    def clone(self) -> object:
-        return super().clone()
-    
+method clear*(this: ABHashtable) =
+        jSuperStatement(procCall Hashtable(this).clear())
 
-    def toString(self) -> str:
-        return str(super())
+method clone*(this: ABHashtable): JObject {.discardable.} =
+        return procCall Hashtable(this).clone()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method toString*(this: ABHashtable): string {.discardable.} =
+        return procCall Hashtable(this).toString()
 
-    def equals(self, obj: object) -> bool:
-        return super().equals(obj)
+method equals*(this: ABHashtable, obj: JObject): bool {.discardable.} =
+        return procCall Hashtable(this).equals(obj)
 
-    def __eq__(self, other: object) -> bool:
-        return self.equals(other)
-    
+method hashCode*(this: ABHashtable): int32 {.discardable.} =
+        return procCall Hashtable(this).hashCode()
 
-    def hashCode(self) -> int:
-        return super().hashCode()
-
-    def __hash__(self) -> int:
-        return self.hashCode()
-# from java.util.Enumeration import Enumeration
-# from jsinterop.annotations.JsType import JsType
-
+when declared(newABHashtableHook0):
+    newABHashtableHook0 = proc (): Hashtable = newABHashtable()
 

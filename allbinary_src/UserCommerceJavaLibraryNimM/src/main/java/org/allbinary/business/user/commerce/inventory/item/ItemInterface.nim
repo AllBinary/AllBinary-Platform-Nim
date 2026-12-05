@@ -1,264 +1,208 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    ItemInterface* = ref object of TableMappingInterface
+
+proc newItemInterface*(): ItemInterface = ItemInterface()
 
 
-# Java interface
-class ItemInterface(TableMappingInterface):
-    
 
-    def setId(self, itemId: str) -> None:
-        raise NotImplementedError()
-    
+method setId*(this: ItemInterface, itemId: string) {.base.} =
+        raise newJException("AbstractMethodError", "setId")
 
-    def setNumber(self, number: str) -> None:
-        raise NotImplementedError()
-    
+method setNumber*(this: ItemInterface, number: string) {.base.} =
+        raise newJException("AbstractMethodError", "setNumber")
 
-    def setInBaskets(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setInBaskets*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setInBaskets")
 
-    def setWeight(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setWeight*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setWeight")
 
-    def setEnabled(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setEnabled*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setEnabled")
 
-    def setNewOrUsed(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setNewOrUsed*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setNewOrUsed")
 
-    def setSummary(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSummary*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSummary")
 
-    def setDistributor(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setDistributor*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setDistributor")
 
-    def setIdUsedByDistributor(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setIdUsedByDistributor*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setIdUsedByDistributor")
 
-    def setProducedBy(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setProducedBy*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProducedBy")
 
-    def setProductionDate(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setProductionDate*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setProductionDate")
 
-    def setStartProductionDate(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setStartProductionDate*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStartProductionDate")
 
-    def setDescription(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setDescription*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setDescription")
 
-    def setKeywords(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setKeywords*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setKeywords")
 
-    def setCategory(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setCategory*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setCategory")
 
-    def setType(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setType*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setType")
 
-    def setSmallImage(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSmallImage*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSmallImage")
 
-    def setMediumImage(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setMediumImage*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setMediumImage")
 
-    def setLargeImage(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setLargeImage*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setLargeImage")
 
-    def setTimeEntered(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTimeEntered*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTimeEntered")
 
-    def setLastModified(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setLastModified*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setLastModified")
 
-    def setPrice(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method setPrice*(this: ItemInterface, value: Money) {.base.} =
+        raise newJException("AbstractMethodError", "setPrice")
 
-    def setComment(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setComment*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setComment")
 
-    def setCustoms(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setCustoms*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setCustoms")
 
-    def setDownloads(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setDownloads*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setDownloads")
 
-    def setGroups(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setGroups*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setGroups")
 
-    def setOptions(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setOptions*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setOptions")
 
-    def setPermissions(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPermissions*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPermissions")
 
-    def setSpecials(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSpecials*(this: ItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecials")
 
-    def getId(self) -> str:
-        raise NotImplementedError()
-    
+method getId*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getId")
 
-    def getNumber(self) -> str:
-        raise NotImplementedError()
-    
+method getNumber*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNumber")
 
-    def getInBaskets(self) -> str:
-        raise NotImplementedError()
-    
+method getInBaskets*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInBaskets")
 
-    def getWeight(self) -> str:
-        raise NotImplementedError()
-    
+method getWeight*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWeight")
 
-    def getEnabled(self) -> str:
-        raise NotImplementedError()
-    
+method getEnabled*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getEnabled")
 
-    def getNewOrUsed(self) -> str:
-        raise NotImplementedError()
-    
+method getNewOrUsed*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNewOrUsed")
 
-    def getSummary(self) -> str:
-        raise NotImplementedError()
-    
+method getSummary*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSummary")
 
-    def getDistributor(self) -> str:
-        raise NotImplementedError()
-    
+method getDistributor*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDistributor")
 
-    def getIdUsedByDistributor(self) -> str:
-        raise NotImplementedError()
-    
+method getIdUsedByDistributor*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getIdUsedByDistributor")
 
-    def getProducedBy(self) -> str:
-        raise NotImplementedError()
-    
+method getProducedBy*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProducedBy")
 
-    def getProductionDate(self) -> str:
-        raise NotImplementedError()
-    
+method getProductionDate*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProductionDate")
 
-    def getStartProductionDate(self) -> str:
-        raise NotImplementedError()
-    
+method getStartProductionDate*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStartProductionDate")
 
-    def getDescription(self) -> str:
-        raise NotImplementedError()
-    
+method getDescription*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDescription")
 
-    def getKeywords(self) -> str:
-        raise NotImplementedError()
-    
+method getKeywords*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getKeywords")
 
-    def getCategory(self) -> str:
-        raise NotImplementedError()
-    
+method getCategory*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCategory")
 
-    def getType(self) -> str:
-        raise NotImplementedError()
-    
+method getType*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getType")
 
-    def getSmallImage(self) -> str:
-        raise NotImplementedError()
-    
+method getSmallImage*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSmallImage")
 
-    def getMediumImage(self) -> str:
-        raise NotImplementedError()
-    
+method getMediumImage*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMediumImage")
 
-    def getLargeImage(self) -> str:
-        raise NotImplementedError()
-    
+method getLargeImage*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLargeImage")
 
-    def getTimeEntered(self) -> str:
-        raise NotImplementedError()
-    
+method getTimeEntered*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeEntered")
 
-    def getLastModified(self) -> str:
-        raise NotImplementedError()
-    
+method getLastModified*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastModified")
 
-    def getPrice(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getPrice*(this: ItemInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPrice")
 
-    def getComment(self) -> str:
-        raise NotImplementedError()
-    
+method getComment*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getComment")
 
-    def getCustoms(self) -> str:
-        raise NotImplementedError()
-    
+method getCustoms*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCustoms")
 
-    def getDownloads(self) -> str:
-        raise NotImplementedError()
-    
+method getDownloads*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDownloads")
 
-    def getGroups(self) -> str:
-        raise NotImplementedError()
-    
+method getGroups*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGroups")
 
-    def getOptions(self) -> str:
-        raise NotImplementedError()
-    
+method getOptions*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOptions")
 
-    def getPermissions(self) -> str:
-        raise NotImplementedError()
-    
+method getPermissions*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPermissions")
 
-    def getSpecials(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecials*(this: ItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecials")
 
-    def getTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-# from org.allbinary.business.user.commerce.money.Money import Money
-
+method getTotal*(this: ItemInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTotal")
 

@@ -48,9 +48,21 @@ proc getInstance*(t: typedesc[LayerManagerLogging]): LayerManagerLogging {.disca
 method append*(this: LayerManagerLogging, layerInterface: AllBinaryLayer)
 method appendAt*(this: LayerManagerLogging, layerInterface: AllBinaryLayer, index: int32)
 method remove*(this: LayerManagerLogging, layerInterface: AllBinaryLayer)
-method removeResult*(this: LayerManagerLogging, layerManager: LayerManager, layerInterface: AllBinaryLayer, `result`: bool)
+method removeResult*(this: LayerManagerLogging, layerManager: LayerManager, layerInterface: AllBinaryLayer, jresult: bool)
 method log*(this: LayerManagerLogging, layerManager: LayerManager) {.base.}
 method clear*(this: LayerManagerLogging)
+
+var LayerManagerLogging_removeFailedValue: bool
+var LayerManagerLogging_removeFailedSet = false
+proc removeFailed*(t: typedesc[LayerManagerLogging]): bool =
+    if not LayerManagerLogging_removeFailedSet:
+        LayerManagerLogging_removeFailedSet = true
+        LayerManagerLogging_removeFailedValue = false
+    LayerManagerLogging_removeFailedValue
+proc `removeFailed=`*(t: typedesc[LayerManagerLogging], value: bool) =
+    LayerManagerLogging_removeFailedSet = true
+    LayerManagerLogging_removeFailedValue = value
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -65,16 +77,7 @@ proc instance*(t: typedesc[LayerManagerLogging]): LayerManagerLogging =
         LayerManagerLogging_instanceSet = true
         LayerManagerLogging_instanceValue = newLayerManagerLogging()
     LayerManagerLogging_instanceValue
-var LayerManagerLogging_removeFailedValue: bool
-var LayerManagerLogging_removeFailedSet = false
-proc removeFailed*(t: typedesc[LayerManagerLogging]): bool =
-    if not LayerManagerLogging_removeFailedSet:
-        LayerManagerLogging_removeFailedSet = true
-        LayerManagerLogging_removeFailedValue = false
-    LayerManagerLogging_removeFailedValue
-proc `removeFailed=`*(t: typedesc[LayerManagerLogging], value: bool) =
-    LayerManagerLogging_removeFailedSet = true
-    LayerManagerLogging_removeFailedValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLayerManagerLogging(this: LayerManagerLogging) =
@@ -113,15 +116,17 @@ method remove*(this: LayerManagerLogging, layerInterface: AllBinaryLayer) =
         if (jIsNil(layerInterface)):
             this.stringBuilder.delete(0, this.stringBuilder.length())
             this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.ATTEMPT_REMOVE_U).append(StringUtil.getInstance().toString(layerInterface)).toString(), this, this.REMOVEOfLayerManagerLogging)
+            discard
         else:
             this.stringBuilder.delete(0, this.stringBuilder.length())
             this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.ATTEMPT_REMOVE_U).append(layerInterface.getName()).toString(), this, this.REMOVEOfLayerManagerLogging)
 
-method removeResult*(this: LayerManagerLogging, layerManager: LayerManager, layerInterface: AllBinaryLayer, `result`: bool) =
+method removeResult*(this: LayerManagerLogging, layerManager: LayerManager, layerInterface: AllBinaryLayer, jresult: bool) =
         if (jIsNil(layerInterface)):
             this.stringBuilder.delete(0, this.stringBuilder.length())
             this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.REMOVE_U).append(StringUtil.getInstance().toString(layerInterface)).toString(), this, this.REMOVEOfLayerManagerLogging)
-        elif `result`:
+            discard
+        elif jresult:
             if LayerManagerLogging.removeFailed:
                 this.stringBuilder.delete(0, this.stringBuilder.length())
                 this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.REMOVE_U).append(layerInterface.getName()).toString(), this, this.REMOVEOfLayerManagerLogging)
@@ -148,6 +153,12 @@ method log*(this: LayerManagerLogging, layerManager: LayerManager) {.base.} =
 method clear*(this: LayerManagerLogging) =
         this.stringBuilder.delete(0, this.stringBuilder.length())
         this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.CLEAR).toString(), this, this.CLEAR)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayerManagerLogging() {.used.} =
+        discard LayerManagerLogging.getInstance()
+        discard LayerManagerLogging.instance
+
 
 when declared(newLayerManagerLoggingHook0):
     newLayerManagerLoggingHook0 = proc (): LayerManagerLoggingBase = newLayerManagerLogging()

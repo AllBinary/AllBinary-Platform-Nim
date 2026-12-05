@@ -25,6 +25,9 @@ export HighScoresCanvasInputProcessorModule
 type
     HighScoresCanvasInputProcessorFactoryInterface* = ref object of JObject
 
+proc newHighScoresCanvasInputProcessorFactoryInterface*(): HighScoresCanvasInputProcessorFactoryInterface = HighScoresCanvasInputProcessorFactoryInterface()
+
+
 
 method getInstance*(this: HighScoresCanvasInputProcessorFactoryInterface, highScoresCanvas: HighScoresCanvas): HighScoresCanvasInputProcessor {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

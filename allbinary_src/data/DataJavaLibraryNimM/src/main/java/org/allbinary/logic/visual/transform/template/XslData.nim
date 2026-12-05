@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    XslData* = ref object of JObject
+        NAME*: string
+        ROOT_IMPORT_URI*: string
+
+proc newXslData*(): XslData
+proc initXslData*(this: XslData)
+proc getInstance*(t: typedesc[XslData]): XslData {.discardable.}
 
 
-class XslData:
-    instance: XslData = None
+var XslData_instanceValue: XslData
+var XslData_instanceSet = false
+proc instance*(t: typedesc[XslData]): XslData =
+    if not XslData_instanceSet:
+        XslData_instanceSet = true
+        XslData_instanceValue = newXslData()
+    XslData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "XSL_NAME"
-        self.ROOT_IMPORT_URI: str = "ROOT_IMPORT_URI"
-    
 
-    @staticmethod
-    def getInstance() -> XslData:
+# Java field initializers run after the base initializer
+proc initFieldsXslData(this: XslData) =
+    this.NAME = "XSL_NAME"
+    this.ROOT_IMPORT_URI = "ROOT_IMPORT_URI"
+    discard
+
+proc getInstance*(t: typedesc[XslData]): XslData {.discardable.} =
         return XslData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initXslData*(this: XslData) =
+        this.initFieldsXslData()
+        discard
 
+proc newXslData*(): XslData =
+    result = XslData()
+    initXslData(result)
 
-def _XslData_instance() -> object:
-    return XslData()
+when defined(jStaticCheck):
+    proc jStaticCheckXslData() {.used.} =
+        discard XslData.getInstance()
+        discard XslData.instance
 
-lazy_static(XslData, "instance", _XslData_instance)
 

@@ -186,6 +186,12 @@ method notOnPath*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLaye
         let stringUtil: StringUtil = StringUtil.getInstance()
         this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(CommonSeps.getInstance().SPACE).appendint(geographicMapCellHistory.getTotalVisited()).append(CommonSeps.getInstance().SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList)).toString(), this, "turnTo")
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSLayerSelectedLogHelper() {.used.} =
+        discard RTSLayerSelectedLogHelper.getInstance()
+        discard RTSLayerSelectedLogHelper.instanceC
+
+
 when declared(newRTSLayerSelectedLogHelperHook0):
     newRTSLayerSelectedLogHelperHook0 = proc (): RTSLayerLogHelper = newRTSLayerSelectedLogHelper()
 

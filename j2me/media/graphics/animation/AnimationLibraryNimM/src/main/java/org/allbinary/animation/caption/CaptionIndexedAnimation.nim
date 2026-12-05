@@ -57,6 +57,7 @@ method setSequence*(this: CaptionIndexedAnimation, sequence: JArray[int32])
 method getSequence*(this: CaptionIndexedAnimation): JArray[int32] {.discardable.}
 method paintXY*(this: CaptionIndexedAnimation, graphics: Graphics, x: int32, y: int32)
 method paintThreedXYZ*(this: CaptionIndexedAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
+
 import org/allbinary/animation/AnimationEventHandler as AnimationEventHandlerModule
 export AnimationEventHandlerModule
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule

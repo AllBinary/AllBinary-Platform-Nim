@@ -23,6 +23,9 @@ export SoundModule
 type
     SoundsFactoryInterface* = ref object of JObject
 
+proc newSoundsFactoryInterface*(): SoundsFactoryInterface = SoundsFactoryInterface()
+
+
 
 method init*(this: SoundsFactoryInterface) {.base.} =
         raise newJException("AbstractMethodError", "init")

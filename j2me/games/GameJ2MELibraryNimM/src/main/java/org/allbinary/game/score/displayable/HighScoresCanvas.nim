@@ -79,6 +79,15 @@ method setHighScoresArray*(this: HighScoresCanvas, highScoresArray: JArray[HighS
 method updateCommand*(this: HighScoresCanvas, command: Command) {.base.}
 method getGameInfo*(this: HighScoresCanvas): GameInfo {.base, discardable.}
 method setPaintable*(this: HighScoresCanvas, paintable: Paintable) {.base.}
+
+var HighScoresCanvas_NAMEValue: string
+var HighScoresCanvas_NAMESet = false
+proc NAME*(t: typedesc[HighScoresCanvas]): string =
+    if not HighScoresCanvas_NAMESet:
+        HighScoresCanvas_NAMESet = true
+        HighScoresCanvas_NAMEValue = "HighScoresCanvas"
+    HighScoresCanvas_NAMEValue
+
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
 export GameCommandsFactoryModule
 import org/allbinary/game/paint/ColorFillPaintableFactory as ColorFillPaintableFactoryModule
@@ -98,13 +107,6 @@ export SecondaryThreadPoolModule
 import org/allbinary/game/score/displayable/HighScoreRunnable as HighScoreRunnableModule
 export HighScoreRunnableModule
 
-var HighScoresCanvas_NAMEValue: string
-var HighScoresCanvas_NAMESet = false
-proc NAME*(t: typedesc[HighScoresCanvas]): string =
-    if not HighScoresCanvas_NAMESet:
-        HighScoresCanvas_NAMESet = true
-        HighScoresCanvas_NAMEValue = "HighScoresCanvas"
-    HighScoresCanvas_NAMEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsHighScoresCanvas(this: HighScoresCanvas) =
@@ -134,6 +136,7 @@ proc initHighScoresCanvas*(this: HighScoresCanvas, commandListener: CommandListe
         this.colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager.getBackgroundBasicColor(), false)
         if this.highScoresHelper.getHighScoresArray().length == NoHighScoresFactory.getInstance().NO_HIGH_SCORES.length:
             this.setPaintable(this.waitPaintable)
+            discard
         else:
             this.logUtil.putF("Show HighScores that are already loaded", this, this.commonStrings.CONSTRUCTOR)
             this.updateCommand(this.currentCommand)
@@ -179,6 +182,7 @@ method setHighScoresArray*(this: HighScoresCanvas, highScoresArray: JArray[HighS
         try:
             if (not jIsNil(highScoresArray)):
                 this.logUtil.putF(newStringMaker().append(this.commonStrings.START).appendint(highScoresArray.length).toString(), this, "setHighScoresArray")
+                discard
             else:
                 this.logUtil.putF(this.commonStrings.START, this, "setHighScoresArray")
             this.highScoresHelper.setHighScoresArray(highScoresArray)
@@ -199,6 +203,7 @@ method updateCommand*(this: HighScoresCanvas, command: Command) {.base.} =
                 nextIndex = 0
             if highScoresArray.length > 0:
                 this.getHighScoresPaintable().setHighScores(highScoresArray[index])
+                discard
             else:
                 this.getHighScoresPaintable().setHighScores(NullHighScoresSingletonFactory.getInstance())
             if index != nextIndex:

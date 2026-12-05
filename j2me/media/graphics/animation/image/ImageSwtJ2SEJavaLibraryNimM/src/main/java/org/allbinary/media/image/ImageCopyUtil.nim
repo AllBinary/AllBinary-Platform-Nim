@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
@@ -33,6 +33,8 @@ import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
+import org/eclipse/swt/graphics/Image as JQ_org_eclipse_swt_graphics_ImageModule
+export JQ_org_eclipse_swt_graphics_ImageModule
 
 type
     ImageCopyUtil* = ref object of JObject
@@ -51,11 +53,11 @@ type
 proc newImageCopyUtil*(): ImageCopyUtil
 proc initImageCopyUtil*(this: ImageCopyUtil)
 proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.}
-method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
-method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
-method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.}
-method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.}
-method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.}
+method createImageForRotation*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageWH*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage2*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageScale*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, canvasScale: float32, resize: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
@@ -115,24 +117,24 @@ proc newImageCopyUtil*(): ImageCopyUtil =
     result = ImageCopyUtil()
     initImageCopyUtil(result)
 
-method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+method createImageForRotation*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         if this.features.isFeature(this.openGLFeatureFactory.OPENGL):
-            var image: Image = originalImage
+            var image: JQ_javax_microedition_lcdui_ImageModule.Image = originalImage
             image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
             return image
         else:
             return this.createImage(originalImage)
 
-method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+method createImage*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        var originalImage2: Image = originalImage
+        var originalImage2: JQ_javax_microedition_lcdui_ImageModule.Image = originalImage
         if this.features.isFeature(this.openGLFeatureFactory.OPENGL):
             if originalImage.getType() >= OpenGLESImage.TYPE:
                 let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
                 originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
-        var image: Image = nil
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = nil
         if originalImage2.isMutable():
             let originalMutableImage: SwtMutableImage = SwtMutableImage(JObject(originalImage2))
             image = newSwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.image.getImageData()))
@@ -143,8 +145,8 @@ method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, di
         image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
 
-method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.} =
-        var originalImage2: Image = originalImage
+method createImageWH*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        var originalImage2: JQ_javax_microedition_lcdui_ImageModule.Image = originalImage
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
@@ -154,7 +156,7 @@ method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, h
             if originalImage.getType() >= OpenGLESImage.TYPE:
                 let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
                 originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
-        var image: Image = nil
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = nil
         if originalImage2.isMutable() and mutable:
             let originalMutableImage: SwtMutableImage = SwtMutableImage(JObject(originalImage2))
             if (not jIsNil(originalMutableImage.getImage())):
@@ -180,12 +182,12 @@ method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, h
         image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
 
-method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.} =
-        var originalImage2: Image = originalImage
+method createImage2*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        var originalImage2: JQ_javax_microedition_lcdui_ImageModule.Image = originalImage
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        var image: Image = nil
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = nil
         if this.features.isFeature(this.openGLFeatureFactory.OPENGL):
             let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
             if originalImage.getType() >= OpenGLESImage.TYPE:
@@ -200,8 +202,8 @@ method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, he
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75'f32
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75'f32
                 if originalImage.getHeight() mod 2 != 0:
-                    openGLESImageProperties.scaleX2 = openGLESImageProperties.scaleX2 + 1.0'f32 / float32(float32(openGLWidth))
-                    openGLESImageProperties.scaleY2 = openGLESImageProperties.scaleY2 + 1.0'f32 / float32(float32(openGLHeight))
+                    openGLESImageProperties.scaleX2 = openGLESImageProperties.scaleX2 + (1.0'f32 / float32(float32(openGLWidth)))
+                    openGLESImageProperties.scaleY2 = openGLESImageProperties.scaleY2 + (1.0'f32 / float32(float32(openGLHeight)))
                 image = SwtOpenGLESImageBridge.asImage(openGLESImage)
                 discard
             else:
@@ -255,7 +257,7 @@ method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, he
             image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
 
-method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.} =
+method createImageScale*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, canvasScale: float32, resize: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
@@ -266,9 +268,9 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
                 newWidth = newHeight
             if newHeight < newWidth:
                 newHeight = newWidth
-        let image: Image = this.createImageWH(originalImage, newWidth, newHeight, true)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.createImageWH(originalImage, newWidth, newHeight, true)
         if image.isMutable():
-            var originalImageData: ImageData = (Image(JObject(originalImage.getImage()))).getImageData()
+            var originalImageData: ImageData = (JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(originalImage.getImage()))).getImageData()
             let mutableImage2: SwtMutableImage = SwtMutableImage(JObject(image))
             let halfWidthDelta: int32 = (newWidth -% originalImage.getWidth()) div 2
             let halfHeightDelta: int32 = (newHeight -% originalImage.getHeight()) div 2
@@ -290,11 +292,11 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
                         while index2 < height:
                             defer: index2 = index2 +% 1
                             newPixelArray[index +% (index2 *% width)] = originalPixelArray[(index -% halfWidthDelta) +% ((index2 -% halfHeightDelta) *% width)]
-            (Image(JObject(mutableImage2.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
+            (JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(mutableImage2.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
             return image
         else:
             let originalImmutableImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
-            var originalImageData: ImageData = (Image(JObject(originalImage.getImage()))).getImageData()
+            var originalImageData: ImageData = (JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(originalImage.getImage()))).getImageData()
             let halfWidthDelta: int32 = (newWidth -% originalImage.getWidth()) div 2
             let halfHeightDelta: int32 = (newHeight -% originalImage.getHeight()) div 2
             let originalPixelArray: JArray[int32] = newJArray[int32](originalImage.getWidth() *% originalImage.getHeight(), default(int32))
@@ -315,6 +317,12 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
                         while index2 < height:
                             defer: index2 = index2 +% 1
                             newPixelArray[index +% (index2 *% width)] = originalPixelArray[(index -% halfWidthDelta) +% ((index2 -% halfHeightDelta) *% width)]
-            (Image(JObject(originalImmutableImage.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
+            (JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(originalImmutableImage.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
             return image
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageCopyUtil() {.used.} =
+        discard ImageCopyUtil.getInstance()
+        discard ImageCopyUtil.instance
+
 

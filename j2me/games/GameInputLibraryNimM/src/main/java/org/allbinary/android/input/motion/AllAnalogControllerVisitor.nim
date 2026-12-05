@@ -29,6 +29,7 @@ type
 
 proc newAllAnalogControllerVisitor*(): AllAnalogControllerVisitor
 method process*(this: AllAnalogControllerVisitor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInputProcessor: AnalogLocationInputProcessor)
+
 import org/allbinary/game/input/analog/AnalogLocationInput as AnalogLocationInputModule
 export AnalogLocationInputModule
 import org/allbinary/game/input/analog/AnalogLocationInputFactory as AnalogLocationInputFactoryModule

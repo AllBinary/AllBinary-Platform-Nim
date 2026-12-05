@@ -1,43 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.bodies
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BodyData* = ref object of JObject
+        NAME*: string
+        VIEWNAMEKEY*: string
+        MIN*: int32
+
+proc newBodyData*(): BodyData
+proc initBodyData*(this: BodyData)
+proc getInstance*(t: typedesc[BodyData]): BodyData {.discardable.}
 
 
-class BodyData:
-    instance: BodyData = None
+var BodyData_instanceValue: BodyData
+var BodyData_instanceSet = false
+proc instance*(t: typedesc[BodyData]): BodyData =
+    if not BodyData_instanceSet:
+        BodyData_instanceSet = true
+        BodyData_instanceValue = newBodyData()
+    BodyData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "BODY_NAME"
-        self.VIEWNAMEKEY: str = "Body"
-        self.MIN: int = 0
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsBodyData(this: BodyData) =
+    this.NAME = "BODY_NAME"
+    this.VIEWNAMEKEY = "Body"
+    this.MIN = 0
+    discard
 
-    @staticmethod
-    def getInstance() -> BodyData:
+proc initBodyData*(this: BodyData) =
+        this.initFieldsBodyData()
+        discard
+
+proc newBodyData*(): BodyData =
+    result = BodyData()
+    initBodyData(result)
+
+proc getInstance*(t: typedesc[BodyData]): BodyData {.discardable.} =
         return BodyData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckBodyData() {.used.} =
+        discard BodyData.getInstance()
+        discard BodyData.instance
 
-def _BodyData_instance() -> object:
-    return BodyData()
-
-lazy_static(BodyData, "instance", _BodyData_instance)
 

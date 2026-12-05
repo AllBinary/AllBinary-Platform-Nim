@@ -10,6 +10,7 @@ type
 proc newTextFieldItemHelper*(): TextFieldItemHelper
 
 
+
 proc initTextFieldItemHelper*(this: TextFieldItemHelper) =
     discard
 

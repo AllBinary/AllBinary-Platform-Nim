@@ -23,6 +23,9 @@ export ViewPositionBaseModule
 type
     ViewPositionFactoryInterface* = ref object of JObject
 
+proc newViewPositionFactoryInterface*(): ViewPositionFactoryInterface = ViewPositionFactoryInterface()
+
+
 
 method getInstance*(this: ViewPositionFactoryInterface): ViewPositionBase {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

@@ -1,648 +1,690 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Double as DoubleModule
+export DoubleModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/game/input/GameInputStrings as GameInputStringsModule
+export GameInputStringsModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaJTreeJPanel as WorkAreaJTreeJPanelModule
+export WorkAreaJTreeJPanelModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemInterface as GraphicItemInterfaceModule
+export GraphicItemInterfaceModule
+import org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEvent as MyGraphicItemEventModule
+export MyGraphicItemEventModule
+import org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEventListener as MyGraphicItemEventListenerModule
+export MyGraphicItemEventListenerModule
+import org/allbinary/logic/communication/log/GuiLog as GuiLogModule
+export GuiLogModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import java/awt/event/KeyListener as KeyListenerModule
+export KeyListenerModule
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import java/awt/event/MouseListener as MouseListenerModule
+export MouseListenerModule
+import java/awt/event/MouseMotionListener as MouseMotionListenerModule
+export MouseMotionListenerModule
+import org/allbinary/graphics/j2me/workarea/canvas/IntegerDimension as IntegerDimensionModule
+export IntegerDimensionModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasTreeLabel as CanvasTreeLabelModule
+export CanvasTreeLabelModule
+import org/allbinary/graphics/j2me/workarea/canvas/Color as ColorModule
+export ColorModule
+import org/allbinary/graphics/j2me/workarea/canvas/Grid as GridModule
+export GridModule
+import org/allbinary/graphics/j2me/workarea/canvas/Dimension as DimensionModule
+export DimensionModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasDom as CanvasDomModule
+export CanvasDomModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventListener import MyGraphicItemEventListener
-from org.allbinary.graphics.j2me.workarea.canvas.JPanel import JPanel
-from org.allbinary.graphics.j2me.workarea.canvas.MouseListener import MouseListener
-from org.allbinary.graphics.j2me.workarea.canvas.MouseMotionListener import MouseMotionListener
-from org.allbinary.graphics.j2me.workarea.canvas.KeyListener import KeyListener
+type
+    CanvasJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        guiLog*: GuiLog
+        gameInputStrings*: GameInputStrings
+        selectedTool*: GraphicItemInterface
+        graphicItemHashMap*: HashMap
+        canvasDimension*: IntegerDimension
+        angle*: float64
+        canvasTreeNode*: DefaultMutableTreeNode
+        frameLabel*: CanvasTreeLabel
+        workAreaJTreeJPanel*: WorkAreaJTreeJPanel
+        grid*: Grid
+
+converter jAsMouseListener*(value: CanvasJPanel): MouseListener = cast[MouseListener](value)
+converter jAsMouseMotionListener*(value: CanvasJPanel): MouseMotionListener = cast[MouseMotionListener](value)
+converter jAsKeyListener*(value: CanvasJPanel): KeyListener = cast[KeyListener](value)
+converter jAsMyGraphicItemEventListener*(value: CanvasJPanel): MyGraphicItemEventListener = cast[MyGraphicItemEventListener](value)
+proc newCanvasJPanel*(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: int32, y: int32): CanvasJPanel
+proc newCanvasJPanel*(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): CanvasJPanel
+proc initCanvasJPanel*(this: CanvasJPanel, workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: int32, y: int32)
+proc initCanvasJPanel*(this: CanvasJPanel, workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom)
+method initMyComponents*(this: CanvasJPanel)
+method getTreeNode*(this: CanvasJPanel): MutableTreeNode {.discardable.}
+method initComponents*(this: CanvasJPanel)
+method setCanvasSize*(this: CanvasJPanel, x: int32, y: int32)
+method setGrid*(this: CanvasJPanel, point: GPoint)
+method setGrid*(this: CanvasJPanel, xSize: int32, ySize: int32)
+method setDefaultGrid*(this: CanvasJPanel)
+method getAngle*(this: CanvasJPanel): float64 {.discardable.}
+method setAngle*(this: CanvasJPanel, angle: float64)
+method addAngle*(this: CanvasJPanel, angle: float64)
+method explodeAll*(this: CanvasJPanel)
+method explode*(this: CanvasJPanel, howMuch: int32, explosionType: int32)
+method mirror*(this: CanvasJPanel)
+method center*(this: CanvasJPanel)
+method setNewTool*(this: CanvasJPanel)
+method duplicateGraphicItem*(this: CanvasJPanel, graphicItem: GraphicItemInterface)
+method duplicateGraphicItemHashMap*(this: CanvasJPanel, hashMap: HashMap)
+method getGraphicItemHashMap*(this: CanvasJPanel): HashMap {.discardable.}
+method getXPixelsPerWorkAreaPixel*(this: CanvasJPanel): int32 {.discardable.}
+method getYPixelsPerWorkAreaPixel*(this: CanvasJPanel): int32 {.discardable.}
+method getSelectedTool*(this: CanvasJPanel): GraphicItemInterface {.discardable.}
+method drawItems*(this: CanvasJPanel, graphics: Graphics)
+method drawGrid*(this: CanvasJPanel, graphics: Graphics)
+method paint*(this: CanvasJPanel, graphics: Graphics)
+method repaint*(this: CanvasJPanel)
+method toDom*(this: CanvasJPanel): Node {.discardable.}
+method changed*(this: CanvasJPanel)
+method mouseClicked*(this: CanvasJPanel, mouseEvent: MouseEvent)
+method mouseEntered*(this: CanvasJPanel, mouseEvent: MouseEvent)
+method mouseExited*(this: CanvasJPanel, mouseEvent: MouseEvent)
+method mousePressed*(this: CanvasJPanel, mouseEvent: MouseEvent)
+method mouseReleased*(this: CanvasJPanel, mouseEvent: MouseEvent)
+method mouseDragged*(this: CanvasJPanel, mouseEvent: MouseEvent)
+method mouseMoved*(this: CanvasJPanel, mouseEvent: MouseEvent)
+method logMouseEvent*(this: CanvasJPanel, mouseEvent: MouseEvent): string {.discardable.}
+method keyPressed*(this: CanvasJPanel, keyEvent: KeyEvent)
+method keyReleased*(this: CanvasJPanel, keyEvent: KeyEvent)
+method keyTyped*(this: CanvasJPanel, keyEvent: KeyEvent)
+method delete*(this: CanvasJPanel, evt: MyGraphicItemEvent)
+method deselect*(this: CanvasJPanel, evt: MyGraphicItemEvent)
+method highlight*(this: CanvasJPanel, evt: MyGraphicItemEvent)
+method duplicate*(this: CanvasJPanel): CanvasJPanel {.discardable.}
+method duplicate*(this: CanvasJPanel, event: MyGraphicItemEvent)
+method rotate*(this: CanvasJPanel, event: MyGraphicItemEvent)
+method getCanvasDimension*(this: CanvasJPanel): IntegerDimension {.discardable.}
+method setCanvasDimension*(this: CanvasJPanel, canvasDimension: IntegerDimension)
+method getGrid*(this: CanvasJPanel): Grid {.discardable.}
+
+var CanvasJPanel_frameValue: int32
+var CanvasJPanel_frameSet = false
+proc frame*(t: typedesc[CanvasJPanel]): int32 =
+    if not CanvasJPanel_frameSet:
+        CanvasJPanel_frameSet = true
+        CanvasJPanel_frameValue = 0
+    CanvasJPanel_frameValue
+proc `frame=`*(t: typedesc[CanvasJPanel], value: int32) =
+    CanvasJPanel_frameSet = true
+    CanvasJPanel_frameValue = value
+
+import org/allbinary/animation/VectorExplosionGenerator as VectorExplosionGeneratorModule
+export VectorExplosionGeneratorModule
+import org/allbinary/animation/VectorMirrorGenerator as VectorMirrorGeneratorModule
+export VectorMirrorGeneratorModule
+import org/allbinary/animation/vector/VectorCenterGenerator as VectorCenterGeneratorModule
+export VectorCenterGeneratorModule
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/graphics/j2me/GraphicsException as GraphicsExceptionModule
+export GraphicsExceptionModule
+import org/allbinary/graphics/j2me/StatusFactory as StatusFactoryModule
+export StatusFactoryModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemFactory as GraphicItemFactoryModule
+export GraphicItemFactoryModule
+import org/allbinary/graphics/j2me/workarea/tools/LinesGraphicItem as LinesGraphicItemModule
+export LinesGraphicItemModule
+import org/allbinary/graphics/j2me/workarea/tools/MouseStrings as MouseStringsModule
+export MouseStringsModule
+import org/allbinary/graphics/j2me/workarea/tools/Points as PointsModule
+export PointsModule
+import org/allbinary/graphics/j2me/workarea/tools/ToolFactory as ToolFactoryModule
+export ToolFactoryModule
+import org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEventService as MyGraphicItemEventServiceModule
+export MyGraphicItemEventServiceModule
+import org/allbinary/graphics/pipeline/RandomRotationFactory as RandomRotationFactoryModule
+export RandomRotationFactoryModule
+import org/allbinary/log/LOGGING as LOGGINGModule
+export LOGGINGModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/math/PositionStrings as PositionStringsModule
+export PositionStringsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var CanvasJPanel_gridColorValue: Color
+var CanvasJPanel_gridColorSet = false
+proc gridColor*(t: typedesc[CanvasJPanel]): Color =
+    if not CanvasJPanel_gridColorSet:
+        CanvasJPanel_gridColorSet = true
+        CanvasJPanel_gridColorValue = newColor(BasicColorFactory.getInstance().WHITE.intValue())
+    CanvasJPanel_gridColorValue
+
+var CanvasJPanel_backgroundColorValue: Color
+var CanvasJPanel_backgroundColorSet = false
+proc backgroundColor*(t: typedesc[CanvasJPanel]): Color =
+    if not CanvasJPanel_backgroundColorSet:
+        CanvasJPanel_backgroundColorSet = true
+        CanvasJPanel_backgroundColorValue = newColor(BasicColorFactory.getInstance().CLEAR_COLOR.intValue())
+    CanvasJPanel_backgroundColorValue
 
 
-class CanvasJPanel(JPanel, MouseListener, MouseMotionListener, KeyListener, MyGraphicItemEventListener):
-    frame: int = 0
-    gridColor: Color = None
-    backgroundColor: Color = None
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.game.input.GameInputStrings import GameInputStrings
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.logic.communication.log.GuiLog import GuiLog
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.guiLog: GuiLog = GuiLog.getInstance()
-        self.gameInputStrings: GameInputStrings = GameInputStrings.getInstance()
-        self.selectedTool: GraphicItemInterface = None
-        self.graphicItemHashMap: HashMap = None
-        self.canvasDimension: IntegerDimension = None
-        self.angle: float = 0.0
-        self.canvasTreeNode: DefaultMutableTreeNode = None
-        self.frameLabel: CanvasTreeLabel = None
-        self.workAreaJTreeJPanel: WorkAreaJTreeJPanel = None
-        self.grid: Grid = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 4:
-            self._constructor4(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCanvasJPanel(this: CanvasJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.guiLog = GuiLog.getInstance()
+    this.gameInputStrings = GameInputStrings.getInstance()
+    this.selectedTool = nil
     
+    
+    this.angle = 0.0
+    
+    
+    
+    
+    discard
 
-    def _constructor4(self, workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
-        from org.allbinary.log.LOGGING import LOGGING
-        super().__init__()
-        self._init_fields()
-        self.grid = Grid()
+proc initCanvasJPanel*(this: CanvasJPanel, workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: int32, y: int32) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsCanvasJPanel()
+        this.grid = newGrid()
         try:
-            self.workAreaJTreeJPanel = workAreaJTreeJPanel
-            self.initComponents()
-            self.initMyComponents()
-            self.setSize(dimension)
-            self.setCanvasSize(x, y)
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.GRAPHICSCREATION):
-                self.guiLog.put("Constructor Error", self, "contructor", e)
-    
+            this.workAreaJTreeJPanel = workAreaJTreeJPanel
+            this.initComponents()
+            this.initMyComponents()
+            this.setSize(dimension)
+            this.setCanvasSize(x, y)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.GRAPHICSCREATION):
+                this.guiLog.put("Constructor Error", this, "contructor", e)
 
-    def _constructor3(self, workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.Grid import Grid
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
-        from org.allbinary.log.LOGGING import LOGGING
-        super().__init__()
-        self._init_fields()
-        self.grid = Grid(canvasDom.getGrid())
+proc newCanvasJPanel*(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: int32, y: int32): CanvasJPanel =
+    result = CanvasJPanel()
+    initCanvasJPanel(result, workAreaJTreeJPanel, dimension, x, y)
+
+proc initCanvasJPanel*(this: CanvasJPanel, workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsCanvasJPanel()
+        this.grid = newGrid(canvasDom.getGrid())
         try:
-            self.workAreaJTreeJPanel = workAreaJTreeJPanel
-            self.initComponents()
-            self.initMyComponents()
-            self.setSize(dimension)
-            self.setCanvasSize(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight())
-            self.graphicItemHashMap = canvasDom.getGraphicItemHashMap()
-            graphicItemArray: list[object] = self.graphicItemHashMap.keySet().toArray()
-            size: int = len(graphicItemArray)
-            for index in range(0, size):
-                graphicItemTreeNode: MutableTreeNode = graphicItemArray[index]
-                self.canvasTreeNode.add(graphicItemTreeNode)
-            self.repaint()
-            self.setAngle(canvasDom.getAngle())
-            self.workAreaJTreeJPanel.updateTree()
-            self.workAreaJTreeJPanel.expand()
-            self.workAreaJTreeJPanel.repaint()
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.GRAPHICSCREATION):
-                self.guiLog.put("Constructor Error", self, "contructor", e)
-    
+            this.workAreaJTreeJPanel = workAreaJTreeJPanel
+            this.initComponents()
+            this.initMyComponents()
+            this.setSize(dimension)
+            this.setCanvasSize(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight())
+            this.graphicItemHashMap = canvasDom.getGraphicItemHashMap()
+            let graphicItemArray: JArray[JObject] = this.graphicItemHashMap.keySet().toArray()
+            let size: int32 = graphicItemArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var graphicItemTreeNode: MutableTreeNode = MutableTreeNode(JObject(graphicItemArray[index]))
+                    this.canvasTreeNode.add(graphicItemTreeNode)
+            this.repaint()
+            this.setAngle(canvasDom.getAngle())
+            this.workAreaJTreeJPanel.updateTree()
+            this.workAreaJTreeJPanel.expand()
+            this.workAreaJTreeJPanel.repaint()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.GRAPHICSCREATION):
+                this.guiLog.put("Constructor Error", this, "contructor", e)
 
-    # throws Exception
-    def initMyComponents(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel import CanvasTreeLabel
-        from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
-        from org.allbinary.logic.StdUtil import StdUtil
-        self.frameLabel = CanvasTreeLabel("FrameLabel" + str(int(CanvasJPanel.frame)))
-        self.canvasTreeNode = DefaultMutableTreeNode(self.frameLabel)
-        CanvasJPanel.frame += 1
-        self.workAreaJTreeJPanel.add(self.getTreeNode())
-        self.graphicItemHashMap = StdUtil.getInstance().createHashMap()
-        self.grid.grid = PointFactory.getInstance().createXY(0, 0)
-        self.setCanvasDimension(IntegerDimension(0, 0))
-        self.selectedTool = None
-        self.addKeyListener(self)
-        self.addMouseListener(self)
-        self.addMouseMotionListener(self)
-        MyGraphicItemEventService.addListener(self)
-    
+proc newCanvasJPanel*(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): CanvasJPanel =
+    result = CanvasJPanel()
+    initCanvasJPanel(result, workAreaJTreeJPanel, dimension, canvasDom)
 
-    def getTreeNode(self) -> MutableTreeNode:
-        return self.canvasTreeNode
-    
+method initMyComponents*(this: CanvasJPanel) =
+        this.frameLabel = newCanvasTreeLabel(jstr("FrameLabel") & jstr(CanvasJPanel.frame.toString()))
+        this.canvasTreeNode = newDefaultMutableTreeNode(this.frameLabel)
+        CanvasJPanel.frame = CanvasJPanel.frame +% 1
+        this.workAreaJTreeJPanel.add(this.getTreeNode())
+        this.graphicItemHashMap = StdUtil.getInstance().createHashMap()
+        this.grid.grid = PointFactory.getInstance().createXY(0, 0)
+        this.setCanvasDimension(newIntegerDimension(0, 0))
+        this.selectedTool = nil
+        this.addKeyListener(this)
+        this.addMouseListener(this)
+        this.addMouseMotionListener(this)
+        MyGraphicItemEventService.addListener(this)
 
-    def initComponents(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.GridLayout import GridLayout
-        self.setLayout(GridLayout(1, 1))
-    
+method getTreeNode*(this: CanvasJPanel): MutableTreeNode {.discardable.} =
+        return this.canvasTreeNode
 
-    # throws Exception
-    def setCanvasSize(self, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-        from org.allbinary.graphics.j2me.GraphicsException import GraphicsException
-        self.grid.isGridPossible = True
+method initComponents*(this: CanvasJPanel) =
+        this.setLayout(newGridLayout(1, 1))
+
+method setCanvasSize*(this: CanvasJPanel, x: int32, y: int32) =
+        this.grid.isGridPossible = true
         if x <= 0:
-            self.grid.isGridPossible = False
-            raise GraphicsException("X Size Error: " + str(x), self, "setWorkAreaSize")
+            this.grid.isGridPossible = false
+            raise newGraphicsException(jstr("X Size Error: ") & jstr(x), this, "setWorkAreaSize")
         if y <= 0:
-            self.grid.isGridPossible = False
-            raise GraphicsException("Y Size Error: " + str(y), self, "setWorkAreaSize")
-        if x > self.getWidth():
-            self.grid.isGridPossible = False
-        if y > self.getHeight():
-            self.grid.isGridPossible = False
-        self.setCanvasDimension(IntegerDimension(x, y))
-        self.grid.isChanged = True
-    
+            this.grid.isGridPossible = false
+            raise newGraphicsException(jstr("Y Size Error: ") & jstr(y), this, "setWorkAreaSize")
+        if x > this.getWidth():
+            this.grid.isGridPossible = false
+        if y > this.getHeight():
+            this.grid.isGridPossible = false
+        this.setCanvasDimension(newIntegerDimension(x, y))
+        this.grid.isChanged = true
 
-    def setGrid(self, point: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        self.setGrid(point.getX(), point.getY())
-    
+method setGrid*(this: CanvasJPanel, point: GPoint) =
+        this.setGrid(point.getX(), point.getY())
 
-    # Java overloaded method: Python keeps the last definition
-    def setGrid(self, xSize: int, ySize: int) -> None:
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.j2me.GraphicsException import GraphicsException
+method setGrid*(this: CanvasJPanel, xSize: int32, ySize: int32) =
         try:
-            if xSize >= self.getCanvasDimension().getWidth() / 2 or xSize < 1:
-                raise GraphicsException("X Size Error: " + str(xSize) + " WorkArea X: " + str(self.getCanvasDimension().getWidth()), self, "setGrid")
-            if ySize >= self.getCanvasDimension().getHeight() / 2 or ySize < 1:
-                raise GraphicsException("Y Size Error" + str(ySize) + " WorkArea Y: " + str(self.getCanvasDimension().getHeight()), self, "setGrid")
-            self.grid.grid = PointFactory.getInstance().createXY(xSize, ySize)
-            self.grid.isChanged = True
-        except Exception as e:
-            pass
-    
+            if xSize >= this.getCanvasDimension().getWidth() div 2 or xSize < 1:
+                raise newGraphicsException(jstr(jstr(jstr("X Size Error: ") & jstr(xSize)) & jstr(" WorkArea X: ")) & jstr(this.getCanvasDimension().getWidth()), this, "setGrid")
+            if ySize >= this.getCanvasDimension().getHeight() div 2 or ySize < 1:
+                raise newGraphicsException(jstr(jstr(jstr("Y Size Error") & jstr(ySize)) & jstr(" WorkArea Y: ")) & jstr(this.getCanvasDimension().getHeight()), this, "setGrid")
+            this.grid.grid = PointFactory.getInstance().createXY(xSize, ySize)
+            this.grid.isChanged = true
+        except CatchableError as jcaught:
+            discard
 
-    # throws Exception
-    def setDefaultGrid(self) -> None:
-        xPixelsPerWorkAreaPixel: int = self.getWidth() / self.getCanvasDimension().getWidth()
-        yPixelsPerWorkAreaPixel: int = self.getHeight() / self.getCanvasDimension().getHeight()
-        self.setGrid(1, 1)
-        self.grid.isChanged = True
-    
+method setDefaultGrid*(this: CanvasJPanel) =
+        var xPixelsPerWorkAreaPixel: int32 = this.getWidth() div this.getCanvasDimension().getWidth()
+        var yPixelsPerWorkAreaPixel: int32 = this.getHeight() div this.getCanvasDimension().getHeight()
+        this.setGrid(1, 1)
+        this.grid.isChanged = true
 
-    def getAngle(self) -> float:
-        return self.angle
-    
+method getAngle*(this: CanvasJPanel): float64 {.discardable.} =
+        return this.angle
 
-    def setAngle(self, angle: float) -> None:
-        self.angle = angle
-    
+method setAngle*(this: CanvasJPanel, angle: float64) =
+        this.angle = angle
 
-    def addAngle(self, angle: float) -> None:
-        self.setAngle(self.angle + angle)
-    
+method addAngle*(this: CanvasJPanel, angle: float64) =
+        this.setAngle(this.angle + angle)
 
-    def explodeAll(self) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory import GraphicItemFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        newPoints: BasicArrayList = BasicArrayListD()
-        graphicItemArray: list[object] = self.getGraphicItemHashMap().keySet().toArray()
-        size: int = len(graphicItemArray)
-        for index in range(0, size):
-            graphicItemNode: MutableTreeNode = graphicItemArray[index]
-            graphicItem: GraphicItemInterface = self.getGraphicItemHashMap().get(graphicItemNode)
-            if graphicItem.getName() == LinesGraphicItem.getStaticName():
-                while graphicItem.getPointsInterface().getSize() > 2:
-                    newGraphicItem: GraphicItemInterface = GraphicItemFactory.getInstance().getInstance(graphicItem.getName()).getInstance(self)
-                    pointOne: GPoint = GPoint.getInstance(graphicItem.removePoint())
-                    pointTwo: GPoint = GPoint.getInstance(graphicItem.removePoint())
-                    if pointOne is not None and pointTwo is not None:
-                        newGraphicItem.addPoint(pointOne)
-                        newGraphicItem.addPoint(pointTwo)
-                    newPoints.add(newGraphicItem)
-        size2: int = newPoints.size()
-        for index in range(0, size2):
-            newGraphicItem: GraphicItemInterface = newPoints.get(index)
-            self.canvasTreeNode.add(newGraphicItem.getTreeNode())
-            self.getGraphicItemHashMap().put(newGraphicItem.getTreeNode(), newGraphicItem)
-        self.workAreaJTreeJPanel.updateTree()
-        self.workAreaJTreeJPanel.expand()
-        self.workAreaJTreeJPanel.repaint()
-    
+method explodeAll*(this: CanvasJPanel) =
+        var newPoints: BasicArrayList = newBasicArrayListD()
+        let graphicItemArray: JArray[JObject] = this.getGraphicItemHashMap().keySet().toArray()
+        let size: int32 = graphicItemArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var graphicItemNode: MutableTreeNode = MutableTreeNode(JObject(graphicItemArray[index]))
+                var graphicItem: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(graphicItemNode)))
+                if graphicItem.getName() == LinesGraphicItem.getStaticName():
+                    while graphicItem.getPointsInterface().getSize() > 2:
+                        var newGraphicItem: GraphicItemInterface = GraphicItemFactory.getInstance().getInstance(graphicItem.getName()).getInstance(this)
+                        var pointOne: GPoint = GPoint.getInstance(graphicItem.removePoint())
+                        var pointTwo: GPoint = GPoint.getInstance(graphicItem.removePoint())
+                        if (not jIsNil(pointOne)) and (not jIsNil(pointTwo)):
+                            newGraphicItem.addPoint(pointOne)
+                            newGraphicItem.addPoint(pointTwo)
+                        newPoints.add(newGraphicItem)
+        let size2: int32 = newPoints.size()
+        block:
+            var index: int32 = 0
+            while index < size2:
+                defer: index = index +% 1
+                var newGraphicItem: GraphicItemInterface = GraphicItemInterface(JObject(newPoints.get(index)))
+                this.canvasTreeNode.add(newGraphicItem.getTreeNode())
+                this.getGraphicItemHashMap().put(newGraphicItem.getTreeNode(), newGraphicItem)
+        this.workAreaJTreeJPanel.updateTree()
+        this.workAreaJTreeJPanel.expand()
+        this.workAreaJTreeJPanel.repaint()
 
-    # throws Exception
-    def explode(self, howMuch: int, explosionType: int) -> None:
-        from org.allbinary.animation.VectorExplosionGenerator import VectorExplosionGenerator
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.Points import Points
-        from org.allbinary.graphics.pipeline.RandomRotationFactory import RandomRotationFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        graphicItemArray: list[object] = self.getGraphicItemHashMap().keySet().toArray()
-        size: int = len(graphicItemArray)
-        for index in range(0, size):
-            item: GraphicItemInterface = self.getGraphicItemHashMap().get(graphicItemArray[index])
-            basicArrayList: BasicArrayList = VectorExplosionGenerator.getInstance().createList(item.getPointsInterface().getPoints(), howMuch, VectorExplosionGenerator.getInstance().RANDOM)
-            newPoints: Points = Points()
-            newPoints.addPoints(basicArrayList)
-            item.setPointsInterface(newPoints)
-            angleDelta: int = RandomRotationFactory.getInstance().getNextRandomAngle(howMuch)
-            item.setAngle(angleDelta)
-        self.repaint()
-    
+method explode*(this: CanvasJPanel, howMuch: int32, explosionType: int32) =
+        let graphicItemArray: JArray[JObject] = this.getGraphicItemHashMap().keySet().toArray()
+        let size: int32 = graphicItemArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var item: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(graphicItemArray[index])))
+                var basicArrayList: BasicArrayList = VectorExplosionGenerator.getInstance().createList(item.getPointsInterface().getPoints(), howMuch, VectorExplosionGenerator.getInstance().RANDOM)
+                var newPoints: Points = newPoints()
+                newPoints.addPoints(basicArrayList)
+                item.setPointsInterface(newPoints)
+                var angleDelta: int32 = RandomRotationFactory.getInstance().getNextRandomAngle(howMuch)
+                item.setAngle(float64(angleDelta))
+        this.repaint()
 
-    # throws Exception
-    def mirror(self) -> None:
-        from org.allbinary.animation.VectorMirrorGenerator import VectorMirrorGenerator
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.Points import Points
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        width: int = self.getCanvasDimension().getWidth()
-        graphicItemArray: list[object] = self.getGraphicItemHashMap().keySet().toArray()
-        size: int = len(graphicItemArray)
-        for index in range(0, size):
-            item: GraphicItemInterface = self.getGraphicItemHashMap().get(graphicItemArray[index])
-            basicArrayList: BasicArrayList = VectorMirrorGenerator.getInstance().getInstance(item.getPointsInterface().getPoints(), width)
-            newPoints: Points = Points()
-            newPoints.addPoints(basicArrayList)
-            item.setPointsInterface(newPoints)
-        self.repaint()
-    
+method mirror*(this: CanvasJPanel) =
+        var width: int32 = this.getCanvasDimension().getWidth()
+        let graphicItemArray: JArray[JObject] = this.getGraphicItemHashMap().keySet().toArray()
+        let size: int32 = graphicItemArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var item: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(graphicItemArray[index])))
+                var basicArrayList: BasicArrayList = VectorMirrorGenerator.getInstance().getInstance(item.getPointsInterface().getPoints(), width)
+                var newPoints: Points = newPoints()
+                newPoints.addPoints(basicArrayList)
+                item.setPointsInterface(newPoints)
+        this.repaint()
 
-    # throws Exception
-    def center(self) -> None:
-        from org.allbinary.animation.vector.VectorCenterGenerator import VectorCenterGenerator
-        VectorCenterGenerator().transform(self.getGraphicItemHashMap())
-        self.repaint()
-    
+method center*(this: CanvasJPanel) =
+        newVectorCenterGenerator().transform(this.getGraphicItemHashMap())
+        this.repaint()
 
-    def setNewTool(self) -> None:
-        from org.allbinary.graphics.j2me.GraphicsException import GraphicsException
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
+method setNewTool*(this: CanvasJPanel) =
         try:
             StatusFactory.getInstance().setStatus("Tool Selected")
-            self.selectedTool = ToolFactory.getInstance().getSelectedToolFactory().getInstance(self)
-            newNode: MutableTreeNode = self.selectedTool.getTreeNode()
-            self.getGraphicItemHashMap().put(newNode, self.selectedTool)
-            self.canvasTreeNode.add(newNode)
-            if self.getSelectedTool() is None:
-                raise GraphicsException("No Tool Selected", self, "setSelectedTool")
-        except Exception as e:
-            pass
-    
+            this.selectedTool = ToolFactory.getInstance().getSelectedToolFactory().getInstance(this)
+            var newNode: MutableTreeNode = this.selectedTool.getTreeNode()
+            this.getGraphicItemHashMap().put(newNode, this.selectedTool)
+            this.canvasTreeNode.add(newNode)
+            if (jIsNil(this.getSelectedTool())):
+                raise newGraphicsException("No Tool Selected", this, "setSelectedTool")
+        except CatchableError as jcaught:
+            discard
 
-    # throws Exception
-    def duplicateGraphicItem(self, graphicItem: GraphicItemInterface) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        graphicItemClone: GraphicItemInterface = graphicItem.duplicate()
-        self.getGraphicItemHashMap().put(graphicItemClone.getTreeNode(), graphicItemClone)
-        self.canvasTreeNode.add(graphicItemClone.getTreeNode())
-    
+method duplicateGraphicItem*(this: CanvasJPanel, graphicItem: GraphicItemInterface) =
+        var graphicItemClone: GraphicItemInterface = graphicItem.duplicate()
+        this.getGraphicItemHashMap().put(graphicItemClone.getTreeNode(), graphicItemClone)
+        this.canvasTreeNode.add(graphicItemClone.getTreeNode())
 
-    # throws Exception
-    def duplicateGraphicItemHashMap(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        mutableTreeNodeArray: list[object] = hashMap.keySet().toArray()
-        size: int = len(mutableTreeNodeArray)
-        for index in range(0, size):
-            treeNode: MutableTreeNode = mutableTreeNodeArray[index]
-            graphicItem: GraphicItemInterface = hashMap.get(treeNode)
-            self.duplicateGraphicItem(graphicItem)
-    
+method duplicateGraphicItemHashMap*(this: CanvasJPanel, hashMap: HashMap) =
+        let mutableTreeNodeArray: JArray[JObject] = hashMap.keySet().toArray()
+        let size: int32 = mutableTreeNodeArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var treeNode: MutableTreeNode = MutableTreeNode(JObject(mutableTreeNodeArray[index]))
+                var graphicItem: GraphicItemInterface = GraphicItemInterface(JObject(hashMap.get(treeNode)))
+                this.duplicateGraphicItem(graphicItem)
 
-    def getGraphicItemHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.graphicItemHashMap
-    
+method getGraphicItemHashMap*(this: CanvasJPanel): HashMap {.discardable.} =
+        return this.graphicItemHashMap
 
-    def getXPixelsPerWorkAreaPixel(self) -> int:
-        x: int = self.getGrid().grid.getX() * (self.getWidth() - 10) / self.getCanvasDimension().getWidth()
-        if self.getGrid().getZoom() == 1:
+method getXPixelsPerWorkAreaPixel*(this: CanvasJPanel): int32 {.discardable.} =
+        var x: int32 = this.getGrid().grid.getX() *% (this.getWidth() -% 10) div this.getCanvasDimension().getWidth()
+        if this.getGrid().getZoom() == 1:
             return 1
         else:
             return x
-    
 
-    def getYPixelsPerWorkAreaPixel(self) -> int:
-        y: int = self.getGrid().grid.getY() * (self.getHeight() - 10) / self.getCanvasDimension().getHeight()
-        if self.getGrid().getZoom() == 1:
+method getYPixelsPerWorkAreaPixel*(this: CanvasJPanel): int32 {.discardable.} =
+        var y: int32 = this.getGrid().grid.getY() *% (this.getHeight() -% 10) div this.getCanvasDimension().getHeight()
+        if this.getGrid().getZoom() == 1:
             return 1
         else:
             return y
-    
 
-    def getSelectedTool(self) -> GraphicItemInterface:
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        return self.selectedTool
-    
+method getSelectedTool*(this: CanvasJPanel): GraphicItemInterface {.discardable.} =
+        return this.selectedTool
 
-    def drawItems(self, graphics: Graphics) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        angleDouble: float = float(self.angle)
-        graphicItemArray: list[object] = self.getGraphicItemHashMap().keySet().toArray()
-        size: int = len(graphicItemArray)
-        for index in range(0, size):
-            item: GraphicItemInterface = self.getGraphicItemHashMap().get(graphicItemArray[index])
-            item.paint(graphics, angleDouble, self.getCanvasDimension(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
-    
+method drawItems*(this: CanvasJPanel, graphics: Graphics) =
+        var angleDouble: float64 = this.angle
+        let graphicItemArray: JArray[JObject] = this.getGraphicItemHashMap().keySet().toArray()
+        let size: int32 = graphicItemArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var item: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(graphicItemArray[index])))
+                item.paint(graphics, angleDouble, this.getCanvasDimension(), this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel())
 
-    def drawGrid(self, graphics: Graphics) -> None:
-        xAdjust: int = (self.getWidth() % self.getXPixelsPerWorkAreaPixel()) / 2
-        yAdjust: int = (self.getHeight() % self.getYPixelsPerWorkAreaPixel()) / 2
-        xLeft: int = xAdjust
-        yUpper: int = yAdjust
-        xRight: int = self.getWidth() - xAdjust
-        yLower: int = self.getHeight() - yAdjust
+method drawGrid*(this: CanvasJPanel, graphics: Graphics) =
+        var xAdjust: int32 = (this.getWidth() mod this.getXPixelsPerWorkAreaPixel()) div 2
+        var yAdjust: int32 = (this.getHeight() mod this.getYPixelsPerWorkAreaPixel()) div 2
+        var xLeft: int32 = xAdjust
+        var yUpper: int32 = yAdjust
+        var xRight: int32 = this.getWidth() -% xAdjust
+        var yLower: int32 = this.getHeight() -% yAdjust
         graphics.setColor(CanvasJPanel.gridColor)
-        for value in range(yAdjust, self.getHeight() - yAdjust + 1, self.getYPixelsPerWorkAreaPixel()):
-            graphics.drawLine(xLeft, value, xRight, value)
-        for value in range(xAdjust, self.getWidth() - xAdjust + 1, self.getYPixelsPerWorkAreaPixel()):
-            graphics.drawLine(value, yUpper, value, yLower)
-    
+        block:
+            var value: int32 = yAdjust
+            while value <= this.getHeight() -% yAdjust:
+                defer: value = value +% this.getYPixelsPerWorkAreaPixel()
+                graphics.drawLine(xLeft, value, xRight, value)
+        block:
+            var value: int32 = xAdjust
+            while value <= this.getWidth() -% xAdjust:
+                defer: value = value +% this.getYPixelsPerWorkAreaPixel()
+                graphics.drawLine(value, yUpper, value, yLower)
 
-    def paint(self, graphics: Graphics) -> None:
+method paint*(this: CanvasJPanel, graphics: Graphics) =
         try:
-            if self.getGrid().isChanged:
+            if this.getGrid().isChanged:
                 graphics.setColor(CanvasJPanel.backgroundColor)
-                graphics.fillRect(0, 0, self.getWidth(), self.getHeight())
-                if self.getGrid().getZoom() > 2 and self.getGrid().isGridOn and self.getGrid().isGridPossible:
-                    self.setDefaultGrid()
-                    self.drawGrid(graphics)
-                self.drawItems(graphics)
-                graphics.drawString(str(float(self.getAngle())), self.getWidth() - 75, self.getHeight() - 15)
-                self.grid.isChanged = False
-        except Exception as e:
-            pass
-    
+                graphics.fillRect(0, 0, this.getWidth(), this.getHeight())
+                if this.getGrid().getZoom() > 2 and this.getGrid().isGridOn and this.getGrid().isGridPossible:
+                    this.setDefaultGrid()
+                    this.drawGrid(graphics)
+                this.drawItems(graphics)
+                graphics.drawString(this.getAngle().toString(), this.getWidth() -% 75, this.getHeight() -% 15)
+                this.grid.isChanged = false
+        except CatchableError as jcaught:
+            discard
 
-    def repaint(self) -> None:
-        if self.grid is not None:
-            self.grid.isChanged = True
-        super().repaint()
-    
+method repaint*(this: CanvasJPanel) =
+        if (not jIsNil(this.grid)):
+            this.grid.isChanged = true
+        jSuperStatement(procCall JPanel(this).repaint())
 
-    # throws Exception
-    def toDom(self) -> Node:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-        from org.w3c.dom.Node import Node
-        return CanvasDom(self).toDom()
-    
+method toDom*(this: CanvasJPanel): Node {.discardable.} =
+        return newCanvasDom(this).toDom()
 
-    def changed(self) -> None:
-        self.grid.isChanged = True
-    
+method changed*(this: CanvasJPanel) =
+        this.grid.isChanged = true
 
-    def mouseClicked(self, mouseEvent: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_CLICKED_LABEL + self.logMouseEvent(mouseEvent))
-        if self.getSelectedTool() is not None and self.getSelectedTool().isActive():
-            graphicItem: GraphicItemInterface = self.getSelectedTool()
-            graphicItem.mouseClicked(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
+method mouseClicked*(this: CanvasJPanel, mouseEvent: MouseEvent) =
+        StatusFactory.getInstance().setStatusNoLog(jstr(MouseStrings.getInstance().MOUSE_CLICKED_LABEL) & jstr(this.logMouseEvent(mouseEvent)))
+        if (not jIsNil(this.getSelectedTool())) and this.getSelectedTool().isActive():
+            var graphicItem: GraphicItemInterface = this.getSelectedTool()
+            graphicItem.mouseClicked(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel())
+            discard
         else:
-            self.setNewTool()
-            graphicItem: GraphicItemInterface = self.getSelectedTool()
-            if graphicItem is not None:
-                graphicItem.mouseClicked(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
-        self.grid.isChanged = True
-        self.repaint()
-        self.workAreaJTreeJPanel.updateTree()
-        self.workAreaJTreeJPanel.expand()
-        self.workAreaJTreeJPanel.repaint()
-    
+            this.setNewTool()
+            var graphicItem: GraphicItemInterface = this.getSelectedTool()
+            if (not jIsNil(graphicItem)):
+                graphicItem.mouseClicked(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel())
+        this.grid.isChanged = true
+        this.repaint()
+        this.workAreaJTreeJPanel.updateTree()
+        this.workAreaJTreeJPanel.expand()
+        this.workAreaJTreeJPanel.repaint()
 
-    def mouseEntered(self, mouseEvent: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        StatusFactory.getInstance().setStatusNoLog(self.logMouseEvent(mouseEvent))
-    
+method mouseEntered*(this: CanvasJPanel, mouseEvent: MouseEvent) =
+        StatusFactory.getInstance().setStatusNoLog(this.logMouseEvent(mouseEvent))
 
-    def mouseExited(self, mouseEvent: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        StatusFactory.getInstance().setStatusNoLog(self.logMouseEvent(mouseEvent))
-    
+method mouseExited*(this: CanvasJPanel, mouseEvent: MouseEvent) =
+        StatusFactory.getInstance().setStatusNoLog(this.logMouseEvent(mouseEvent))
 
-    def mousePressed(self, mouseEvent: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_PRESSED_LABEL + self.logMouseEvent(mouseEvent))
-        if self.getSelectedTool() is not None:
-            graphicItem: GraphicItemInterface = self.getSelectedTool()
-            graphicItem.mousePressed(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
-        self.requestFocus()
-        self.grid.isChanged = True
-        self.repaint()
-    
+method mousePressed*(this: CanvasJPanel, mouseEvent: MouseEvent) =
+        StatusFactory.getInstance().setStatusNoLog(jstr(MouseStrings.getInstance().MOUSE_PRESSED_LABEL) & jstr(this.logMouseEvent(mouseEvent)))
+        if (not jIsNil(this.getSelectedTool())):
+            var graphicItem: GraphicItemInterface = this.getSelectedTool()
+            graphicItem.mousePressed(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel())
+        this.requestFocus()
+        this.grid.isChanged = true
+        this.repaint()
 
-    def mouseReleased(self, mouseEvent: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_RELEASED_LABEL + self.logMouseEvent(mouseEvent))
-        graphicItem: GraphicItemInterface = self.getSelectedTool()
-        if graphicItem is not None:
-            graphicItem.mouseReleased(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
-        self.requestFocus()
-        self.grid.isChanged = True
-        self.repaint()
-    
+method mouseReleased*(this: CanvasJPanel, mouseEvent: MouseEvent) =
+        StatusFactory.getInstance().setStatusNoLog(jstr(MouseStrings.getInstance().MOUSE_RELEASED_LABEL) & jstr(this.logMouseEvent(mouseEvent)))
+        var graphicItem: GraphicItemInterface = this.getSelectedTool()
+        if (not jIsNil(graphicItem)):
+            graphicItem.mouseReleased(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel())
+        this.requestFocus()
+        this.grid.isChanged = true
+        this.repaint()
 
-    def mouseDragged(self, mouseEvent: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_DRAGGED_LABEL + self.logMouseEvent(mouseEvent))
-        graphicItem: GraphicItemInterface = self.getSelectedTool()
-        if graphicItem is not None:
-            graphicItem.mouseDragged(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
-        self.requestFocus()
-        self.grid.isChanged = True
-        self.repaint()
-    
+method mouseDragged*(this: CanvasJPanel, mouseEvent: MouseEvent) =
+        StatusFactory.getInstance().setStatusNoLog(jstr(MouseStrings.getInstance().MOUSE_DRAGGED_LABEL) & jstr(this.logMouseEvent(mouseEvent)))
+        var graphicItem: GraphicItemInterface = this.getSelectedTool()
+        if (not jIsNil(graphicItem)):
+            graphicItem.mouseDragged(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel())
+        this.requestFocus()
+        this.grid.isChanged = true
+        this.repaint()
 
-    def mouseMoved(self, mouseEvent: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_MOVED_LABEL + self.logMouseEvent(mouseEvent))
-        if self.getSelectedTool() is not None and self.getSelectedTool().isActive():
-            graphicItem: GraphicItemInterface = self.getSelectedTool()
-            graphicItem.mouseMoved(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
-        self.requestFocus()
-        self.grid.isChanged = True
-        self.repaint()
-    
+method mouseMoved*(this: CanvasJPanel, mouseEvent: MouseEvent) =
+        StatusFactory.getInstance().setStatusNoLog(jstr(MouseStrings.getInstance().MOUSE_MOVED_LABEL) & jstr(this.logMouseEvent(mouseEvent)))
+        if (not jIsNil(this.getSelectedTool())) and this.getSelectedTool().isActive():
+            var graphicItem: GraphicItemInterface = this.getSelectedTool()
+            graphicItem.mouseMoved(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel())
+        this.requestFocus()
+        this.grid.isChanged = true
+        this.repaint()
 
-    def logMouseEvent(self, mouseEvent: MouseEvent) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.math.PositionStrings import PositionStrings
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuffer: StringMaker = StringMaker()
+method logMouseEvent*(this: CanvasJPanel, mouseEvent: MouseEvent): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(PositionStrings.getInstance().X_LABEL)
-        stringBuffer.appendint(int(mouseEvent.getX() / self.getXPixelsPerWorkAreaPixel()))
+        stringBuffer.appendint(mouseEvent.getX() div this.getXPixelsPerWorkAreaPixel())
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(PositionStrings.getInstance().Y_LABEL)
-        stringBuffer.appendint(int(mouseEvent.getY() / self.getYPixelsPerWorkAreaPixel()))
-        return str(stringBuffer)
-    
+        stringBuffer.appendint(mouseEvent.getY() div this.getYPixelsPerWorkAreaPixel())
+        return stringBuffer.toString()
 
-    def keyPressed(self, keyEvent: KeyEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
+method keyPressed*(this: CanvasJPanel, keyEvent: KeyEvent) =
         StatusFactory.getInstance().setStatus("Key Pressed")
         try:
-            graphicItemArray: list[object] = self.graphicItemHashMap.keySet().toArray()
-            size: int = len(graphicItemArray)
-            for index in range(0, size):
-                graphicItemInterface: GraphicItemInterface = self.graphicItemHashMap.get(graphicItemArray[index])
-                keyCode: int = keyEvent.getKeyCode()
-                if graphicItemInterface.isActive():
-                    if keyCode == keyEvent.VK_UP:
-                        graphicItemInterface.translate(0, -1)
-                    elif keyCode == keyEvent.VK_DOWN:
-                        graphicItemInterface.translate(0, 1)
-                    elif keyCode == keyEvent.VK_LEFT:
-                        graphicItemInterface.translate(-1, 0)
-                    elif keyCode == keyEvent.VK_RIGHT:
-                        graphicItemInterface.translate(1, 0)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
-        if self.getSelectedTool() is not None and self.getSelectedTool().isActive():
+            let graphicItemArray: JArray[JObject] = this.graphicItemHashMap.keySet().toArray()
+            let size: int32 = graphicItemArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var graphicItemInterface: GraphicItemInterface = GraphicItemInterface(JObject(this.graphicItemHashMap.get(graphicItemArray[index])))
+                    var keyCode: int32 = keyEvent.getKeyCode()
+                    if graphicItemInterface.isActive():
+                        if keyCode == keyEvent.VK_UP:
+                            graphicItemInterface.translate(0, -1)
+                            discard
+                        elif keyCode == keyEvent.VK_DOWN:
+                            graphicItemInterface.translate(0, 1)
+                            discard
+                        elif keyCode == keyEvent.VK_LEFT:
+                            graphicItemInterface.translate(-1, 0)
+                            discard
+                        elif keyCode == keyEvent.VK_RIGHT:
+                            graphicItemInterface.translate(1, 0)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, this.gameInputStrings.KEY_PRESSED, e)
+        if (not jIsNil(this.getSelectedTool())) and this.getSelectedTool().isActive():
             StatusFactory.getInstance().setStatus("Key Pressed for Tool")
-            graphicItem: GraphicItemInterface = self.getSelectedTool()
+            var graphicItem: GraphicItemInterface = this.getSelectedTool()
             graphicItem.keyPressed(keyEvent)
+            discard
         else:
-            self.setNewTool()
-        self.grid.isChanged = True
-        self.repaint()
-    
+            this.setNewTool()
+        this.grid.isChanged = true
+        this.repaint()
 
-    def keyReleased(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyReleased*(this: CanvasJPanel, keyEvent: KeyEvent) =
+        discard
 
-    def keyTyped(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyTyped*(this: CanvasJPanel, keyEvent: KeyEvent) =
+        discard
 
-    def delete(self, evt: MyGraphicItemEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
-        self.getGraphicItemHashMap().remove(evt.getTreeNode())
-        self.workAreaJTreeJPanel.updateTree()
-        self.workAreaJTreeJPanel.expand()
-        self.workAreaJTreeJPanel.repaint()
-    
+method delete*(this: CanvasJPanel, evt: MyGraphicItemEvent) =
+        this.getGraphicItemHashMap().remove(evt.getTreeNode())
+        this.workAreaJTreeJPanel.updateTree()
+        this.workAreaJTreeJPanel.expand()
+        this.workAreaJTreeJPanel.repaint()
 
-    def deselect(self, evt: MyGraphicItemEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.Color import Color
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
-        graphicItemInterface: GraphicItemInterface = self.getGraphicItemHashMap().get(evt.getTreeNode())
-        if graphicItemInterface is not None:
+method deselect*(this: CanvasJPanel, evt: MyGraphicItemEvent) =
+        var graphicItemInterface: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(evt.getTreeNode())))
+        if (not jIsNil(graphicItemInterface)):
             graphicItemInterface.setColor(Color.WHITE)
             graphicItemInterface.deactivate()
-            self.workAreaJTreeJPanel.repaint()
-    
+            this.workAreaJTreeJPanel.repaint()
 
-    def highlight(self, evt: MyGraphicItemEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.Color import Color
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
-        graphicItemInterface: GraphicItemInterface = self.getGraphicItemHashMap().get(evt.getTreeNode())
-        if graphicItemInterface is not None:
+method highlight*(this: CanvasJPanel, evt: MyGraphicItemEvent) =
+        var graphicItemInterface: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(evt.getTreeNode())))
+        if (not jIsNil(graphicItemInterface)):
             graphicItemInterface.setColor(Color.YELLOW)
             graphicItemInterface.activate()
-            self.workAreaJTreeJPanel.repaint()
-    
+            this.workAreaJTreeJPanel.repaint()
 
-    # throws Exception
-    def duplicate(self) -> CanvasJPanel:
-        newCanvasJPanel: CanvasJPanel = CanvasJPanel(self.workAreaJTreeJPanel, self.getSize(), self.getCanvasDimension().getWidth(), self.getCanvasDimension().getHeight())
-        newCanvasJPanel.setGrid(self.getGrid().getGrid())
-        newCanvasJPanel.setAngle(self.getAngle())
-        newCanvasJPanel.duplicateGraphicItemHashMap(self.getGraphicItemHashMap())
-        self.workAreaJTreeJPanel.updateTree()
-        self.workAreaJTreeJPanel.expand()
-        self.workAreaJTreeJPanel.repaint()
+method duplicate*(this: CanvasJPanel): CanvasJPanel {.discardable.} =
+        var newCanvasJPanel: CanvasJPanel = newCanvasJPanel(this.workAreaJTreeJPanel, this.getSize(), this.getCanvasDimension().getWidth(), this.getCanvasDimension().getHeight())
+        newCanvasJPanel.setGrid(this.getGrid().getGrid())
+        newCanvasJPanel.setAngle(this.getAngle())
+        newCanvasJPanel.duplicateGraphicItemHashMap(this.getGraphicItemHashMap())
+        this.workAreaJTreeJPanel.updateTree()
+        this.workAreaJTreeJPanel.expand()
+        this.workAreaJTreeJPanel.repaint()
         return newCanvasJPanel
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def duplicate(self, event: MyGraphicItemEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
-        treeNode: MutableTreeNode = event.getTreeNode()
-        graphicItem: GraphicItemInterface = self.getGraphicItemHashMap().get(treeNode)
-        if graphicItem is not None:
-            self.duplicateGraphicItem(graphicItem)
-            self.workAreaJTreeJPanel.updateTree()
-            self.workAreaJTreeJPanel.expand()
-            self.workAreaJTreeJPanel.repaint()
-    
+method duplicate*(this: CanvasJPanel, event: MyGraphicItemEvent) =
+        var treeNode: MutableTreeNode = event.getTreeNode()
+        var graphicItem: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(treeNode)))
+        if (not jIsNil(graphicItem)):
+            this.duplicateGraphicItem(graphicItem)
+            this.workAreaJTreeJPanel.updateTree()
+            this.workAreaJTreeJPanel.expand()
+            this.workAreaJTreeJPanel.repaint()
 
-    def rotate(self, event: MyGraphicItemEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-        from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
-        treeNode: MutableTreeNode = event.getTreeNode()
-        graphicItem: GraphicItemInterface = self.getGraphicItemHashMap().get(treeNode)
-        if graphicItem is not None:
+method rotate*(this: CanvasJPanel, event: MyGraphicItemEvent) =
+        var treeNode: MutableTreeNode = event.getTreeNode()
+        var graphicItem: GraphicItemInterface = GraphicItemInterface(JObject(this.getGraphicItemHashMap().get(treeNode)))
+        if (not jIsNil(graphicItem)):
             graphicItem.addAngle(event.getAngle())
-    
 
-    def getCanvasDimension(self) -> IntegerDimension:
-        return self.canvasDimension
-    
+method getCanvasDimension*(this: CanvasJPanel): IntegerDimension {.discardable.} =
+        return this.canvasDimension
 
-    def setCanvasDimension(self, canvasDimension: IntegerDimension) -> None:
-        self.canvasDimension = canvasDimension
-    
+method setCanvasDimension*(this: CanvasJPanel, canvasDimension: IntegerDimension) =
+        this.canvasDimension = canvasDimension
 
-    def getGrid(self) -> Grid:
-        return self.grid
-# from java.awt import *
-# from java.util.HashMap import HashMap
-# from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
-# from org.allbinary.animation.VectorExplosionGenerator import VectorExplosionGenerator
-# from org.allbinary.animation.VectorMirrorGenerator import VectorMirrorGenerator
-# from org.allbinary.animation.vector.VectorCenterGenerator import VectorCenterGenerator
-# from org.allbinary.game.input.GameInputStrings import GameInputStrings
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.j2me.GraphicsException import GraphicsException
-# from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-# from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
-# from org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory import GraphicItemFactory
-# from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
-# from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
-# from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-# from org.allbinary.graphics.j2me.workarea.tools.Points import Points
-# from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-# from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent import MyGraphicItemEvent
-# from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
-# from org.allbinary.graphics.pipeline.RandomRotationFactory import RandomRotationFactory
-# from org.allbinary.log.LOGGING import LOGGING
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.GuiLog import GuiLog
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.math.PositionStrings import PositionStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.w3c.dom.Node import Node
+method getGrid*(this: CanvasJPanel): Grid {.discardable.} =
+        return this.grid
+
+when defined(jStaticCheck):
+    proc jStaticCheckCanvasJPanel() {.used.} =
+        discard CanvasJPanel.gridColor
+        discard CanvasJPanel.backgroundColor
 
 
-def _CanvasJPanel_gridColor() -> object:
-    from org.allbinary.graphics.j2me.workarea.canvas.Color import Color
-    from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-    return Color(int(BasicColorFactory.getInstance().WHITE))
+when declared(newCanvasJPanelHook4):
+    newCanvasJPanelHook4 = proc (workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: int32, y: int32): JPanel = newCanvasJPanel(workAreaJTreeJPanel, dimension, x, y)
 
-lazy_static(CanvasJPanel, "gridColor", _CanvasJPanel_gridColor)
-
-def _CanvasJPanel_backgroundColor() -> object:
-    from org.allbinary.graphics.j2me.workarea.canvas.Color import Color
-    from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-    return Color(int(BasicColorFactory.getInstance().CLEAR_COLOR))
-
-lazy_static(CanvasJPanel, "backgroundColor", _CanvasJPanel_backgroundColor)
+when declared(newCanvasJPanelHook3):
+    newCanvasJPanelHook3 = proc (workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): JPanel = newCanvasJPanel(workAreaJTreeJPanel, dimension, canvasDom)
 

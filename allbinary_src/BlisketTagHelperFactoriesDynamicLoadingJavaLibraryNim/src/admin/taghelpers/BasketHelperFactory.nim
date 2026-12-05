@@ -1,40 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    BasketHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newBasketHelperFactory*(): BasketHelperFactory
+proc initBasketHelperFactory*(this: BasketHelperFactory)
+method getInstance*(this: BasketHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var BasketHelperFactory_CLASSNAMEValue: string
+var BasketHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[BasketHelperFactory]): string =
+    if not BasketHelperFactory_CLASSNAMESet:
+        BasketHelperFactory_CLASSNAMESet = true
+        BasketHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasketHelper"
+    BasketHelperFactory_CLASSNAMEValue
+
+var BasketHelperFactory_FACTORYNAMEValue: string
+var BasketHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[BasketHelperFactory]): string =
+    if not BasketHelperFactory_FACTORYNAMESet:
+        BasketHelperFactory_FACTORYNAMESet = true
+        BasketHelperFactory_FACTORYNAMEValue = "BasketHelperFactory"
+    BasketHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class BasketHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.BasketHelper"
-    FACTORYNAME: str = "BasketHelperFactory"
-    
+proc initBasketHelperFactory*(this: BasketHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newBasketHelperFactory*(): BasketHelperFactory =
+    result = BasketHelperFactory()
+    initBasketHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: BasketHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(BasketHelperFactory.FACTORYNAME, BasketHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

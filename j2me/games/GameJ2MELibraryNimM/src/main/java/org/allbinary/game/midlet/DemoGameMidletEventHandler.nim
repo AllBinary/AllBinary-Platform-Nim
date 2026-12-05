@@ -31,6 +31,7 @@ proc newDemoGameMidletEventHandler*(): DemoGameMidletEventHandler
 proc initDemoGameMidletEventHandler*(this: DemoGameMidletEventHandler)
 proc getInstance*(t: typedesc[DemoGameMidletEventHandler]): DemoGameMidletEventHandler {.discardable.}
 method process*(this: DemoGameMidletEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/midlet/DemoGameMidletEventListener as DemoGameMidletEventListenerModule
 export DemoGameMidletEventListenerModule
 import org/allbinary/game/midlet/DemoGameMidletEvent as DemoGameMidletEventModule
@@ -44,8 +45,10 @@ proc gameKeyEventHandler*(t: typedesc[DemoGameMidletEventHandler]): DemoGameMidl
         DemoGameMidletEventHandler_gameKeyEventHandlerValue = newDemoGameMidletEventHandler()
     DemoGameMidletEventHandler_gameKeyEventHandlerValue
 
+
 proc initDemoGameMidletEventHandler*(this: DemoGameMidletEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newDemoGameMidletEventHandler*(): DemoGameMidletEventHandler =
@@ -58,6 +61,12 @@ proc getInstance*(t: typedesc[DemoGameMidletEventHandler]): DemoGameMidletEventH
 method process*(this: DemoGameMidletEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let demoGameMidletEventListener: DemoGameMidletEventListener = DemoGameMidletEventListener(JObject(eventListenerInterface))
         demoGameMidletEventListener.onDemoGameMidletEvent(DemoGameMidletEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckDemoGameMidletEventHandler() {.used.} =
+        discard DemoGameMidletEventHandler.getInstance()
+        discard DemoGameMidletEventHandler.gameKeyEventHandler
+
 
 when declared(newDemoGameMidletEventHandlerHook0):
     newDemoGameMidletEventHandlerHook0 = proc (): BasicEventHandler = newDemoGameMidletEventHandler()

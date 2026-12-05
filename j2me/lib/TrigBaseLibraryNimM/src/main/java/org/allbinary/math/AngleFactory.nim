@@ -47,6 +47,7 @@ method getAt*(this: AngleFactory, index: int32): Angle {.base, discardable.}
 method getClosestDirection*(this: AngleFactory, angle: int32): Angle {.base, discardable.}
 method getGeneralDirection*(this: AngleFactory): Angle {.base, discardable.}
 proc main*(t: typedesc[AngleFactory], args: JArray[string])
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
@@ -63,6 +64,7 @@ proc instance*(t: typedesc[AngleFactory]): AngleFactory =
         AngleFactory_instanceSet = true
         AngleFactory_instanceValue = newAngleFactory()
     AngleFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAngleFactory(this: AngleFactory) =
@@ -146,4 +148,11 @@ proc main*(t: typedesc[AngleFactory], args: JArray[string]) =
                 defer: index = index +% 1
                 stringMaker.appendint(index).append(CommonSeps.getInstance().FORWARD_SLASH).appendshort(angleFactory.getClosestDirection(index).getValue()).append(CommonSeps.getInstance().NEW_LINE)
         LogUtil.getInstance().putF(stringMaker.toString(), "main", "main")
+
+when defined(jStaticCheck):
+    proc jStaticCheckAngleFactory() {.used.} =
+        discard AngleFactory.getInstance()
+        AngleFactory.main(default(JArray[string]))
+        discard AngleFactory.instance
+
 

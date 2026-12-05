@@ -1,85 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.bodies.generic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/template/customizer/bodies/GenericBodyValidation as GenericBodyValidationModule
+export GenericBodyValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    GenericBodyCustomizerView* = ref object of HttpStoreComponentView
+        logUtilOfGenericBodyCustomizerView*: LogUtil
+        body*: GenericBodyValidation
+
+converter jAsDomNodeInterface*(value: GenericBodyCustomizerView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newGenericBodyCustomizerView*(transformInfoInterface: TransformInfoInterface): GenericBodyCustomizerView
+proc initGenericBodyCustomizerView*(this: GenericBodyCustomizerView, transformInfoInterface: TransformInfoInterface)
+method addDomNodeInterfaces*(this: GenericBodyCustomizerView) {.base.}
+method toXmlNode*(this: GenericBodyCustomizerView, document: Document): Node {.base, discardable.}
+method view*(this: GenericBodyCustomizerView): string {.discardable.}
+
+var GenericBodyCustomizerView_NAMEValue: string
+var GenericBodyCustomizerView_NAMESet = false
+proc NAME*(t: typedesc[GenericBodyCustomizerView]): string =
+    if not GenericBodyCustomizerView_NAMESet:
+        GenericBodyCustomizerView_NAMESet = true
+        GenericBodyCustomizerView_NAMEValue = "None"
+    GenericBodyCustomizerView_NAMEValue
+
+import org/allbinary/business/page/PageData as PageDataModule
+export PageDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/transform/StoreTransformer as StoreTransformerModule
+export StoreTransformerModule
+import org/allbinary/logic/visual/transform/template/util/TransformTemplateCustomizerUtil as TransformTemplateCustomizerUtilModule
+export TransformTemplateCustomizerUtilModule
+import org/apache/commons/lang3/StringEscapeUtils as StringEscapeUtilsModule
+export StringEscapeUtilsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class GenericBodyCustomizerView(HttpStoreComponentView, DomNodeInterface):
-    NAME: str = "None"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBodyValidation import GenericBodyValidation
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.body: GenericBodyValidation = None
+# Java field initializers run after the base initializer
+proc initFieldsGenericBodyCustomizerView(this: GenericBodyCustomizerView) =
+    this.logUtilOfGenericBodyCustomizerView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc initGenericBodyCustomizerView*(this: GenericBodyCustomizerView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsGenericBodyCustomizerView()
 
-    # throws Exception
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self.body)
-        self.addDomNodeInterface(self)
-    
+proc newGenericBodyCustomizerView*(transformInfoInterface: TransformInfoInterface): GenericBodyCustomizerView =
+    result = GenericBodyCustomizerView()
+    initGenericBodyCustomizerView(result, transformInfoInterface)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.page.PageData import PageData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil import TransformTemplateCustomizerUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        pageName: str = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), self.getWeblisketSession().getStoreName())
+method addDomNodeInterfaces*(this: GenericBodyCustomizerView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this.body)))
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
+
+method toXmlNode*(this: GenericBodyCustomizerView, document: Document): Node {.base, discardable.} =
+        var pageName: string = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(this.getTransformInfoInterface().getName(), this.getWeblisketSession().getStoreName())
         if StringValidationUtil.getInstance().isEmpty(pageName):
             pageName = GenericBodyCustomizerView.NAME
         return ModDomHelper.createNameValueNodes(document, PageData.getInstance().NAME, pageName)
-    
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.visual.transform.StoreTransformer import StoreTransformer
-        from org.apache.commons.lang3.StringEscapeUtils import StringEscapeUtils
+method view*(this: GenericBodyCustomizerView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            success: str = XmlDocumentHelper.toString(self.getDoc())
-            result: str = StoreTransformer(self.abeClientInformation, self.getTransformInfoInterface()).translate(success)
-            return StringEscapeUtils.unescapeHtml3(result)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            var success: string = XmlDocumentHelper.toString(this.getDoc())
+            var jresult: string = newStoreTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success)
+            return StringEscapeUtils.unescapeHtml3(jresult)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfGenericBodyCustomizerView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.business.page.PageData import PageData
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.StoreTransformer import StoreTransformer
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBodyValidation import GenericBodyValidation
-# from org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil import TransformTemplateCustomizerUtil
-# from org.apache.commons.lang3.StringEscapeUtils import StringEscapeUtils
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newGenericBodyCustomizerViewHook1):
+    newGenericBodyCustomizerViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newGenericBodyCustomizerView(transformInfoInterface)
 

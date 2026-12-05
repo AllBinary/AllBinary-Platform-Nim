@@ -46,6 +46,12 @@ proc newNullDropCellPositionGenerator*(): NullDropCellPositionGenerator =
 proc getInstance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator {.discardable.} =
         return NullDropCellPositionGenerator.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullDropCellPositionGenerator() {.used.} =
+        discard NullDropCellPositionGenerator.getInstance()
+        discard NullDropCellPositionGenerator.instance
+
+
 when declared(newNullDropCellPositionGeneratorHook0):
     newNullDropCellPositionGeneratorHook0 = proc (): BaseDropCellPositionGenerator = newNullDropCellPositionGenerator()
 

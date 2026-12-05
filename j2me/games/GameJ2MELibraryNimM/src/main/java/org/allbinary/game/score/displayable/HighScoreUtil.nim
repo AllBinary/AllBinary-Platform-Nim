@@ -60,6 +60,7 @@ method setHighScoresArray*(this: HighScoreUtil, highScoresArray: JArray[HighScor
 method update*(this: HighScoreUtil, name: string) {.base.}
 method saveHighScore*(this: HighScoreUtil) {.base.}
 method submit*(this: HighScoreUtil, myCanvas: MyCanvas) {.base.}
+
 import org/allbinary/game/score/HighScoreNamePersistanceSingleton as HighScoreNamePersistanceSingletonModule
 export HighScoreNamePersistanceSingletonModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -74,6 +75,7 @@ proc SUBMIT_TEXTBOX_COMMAND*(t: typedesc[HighScoreUtil]): Command =
         HighScoreUtil_SUBMIT_TEXTBOX_COMMANDSet = true
         HighScoreUtil_SUBMIT_TEXTBOX_COMMANDValue = newCommand("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
     HighScoreUtil_SUBMIT_TEXTBOX_COMMANDValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHighScoreUtil(this: HighScoreUtil) =
@@ -132,4 +134,9 @@ method saveHighScore*(this: HighScoreUtil) {.base.} =
 method submit*(this: HighScoreUtil, myCanvas: MyCanvas) {.base.} =
         let commandListener: CommandListener = myCanvas.getCustomCommandListener()
         commandListener.commandAction(HighScoreUtil.SUBMIT_TEXTBOX_COMMAND, myCanvas)
+
+when defined(jStaticCheck):
+    proc jStaticCheckHighScoreUtil() {.used.} =
+        discard HighScoreUtil.SUBMIT_TEXTBOX_COMMAND
+
 

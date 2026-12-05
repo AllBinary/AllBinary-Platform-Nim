@@ -81,6 +81,13 @@ method getZ*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable
 proc setTiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition], tiledLayer: AllBinaryTiledLayer) =
         StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer
 
+when defined(jStaticCheck):
+    proc jStaticCheckStaticTileLayerIntoPositionViewPosition() {.used.} =
+        StaticTileLayerIntoPositionViewPosition.setTiledLayer(default(AllBinaryTiledLayer))
+        discard StaticTileLayerIntoPositionViewPosition.tiledLayer
+        discard StaticTileLayerIntoPositionViewPosition.layer
+
+
 when declared(newStaticTileLayerIntoPositionViewPositionHook0):
     newStaticTileLayerIntoPositionViewPositionHook0 = proc (): ViewPosition = newStaticTileLayerIntoPositionViewPosition()
 

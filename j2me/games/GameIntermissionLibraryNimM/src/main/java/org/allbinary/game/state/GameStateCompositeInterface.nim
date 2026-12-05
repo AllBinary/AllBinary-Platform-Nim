@@ -23,6 +23,9 @@ export GameStateModule
 type
     GameStateCompositeInterface* = ref object of JObject
 
+proc newGameStateCompositeInterface*(): GameStateCompositeInterface = GameStateCompositeInterface()
+
+
 
 method setGameState*(this: GameStateCompositeInterface, gameState: GameState) {.base.} =
         raise newJException("AbstractMethodError", "setGameState")

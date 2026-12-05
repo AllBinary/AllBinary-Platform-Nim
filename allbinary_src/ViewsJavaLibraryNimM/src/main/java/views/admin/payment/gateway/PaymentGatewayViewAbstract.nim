@@ -1,56 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayPrimaryKey as PaymentGatewayPrimaryKeyModule
+export PaymentGatewayPrimaryKeyModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpComposite as TransformInfoHttpCompositeModule
+export TransformInfoHttpCompositeModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-from org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite import TransformInfoHttpComposite
+type
+    PaymentGatewayViewAbstract* = ref object of TransformInfoHttpComposite
+        paymentGatewayPrimaryKey*: PaymentGatewayPrimaryKey
+
+proc newPaymentGatewayViewAbstract*(transformInfoInterface: TransformInfoInterface): PaymentGatewayViewAbstract
+proc initPaymentGatewayViewAbstract*(this: PaymentGatewayViewAbstract, transformInfoInterface: TransformInfoInterface)
+method getFormData*(this: PaymentGatewayViewAbstract, request: HttpServletRequest) {.base.}
+method getPaymentGatewayPrimaryKey*(this: PaymentGatewayViewAbstract): PaymentGatewayPrimaryKey {.base, discardable.}
+method setPaymentGatewayPrimaryKey*(this: PaymentGatewayViewAbstract, paymentGatewayPrimaryKey: PaymentGatewayPrimaryKey) {.base.}
+
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
 
 
-class PaymentGatewayViewAbstract(TransformInfoHttpComposite):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey import PaymentGatewayPrimaryKey
-        self.paymentGatewayPrimaryKey: PaymentGatewayPrimaryKey = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentGatewayViewAbstract(this: PaymentGatewayViewAbstract) =
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.getFormData(self.getPageContext().getRequest())
-    
+proc initPaymentGatewayViewAbstract*(this: PaymentGatewayViewAbstract, transformInfoInterface: TransformInfoInterface) =
+        initTransformInfoHttpComposite(this, transformInfoInterface)
+        this.initFieldsPaymentGatewayViewAbstract()
+        this.getFormData(HttpServletRequest(JObject(this.getPageContext().getRequest())))
 
-    def getFormData(self, request: HttpServletRequest) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey import PaymentGatewayPrimaryKey
-        storeName: str = self.getWeblisketSession().getStoreName()
-        gatewayName: str = request.getParameter(str(PaymentGatewayData.NAME))
-        self.setPaymentGatewayPrimaryKey(PaymentGatewayPrimaryKey(storeName, gatewayName))
-    
+proc newPaymentGatewayViewAbstract*(transformInfoInterface: TransformInfoInterface): PaymentGatewayViewAbstract =
+    result = PaymentGatewayViewAbstract()
+    initPaymentGatewayViewAbstract(result, transformInfoInterface)
 
-    def getPaymentGatewayPrimaryKey(self) -> PaymentGatewayPrimaryKey:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey import PaymentGatewayPrimaryKey
-        return self.paymentGatewayPrimaryKey
-    
+method getFormData*(this: PaymentGatewayViewAbstract, request: HttpServletRequest) {.base.} =
+        var storeName: string = this.getWeblisketSession().getStoreName()
+        var gatewayName: string = request.getParameter(PaymentGatewayData.NAME.toString())
+        this.setPaymentGatewayPrimaryKey(newPaymentGatewayPrimaryKey(storeName, gatewayName))
 
-    def setPaymentGatewayPrimaryKey(self, paymentGatewayPrimaryKey: PaymentGatewayPrimaryKey) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey import PaymentGatewayPrimaryKey
-        self.paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey import PaymentGatewayPrimaryKey
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+method getPaymentGatewayPrimaryKey*(this: PaymentGatewayViewAbstract): PaymentGatewayPrimaryKey {.base, discardable.} =
+        return this.paymentGatewayPrimaryKey
 
+method setPaymentGatewayPrimaryKey*(this: PaymentGatewayViewAbstract, paymentGatewayPrimaryKey: PaymentGatewayPrimaryKey) {.base.} =
+        this.paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
+
+when declared(newPaymentGatewayViewAbstractHook1):
+    newPaymentGatewayViewAbstractHook1 = proc (transformInfoInterface: TransformInfoInterface): TransformInfoHttpComposite = newPaymentGatewayViewAbstract(transformInfoInterface)
 

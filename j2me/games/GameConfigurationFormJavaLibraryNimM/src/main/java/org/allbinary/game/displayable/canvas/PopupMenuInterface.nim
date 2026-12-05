@@ -21,6 +21,9 @@ import allbinary_java
 type
     PopupMenuInterface* = ref object of JObject
 
+proc newPopupMenuInterface*(): PopupMenuInterface = PopupMenuInterface()
+
+
 
 method popupMenu*(this: PopupMenuInterface) {.base.} =
         raise newJException("AbstractMethodError", "popupMenu")

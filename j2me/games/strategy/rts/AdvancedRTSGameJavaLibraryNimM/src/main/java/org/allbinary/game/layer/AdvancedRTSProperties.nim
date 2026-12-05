@@ -75,3 +75,9 @@ proc newAdvancedRTSProperties*(shakeListener: ShakeAnimationListener, vibration:
     result = AdvancedRTSProperties()
     initAdvancedRTSProperties(result, shakeListener, vibration, duration, waypointBehaviorBase)
 
+when defined(jStaticCheck):
+    proc jStaticCheckAdvancedRTSProperties() {.used.} =
+        discard AdvancedRTSProperties.createPropertiesSimulated()
+        discard AdvancedRTSProperties.createProperties()
+
+

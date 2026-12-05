@@ -25,6 +25,9 @@ export DisplayChangeEventModule
 type
     DisplayChangeEventListener* = ref object of EventListenerInterface
 
+proc newDisplayChangeEventListener*(): DisplayChangeEventListener = DisplayChangeEventListener()
+
+
 
 method onDisplayChangeEvent*(this: DisplayChangeEventListener, displayChangeEvent: DisplayChangeEvent) {.base.} =
         raise newJException("AbstractMethodError", "onDisplayChangeEvent")

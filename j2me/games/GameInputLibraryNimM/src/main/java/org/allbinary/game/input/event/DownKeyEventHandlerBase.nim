@@ -45,6 +45,23 @@ method fireEventForGameKeyEvent*(this: DownKeyEventHandlerBase, eventObject: Gam
 method processI*(this: DownKeyEventHandlerBase, eventObject: int32, eventListenerInterface: EventListenerInterface) {.base.}
 method processEvent*(this: DownKeyEventHandlerBase, eventObject: GameKeyEvent, eventListenerInterface: EventListenerInterface) {.base.}
 method toString*(this: DownKeyEventHandlerBase): string {.discardable.}
+
+var DownKeyEventHandlerBase_TOTAL_LISTENERSValue: string
+var DownKeyEventHandlerBase_TOTAL_LISTENERSSet = false
+proc TOTAL_LISTENERSPrivate*(t: typedesc[DownKeyEventHandlerBase]): string =
+    if not DownKeyEventHandlerBase_TOTAL_LISTENERSSet:
+        DownKeyEventHandlerBase_TOTAL_LISTENERSSet = true
+        DownKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
+    DownKeyEventHandlerBase_TOTAL_LISTENERSValue
+
+var DownKeyEventHandlerBase_LISTENER_LABELValue: string
+var DownKeyEventHandlerBase_LISTENER_LABELSet = false
+proc LISTENER_LABELPrivate*(t: typedesc[DownKeyEventHandlerBase]): string =
+    if not DownKeyEventHandlerBase_LISTENER_LABELSet:
+        DownKeyEventHandlerBase_LISTENER_LABELSet = true
+        DownKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
+    DownKeyEventHandlerBase_LISTENER_LABELValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
@@ -54,20 +71,6 @@ export BasicArrayListDModule
 import org/allbinary/game/input/event/DownKeyEventListenerInterface as DownKeyEventListenerInterfaceModule
 export DownKeyEventListenerInterfaceModule
 
-var DownKeyEventHandlerBase_TOTAL_LISTENERSValue: string
-var DownKeyEventHandlerBase_TOTAL_LISTENERSSet = false
-proc TOTAL_LISTENERS*(t: typedesc[DownKeyEventHandlerBase]): string =
-    if not DownKeyEventHandlerBase_TOTAL_LISTENERSSet:
-        DownKeyEventHandlerBase_TOTAL_LISTENERSSet = true
-        DownKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
-    DownKeyEventHandlerBase_TOTAL_LISTENERSValue
-var DownKeyEventHandlerBase_LISTENER_LABELValue: string
-var DownKeyEventHandlerBase_LISTENER_LABELSet = false
-proc LISTENER_LABEL*(t: typedesc[DownKeyEventHandlerBase]): string =
-    if not DownKeyEventHandlerBase_LISTENER_LABELSet:
-        DownKeyEventHandlerBase_LISTENER_LABELSet = true
-        DownKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
-    DownKeyEventHandlerBase_LISTENER_LABELValue
 
 # Java field initializers run after the base initializer
 proc initFieldsDownKeyEventHandlerBase(this: DownKeyEventHandlerBase) =
@@ -153,7 +156,7 @@ method processEvent*(this: DownKeyEventHandlerBase, eventObject: GameKeyEvent, e
 method toString*(this: DownKeyEventHandlerBase): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(procCall BasicEventHandler(this).toString())
-        stringBuffer.append(DownKeyEventHandlerBase.TOTAL_LISTENERS)
+        stringBuffer.append(DownKeyEventHandlerBase.TOTAL_LISTENERSPrivate)
         stringBuffer.appendint(this.list.size())
         var eventListenerInterface: EventListenerInterface = nil
         block:
@@ -162,7 +165,7 @@ method toString*(this: DownKeyEventHandlerBase): string {.discardable.} =
                 defer: index = index +% 1
                 try:
                     eventListenerInterface = EventListenerInterface(JObject(this.list.get(index)))
-                    stringBuffer.append(DownKeyEventHandlerBase.LISTENER_LABEL)
+                    stringBuffer.append(DownKeyEventHandlerBase.LISTENER_LABELPrivate)
                     stringBuffer.append(eventListenerInterface.toString())
                 except CatchableError as jcaught:
                     let e = jToException(jcaught)

@@ -30,6 +30,7 @@ method getTop*(this: BaseScalable, yOffset: int32): int32 {.discardable.}
 method scale*(this: BaseScalable, ratio: float32)
 
 
+
 proc initBaseScalable*(this: BaseScalable) =
     discard
 

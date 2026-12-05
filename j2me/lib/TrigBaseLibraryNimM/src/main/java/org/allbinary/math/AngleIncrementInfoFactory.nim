@@ -27,6 +27,7 @@ type
 proc newAngleIncrementInfoFactory*(): AngleIncrementInfoFactory
 proc getInstance*(t: typedesc[AngleIncrementInfoFactory]): AngleIncrementInfoFactory {.discardable.}
 method getAt*(this: AngleIncrementInfoFactory, angleIncrement: int16): AngleIncrementInfo {.base, discardable.}
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[AngleIncrementInfoFactory]): AngleIncrementInfoFactor
         AngleIncrementInfoFactory_instanceSet = true
         AngleIncrementInfoFactory_instanceValue = newAngleIncrementInfoFactory()
     AngleIncrementInfoFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAngleIncrementInfoFactory(this: AngleIncrementInfoFactory) =
@@ -64,4 +66,10 @@ method getAt*(this: AngleIncrementInfoFactory, angleIncrement: int16): AngleIncr
         else:
             angleIncrementInfo = angleIncrementInfoCanBeNull
         return angleIncrementInfo
+
+when defined(jStaticCheck):
+    proc jStaticCheckAngleIncrementInfoFactory() {.used.} =
+        discard AngleIncrementInfoFactory.getInstance()
+        discard AngleIncrementInfoFactory.instance
+
 

@@ -38,6 +38,7 @@ proc getInstance*(t: typedesc[GameFeatureFormUtil]): GameFeatureFormUtil {.disca
 method getChoiceGroup*(this: GameFeatureFormUtil, hashtable: ABHashtable, name: string, option: int32): ChoiceGroup {.base, discardable.}
 method addChoiceGroup*(this: GameFeatureFormUtil, form: CommandForm, hashtable: ABHashtable, option: int32) {.base.}
 method setDefault*(this: GameFeatureFormUtil, form: CommandForm) {.base.}
+
 import javax/microedition/lcdui/Item as ItemModule
 export ItemModule
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -68,6 +69,7 @@ proc instance*(t: typedesc[GameFeatureFormUtil]): GameFeatureFormUtil =
         GameFeatureFormUtil_instanceSet = true
         GameFeatureFormUtil_instanceValue = newGameFeatureFormUtil()
     GameFeatureFormUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameFeatureFormUtil(this: GameFeatureFormUtil) =
@@ -130,6 +132,13 @@ method setDefault*(this: GameFeatureFormUtil, form: CommandForm) {.base.} =
                 var item: Item = form.get(index)
                 if (item of GameConfigurationGauge):
                     GameConfigurationUtil.getInstance().setDefault(GameConfigurationGauge(JObject(item)))
+                    discard
                 elif (item of ChoiceGroup):
                     GameFeatureUtil.getInstance().setDefault(ChoiceGroup(JObject(item)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameFeatureFormUtil() {.used.} =
+        discard GameFeatureFormUtil.getInstance()
+        discard GameFeatureFormUtil.instance
+
 

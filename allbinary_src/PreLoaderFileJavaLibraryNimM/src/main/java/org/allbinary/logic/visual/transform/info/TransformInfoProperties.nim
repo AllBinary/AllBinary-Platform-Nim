@@ -1,84 +1,101 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    TransformInfoProperties* = ref object of JObject
+        name*: string
+        label*: string
+        description*: string
+        objectFileName*: string
+        objectConfigFileName*: string
+        templateFileName*: string
+
+proc newTransformInfoProperties*(name: string, label: string, description: string, objectFileName: string, objectConfigFileName: string, templateFileName: string): TransformInfoProperties
+proc initTransformInfoProperties*(this: TransformInfoProperties, name: string, label: string, description: string, objectFileName: string, objectConfigFileName: string, templateFileName: string)
+method setName*(this: TransformInfoProperties, value: string) {.base.}
+method setDescription*(this: TransformInfoProperties, value: string) {.base.}
+method setViewFile*(this: TransformInfoProperties, value: string) {.base.}
+method setTemplateFile*(this: TransformInfoProperties, value: string) {.base.}
+method setObjectConfigFile*(this: TransformInfoProperties, value: string) {.base.}
+method getName*(this: TransformInfoProperties): string {.base, discardable.}
+method getLabel*(this: TransformInfoProperties): string {.base, discardable.}
+method getDescription*(this: TransformInfoProperties): string {.base, discardable.}
+method getViewFile*(this: TransformInfoProperties): string {.base, discardable.}
+method getTemplateFile*(this: TransformInfoProperties): string {.base, discardable.}
+method getObjectConfigFile*(this: TransformInfoProperties): string {.base, discardable.}
 
 
 
-class TransformInfoProperties:
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.label: str = None
-        self.description: str = None
-        self.objectFileName: str = None
-        self.objectConfigFileName: str = None
-        self.templateFileName: str = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoProperties(this: TransformInfoProperties) =
     
-
-    def __init__(self, name: str, label: str, description: str, objectFileName: str, objectConfigFileName: str, templateFileName: str) -> None:
-        self._init_fields()
-        self.name = name
-        self.label = label
-        self.description = description
-        self.objectFileName = objectFileName
-        self.templateFileName = templateFileName
-        self.objectConfigFileName = objectConfigFileName
     
-
-    def setName(self, value: str) -> None:
-        self.name = value
     
-
-    def setDescription(self, value: str) -> None:
-        self.description = value
     
-
-    def setViewFile(self, value: str) -> None:
-        self.objectFileName = value
     
-
-    def setTemplateFile(self, value: str) -> None:
-        self.templateFileName = value
     
+    discard
 
-    def setObjectConfigFile(self, value: str) -> None:
-        self.objectConfigFileName = value
-    
+proc initTransformInfoProperties*(this: TransformInfoProperties, name: string, label: string, description: string, objectFileName: string, objectConfigFileName: string, templateFileName: string) =
+        this.initFieldsTransformInfoProperties()
+        this.name = name
+        this.label = label
+        this.description = description
+        this.objectFileName = objectFileName
+        this.templateFileName = templateFileName
+        this.objectConfigFileName = objectConfigFileName
 
-    def getName(self) -> str:
-        return self.name
-    
+proc newTransformInfoProperties*(name: string, label: string, description: string, objectFileName: string, objectConfigFileName: string, templateFileName: string): TransformInfoProperties =
+    result = TransformInfoProperties()
+    initTransformInfoProperties(result, name, label, description, objectFileName, objectConfigFileName, templateFileName)
 
-    def getLabel(self) -> str:
-        return self.label
-    
+method setName*(this: TransformInfoProperties, value: string) {.base.} =
+        this.name = value
 
-    def getDescription(self) -> str:
-        return self.description
-    
+method setDescription*(this: TransformInfoProperties, value: string) {.base.} =
+        this.description = value
 
-    def getViewFile(self) -> str:
-        return self.objectFileName
-    
+method setViewFile*(this: TransformInfoProperties, value: string) {.base.} =
+        this.objectFileName = value
 
-    def getTemplateFile(self) -> str:
-        return self.templateFileName
-    
+method setTemplateFile*(this: TransformInfoProperties, value: string) {.base.} =
+        this.templateFileName = value
 
-    def getObjectConfigFile(self) -> str:
-        return self.objectConfigFileName
+method setObjectConfigFile*(this: TransformInfoProperties, value: string) {.base.} =
+        this.objectConfigFileName = value
 
+method getName*(this: TransformInfoProperties): string {.base, discardable.} =
+        return this.name
+
+method getLabel*(this: TransformInfoProperties): string {.base, discardable.} =
+        return this.label
+
+method getDescription*(this: TransformInfoProperties): string {.base, discardable.} =
+        return this.description
+
+method getViewFile*(this: TransformInfoProperties): string {.base, discardable.} =
+        return this.objectFileName
+
+method getTemplateFile*(this: TransformInfoProperties): string {.base, discardable.} =
+        return this.templateFileName
+
+method getObjectConfigFile*(this: TransformInfoProperties): string {.base, discardable.} =
+        return this.objectConfigFileName
 

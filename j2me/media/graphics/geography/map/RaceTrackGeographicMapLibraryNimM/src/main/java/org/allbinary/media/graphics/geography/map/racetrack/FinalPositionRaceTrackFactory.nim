@@ -61,3 +61,10 @@ proc getInstance*(t: typedesc[FinalPositionRaceTrackFactory]): int32 {.discardab
 proc reset*(t: typedesc[FinalPositionRaceTrackFactory]) =
         FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION
 
+when defined(jStaticCheck):
+    proc jStaticCheckFinalPositionRaceTrackFactory() {.used.} =
+        discard FinalPositionRaceTrackFactory.getInstance()
+        FinalPositionRaceTrackFactory.reset()
+        discard FinalPositionRaceTrackFactory.index
+
+

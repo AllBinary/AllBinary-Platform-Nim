@@ -1,60 +1,79 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
 #ActualPlatform
-class PreLogUtil:
-    LABEL: str = "org.allbinary"
-    
+type
+    PreLogUtil* = ref object of JObject
 
-    def __init__(self) -> None:
-        pass
-    
+proc newPreLogUtil*(): PreLogUtil
+proc initPreLogUtil*(this: PreLogUtil)
+proc put*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string)
+proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string, exception: JObject)
+proc putS*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string)
+proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject)
 
-    @staticmethod
-    def put(specialMessage: str, anyType: object, functionName: str) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
+var PreLogUtil_LABELValue: string
+var PreLogUtil_LABELSet = false
+proc LABEL*(t: typedesc[PreLogUtil]): string =
+    if not PreLogUtil_LABELSet:
+        PreLogUtil_LABELSet = true
+        PreLogUtil_LABELValue = "org.allbinary"
+    PreLogUtil_LABELValue
+
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/communication/log/LogFormatUtil as LogFormatUtilModule
+export LogFormatUtilModule
+
+
+proc initPreLogUtil*(this: PreLogUtil) =
+        discard
+        discard
+
+proc newPreLogUtil*(): PreLogUtil =
+    result = PreLogUtil()
+    initPreLogUtil(result)
+
+proc put*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string) =
         PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT)
-    
 
-    @staticmethod
-    def putOE(specialMessage: str, anyType: object, functionName: str, exception: object) -> None:
-        from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
-        className: str = PreLogUtil.LABEL
-        actualClassName: str = type(anyType).__module__ + "." + type(anyType).__qualname__
-        if actualClassName is not None:
+proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string, exception: JObject) =
+        var className: string = PreLogUtil.LABEL
+        var actualClassName: string = jClassName(anyType)
+        if (not jIsNil(actualClassName)):
             className = actualClassName
-        message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+        let message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
         android.util.Log.i(PreLogUtil.LABEL, message)
-    
 
-    @staticmethod
-    def putS(specialMessage: str, className: str, functionName: str) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc putS*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string) =
         PreLogUtil.putSE(specialMessage, className, functionName, NullUtil.getInstance().NULL_OBJECT)
-    
 
-    @staticmethod
-    def putSE(specialMessage: str, className: str, functionName: str, exception: object) -> None:
-        from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
-        message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject) =
+        let message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
         android.util.Log.i(className, message)
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+
+when defined(jStaticCheck):
+    proc jStaticCheckPreLogUtil() {.used.} =
+        PreLogUtil.put(default(string), default(JObject), default(string))
+        PreLogUtil.putOE(default(string), default(JObject), default(string), default(JObject))
+        PreLogUtil.putS(default(string), default(string), default(string))
+        PreLogUtil.putSE(default(string), default(string), default(string), default(JObject))
 
 

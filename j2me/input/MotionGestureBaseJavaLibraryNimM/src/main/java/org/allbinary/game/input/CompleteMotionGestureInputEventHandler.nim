@@ -40,6 +40,7 @@ method removeAllListeners*(this: CompleteMotionGestureInputEventHandler)
 method removeListener*(this: CompleteMotionGestureInputEventHandler, eventListenerInterface: EventListenerInterface)
 method fireEvent*(this: CompleteMotionGestureInputEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: CompleteMotionGestureInputEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
 export EventStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -56,6 +57,7 @@ proc SINGLETON*(t: typedesc[CompleteMotionGestureInputEventHandler]): CompleteMo
         CompleteMotionGestureInputEventHandler_SINGLETONSet = true
         CompleteMotionGestureInputEventHandler_SINGLETONValue = newCompleteMotionGestureInputEventHandler()
     CompleteMotionGestureInputEventHandler_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCompleteMotionGestureInputEventHandler(this: CompleteMotionGestureInputEventHandler) =
@@ -101,6 +103,12 @@ method fireEvent*(this: CompleteMotionGestureInputEventHandler, eventObject: All
 method process*(this: CompleteMotionGestureInputEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let completeMotionGestureInputEventListenerInterface: CompleteMotionGestureInputEventListenerInterface = CompleteMotionGestureInputEventListenerInterface(JObject(eventListenerInterface))
         completeMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckCompleteMotionGestureInputEventHandler() {.used.} =
+        discard CompleteMotionGestureInputEventHandler.getInstance()
+        discard CompleteMotionGestureInputEventHandler.SINGLETON
+
 
 when declared(newCompleteMotionGestureInputEventHandlerHook0):
     newCompleteMotionGestureInputEventHandlerHook0 = proc (): BasicEventHandler = newCompleteMotionGestureInputEventHandler()

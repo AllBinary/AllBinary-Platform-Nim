@@ -28,6 +28,7 @@ proc initPlayerType*(this: PlayerType, name: string, value: int32)
 method getId*(this: PlayerType): int32 {.base, discardable.}
 method getName*(this: PlayerType): string {.base, discardable.}
 method toString*(this: PlayerType): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

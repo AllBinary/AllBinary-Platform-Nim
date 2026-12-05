@@ -40,6 +40,7 @@ proc createFactory*(t: typedesc[PooledImageArrayRotationAnimationFactory], image
 proc createDXY*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.}
 method getInstance*(this: PooledImageArrayRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: PooledImageArrayRotationAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
 export GameConfigurationCentralModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -86,4 +87,10 @@ method getInstance*(this: PooledImageArrayRotationAnimationFactory, instanceId: 
 
 method setInitialScale*(this: PooledImageArrayRotationAnimationFactory, scaleProperties: ScaleProperties) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckPooledImageArrayRotationAnimationFactory() {.used.} =
+        discard PooledImageArrayRotationAnimationFactory.createFactory(default(Image), default(AnimationBehaviorFactory))
+        discard PooledImageArrayRotationAnimationFactory.createDXY(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+
 

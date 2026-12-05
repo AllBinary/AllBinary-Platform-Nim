@@ -1,77 +1,120 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.game.skill
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GameSkillType* = ref object of JObject
+        SPELL_GAME_SKILL_TYPE*: string
+        name*: string
 
-
-class GameSkillType:
-    MANA: GameSkillType = None
-    REPLENISH: GameSkillType = None
-    TIMED: GameSkillType = None
-    ATTACK: GameSkillType = None
-    TRANSPORT: GameSkillType = None
-
-    def _init_fields(self) -> None:
-        self.SPELL_GAME_SKILL_TYPE: str = "SpellGameSkillType: "
-        self.name: str = None
-    
-
-    def __init__(self, name: str) -> None:
-        self._init_fields()
-        self.setName(name)
-    
-
-    def getName(self) -> str:
-        return self.name
-    
-
-    def setName(self, name: str) -> None:
-        self.name = name
-    
-
-    def toString(self) -> str:
-        return self.SPELL_GAME_SKILL_TYPE + self.getName()
-
-    def __str__(self) -> str:
-        return self.toString()
+proc newGameSkillType*(name: string): GameSkillType
+proc initGameSkillType*(this: GameSkillType, name: string)
+method getName*(this: GameSkillType): string {.base, discardable.}
+method setName*(this: GameSkillType, name: string) {.base.}
+method toString*(this: GameSkillType): string {.discardable.}
 
 
-def _GameSkillType_MANA() -> object:
-    return GameSkillType("Mana")
+var GameSkillType_MANAValue: GameSkillType
+var GameSkillType_MANASet = false
+proc MANA*(t: typedesc[GameSkillType]): GameSkillType =
+    if not GameSkillType_MANASet:
+        GameSkillType_MANASet = true
+        GameSkillType_MANAValue = newGameSkillType("Mana")
+    GameSkillType_MANAValue
+proc `MANA=`*(t: typedesc[GameSkillType], value: GameSkillType) =
+    GameSkillType_MANASet = true
+    GameSkillType_MANAValue = value
 
-lazy_static(GameSkillType, "MANA", _GameSkillType_MANA)
+var GameSkillType_REPLENISHValue: GameSkillType
+var GameSkillType_REPLENISHSet = false
+proc REPLENISH*(t: typedesc[GameSkillType]): GameSkillType =
+    if not GameSkillType_REPLENISHSet:
+        GameSkillType_REPLENISHSet = true
+        GameSkillType_REPLENISHValue = newGameSkillType("Replenish")
+    GameSkillType_REPLENISHValue
+proc `REPLENISH=`*(t: typedesc[GameSkillType], value: GameSkillType) =
+    GameSkillType_REPLENISHSet = true
+    GameSkillType_REPLENISHValue = value
 
-def _GameSkillType_REPLENISH() -> object:
-    return GameSkillType("Replenish")
+var GameSkillType_TIMEDValue: GameSkillType
+var GameSkillType_TIMEDSet = false
+proc TIMED*(t: typedesc[GameSkillType]): GameSkillType =
+    if not GameSkillType_TIMEDSet:
+        GameSkillType_TIMEDSet = true
+        GameSkillType_TIMEDValue = newGameSkillType("Timed")
+    GameSkillType_TIMEDValue
+proc `TIMED=`*(t: typedesc[GameSkillType], value: GameSkillType) =
+    GameSkillType_TIMEDSet = true
+    GameSkillType_TIMEDValue = value
 
-lazy_static(GameSkillType, "REPLENISH", _GameSkillType_REPLENISH)
+var GameSkillType_ATTACKValue: GameSkillType
+var GameSkillType_ATTACKSet = false
+proc ATTACK*(t: typedesc[GameSkillType]): GameSkillType =
+    if not GameSkillType_ATTACKSet:
+        GameSkillType_ATTACKSet = true
+        GameSkillType_ATTACKValue = newGameSkillType("Attack")
+    GameSkillType_ATTACKValue
+proc `ATTACK=`*(t: typedesc[GameSkillType], value: GameSkillType) =
+    GameSkillType_ATTACKSet = true
+    GameSkillType_ATTACKValue = value
 
-def _GameSkillType_TIMED() -> object:
-    return GameSkillType("Timed")
+var GameSkillType_TRANSPORTValue: GameSkillType
+var GameSkillType_TRANSPORTSet = false
+proc TRANSPORT*(t: typedesc[GameSkillType]): GameSkillType =
+    if not GameSkillType_TRANSPORTSet:
+        GameSkillType_TRANSPORTSet = true
+        GameSkillType_TRANSPORTValue = newGameSkillType("Transport")
+    GameSkillType_TRANSPORTValue
+proc `TRANSPORT=`*(t: typedesc[GameSkillType], value: GameSkillType) =
+    GameSkillType_TRANSPORTSet = true
+    GameSkillType_TRANSPORTValue = value
 
-lazy_static(GameSkillType, "TIMED", _GameSkillType_TIMED)
 
-def _GameSkillType_ATTACK() -> object:
-    return GameSkillType("Attack")
+# Java field initializers run after the base initializer
+proc initFieldsGameSkillType(this: GameSkillType) =
+    this.SPELL_GAME_SKILL_TYPE = "SpellGameSkillType: "
+    this.name = ""
+    discard
 
-lazy_static(GameSkillType, "ATTACK", _GameSkillType_ATTACK)
+proc initGameSkillType*(this: GameSkillType, name: string) =
+        this.initFieldsGameSkillType()
+        this.setName(name)
 
-def _GameSkillType_TRANSPORT() -> object:
-    return GameSkillType("Transport")
+proc newGameSkillType*(name: string): GameSkillType =
+    result = GameSkillType()
+    initGameSkillType(result, name)
 
-lazy_static(GameSkillType, "TRANSPORT", _GameSkillType_TRANSPORT)
+method getName*(this: GameSkillType): string {.base, discardable.} =
+        return this.name
+
+method setName*(this: GameSkillType, name: string) {.base.} =
+        this.name = name
+
+method toString*(this: GameSkillType): string {.discardable.} =
+        return jstr(this.SPELL_GAME_SKILL_TYPE) & jstr(this.getName())
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameSkillType() {.used.} =
+        discard GameSkillType.MANA
+        discard GameSkillType.REPLENISH
+        discard GameSkillType.TIMED
+        discard GameSkillType.ATTACK
+        discard GameSkillType.TRANSPORT
+
 

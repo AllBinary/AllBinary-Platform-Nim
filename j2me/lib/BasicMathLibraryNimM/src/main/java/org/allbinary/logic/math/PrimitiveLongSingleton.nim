@@ -29,6 +29,7 @@ type
 proc newPrimitiveLongSingleton*(): PrimitiveLongSingleton
 proc getInstance*(t: typedesc[PrimitiveLongSingleton]): PrimitiveLongSingleton {.discardable.}
 method getNumberFromChar*(this: PrimitiveLongSingleton, numberAsChar: uint16): int8 {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[PrimitiveLongSingleton]): PrimitiveLongSingleton =
         PrimitiveLongSingleton_instanceSet = true
         PrimitiveLongSingleton_instanceValue = newPrimitiveLongSingleton()
     PrimitiveLongSingleton_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPrimitiveLongSingleton(this: PrimitiveLongSingleton) =
@@ -68,4 +70,10 @@ method getNumberFromChar*(this: PrimitiveLongSingleton, numberAsChar: uint16): i
                 if this.NUMBER_CHAR_ARRAY[index] == numberAsChar:
                     return this.NUMBER_ARRAY[index]
         raise newJException("Exception", newStringMaker().append("numberAsChar was not in array: ").appendchar(numberAsChar).toString())
+
+when defined(jStaticCheck):
+    proc jStaticCheckPrimitiveLongSingleton() {.used.} =
+        discard PrimitiveLongSingleton.getInstance()
+        discard PrimitiveLongSingleton.instance
+
 

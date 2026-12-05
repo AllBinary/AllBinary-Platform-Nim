@@ -39,6 +39,7 @@ method isValidNotRequired*(this: StringValidationUtil, value: string, min: int32
 method isValidNotRequiredNumber*(this: StringValidationUtil, value: string, min: int32, max: int32): bool {.base, discardable.}
 method isEmpty*(this: StringValidationUtil, string: string): bool {.base, discardable.}
 
+
 var StringValidationUtil_instanceValue: StringValidationUtil
 var StringValidationUtil_instanceSet = false
 proc instance*(t: typedesc[StringValidationUtil]): StringValidationUtil =
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[StringValidationUtil]): StringValidationUtil =
         StringValidationUtil_instanceSet = true
         StringValidationUtil_instanceValue = newStringValidationUtil()
     StringValidationUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsStringValidationUtil(this: StringValidationUtil) =
@@ -120,4 +122,10 @@ method isEmpty*(this: StringValidationUtil, string: string): bool {.base, discar
             return false
         else:
             return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckStringValidationUtil() {.used.} =
+        discard StringValidationUtil.getInstance()
+        discard StringValidationUtil.instance
+
 

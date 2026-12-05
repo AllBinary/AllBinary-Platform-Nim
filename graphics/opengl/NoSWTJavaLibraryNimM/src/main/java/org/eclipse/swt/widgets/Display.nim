@@ -25,6 +25,7 @@ proc newDisplay*(): Display
 method sleep*(this: Display) {.base.}
 
 
+
 proc initDisplay*(this: Display) =
     discard
 

@@ -23,6 +23,9 @@ export MovementModule
 type
     MovementCompositeInterface* = ref object of JObject
 
+proc newMovementCompositeInterface*(): MovementCompositeInterface = MovementCompositeInterface()
+
+
 
 method getMovement*(this: MovementCompositeInterface): Movement {.base, discardable.} =
         raise newJException("AbstractMethodError", "getMovement")

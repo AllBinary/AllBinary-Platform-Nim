@@ -1,205 +1,227 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/game/configuration/feature/Feature as FeatureModule
+export FeatureModule
+import org/allbinary/graphics/opengles/OpenGLFeature as OpenGLFeatureModule
+export OpenGLFeatureModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLConfiguration* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        opengl*: bool
+        `type`*: OpenGLFeature
+        imageColor*: OpenGLFeature
+        color*: OpenGLFeature
+        versionSelector*: OpenGLFeature
+
+proc newOpenGLConfiguration*(): OpenGLConfiguration
+proc initOpenGLConfiguration*(this: OpenGLConfiguration)
+proc getInstance*(t: typedesc[OpenGLConfiguration]): OpenGLConfiguration {.discardable.}
+method write*(this: OpenGLConfiguration) {.base.}
+method init*(this: OpenGLConfiguration) {.base.}
+method update*(this: OpenGLConfiguration, gameFeature: Feature, colorLocked: bool) {.base.}
+method setOpenGL*(this: OpenGLConfiguration, opengl: bool) {.base.}
+method isOpenGL*(this: OpenGLConfiguration): bool {.base, discardable.}
+method setImageColor*(this: OpenGLConfiguration, imageColor: OpenGLFeature) {.base.}
+method getImageColor*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.}
+method setColor*(this: OpenGLConfiguration, color: OpenGLFeature) {.base.}
+method getColor*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.}
+method setVersionSelector*(this: OpenGLConfiguration, versionSelector: OpenGLFeature) {.base.}
+method getVersionSelector*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.}
+method setType*(this: OpenGLConfiguration, `type`: OpenGLFeature) {.base.}
+method getType*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.}
+method toString*(this: OpenGLConfiguration): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/game/configuration/event/ChangedGameFeatureListener as ChangedGameFeatureListenerModule
+export ChangedGameFeatureListenerModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule
+export MainFeatureFactoryModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
+
+var OpenGLConfiguration_instanceValue: JObject
+var OpenGLConfiguration_instanceSet = false
+proc instance*(t: typedesc[OpenGLConfiguration]): JObject =
+    if not OpenGLConfiguration_instanceSet:
+        OpenGLConfiguration_instanceSet = true
+        OpenGLConfiguration_instanceValue = NullUtil.getInstance().NULL_OBJECT
+    OpenGLConfiguration_instanceValue
+proc `instance=`*(t: typedesc[OpenGLConfiguration], value: JObject) =
+    OpenGLConfiguration_instanceSet = true
+    OpenGLConfiguration_instanceValue = value
 
 
-class OpenGLConfiguration:
-    instance: object = None
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLConfiguration(this: OpenGLConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.opengl = false
+    this.`type` = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
+    this.imageColor = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+    this.color = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+    this.versionSelector = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.opengl: bool = False
-        self.type_: OpenGLFeature = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
-        self.imageColor: OpenGLFeature = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-        self.color: OpenGLFeature = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-        self.versionSelector: OpenGLFeature = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
-    
-
-    @staticmethod
-    def getInstance() -> OpenGLConfiguration:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getInstance*(t: typedesc[OpenGLConfiguration]): OpenGLConfiguration {.discardable.} =
         if OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT:
-            OpenGLConfiguration.instance = OpenGLConfiguration()
-        return OpenGLConfiguration.instance
-    
+            OpenGLConfiguration.instance = newOpenGLConfiguration()
+        return OpenGLConfiguration(JObject(OpenGLConfiguration.instance))
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initOpenGLConfiguration*(this: OpenGLConfiguration) =
+        this.initFieldsOpenGLConfiguration()
+        discard
 
-    def write(self) -> None:
-        pass
-    
+proc newOpenGLConfiguration*(): OpenGLConfiguration =
+    result = OpenGLConfiguration()
+    initOpenGLConfiguration(result)
 
-    # throws Exception
-    def init(self) -> None:
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.game.configuration.event.ChangedGameFeatureListener import ChangedGameFeatureListener
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-        features: Features = Features.getInstance()
+method write*(this: OpenGLConfiguration) {.base.} =
+        discard
+
+method init*(this: OpenGLConfiguration) {.base.} =
+        let features: Features = Features.getInstance()
         if ChangedGameFeatureListener.getInstance().isChangedFeature(MainFeatureFactory.getInstance().STATIC):
-            if self.isOpenGL():
-                if not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
-                    self.logUtil.putF("Turning on OpenGL", self, self.commonStrings.INIT)
+            if this.isOpenGL():
+                if (not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):
+                    this.logUtil.putF("Turning on OpenGL", this, this.commonStrings.INIT)
                     features.addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-                    self.logUtil.putF("Using OpenGL Type Feature: " + str(self.getType()), self, self.commonStrings.INIT)
-                    features.addDefault(self.getType())
-                    self.logUtil.putF("Using OpenGL ImageColor Feature: " + str(self.getImageColor()), self, self.commonStrings.INIT)
-                    features.addDefault(self.getImageColor())
-                    self.logUtil.putF("Using OpenGL Color Feature: " + str(self.getColor()), self, self.commonStrings.INIT)
-                    features.addDefault(self.getColor())
-                    self.logUtil.putF("Using OpenGL Version Selector Feature: " + str(self.getVersionSelector()), self, self.commonStrings.INIT)
-                    features.addDefault(self.getVersionSelector())
+                    this.logUtil.putF(jstr("Using OpenGL Type Feature: ") & jstr(this.getType()), this, this.commonStrings.INIT)
+                    features.addDefault(this.getType())
+                    this.logUtil.putF(jstr("Using OpenGL ImageColor Feature: ") & jstr(this.getImageColor()), this, this.commonStrings.INIT)
+                    features.addDefault(this.getImageColor())
+                    this.logUtil.putF(jstr("Using OpenGL Color Feature: ") & jstr(this.getColor()), this, this.commonStrings.INIT)
+                    features.addDefault(this.getColor())
+                    this.logUtil.putF(jstr("Using OpenGL Version Selector Feature: ") & jstr(this.getVersionSelector()), this, this.commonStrings.INIT)
+                    features.addDefault(this.getVersionSelector())
             else:
-                self.logUtil.putF("OpenGL is Off", self, self.commonStrings.INIT)
+                this.logUtil.putF("OpenGL is Off", this, this.commonStrings.INIT)
         else:
-            if self.isOpenGL() and not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
-                PreLogUtil.put("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", self, self.commonStrings.INIT)
-        PreLogUtil.put(str(self), self, self.commonStrings.INIT)
-    
+            if this.isOpenGL() and (not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):
+                PreLogUtil.put("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", this, this.commonStrings.INIT)
+        PreLogUtil.put(this.toString(), this, this.commonStrings.INIT)
 
-    # throws Exception
-    def update(self, gameFeature: Feature, colorLocked: bool) -> None:
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.game.configuration.feature.Feature import Feature
-        from org.allbinary.game.configuration.feature.Features import Features
-        features: Features = Features.getInstance()
-        openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        modified: bool = False
-        if gameFeature == openGLFeatureFactory.OPENGL:
+method update*(this: OpenGLConfiguration, gameFeature: Feature, colorLocked: bool) {.base.} =
+        let features: Features = Features.getInstance()
+        let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        var modified: bool = false
+        if (jSame(gameFeature, openGLFeatureFactory.OPENGL)):
             if features.isFeature(gameFeature):
-                if not self.isOpenGL():
-                    self.setOpenGL(True)
-                    modified = True
+                if (not this.isOpenGL()):
+                    this.setOpenGL(true)
+                    modified = true
             else:
-                if self.isOpenGL():
-                    self.setOpenGL(False)
-                    modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD:
+                if this.isOpenGL():
+                    this.setOpenGL(false)
+                    modified = true
+        if (jSame(gameFeature, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) or (jSame(gameFeature, openGLFeatureFactory.OPENGL_AS_GAME_THREAD)):
             if features.isFeature(gameFeature):
-                if gameFeature != self.getType():
-                    self.setType(gameFeature)
-                    modified = True
-        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
+                if (not jSame(gameFeature, this.getType())):
+                    this.setType(OpenGLFeature(JObject(gameFeature)))
+                    modified = true
+        if (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) or (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_565)) or (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888)):
             if features.isFeature(gameFeature):
-                if self.getImageColor() != gameFeature:
-                    self.setImageColor(gameFeature)
+                if (not jSame(this.getImageColor(), gameFeature)):
+                    this.setImageColor(OpenGLFeature(JObject(gameFeature)))
                     if colorLocked:
-                        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:
-                            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565:
-                            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-                        elif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888:
-                            self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
-                    modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:
+                        if (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)):
+                            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
+                            discard
+                        elif (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_565)):
+                            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
+                            discard
+                        elif (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888)):
+                            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
+                    modified = true
+        if (jSame(gameFeature, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)) or (jSame(gameFeature, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)) or (jSame(gameFeature, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)):
             if features.isFeature(gameFeature):
-                if self.getColor() != gameFeature:
-                    self.setColor(gameFeature)
-                    modified = True
-        if gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature == openGLFeatureFactory.OPENGL_MINIMUM:
+                if (not jSame(this.getColor(), gameFeature)):
+                    this.setColor(OpenGLFeature(JObject(gameFeature)))
+                    modified = true
+        if (jSame(gameFeature, openGLFeatureFactory.OPENGL_AUTO_SELECT)) or (jSame(gameFeature, openGLFeatureFactory.OPENGL_MINIMUM)):
             if features.isFeature(gameFeature):
-                self.setVersionSelector(gameFeature)
-            modified = True
-    
+                this.setVersionSelector(OpenGLFeature(JObject(gameFeature)))
+            modified = true
 
-    def setOpenGL(self, opengl: bool) -> None:
-        self.opengl = opengl
-    
+method setOpenGL*(this: OpenGLConfiguration, opengl: bool) {.base.} =
+        this.opengl = opengl
 
-    def isOpenGL(self) -> bool:
-        return self.opengl
-    
+method isOpenGL*(this: OpenGLConfiguration): bool {.base, discardable.} =
+        return this.opengl
 
-    def setImageColor(self, imageColor: OpenGLFeature) -> None:
-        self.imageColor = imageColor
-    
+method setImageColor*(this: OpenGLConfiguration, imageColor: OpenGLFeature) {.base.} =
+        this.imageColor = imageColor
 
-    def getImageColor(self) -> OpenGLFeature:
-        return self.imageColor
-    
+method getImageColor*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.} =
+        return this.imageColor
 
-    def setColor(self, color: OpenGLFeature) -> None:
-        self.color = color
-    
+method setColor*(this: OpenGLConfiguration, color: OpenGLFeature) {.base.} =
+        this.color = color
 
-    def getColor(self) -> OpenGLFeature:
-        return self.color
-    
+method getColor*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.} =
+        return this.color
 
-    def setVersionSelector(self, versionSelector: OpenGLFeature) -> None:
-        self.versionSelector = versionSelector
-    
+method setVersionSelector*(this: OpenGLConfiguration, versionSelector: OpenGLFeature) {.base.} =
+        this.versionSelector = versionSelector
 
-    def getVersionSelector(self) -> OpenGLFeature:
-        return self.versionSelector
-    
+method getVersionSelector*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.} =
+        return this.versionSelector
 
-    def setType(self, type_: OpenGLFeature) -> None:
-        self.type_ = type_
-    
+method setType*(this: OpenGLConfiguration, `type`: OpenGLFeature) {.base.} =
+        this.`type` = `type`
 
-    def getType(self) -> OpenGLFeature:
-        return self.type_
-    
+method getType*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.} =
+        return this.`type`
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringBuffer: StringMaker = StringMaker()
-        stringUtil: StringUtil = StringUtil.getInstance()
+method toString*(this: OpenGLConfiguration): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        let stringUtil: StringUtil = StringUtil.getInstance()
         stringBuffer.append(" isOpenGL: ")
-        stringBuffer.appendboolean(self.isOpenGL())
+        stringBuffer.appendboolean(this.isOpenGL())
         stringBuffer.append(" VersionSelector: ")
-        stringBuffer.append(stringUtil.toString(self.getVersionSelector()))
+        stringBuffer.append(stringUtil.toString(this.getVersionSelector()))
         stringBuffer.append(" Type: ")
-        stringBuffer.append(stringUtil.toString(self.getType()))
+        stringBuffer.append(stringUtil.toString(this.getType()))
         stringBuffer.append(" Image Color: ")
-        stringBuffer.append(stringUtil.toString(self.getImageColor()))
+        stringBuffer.append(stringUtil.toString(this.getImageColor()))
         stringBuffer.append(" Color: ")
-        stringBuffer.append(stringUtil.toString(self.getColor()))
-        return str(stringBuffer)
+        stringBuffer.append(stringUtil.toString(this.getColor()))
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.game.configuration.event.ChangedGameFeatureListener import ChangedGameFeatureListener
-# from org.allbinary.game.configuration.feature.Feature import Feature
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLConfiguration() {.used.} =
+        discard OpenGLConfiguration.getInstance()
+        discard OpenGLConfiguration.instance
 
-
-def _OpenGLConfiguration_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(OpenGLConfiguration, "instance", _OpenGLConfiguration_instance)
 

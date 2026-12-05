@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.head.meta
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HtmlMetasData* = ref object of JObject
+        NAME*: string
+
+proc newHtmlMetasData*(): HtmlMetasData
+proc initHtmlMetasData*(this: HtmlMetasData)
+proc getInstance*(t: typedesc[HtmlMetasData]): HtmlMetasData {.discardable.}
 
 
-class HtmlMetasData:
-    instance: HtmlMetasData = None
+var HtmlMetasData_instanceValue: HtmlMetasData
+var HtmlMetasData_instanceSet = false
+proc instance*(t: typedesc[HtmlMetasData]): HtmlMetasData =
+    if not HtmlMetasData_instanceSet:
+        HtmlMetasData_instanceSet = true
+        HtmlMetasData_instanceValue = newHtmlMetasData()
+    HtmlMetasData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "HTMLMETAS_NAME"
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsHtmlMetasData(this: HtmlMetasData) =
+    this.NAME = "HTMLMETAS_NAME"
+    discard
 
-    @staticmethod
-    def getInstance() -> HtmlMetasData:
+proc initHtmlMetasData*(this: HtmlMetasData) =
+        this.initFieldsHtmlMetasData()
+        discard
+
+proc newHtmlMetasData*(): HtmlMetasData =
+    result = HtmlMetasData()
+    initHtmlMetasData(result)
+
+proc getInstance*(t: typedesc[HtmlMetasData]): HtmlMetasData {.discardable.} =
         return HtmlMetasData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckHtmlMetasData() {.used.} =
+        discard HtmlMetasData.getInstance()
+        discard HtmlMetasData.instance
 
-def _HtmlMetasData_instance() -> object:
-    return HtmlMetasData()
-
-lazy_static(HtmlMetasData, "instance", _HtmlMetasData_instance)
 

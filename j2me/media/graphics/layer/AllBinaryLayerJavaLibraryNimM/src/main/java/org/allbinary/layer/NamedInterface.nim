@@ -21,6 +21,9 @@ import allbinary_java
 type
     NamedInterface* = ref object of JObject
 
+proc newNamedInterface*(): NamedInterface = NamedInterface()
+
+
 
 method getName*(this: NamedInterface): string {.base, discardable.} =
         raise newJException("AbstractMethodError", "getName")

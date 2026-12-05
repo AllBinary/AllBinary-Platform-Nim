@@ -19,6 +19,7 @@ proc newNullDisplayable*(): NullDisplayable
 proc initNullDisplayable*(this: NullDisplayable)
 proc getInstance*(t: typedesc[NullDisplayable]): NullDisplayable {.discardable.}
 method paint*(this: NullDisplayable, graphics: Graphics)
+
 import org/allbinary/canvas/GameStatisticsFactory as GameStatisticsFactoryModule
 export GameStatisticsFactoryModule
 
@@ -29,6 +30,7 @@ proc SINGLETON*(t: typedesc[NullDisplayable]): NullDisplayable =
         NullDisplayable_SINGLETONSet = true
         NullDisplayable_SINGLETONValue = newNullDisplayable()
     NullDisplayable_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullDisplayable(this: NullDisplayable) =
@@ -49,6 +51,12 @@ proc newNullDisplayable*(): NullDisplayable =
 
 method paint*(this: NullDisplayable, graphics: Graphics) =
         this.baseGameStatistics.nextRefresh()
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullDisplayable() {.used.} =
+        discard NullDisplayable.getInstance()
+        discard NullDisplayable.SINGLETON
+
 
 when declared(newNullDisplayableHook0):
     newNullDisplayableHook0 = proc (): Canvas = newNullDisplayable()

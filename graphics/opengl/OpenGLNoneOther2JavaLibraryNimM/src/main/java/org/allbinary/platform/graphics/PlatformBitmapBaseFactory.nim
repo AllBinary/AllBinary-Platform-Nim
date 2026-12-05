@@ -28,6 +28,7 @@ type
 proc newPlatformBitmapBaseFactory*(): PlatformBitmapBaseFactory
 method createBitmap*(this: PlatformBitmapBaseFactory, image: Image): PlatformBitmapBase {.base, discardable.}
 
+
 var PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYValue: PlatformBitmapBaseFactory
 var PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYSet = false
 proc NULL_PLATFORM_BITMAP_BASE_FACTORY*(t: typedesc[PlatformBitmapBaseFactory]): PlatformBitmapBaseFactory =
@@ -35,6 +36,7 @@ proc NULL_PLATFORM_BITMAP_BASE_FACTORY*(t: typedesc[PlatformBitmapBaseFactory]):
         PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYSet = true
         PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYValue = newPlatformBitmapBaseFactory()
     PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYValue
+
 
 proc initPlatformBitmapBaseFactory*(this: PlatformBitmapBaseFactory) =
     discard
@@ -45,4 +47,9 @@ proc newPlatformBitmapBaseFactory*(): PlatformBitmapBaseFactory =
 
 method createBitmap*(this: PlatformBitmapBaseFactory, image: Image): PlatformBitmapBase {.base, discardable.} =
         return PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformBitmapBaseFactory() {.used.} =
+        discard PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY
+
 

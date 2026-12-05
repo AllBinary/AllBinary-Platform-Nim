@@ -29,6 +29,7 @@ proc newCollidableBaseBehaviorFactory*(): CollidableBaseBehaviorFactory
 method createBehavior*(this: CollidableBaseBehaviorFactory): CollidableBaseBehavior {.discardable.}
 
 
+
 proc initCollidableBaseBehaviorFactory*(this: CollidableBaseBehaviorFactory) =
     discard
 

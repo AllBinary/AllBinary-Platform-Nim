@@ -1,41 +1,51 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/MachineAccessControlAddressInterface as MachineAccessControlAddressInterfaceModule
+export MachineAccessControlAddressInterfaceModule
 
-from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-from org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface import MachineAccessControlAddressInterface
+type
+    MachineAccessControlAddress* = ref object of HardwareComponentInterface
+
+converter jAsMachineAccessControlAddressInterface*(value: MachineAccessControlAddress): MachineAccessControlAddressInterface = cast[MachineAccessControlAddressInterface](value)
+proc newMachineAccessControlAddress*(): MachineAccessControlAddress
+proc initMachineAccessControlAddress*(this: MachineAccessControlAddress)
+method compareTo*(this: MachineAccessControlAddress, componentInterface: HardwareComponentInterface): bool {.discardable.}
+method toString*(this: MachineAccessControlAddress): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class MachineAccessControlAddress(HardwareComponentInterface, MachineAccessControlAddressInterface):
-    
+proc initMachineAccessControlAddress*(this: MachineAccessControlAddress) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newMachineAccessControlAddress*(): MachineAccessControlAddress =
+    result = MachineAccessControlAddress()
+    initMachineAccessControlAddress(result)
 
-    def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
-        return True
-    
+method compareTo*(this: MachineAccessControlAddress, componentInterface: HardwareComponentInterface): bool {.discardable.} =
+        return true
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method toString*(this: MachineAccessControlAddress): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringUtil import StringUtil
-
 

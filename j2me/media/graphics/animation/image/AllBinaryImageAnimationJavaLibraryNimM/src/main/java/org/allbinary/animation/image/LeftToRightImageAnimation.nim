@@ -38,6 +38,7 @@ method previousFrame*(this: LeftToRightImageAnimation)
 method setFrame*(this: LeftToRightImageAnimation, index: int32)
 method update*(this: LeftToRightImageAnimation) {.base.}
 method paintXY*(this: LeftToRightImageAnimation, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -64,6 +65,7 @@ proc newLeftToRightImageAnimation*(image: Image, sequenceArray: JArray[int32], a
 method nextFrame*(this: LeftToRightImageAnimation) =
         if this.getSequence()[0] == -1:
             jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+            discard
         else:
             jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
         this.update()
@@ -71,6 +73,7 @@ method nextFrame*(this: LeftToRightImageAnimation) =
 method previousFrame*(this: LeftToRightImageAnimation) =
         if this.getSequence()[0] == -1:
             jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+            discard
         else:
             jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
         this.update()

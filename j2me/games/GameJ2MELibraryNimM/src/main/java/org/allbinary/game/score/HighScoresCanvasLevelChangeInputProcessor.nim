@@ -46,6 +46,7 @@ method open*(this: HighScoresCanvasLevelChangeInputProcessor)
 method close*(this: HighScoresCanvasLevelChangeInputProcessor)
 method update*(this: HighScoresCanvasLevelChangeInputProcessor)
 method paint*(this: HighScoresCanvasLevelChangeInputProcessor, graphics: Graphics)
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import javax/microedition/lcdui/Font as FontModule
@@ -101,6 +102,7 @@ method update*(this: HighScoresCanvasLevelChangeInputProcessor) =
                 let key: int32 = GameKeyEventUtil.getKey(anyType)
                 if key == Canvas.RIGHT:
                     this.getHighScoresCanvas().getGameInfo().nextGameLevel()
+                    discard
                 elif key == Canvas.LEFT:
                     this.getHighScoresCanvas().getGameInfo().previousGameLevel()
                 this.getHighScoresCanvas().executeUpdate()

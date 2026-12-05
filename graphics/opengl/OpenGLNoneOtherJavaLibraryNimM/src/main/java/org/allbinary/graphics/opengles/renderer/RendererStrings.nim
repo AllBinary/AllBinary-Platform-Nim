@@ -29,6 +29,7 @@ type
 proc newRendererStrings*(): RendererStrings
 proc getInstance*(t: typedesc[RendererStrings]): RendererStrings {.discardable.}
 
+
 var RendererStrings_instanceValue: RendererStrings
 var RendererStrings_instanceSet = false
 proc instance*(t: typedesc[RendererStrings]): RendererStrings =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[RendererStrings]): RendererStrings =
         RendererStrings_instanceSet = true
         RendererStrings_instanceValue = newRendererStrings()
     RendererStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRendererStrings(this: RendererStrings) =
@@ -55,4 +57,10 @@ proc newRendererStrings*(): RendererStrings =
 
 proc getInstance*(t: typedesc[RendererStrings]): RendererStrings {.discardable.} =
         return RendererStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckRendererStrings() {.used.} =
+        discard RendererStrings.getInstance()
+        discard RendererStrings.instance
+
 

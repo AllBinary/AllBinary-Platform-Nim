@@ -1,107 +1,131 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.health
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import min3d/objectPrimitives/Rectangle as RectangleModule
+export RectangleModule
+import org/allbinary/graphics/threed/min3d/renderer/Object3dProcessor as Object3dProcessorModule
+export Object3dProcessorModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/game/health/HealthBarAnimation as HealthBarAnimationModule
+export HealthBarAnimationModule
 
-from org.allbinary.game.health.HealthBarAnimation import HealthBarAnimation
+type
+    HealthBarThreedAnimation* = ref object of HealthBarAnimation
+        rectangle*: Rectangle
+        basicColorFactoryOfHealthBarThreedAnimation*: BasicColorFactory
+        object3dProcessor*: Object3dProcessor
+
+proc newHealthBarThreedAnimation*(layerInterface: AllBinaryLayer, location: int32): HealthBarThreedAnimation
+proc initHealthBarThreedAnimation*(this: HealthBarThreedAnimation, layerInterface: AllBinaryLayer, location: int32)
+method updateColor*(this: HealthBarThreedAnimation) {.base.}
+method updateSize*(this: HealthBarThreedAnimation) {.base.}
+method onHealthChange*(this: HealthBarThreedAnimation, newX2: int32)
+method paintThreedXYZ*(this: HealthBarThreedAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
+
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import min3d/core/ColorBufferList as ColorBufferListModule
+export ColorBufferListModule
+import min3d/core/Number3dBufferList as Number3dBufferListModule
+export Number3dBufferListModule
+import min3d/vos/Number3d as Number3dModule
+export Number3dModule
+import org/allbinary/device/OpenGLESGraphics as OpenGLESGraphicsModule
+export OpenGLESGraphicsModule
+import org/allbinary/graphics/threed/min3d/renderer/Object3dProcessorUtil as Object3dProcessorUtilModule
+export Object3dProcessorUtilModule
+import org/allbinary/view/ViewPositionBase as ViewPositionBaseModule
+export ViewPositionBaseModule
 
 
-class HealthBarThreedAnimation(HealthBarAnimation):
-
-    def _init_fields(self) -> None:
-        from min3d.objectPrimitives.Rectangle import Rectangle
-        from org.allbinary.graphics.threed.min3d.renderer.Object3dProcessor import Object3dProcessor
-        from org.allbinary.graphics.threed.min3d.renderer.Object3dProcessorUtil import Object3dProcessorUtil
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        self.rectangle: Rectangle = None
-        self.basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
-        self.object3dProcessor: Object3dProcessor = Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor()
+# Java field initializers run after the base initializer
+proc initFieldsHealthBarThreedAnimation(this: HealthBarThreedAnimation) =
     
+    this.basicColorFactoryOfHealthBarThreedAnimation = BasicColorFactory.getInstance()
+    this.object3dProcessor = Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor()
+    discard
 
-    def __init__(self, layerInterface: AllBinaryLayer, location: int) -> None:
-        from min3d.objectPrimitives.Rectangle import Rectangle
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        super().__init__(layerInterface, location)
-        self._init_fields()
-        self.basicColor = self.basicColorFactory.GREEN
-        self.colorP = int(self.basicColor)
-        self.rectangle = Rectangle(0, 0, 1, 1, self.basicColor)
-        self.rectangle.setDoubleSidedEnabled(True)
-        self.rectangle.setNormalsEnabled(False)
-        self.rectangle.setTexturesEnabled(False)
-    
+proc initHealthBarThreedAnimation*(this: HealthBarThreedAnimation, layerInterface: AllBinaryLayer, location: int32) =
+        initHealthBarAnimation(this, layerInterface, location)
+        this.initFieldsHealthBarThreedAnimation()
+        this.basicColor = this.basicColorFactoryOfHealthBarThreedAnimation.GREEN
+        this.colorP = this.basicColor.intValue()
+        this.rectangle = newRectangle(0, 0, 1, 1, this.basicColor)
+        this.rectangle.setDoubleSidedEnabled(true)
+        this.rectangle.setNormalsEnabled(false)
+        this.rectangle.setTexturesEnabled(false)
 
-    def updateColor(self) -> None:
-        from min3d.core.ColorBufferList import ColorBufferList
-        colorBufferList: ColorBufferList = self.rectangle.getVertices().getColor4BufferList()
-        size: int = colorBufferList.size()
-        index = size
-        while (index := index - 1) >= 0:
-            colorBufferList.set(index, self.basicColor)
-    
+proc newHealthBarThreedAnimation*(layerInterface: AllBinaryLayer, location: int32): HealthBarThreedAnimation =
+    result = HealthBarThreedAnimation()
+    initHealthBarThreedAnimation(result, layerInterface, location)
 
-    def updateSize(self) -> None:
-        from min3d.core.Number3dBufferList import Number3dBufferList
-        number3dBufferList: Number3dBufferList = self.rectangle.getVertices().getPointsOnFacesNumber3dBufferList()
-        width: int = self.x2
-        height: int = self.thickness * 2
-        segsH: int = 1
-        segsW: int = 1
-        row: int = 0
-        col: int = 0
-        w: float = float(int(width / segsW))
-        h: float = float(int(height / segsH))
-        width5: float = float(width) / 2.0
-        height5: float = float(height) / 2.0
-        index: int = 0
-        for row in range(0, segsH + 1):
-            for col in range(0, segsW + 1):
-                number3dBufferList.set(((index := index + 1) - 1), float(col) * w - width5, float(row) * h - height5, 0.0)
-    
+method updateColor*(this: HealthBarThreedAnimation) {.base.} =
+        var colorBufferList: ColorBufferList = this.rectangle.getVertices().getColor4BufferList()
+        var size: int32 = colorBufferList.size()
+        block:
+            var index: int32 = size
+            while jPreDecrement(index) >= 0:
+                colorBufferList.set(index, this.basicColor)
 
-    def onHealthChange(self, newX2: int) -> None:
-        super().onHealthChange(newX2)
-        self.updateColor()
-        self.updateSize()
-    
+method updateSize*(this: HealthBarThreedAnimation) {.base.} =
+        let number3dBufferList: Number3dBufferList = this.rectangle.getVertices().getPointsOnFacesNumber3dBufferList()
+        var width: int32 = this.x2
+        var height: int32 = this.thickness *% 2
+        var segsH: int32 = 1
+        var segsW: int32 = 1
+        var row: int32 = 0
+        var col: int32 = 0
+        var w: float32 = float32(width div segsW)
+        var h: float32 = float32(height div segsH)
+        var width5: float32 = float32(float32(width)) / 2.0'f32
+        var height5: float32 = float32(float32(height)) / 2.0'f32
+        var index: int32 = 0
+        block:
+            row = 0
+            while row <= segsH:
+                defer: row = row +% 1
+                block:
+                    col = 0
+                    while col <= segsW:
+                        defer: col = col +% 1
+                        number3dBufferList.set(jPostIncrement(index), float32(col) * w - width5, float32(row) * h - height5, 0.0'f32)
 
-    def paintThreedXYZ(self, graphics: Graphics, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        from min3d.vos.Number3d import Number3d
-        from org.allbinary.device.OpenGLESGraphics import OpenGLESGraphics
-        from org.allbinary.view.ViewPositionBase import ViewPositionBase
-        openGLESGraphics: OpenGLESGraphics = graphics
-        gl: GL10 = openGLESGraphics.getGl10()
-        viewPosition: ViewPositionBase = self.allbinaryLayer.getViewPosition()
-        positionNumber3d: Number3d = self.rectangle.getPosition()
-        positionNumber3d.x = -(float(viewPosition.getX()))
-        positionNumber3d.z = -(float(viewPosition.getY()))
-        positionNumber3d.y = viewPosition.getZ() + self.allbinaryLayer.getHeight()
-        self.object3dProcessor.drawObject(gl, self.rectangle)
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Graphics import Graphics
-# from min3d.core.ColorBufferList import ColorBufferList
-# from min3d.core.Number3dBufferList import Number3dBufferList
-# from min3d.objectPrimitives.Rectangle import Rectangle
-# from min3d.vos.Number3d import Number3d
-# from org.allbinary.device.OpenGLESGraphics import OpenGLESGraphics
-# from org.allbinary.graphics.threed.min3d.renderer.Object3dProcessor import Object3dProcessor
-# from org.allbinary.graphics.threed.min3d.renderer.Object3dProcessorUtil import Object3dProcessorUtil
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.view.ViewPositionBase import ViewPositionBase
+method onHealthChange*(this: HealthBarThreedAnimation, newX2: int32) =
+        jSuperStatement(procCall HealthBarAnimation(this).onHealthChange(newX2))
+        this.updateColor()
+        this.updateSize()
 
+method paintThreedXYZ*(this: HealthBarThreedAnimation, graphics: Graphics, x: int32, y: int32, z: int32) =
+        let openGLESGraphics: OpenGLESGraphics = OpenGLESGraphics(JObject(graphics))
+        let gl: GL10 = openGLESGraphics.getGl10()
+        let viewPosition: ViewPositionBase = this.allbinaryLayer.getViewPosition()
+        let positionNumber3d: Number3d = this.rectangle.getPosition()
+        positionNumber3d.x = jToInt32(float64(-(float32(viewPosition.getX()))))
+        positionNumber3d.z = jToInt32(float64(-(float32(viewPosition.getY()))))
+        positionNumber3d.y = viewPosition.getZ() +% this.allbinaryLayer.getHeight()
+        this.object3dProcessor.drawObject(gl, this.rectangle)
+
+when declared(newHealthBarThreedAnimationHook2):
+    newHealthBarThreedAnimationHook2 = proc (layerInterface: AllBinaryLayer, location: int32): HealthBarAnimation = newHealthBarThreedAnimation(layerInterface, location)
 

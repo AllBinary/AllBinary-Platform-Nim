@@ -1,65 +1,100 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+
+type
+    WorkAreaDom* = ref object of JObject
+        name*: string
+        canvasNodeList*: BasicArrayList
+
+proc newWorkAreaDom*(document: Document): WorkAreaDom
+proc initWorkAreaDom*(this: WorkAreaDom, document: Document)
+method getName*(this: WorkAreaDom): string {.base, discardable.}
+method getCanvasNodes*(this: WorkAreaDom): BasicArrayList {.base, discardable.}
+
+var WorkAreaDom_WORKAREAValue: string
+var WorkAreaDom_WORKAREASet = false
+proc WORKAREA*(t: typedesc[WorkAreaDom]): string =
+    if not WorkAreaDom_WORKAREASet:
+        WorkAreaDom_WORKAREASet = true
+        WorkAreaDom_WORKAREAValue = "workArea"
+    WorkAreaDom_WORKAREAValue
+
+var WorkAreaDom_NAMEValue: string
+var WorkAreaDom_NAMESet = false
+proc NAME*(t: typedesc[WorkAreaDom]): string =
+    if not WorkAreaDom_NAMESet:
+        WorkAreaDom_NAMESet = true
+        WorkAreaDom_NAMEValue = "name"
+    WorkAreaDom_NAMEValue
+
+var WorkAreaDom_FRAMESValue: string
+var WorkAreaDom_FRAMESSet = false
+proc FRAMES*(t: typedesc[WorkAreaDom]): string =
+    if not WorkAreaDom_FRAMESSet:
+        WorkAreaDom_FRAMESSet = true
+        WorkAreaDom_FRAMESValue = "frames"
+    WorkAreaDom_FRAMESValue
+
+import org/allbinary/dom/DomHelper as DomHelperModule
+export DomHelperModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
 
 
-
-class WorkAreaDom:
-    WORKAREA: str = "workArea"
-    NAME: str = "name"
-    FRAMES: str = "frames"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.name: str = None
-        self.canvasNodeList: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsWorkAreaDom(this: WorkAreaDom) =
+    this.name = ""
     
+    discard
 
-    def __init__(self, document: Document) -> None:
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        self._init_fields()
-        workAreaNodeList: NodeList = document.getElementsByTagName(self.WORKAREA)
-        if workAreaNodeList is not None:
-            numberOfworkAreas: int = workAreaNodeList.getLength()
+proc initWorkAreaDom*(this: WorkAreaDom, document: Document) =
+        this.initFieldsWorkAreaDom()
+        var workAreaNodeList: NodeList = document.getElementsByTagName(WorkAreaDom.WORKAREA)
+        if (not jIsNil(workAreaNodeList)):
+            var numberOfworkAreas: int32 = workAreaNodeList.getLength()
             if numberOfworkAreas == 1:
-                numberOfNodes: int = workAreaNodeList.getLength()
-                nameNode: Node = DomHelper.getInstance().searchNodeList(self.NAME, workAreaNodeList.item(0).getChildNodes())
-                nameTextNode: Node = nameNode.getFirstChild()
-                self.name = nameTextNode.getNodeValue()
+                var numberOfNodes: int32 = workAreaNodeList.getLength()
+                var nameNode: Node = DomHelper.getInstance().searchNodeList(WorkAreaDom.NAME, workAreaNodeList.item(0).getChildNodes())
+                var nameTextNode: Node = nameNode.getFirstChild()
+                this.name = nameTextNode.getNodeValue()
+                discard
             else:
-                raise Exception("Wrong Number of WorkAreas: " + str(numberOfworkAreas))
-            self.canvasNodeList = DomHelper.getInstance().getChildrenWithoutTextNodes(WorkAreaDom.FRAMES, workAreaNodeList.item(0).getChildNodes())
+                raise newJException("Exception", jstr("Wrong Number of WorkAreas: ") & jstr(numberOfworkAreas))
+            this.canvasNodeList = DomHelper.getInstance().getChildrenWithoutTextNodes(WorkAreaDom.FRAMES, workAreaNodeList.item(0).getChildNodes())
+            discard
         else:
-            raise Exception("workArea Node Not Found")
-    
+            raise newJException("Exception", "workArea Node Not Found")
 
-    def getName(self) -> str:
-        return self.name
-    
+proc newWorkAreaDom*(document: Document): WorkAreaDom =
+    result = WorkAreaDom()
+    initWorkAreaDom(result, document)
 
-    def getCanvasNodes(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.canvasNodeList
-# from org.allbinary.dom.DomHelper import DomHelper
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+method getName*(this: WorkAreaDom): string {.base, discardable.} =
+        return this.name
 
+method getCanvasNodes*(this: WorkAreaDom): BasicArrayList {.base, discardable.} =
+        return this.canvasNodeList
 

@@ -41,6 +41,7 @@ method isNumberValid*(this: NumberTextFieldItemValidator, value: int32): bool {.
 method toNumberVector*(this: NumberTextFieldItemValidator, value: int32): BasicArrayList {.base, discardable.}
 method isValid*(this: NumberTextFieldItemValidator): bool {.discardable.}
 method toList*(this: NumberTextFieldItemValidator): BasicArrayList {.discardable.}
+
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
 export BooleanFactoryModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -78,7 +79,7 @@ method toNumberVector*(this: NumberTextFieldItemValidator, value: int32): BasicA
         return newBasicArrayListD()
 
 method isValid*(this: NumberTextFieldItemValidator): bool {.discardable.} =
-        var `result`: bool = BooleanFactory.getInstance().TRUE
+        var jresult: bool = BooleanFactory.getInstance().TRUE
         let string: string = this.textFieldItem.getString()
         var textLength: int32 = jLength(string)
         if textLength > 0 and textLength < this.maxChars:
@@ -88,15 +89,16 @@ method isValid*(this: NumberTextFieldItemValidator): bool {.discardable.} =
                 let jexception = jToException(jcaught)
                 if jCatches(jexception, "NumberFormatException"):
                     let e = jexception
-                    `result` = BooleanFactory.getInstance().FALSE
+                    jresult = BooleanFactory.getInstance().FALSE
                 else:
                     raise jcaught
         else:
             if textLength < 1:
-                `result` = BooleanFactory.getInstance().FALSE
+                jresult = BooleanFactory.getInstance().FALSE
+                discard
             elif textLength > this.maxChars:
-                `result` = BooleanFactory.getInstance().FALSE
-        return `result`
+                jresult = BooleanFactory.getInstance().FALSE
+        return jresult
 
 method toList*(this: NumberTextFieldItemValidator): BasicArrayList {.discardable.} =
         let list: BasicArrayList = newBasicArrayListD()
@@ -108,10 +110,11 @@ method toList*(this: NumberTextFieldItemValidator): BasicArrayList {.discardable
         let stringMaker: StringMaker = newStringMaker()
         if textLength > 0 and textLength < this.maxChars:
             try:
-                var number: int32 = smallIntegerSingletonFactory.createInstance(jParseInt(this.textFieldItem.getString()))
+                var number: int32 = jUnboxInteger(smallIntegerSingletonFactory.createInstance(jParseInt(this.textFieldItem.getString())))
                 if number.intValue() > this.min:
                     stringMaker.delete(0, stringMaker.length())
                     list.add(stringMaker.append(name).append(" is to small").toString())
+                    discard
                 elif number.intValue() > this.max:
                     stringMaker.delete(0, stringMaker.length())
                     list.add(stringMaker.append(name).append(" is to large").toString())
@@ -127,6 +130,7 @@ method toList*(this: NumberTextFieldItemValidator): BasicArrayList {.discardable
             if textLength < 1:
                 stringMaker.delete(0, stringMaker.length())
                 list.add(stringMaker.append(name).append(" is to short").toString())
+                discard
             elif textLength > this.maxChars:
                 stringMaker.delete(0, stringMaker.length())
                 list.add(stringMaker.append(name).append(" is to long").toString())

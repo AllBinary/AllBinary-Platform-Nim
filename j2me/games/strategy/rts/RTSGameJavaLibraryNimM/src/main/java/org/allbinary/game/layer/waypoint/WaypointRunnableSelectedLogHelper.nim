@@ -71,6 +71,12 @@ method start*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface
 method `end`*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) =
         this.logUtil.putF(newStringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.END_RUNNABLE).toString(), this, this.commonStrings.RUN)
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointRunnableSelectedLogHelper() {.used.} =
+        discard WaypointRunnableSelectedLogHelper.getInstance()
+        discard WaypointRunnableSelectedLogHelper.instanceC
+
+
 when declared(newWaypointRunnableSelectedLogHelperHook0):
     newWaypointRunnableSelectedLogHelperHook0 = proc (): WaypointRunnableLogHelper = newWaypointRunnableSelectedLogHelper()
 

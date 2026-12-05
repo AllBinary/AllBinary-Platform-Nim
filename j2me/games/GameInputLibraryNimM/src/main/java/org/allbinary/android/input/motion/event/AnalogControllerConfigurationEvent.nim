@@ -27,6 +27,7 @@ proc newAnalogControllerConfigurationEvent*(anyType: JObject): AnalogControllerC
 proc initAnalogControllerConfigurationEvent*(this: AnalogControllerConfigurationEvent, anyType: JObject)
 
 
+
 proc initAnalogControllerConfigurationEvent*(this: AnalogControllerConfigurationEvent, anyType: JObject) =
         initAllBinaryEventObject(this, anyType)
 

@@ -11,6 +11,7 @@ proc newV*(): V
 method getId*(this: V): int32 {.base, discardable.}
 
 
+
 proc initV*(this: V) =
     discard
 

@@ -1,87 +1,108 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/template/TransformTemplateInterface as TransformTemplateInterfaceModule
+export TransformTemplateInterfaceModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.logic.visual.transform.template.TransformTemplateInterface import TransformTemplateInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    RootContextView* = ref object of HttpStoreComponentView
+        logUtilOfRootContextView*: LogUtil
+
+converter jAsTransformTemplateInterface*(value: RootContextView): TransformTemplateInterface = cast[TransformTemplateInterface](value)
+proc newRootContextView*(transformInfoInterface: TransformInfoInterface): RootContextView
+proc initRootContextView*(this: RootContextView, transformInfoInterface: TransformInfoInterface)
+method view*(this: RootContextView): string {.discardable.}
+method getName*(this: RootContextView): string {.base, discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/transform/TransformFactory as TransformFactoryModule
+export TransformFactoryModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfo as TransformInfoModule
+export TransformInfoModule
+import views/business/context/modules/storefront/customizer/template/objectConfig/NoTemplateTransformInfoObjectConfig as NoTemplateTransformInfoObjectConfigModule
+export NoTemplateTransformInfoObjectConfigModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class RootContextView(HttpStoreComponentView, TransformTemplateInterface):
+# Java field initializers run after the base initializer
+proc initFieldsRootContextView(this: RootContextView) =
+    this.logUtilOfRootContextView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initRootContextView*(this: RootContextView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsRootContextView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfRootContextView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "RootContextView()")
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "RootContextView()")
-    
+proc newRootContextView*(transformInfoInterface: TransformInfoInterface): RootContextView =
+    result = RootContextView()
+    initRootContextView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-        from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
+method view*(this: RootContextView): string {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, "view()")
-            viewName: str = self.getName()
-            componentInterface: TransformInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, viewName, self.getTransformInfoInterface())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfRootContextView.putF(jstr("View Name: ") & jstr(this.getTransformInfoInterface().getName()), this, "view()")
+            var viewName: string = this.getName()
+            var componentInterface: TransformInterface = TransformFactory.getInstance().getInstance(this.abeClientInformation, viewName, this.getTransformInfoInterface())
             return componentInterface.view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfRootContextView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    # throws Exception
-    def getName(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig import NoTemplateTransformInfoObjectConfig
+method getName*(this: RootContextView): string {.base, discardable.} =
         try:
-            objectConfig: NoTemplateTransformInfoObjectConfig = NoTemplateTransformInfoObjectConfig(self.getTransformInfoInterface(), self.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
-            componentsVector: BasicArrayList = objectConfig.getTransforms()
+            var objectConfig: NoTemplateTransformInfoObjectConfig = newNoTemplateTransformInfoObjectConfig(this.getTransformInfoInterface(), this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
+            var componentsVector: BasicArrayList = objectConfig.getTransforms()
             if componentsVector.size() == 0:
-                raise Exception("Template View Not Set - No Components")
+                raise newJException("Exception", "Template View Not Set - No Components")
             if componentsVector.size() > 1:
-                raise Exception("To Many Root Template Views: " + str(componentsVector.size()))
-            transformInfoInterface: TransformInfo = componentsVector.get(0)
-            viewName: str = transformInfoInterface.getName()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Root Template With View Name: " + viewName, self, "getName()")
+                raise newJException("Exception", jstr("To Many Root Template Views: ") & jstr(componentsVector.size()))
+            var transformInfoInterface: TransformInfo = TransformInfo(JObject(componentsVector.get(0)))
+            var viewName: string = transformInfoInterface.getName()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfRootContextView.putF(jstr("Root Template With View Name: ") & jstr(viewName), this, "getName()")
             if StringValidationUtil.getInstance().isEmpty(viewName):
-                raise Exception("Template View Not Set - No View Name")
+                raise newJException("Exception", "Template View Not Set - No View Name")
             return viewName
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getName()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfRootContextView.put(this.commonStrings.EXCEPTION, this, "getName()", e)
             raise e
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-# from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig import NoTemplateTransformInfoObjectConfig
 
+when declared(newRootContextViewHook1):
+    newRootContextViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newRootContextView(transformInfoInterface)
 

@@ -31,6 +31,7 @@ proc newGameFeatureEventHandler*(): GameFeatureEventHandler
 proc initGameFeatureEventHandler*(this: GameFeatureEventHandler)
 proc getInstance*(t: typedesc[GameFeatureEventHandler]): GameFeatureEventHandler {.discardable.}
 method process*(this: GameFeatureEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/configuration/event/GameFeatureListenerInterface as GameFeatureListenerInterfaceModule
 export GameFeatureListenerInterfaceModule
 import org/allbinary/game/configuration/event/GameFeatureEvent as GameFeatureEventModule
@@ -44,8 +45,10 @@ proc gameKeyEventHandler*(t: typedesc[GameFeatureEventHandler]): GameFeatureEven
         GameFeatureEventHandler_gameKeyEventHandlerValue = newGameFeatureEventHandler()
     GameFeatureEventHandler_gameKeyEventHandlerValue
 
+
 proc initGameFeatureEventHandler*(this: GameFeatureEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newGameFeatureEventHandler*(): GameFeatureEventHandler =
@@ -58,6 +61,12 @@ proc getInstance*(t: typedesc[GameFeatureEventHandler]): GameFeatureEventHandler
 method process*(this: GameFeatureEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let gameFeatureListenerInterface: GameFeatureListenerInterface = (GameFeatureListenerInterface(JObject(eventListenerInterface)))
         gameFeatureListenerInterface.onGameFeatureChange(GameFeatureEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameFeatureEventHandler() {.used.} =
+        discard GameFeatureEventHandler.getInstance()
+        discard GameFeatureEventHandler.gameKeyEventHandler
+
 
 when declared(newGameFeatureEventHandlerHook0):
     newGameFeatureEventHandlerHook0 = proc (): BasicEventHandler = newGameFeatureEventHandler()

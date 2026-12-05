@@ -1,256 +1,288 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Double as DoubleModule
+export DoubleModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasDom as CanvasDomModule
+export CanvasDomModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasJPanel as CanvasJPanelModule
+export CanvasJPanelModule
+import org/allbinary/graphics/j2me/workarea/canvas/IntegerDimension as IntegerDimensionModule
+export IntegerDimensionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemInterface as GraphicItemInterfaceModule
+export GraphicItemInterfaceModule
+import org/allbinary/graphics/j2me/workarea/tools/Color as ColorModule
+export ColorModule
+import org/allbinary/graphics/j2me/workarea/tools/Points as PointsModule
+export PointsModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
 
-import math
-from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
+type
+    SelectionTool* = ref object of GraphicItemInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        canvasJPanel*: CanvasJPanel
+        active*: bool
+        controlIdDown*: bool
+        rectColor*: Color
+        startPoint*: GPoint
+        endPoint*: GPoint
+
+proc newSelectionTool*(canvasJPanel: CanvasJPanel): SelectionTool
+proc initSelectionTool*(this: SelectionTool, canvasJPanel: CanvasJPanel)
+method setColor*(this: SelectionTool, color: Color)
+method getTreeNode*(this: SelectionTool): MutableTreeNode {.discardable.}
+method getPointsInterface*(this: SelectionTool): Points {.discardable.}
+method setPointsInterface*(this: SelectionTool, points: Points)
+method isValid*(this: SelectionTool): bool {.discardable.}
+method isActive*(this: SelectionTool): bool {.discardable.}
+method deactivate*(this: SelectionTool)
+method activate*(this: SelectionTool)
+method setFulcrumPoint*(this: SelectionTool, point: GPoint)
+method translate*(this: SelectionTool, x: int32, y: int32)
+method setRotate*(this: SelectionTool, theta: float64)
+method addRotate*(this: SelectionTool, theta: float64)
+method setAngle*(this: SelectionTool, angle: float64)
+method addAngle*(this: SelectionTool, angle: float64)
+method getAngle*(this: SelectionTool): float64 {.discardable.}
+method makeSelection*(this: SelectionTool) {.base.}
+method getXRect*(this: SelectionTool): int32 {.base, discardable.}
+method getYRect*(this: SelectionTool): int32 {.base, discardable.}
+method paint*(this: SelectionTool, g: Graphics, canvasAngle: float64, dimension: IntegerDimension, x: int32, y: int32)
+method toDom*(this: SelectionTool, canvasDom: CanvasDom): Node {.discardable.}
+method removePoint*(this: SelectionTool): GPoint {.discardable.}
+method addPoint*(this: SelectionTool, point: GPoint)
+method getName*(this: SelectionTool): string {.discardable.}
+proc getStaticName*(t: typedesc[SelectionTool]): string {.discardable.}
+method mouseClicked*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method mouseMoved*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method mouseEntered*(this: SelectionTool, mouseEvent: MouseEvent)
+method mouseExited*(this: SelectionTool, mouseEvent: MouseEvent)
+method mousePressed*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method mouseReleased*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method mouseDragged*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32)
+method keyPressed*(this: SelectionTool, keyEvent: KeyEvent)
+method keyReleased*(this: SelectionTool, keyEvent: KeyEvent)
+method keyTyped*(this: SelectionTool, keyEvent: KeyEvent)
+method duplicate*(this: SelectionTool): GraphicItemInterface {.discardable.}
+
+var SelectionTool_NAMEValue: string
+var SelectionTool_NAMESet = false
+proc NAME*(t: typedesc[SelectionTool]): string =
+    if not SelectionTool_NAMESet:
+        SelectionTool_NAMESet = true
+        SelectionTool_NAMEValue = "Selection Tool"
+    SelectionTool_NAMEValue
+
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/math/RectangleCollisionPointUtil as RectangleCollisionPointUtilModule
+export RectangleCollisionPointUtilModule
+import org/allbinary/graphics/j2me/workarea/tools/LinesGraphicItem as LinesGraphicItemModule
+export LinesGraphicItemModule
+import org/allbinary/graphics/j2me/workarea/tools/MouseStrings as MouseStringsModule
+export MouseStringsModule
 
 
-class SelectionTool(GraphicItemInterface):
-    NAME: str = "Selection Tool"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.canvasJPanel: CanvasJPanel = None
-        self.active: bool = True
-        self.controlIdDown: bool = False
-        self.rectColor: Color = Color(int(BasicColorFactory.getInstance().RED))
-        self.startPoint: GPoint = PointFactory.getInstance().ZERO_ZERO
-        self.endPoint: GPoint = self.startPoint
+# Java field initializers run after the base initializer
+proc initFieldsSelectionTool(this: SelectionTool) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    this.active = true
+    this.controlIdDown = false
+    this.rectColor = newColor(BasicColorFactory.getInstance().RED.intValue())
+    this.startPoint = PointFactory.getInstance().ZERO_ZERO
+    this.endPoint = this.startPoint
+    discard
 
-    def __init__(self, canvasJPanel: CanvasJPanel) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        self._init_fields()
-        self.canvasJPanel = canvasJPanel
-    
+proc initSelectionTool*(this: SelectionTool, canvasJPanel: CanvasJPanel) =
+        this.initFieldsSelectionTool()
+        this.canvasJPanel = canvasJPanel
 
-    def setColor(self, color: Color) -> None:
-        pass
-    
+proc newSelectionTool*(canvasJPanel: CanvasJPanel): SelectionTool =
+    result = SelectionTool()
+    initSelectionTool(result, canvasJPanel)
 
-    def getTreeNode(self) -> MutableTreeNode:
-        return None
-    
+method setColor*(this: SelectionTool, color: Color) =
+        discard
 
-    def getPointsInterface(self) -> Points:
-        return None
-    
+method getTreeNode*(this: SelectionTool): MutableTreeNode {.discardable.} =
+        return nil
 
-    def setPointsInterface(self, points: Points) -> None:
-        pass
-    
+method getPointsInterface*(this: SelectionTool): Points {.discardable.} =
+        return nil
 
-    def isValid(self) -> bool:
-        return True
-    
+method setPointsInterface*(this: SelectionTool, points: Points) =
+        discard
 
-    def isActive(self) -> bool:
-        return self.active
-    
+method isValid*(this: SelectionTool): bool {.discardable.} =
+        return true
 
-    def deactivate(self) -> None:
-        pass
-    
+method isActive*(this: SelectionTool): bool {.discardable.} =
+        return this.active
 
-    def activate(self) -> None:
-        pass
-    
+method deactivate*(this: SelectionTool) =
+        discard
 
-    def setFulcrumPoint(self, point: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        pass
-    
+method activate*(this: SelectionTool) =
+        discard
 
-    # throws Exception
-    def translate(self, x: int, y: int) -> None:
-        pass
-    
+method setFulcrumPoint*(this: SelectionTool, point: GPoint) =
+        discard
 
-    def setRotate(self, theta: float) -> None:
-        pass
-    
+method translate*(this: SelectionTool, x: int32, y: int32) =
+        discard
 
-    def addRotate(self, theta: float) -> None:
-        pass
-    
+method setRotate*(this: SelectionTool, theta: float64) =
+        discard
 
-    def setAngle(self, angle: float) -> None:
-        pass
-    
+method addRotate*(this: SelectionTool, theta: float64) =
+        discard
 
-    def addAngle(self, angle: float) -> None:
-        pass
-    
+method setAngle*(this: SelectionTool, angle: float64) =
+        discard
 
-    def getAngle(self) -> float:
+method addAngle*(this: SelectionTool, angle: float64) =
+        discard
+
+method getAngle*(this: SelectionTool): float64 {.discardable.} =
         return 0.0
-    
 
-    def makeSelection(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
-        from org.allbinary.graphics.j2me.workarea.tools.Color import Color
-        from org.allbinary.graphics.j2me.workarea.tools.Color import Color
-        from java.util.HashMap import HashMap
-        from org.allbinary.math.RectangleCollisionPointUtil import RectangleCollisionPointUtil
-        xRect: int = self.getXRect()
-        xRect2: int = abs(self.endPoint.getX() - self.startPoint.getX()) + xRect
-        yRect: int = self.getYRect()
-        yRect2: int = abs(self.endPoint.getY() - self.startPoint.getY()) + yRect
-        hashMap: HashMap = self.canvasJPanel.getGraphicItemHashMap()
-        graphicItemArray: list[object] = hashMap.keySet().toArray()
-        size: int = len(graphicItemArray)
-        for index in range(0, size):
-            item: GraphicItemInterface = hashMap.get(graphicItemArray[index])
-            if item.getName() == LinesGraphicItem.getStaticName():
-                if RectangleCollisionPointUtil.allPointsInsideCell(xRect, yRect, xRect2, yRect2, item.getPointsInterface().getPoints(), self.canvasJPanel.getXPixelsPerWorkAreaPixel(), self.canvasJPanel.getYPixelsPerWorkAreaPixel()):
-                    item.setColor(Color.YELLOW)
-                    item.activate()
-                elif not self.controlIdDown:
-                    item.setColor(Color.WHITE)
-                    item.deactivate()
-    
+method makeSelection*(this: SelectionTool) {.base.} =
+        var xRect: int32 = this.getXRect()
+        var xRect2: int32 = abs(this.endPoint.getX() -% this.startPoint.getX()) +% xRect
+        var yRect: int32 = this.getYRect()
+        var yRect2: int32 = abs(this.endPoint.getY() -% this.startPoint.getY()) +% yRect
+        var hashMap: HashMap = this.canvasJPanel.getGraphicItemHashMap()
+        let graphicItemArray: JArray[JObject] = hashMap.keySet().toArray()
+        let size: int32 = graphicItemArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var item: GraphicItemInterface = GraphicItemInterface(JObject(hashMap.get(graphicItemArray[index])))
+                if item.getName() == LinesGraphicItem.getStaticName():
+                    if RectangleCollisionPointUtil.allPointsInsideCell(xRect, yRect, xRect2, yRect2, item.getPointsInterface().getPoints(), this.canvasJPanel.getXPixelsPerWorkAreaPixel(), this.canvasJPanel.getYPixelsPerWorkAreaPixel()):
+                        item.setColor(Color.YELLOW)
+                        item.activate()
+                        discard
+                    elif (not this.controlIdDown):
+                        item.setColor(Color.WHITE)
+                        item.deactivate()
 
-    def getXRect(self) -> int:
-        xDiff: int = self.endPoint.getX() - self.startPoint.getX()
-        xRect: int = self.startPoint.getX()
+method getXRect*(this: SelectionTool): int32 {.base, discardable.} =
+        var xDiff: int32 = this.endPoint.getX() -% this.startPoint.getX()
+        var xRect: int32 = this.startPoint.getX()
         if xDiff < 0:
-            xRect = self.endPoint.getX()
+            xRect = this.endPoint.getX()
         return xRect
-    
 
-    def getYRect(self) -> int:
-        yDiff: int = self.endPoint.getY() - self.startPoint.getY()
-        yRect: int = self.startPoint.getY()
+method getYRect*(this: SelectionTool): int32 {.base, discardable.} =
+        var yDiff: int32 = this.endPoint.getY() -% this.startPoint.getY()
+        var yRect: int32 = this.startPoint.getY()
         if yDiff < 0:
-            yRect = self.endPoint.getY()
+            yRect = this.endPoint.getY()
         return yRect
-    
 
-    def paint(self, g: Graphics, canvasAngle: float, dimension: IntegerDimension, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-        g.setColor(self.rectColor)
-        xRect: int = self.getXRect()
-        width: int = abs(self.endPoint.getX() - self.startPoint.getX())
-        yRect: int = self.getYRect()
-        height: int = abs(self.endPoint.getY() - self.startPoint.getY())
+method paint*(this: SelectionTool, g: Graphics, canvasAngle: float64, dimension: IntegerDimension, x: int32, y: int32) =
+        g.setColor(this.rectColor)
+        var xRect: int32 = this.getXRect()
+        var width: int32 = abs(this.endPoint.getX() -% this.startPoint.getX())
+        var yRect: int32 = this.getYRect()
+        var height: int32 = abs(this.endPoint.getY() -% this.startPoint.getY())
         g.drawRect(xRect, yRect, width, height)
-    
 
-    # throws Exception
-    def toDom(self, canvasDom: CanvasDom) -> Node:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toDom*(this: SelectionTool, canvasDom: CanvasDom): Node {.discardable.} =
+        return nil
 
-    def removePoint(self) -> GPoint:
-        from org.allbinary.graphics.GPoint import GPoint
-        return None
-    
+method removePoint*(this: SelectionTool): GPoint {.discardable.} =
+        return nil
 
-    def addPoint(self, point: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        pass
-    
+method addPoint*(this: SelectionTool, point: GPoint) =
+        discard
 
-    def getName(self) -> str:
+method getName*(this: SelectionTool): string {.discardable.} =
         return SelectionTool.NAME
-    
 
-    @staticmethod
-    def getStaticName() -> str:
+proc getStaticName*(t: typedesc[SelectionTool]): string {.discardable.} =
         return SelectionTool.NAME
-    
 
-    def mouseClicked(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        pass
-    
+method mouseClicked*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        discard
 
-    def mouseMoved(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        pass
-    
+method mouseMoved*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        discard
 
-    def mouseEntered(self, mouseEvent: MouseEvent) -> None:
-        pass
-    
+method mouseEntered*(this: SelectionTool, mouseEvent: MouseEvent) =
+        discard
 
-    def mouseExited(self, mouseEvent: MouseEvent) -> None:
-        pass
-    
+method mouseExited*(this: SelectionTool, mouseEvent: MouseEvent) =
+        discard
 
-    def mousePressed(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        from org.allbinary.graphics.PointFactory import PointFactory
-        self.logUtil.putF(self.commonStrings.START, self, MouseStrings.getInstance().MOUSE_PRESSED)
-        self.startPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
-        self.endPoint = self.startPoint
-    
+method mousePressed*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        this.logUtil.putF(this.commonStrings.START, this, MouseStrings.getInstance().MOUSE_PRESSED)
+        this.startPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
+        this.endPoint = this.startPoint
 
-    def mouseReleased(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        from org.allbinary.graphics.PointFactory import PointFactory
-        self.logUtil.putF(self.commonStrings.START, self, MouseStrings.getInstance().MOUSE_RELEASED)
-        self.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
-        self.active = False
-        self.makeSelection()
-    
+method mouseReleased*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        this.logUtil.putF(this.commonStrings.START, this, MouseStrings.getInstance().MOUSE_RELEASED)
+        this.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
+        this.active = false
+        this.makeSelection()
 
-    def mouseDragged(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        from org.allbinary.graphics.PointFactory import PointFactory
-        self.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
-    
+method mouseDragged*(this: SelectionTool, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) =
+        this.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
 
-    def keyPressed(self, keyEvent: KeyEvent) -> None:
+method keyPressed*(this: SelectionTool, keyEvent: KeyEvent) =
         if keyEvent.getKeyCode() == keyEvent.VK_CONTROL:
-            self.controlIdDown = True
-    
+            this.controlIdDown = true
 
-    def keyReleased(self, keyEvent: KeyEvent) -> None:
+method keyReleased*(this: SelectionTool, keyEvent: KeyEvent) =
         if keyEvent.getKeyCode() == keyEvent.VK_CONTROL:
-            self.controlIdDown = False
-    
+            this.controlIdDown = false
 
-    def keyTyped(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyTyped*(this: SelectionTool, keyEvent: KeyEvent) =
+        discard
 
-    # throws Exception
-    def duplicate(self) -> GraphicItemInterface:
-        return None
-# from java.awt import *
-# from java.util.HashMap import HashMap
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-# from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-# from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.math.RectangleCollisionPointUtil import RectangleCollisionPointUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Node import Node
-from org.allbinary.graphics.j2me.workarea.tools.Color import Color
+method duplicate*(this: SelectionTool): GraphicItemInterface {.discardable.} =
+        return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckSelectionTool() {.used.} =
+        discard SelectionTool.getStaticName()
 
 

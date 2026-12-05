@@ -13,6 +13,7 @@ proc newCollisionProcessor*(): CollisionProcessor
 method isCollision*(this: CollisionProcessor, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.base, discardable.}
 
 
+
 proc initCollisionProcessor*(this: CollisionProcessor) =
     discard
 

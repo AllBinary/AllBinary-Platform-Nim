@@ -33,6 +33,7 @@ type
 
 proc newRandomPatrolAIFactory*(): RandomPatrolAIFactory
 method getInstance*(this: RandomPatrolAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/ag/ai/scroller/RandomPatrolAI as RandomPatrolAIModule
 export RandomPatrolAIModule
 

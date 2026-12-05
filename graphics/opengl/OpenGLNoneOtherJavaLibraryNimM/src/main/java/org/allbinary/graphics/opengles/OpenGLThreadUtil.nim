@@ -13,6 +13,7 @@ method set*(this: OpenGLThreadUtil, glSurfaceView: JObject) {.base.}
 method onPause*(this: OpenGLThreadUtil) {.base.}
 method onResume*(this: OpenGLThreadUtil) {.base.}
 
+
 var OpenGLThreadUtil_instanceValue: OpenGLThreadUtil
 var OpenGLThreadUtil_instanceSet = false
 proc instance*(t: typedesc[OpenGLThreadUtil]): OpenGLThreadUtil =
@@ -20,6 +21,7 @@ proc instance*(t: typedesc[OpenGLThreadUtil]): OpenGLThreadUtil =
         OpenGLThreadUtil_instanceSet = true
         OpenGLThreadUtil_instanceValue = newOpenGLThreadUtil()
     OpenGLThreadUtil_instanceValue
+
 
 proc initOpenGLThreadUtil*(this: OpenGLThreadUtil) =
     discard
@@ -39,4 +41,10 @@ method onPause*(this: OpenGLThreadUtil) {.base.} =
 
 method onResume*(this: OpenGLThreadUtil) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLThreadUtil() {.used.} =
+        discard OpenGLThreadUtil.getInstance()
+        discard OpenGLThreadUtil.instance
+
 

@@ -1,86 +1,110 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/BasicTable as BasicTableModule
+export BasicTableModule
 
-from admin.taghelpers.BasicTable import BasicTable
+type
+    AdminConfigurationHelper* = ref object of BasicTable
+        logUtil*: LogUtil
+
+proc newAdminConfigurationHelper*(hashMap: HashMap, pageContext: PageContext): AdminConfigurationHelper
+proc initAdminConfigurationHelper*(this: AdminConfigurationHelper, hashMap: HashMap, pageContext: PageContext)
+method create*(this: AdminConfigurationHelper): string {.discardable.}
+method drop*(this: AdminConfigurationHelper): string {.discardable.}
+method restore*(this: AdminConfigurationHelper): string {.discardable.}
+method backup*(this: AdminConfigurationHelper): string {.discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AdminConfigurationHelper(BasicTable):
+# Java field initializers run after the base initializer
+proc initFieldsAdminConfigurationHelper(this: AdminConfigurationHelper) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initAdminConfigurationHelper*(this: AdminConfigurationHelper, hashMap: HashMap, pageContext: PageContext) =
+        initBasicTable(this)
+        this.initFieldsAdminConfigurationHelper()
+        discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-    
+proc newAdminConfigurationHelper*(hashMap: HashMap, pageContext: PageContext): AdminConfigurationHelper =
+    result = AdminConfigurationHelper()
+    initAdminConfigurationHelper(result, hashMap, pageContext)
 
-    def create(self) -> str:
+method create*(this: AdminConfigurationHelper): string {.discardable.} =
         try:
-            success: str = "No Imp"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "create()")
+            var success: string = "No Imp"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "create()")
             return success
-        except Exception as e:
-            error: str = "Failed to create table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "create()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to create table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
             return error
-    
 
-    def drop(self) -> str:
+method drop*(this: AdminConfigurationHelper): string {.discardable.} =
         try:
-            success: str = "No Imp"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, self.commonStrings.DROP)
+            var success: string = "No Imp"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, this.commonStrings.DROP)
             return success
-        except Exception as e:
-            error: str = "Failed to drop table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to drop table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
             return error
-    
 
-    def restore(self) -> str:
+method restore*(this: AdminConfigurationHelper): string {.discardable.} =
         try:
-            success: str = "No Imp"
+            var success: string = "No Imp"
             return success
-        except Exception as e:
-            error: str = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "restore()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to restore backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
             return error
-    
 
-    def backup(self) -> str:
+method backup*(this: AdminConfigurationHelper): string {.discardable.} =
         try:
-            success: str = "Backup Successful"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "backup()")
+            var success: string = "Backup Successful"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "backup()")
             return success
-        except Exception as e:
-            error: str = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to make backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when declared(newAdminConfigurationHelperHook2):
+    newAdminConfigurationHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): BasicTable = newAdminConfigurationHelper(hashMap, pageContext)
 

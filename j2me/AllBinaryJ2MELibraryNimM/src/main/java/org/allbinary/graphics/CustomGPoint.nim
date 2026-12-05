@@ -37,6 +37,7 @@ method getY*(this: CustomGPoint): int32 {.discardable.}
 method setZ*(this: CustomGPoint, z: int32) {.base.}
 method getZ*(this: CustomGPoint): int32 {.discardable.}
 
+
 var CustomGPoint_NULL_CUSTOM_POINTValue: CustomGPoint
 var CustomGPoint_NULL_CUSTOM_POINTSet = false
 proc NULL_CUSTOM_POINT*(t: typedesc[CustomGPoint]): CustomGPoint =
@@ -44,6 +45,7 @@ proc NULL_CUSTOM_POINT*(t: typedesc[CustomGPoint]): CustomGPoint =
         CustomGPoint_NULL_CUSTOM_POINTSet = true
         CustomGPoint_NULL_CUSTOM_POINTValue = newCustomGPoint(0, 0, 0)
     CustomGPoint_NULL_CUSTOM_POINTValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCustomGPoint(this: CustomGPoint) =
@@ -83,6 +85,13 @@ method setZ*(this: CustomGPoint, z: int32) {.base.} =
 
 method getZ*(this: CustomGPoint): int32 {.discardable.} =
         return this.cz
+
+when defined(jStaticCheck):
+    proc jStaticCheckCustomGPoint() {.used.} =
+        discard CustomGPoint.getInstance(default(GPoint))
+        discard CustomGPoint.getInstance3(default(int32), default(int32))
+        discard CustomGPoint.NULL_CUSTOM_POINT
+
 
 when declared(newCustomGPointHook3):
     newCustomGPointHook3 = proc (x: int32, y: int32, z: int32): GPoint = newCustomGPoint(x, y, z)

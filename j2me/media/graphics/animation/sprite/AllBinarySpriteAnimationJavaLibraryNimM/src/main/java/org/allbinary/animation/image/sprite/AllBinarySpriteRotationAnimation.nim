@@ -42,6 +42,7 @@ method setFrameToAngle*(this: AllBinarySpriteRotationAnimation, angle: Angle)
 method setFrame*(this: AllBinarySpriteRotationAnimation, index: int32)
 method adjustFrameToAngle*(this: AllBinarySpriteRotationAnimation, angle: Angle)
 method adjustFrame*(this: AllBinarySpriteRotationAnimation, angle: int16)
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 import org/allbinary/math/AngleInfo as AngleInfoModule

@@ -36,6 +36,7 @@ method createStack*(this: StdUtil): ABStack {.base, discardable.}
 method createVector*(this: StdUtil): ABVector {.base, discardable.}
 method createHashtable*(this: StdUtil): ABHashtable {.base, discardable.}
 
+
 var StdUtil_instanceValue: StdUtil
 var StdUtil_instanceSet = false
 proc instance*(t: typedesc[StdUtil]): StdUtil =
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[StdUtil]): StdUtil =
         StdUtil_instanceSet = true
         StdUtil_instanceValue = newStdUtil()
     StdUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsStdUtil(this: StdUtil) =
@@ -68,4 +70,10 @@ method createVector*(this: StdUtil): ABVector {.base, discardable.} =
 
 method createHashtable*(this: StdUtil): ABHashtable {.base, discardable.} =
         return newABHashtable()
+
+when defined(jStaticCheck):
+    proc jStaticCheckStdUtil() {.used.} =
+        discard StdUtil.getInstance()
+        discard StdUtil.instance
+
 

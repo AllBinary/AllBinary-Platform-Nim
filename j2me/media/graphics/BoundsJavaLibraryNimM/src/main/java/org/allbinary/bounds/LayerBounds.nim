@@ -41,6 +41,7 @@ method getRectangleP*(this: LayerBounds): Rectangle {.base, discardable.}
 method visit*(this: LayerBounds, boundsVisitorInterface: BoundsVisitorInterface) {.base.}
 method onEvent*(this: LayerBounds, eventObject: AllBinaryEventObject)
 method onBoundsChangeEvent*(this: LayerBounds, boundsChangeEvent: BoundsChangeEvent)
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule

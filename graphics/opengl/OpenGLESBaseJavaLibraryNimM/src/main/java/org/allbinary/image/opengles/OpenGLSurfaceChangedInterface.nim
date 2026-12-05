@@ -9,6 +9,9 @@ export GLModule
 type
     OpenGLSurfaceChangedInterface* = ref object of JObject
 
+proc newOpenGLSurfaceChangedInterface*(): OpenGLSurfaceChangedInterface = OpenGLSurfaceChangedInterface()
+
+
 
 method set*(this: OpenGLSurfaceChangedInterface, gl: GL) {.base.} =
         raise newJException("AbstractMethodError", "set")

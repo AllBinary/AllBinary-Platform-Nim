@@ -36,19 +36,21 @@ proc getFactoryInstance*(t: typedesc[NullSpecialAnimationFactory]): NullSpecialA
 method getInstance*(this: NullSpecialAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: NullSpecialAnimationFactory, animationInterface: Animation): Animation {.discardable.}
 method setInitialScale*(this: NullSpecialAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/special/SpecialAnimation as SpecialAnimationModule
 export SpecialAnimationModule
 
-var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYValue: NullSpecialAnimationFactory
-var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYSet = false
+var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue: NullSpecialAnimationFactory
+var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet = false
 proc NULL_SPECIAL_ANIMATION_FACTORYStatic*(t: typedesc[NullSpecialAnimationFactory]): NullSpecialAnimationFactory =
-    if not NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYSet:
-        NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYSet = true
-        NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYValue = newNullSpecialAnimationFactory()
-    NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYValue
+    if not NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet:
+        NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet = true
+        NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue = newNullSpecialAnimationFactory()
+    NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue
 proc `NULL_SPECIAL_ANIMATION_FACTORYStatic=`*(t: typedesc[NullSpecialAnimationFactory], value: NullSpecialAnimationFactory) =
-    NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYSet = true
-    NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYValue = value
+    NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet = true
+    NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue = value
+
 
 proc initNullSpecialAnimationFactory*(this: NullSpecialAnimationFactory) =
         discard
@@ -69,4 +71,10 @@ method getInstanceAnimation*(this: NullSpecialAnimationFactory, animationInterfa
 
 method setInitialScale*(this: NullSpecialAnimationFactory, scaleProperties: ScaleProperties) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullSpecialAnimationFactory() {.used.} =
+        discard NullSpecialAnimationFactory.getFactoryInstance()
+        discard NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORYStatic
+
 

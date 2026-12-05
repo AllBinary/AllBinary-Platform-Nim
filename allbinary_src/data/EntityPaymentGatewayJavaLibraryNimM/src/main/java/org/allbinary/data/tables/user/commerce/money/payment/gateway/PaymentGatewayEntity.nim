@@ -1,302 +1,315 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface as PaymentGatewayInterfaceModule
+export PaymentGatewayInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/types/BasicPaymentType as BasicPaymentTypeModule
+export BasicPaymentTypeModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntityInterface as PaymentGatewayEntityInterfaceModule
+export PaymentGatewayEntityInterfaceModule
 
-import datetime
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface import PaymentGatewayEntityInterface
+type
+    PaymentGatewayEntity* = ref object of AbSqlBean
+        logUtilOfPaymentGatewayEntity*: LogUtil
+        tableNameOfPaymentGatewayEntity*: string
+
+converter jAsPaymentGatewayEntityInterface*(value: PaymentGatewayEntity): PaymentGatewayEntityInterface = cast[PaymentGatewayEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: PaymentGatewayEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newPaymentGatewayEntity*(): PaymentGatewayEntity
+proc initPaymentGatewayEntity*(this: PaymentGatewayEntity)
+method add*(this: PaymentGatewayEntity, paymentGatewayInterface: PaymentGatewayInterface) {.base.}
+method update*(this: PaymentGatewayEntity, paymentGatewayInterface: PaymentGatewayInterface) {.base.}
+method getPaymentGatewayInterface*(this: PaymentGatewayEntity, storeName: string, paymentType: BasicPaymentType): PaymentGatewayInterface {.base, discardable.}
+method findPaymentTypeVectorByStore*(this: PaymentGatewayEntity, storeName: string): BasicArrayList {.base, discardable.}
+method remove*(this: PaymentGatewayEntity, storeName: string, paymentType: BasicPaymentType) {.base.}
+method createTableStatement*(this: PaymentGatewayEntity): string {.base, discardable.}
+method createTable*(this: PaymentGatewayEntity): string {.base, discardable.}
+method dropTable*(this: PaymentGatewayEntity): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/commerce/money/payment/PaymentData as PaymentDataModule
+export PaymentDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayEncryptedMapping as PaymentGatewayEncryptedMappingModule
+export PaymentGatewayEncryptedMappingModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterfaceFactory as PaymentGatewayInterfaceFactoryModule
+export PaymentGatewayInterfaceFactoryModule
+import org/allbinary/business/user/commerce/money/payment/types/BasicPaymentTypeUtil as BasicPaymentTypeUtilModule
+export BasicPaymentTypeUtilModule
+import org/allbinary/data/generator/PaymentGatewayIdGenerator as PaymentGatewayIdGeneratorModule
+export PaymentGatewayIdGeneratorModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/crypt/SuperCrypt as SuperCryptModule
+export SuperCryptModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PaymentGatewayEntity(AbSqlBean, PaymentGatewayEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsPaymentGatewayEntity(this: PaymentGatewayEntity) =
+    this.logUtilOfPaymentGatewayEntity = LogUtil.getInstance()
+    this.tableNameOfPaymentGatewayEntity = "paymentgateways"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "paymentgateways"
-    
+proc initPaymentGatewayEntity*(this: PaymentGatewayEntity) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsPaymentGatewayEntity()
+        this.setTableName(this.tableNameOfPaymentGatewayEntity)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+            this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
-    
+proc newPaymentGatewayEntity*(): PaymentGatewayEntity =
+    result = PaymentGatewayEntity()
+    initPaymentGatewayEntity(result)
 
-    def add(self, paymentGatewayInterface: PaymentGatewayInterface) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayEncryptedMapping import PaymentGatewayEncryptedMapping
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-        from org.allbinary.data.generator.PaymentGatewayIdGenerator import PaymentGatewayIdGenerator
+method add*(this: PaymentGatewayEntity, paymentGatewayInterface: PaymentGatewayInterface) {.base.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.START, self, "add")
-            vector: BasicArrayList = BasicArrayListD()
-            vector.add(PaymentGatewayIdGenerator().getNext())
-            vector.addAllList(PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector())
-            calendar: datetime.datetime = datetime.datetime.now()
-            time: str = str(str(int(calendar.getTimeInMillis())))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.START, this, "add")
+            var vector: BasicArrayList = newBasicArrayListD()
+            vector.add(newPaymentGatewayIdGenerator().getNext())
+            vector.addAllList(newPaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector())
+            var calendar: Calendar = Calendar.getInstance()
+            var time: string = jNewString(calendar.getTimeInMillis().toString())
             vector.add(time)
             vector.add(time)
-            super().insert(vector)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.END, self, "add")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "add", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(vector))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.END, this, "add")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "add", e)
 
-    def update(self, paymentGatewayInterface: PaymentGatewayInterface) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayEncryptedMapping import PaymentGatewayEncryptedMapping
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-        from org.allbinary.logic.StdUtil import StdUtil
+method update*(this: PaymentGatewayEntity, paymentGatewayInterface: PaymentGatewayInterface) {.base.} =
         try:
-            calendar: datetime.datetime = datetime.datetime.now()
-            time: str = str(str(int(calendar.getTimeInMillis())))
+            var calendar: Calendar = Calendar.getInstance()
+            var time: string = jNewString(calendar.getTimeInMillis().toString())
             paymentGatewayInterface.setLastModified(time)
-            whereKeyValuePairs: HashMap = StdUtil.getInstance().createHashMap()
-            whereKeyValuePairs.put(str(StoreFrontData.getInstance().NAME), paymentGatewayInterface.getStoreName())
-            whereKeyValuePairs.put(str(PaymentGatewayData.NAME), paymentGatewayInterface.getName())
-            if whereKeyValuePairs.get(EntryData.getInstance().TIMECREATED) is not None:
-                raise Exception("Don't update TimeCreated for update")
-            updateHashMap: HashMap = PaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap()
-            super().updateWhere(whereKeyValuePairs, updateHashMap)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "update")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "update", e)
-    
+            var whereKeyValuePairs: HashMap = StdUtil.getInstance().createHashMap()
+            whereKeyValuePairs.put(StoreFrontData.getInstance().NAME.toString(), paymentGatewayInterface.getStoreName())
+            whereKeyValuePairs.put(PaymentGatewayData.NAME.toString(), paymentGatewayInterface.getName())
+            if (not jIsNil(whereKeyValuePairs.get(EntryData.getInstance().TIMECREATED))):
+                raise newJException("Exception", "Don't update TimeCreated for update")
+            var updateHashMap: HashMap = newPaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap()
+            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyValuePairs, updateHashMap))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "update")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "update", e)
 
-    def getPaymentGatewayInterface(self, storeName: str, paymentType: BasicPaymentType) -> PaymentGatewayInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactory import PaymentGatewayInterfaceFactory
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType import BasicPaymentType
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
+method getPaymentGatewayInterface*(this: PaymentGatewayEntity, storeName: string, paymentType: BasicPaymentType): PaymentGatewayInterface {.base, discardable.} =
         try:
-            paymentGatewayHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            whereKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
-            whereKeyAndValue.put(str(StoreFrontData.getInstance().NAME), storeName)
-            whereKeyAndValue.put(str(PaymentGatewayData.NAME), paymentType.getName())
-            paymentGatewayHashMap = super().getRow(whereKeyAndValue)
-            if paymentGatewayHashMap is not None:
-                userName: str = paymentGatewayHashMap.get(str(UserData.USERNAME))
-                password: str = paymentGatewayHashMap.get(str(UserData.PASSWORD))
-                special1: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL1))
-                special2: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL2))
-                special3: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL3))
-                special4: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL4))
-                special5: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL5))
-                special6: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL6))
-                special7: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL7))
-                special8: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL8))
-                special9: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL9))
-                superCrypt: SuperCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-                paymentGatewayHashMap.put(str(UserData.USERNAME), superCrypt.decrypt(userName))
-                paymentGatewayHashMap.put(str(UserData.PASSWORD), superCrypt.decrypt(password))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL1), superCrypt.decrypt(special1))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL2), superCrypt.decrypt(special2))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL3), superCrypt.decrypt(special3))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL4), superCrypt.decrypt(special4))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL5), superCrypt.decrypt(special5))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL6), superCrypt.decrypt(special6))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL7), superCrypt.decrypt(special7))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL8), superCrypt.decrypt(special8))
-                paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL9), superCrypt.decrypt(special9))
-                paymentGatewayInterface: PaymentGatewayInterface = PaymentGatewayInterfaceFactory().getInstance(paymentGatewayHashMap)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.commonStrings.SUCCESS, self, "getPaymentGatewayInterface()")
+            var paymentGatewayHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var whereKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
+            whereKeyAndValue.put(StoreFrontData.getInstance().NAME.toString(), storeName)
+            whereKeyAndValue.put(PaymentGatewayData.NAME.toString(), paymentType.getName())
+            paymentGatewayHashMap = procCall AbSqlBean(this).getRow(whereKeyAndValue)
+            if (not jIsNil(paymentGatewayHashMap)):
+                var userName: string = jstr(paymentGatewayHashMap.get(UserData.USERNAME.toString()))
+                var password: string = jstr(paymentGatewayHashMap.get(UserData.PASSWORD.toString()))
+                var special1: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL1.toString()))
+                var special2: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL2.toString()))
+                var special3: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL3.toString()))
+                var special4: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL4.toString()))
+                var special5: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL5.toString()))
+                var special6: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL6.toString()))
+                var special7: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL7.toString()))
+                var special8: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL8.toString()))
+                var special9: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL9.toString()))
+                var superCrypt: SuperCrypt = newSuperCrypt(PaymentGatewayData.CRYPTNUM)
+                paymentGatewayHashMap.put(UserData.USERNAME.toString(), superCrypt.decrypt(userName))
+                paymentGatewayHashMap.put(UserData.PASSWORD.toString(), superCrypt.decrypt(password))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL1.toString(), superCrypt.decrypt(special1))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL2.toString(), superCrypt.decrypt(special2))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL3.toString(), superCrypt.decrypt(special3))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL4.toString(), superCrypt.decrypt(special4))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL5.toString(), superCrypt.decrypt(special5))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL6.toString(), superCrypt.decrypt(special6))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL7.toString(), superCrypt.decrypt(special7))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL8.toString(), superCrypt.decrypt(special8))
+                paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL9.toString(), superCrypt.decrypt(special9))
+                var paymentGatewayInterface: PaymentGatewayInterface = newPaymentGatewayInterfaceFactory().getInstance(paymentGatewayHashMap)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "getPaymentGatewayInterface()")
                 return paymentGatewayInterface
             else:
-                return PaymentGatewayInterfaceFactory().getInstance(paymentType)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put("Command Failed for paymentType: " + paymentType.getName(), self, "getPaymentGatewayInterface", e)
-            return None
-    
+                return newPaymentGatewayInterfaceFactory().getInstance(paymentType)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.put(jstr("Command Failed for paymentType: ") & jstr(paymentType.getName()), this, "getPaymentGatewayInterface", e)
+            return nil
 
-    def findPaymentTypeVectorByStore(self, storeName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType import BasicPaymentType
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil import BasicPaymentTypeUtil
+method findPaymentTypeVectorByStore*(this: PaymentGatewayEntity, storeName: string): BasicArrayList {.base, discardable.} =
         try:
-            paymentGatewayNameVector: BasicArrayList = BasicArrayListD()
-            paymentGatewayNameVector = super().getColumnWhere(str(PaymentGatewayData.NAME), str(StoreFrontData.getInstance().NAME), storeName)
-            if paymentGatewayNameVector is not None:
-                paymentGatewayVector: BasicArrayList = BasicArrayListD()
-                size: int = paymentGatewayNameVector.size()
-                for i in range(0, size):
-                    paymentTypeString: str = paymentGatewayNameVector.get(i)
-                    paymentType: BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(paymentTypeString)
-                    paymentGatewayVector.add(paymentType)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.commonStrings.SUCCESS, self, "findPaymentTypeVectorByStore()")
+            var paymentGatewayNameVector: BasicArrayList = newBasicArrayListD()
+            paymentGatewayNameVector = procCall AbSqlBean(this).getColumnWhere(PaymentGatewayData.NAME.toString(), StoreFrontData.getInstance().NAME.toString(), storeName)
+            if (not jIsNil(paymentGatewayNameVector)):
+                var paymentGatewayVector: BasicArrayList = newBasicArrayListD()
+                var size: int32 = paymentGatewayNameVector.size()
+                block:
+                    var i: int32 = 0
+                    while i < size:
+                        defer: i = i +% 1
+                        var paymentTypeString: string = jstr(paymentGatewayNameVector.get(i))
+                        var paymentType: BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(paymentTypeString)
+                        paymentGatewayVector.add(paymentType)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "findPaymentTypeVectorByStore()")
                 return paymentGatewayVector
             else:
-                return BasicArrayListD()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "findPaymentTypeVectorByStore", e)
-            return None
-    
+                return newBasicArrayListD()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "findPaymentTypeVectorByStore", e)
+            return nil
 
-    def remove(self, storeName: str, paymentType: BasicPaymentType) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType import BasicPaymentType
-        from org.allbinary.logic.StdUtil import StdUtil
+method remove*(this: PaymentGatewayEntity, storeName: string, paymentType: BasicPaymentType) {.base.} =
         try:
-            whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            whereHashMap.put(str(StoreFrontData.getInstance().NAME), storeName)
-            whereHashMap.put(str(PaymentGatewayData.NAME), paymentType.getName())
-            super().deleteWhere(whereHashMap)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "remove")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "remove", e)
-    
+            var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            whereHashMap.put(StoreFrontData.getInstance().NAME.toString(), storeName)
+            whereHashMap.put(PaymentGatewayData.NAME.toString(), paymentType.getName())
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "remove")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfPaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "remove", e)
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.tableName)
-        stringBuffer.append(self.sqlStrings.START)
-        stringBuffer.append(str(PaymentGatewayData.ID))
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL)
+method createTableStatement*(this: PaymentGatewayEntity): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE)
+        stringBuffer.append(this.tableNameOfPaymentGatewayEntity)
+        stringBuffer.append(this.sqlStrings.START)
+        stringBuffer.append(PaymentGatewayData.ID.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().ENABLE)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(StoreFrontData.getInstance().NAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.NAME))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.NAME.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(PaymentData.METHOD)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.MODE))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.TESTPROTOCOL))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.TESTSERVER))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.TESTPORT))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.TESTPATH))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SERVERPROTOCOL))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SERVER))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SERVERPORT))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SERVERPATH))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.MODE.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.TESTPROTOCOL.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.TESTSERVER.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.TESTPORT.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.TESTPATH.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SERVERPROTOCOL.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SERVER.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SERVERPORT.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SERVERPATH.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(UserData.USERNAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(UserData.PASSWORD)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.TIMEOUT))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.PROXYPROTOCOL))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.PROXYSERVER))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.PROXYPORT))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.PROXYPATH))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.PROXYUSERNAME))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.PROXYPASSWORD))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.PROXYTIMEOUT))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL1))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL2))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL3))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL4))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL5))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL6))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL7))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL8))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(str(PaymentGatewayData.SPECIAL9))
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.TIMEOUT.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.PROXYPROTOCOL.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.PROXYSERVER.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.PROXYPORT.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.PROXYPATH.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.PROXYUSERNAME.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.PROXYPASSWORD.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.PROXYTIMEOUT.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL1.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL2.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL3.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL4.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL5.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL6.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL7.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL8.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(PaymentGatewayData.SPECIAL9.toString())
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().LASTMODIFIED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().TIMECREATED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.sqlStrings.PRIMARY_KEY)
-        stringBuffer.append(str(PaymentGatewayData.ID))
-        stringBuffer.append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlStrings.PRIMARY_KEY)
+        stringBuffer.append(PaymentGatewayData.ID.toString())
+        stringBuffer.append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: PaymentGatewayEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayEncryptedMapping import PaymentGatewayEncryptedMapping
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactory import PaymentGatewayInterfaceFactory
-# from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType import BasicPaymentType
-# from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil import BasicPaymentTypeUtil
-# from org.allbinary.data.generator.PaymentGatewayIdGenerator import PaymentGatewayIdGenerator
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method dropTable*(this: PaymentGatewayEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
+when declared(newPaymentGatewayEntityHook0):
+    newPaymentGatewayEntityHook0 = proc (): AbSqlBean = newPaymentGatewayEntity()
 

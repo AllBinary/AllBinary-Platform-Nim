@@ -1,174 +1,167 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import org/allbinary/input/media/image/capture/CaptureWorkerInterface as CaptureWorkerInterfaceModule
+export CaptureWorkerInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/comparison/ImageComparisonWorker as ImageComparisonWorkerModule
+export ImageComparisonWorkerModule
+import org/allbinary/media/image/comparison/motion/MotionRectanglesWorker as MotionRectanglesWorkerModule
+export MotionRectanglesWorkerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/thread/RunnableInterface as RunnableInterfaceModule
+export RunnableInterfaceModule
+import org/allbinary/input/automation/module/InputAutomationActionInterface as InputAutomationActionInterfaceModule
+export InputAutomationActionInterfaceModule
 
-import time
-import threading
-from org.allbinary.thread.RunnableInterface import RunnableInterface
+type
+    AbstractInputAutomationWorker* = ref object of RunnableInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        index*: int64
+        running*: bool
+        inputAutomationActionInterface*: InputAutomationActionInterface
+        captureWorkerInterface*: CaptureWorkerInterface
+        imageComparisonWorker*: ImageComparisonWorker
+        motionRectanglesWorker*: MotionRectanglesWorker
+        captureThread*: JThread
+
+proc newAbstractInputAutomationWorker*(inputAutomationActionInterface: InputAutomationActionInterface): AbstractInputAutomationWorker
+proc initAbstractInputAutomationWorker*(this: AbstractInputAutomationWorker, inputAutomationActionInterface: InputAutomationActionInterface)
+method setThread*(this: AbstractInputAutomationWorker, thread: JThread)
+method isRunning*(this: AbstractInputAutomationWorker): bool {.discardable.}
+method setRunning*(this: AbstractInputAutomationWorker, running: bool)
+method isAnyDataWorkerRunning*(this: AbstractInputAutomationWorker): bool {.discardable.}
+method startDataWorkers*(this: AbstractInputAutomationWorker)
+method waitForDataWorkers*(this: AbstractInputAutomationWorker)
+method stopDataWorkers*(this: AbstractInputAutomationWorker)
+method process*(this: AbstractInputAutomationWorker)
+method run*(this: AbstractInputAutomationWorker)
+method getInputAutomationActionInterface*(this: AbstractInputAutomationWorker): InputAutomationActionInterface {.discardable.}
+method setInputAutomationActionInterface*(this: AbstractInputAutomationWorker, inputAutomationActionInterface: InputAutomationActionInterface)
+method getCaptureWorker*(this: AbstractInputAutomationWorker): CaptureWorkerInterface {.discardable.}
+method setCaptureWorker*(this: AbstractInputAutomationWorker, captureWorkerInterface: CaptureWorkerInterface)
+method getImageComparisonWorker*(this: AbstractInputAutomationWorker): ImageComparisonWorker {.discardable.}
+method setImageComparisonWorker*(this: AbstractInputAutomationWorker, imageComparisonWorker: ImageComparisonWorker)
+method getMotionRectanglesWorker*(this: AbstractInputAutomationWorker): MotionRectanglesWorker {.discardable.}
+method setMotionRectanglesWorker*(this: AbstractInputAutomationWorker, motionRectanglesWorker: MotionRectanglesWorker)
+
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
 
 
-class AbstractInputAutomationWorker(RunnableInterface):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.image.comparison.ImageComparisonWorker import ImageComparisonWorker
-        from org.allbinary.media.image.comparison.motion.MotionRectanglesWorker import MotionRectanglesWorker
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.index: int = 0
-        self.running: bool = False
-        self.inputAutomationActionInterface: InputAutomationActionInterface = None
-        self.captureWorkerInterface: CaptureWorkerInterface = None
-        self.imageComparisonWorker: ImageComparisonWorker = None
-        self.motionRectanglesWorker: MotionRectanglesWorker = None
-        self.captureThread: threading.Thread = None
+# Java field initializers run after the base initializer
+proc initFieldsAbstractInputAutomationWorker(this: AbstractInputAutomationWorker) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.index = 0
+    this.running = false
     
-
-    def __init__(self, inputAutomationActionInterface: InputAutomationActionInterface) -> None:
-        self._init_fields()
     
-
-    # throws Exception
-    def setThread(self, thread: threading.Thread) -> None:
-        pass
     
-
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
-
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
     
-
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
-
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
     
+    discard
 
-    def isAnyDataWorkerRunning(self) -> bool:
-        with self._lock:
-            return self._isAnyDataWorkerRunning_unlocked()
+proc initAbstractInputAutomationWorker*(this: AbstractInputAutomationWorker, inputAutomationActionInterface: InputAutomationActionInterface) =
+        this.initFieldsAbstractInputAutomationWorker()
+        discard
 
-    def _isAnyDataWorkerRunning_unlocked(self) -> bool:
-        if self.captureThread is not None and (self.captureThread.isAlive() or self.getCaptureWorker().isRunning() or self.getMotionRectanglesWorker().isRunning() or self.getImageComparisonWorker().isRunning()):
-            return True
-        return False
-    
+proc newAbstractInputAutomationWorker*(inputAutomationActionInterface: InputAutomationActionInterface): AbstractInputAutomationWorker =
+    result = AbstractInputAutomationWorker()
+    initAbstractInputAutomationWorker(result, inputAutomationActionInterface)
 
-    # throws Exception
-    def startDataWorkers(self) -> None:
-        with self._lock:
-            return self._startDataWorkers_unlocked()
+method setThread*(this: AbstractInputAutomationWorker, thread: JThread) =
+        discard
 
-    def _startDataWorkers_unlocked(self) -> None:
-        if not self.isAnyDataWorkerRunning():
-            self.captureThread = threading.Thread(target=self.getCaptureWorker().run)
-            self.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + str(self.captureThread.getState()), self, "startCaptureWorkers")
-            self.captureThread.start()
-    
+method isRunning*(this: AbstractInputAutomationWorker): bool {.discardable.} =
+        return this.running
 
-    # throws Exception
-    def waitForDataWorkers(self) -> None:
-        with self._lock:
-            return self._waitForDataWorkers_unlocked()
+method setRunning*(this: AbstractInputAutomationWorker, running: bool) =
+        this.running = running
 
-    def _waitForDataWorkers_unlocked(self) -> None:
-        while self.isAnyDataWorkerRunning():
-            self.logUtil.putF("Waiting", self, self.commonStrings.RUN)
-            time.sleep((250) / 1000)
-    
+method isAnyDataWorkerRunning*(this: AbstractInputAutomationWorker): bool {.discardable.} =
+        if (not jIsNil(this.captureThread)) and (this.captureThread.isAlive() or this.getCaptureWorker().isRunning() or this.getMotionRectanglesWorker().isRunning() or this.getImageComparisonWorker().isRunning()):
+            return true
+        return false
 
-    # throws Exception
-    def stopDataWorkers(self) -> None:
-        self.getCaptureWorker().setRunning(False)
-    
+method startDataWorkers*(this: AbstractInputAutomationWorker) =
+        if (not this.isAnyDataWorkerRunning()):
+            this.captureThread = newJThread(this.getCaptureWorker())
+            this.logUtil.putF(jstr("Starting CaptureWorkers - Need more images - Thread State: ") & jstr(this.captureThread.getState().toString()), this, "startCaptureWorkers")
+            this.captureThread.start()
 
-    # throws Exception
-    def process(self) -> None:
-        raise RuntimeError()
-    
+method waitForDataWorkers*(this: AbstractInputAutomationWorker) =
+        while this.isAnyDataWorkerRunning():
+            this.logUtil.putF("Waiting", this, this.commonStrings.RUN)
+            JThread.sleep(250)
 
-    def run(self) -> None:
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+method stopDataWorkers*(this: AbstractInputAutomationWorker) =
+        this.getCaptureWorker().setRunning(false)
+
+method process*(this: AbstractInputAutomationWorker) =
+        raise newJException("RuntimeException", "")
+
+method run*(this: AbstractInputAutomationWorker) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
-            while self.isRunning():
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN)
+            this.setRunning(true)
+            var timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
+            while this.isRunning():
                 timeHelper.setStartTimeTNT()
-                self.process()
-                self.index += 1
-                self.logUtil.putF(str(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT()) + " Index: " + str(self.index), self, self.commonStrings.RUN)
-            self.stopDataWorkers()
-            self.waitForDataWorkers()
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-    
+                this.process()
+                this.index = this.index +% 1
+                this.logUtil.putF(jstr(jstr(jstr(CommonLabels.getInstance().ELAPSED) & jstr(timeHelper.getElapsedTNT())) & jstr(" Index: ")) & jstr(this.index), this, this.commonStrings.RUN)
+            this.stopDataWorkers()
+            this.waitForDataWorkers()
+            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e)
 
-    def getInputAutomationActionInterface(self) -> InputAutomationActionInterface:
-        return self.inputAutomationActionInterface
-    
+method getInputAutomationActionInterface*(this: AbstractInputAutomationWorker): InputAutomationActionInterface {.discardable.} =
+        return this.inputAutomationActionInterface
 
-    def setInputAutomationActionInterface(self, inputAutomationActionInterface: InputAutomationActionInterface) -> None:
-        self.inputAutomationActionInterface = inputAutomationActionInterface
-    
+method setInputAutomationActionInterface*(this: AbstractInputAutomationWorker, inputAutomationActionInterface: InputAutomationActionInterface) =
+        this.inputAutomationActionInterface = inputAutomationActionInterface
 
-    def getCaptureWorker(self) -> CaptureWorkerInterface:
-        from org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
-        return self.captureWorkerInterface
-    
+method getCaptureWorker*(this: AbstractInputAutomationWorker): CaptureWorkerInterface {.discardable.} =
+        return this.captureWorkerInterface
 
-    def setCaptureWorker(self, captureWorkerInterface: CaptureWorkerInterface) -> None:
-        from org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
-        self.captureWorkerInterface = captureWorkerInterface
-    
+method setCaptureWorker*(this: AbstractInputAutomationWorker, captureWorkerInterface: CaptureWorkerInterface) =
+        this.captureWorkerInterface = captureWorkerInterface
 
-    def getImageComparisonWorker(self) -> ImageComparisonWorker:
-        from org.allbinary.media.image.comparison.ImageComparisonWorker import ImageComparisonWorker
-        return self.imageComparisonWorker
-    
+method getImageComparisonWorker*(this: AbstractInputAutomationWorker): ImageComparisonWorker {.discardable.} =
+        return this.imageComparisonWorker
 
-    def setImageComparisonWorker(self, imageComparisonWorker: ImageComparisonWorker) -> None:
-        from org.allbinary.media.image.comparison.ImageComparisonWorker import ImageComparisonWorker
-        self.imageComparisonWorker = imageComparisonWorker
-    
+method setImageComparisonWorker*(this: AbstractInputAutomationWorker, imageComparisonWorker: ImageComparisonWorker) =
+        this.imageComparisonWorker = imageComparisonWorker
 
-    def getMotionRectanglesWorker(self) -> MotionRectanglesWorker:
-        from org.allbinary.media.image.comparison.motion.MotionRectanglesWorker import MotionRectanglesWorker
-        return self.motionRectanglesWorker
-    
+method getMotionRectanglesWorker*(this: AbstractInputAutomationWorker): MotionRectanglesWorker {.discardable.} =
+        return this.motionRectanglesWorker
 
-    def setMotionRectanglesWorker(self, motionRectanglesWorker: MotionRectanglesWorker) -> None:
-        from org.allbinary.media.image.comparison.motion.MotionRectanglesWorker import MotionRectanglesWorker
-        self.motionRectanglesWorker = motionRectanglesWorker
-# from org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.media.image.comparison.ImageComparisonWorker import ImageComparisonWorker
-# from org.allbinary.media.image.comparison.motion.MotionRectanglesWorker import MotionRectanglesWorker
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-
+method setMotionRectanglesWorker*(this: AbstractInputAutomationWorker, motionRectanglesWorker: MotionRectanglesWorker) =
+        this.motionRectanglesWorker = motionRectanglesWorker
 

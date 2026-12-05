@@ -27,6 +27,7 @@ proc newHudResources*(): HudResources
 proc initHudResources*(this: HudResources)
 proc getInstance*(t: typedesc[HudResources]): HudResources {.discardable.}
 
+
 var HudResources_instanceValue: HudResources
 var HudResources_instanceSet = false
 proc instance*(t: typedesc[HudResources]): HudResources =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[HudResources]): HudResources =
         HudResources_instanceSet = true
         HudResources_instanceValue = newHudResources()
     HudResources_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHudResources(this: HudResources) =
@@ -51,4 +53,10 @@ proc initHudResources*(this: HudResources) =
 proc newHudResources*(): HudResources =
     result = HudResources()
     initHudResources(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckHudResources() {.used.} =
+        discard HudResources.getInstance()
+        discard HudResources.instance
+
 

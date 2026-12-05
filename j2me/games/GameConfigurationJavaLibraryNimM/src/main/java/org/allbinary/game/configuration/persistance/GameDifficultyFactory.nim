@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[GameDifficultyFactory]): GameDifficultyFactory {.d
 method setLevel*(this: GameDifficultyFactory, level: int32) {.base.}
 method getLevel*(this: GameDifficultyFactory): int32 {.base, discardable.}
 
+
 var GameDifficultyFactory_instanceValue: GameDifficultyFactory
 var GameDifficultyFactory_instanceSet = false
 proc instance*(t: typedesc[GameDifficultyFactory]): GameDifficultyFactory =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[GameDifficultyFactory]): GameDifficultyFactory =
         GameDifficultyFactory_instanceSet = true
         GameDifficultyFactory_instanceValue = newGameDifficultyFactory()
     GameDifficultyFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameDifficultyFactory(this: GameDifficultyFactory) =
@@ -55,4 +57,10 @@ method setLevel*(this: GameDifficultyFactory, level: int32) {.base.} =
 
 method getLevel*(this: GameDifficultyFactory): int32 {.base, discardable.} =
         return this.level
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameDifficultyFactory() {.used.} =
+        discard GameDifficultyFactory.getInstance()
+        discard GameDifficultyFactory.instance
+
 

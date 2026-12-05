@@ -49,6 +49,7 @@ proc newPtsDamageFloaters*(layerInterface: AllBinaryLayer): PtsDamageFloaters
 proc initPtsDamageFloaters*(this: PtsDamageFloaters, layerInterface: AllBinaryLayer)
 method add*(this: PtsDamageFloaters, damage: int32)
 method paint*(this: PtsDamageFloaters, graphics: Graphics)
+
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -65,6 +66,7 @@ proc basicColorArrayIndexer*(t: typedesc[PtsDamageFloaters]): BasicColorArrayInd
         PtsDamageFloaters_basicColorArrayIndexerSet = true
         PtsDamageFloaters_basicColorArrayIndexerValue = newBasicColorArrayIndexer(newJArrayFromRefs[BasicColor](BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE))
     PtsDamageFloaters_basicColorArrayIndexerValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPtsDamageFloaters(this: PtsDamageFloaters) =
@@ -115,6 +117,11 @@ method paint*(this: PtsDamageFloaters, graphics: Graphics) =
                     graphics.drawChars(this.lastDamageString[index], 0, this.lastDamageStringSizeArray[index], x -% this.myRandomFactory.getNextInt(delta), y -% delta, 0)
                     PtsDamageFloaters.basicColorArrayIndexer.next()
                 this.lastDamage[index] = 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckPtsDamageFloaters() {.used.} =
+        discard PtsDamageFloaters.basicColorArrayIndexer
+
 
 when declared(newPtsDamageFloatersHook1):
     newPtsDamageFloatersHook1 = proc (layerInterface: AllBinaryLayer): DamageFloaters = newPtsDamageFloaters(layerInterface)

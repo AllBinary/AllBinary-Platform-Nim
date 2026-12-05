@@ -1,160 +1,80 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/media/MediaPlayer as MediaPlayerModule
+export MediaPlayerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/audio/MediaPlayerOnBufferingUpdateListener as MediaPlayerOnBufferingUpdateListenerModule
+export MediaPlayerOnBufferingUpdateListenerModule
+import org/allbinary/media/audio/MediaPlayerOnPreparedListener as MediaPlayerOnPreparedListenerModule
+export MediaPlayerOnPreparedListenerModule
+import org/allbinary/media/audio/MediaPlayerOnErrorListener as MediaPlayerOnErrorListenerModule
+export MediaPlayerOnErrorListenerModule
+import org/allbinary/media/audio/MediaPlayerOnCompletionListener as MediaPlayerOnCompletionListenerModule
+export MediaPlayerOnCompletionListenerModule
+import org/allbinary/media/audio/AndroidMediaPlayerOnBufferingUpdateListener as AndroidMediaPlayerOnBufferingUpdateListenerModule
+export AndroidMediaPlayerOnBufferingUpdateListenerModule
+import org/allbinary/media/audio/AndroidMediaPlayerOnPreparedListener as AndroidMediaPlayerOnPreparedListenerModule
+export AndroidMediaPlayerOnPreparedListenerModule
+import org/allbinary/media/audio/AndroidMediaPlayerOnErrorListener as AndroidMediaPlayerOnErrorListenerModule
+export AndroidMediaPlayerOnErrorListenerModule
+import org/allbinary/media/audio/AndroidMediaPlayerOnCompletionListener as AndroidMediaPlayerOnCompletionListenerModule
+export AndroidMediaPlayerOnCompletionListenerModule
+import org/allbinary/media/audio/AndroidMediaPlayerWrapper as AndroidMediaPlayerWrapperModule
+export AndroidMediaPlayerWrapperModule
 
-from org.allbinary.media.audio.OnBufferingUpdateListener import OnBufferingUpdateListener
-from org.allbinary.media.audio.OnPreparedListener import OnPreparedListener
-from org.allbinary.media.audio.OnErrorListener import OnErrorListener
-from org.allbinary.media.audio.OnCompletionListener import OnCompletionListener
+type
+    AndroidMediaPlayerWrapperListener* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        androidMediaPlayerWrapper*: AndroidMediaPlayerWrapper
+        mOnBufferingUpdateListener*: OnBufferingUpdateListener
+        mOnPreparedListener*: OnPreparedListener
+        mOnErrorListener*: OnErrorListener
+        mOnCompletionListener*: OnCompletionListener
+
+proc newAndroidMediaPlayerWrapperListener*(androidMediaPlayerWrapper: AndroidMediaPlayerWrapper): AndroidMediaPlayerWrapperListener
+proc initAndroidMediaPlayerWrapperListener*(this: AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapper: AndroidMediaPlayerWrapper)
+
+import javax/microedition/media/PlayerListener as PlayerListenerModule
+export PlayerListenerModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
 
 
-class AndroidMediaPlayerWrapperListener:
-    class MediaPlayerOnBufferingUpdateListener(OnBufferingUpdateListener):
-        
+# Java field initializers run after the base initializer
+proc initFieldsAndroidMediaPlayerWrapperListener(this: AndroidMediaPlayerWrapperListener) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.androidMediaPlayerWrapper = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
+    this.mOnBufferingUpdateListener = newAndroidMediaPlayerOnBufferingUpdateListener(this, this)
+    this.mOnPreparedListener = newAndroidMediaPlayerOnPreparedListener(this, this)
+    this.mOnErrorListener = newAndroidMediaPlayerOnErrorListener(this, this)
+    this.mOnCompletionListener = newAndroidMediaPlayerOnCompletionListener(this, this)
+    discard
 
-        def onBufferingUpdate(self, mediaPlayer: MediaPlayer, i: int) -> None:
-            from android.media.MediaPlayer import MediaPlayer
-            pass
-    class MediaPlayerOnPreparedListener(OnPreparedListener):
-        
-
-        def onPrepared(self, mp: MediaPlayer) -> None:
-            from android.media.MediaPlayer import MediaPlayer
-            pass
-    class MediaPlayerOnErrorListener(OnErrorListener):
-        
-
-        def onError(self, mp: MediaPlayer, what: int, extra: int) -> bool:
-            from android.media.MediaPlayer import MediaPlayer
-            return False
-    class MediaPlayerOnCompletionListener(OnCompletionListener):
-        
-
-        def onCompletion(self, mp: MediaPlayer) -> None:
-            from android.media.MediaPlayer import MediaPlayer
-            pass
-    class AndroidMediaPlayerOnBufferingUpdateListener(MediaPlayerOnBufferingUpdateListener):
-
-        def _init_fields(self) -> None:
-            self.ON_BUFFERING_UPDATE: str = "onBufferingUpdate()"
-            self.androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener = None
-        
-
-        def __init__(self, androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener) -> None:
-            super().__init__()
-            self._init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        
-
-        def onBufferingUpdate(self, mediaPlayer: MediaPlayer, i: int) -> None:
-            from javax.microedition.media.PlayerListener import PlayerListener
-            from android.media.MediaPlayer import MediaPlayer
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.logic.string.StringMaker import StringMaker
-            logUtil: LogUtil = LogUtil.getInstance()
-            logUtil.putF(str(StringMaker().append("Update buffer: ").appendint(i).append("%")), self, self.ON_BUFFERING_UPDATE)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(PlayerListener.DEVICE_UNAVAILABLE)
-    class AndroidMediaPlayerOnPreparedListener(MediaPlayerOnPreparedListener):
-
-        def _init_fields(self) -> None:
-            self.ON_PREPARE: str = "onPrepare()"
-            self.androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener = None
-        
-
-        def __init__(self, androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener) -> None:
-            super().__init__()
-            self._init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        
-
-        def onPrepared(self, mp: MediaPlayer) -> None:
-            from javax.microedition.media.PlayerListener import PlayerListener
-            from android.media.MediaPlayer import MediaPlayer
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            logUtil.putF(commonStrings.START, self, self.ON_PREPARE)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(PlayerListener.DEVICE_AVAILABLE)
-    class AndroidMediaPlayerOnErrorListener(MediaPlayerOnErrorListener):
-
-        def _init_fields(self) -> None:
-            self.ON_ERROR: str = "onError()"
-            self.androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener = None
-        
-
-        def __init__(self, androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener) -> None:
-            super().__init__()
-            self._init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        
-
-        def onError(self, mp: MediaPlayer, what: int, extra: int) -> bool:
-            from javax.microedition.media.PlayerListener import PlayerListener
-            from android.media.MediaPlayer import MediaPlayer
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.logic.string.StringMaker import StringMaker
-            from org.allbinary.string.CommonLabels import CommonLabels
-            logUtil: LogUtil = LogUtil.getInstance()
-            logUtil.putF(str(StringMaker().append(CommonLabels.getInstance().START_LABEL).append("What: ").appendint(what).append(" Extra: ").appendint(extra)), self, self.ON_ERROR)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(PlayerListener.ERROR)
-            return True
-    class AndroidMediaPlayerOnCompletionListener(MediaPlayerOnCompletionListener):
-
-        def _init_fields(self) -> None:
-            self.ON_COMPLETE: str = "onComplete()"
-            self.androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener = None
-        
-
-        def __init__(self, androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener) -> None:
-            super().__init__()
-            self._init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        
-
-        def onCompletion(self, mp: MediaPlayer) -> None:
-            from javax.microedition.media.PlayerListener import PlayerListener
-            from android.media.MediaPlayer import MediaPlayer
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            logUtil.putF(commonStrings.START, self, self.ON_COMPLETE)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(PlayerListener.END_OF_MEDIA)
-
-    def _init_fields(self) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.androidMediaPlayerWrapper: AndroidMediaPlayerWrapper = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
-        self.mOnBufferingUpdateListener: OnBufferingUpdateListener = AndroidMediaPlayerOnBufferingUpdateListener(self)
-        self.mOnPreparedListener: OnPreparedListener = AndroidMediaPlayerOnPreparedListener(self)
-        self.mOnErrorListener: OnErrorListener = AndroidMediaPlayerOnErrorListener(self)
-        self.mOnCompletionListener: OnCompletionListener = AndroidMediaPlayerOnCompletionListener(self)
-    
-
-    def __init__(self, androidMediaPlayerWrapper: AndroidMediaPlayerWrapper) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        self._init_fields()
+proc initAndroidMediaPlayerWrapperListener*(this: AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapper: AndroidMediaPlayerWrapper) =
+        this.initFieldsAndroidMediaPlayerWrapperListener()
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            self.androidMediaPlayerWrapper = androidMediaPlayerWrapper
-            mediaPlayer: MediaPlayer = androidMediaPlayerWrapper.getMediaPlayer()
-            mediaPlayer.setOnCompletionListener(self.mOnCompletionListener)
-            mediaPlayer.setOnBufferingUpdateListener(self.mOnBufferingUpdateListener)
-            mediaPlayer.setOnPreparedListener(self.mOnPreparedListener)
-            mediaPlayer.setOnErrorListener(self.mOnErrorListener)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-# from javax.microedition.media.PlayerListener import PlayerListener
-# from android.media.MediaPlayer import MediaPlayer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.media.audio.AndroidMediaPlayerWrapper import AndroidMediaPlayerWrapper
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+            this.androidMediaPlayerWrapper = androidMediaPlayerWrapper
+            let mediaPlayer: MediaPlayer = androidMediaPlayerWrapper.getMediaPlayer()
+            mediaPlayer.setOnCompletionListener(this.mOnCompletionListener)
+            mediaPlayer.setOnBufferingUpdateListener(this.mOnBufferingUpdateListener)
+            mediaPlayer.setOnPreparedListener(this.mOnPreparedListener)
+            mediaPlayer.setOnErrorListener(this.mOnErrorListener)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
+proc newAndroidMediaPlayerWrapperListener*(androidMediaPlayerWrapper: AndroidMediaPlayerWrapper): AndroidMediaPlayerWrapperListener =
+    result = AndroidMediaPlayerWrapperListener()
+    initAndroidMediaPlayerWrapperListener(result, androidMediaPlayerWrapper)
 

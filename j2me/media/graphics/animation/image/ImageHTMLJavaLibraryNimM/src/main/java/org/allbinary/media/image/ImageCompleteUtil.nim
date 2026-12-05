@@ -1,94 +1,108 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageCompleteUtil* = ref object of JObject
+        timeDelayHelper*: TimeDelayHelper
+        allTimeDelayHelper*: TimeDelayHelper
+
+proc newImageCompleteUtil*(): ImageCompleteUtil
+proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.}
+method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.}
+method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.}
+method waitForATime*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper) {.base.}
+method waitForAll*(this: ImageCompleteUtil) {.base.}
+
+import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
+export GameFeatureImageCacheFactoryModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/util/HashtableUtil as HashtableUtilModule
+export HashtableUtilModule
+import org/microemu/device/playn/PlaynImage as PlaynImageModule
+export PlaynImageModule
+import org/allbinary/media/image/Hashtable as HashtableModule
+export HashtableModule
+
+var ImageCompleteUtil_instanceValue: ImageCompleteUtil
+var ImageCompleteUtil_instanceSet = false
+proc instance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil =
+    if not ImageCompleteUtil_instanceSet:
+        ImageCompleteUtil_instanceSet = true
+        ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+    ImageCompleteUtil_instanceValue
 
 
-class ImageCompleteUtil:
-    instance: ImageCompleteUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageCompleteUtil(this: ImageCompleteUtil) =
+    this.timeDelayHelper = newTimeDelayHelper(18000)
+    this.allTimeDelayHelper = newTimeDelayHelper(120000)
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        self.timeDelayHelper: TimeDelayHelper = TimeDelayHelper(18000)
-        self.allTimeDelayHelper: TimeDelayHelper = TimeDelayHelper(120000)
+proc initImageCompleteUtil*(this: ImageCompleteUtil) =
+    this.initFieldsImageCompleteUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newImageCompleteUtil*(): ImageCompleteUtil =
+    result = ImageCompleteUtil()
+    initImageCompleteUtil(result)
 
-    @staticmethod
-    def getInstance() -> ImageCompleteUtil:
+proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.} =
         return ImageCompleteUtil.instance
-    
 
-    # throws Exception
-    def waitForImage(self, image: Image, name: str) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.timeDelayHelper.setStartTime()
-        self.waitForATime(image, name, self.timeDelayHelper)
-    
+method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.} =
+        this.timeDelayHelper.setStartTime()
+        this.waitForATime(image, name, this.timeDelayHelper)
 
-    # throws Exception
-    def isReady(self, image: Image, name: str, timeDelayHelper: TimeDelayHelper) -> bool:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.microemu.device.playn.PlaynImage import PlaynImage
-        playnImage: PlaynImage = image
-        if not playnImage.getImage().isReady() and playnImage.getImage().width() + playnImage.getImage().height() == 0:
+method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.} =
+        var playnImage: PlaynImage = PlaynImage(JObject(image))
+        if (not playnImage.getImage().isReady()) and playnImage.getImage().width() + playnImage.getImage().height() == 0:
             if timeDelayHelper.isTime():
-                raise Exception("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
-            return False
-        return True
-    
+                raise newJException("Exception", jstr("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") & jstr(name))
+            return false
+        return true
 
-    # throws Exception
-    def waitForATime(self, image: Image, name: str, timeDelayHelper: TimeDelayHelper) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.microemu.device.playn.PlaynImage import PlaynImage
-        playnImage: PlaynImage = image
-        while not playnImage.getImage().isReady() and playnImage.getImage().width() + playnImage.getImage().height() == 0:
+method waitForATime*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper) {.base.} =
+        var playnImage: PlaynImage = PlaynImage(JObject(image))
+        while (not playnImage.getImage().isReady()) and playnImage.getImage().width() + playnImage.getImage().height() == 0:
             if timeDelayHelper.isTime():
-                raise Exception("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
-    
+                raise newJException("Exception", jstr("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") & jstr(name))
 
-    # throws Exception
-    def waitForAll(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.util.HashtableUtil import HashtableUtil
-        self.allTimeDelayHelper.setStartTime()
-        hashtable: Hashtable = GameFeatureImageCacheFactory.getInstance().getHashtable()
-        objectArray: list[object] = HashtableUtil.getInstance().getKeysAsArray(hashtable)
-        size: int = len(objectArray)
-        PreLogUtil.put("Total: " + str(size), self, "waitForAll")
-        for index in range(0, size):
-            self.waitForATime(hashtable.get(objectArray[index]), objectArray[index], self.allTimeDelayHelper)
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.allbinary.util.HashtableUtil import HashtableUtil
-# from org.microemu.device.playn.PlaynImage import PlaynImage
+method waitForAll*(this: ImageCompleteUtil) {.base.} =
+        this.allTimeDelayHelper.setStartTime()
+        var hashtable: Hashtable = GameFeatureImageCacheFactory.getInstance().getHashtable()
+        var objectArray: JArray[JObject] = HashtableUtil.getInstance().getKeysAsArray(hashtable)
+        var size: int32 = objectArray.length
+        PreLogUtil.put(jstr("Total: ") & jstr(size), this, "waitForAll")
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                this.waitForATime(Image(JObject(hashtable.get(objectArray[index]))), jstr(objectArray[index]), this.allTimeDelayHelper)
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageCompleteUtil() {.used.} =
+        discard ImageCompleteUtil.getInstance()
+        discard ImageCompleteUtil.instance
 
-def _ImageCompleteUtil_instance() -> object:
-    return ImageCompleteUtil()
-
-lazy_static(ImageCompleteUtil, "instance", _ImageCompleteUtil_instance)
 

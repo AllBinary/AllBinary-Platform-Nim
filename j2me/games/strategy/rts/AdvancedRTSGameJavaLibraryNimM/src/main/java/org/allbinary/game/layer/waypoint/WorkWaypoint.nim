@@ -104,6 +104,11 @@ method visit*(this: WorkWaypoint, unitLayer: UnitLayer) =
 method getType*(this: WorkWaypoint): int32 {.discardable.} =
         return 2
 
+when defined(jStaticCheck):
+    proc jStaticCheckWorkWaypoint() {.used.} =
+        discard WorkWaypoint.ID
+
+
 when declared(newWorkWaypointHook1):
     newWorkWaypointHook1 = proc (ownerLayer: PathFindingLayerInterface): Waypoint = newWorkWaypoint(ownerLayer)
 

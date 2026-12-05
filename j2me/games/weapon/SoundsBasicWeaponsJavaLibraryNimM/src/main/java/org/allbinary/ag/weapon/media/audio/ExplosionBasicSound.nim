@@ -29,6 +29,7 @@ proc newExplosionBasicSound*(): ExplosionBasicSound
 proc initExplosionBasicSound*(this: ExplosionBasicSound)
 proc getInstance*(t: typedesc[ExplosionBasicSound]): Sound {.discardable.}
 
+
 var ExplosionBasicSound_soundInterfaceValue: Sound
 var ExplosionBasicSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[ExplosionBasicSound]): Sound =
@@ -40,6 +41,7 @@ proc `soundInterface=`*(t: typedesc[ExplosionBasicSound], value: Sound) =
     ExplosionBasicSound_soundInterfaceSet = true
     ExplosionBasicSound_soundInterfaceValue = value
 
+
 proc initExplosionBasicSound*(this: ExplosionBasicSound) =
         initCompositeSound(this, "resource:/wav/explosion.wav")
 
@@ -49,6 +51,12 @@ proc newExplosionBasicSound*(): ExplosionBasicSound =
 
 proc getInstance*(t: typedesc[ExplosionBasicSound]): Sound {.discardable.} =
         return ExplosionBasicSound.soundInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckExplosionBasicSound() {.used.} =
+        discard ExplosionBasicSound.getInstance()
+        discard ExplosionBasicSound.soundInterface
+
 
 when declared(newExplosionBasicSoundHook0):
     newExplosionBasicSoundHook0 = proc (): CompositeSound = newExplosionBasicSound()

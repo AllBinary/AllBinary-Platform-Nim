@@ -1,118 +1,139 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactoryBase as TransformInfoObjectConfigAndManipulatorFactoryBaseModule
+export TransformInfoObjectConfigAndManipulatorFactoryBaseModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
+type
+    TransformInfoObjectConfigAndManipulatorFactory* = ref object of TransformInfoObjectConfigAndManipulatorFactoryBase
+        logUtil*: LogUtil
+
+proc newTransformInfoObjectConfigAndManipulatorFactory*(): TransformInfoObjectConfigAndManipulatorFactory
+proc initTransformInfoObjectConfigAndManipulatorFactory*(this: TransformInfoObjectConfigAndManipulatorFactory)
+proc getInstance*(t: typedesc[TransformInfoObjectConfigAndManipulatorFactory]): TransformInfoObjectConfigAndManipulatorFactory {.discardable.}
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface {.discardable.}
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigInterface {.discardable.}
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfigInterface {.discardable.}
+
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/logic/control/crypt/file/CryptFileReader as CryptFileReaderModule
+export CryptFileReaderModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData as TransformInfoObjectConfigDataModule
+export TransformInfoObjectConfigDataModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig as TransformInfoObjectConfigModule
+export TransformInfoObjectConfigModule
+import org/allbinary/logic/visual/transform/info/objectConfig/GenericStoreTransformInfoObjectConfig as GenericStoreTransformInfoObjectConfigModule
+export GenericStoreTransformInfoObjectConfigModule
+
+var TransformInfoObjectConfigAndManipulatorFactory_instanceValue: TransformInfoObjectConfigAndManipulatorFactory
+var TransformInfoObjectConfigAndManipulatorFactory_instanceSet = false
+proc instance*(t: typedesc[TransformInfoObjectConfigAndManipulatorFactory]): TransformInfoObjectConfigAndManipulatorFactory =
+    if not TransformInfoObjectConfigAndManipulatorFactory_instanceSet:
+        TransformInfoObjectConfigAndManipulatorFactory_instanceSet = true
+        TransformInfoObjectConfigAndManipulatorFactory_instanceValue = newTransformInfoObjectConfigAndManipulatorFactory()
+    TransformInfoObjectConfigAndManipulatorFactory_instanceValue
 
 
-class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAndManipulatorFactoryBase):
-    instance: TransformInfoObjectConfigAndManipulatorFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoObjectConfigAndManipulatorFactory(this: TransformInfoObjectConfigAndManipulatorFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> TransformInfoObjectConfigAndManipulatorFactory:
+proc getInstance*(t: typedesc[TransformInfoObjectConfigAndManipulatorFactory]): TransformInfoObjectConfigAndManipulatorFactory {.discardable.} =
         return TransformInfoObjectConfigAndManipulatorFactory.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initTransformInfoObjectConfigAndManipulatorFactory*(this: TransformInfoObjectConfigAndManipulatorFactory) =
+        initTransformInfoObjectConfigAndManipulatorFactoryBase(this)
+        this.initFieldsTransformInfoObjectConfigAndManipulatorFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+proc newTransformInfoObjectConfigAndManipulatorFactory*(): TransformInfoObjectConfigAndManipulatorFactory =
+    result = TransformInfoObjectConfigAndManipulatorFactory()
+    initTransformInfoObjectConfigAndManipulatorFactory(result)
+
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface {.discardable.} =
         try:
-            data: str = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)
-            return self.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance(), self.commonStrings.GET_INSTANCE, e)
+            var data: string = newCryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)
+            return this.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings.GET_INSTANCE, e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
-        from org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig import GenericStoreTransformInfoObjectConfig
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigInterface {.discardable.} =
         try:
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            if transformInfoInterface is not None and not stringValidationUtil.isEmpty(transformInfoInterface.getStoreName()):
-                return GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface)
+            var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            if (not jIsNil(transformInfoInterface)) and (not stringValidationUtil.isEmpty(transformInfoInterface.getStoreName())):
+                return TransformInfoObjectConfigInterface(JObject(newGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface)))
             else:
-                return TransformInfoObjectConfig(transformInfoInterface)
-        except Exception as e:
-            error: str = "Failed To Get Instance: "
-            if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), self.commonStrings.GET_INSTANCE, e)
+                return TransformInfoObjectConfigInterface(JObject(newTransformInfoObjectConfig(transformInfoInterface)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed To Get Instance: "
+            if (not jIsNil(transformInfoInterface)):
+                error = jstr(error) & jstr(transformInfoInterface.getName())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings.GET_INSTANCE, e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
-        from org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig import GenericStoreTransformInfoObjectConfig
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Document import Document
+method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfigInterface {.discardable.} =
         try:
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            if transformInfoInterface is not None and not stringValidationUtil.isEmpty(transformInfoInterface.getStoreName()):
-                return GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document)
+            var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            if (not jIsNil(transformInfoInterface)) and (not stringValidationUtil.isEmpty(transformInfoInterface.getStoreName())):
+                return TransformInfoObjectConfigInterface(JObject(newGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document)))
             else:
-                return TransformInfoObjectConfig(transformInfoInterface, document)
-        except Exception as e:
-            error: str = "Failed To Get Instance: "
-            if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e)
+                return TransformInfoObjectConfigInterface(JObject(newTransformInfoObjectConfig(transformInfoInterface, document)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed To Get Instance: "
+            if (not jIsNil(transformInfoInterface)):
+                error = jstr(error) & jstr(transformInfoInterface.getName())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e)
             raise e
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
+
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoObjectConfigAndManipulatorFactory() {.used.} =
+        discard TransformInfoObjectConfigAndManipulatorFactory.getInstance()
+        discard TransformInfoObjectConfigAndManipulatorFactory.instance
 
 
-def _TransformInfoObjectConfigAndManipulatorFactory_instance() -> object:
-    return TransformInfoObjectConfigAndManipulatorFactory()
-
-lazy_static(TransformInfoObjectConfigAndManipulatorFactory, "instance", _TransformInfoObjectConfigAndManipulatorFactory_instance)
+when declared(newTransformInfoObjectConfigAndManipulatorFactoryHook0):
+    newTransformInfoObjectConfigAndManipulatorFactoryHook0 = proc (): TransformInfoObjectConfigAndManipulatorFactoryBase = newTransformInfoObjectConfigAndManipulatorFactory()
 

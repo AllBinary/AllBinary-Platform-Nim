@@ -31,6 +31,7 @@ type
 proc newMineLayerFactory*(viewPositionFactoryInterface: ViewPositionFactoryInterface): MineLayerFactory
 proc initMineLayerFactory*(this: MineLayerFactory, viewPositionFactoryInterface: ViewPositionFactoryInterface)
 method getInstance*(this: MineLayerFactory): AllBinaryLayer {.discardable.}
+
 import org/allbinary/game/ag/layer/weapon/mine/MineLayer as MineLayerModule
 export MineLayerModule
 

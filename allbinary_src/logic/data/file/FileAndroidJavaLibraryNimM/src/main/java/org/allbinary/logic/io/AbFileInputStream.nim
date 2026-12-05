@@ -1,93 +1,96 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/FileInputStream as FileInputStreamModule
+export FileInputStreamModule
+import java/io/FileNotFoundException as FileNotFoundExceptionModule
+export FileNotFoundExceptionModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import java/nio/channels/FileChannel as FileChannelModule
+export FileChannelModule
 
-import threading
-from java.io.InputStream import InputStream
+type
+    AbFileInputStream* = ref object of InputStream
+        fileInputStream*: FileInputStream
+
+proc newAbFileInputStream*(fileInputStream: FileInputStream): AbFileInputStream
+proc initAbFileInputStream*(this: AbFileInputStream, fileInputStream: FileInputStream)
+method mark*(this: AbFileInputStream, readlimit: int32)
+method markSupported*(this: AbFileInputStream): bool {.discardable.}
+method reset*(this: AbFileInputStream)
+method available*(this: AbFileInputStream): int32 {.discardable.}
+method close*(this: AbFileInputStream)
+method getChannel*(this: AbFileInputStream): FileChannel {.discardable.}
+method read*(this: AbFileInputStream): int32 {.discardable.}
+method read*(this: AbFileInputStream, b: JArray[int8]): int32 {.discardable.}
+method read*(this: AbFileInputStream, buffer: JArray[int8], offset: int32, count: int32): int32 {.discardable.}
+method skip*(this: AbFileInputStream, n: int64): int64 {.discardable.}
 
 
-class AbFileInputStream(InputStream):
-    _lock = threading.RLock()
 
-    def _init_fields(self) -> None:
-        from java.io.FileInputStream import FileInputStream
-        self.fileInputStream: FileInputStream = None
+# Java field initializers run after the base initializer
+proc initFieldsAbFileInputStream(this: AbFileInputStream) =
     
+    discard
 
-    def __init__(self, fileInputStream: FileInputStream) -> None:
-        from java.io.FileInputStream import FileInputStream
-        super().__init__()
-        self._init_fields()
-        self.fileInputStream = fileInputStream
-    
+proc initAbFileInputStream*(this: AbFileInputStream, fileInputStream: FileInputStream) =
+        when declared(initInputStream): initInputStream(this)
+        this.initFieldsAbFileInputStream()
+        this.fileInputStream = fileInputStream
 
-    def mark(self, readlimit: int) -> None:
-        self.fileInputStream.mark(readlimit)
-    
+proc newAbFileInputStream*(fileInputStream: FileInputStream): AbFileInputStream =
+    result = AbFileInputStream()
+    initAbFileInputStream(result, fileInputStream)
 
-    def markSupported(self) -> bool:
-        return self.fileInputStream.markSupported()
-    
+method mark*(this: AbFileInputStream, readlimit: int32) =
+        this.fileInputStream.mark(readlimit)
 
-    # throws IOException
-    def reset(self) -> None:
-        with self._lock:
-            return self._reset_unlocked()
+method markSupported*(this: AbFileInputStream): bool {.discardable.} =
+        return this.fileInputStream.markSupported()
 
-    def _reset_unlocked(self) -> None:
-        self.fileInputStream.reset()
-    
+method reset*(this: AbFileInputStream) =
+        this.fileInputStream.reset()
 
-    # throws IOException
-    def available(self) -> int:
-        return self.fileInputStream.available()
-    
+method available*(this: AbFileInputStream): int32 {.discardable.} =
+        return this.fileInputStream.available()
 
-    # throws IOException
-    def close(self) -> None:
-        self.fileInputStream.close()
-    
+method close*(this: AbFileInputStream) =
+        this.fileInputStream.close()
 
-    def getChannel(self) -> FileChannel:
-        return self.fileInputStream.getChannel()
-    
+method getChannel*(this: AbFileInputStream): FileChannel {.discardable.} =
+        return this.fileInputStream.getChannel()
 
-    # throws IOException
-    def read(self) -> int:
-        return self.fileInputStream.read()
-    
+method read*(this: AbFileInputStream): int32 {.discardable.} =
+        return this.fileInputStream.read()
 
-    # throws IOException
-    # Java overloaded method: Python keeps the last definition
-    def read(self, b: list[int]) -> int:
-        return self.fileInputStream.read(b)
-    
+method read*(this: AbFileInputStream, b: JArray[int8]): int32 {.discardable.} =
+        return this.fileInputStream.read(b)
 
-    # throws IOException
-    # Java overloaded method: Python keeps the last definition
-    def read(self, buffer: list[int], offset: int, count: int) -> int:
-        return self.fileInputStream.read(buffer, offset, count)
-    
+method read*(this: AbFileInputStream, buffer: JArray[int8], offset: int32, count: int32): int32 {.discardable.} =
+        return this.fileInputStream.read(buffer, offset, count)
 
-    # throws IOException
-    def skip(self, n: int) -> int:
-        return self.fileInputStream.skip(n)
-# from java.io.FileInputStream import FileInputStream
-# from java.io.FileNotFoundException import FileNotFoundException
-# from java.io.IOException import IOException
-# from java.nio.channels.FileChannel import FileChannel
+method skip*(this: AbFileInputStream, n: int64): int64 {.discardable.} =
+        return this.fileInputStream.skip(n)
 
+when declared(newAbFileInputStreamHook1):
+    newAbFileInputStreamHook1 = proc (fileInputStream: FileInputStream): InputStream = newAbFileInputStream(fileInputStream)
 

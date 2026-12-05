@@ -35,6 +35,7 @@ method getList*(this: BaseTouchInput): BasicArrayList {.base, discardable.}
 method toString*(this: BaseTouchInput): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBaseTouchInput(this: BaseTouchInput) =
     this.commonStrings = CommonStrings.getInstance()

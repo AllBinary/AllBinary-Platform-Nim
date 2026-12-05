@@ -32,6 +32,7 @@ proc initIndexedAnimationBehavior*(this: IndexedAnimationBehavior, loopTotal: in
 method reset*(this: IndexedAnimationBehavior)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsIndexedAnimationBehavior(this: IndexedAnimationBehavior) =
     

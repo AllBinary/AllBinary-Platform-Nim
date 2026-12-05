@@ -23,6 +23,9 @@ export PaintableInterfaceModule
 type
     TestInputInterface* = ref object of PaintableInterface
 
+proc newTestInputInterface*(): TestInputInterface = TestInputInterface()
+
+
 
 method up*(this: TestInputInterface) {.base.} =
         raise newJException("AbstractMethodError", "up")

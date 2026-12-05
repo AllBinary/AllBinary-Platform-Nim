@@ -29,6 +29,7 @@ type
 
 proc newAbFileLocalInputStream*(file: AbFile): AbFileLocalInputStream
 proc initAbFileLocalInputStream*(this: AbFileLocalInputStream, file: AbFile)
+
 import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
 export AbFileNativeUtilModule
 

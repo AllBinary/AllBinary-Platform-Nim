@@ -29,6 +29,7 @@ method reduceX*(this: VelocityBehaviorBase, velocityProperties: BasicVelocityPro
 method reduceY*(this: VelocityBehaviorBase, velocityProperties: BasicVelocityProperties, nominator: int32, denominator: int32) {.base.}
 
 
+
 proc initVelocityBehaviorBase*(this: VelocityBehaviorBase) =
     discard
 

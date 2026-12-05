@@ -1,42 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    SideScrollerAnimation* = ref object of JObject
+
+proc newSideScrollerAnimation*(): SideScrollerAnimation
+proc initSideScrollerAnimation*(this: SideScrollerAnimation)
+method jump*(this: SideScrollerAnimation) {.base.}
+method walk*(this: SideScrollerAnimation) {.base.}
+method run*(this: SideScrollerAnimation)
+method crouch*(this: SideScrollerAnimation) {.base.}
 
 
 
-class SideScrollerAnimation:
-    
+proc initSideScrollerAnimation*(this: SideScrollerAnimation) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newSideScrollerAnimation*(): SideScrollerAnimation =
+    result = SideScrollerAnimation()
+    initSideScrollerAnimation(result)
 
-    def jump(self) -> None:
-        pass
-    
+method jump*(this: SideScrollerAnimation) {.base.} =
+        discard
 
-    def walk(self) -> None:
-        pass
-    
+method walk*(this: SideScrollerAnimation) {.base.} =
+        discard
 
-    def run(self) -> None:
-        pass
-    
+method run*(this: SideScrollerAnimation) =
+        discard
 
-    def crouch(self) -> None:
-        pass
-
+method crouch*(this: SideScrollerAnimation) {.base.} =
+        discard
 

@@ -27,6 +27,7 @@ type
 proc newThirdPartyMessageFactory*(): ThirdPartyMessageFactory
 proc getInstance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFactory {.discardable.}
 
+
 var ThirdPartyMessageFactory_instanceValue: ThirdPartyMessageFactory
 var ThirdPartyMessageFactory_instanceSet = false
 proc instance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFactory =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFactory 
         ThirdPartyMessageFactory_instanceSet = true
         ThirdPartyMessageFactory_instanceValue = newThirdPartyMessageFactory()
     ThirdPartyMessageFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsThirdPartyMessageFactory(this: ThirdPartyMessageFactory) =
@@ -51,4 +53,10 @@ proc newThirdPartyMessageFactory*(): ThirdPartyMessageFactory =
 
 proc getInstance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFactory {.discardable.} =
         return ThirdPartyMessageFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckThirdPartyMessageFactory() {.used.} =
+        discard ThirdPartyMessageFactory.getInstance()
+        discard ThirdPartyMessageFactory.instance
+
 

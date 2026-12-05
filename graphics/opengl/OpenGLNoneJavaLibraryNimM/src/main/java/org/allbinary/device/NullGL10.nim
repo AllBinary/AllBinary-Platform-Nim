@@ -89,7 +89,7 @@ method glMaterialfv*(this: NullGL10, face: int32, pname: int32, params: FloatBuf
 method glMatrixMode*(this: NullGL10, mode: int32)
 method glMultMatrixf*(this: NullGL10, m: JArray[float32], offset: int32)
 method glMultMatrixf*(this: NullGL10, m: FloatBuffer)
-method glMultiTexCoord4f*(this: NullGL10, target: int32, s: float32, t: float32, r: float32, q: float32)
+method glMultiTexCoord4f*(this: NullGL10, target: int32, s: float32, jt: float32, r: float32, q: float32)
 method glNormal3f*(this: NullGL10, nx: float32, ny: float32, nz: float32)
 method glNormalPointer*(this: NullGL10, `type`: int32, stride: int32, pointer: Buffer)
 method glOrthof*(this: NullGL10, left: float32, right: float32, bottom: float32, top: float32, zNear: float32, zFar: float32)
@@ -124,16 +124,18 @@ method glBegin*(this: NullGL10, i: int32)
 method glEnd*(this: NullGL10)
 method glVertex3f*(this: NullGL10, f: float32, f2: float32, f3: float32)
 method glPolygonMode*(this: NullGL10, i: int32, i1: int32)
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
-var NullGL10_NULL_GL10Value: NullGL10
-var NullGL10_NULL_GL10Set = false
+var NullGL10_NULL_GL10StaticValue: NullGL10
+var NullGL10_NULL_GL10StaticSet = false
 proc NULL_GL10Static*(t: typedesc[NullGL10]): NullGL10 =
-    if not NullGL10_NULL_GL10Set:
-        NullGL10_NULL_GL10Set = true
-        NullGL10_NULL_GL10Value = newNullGL10()
-    NullGL10_NULL_GL10Value
+    if not NullGL10_NULL_GL10StaticSet:
+        NullGL10_NULL_GL10StaticSet = true
+        NullGL10_NULL_GL10StaticValue = newNullGL10()
+    NullGL10_NULL_GL10StaticValue
+
 
 proc initNullGL10*(this: NullGL10) =
     discard
@@ -319,7 +321,7 @@ method glMultMatrixf*(this: NullGL10, m: JArray[float32], offset: int32) =
 method glMultMatrixf*(this: NullGL10, m: FloatBuffer) =
         return
 
-method glMultiTexCoord4f*(this: NullGL10, target: int32, s: float32, t: float32, r: float32, q: float32) =
+method glMultiTexCoord4f*(this: NullGL10, target: int32, s: float32, jt: float32, r: float32, q: float32) =
         return
 
 method glNormal3f*(this: NullGL10, nx: float32, ny: float32, nz: float32) =
@@ -423,4 +425,9 @@ method glVertex3f*(this: NullGL10, f: float32, f2: float32, f3: float32) =
 
 method glPolygonMode*(this: NullGL10, i: int32, i1: int32) =
         return
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullGL10() {.used.} =
+        discard NullGL10.NULL_GL10Static
+
 

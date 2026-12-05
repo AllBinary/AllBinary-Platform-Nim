@@ -1,102 +1,127 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.includes.globals
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    GlobalsValidation* = ref object of Validation
+        logUtil*: LogUtil
+        storeFrontInterface*: StoreFrontInterface
+
+converter jAsDomNodeInterface*(value: GlobalsValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newGlobalsValidation*(storeName: string): GlobalsValidation
+proc newGlobalsValidation*(document: Document): GlobalsValidation
+proc initGlobalsValidation*(this: GlobalsValidation, storeName: string)
+proc initGlobalsValidation*(this: GlobalsValidation, document: Document)
+method isValid*(this: GlobalsValidation): bool {.discardable.}
+method validationInfo*(this: GlobalsValidation): string {.discardable.}
+method toValidationInfoDoc*(this: GlobalsValidation): Document {.discardable.}
+method toValidationInfoNode*(this: GlobalsValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: GlobalsValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontView as StoreFrontViewModule
+export StoreFrontViewModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/template/customizer/includes/globals/GlobalsData as GlobalsDataModule
+export GlobalsDataModule
 
 
-class GlobalsValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.storeFrontInterface: StoreFrontInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsGlobalsValidation(this: GlobalsValidation) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def _constructor1(self, storeName: str) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        super().__init__()
-        self._init_fields()
-        self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-    
+proc initGlobalsValidation*(this: GlobalsValidation, storeName: string) =
+        initValidation(this)
+        this.initFieldsGlobalsValidation()
+        this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
 
-    def _constructor1(self, document: Document) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.w3c.dom.Document import Document
-        super().__init__()
-        self._init_fields()
-        raise Exception(CommonStrings.getInstance().NOT_IMPLEMENTED)
-    
+proc newGlobalsValidation*(storeName: string): GlobalsValidation =
+    result = GlobalsValidation()
+    initGlobalsValidation(result, storeName)
 
-    def isValid(self) -> bool:
+proc initGlobalsValidation*(this: GlobalsValidation, document: Document) =
+        initValidation(this)
+        this.initFieldsGlobalsValidation()
+        raise newJException("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED)
+
+proc newGlobalsValidation*(document: Document): GlobalsValidation =
+    result = GlobalsValidation()
+    initGlobalsValidation(result, document)
+
+method isValid*(this: GlobalsValidation): bool {.discardable.} =
         try:
-            valid: bool = True
+            var valid: bool = true
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: GlobalsValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: GlobalsValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: GlobalsValidation, document: Document): Node {.discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsData import GlobalsData
-        from org.allbinary.business.context.modules.storefront.StoreFrontView import StoreFrontView
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(GlobalsData.NAME)
-        node.appendChild(StoreFrontView(self.storeFrontInterface).toXmlNode(document))
+method toXmlNode*(this: GlobalsValidation, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(GlobalsData.NAME)
+        node.appendChild(newStoreFrontView(this.storeFrontInterface).toXmlNode(document))
         return node
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.context.modules.storefront.StoreFrontView import StoreFrontView
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newGlobalsValidationHook1):
+    newGlobalsValidationHook1 = proc (storeName: string): Validation = newGlobalsValidation(storeName)
+
+when declared(newGlobalsValidationHook1):
+    newGlobalsValidationHook1 = proc (document: Document): Validation = newGlobalsValidation(document)
 

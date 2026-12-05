@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
@@ -32,7 +32,7 @@ type
 
 proc newSpriteFactory*(): SpriteFactory
 proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.}
-method createSprite*(this: SpriteFactory, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.}
+method createSprite*(this: SpriteFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.}
 
 
 var SpriteFactory_instanceValue: SpriteFactory
@@ -59,6 +59,12 @@ proc newSpriteFactory*(): SpriteFactory =
 proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.} =
         return SpriteFactory.instance
 
-method createSprite*(this: SpriteFactory, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.} =
+method createSprite*(this: SpriteFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.} =
         return newSprite(image, frameWidth, frameHeight)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSpriteFactory() {.used.} =
+        discard SpriteFactory.getInstance()
+        discard SpriteFactory.instance
+
 

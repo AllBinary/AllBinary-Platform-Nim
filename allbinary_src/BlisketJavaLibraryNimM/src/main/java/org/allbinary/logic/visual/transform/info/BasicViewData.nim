@@ -1,82 +1,142 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BasicViewData* = ref object of JObject
+        GENERICDIR*: string
+        USERDIR*: string
+        ADDRESSDIR*: string
+        BILLINGADDRESSDIR*: string
+        SHIPPINGADDRESSDIR*: string
+        COMMERCEDIR*: string
+        INVENTORYDIR*: string
+        BASKETDIR*: string
+        ITEMDIR*: string
+        MONEYDIR*: string
+        SHIPPINGDIR*: string
+        ORDERDIR*: string
+        ORDEREMAILDIR*: string
+        ORDERHISTORYDIR*: string
+        ORDERREVIEWDIR*: string
+        PAYMENTDIR*: string
+        GENERATIONDIR*: string
+        PRODUCTSDIR*: string
+        IGNOREXMLXSL*: string
+        REVIEWORDERVIEWXSL*: string
+        ORDERVIEWXSL*: string
+        INVENTORYXSL*: string
+        BASKETXSL*: string
+        CHECKOUTBASKETXSL*: string
+        MINIBASKETXSL*: string
+        BILLINGADDRESSCHANGEFORMXSL*: string
+        BILLINGADDRESSINPUTFORMXSL*: string
+        BILLINGADDRESSVIEWXSL*: string
+        SHIPPINGADDRESSCHANGEFORMXSL*: string
+        SHIPPINGADDRESSINPUTFORMXSL*: string
+        SHIPPINGADDRESSVIEWXSL*: string
+        NEWTAXADDRESSXSL*: string
+        EDITTAXADDRESSXSL*: string
+        SHIPPINGMETHODSXSL*: string
+        ORDERCUSTOMEREMAILVIEWXSL*: string
+        ORDERMANAGEREMAILVIEWXSL*: string
+        EDITCUSTOMERXSL*: string
+        ORDERHISTORYXSL*: string
+        PAYMENTVIEWXSL*: string
+        SUMMARYXSL*: string
+        PAYMENTGATEWAYOPTIONSXSL*: string
+        MAKEPAYMENTVIEWXSL*: string
+
+proc newBasicViewData*(): BasicViewData
+proc initBasicViewData*(this: BasicViewData)
+proc getInstance*(t: typedesc[BasicViewData]): BasicViewData {.discardable.}
 
 
-class BasicViewData:
-    instance: BasicViewData = None
+var BasicViewData_instanceValue: BasicViewData
+var BasicViewData_instanceSet = false
+proc instance*(t: typedesc[BasicViewData]): BasicViewData =
+    if not BasicViewData_instanceSet:
+        BasicViewData_instanceSet = true
+        BasicViewData_instanceValue = newBasicViewData()
+    BasicViewData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.GENERICDIR: str = "generic/"
-        self.USERDIR: str = self.GENERICDIR + "user/"
-        self.ADDRESSDIR: str = self.USERDIR + "address/"
-        self.BILLINGADDRESSDIR: str = self.ADDRESSDIR + "billing/"
-        self.SHIPPINGADDRESSDIR: str = self.ADDRESSDIR + "shipping/"
-        self.COMMERCEDIR: str = self.USERDIR + "commerce/"
-        self.INVENTORYDIR: str = self.COMMERCEDIR + "inventory/"
-        self.BASKETDIR: str = self.INVENTORYDIR + "basket/"
-        self.ITEMDIR: str = self.INVENTORYDIR + "item/"
-        self.MONEYDIR: str = self.COMMERCEDIR + "money/"
-        self.SHIPPINGDIR: str = self.COMMERCEDIR + "shipping/"
-        self.ORDERDIR: str = self.INVENTORYDIR + "order/"
-        self.ORDEREMAILDIR: str = self.ORDERDIR + "email/"
-        self.ORDERHISTORYDIR: str = self.ORDERDIR + "history/"
-        self.ORDERREVIEWDIR: str = self.ORDERDIR + "review/"
-        self.PAYMENTDIR: str = self.MONEYDIR + "payment/"
-        self.GENERATIONDIR: str = self.GENERICDIR + "generation/"
-        self.PRODUCTSDIR: str = self.GENERICDIR + "products/"
-        self.IGNOREXMLXSL: str = self.GENERICDIR + "ignoreXmlView.xsl"
-        self.REVIEWORDERVIEWXSL: str = self.ORDERREVIEWDIR + "reviewOrderView.xsl"
-        self.ORDERVIEWXSL: str = self.REVIEWORDERVIEWXSL
-        self.INVENTORYXSL: str = self.INVENTORYDIR + "inventory.xsl"
-        self.BASKETXSL: str = self.BASKETDIR + "basket.xsl"
-        self.CHECKOUTBASKETXSL: str = self.BASKETDIR + "staticBasket.xsl"
-        self.MINIBASKETXSL: str = self.BASKETDIR + "miniBasket.xsl"
-        self.BILLINGADDRESSCHANGEFORMXSL: str = self.BILLINGADDRESSDIR + "billingAddressChangeForm.xsl"
-        self.BILLINGADDRESSINPUTFORMXSL: str = self.BILLINGADDRESSDIR + "billingAddressInputForm.xsl"
-        self.BILLINGADDRESSVIEWXSL: str = self.BILLINGADDRESSDIR + "billingAddressView.xsl"
-        self.SHIPPINGADDRESSCHANGEFORMXSL: str = self.SHIPPINGADDRESSDIR + "shippingAddressChangeForm.xsl"
-        self.SHIPPINGADDRESSINPUTFORMXSL: str = self.SHIPPINGADDRESSDIR + "shippingAddressInputForm.xsl"
-        self.SHIPPINGADDRESSVIEWXSL: str = self.SHIPPINGADDRESSDIR + "shippingAddressView.xsl"
-        self.NEWTAXADDRESSXSL: str = self.SHIPPINGADDRESSDIR + "newTaxAddressView.xsl"
-        self.EDITTAXADDRESSXSL: str = self.SHIPPINGADDRESSDIR + "editTaxAddressView.xsl"
-        self.SHIPPINGMETHODSXSL: str = self.SHIPPINGDIR + "shippingMethods.xsl"
-        self.ORDERCUSTOMEREMAILVIEWXSL: str = self.ORDEREMAILDIR + "orderCustomerEmailView.xsl"
-        self.ORDERMANAGEREMAILVIEWXSL: str = self.ORDEREMAILDIR + "orderManagerEmailView.xsl"
-        self.EDITCUSTOMERXSL: str = self.USERDIR + "editCustomerInputForm.xsl"
-        self.ORDERHISTORYXSL: str = self.ORDERHISTORYDIR + "orderHistory.xsl"
-        self.PAYMENTVIEWXSL: str = self.PAYMENTDIR + "paymentView.xsl"
-        self.SUMMARYXSL: str = self.ITEMDIR + "summary/summary.xsl"
-        self.PAYMENTGATEWAYOPTIONSXSL: str = self.PAYMENTDIR + "paymentGatewayOptions.xsl"
-        self.MAKEPAYMENTVIEWXSL: str = self.PAYMENTDIR + "invoice/" + "makePayment.xsl"
-    
 
-    @staticmethod
-    def getInstance() -> BasicViewData:
+# Java field initializers run after the base initializer
+proc initFieldsBasicViewData(this: BasicViewData) =
+    this.GENERICDIR = "generic/"
+    this.USERDIR = jstr(this.GENERICDIR) & jstr("user/")
+    this.ADDRESSDIR = jstr(this.USERDIR) & jstr("address/")
+    this.BILLINGADDRESSDIR = jstr(this.ADDRESSDIR) & jstr("billing/")
+    this.SHIPPINGADDRESSDIR = jstr(this.ADDRESSDIR) & jstr("shipping/")
+    this.COMMERCEDIR = jstr(this.USERDIR) & jstr("commerce/")
+    this.INVENTORYDIR = jstr(this.COMMERCEDIR) & jstr("inventory/")
+    this.BASKETDIR = jstr(this.INVENTORYDIR) & jstr("basket/")
+    this.ITEMDIR = jstr(this.INVENTORYDIR) & jstr("item/")
+    this.MONEYDIR = jstr(this.COMMERCEDIR) & jstr("money/")
+    this.SHIPPINGDIR = jstr(this.COMMERCEDIR) & jstr("shipping/")
+    this.ORDERDIR = jstr(this.INVENTORYDIR) & jstr("order/")
+    this.ORDEREMAILDIR = jstr(this.ORDERDIR) & jstr("email/")
+    this.ORDERHISTORYDIR = jstr(this.ORDERDIR) & jstr("history/")
+    this.ORDERREVIEWDIR = jstr(this.ORDERDIR) & jstr("review/")
+    this.PAYMENTDIR = jstr(this.MONEYDIR) & jstr("payment/")
+    this.GENERATIONDIR = jstr(this.GENERICDIR) & jstr("generation/")
+    this.PRODUCTSDIR = jstr(this.GENERICDIR) & jstr("products/")
+    this.IGNOREXMLXSL = jstr(this.GENERICDIR) & jstr("ignoreXmlView.xsl")
+    this.REVIEWORDERVIEWXSL = jstr(this.ORDERREVIEWDIR) & jstr("reviewOrderView.xsl")
+    this.ORDERVIEWXSL = this.REVIEWORDERVIEWXSL
+    this.INVENTORYXSL = jstr(this.INVENTORYDIR) & jstr("inventory.xsl")
+    this.BASKETXSL = jstr(this.BASKETDIR) & jstr("basket.xsl")
+    this.CHECKOUTBASKETXSL = jstr(this.BASKETDIR) & jstr("staticBasket.xsl")
+    this.MINIBASKETXSL = jstr(this.BASKETDIR) & jstr("miniBasket.xsl")
+    this.BILLINGADDRESSCHANGEFORMXSL = jstr(this.BILLINGADDRESSDIR) & jstr("billingAddressChangeForm.xsl")
+    this.BILLINGADDRESSINPUTFORMXSL = jstr(this.BILLINGADDRESSDIR) & jstr("billingAddressInputForm.xsl")
+    this.BILLINGADDRESSVIEWXSL = jstr(this.BILLINGADDRESSDIR) & jstr("billingAddressView.xsl")
+    this.SHIPPINGADDRESSCHANGEFORMXSL = jstr(this.SHIPPINGADDRESSDIR) & jstr("shippingAddressChangeForm.xsl")
+    this.SHIPPINGADDRESSINPUTFORMXSL = jstr(this.SHIPPINGADDRESSDIR) & jstr("shippingAddressInputForm.xsl")
+    this.SHIPPINGADDRESSVIEWXSL = jstr(this.SHIPPINGADDRESSDIR) & jstr("shippingAddressView.xsl")
+    this.NEWTAXADDRESSXSL = jstr(this.SHIPPINGADDRESSDIR) & jstr("newTaxAddressView.xsl")
+    this.EDITTAXADDRESSXSL = jstr(this.SHIPPINGADDRESSDIR) & jstr("editTaxAddressView.xsl")
+    this.SHIPPINGMETHODSXSL = jstr(this.SHIPPINGDIR) & jstr("shippingMethods.xsl")
+    this.ORDERCUSTOMEREMAILVIEWXSL = jstr(this.ORDEREMAILDIR) & jstr("orderCustomerEmailView.xsl")
+    this.ORDERMANAGEREMAILVIEWXSL = jstr(this.ORDEREMAILDIR) & jstr("orderManagerEmailView.xsl")
+    this.EDITCUSTOMERXSL = jstr(this.USERDIR) & jstr("editCustomerInputForm.xsl")
+    this.ORDERHISTORYXSL = jstr(this.ORDERHISTORYDIR) & jstr("orderHistory.xsl")
+    this.PAYMENTVIEWXSL = jstr(this.PAYMENTDIR) & jstr("paymentView.xsl")
+    this.SUMMARYXSL = jstr(this.ITEMDIR) & jstr("summary/summary.xsl")
+    this.PAYMENTGATEWAYOPTIONSXSL = jstr(this.PAYMENTDIR) & jstr("paymentGatewayOptions.xsl")
+    this.MAKEPAYMENTVIEWXSL = jstr(jstr(this.PAYMENTDIR) & jstr("invoice/")) & jstr("makePayment.xsl")
+    discard
+
+proc getInstance*(t: typedesc[BasicViewData]): BasicViewData {.discardable.} =
         return BasicViewData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initBasicViewData*(this: BasicViewData) =
+        this.initFieldsBasicViewData()
+        discard
 
+proc newBasicViewData*(): BasicViewData =
+    result = BasicViewData()
+    initBasicViewData(result)
 
-def _BasicViewData_instance() -> object:
-    return BasicViewData()
+when defined(jStaticCheck):
+    proc jStaticCheckBasicViewData() {.used.} =
+        discard BasicViewData.getInstance()
+        discard BasicViewData.instance
 
-lazy_static(BasicViewData, "instance", _BasicViewData_instance)
 

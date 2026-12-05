@@ -1,30 +1,43 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    TransformInfoTableTag* = ref object of TableTag
+
+proc newTransformInfoTableTag*(): TransformInfoTableTag
+proc initTransformInfoTableTag*(this: TransformInfoTableTag)
+
+import taghelpers/transform/info/TransformInfoHelperFactory as TransformInfoHelperFactoryModule
+export TransformInfoHelperFactoryModule
 
 
-class TransformInfoTableTag(TableTag):
-    
+proc initTransformInfoTableTag*(this: TransformInfoTableTag) =
+        initTableTag(this)
+        this.setTagHelperFactory(newTransformInfoHelperFactory())
 
-    def __init__(self) -> None:
-        from taghelpers.transform.info.TransformInfoHelperFactory import TransformInfoHelperFactory
-        super().__init__()
-        self.setTagHelperFactory(TransformInfoHelperFactory())
-# from taghelpers.transform.info.TransformInfoHelperFactory import TransformInfoHelperFactory
+proc newTransformInfoTableTag*(): TransformInfoTableTag =
+    result = TransformInfoTableTag()
+    initTransformInfoTableTag(result)
 
+when declared(newTransformInfoTableTagHook0):
+    newTransformInfoTableTagHook0 = proc (): TableTag = newTransformInfoTableTag()
 

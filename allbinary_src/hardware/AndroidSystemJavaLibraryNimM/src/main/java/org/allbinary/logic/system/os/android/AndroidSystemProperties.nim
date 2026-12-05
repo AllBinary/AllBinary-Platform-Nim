@@ -1,170 +1,178 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/content/Context as ContextModule
+export ContextModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AndroidSystemProperties* = ref object of JObject
+        commonStrings*: CommonStrings
+
+proc newAndroidSystemProperties*(context: Context): AndroidSystemProperties
+proc initAndroidSystemProperties*(this: AndroidSystemProperties, context: Context)
+proc getInstance*(t: typedesc[AndroidSystemProperties]): AndroidSystemProperties {.discardable.}
+method getDeviceId*(this: AndroidSystemProperties): string {.base, discardable.}
+method getDeviceSoftwareVersion*(this: AndroidSystemProperties): string {.base, discardable.}
+method getLine1Number*(this: AndroidSystemProperties): string {.base, discardable.}
+method getNetworkCountryIso*(this: AndroidSystemProperties): string {.base, discardable.}
+method getNetworkOperator*(this: AndroidSystemProperties): string {.base, discardable.}
+method getNetworkOperatorName*(this: AndroidSystemProperties): string {.base, discardable.}
+method getSimCountryIso*(this: AndroidSystemProperties): string {.base, discardable.}
+method getSimOperator*(this: AndroidSystemProperties): string {.base, discardable.}
+method getSimOperatorName*(this: AndroidSystemProperties): string {.base, discardable.}
+method getSimSerialNumber*(this: AndroidSystemProperties): string {.base, discardable.}
+method getSubscriberId*(this: AndroidSystemProperties): string {.base, discardable.}
+method getVoiceMailAlphaTag*(this: AndroidSystemProperties): string {.base, discardable.}
+method getVoiceMailNumber*(this: AndroidSystemProperties): string {.base, discardable.}
+method getNetworkType*(this: AndroidSystemProperties): int32 {.base, discardable.}
+method getPhoneType*(this: AndroidSystemProperties): int32 {.base, discardable.}
+method getBoard*(this: AndroidSystemProperties): string {.base, discardable.}
+method getBrand*(this: AndroidSystemProperties): string {.base, discardable.}
+method getDevice*(this: AndroidSystemProperties): string {.base, discardable.}
+method getFingerprint*(this: AndroidSystemProperties): string {.base, discardable.}
+method getHost*(this: AndroidSystemProperties): string {.base, discardable.}
+method getId*(this: AndroidSystemProperties): string {.base, discardable.}
+method getModel*(this: AndroidSystemProperties): string {.base, discardable.}
+method getProduct*(this: AndroidSystemProperties): string {.base, discardable.}
+method getTags*(this: AndroidSystemProperties): string {.base, discardable.}
+method getTime*(this: AndroidSystemProperties): int64 {.base, discardable.}
+method getType*(this: AndroidSystemProperties): string {.base, discardable.}
+method getUser*(this: AndroidSystemProperties): string {.base, discardable.}
+
+import android/os/Build as BuildModule
+export BuildModule
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+
+var AndroidSystemProperties_SINGLETONValue: AndroidSystemProperties
+var AndroidSystemProperties_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[AndroidSystemProperties]): AndroidSystemProperties =
+    if not AndroidSystemProperties_SINGLETONSet:
+        AndroidSystemProperties_SINGLETONSet = true
+        AndroidSystemProperties_SINGLETONValue = newAndroidSystemProperties(ResourceUtil.getInstance().getContext())
+    AndroidSystemProperties_SINGLETONValue
 
 
-class AndroidSystemProperties:
-    SINGLETON: AndroidSystemProperties = None
+# Java field initializers run after the base initializer
+proc initFieldsAndroidSystemProperties(this: AndroidSystemProperties) =
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> AndroidSystemProperties:
+proc getInstance*(t: typedesc[AndroidSystemProperties]): AndroidSystemProperties {.discardable.} =
         return AndroidSystemProperties.SINGLETON
-    
 
-    def __init__(self, context: Context) -> None:
-        from android.content.Context import Context
-        self._init_fields()
-    
+proc initAndroidSystemProperties*(this: AndroidSystemProperties, context: Context) =
+        this.initFieldsAndroidSystemProperties()
+        discard
 
-    def getDeviceId(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
+proc newAndroidSystemProperties*(context: Context): AndroidSystemProperties =
+    result = AndroidSystemProperties()
+    initAndroidSystemProperties(result, context)
+
+method getDeviceId*(this: AndroidSystemProperties): string {.base, discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
-    
 
-    def getDeviceSoftwareVersion(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getDeviceSoftwareVersion*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getLine1Number(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getLine1Number*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getNetworkCountryIso(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getNetworkCountryIso*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getNetworkOperator(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getNetworkOperator*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getNetworkOperatorName(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getNetworkOperatorName*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getSimCountryIso(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getSimCountryIso*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getSimOperator(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getSimOperator*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getSimOperatorName(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getSimOperatorName*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getSimSerialNumber(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getSimSerialNumber*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getSubscriberId(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getSubscriberId*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getVoiceMailAlphaTag(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getVoiceMailAlphaTag*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getVoiceMailNumber(self) -> str:
-        return self.commonStrings.DISABLE
-    
+method getVoiceMailNumber*(this: AndroidSystemProperties): string {.base, discardable.} =
+        return this.commonStrings.DISABLE
 
-    def getNetworkType(self) -> int:
+method getNetworkType*(this: AndroidSystemProperties): int32 {.base, discardable.} =
         return -1
-    
 
-    def getPhoneType(self) -> int:
+method getPhoneType*(this: AndroidSystemProperties): int32 {.base, discardable.} =
         return -1
-    
 
-    def getBoard(self) -> str:
-        from android.os.Build import Build
+method getBoard*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.BOARD
-    
 
-    def getBrand(self) -> str:
-        from android.os.Build import Build
+method getBrand*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.BRAND
-    
 
-    def getDevice(self) -> str:
-        from android.os.Build import Build
+method getDevice*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.DEVICE
-    
 
-    def getFingerprint(self) -> str:
-        from android.os.Build import Build
+method getFingerprint*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.FINGERPRINT
-    
 
-    def getHost(self) -> str:
-        from android.os.Build import Build
+method getHost*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.HOST
-    
 
-    def getId(self) -> str:
-        from android.os.Build import Build
+method getId*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.ID
-    
 
-    def getModel(self) -> str:
-        from android.os.Build import Build
+method getModel*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.MODEL
-    
 
-    def getProduct(self) -> str:
-        from android.os.Build import Build
+method getProduct*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.PRODUCT
-    
 
-    def getTags(self) -> str:
-        from android.os.Build import Build
+method getTags*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.TAGS
-    
 
-    def getTime(self) -> int:
-        from android.os.Build import Build
+method getTime*(this: AndroidSystemProperties): int64 {.base, discardable.} =
         return Build.TIME
-    
 
-    def getType(self) -> str:
-        from android.os.Build import Build
+method getType*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.TYPE
-    
 
-    def getUser(self) -> str:
-        from android.os.Build import Build
+method getUser*(this: AndroidSystemProperties): string {.base, discardable.} =
         return Build.USER
-# from android.content.Context import Context
-# from android.os.Build import Build
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidSystemProperties() {.used.} =
+        discard AndroidSystemProperties.getInstance()
+        discard AndroidSystemProperties.SINGLETON
 
-def _AndroidSystemProperties_SINGLETON() -> object:
-    from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-    return AndroidSystemProperties(ResourceUtil.getInstance().getContext())
-
-lazy_static(AndroidSystemProperties, "SINGLETON", _AndroidSystemProperties_SINGLETON)
 

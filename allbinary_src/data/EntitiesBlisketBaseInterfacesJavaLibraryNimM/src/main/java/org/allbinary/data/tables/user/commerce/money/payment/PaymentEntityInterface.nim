@@ -1,59 +1,56 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.money.payment
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/PaymentInterface as PaymentInterfaceModule
+export PaymentInterfaceModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    PaymentEntityInterface* = ref object of BasicDataTableInterface
+
+proc newPaymentEntityInterface*(): PaymentEntityInterface = PaymentEntityInterface()
 
 
-# Java interface
-class PaymentEntityInterface(BasicDataTableInterface):
-    
 
-    def getLastId(self, userName: str) -> str:
-        raise NotImplementedError()
-    
+method getLastId*(this: PaymentEntityInterface, userName: string): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastId")
 
-    def setDefault(self, userName: str, index: int) -> None:
-        raise NotImplementedError()
-    
+method setDefault*(this: PaymentEntityInterface, userName: string, index: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setDefault")
 
-    def getDefault(self, userName: str) -> PaymentInterface:
-        from org.allbinary.business.user.commerce.money.payment.PaymentInterface import PaymentInterface
-        raise NotImplementedError()
-    
+method getDefault*(this: PaymentEntityInterface, userName: string): PaymentInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDefault")
 
-    def get(self, userName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method get*(this: PaymentEntityInterface, userName: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    def add(self, userName: str, paymentInterface: PaymentInterface) -> None:
-        from org.allbinary.business.user.commerce.money.payment.PaymentInterface import PaymentInterface
-        raise NotImplementedError()
-    
+method add*(this: PaymentEntityInterface, userName: string, paymentInterface: PaymentInterface) {.base.} =
+        raise newJException("AbstractMethodError", "add")
 
-    def remove(self, userName: str, index: int) -> None:
-        raise NotImplementedError()
-    
+method remove*(this: PaymentEntityInterface, userName: string, index: int32) {.base.} =
+        raise newJException("AbstractMethodError", "remove")
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.commerce.money.payment.PaymentInterface import PaymentInterface
-
+method insert*(this: PaymentEntityInterface, values: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "insert")
 

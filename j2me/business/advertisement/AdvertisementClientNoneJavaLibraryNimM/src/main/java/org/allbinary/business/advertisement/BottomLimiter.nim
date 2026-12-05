@@ -32,6 +32,7 @@ method init*(this: BottomLimiter, lower: int32, higher: int32) {.base.}
 method update*(this: BottomLimiter) {.base.}
 method getDeltaY*(this: BottomLimiter): int32 {.base, discardable.}
 method getBottom*(this: BottomLimiter): int32 {.base, discardable.}
+
 import org/allbinary/game/GameAdState as GameAdStateModule
 export GameAdStateModule
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[BottomLimiter]): BottomLimiter =
         BottomLimiter_instanceSet = true
         BottomLimiter_instanceValue = newBottomLimiter()
     BottomLimiter_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBottomLimiter(this: BottomLimiter) =
@@ -75,6 +77,7 @@ method update*(this: BottomLimiter) {.base.} =
         var gameAdState: GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
         if gameAdState.isShowingAt():
             this.deltaY = this.higher
+            discard
         else:
             this.deltaY = this.lower
         this.bottom = displayInfo.getLastHeight() -% this.deltaY
@@ -84,4 +87,10 @@ method getDeltaY*(this: BottomLimiter): int32 {.base, discardable.} =
 
 method getBottom*(this: BottomLimiter): int32 {.base, discardable.} =
         return this.bottom
+
+when defined(jStaticCheck):
+    proc jStaticCheckBottomLimiter() {.used.} =
+        discard BottomLimiter.getInstance()
+        discard BottomLimiter.instance
+
 

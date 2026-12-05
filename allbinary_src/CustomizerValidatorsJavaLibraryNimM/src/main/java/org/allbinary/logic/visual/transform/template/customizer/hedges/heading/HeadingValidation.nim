@@ -1,163 +1,186 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.hedges.heading
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/logo/LogoValidation as LogoValidationModule
+export LogoValidationModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleValidation as TitleValidationModule
+export TitleValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    HeadingValidation* = ref object of Validation
+        logUtil*: LogUtil
+        title*: TitleValidation
+        logo*: LogoValidation
+
+converter jAsDomNodeInterface*(value: HeadingValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newHeadingValidation*(): HeadingValidation
+proc newHeadingValidation*(document: Document): HeadingValidation
+proc newHeadingValidation*(hashMap: HashMap): HeadingValidation
+proc initHeadingValidation*(this: HeadingValidation)
+proc initHeadingValidation*(this: HeadingValidation, document: Document)
+proc initHeadingValidation*(this: HeadingValidation, hashMap: HashMap)
+method getFormData*(this: HeadingValidation, hashMap: HashMap) {.base.}
+method isValid*(this: HeadingValidation): bool {.discardable.}
+method validationInfo*(this: HeadingValidation): string {.discardable.}
+method toValidationInfoDoc*(this: HeadingValidation): Document {.discardable.}
+method toValidationInfoNode*(this: HeadingValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: HeadingValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/logo/LogoData as LogoDataModule
+export LogoDataModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData as TitleDataModule
+export TitleDataModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/template/customizer/hedges/heading/HeadingData as HeadingDataModule
+export HeadingDataModule
 
 
-class HeadingValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation import LogoValidation
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.title: TitleValidation = None
-        self.logo: LogoValidation = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsHeadingValidation(this: HeadingValidation) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation import LogoValidation
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        super().__init__()
-        self._init_fields()
-        self.title = TitleValidation()
-        self.logo = LogoValidation()
     
+    discard
 
-    def _constructor1(self, document: Document) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingData import HeadingData
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation import LogoValidation
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__()
-        self._init_fields()
-        headingNodeList: NodeList = document.getElementsByTagName(HeadingData.NAME)
-        titleNode: Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, headingNodeList.item(0).getChildNodes())
-        logoNode: Node = DomSearchHelper.getNode(LogoData.getInstance().NAME, headingNodeList.item(0).getChildNodes())
-        self.title = TitleValidation(titleNode)
-        self.logo = LogoValidation(logoNode)
-    
+proc initHeadingValidation*(this: HeadingValidation) =
+        initValidation(this)
+        this.initFieldsHeadingValidation()
+        this.title = newTitleValidation()
+        this.logo = newLogoValidation()
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        self.getFormData(hashMap)
-    
+proc newHeadingValidation*(): HeadingValidation =
+    result = HeadingValidation()
+    initHeadingValidation(result)
 
-    # throws Exception
-    def getFormData(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation import LogoValidation
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        self.title = TitleValidation(hashMap)
-        self.logo = LogoValidation(hashMap)
-    
+proc initHeadingValidation*(this: HeadingValidation, document: Document) =
+        initValidation(this)
+        this.initFieldsHeadingValidation()
+        var headingNodeList: NodeList = document.getElementsByTagName(HeadingData.NAME)
+        var titleNode: Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, headingNodeList.item(0).getChildNodes())
+        var logoNode: Node = DomSearchHelper.getNode(LogoData.getInstance().NAME, headingNodeList.item(0).getChildNodes())
+        this.title = newTitleValidation(titleNode)
+        this.logo = newLogoValidation(logoNode)
 
-    def isValid(self) -> bool:
+proc newHeadingValidation*(document: Document): HeadingValidation =
+    result = HeadingValidation()
+    initHeadingValidation(result, document)
+
+proc initHeadingValidation*(this: HeadingValidation, hashMap: HashMap) =
+        initValidation(this)
+        this.initFieldsHeadingValidation()
+        this.getFormData(hashMap)
+
+proc newHeadingValidation*(hashMap: HashMap): HeadingValidation =
+    result = HeadingValidation()
+    initHeadingValidation(result, hashMap)
+
+method getFormData*(this: HeadingValidation, hashMap: HashMap) {.base.} =
+        this.title = newTitleValidation(hashMap)
+        this.logo = newLogoValidation(hashMap)
+
+method isValid*(this: HeadingValidation): bool {.discardable.} =
         try:
-            valid: bool = True
-            titleValid: bool = True
-            logoValid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            if not self.title.isValid():
-                titleValid = False
-            if not self.logo.isValid():
-                logoValid = False
+            var valid: bool = true
+            var titleValid: bool = true
+            var logoValid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
+            if (not this.title.isValid().booleanValue()):
+                titleValid = false
+            if (not this.logo.isValid().booleanValue()):
+                logoValid = false
+                discard
             else:
-                self.logo.processLogoFile()
-            if not titleValid and not logoValid:
-                valid = False
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("HeadingValidation: " + str(valid), self, self.commonStrings.IS_VALID)
+                this.logo.processLogoFile()
+            if (not titleValid.booleanValue()) and (not logoValid.booleanValue()):
+                valid = false
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("HeadingValidation: ") & jstr(valid), this, this.commonStrings.IS_VALID)
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: HeadingValidation): string {.discardable.} =
         try:
-            valid: bool = True
-            titleValid: bool = True
-            logoValid: bool = True
-            stringBuffer: StringMaker = StringMaker()
-            if not self.title.isValid():
-                titleValid = False
-            if not self.logo.isValid():
-                logoValid = False
-            if not titleValid and not logoValid:
-                valid = False
-            if not valid:
+            var valid: bool = true
+            var titleValid: bool = true
+            var logoValid: bool = true
+            var stringBuffer: StringMaker = newStringMaker()
+            if (not this.title.isValid().booleanValue()):
+                titleValid = false
+            if (not this.logo.isValid().booleanValue()):
+                logoValid = false
+            if (not titleValid.booleanValue()) and (not logoValid.booleanValue()):
+                valid = false
+            if (not valid.booleanValue()):
                 stringBuffer.append("Include a title and/or logo for the header.")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: HeadingValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: HeadingValidation, document: Document): Node {.discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingData import HeadingData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(HeadingData.NAME)
-        node.appendChild(self.logo.toXmlNode(document))
-        node.appendChild(self.title.toXmlNode(document))
+method toXmlNode*(this: HeadingValidation, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(HeadingData.NAME)
+        node.appendChild(this.logo.toXmlNode(document))
+        node.appendChild(this.title.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation import LogoValidation
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
 
+when declared(newHeadingValidationHook0):
+    newHeadingValidationHook0 = proc (): Validation = newHeadingValidation()
+
+when declared(newHeadingValidationHook1):
+    newHeadingValidationHook1 = proc (document: Document): Validation = newHeadingValidation(document)
+
+when declared(newHeadingValidationHook1):
+    newHeadingValidationHook1 = proc (hashMap: HashMap): Validation = newHeadingValidation(hashMap)
 

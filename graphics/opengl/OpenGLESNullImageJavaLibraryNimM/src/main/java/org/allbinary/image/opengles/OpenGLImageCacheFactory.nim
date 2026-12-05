@@ -28,6 +28,7 @@ proc newOpenGLImageCacheFactory*(): OpenGLImageCacheFactory
 proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardable.}
 proc init*(t: typedesc[OpenGLImageCacheFactory])
 
+
 var OpenGLImageCacheFactory_IMAGE_CACHEValue: ImageCache
 var OpenGLImageCacheFactory_IMAGE_CACHESet = false
 proc IMAGE_CACHE*(t: typedesc[OpenGLImageCacheFactory]): ImageCache =
@@ -38,6 +39,7 @@ proc IMAGE_CACHE*(t: typedesc[OpenGLImageCacheFactory]): ImageCache =
 proc `IMAGE_CACHE=`*(t: typedesc[OpenGLImageCacheFactory], value: ImageCache) =
     OpenGLImageCacheFactory_IMAGE_CACHESet = true
     OpenGLImageCacheFactory_IMAGE_CACHEValue = value
+
 
 proc initOpenGLImageCacheFactory*(this: OpenGLImageCacheFactory) =
     discard
@@ -52,4 +54,11 @@ proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardabl
 proc init*(t: typedesc[OpenGLImageCacheFactory]) =
         if (jIsNil(OpenGLImageCacheFactory.IMAGE_CACHE)):
             discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLImageCacheFactory() {.used.} =
+        discard OpenGLImageCacheFactory.getInstance()
+        OpenGLImageCacheFactory.init()
+        discard OpenGLImageCacheFactory.IMAGE_CACHE
+
 

@@ -23,6 +23,9 @@ export IndexedAnimationInterfaceModule
 type
     SpecialAnimationInterface* = ref object of IndexedAnimationInterface
 
+proc newSpecialAnimationInterface*(): SpecialAnimationInterface = SpecialAnimationInterface()
+
+
 
 method setLastFrame*(this: SpecialAnimationInterface) {.base.} =
         raise newJException("AbstractMethodError", "setLastFrame")

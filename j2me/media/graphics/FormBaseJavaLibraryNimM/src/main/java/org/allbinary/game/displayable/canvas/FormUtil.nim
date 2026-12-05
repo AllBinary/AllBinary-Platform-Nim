@@ -26,6 +26,7 @@ type
 proc newFormUtil*(): FormUtil
 proc getInstance*(t: typedesc[FormUtil]): FormUtil {.discardable.}
 method createFormRectangle*(this: FormUtil): Rectangle {.base, discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[FormUtil]): FormUtil =
         FormUtil_instanceSet = true
         FormUtil_instanceValue = newFormUtil()
     FormUtil_instanceValue
+
 
 proc initFormUtil*(this: FormUtil) =
     discard
@@ -54,4 +56,10 @@ method createFormRectangle*(this: FormUtil): Rectangle {.base, discardable.} =
         let pointFactory: PointFactory = PointFactory.getInstance()
         let rectangle: Rectangle = newRectangle(pointFactory.createXY(30, 10), displayInfo.getLastWidth() -% 30, displayInfo.getLastHeight() -% 35)
         return rectangle
+
+when defined(jStaticCheck):
+    proc jStaticCheckFormUtil() {.used.} =
+        discard FormUtil.getInstance()
+        discard FormUtil.instance
+
 

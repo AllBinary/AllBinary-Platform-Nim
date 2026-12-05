@@ -23,6 +23,9 @@ export GameInitializationInterfaceModule
 type
     GameInitializationInterfaceFactoryInterface* = ref object of JObject
 
+proc newGameInitializationInterfaceFactoryInterface*(): GameInitializationInterfaceFactoryInterface = GameInitializationInterfaceFactoryInterface()
+
+
 
 method getInstance*(this: GameInitializationInterfaceFactoryInterface): GameInitializationInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

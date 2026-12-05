@@ -27,11 +27,13 @@ proc getFrictionDenominator*(t: typedesc[FrictionData]): int32 {.discardable.}
 
 var FrictionData_FRICTION_DENOMINATORValue: int32
 var FrictionData_FRICTION_DENOMINATORSet = false
-proc FRICTION_DENOMINATOR*(t: typedesc[FrictionData]): int32 =
+proc FRICTION_DENOMINATORPrivate*(t: typedesc[FrictionData]): int32 =
     if not FrictionData_FRICTION_DENOMINATORSet:
         FrictionData_FRICTION_DENOMINATORSet = true
         FrictionData_FRICTION_DENOMINATORValue = 100
     FrictionData_FRICTION_DENOMINATORValue
+
+
 
 proc initFrictionData*(this: FrictionData) =
         discard
@@ -42,5 +44,10 @@ proc newFrictionData*(): FrictionData =
     initFrictionData(result)
 
 proc getFrictionDenominator*(t: typedesc[FrictionData]): int32 {.discardable.} =
-        return FrictionData.FRICTION_DENOMINATOR
+        return FrictionData.FRICTION_DENOMINATORPrivate
+
+when defined(jStaticCheck):
+    proc jStaticCheckFrictionData() {.used.} =
+        discard FrictionData.getFrictionDenominator()
+
 

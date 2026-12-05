@@ -1,43 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration as InputAutomationModuleConfigurationModule
+export InputAutomationModuleConfigurationModule
+
+type
+    InputAutomationConfigurationModuleChangeEvent* = ref object of JObject
+        inputAutomationModuleConfiguration*: InputAutomationModuleConfiguration
+
+proc newInputAutomationConfigurationModuleChangeEvent*(inputAutomationModuleConfiguration: InputAutomationModuleConfiguration): InputAutomationConfigurationModuleChangeEvent
+proc initInputAutomationConfigurationModuleChangeEvent*(this: InputAutomationConfigurationModuleChangeEvent, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration)
+method getInputAutomationModuleConfiguration*(this: InputAutomationConfigurationModuleChangeEvent): InputAutomationModuleConfiguration {.base, discardable.}
+method setInputAutomationModuleConfiguration*(this: InputAutomationConfigurationModuleChangeEvent, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) {.base.}
 
 
 
-class InputAutomationConfigurationModuleChangeEvent:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        self.inputAutomationModuleConfiguration: InputAutomationModuleConfiguration = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationConfigurationModuleChangeEvent(this: InputAutomationConfigurationModuleChangeEvent) =
     
+    discard
 
-    def __init__(self, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) -> None:
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        self._init_fields()
-        self.setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration)
-    
+proc initInputAutomationConfigurationModuleChangeEvent*(this: InputAutomationConfigurationModuleChangeEvent, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) =
+        this.initFieldsInputAutomationConfigurationModuleChangeEvent()
+        this.setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration)
 
-    def getInputAutomationModuleConfiguration(self) -> InputAutomationModuleConfiguration:
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        return self.inputAutomationModuleConfiguration
-    
+proc newInputAutomationConfigurationModuleChangeEvent*(inputAutomationModuleConfiguration: InputAutomationModuleConfiguration): InputAutomationConfigurationModuleChangeEvent =
+    result = InputAutomationConfigurationModuleChangeEvent()
+    initInputAutomationConfigurationModuleChangeEvent(result, inputAutomationModuleConfiguration)
 
-    def setInputAutomationModuleConfiguration(self, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) -> None:
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        self.inputAutomationModuleConfiguration = inputAutomationModuleConfiguration
-# from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
+method getInputAutomationModuleConfiguration*(this: InputAutomationConfigurationModuleChangeEvent): InputAutomationModuleConfiguration {.base, discardable.} =
+        return this.inputAutomationModuleConfiguration
 
+method setInputAutomationModuleConfiguration*(this: InputAutomationConfigurationModuleChangeEvent, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) {.base.} =
+        this.inputAutomationModuleConfiguration = inputAutomationModuleConfiguration
 

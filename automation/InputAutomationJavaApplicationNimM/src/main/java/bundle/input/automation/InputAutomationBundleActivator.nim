@@ -1,98 +1,136 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package bundle.input.automation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import org/osgi/framework/BundleActivator as BundleActivatorModule
+export BundleActivatorModule
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import bundle/input/automation/InputAutomationBundleActivatorListenerInterface as InputAutomationBundleActivatorListenerInterfaceModule
+export InputAutomationBundleActivatorListenerInterfaceModule
 
-import threading
-from org.osgi.framework.BundleActivator import BundleActivator
-from bundle.input.automation.InputAutomationBundleActivatorListenerInterface import InputAutomationBundleActivatorListenerInterface
+type
+    InputAutomationBundleActivator* = ref object of BundleActivator
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+converter jAsInputAutomationBundleActivatorListenerInterface*(value: InputAutomationBundleActivator): InputAutomationBundleActivatorListenerInterface = cast[InputAutomationBundleActivatorListenerInterface](value)
+proc newInputAutomationBundleActivator*(): InputAutomationBundleActivator
+proc getBundleContext*(t: typedesc[InputAutomationBundleActivator]): BundleContext {.discardable.}
+method start*(this: InputAutomationBundleActivator, bundleContext: BundleContext) {.base.}
+method registerAsService*(this: InputAutomationBundleActivator) {.base.}
+method useServices*(this: InputAutomationBundleActivator) {.base.}
+method stop*(this: InputAutomationBundleActivator, context: BundleContext) {.base.}
+
+import bundle/input/automation/module/configuration/InputAutomationConfigurationModuleChangeListener as InputAutomationConfigurationModuleChangeListenerModule
+export InputAutomationConfigurationModuleChangeListenerModule
+import bundle/input/automation/robot/InputAutomationRobotChangeListener as InputAutomationRobotChangeListenerModule
+export InputAutomationRobotChangeListenerModule
+import org/allbinary/input/automation/InputAutomationJFrame as InputAutomationJFrameModule
+export InputAutomationJFrameModule
+import org/allbinary/input/automation/module/osgi/InputAutomationModuleServiceConsumer as InputAutomationModuleServiceConsumerModule
+export InputAutomationModuleServiceConsumerModule
+import org/allbinary/input/automation/module/osgi/InputAutomationNewBundleRunnable as InputAutomationNewBundleRunnableModule
+export InputAutomationNewBundleRunnableModule
+import org/allbinary/input/automation/osgi/InputAutomationServiceFactory as InputAutomationServiceFactoryModule
+export InputAutomationServiceFactoryModule
+import org/allbinary/input/automation/robot/osgi/InputAutomationRobotServiceConsumer as InputAutomationRobotServiceConsumerModule
+export InputAutomationRobotServiceConsumerModule
+import org/allbinary/osgi/OSGIActivatorUtil as OSGIActivatorUtilModule
+export OSGIActivatorUtilModule
+
+var InputAutomationBundleActivator_moduleManagementThreadValue: JThread
+var InputAutomationBundleActivator_moduleManagementThreadSet = false
+proc moduleManagementThread*(t: typedesc[InputAutomationBundleActivator]): JThread =
+    if not InputAutomationBundleActivator_moduleManagementThreadSet:
+        InputAutomationBundleActivator_moduleManagementThreadSet = true
+        InputAutomationBundleActivator_moduleManagementThreadValue = nil
+    InputAutomationBundleActivator_moduleManagementThreadValue
+proc `moduleManagementThread=`*(t: typedesc[InputAutomationBundleActivator], value: JThread) =
+    InputAutomationBundleActivator_moduleManagementThreadSet = true
+    InputAutomationBundleActivator_moduleManagementThreadValue = value
+
+var InputAutomationBundleActivator_bundleContextValue: BundleContext
+var InputAutomationBundleActivator_bundleContextSet = false
+proc bundleContext*(t: typedesc[InputAutomationBundleActivator]): BundleContext =
+    if not InputAutomationBundleActivator_bundleContextSet:
+        InputAutomationBundleActivator_bundleContextSet = true
+        InputAutomationBundleActivator_bundleContextValue = nil
+    InputAutomationBundleActivator_bundleContextValue
+proc `bundleContext=`*(t: typedesc[InputAutomationBundleActivator], value: BundleContext) =
+    InputAutomationBundleActivator_bundleContextSet = true
+    InputAutomationBundleActivator_bundleContextValue = value
 
 
-class InputAutomationBundleActivator(BundleActivator, InputAutomationBundleActivatorListenerInterface):
-    moduleManagementThread: threading.Thread = None
-    bundleContext: BundleContext = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationBundleActivator(this: InputAutomationBundleActivator) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+proc initInputAutomationBundleActivator*(this: InputAutomationBundleActivator) =
+    this.initFieldsInputAutomationBundleActivator()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newInputAutomationBundleActivator*(): InputAutomationBundleActivator =
+    result = InputAutomationBundleActivator()
+    initInputAutomationBundleActivator(result)
 
-    @staticmethod
-    def getBundleContext() -> BundleContext:
-        from org.osgi.framework.BundleContext import BundleContext
+proc getBundleContext*(t: typedesc[InputAutomationBundleActivator]): BundleContext {.discardable.} =
         return InputAutomationBundleActivator.bundleContext
-    
 
-    # throws Exception
-    def start(self, bundleContext: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame
-        from org.allbinary.input.automation.module.osgi.InputAutomationNewBundleRunnable import InputAutomationNewBundleRunnable
+method start*(this: InputAutomationBundleActivator, bundleContext: BundleContext) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.START)
-            self.bundleContext = bundleContext
-            InputAutomationBundleActivator.moduleManagementThread = threading.Thread(target=InputAutomationNewBundleRunnable(self).run)
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START)
+            InputAutomationBundleActivator.bundleContext = bundleContext
+            InputAutomationBundleActivator.moduleManagementThread = newJThread(newInputAutomationNewBundleRunnable(this))
             InputAutomationBundleActivator.moduleManagementThread.start()
-            InputAutomationJFrame.create(self)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START, e)
+            InputAutomationJFrame.create(this)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.START, e)
             raise e
-    
 
-    # throws Exception
-    def registerAsService(self) -> None:
-        from bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
-        from bundle.input.automation.robot.InputAutomationRobotChangeListener import InputAutomationRobotChangeListener
-        from org.allbinary.input.automation.osgi.InputAutomationServiceFactory import InputAutomationServiceFactory
-        from org.allbinary.osgi.OSGIActivatorUtil import OSGIActivatorUtil
-        OSGIActivatorUtil.registerAsService(self.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationConfigurationModuleChangeListener.getName())
-        OSGIActivatorUtil.registerAsService(self.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationRobotChangeListener.getName())
-    
+method registerAsService*(this: InputAutomationBundleActivator) {.base.} =
+        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), "InputAutomationConfigurationModuleChangeListener".getName())
+        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), "InputAutomationRobotChangeListener".getName())
 
-    # throws Exception
-    def useServices(self) -> None:
-        from org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceConsumer import InputAutomationModuleServiceConsumer
-        from org.allbinary.input.automation.robot.osgi.InputAutomationRobotServiceConsumer import InputAutomationRobotServiceConsumer
-        InputAutomationRobotServiceConsumer(self.getBundleContext()).process()
-        InputAutomationModuleServiceConsumer(self.getBundleContext()).process()
-    
+method useServices*(this: InputAutomationBundleActivator) {.base.} =
+        newInputAutomationRobotServiceConsumer(this.getBundleContext()).process()
+        newInputAutomationModuleServiceConsumer(this.getBundleContext()).process()
 
-    # throws Exception
-    def stop(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame
-        self.logUtil.putF(self.commonStrings.START, self, "stop")
-        if InputAutomationJFrame.getInstance() is not None:
+method stop*(this: InputAutomationBundleActivator, context: BundleContext) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, "stop")
+        if (not jIsNil(InputAutomationJFrame.getInstance())):
             InputAutomationJFrame.destroy()
+            discard
         else:
-            self.logUtil.putF("Nothing to stop", self, "stop")
-# from org.osgi.framework.BundleContext import BundleContext
-# from bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
-# from bundle.input.automation.robot.InputAutomationRobotChangeListener import InputAutomationRobotChangeListener
-# from org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame
-# from org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceConsumer import InputAutomationModuleServiceConsumer
-# from org.allbinary.input.automation.module.osgi.InputAutomationNewBundleRunnable import InputAutomationNewBundleRunnable
-# from org.allbinary.input.automation.osgi.InputAutomationServiceFactory import InputAutomationServiceFactory
-# from org.allbinary.input.automation.robot.osgi.InputAutomationRobotServiceConsumer import InputAutomationRobotServiceConsumer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.osgi.OSGIActivatorUtil import OSGIActivatorUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            this.logUtil.putF("Nothing to stop", this, "stop")
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationBundleActivator() {.used.} =
+        discard InputAutomationBundleActivator.getBundleContext()
+        discard InputAutomationBundleActivator.moduleManagementThread
+        discard InputAutomationBundleActivator.bundleContext
 
 

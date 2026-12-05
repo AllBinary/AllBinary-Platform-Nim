@@ -32,16 +32,18 @@ method ready*(this: NullReader): bool {.discardable.}
 method skip*(this: NullReader, n: int64): int64 {.discardable.}
 method close*(this: NullReader)
 
-var NullReader_NULL_READERValue: NullReader
-var NullReader_NULL_READERSet = false
+
+var NullReader_NULL_READERStaticValue: NullReader
+var NullReader_NULL_READERStaticSet = false
 proc NULL_READERStatic*(t: typedesc[NullReader]): NullReader =
-    if not NullReader_NULL_READERSet:
-        NullReader_NULL_READERSet = true
-        NullReader_NULL_READERValue = newNullReader()
-    NullReader_NULL_READERValue
+    if not NullReader_NULL_READERStaticSet:
+        NullReader_NULL_READERStaticSet = true
+        NullReader_NULL_READERStaticValue = newNullReader()
+    NullReader_NULL_READERStaticValue
+
 
 proc initNullReader*(this: NullReader) =
-    initReader(this)
+    when declared(initReader): initReader(this)
 
 proc newNullReader*(): NullReader =
     result = NullReader()
@@ -61,6 +63,11 @@ method skip*(this: NullReader, n: int64): int64 {.discardable.} =
 
 method close*(this: NullReader) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullReader() {.used.} =
+        discard NullReader.NULL_READERStatic
+
 
 when declared(newNullReaderHook0):
     newNullReaderHook0 = proc (): Reader = newNullReader()

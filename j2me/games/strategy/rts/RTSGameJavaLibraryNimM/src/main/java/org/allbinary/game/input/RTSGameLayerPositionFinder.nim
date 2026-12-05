@@ -58,3 +58,9 @@ proc newRTSGameLayerPositionFinder*(): RTSGameLayerPositionFinder =
 method getLayerInterface*(this: RTSGameLayerPositionFinder, geographicMapCellPosition: GeographicMapCellPosition): AllBinaryLayer {.discardable.} =
         return DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSGameLayerPositionFinder() {.used.} =
+        discard RTSGameLayerPositionFinder.getInstance()
+        discard RTSGameLayerPositionFinder.instance
+
+

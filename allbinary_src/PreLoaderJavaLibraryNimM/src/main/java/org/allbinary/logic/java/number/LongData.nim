@@ -1,33 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.number
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LongData* = ref object of JObject
+
+proc newLongData*(): LongData
+proc initLongData*(this: LongData)
 
 
-class LongData:
-    MAX_LONG_LENGTH: int = None
-    
+var LongData_MAX_LONG_LENGTHValue: int32
+var LongData_MAX_LONG_LENGTHSet = false
+proc MAX_LONG_LENGTH*(t: typedesc[LongData]): int32 =
+    if not LongData_MAX_LONG_LENGTHSet:
+        LongData_MAX_LONG_LENGTHSet = true
+        LongData_MAX_LONG_LENGTHValue = jLength(Long.MAX_VALUE.toString())
+    LongData_MAX_LONG_LENGTHValue
+proc `MAX_LONG_LENGTH=`*(t: typedesc[LongData], value: int32) =
+    LongData_MAX_LONG_LENGTHSet = true
+    LongData_MAX_LONG_LENGTHValue = value
 
-    def __init__(self) -> None:
-        pass
 
+proc initLongData*(this: LongData) =
+        discard
+        discard
 
-def _LongData_MAX_LONG_LENGTH() -> object:
-    return len(str(int(9223372036854775807)))
+proc newLongData*(): LongData =
+    result = LongData()
+    initLongData(result)
 
-lazy_static(LongData, "MAX_LONG_LENGTH", _LongData_MAX_LONG_LENGTH)
+when defined(jStaticCheck):
+    proc jStaticCheckLongData() {.used.} =
+        discard LongData.MAX_LONG_LENGTH
+
 

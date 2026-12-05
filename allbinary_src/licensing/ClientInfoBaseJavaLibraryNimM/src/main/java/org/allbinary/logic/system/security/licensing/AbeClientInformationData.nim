@@ -41,6 +41,7 @@ proc newAbeClientInformationData*(): AbeClientInformationData
 proc initAbeClientInformationData*(this: AbeClientInformationData)
 proc getInstance*(t: typedesc[AbeClientInformationData]): AbeClientInformationData {.discardable.}
 
+
 var AbeClientInformationData_instanceValue: AbeClientInformationData
 var AbeClientInformationData_instanceSet = false
 proc instance*(t: typedesc[AbeClientInformationData]): AbeClientInformationData =
@@ -48,6 +49,7 @@ proc instance*(t: typedesc[AbeClientInformationData]): AbeClientInformationData 
         AbeClientInformationData_instanceSet = true
         AbeClientInformationData_instanceValue = newAbeClientInformationData()
     AbeClientInformationData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAbeClientInformationData(this: AbeClientInformationData) =
@@ -79,4 +81,10 @@ proc initAbeClientInformationData*(this: AbeClientInformationData) =
 proc newAbeClientInformationData*(): AbeClientInformationData =
     result = AbeClientInformationData()
     initAbeClientInformationData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbeClientInformationData() {.used.} =
+        discard AbeClientInformationData.getInstance()
+        discard AbeClientInformationData.instance
+
 

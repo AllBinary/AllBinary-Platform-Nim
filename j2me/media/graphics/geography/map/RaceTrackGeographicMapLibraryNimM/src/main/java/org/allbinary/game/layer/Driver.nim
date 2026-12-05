@@ -84,3 +84,8 @@ method getAggression*(this: Driver): Aggression {.base, discardable.} =
 method setAggression*(this: Driver, aggression: Aggression) {.base.} =
         this.aggression = aggression
 
+when defined(jStaticCheck):
+    proc jStaticCheckDriver() {.used.} =
+        discard Driver.NULL_DRIVER
+
+

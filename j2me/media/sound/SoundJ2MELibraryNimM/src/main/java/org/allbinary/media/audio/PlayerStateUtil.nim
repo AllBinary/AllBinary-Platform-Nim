@@ -32,6 +32,7 @@ type
 proc newPlayerStateUtil*(): PlayerStateUtil
 proc getInstance*(t: typedesc[PlayerStateUtil]): PlayerStateUtil {.discardable.}
 method convert*(this: PlayerStateUtil, state: int32): string {.base, discardable.}
+
 import javax/microedition/media/Player as PlayerModule
 export PlayerModule
 
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[PlayerStateUtil]): PlayerStateUtil =
         PlayerStateUtil_instanceSet = true
         PlayerStateUtil_instanceValue = newPlayerStateUtil()
     PlayerStateUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlayerStateUtil(this: PlayerStateUtil) =
@@ -75,4 +77,10 @@ method convert*(this: PlayerStateUtil, state: int32): string {.base, discardable
         elif state == Player.CLOSED:
             return this.CLOSED
         return this.commonStrings.UNKNOWN
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlayerStateUtil() {.used.} =
+        discard PlayerStateUtil.getInstance()
+        discard PlayerStateUtil.instance
+
 

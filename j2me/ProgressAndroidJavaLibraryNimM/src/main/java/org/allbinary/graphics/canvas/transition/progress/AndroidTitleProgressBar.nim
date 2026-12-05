@@ -1,194 +1,147 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/android/activity/ProgressActivityInterface as ProgressActivityInterfaceModule
+export ProgressActivityInterfaceModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/graphics/canvas/transition/progress/TitleProgressBarSetProgressRunnable as TitleProgressBarSetProgressRunnableModule
+export TitleProgressBarSetProgressRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/TitleProgressBarPortionSetProgressRunnable as TitleProgressBarPortionSetProgressRunnableModule
+export TitleProgressBarPortionSetProgressRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/ShowTitleProgressBarRunnable as ShowTitleProgressBarRunnableModule
+export ShowTitleProgressBarRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/DismissTitleProgressBarRunnable as DismissTitleProgressBarRunnableModule
+export DismissTitleProgressBarRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
+export ProgressCanvasModule
 
-from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
+type
+    AndroidTitleProgressBar* = ref object of ProgressCanvas
+        showTitleProgressBarRunnable*: ShowTitleProgressBarRunnable
+        dismissTitleProgressBarRunnable*: DismissTitleProgressBarRunnable
+        progressDialogPortionSetProgressRunnable*: TitleProgressBarPortionSetProgressRunnable
+        progressDialogSetProgressRunnable*: TitleProgressBarSetProgressRunnable
+        progressActivity*: ProgressActivityInterface
+        portion*: int32
+
+proc newAndroidTitleProgressBar*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): AndroidTitleProgressBar
+proc initAndroidTitleProgressBar*(this: AndroidTitleProgressBar, title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
+method init*(this: AndroidTitleProgressBar, activity: ProgressActivityInterface)
+method isInitialized*(this: AndroidTitleProgressBar): bool {.base, discardable.}
+method start*(this: AndroidTitleProgressBar)
+method `end`*(this: AndroidTitleProgressBar)
+method addPortion*(this: AndroidTitleProgressBar, value: int32, text: string, index: int32)
+method addNormalPortion*(this: AndroidTitleProgressBar, value: int32, text: string)
+method setValue*(this: AndroidTitleProgressBar, value: int32)
+method waitUntilDisplayed*(this: AndroidTitleProgressBar) {.base.}
+method paint*(this: AndroidTitleProgressBar, graphics: Graphics)
+
+import org/allbinary/android/activity/NullProgressActivity as NullProgressActivityModule
+export NullProgressActivityModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
-class AndroidTitleProgressBar(ProgressCanvas):
-    class TitleProgressBarSetProgressRunnable(object):
+# Java field initializers run after the base initializer
+proc initFieldsAndroidTitleProgressBar(this: AndroidTitleProgressBar) =
+    this.showTitleProgressBarRunnable = newShowTitleProgressBarRunnable(this, this)
+    this.dismissTitleProgressBarRunnable = newDismissTitleProgressBarRunnable(this, this)
+    this.progressDialogPortionSetProgressRunnable = newTitleProgressBarPortionSetProgressRunnable(this, this)
+    this.progressDialogSetProgressRunnable = newTitleProgressBarSetProgressRunnable(this, this)
+    this.progressActivity = NullProgressActivity.NULL_PROGRESS_ACTIVITYStatic
+    this.portion = 0
+    discard
 
-        def _init_fields(self) -> None:
-            self.androidTitleProgressBar: AndroidTitleProgressBar = None
-        
+proc initAndroidTitleProgressBar*(this: AndroidTitleProgressBar, title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) =
+        initProgressCanvas(this, title, backgroundBasicColor, foregroundBasicColor)
+        this.initFieldsAndroidTitleProgressBar()
 
-        def __init__(self, androidTitleProgressBar: AndroidTitleProgressBar) -> None:
-            self._init_fields()
-            self.androidTitleProgressBar = androidTitleProgressBar
-        
+proc newAndroidTitleProgressBar*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): AndroidTitleProgressBar =
+    result = AndroidTitleProgressBar()
+    initAndroidTitleProgressBar(result, title, backgroundBasicColor, foregroundBasicColor)
 
-        def run(self) -> None:
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            try:
-                value: int = int(self.androidTitleProgressBar.getValue())
-                self.androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value)
-            except Exception as e:
-                logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-    class TitleProgressBarPortionSetProgressRunnable(object):
+method init*(this: AndroidTitleProgressBar, activity: ProgressActivityInterface) =
+        this.progressActivity = activity
 
-        def _init_fields(self) -> None:
-            self.androidTitleProgressBar: AndroidTitleProgressBar = None
-        
-
-        def __init__(self, androidTitleProgressBar: AndroidTitleProgressBar) -> None:
-            self._init_fields()
-            self.androidTitleProgressBar = androidTitleProgressBar
-        
-
-        def run(self) -> None:
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            try:
-                value: int = int((self.androidTitleProgressBar.getValue() + self.androidTitleProgressBar.getMaxValue() / self.androidTitleProgressBar.portion))
-                self.androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value)
-            except Exception as e:
-                logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-    class ShowTitleProgressBarRunnable(object):
-
-        def _init_fields(self) -> None:
-            self.androidTitleProgressBar: AndroidTitleProgressBar = None
-        
-
-        def __init__(self, androidTitleProgressBar: AndroidTitleProgressBar) -> None:
-            self._init_fields()
-            self.androidTitleProgressBar = androidTitleProgressBar
-        
-
-        def run(self) -> None:
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            try:
-                maxValue: int = int(self.androidTitleProgressBar.getMaxValue())
-                self.androidTitleProgressBar.progressActivity.onShowTitleProgressBar(maxValue, False)
-            except Exception as e:
-                logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-    class DismissTitleProgressBarRunnable(object):
-
-        def _init_fields(self) -> None:
-            self.androidTitleProgressBar: AndroidTitleProgressBar = None
-        
-
-        def __init__(self, androidTitleProgressBar: AndroidTitleProgressBar) -> None:
-            self._init_fields()
-            self.androidTitleProgressBar = androidTitleProgressBar
-        
-
-        def run(self) -> None:
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            try:
-                self.androidTitleProgressBar.progressActivity.onDismissTitleProgressBar()
-            except Exception as e:
-                logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-
-    def _init_fields(self) -> None:
-        from org.allbinary.android.activity.NullProgressActivity import NullProgressActivity
-        from org.allbinary.android.activity.ProgressActivityInterface import ProgressActivityInterface
-        self.showTitleProgressBarRunnable: ShowTitleProgressBarRunnable = ShowTitleProgressBarRunnable(self)
-        self.dismissTitleProgressBarRunnable: DismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable(self)
-        self.progressDialogPortionSetProgressRunnable: TitleProgressBarPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable(self)
-        self.progressDialogSetProgressRunnable: TitleProgressBarSetProgressRunnable = TitleProgressBarSetProgressRunnable(self)
-        self.progressActivity: ProgressActivityInterface = NullProgressActivity.NULL_PROGRESS_ACTIVITY
-        self.portion: int = 0
-    
-
-    def __init__(self, title: str, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().__init__(title, backgroundBasicColor, foregroundBasicColor)
-        self._init_fields()
-    
-
-    def init(self, activity: ProgressActivityInterface) -> None:
-        from org.allbinary.android.activity.ProgressActivityInterface import ProgressActivityInterface
-        self.progressActivity = activity
-    
-
-    def isInitialized(self) -> bool:
-        from org.allbinary.android.activity.NullProgressActivity import NullProgressActivity
-        if self.progressActivity != NullProgressActivity.NULL_PROGRESS_ACTIVITY:
-            return True
+method isInitialized*(this: AndroidTitleProgressBar): bool {.base, discardable.} =
+        if (not jSame(this.progressActivity, NullProgressActivity.NULL_PROGRESS_ACTIVITYStatic)):
+            return true
         else:
-            return False
-    
+            return false
 
-    def start(self) -> None:
+method start*(this: AndroidTitleProgressBar) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.START_METHOD_NAME)
-            super().start()
-            self.progressActivity.runOnUiThread(self.showTitleProgressBarRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START_METHOD_NAME)
+            jSuperStatement(procCall ProgressCanvas(this).start())
+            this.progressActivity.runOnUiThread(this.showTitleProgressBarRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.START_METHOD_NAME, e)
 
-    def end(self) -> None:
+method `end`*(this: AndroidTitleProgressBar) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.END_METHOD_NAME)
-            self.progressActivity.runOnUiThread(self.dismissTitleProgressBarRunnable)
-            super().end()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME, e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.END_METHOD_NAME)
+            this.progressActivity.runOnUiThread(this.dismissTitleProgressBarRunnable)
+            jSuperStatement(procCall ProgressCanvas(this).`end`())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.END_METHOD_NAME, e)
 
-    def addPortion(self, value: int, text: str, index: int) -> None:
+method addPortion*(this: AndroidTitleProgressBar, value: int32, text: string, index: int32) =
         try:
-            super().addPortion(value, text, index)
-            self.portion = value
-            self.progressActivity.runOnUiThread(self.progressDialogPortionSetProgressRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
-    
+            jSuperStatement(procCall ProgressCanvas(this).addPortion(value, text, index))
+            this.portion = value
+            this.progressActivity.runOnUiThread(this.progressDialogPortionSetProgressRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.ADD_PORTION, e)
 
-    def addNormalPortion(self, value: int, text: str) -> None:
+method addNormalPortion*(this: AndroidTitleProgressBar, value: int32, text: string) =
         try:
-            super().addNormalPortion(value, text)
-            self.portion = value
-            self.progressActivity.runOnUiThread(self.progressDialogPortionSetProgressRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
-    
+            jSuperStatement(procCall ProgressCanvas(this).addNormalPortion(value, text))
+            this.portion = value
+            this.progressActivity.runOnUiThread(this.progressDialogPortionSetProgressRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.ADD_PORTION, e)
 
-    def setValue(self, value: int) -> None:
+method setValue*(this: AndroidTitleProgressBar, value: int32) =
         try:
-            super().setValue(value)
-            self.progressActivity.runOnUiThread(self.progressDialogSetProgressRunnable)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "setValue", e)
-    
+            jSuperStatement(procCall ProgressCanvas(this).setValue(value))
+            this.progressActivity.runOnUiThread(this.progressDialogSetProgressRunnable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "setValue", e)
 
-    def waitUntilDisplayed(self) -> None:
-        pass
-    
+method waitUntilDisplayed*(this: AndroidTitleProgressBar) {.base.} =
+        discard
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.android.activity.NullProgressActivity import NullProgressActivity
-# from org.allbinary.android.activity.ProgressActivityInterface import ProgressActivityInterface
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method paint*(this: AndroidTitleProgressBar, graphics: Graphics) =
+        discard
 
+when declared(newAndroidTitleProgressBarHook3):
+    newAndroidTitleProgressBarHook3 = proc (title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ProgressCanvas = newAndroidTitleProgressBar(title, backgroundBasicColor, foregroundBasicColor)
 

@@ -1,166 +1,180 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    LogConfig* = ref object of JObject
+        isEnabled*: bool
+        name*: string
+        description*: string
+        path*: string
+        fileName*: string
+
+proc newLogConfig*(aName: string, aDescription: string, aPath: string, aFileName: string): LogConfig
+proc newLogConfig*(node: Node): LogConfig
+proc initLogConfig*(this: LogConfig, aName: string, aDescription: string, aPath: string, aFileName: string)
+proc initLogConfig*(this: LogConfig, node: Node)
+method getName*(this: LogConfig): string {.base, discardable.}
+method isEnabled*(this: LogConfig): bool {.base, discardable.}
+method enable*(this: LogConfig) {.base.}
+method disable*(this: LogConfig) {.base.}
+method getDescription*(this: LogConfig): string {.base, discardable.}
+method getFileName*(this: LogConfig): string {.base, discardable.}
+method setName*(this: LogConfig, value: string) {.base.}
+method setDescription*(this: LogConfig, value: string) {.base.}
+method setPath*(this: LogConfig, value: string) {.base.}
+method setFileName*(this: LogConfig, value: string) {.base.}
+method getDoc*(this: LogConfig): Document {.base, discardable.}
+method getTypeVector*(this: LogConfig): BasicArrayList {.base, discardable.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/log/config/type/LogConfigType as LogConfigTypeModule
+export LogConfigTypeModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeData as LogConfigTypeDataModule
+export LogConfigTypeDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypesData as LogConfigTypesDataModule
+export LogConfigTypesDataModule
+import org/allbinary/logic/io/AbFileLocalInputStream as AbFileLocalInputStreamModule
+export AbFileLocalInputStreamModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/java/bool/BooleanUtil as BooleanUtilModule
+export BooleanUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/LogConfigData as LogConfigDataModule
+export LogConfigDataModule
 
 
-
-class LogConfig:
-
-    def _init_fields(self) -> None:
-        self.isEnabled: bool = None
-        self.name: str = None
-        self.description: str = None
-        self.path: str = None
-        self.fileName: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 4:
-            self._constructor4(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsLogConfig(this: LogConfig) =
     
-
-    def _constructor4(self, aName: str, aDescription: str, aPath: str, aFileName: str) -> None:
-        self._init_fields()
-        self.isEnabled = False
-        self.name = aName
-        self.description = aDescription
-        self.path = aPath
-        self.fileName = aFileName
     
-
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.communication.log.config.LogConfigData import LogConfigData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        enabledValueNode: Node = DomSearchHelper.getNode(EntryData.getInstance().ENABLE, node.getChildNodes())
-        isEnabledString: str = DomNodeHelper.getTextNodeValue(enabledValueNode)
-        self.isEnabled = BooleanUtil.getInstance().getFromString(isEnabledString)
-        logConfigData: LogConfigData = LogConfigData.getInstance()
-        nameValueNode: Node = DomSearchHelper.getNode(logConfigData.NAME, node.getChildNodes())
-        self.name = DomNodeHelper.getTextNodeValue(nameValueNode)
-        descriptionValueNode: Node = DomSearchHelper.getNode(logConfigData.DESCRIPTION, node.getChildNodes())
-        self.description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
-        fileValueNode: Node = DomSearchHelper.getNode(logConfigData.FILE, node.getChildNodes())
-        self.fileName = DomNodeHelper.getTextNodeValue(fileValueNode)
     
-
-    def getName(self) -> str:
-        return self.name
     
-
-    def isEnabled(self) -> bool:
-        return self.isEnabled
     
+    discard
 
-    def enable(self) -> None:
-        self.isEnabled = True
-    
+proc initLogConfig*(this: LogConfig, aName: string, aDescription: string, aPath: string, aFileName: string) =
+        this.initFieldsLogConfig()
+        this.isEnabled = false
+        this.name = aName
+        this.description = aDescription
+        this.path = aPath
+        this.fileName = aFileName
 
-    def disable(self) -> None:
-        self.isEnabled = False
-    
+proc newLogConfig*(aName: string, aDescription: string, aPath: string, aFileName: string): LogConfig =
+    result = LogConfig()
+    initLogConfig(result, aName, aDescription, aPath, aFileName)
 
-    def getDescription(self) -> str:
-        return self.description
-    
+proc initLogConfig*(this: LogConfig, node: Node) =
+        this.initFieldsLogConfig()
+        var enabledValueNode: Node = DomSearchHelper.getNode(EntryData.getInstance().ENABLE, node.getChildNodes())
+        var isEnabledString: string = DomNodeHelper.getTextNodeValue(enabledValueNode)
+        this.isEnabled = BooleanUtil.getInstance().getFromString(isEnabledString)
+        var logConfigData: LogConfigData = LogConfigData.getInstance()
+        var nameValueNode: Node = DomSearchHelper.getNode(logConfigData.NAME, node.getChildNodes())
+        this.name = DomNodeHelper.getTextNodeValue(nameValueNode)
+        var descriptionValueNode: Node = DomSearchHelper.getNode(logConfigData.DESCRIPTION, node.getChildNodes())
+        this.description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
+        var fileValueNode: Node = DomSearchHelper.getNode(logConfigData.FILE, node.getChildNodes())
+        this.fileName = DomNodeHelper.getTextNodeValue(fileValueNode)
 
-    def getFileName(self) -> str:
-        return self.fileName
-    
+proc newLogConfig*(node: Node): LogConfig =
+    result = LogConfig()
+    initLogConfig(result, node)
 
-    def setName(self, value: str) -> None:
-        self.name = value
-    
+method getName*(this: LogConfig): string {.base, discardable.} =
+        return this.name
 
-    def setDescription(self, value: str) -> None:
-        self.description = value
-    
+method isEnabled*(this: LogConfig): bool {.base, discardable.} =
+        return this.isEnabled
 
-    def setPath(self, value: str) -> None:
-        self.path = value
-    
+method enable*(this: LogConfig) {.base.} =
+        this.isEnabled = true
 
-    def setFileName(self, value: str) -> None:
-        self.fileName = value
-    
+method disable*(this: LogConfig) {.base.} =
+        this.isEnabled = false
 
-    # throws Exception
-    def getDoc(self) -> Document:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.w3c.dom.Document import Document
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getWebappPath())
-        stringBuffer.append(self.PATH_GLOBALS.getInstance().INIT_PATH)
-        stringBuffer.append(self.getFileName())
-        file: AbFile = AbFile.createAbFile(str(stringBuffer))
-        document: Document = DomDocumentHelper.create(AbFileLocalInputStream(file))
+method getDescription*(this: LogConfig): string {.base, discardable.} =
+        return this.description
+
+method getFileName*(this: LogConfig): string {.base, discardable.} =
+        return this.fileName
+
+method setName*(this: LogConfig, value: string) {.base.} =
+        this.name = value
+
+method setDescription*(this: LogConfig, value: string) {.base.} =
+        this.description = value
+
+method setPath*(this: LogConfig, value: string) {.base.} =
+        this.path = value
+
+method setFileName*(this: LogConfig, value: string) {.base.} =
+        this.fileName = value
+
+method getDoc*(this: LogConfig): Document {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getWebappPath())
+        stringBuffer.append(PATH_GLOBALS.getInstance().INIT_PATH)
+        stringBuffer.append(this.getFileName())
+        var file: AbFile = AbFile.createAbFile(stringBuffer.toString())
+        var document: Document = DomDocumentHelper.create(newAbFileLocalInputStream(file))
         return document
-    
 
-    # throws Exception
-    def getTypeVector(self) -> BasicArrayList:
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.communication.log.config.type.LogConfigType import LogConfigType
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeData import LogConfigTypeData
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypesData import LogConfigTypesData
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        logKeyVector: BasicArrayList = BasicArrayListD()
-        document: Document = self.getDoc()
-        logConfigTypesNodeList: NodeList = document.getElementsByTagName(LogConfigTypesData.getInstance().NAME)
-        logConfigTypesNode: Node = logConfigTypesNodeList.item(0)
-        logConfigTypeNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(LogConfigTypeData.getInstance().NAME, logConfigTypesNode.getChildNodes())
-        size: int = logConfigTypeNodeVector.size()
-        for i in range(0, size):
-            node: Node = logConfigTypeNodeVector.get(i)
-            logType: LogConfigType = LogConfigTypes.getInstance(node)
-            logKeyVector.add(logType)
+method getTypeVector*(this: LogConfig): BasicArrayList {.base, discardable.} =
+        var logKeyVector: BasicArrayList = newBasicArrayListD()
+        var document: Document = this.getDoc()
+        var logConfigTypesNodeList: NodeList = document.getElementsByTagName(LogConfigTypesData.getInstance().NAME)
+        var logConfigTypesNode: Node = logConfigTypesNodeList.item(0)
+        var logConfigTypeNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(LogConfigTypeData.getInstance().NAME, logConfigTypesNode.getChildNodes())
+        let size: int32 = logConfigTypeNodeVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var node: Node = Node(JObject(logConfigTypeNodeVector.get(i)))
+                var logType: LogConfigType = LogConfigTypes.getInstance(node)
+                logKeyVector.add(logType)
         return logKeyVector
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.config.type.LogConfigType import LogConfigType
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeData import LogConfigTypeData
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypesData import LogConfigTypesData
-# from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-
 

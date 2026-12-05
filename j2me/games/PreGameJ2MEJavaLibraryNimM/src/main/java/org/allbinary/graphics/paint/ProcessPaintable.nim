@@ -27,6 +27,7 @@ proc newProcessPaintable*(): ProcessPaintable
 method process*(this: ProcessPaintable) {.base.}
 
 
+
 proc initProcessPaintable*(this: ProcessPaintable) =
     initPaintable(this)
 

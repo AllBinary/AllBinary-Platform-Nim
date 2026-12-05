@@ -25,6 +25,9 @@ export ScrollMapEventModule
 type
     ScrollMapEventListenerInterface* = ref object of EventListenerInterface
 
+proc newScrollMapEventListenerInterface*(): ScrollMapEventListenerInterface = ScrollMapEventListenerInterface()
+
+
 
 method onMoveEvent*(this: ScrollMapEventListenerInterface, layerManagerEvent: ScrollMapEvent) {.base.} =
         raise newJException("AbstractMethodError", "onMoveEvent")

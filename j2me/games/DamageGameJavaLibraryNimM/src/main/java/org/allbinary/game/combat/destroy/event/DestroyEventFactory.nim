@@ -31,6 +31,7 @@ type
 proc newDestroyEventFactory*(combatGameCanvas: AllBinaryGameCanvas): DestroyEventFactory
 proc initDestroyEventFactory*(this: DestroyEventFactory, combatGameCanvas: AllBinaryGameCanvas)
 method getInstance*(this: DestroyEventFactory): AllBinaryEventObject {.discardable.}
+
 import org/allbinary/game/combat/destroy/event/DestroyedEvent as DestroyedEventModule
 export DestroyedEventModule
 

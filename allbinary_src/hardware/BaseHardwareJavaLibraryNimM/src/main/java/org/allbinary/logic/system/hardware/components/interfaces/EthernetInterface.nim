@@ -21,4 +21,7 @@ import allbinary_java
 type
     EthernetInterface* = ref object of JObject
 
+proc newEthernetInterface*(): EthernetInterface = EthernetInterface()
+
+
 

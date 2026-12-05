@@ -19,8 +19,8 @@
 import allbinary_java
 import java/lang/System as SystemModule
 export SystemModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/eclipse/swt/graphics/Resource as ResourceModule
@@ -32,7 +32,7 @@ type
 
 proc newDisposalUtil*(): DisposalUtil
 proc getInstance*(t: typedesc[DisposalUtil]): DisposalUtil {.discardable.}
-method disposeImage*(this: DisposalUtil, image: Image) {.base.}
+method disposeImage*(this: DisposalUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 method disposeResource*(this: DisposalUtil, resource: Resource) {.base.}
 
 import org/microemu/device/swt/SwtMutableImage as SwtMutableImageModule
@@ -62,7 +62,7 @@ proc newDisposalUtil*(): DisposalUtil =
 proc getInstance*(t: typedesc[DisposalUtil]): DisposalUtil {.discardable.} =
         return DisposalUtil.instance
 
-method disposeImage*(this: DisposalUtil, image: Image) {.base.} =
+method disposeImage*(this: DisposalUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         if (jIsNil(image)):
             return
         if image.isMutable():
@@ -76,4 +76,10 @@ method disposeResource*(this: DisposalUtil, resource: Resource) {.base.} =
         if (not resource.isDisposed()):
             echo jstr(this.commonStrings.CLOSE)
             resource.dispose()
+
+when defined(jStaticCheck):
+    proc jStaticCheckDisposalUtil() {.used.} =
+        discard DisposalUtil.getInstance()
+        discard DisposalUtil.instance
+
 

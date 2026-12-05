@@ -30,6 +30,7 @@ proc newHardwareFactory*(): HardwareFactory
 proc initHardwareFactory*(this: HardwareFactory)
 proc getInstance*(t: typedesc[HardwareFactory]): HardwareFactory {.discardable.}
 method getInstance*(this: HardwareFactory, os: OperatingSystemInterface): HardwareInterface {.base, discardable.}
+
 import org/allbinary/logic/system/hardware/NoHardware as NoHardwareModule
 export NoHardwareModule
 
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[HardwareFactory]): HardwareFactory =
         HardwareFactory_instanceSet = true
         HardwareFactory_instanceValue = newHardwareFactory()
     HardwareFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHardwareFactory(this: HardwareFactory) =
@@ -63,4 +65,10 @@ method getInstance*(this: HardwareFactory, os: OperatingSystemInterface): Hardwa
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             raise e
+
+when defined(jStaticCheck):
+    proc jStaticCheckHardwareFactory() {.used.} =
+        discard HardwareFactory.getInstance()
+        discard HardwareFactory.instance
+
 

@@ -1,46 +1,65 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
+export ImageModifierUtilModule
+import org/allbinary/animation/image/ModifierBaseProcessor as ModifierBaseProcessorModule
+export ModifierBaseProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.animation.image.ModifierBaseProcessor import ModifierBaseProcessor
+type
+    AlphaProcessor* = ref object of ModifierBaseProcessor
+
+proc newAlphaProcessor*(): AlphaProcessor
+proc getInstance*(t: typedesc[AlphaProcessor]): AlphaProcessor {.discardable.}
+method updateAlpha*(this: AlphaProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, alpha: int32)
 
 
-class AlphaProcessor(ModifierBaseProcessor):
-    instanceC: AlphaProcessor = None
+var AlphaProcessor_instanceCValue: AlphaProcessor
+var AlphaProcessor_instanceCSet = false
+proc instanceC*(t: typedesc[AlphaProcessor]): AlphaProcessor =
+    if not AlphaProcessor_instanceCSet:
+        AlphaProcessor_instanceCSet = true
+        AlphaProcessor_instanceCValue = newAlphaProcessor()
+    AlphaProcessor_instanceCValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
 
-    @staticmethod
-    def getInstance() -> AlphaProcessor:
+proc initAlphaProcessor*(this: AlphaProcessor) =
+    initModifierBaseProcessor(this)
+
+proc newAlphaProcessor*(): AlphaProcessor =
+    result = AlphaProcessor()
+    initAlphaProcessor(result)
+
+proc getInstance*(t: typedesc[AlphaProcessor]): AlphaProcessor {.discardable.} =
         return AlphaProcessor.instanceC
-    
 
-    def updateAlpha(self, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int, alpha: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+method updateAlpha*(this: AlphaProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, alpha: int32) =
         imageModifierUtil.setAlpha(originalImage, imageToShow, index, alpha)
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+
+when defined(jStaticCheck):
+    proc jStaticCheckAlphaProcessor() {.used.} =
+        discard AlphaProcessor.getInstance()
+        discard AlphaProcessor.instanceC
 
 
-def _AlphaProcessor_instanceC() -> object:
-    return AlphaProcessor()
-
-lazy_static(AlphaProcessor, "instanceC", _AlphaProcessor_instanceC)
+when declared(newAlphaProcessorHook0):
+    newAlphaProcessorHook0 = proc (): ModifierBaseProcessor = newAlphaProcessor()
 

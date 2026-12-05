@@ -40,6 +40,15 @@ proc createPlayer*(t: typedesc[AllBinaryMediaManager], locator: string): Player 
 proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32, volume: int32)
 proc getSupportedContentTypes*(t: typedesc[AllBinaryMediaManager], protocol: string): JArray[string] {.discardable.}
 proc getSupportedProtocols*(t: typedesc[AllBinaryMediaManager], content_type: string): JArray[string] {.discardable.}
+
+var AllBinaryMediaManager_THISValue: string
+var AllBinaryMediaManager_THISSet = false
+proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
+    if not AllBinaryMediaManager_THISSet:
+        AllBinaryMediaManager_THISSet = true
+        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerNoMediaMIDP1"
+    AllBinaryMediaManager_THISValue
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
@@ -55,13 +64,6 @@ export SoundsModule
 import org/allbinary/media/audio/NoPlayer as NoPlayerModule
 export NoPlayerModule
 
-var AllBinaryMediaManager_THISValue: string
-var AllBinaryMediaManager_THISSet = false
-proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
-    if not AllBinaryMediaManager_THISSet:
-        AllBinaryMediaManager_THISSet = true
-        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerNoMediaMIDP1"
-    AllBinaryMediaManager_THISValue
 
 proc initAllBinaryMediaManager*(this: AllBinaryMediaManager) =
         discard
@@ -112,4 +114,18 @@ proc getSupportedContentTypes*(t: typedesc[AllBinaryMediaManager], protocol: str
 
 proc getSupportedProtocols*(t: typedesc[AllBinaryMediaManager], content_type: string): JArray[string] {.discardable.} =
         return StringUtil.getInstance().getArrayInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManager() {.used.} =
+        discard AllBinaryMediaManager.isMuted()
+        AllBinaryMediaManager.setMuted(default(bool))
+        discard AllBinaryMediaManager.update()
+        AllBinaryMediaManager.init(default(SoundsFactoryInterface))
+        AllBinaryMediaManager.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManager.createPlayerFromInputStream(default(InputStream), default(string))
+        discard AllBinaryMediaManager.createPlayer(default(string))
+        AllBinaryMediaManager.playTone(default(int32), default(int32), default(int32))
+        discard AllBinaryMediaManager.getSupportedContentTypes(default(string))
+        discard AllBinaryMediaManager.getSupportedProtocols(default(string))
+
 

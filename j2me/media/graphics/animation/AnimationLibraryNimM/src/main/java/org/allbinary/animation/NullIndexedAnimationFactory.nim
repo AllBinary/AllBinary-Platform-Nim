@@ -39,6 +39,7 @@ proc getFactoryInstance*(t: typedesc[NullIndexedAnimationFactory]): NullIndexedA
 method getInstance*(this: NullIndexedAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: NullIndexedAnimationFactory, animationInterface: Animation): Animation {.discardable.}
 method setInitialScale*(this: NullIndexedAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/NullIndexedAnimationInner as NullIndexedAnimationInnerModule
 export NullIndexedAnimationInnerModule
 
@@ -49,16 +50,18 @@ proc NULL_INDEXED_ANIMATION_ARRAY*(t: typedesc[NullIndexedAnimationFactory]): JA
         NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYSet = true
         NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue = newJArray[IndexedAnimation](0, default(IndexedAnimation))
     NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue
-var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYValue: NullIndexedAnimationFactory
-var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYSet = false
+
+var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue: NullIndexedAnimationFactory
+var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet = false
 proc NULL_INDEXED_ANIMATION_FACTORYStatic*(t: typedesc[NullIndexedAnimationFactory]): NullIndexedAnimationFactory =
-    if not NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYSet:
-        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYSet = true
-        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYValue = newNullIndexedAnimationFactory()
-    NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYValue
+    if not NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet:
+        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet = true
+        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue = newNullIndexedAnimationFactory()
+    NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue
 proc `NULL_INDEXED_ANIMATION_FACTORYStatic=`*(t: typedesc[NullIndexedAnimationFactory], value: NullIndexedAnimationFactory) =
-    NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYSet = true
-    NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYValue = value
+    NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet = true
+    NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullIndexedAnimationFactory(this: NullIndexedAnimationFactory) =
@@ -84,4 +87,11 @@ method getInstanceAnimation*(this: NullIndexedAnimationFactory, animationInterfa
 
 method setInitialScale*(this: NullIndexedAnimationFactory, scaleProperties: ScaleProperties) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullIndexedAnimationFactory() {.used.} =
+        discard NullIndexedAnimationFactory.getFactoryInstance()
+        discard NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY
+        discard NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORYStatic
+
 

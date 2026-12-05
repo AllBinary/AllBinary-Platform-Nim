@@ -33,6 +33,7 @@ proc newGameKeyCompleteMotionGestureInputEventFactory*(): GameKeyCompleteMotionG
 proc getInstance*(t: typedesc[GameKeyCompleteMotionGestureInputEventFactory]): GameKeyCompleteMotionGestureInputEventFactory {.discardable.}
 method add*(this: GameKeyCompleteMotionGestureInputEventFactory, gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent) {.base.}
 method updateAll*(this: GameKeyCompleteMotionGestureInputEventFactory) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule
@@ -47,6 +48,7 @@ proc SINGLETON*(t: typedesc[GameKeyCompleteMotionGestureInputEventFactory]): Gam
         GameKeyCompleteMotionGestureInputEventFactory_SINGLETONSet = true
         GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue = newGameKeyCompleteMotionGestureInputEventFactory()
     GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameKeyCompleteMotionGestureInputEventFactory(this: GameKeyCompleteMotionGestureInputEventFactory) =
@@ -75,4 +77,10 @@ method updateAll*(this: GameKeyCompleteMotionGestureInputEventFactory) {.base.} 
                 defer: index = index -% 1
                 var gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = GameKeyCompleteMotionGestureInputEvent(JObject(this.eventList.objectArray[index]))
                 gameKeyCompleteMotionGestureInputEvent.update()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyCompleteMotionGestureInputEventFactory() {.used.} =
+        discard GameKeyCompleteMotionGestureInputEventFactory.getInstance()
+        discard GameKeyCompleteMotionGestureInputEventFactory.SINGLETON
+
 

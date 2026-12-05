@@ -28,6 +28,7 @@ proc initAllBinaryVibration*(this: AllBinaryVibration)
 proc getInstance*(t: typedesc[AllBinaryVibration]): AllBinaryVibrationME {.discardable.}
 proc init*(t: typedesc[AllBinaryVibration])
 method vibrate*(this: AllBinaryVibration, duration: int32, `type`: int32, volume: int32)
+
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
 export GameConfigurationCentralModule
 import org/allbinary/media/AllBinaryNoVibration as AllBinaryNoVibrationModule
@@ -44,8 +45,10 @@ proc `VIBRATION=`*(t: typedesc[AllBinaryVibration], value: AllBinaryVibrationME)
     AllBinaryVibration_VIBRATIONSet = true
     AllBinaryVibration_VIBRATIONValue = value
 
+
 proc initAllBinaryVibration*(this: AllBinaryVibration) =
         initAllBinaryVibrationME(this)
+        discard
         discard
 
 proc newAllBinaryVibration*(): AllBinaryVibration =
@@ -58,11 +61,19 @@ proc getInstance*(t: typedesc[AllBinaryVibration]): AllBinaryVibrationME {.disca
 proc init*(t: typedesc[AllBinaryVibration]) =
         if GameConfigurationCentral.getInstance().VIBRATION.getValue().intValue() == 0:
             AllBinaryVibration.VIBRATION = AllBinaryNoVibration.NO_VIBRATION
+            discard
         else:
             AllBinaryVibration.VIBRATION = newAllBinaryVibration()
 
 method vibrate*(this: AllBinaryVibration, duration: int32, `type`: int32, volume: int32) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryVibration() {.used.} =
+        discard AllBinaryVibration.getInstance()
+        AllBinaryVibration.init()
+        discard AllBinaryVibration.VIBRATION
+
 
 when declared(newAllBinaryVibrationHook0):
     newAllBinaryVibrationHook0 = proc (): AllBinaryVibrationME = newAllBinaryVibration()

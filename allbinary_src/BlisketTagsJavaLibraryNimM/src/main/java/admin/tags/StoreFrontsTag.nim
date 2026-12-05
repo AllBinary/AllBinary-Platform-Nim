@@ -1,126 +1,157 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    StoreFrontsTag* = ref object of TableTag
+        logUtilOfStoreFrontsTag*: LogUtil
+
+proc newStoreFrontsTag*(): StoreFrontsTag
+proc initStoreFrontsTag*(this: StoreFrontsTag)
+method generateSelect*(this: StoreFrontsTag): string {.discardable.}
+method install*(this: StoreFrontsTag): string {.discardable.}
+method sendStoreCreatedEmails*(this: StoreFrontsTag): string {.discardable.}
+method doStartTag*(this: StoreFrontsTag): int32 {.discardable.}
+
+import admin/taghelpers/StoreFrontsHelperFactory as StoreFrontsHelperFactoryModule
+export StoreFrontsHelperFactoryModule
+import admin/taghelpers/StoreFrontsRequestHelperFactory as StoreFrontsRequestHelperFactoryModule
+export StoreFrontsRequestHelperFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StoreFrontsTag(TableTag):
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontsTag(this: StoreFrontsTag) =
+    this.logUtilOfStoreFrontsTag = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initStoreFrontsTag*(this: StoreFrontsTag) =
+        initTableTag(this)
+        this.initFieldsStoreFrontsTag()
+        this.setTagHelperFactory(newStoreFrontsHelperFactory())
+        this.setTagRequestHelperFactory(newStoreFrontsRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.StoreFrontsHelperFactory import StoreFrontsHelperFactory
-        from admin.taghelpers.StoreFrontsRequestHelperFactory import StoreFrontsRequestHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(StoreFrontsHelperFactory())
-        self.setTagRequestHelperFactory(StoreFrontsRequestHelperFactory())
-    
+proc newStoreFrontsTag*(): StoreFrontsTag =
+    result = StoreFrontsTag()
+    initStoreFrontsTag(result)
 
-    # throws LicensingException
-    def generateSelect(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method generateSelect*(this: StoreFrontsTag): string {.discardable.} =
         try:
-            anyType: object = self.getTagHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            method: Method = type(anyType).getMethod("generateSelect", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to generate storefronts select"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateSelect()", e)
-            return error
-    
+            var anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var `method`: Method = jClassName(anyType).getMethod("generateSelect", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to generate storefronts select"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfStoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e)
+                return error
 
-    # throws LicensingException
-    def install(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method install*(this: StoreFrontsTag): string {.discardable.} =
         try:
-            anyType: object = self.getTagRequestHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            method: Method = type(anyType).getMethod("install", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to generate storefronts select"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "generateSelect()", e)
-            return error
-    
+            var anyType: JObject = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var `method`: Method = jClassName(anyType).getMethod("install", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to generate storefronts select"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfStoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e)
+                return error
 
-    # throws LicensingException
-    def sendStoreCreatedEmails(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method sendStoreCreatedEmails*(this: StoreFrontsTag): string {.discardable.} =
         try:
-            anyType: object = self.getTagRequestHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            method: Method = type(anyType).getMethod("sendStoreCreatedEmails", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to send email"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "sendStoreCreatedEmails()", e)
-            return error
-    
+            var anyType: JObject = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var `method`: Method = jClassName(anyType).getMethod("sendStoreCreatedEmails", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to send email"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfStoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "sendStoreCreatedEmails()", e)
+                return error
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: StoreFrontsTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                if self.getCommand() is not None:
-                    storeFrontData: StoreFrontData = StoreFrontData.getInstance()
-                    if self.getCommand().compareTo(storeFrontData.SELECT) == 0:
-                        self.pageContext.getOut().print_(self.generateSelect())
-                    elif self.getCommand().compareTo(storeFrontData.INSTALL) == 0:
-                        self.getPropertiesHashMap().put("current", self.getCurrent())
-                        self.getPropertiesHashMap().put("total", self.getTotal())
-                        if int(self.getCurrent()) == int(self.getTotal()):
+            if this.isEnabled():
+                if (not jIsNil(this.getCommand())):
+                    var storeFrontData: StoreFrontData = StoreFrontData.getInstance()
+                    if this.getCommand().compareTo(storeFrontData.SELECT) == 0:
+                        this.pageContext.getOut().print(this.generateSelect())
+                        discard
+                    elif this.getCommand().compareTo(storeFrontData.INSTALL) == 0:
+                        this.getPropertiesHashMap().put("current", this.getCurrent())
+                        this.getPropertiesHashMap().put("total", this.getTotal())
+                        if this.getCurrent().intValue() == this.getTotal().intValue():
                             return TagSupport.EVAL_BODY_INCLUDE
-                        self.install()
-                    elif self.getCommand().compareTo(storeFrontData.INSTALL_COMPLETE) == 0:
-                        self.sendStoreCreatedEmails()
+                        this.install()
+                        discard
+                    elif this.getCommand().compareTo(storeFrontData.INSTALL_COMPLETE) == 0:
+                        this.sendStoreCreatedEmails()
+                        discard
                     else:
-                        return super().doStartTag()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from javax.servlet.jsp.tagext.TagSupport import TagSupport
-# from admin.taghelpers.StoreFrontsHelperFactory import StoreFrontsHelperFactory
-# from admin.taghelpers.StoreFrontsRequestHelperFactory import StoreFrontsRequestHelperFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                        return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
 
+when declared(newStoreFrontsTagHook0):
+    newStoreFrontsTagHook0 = proc (): TableTag = newStoreFrontsTag()
 

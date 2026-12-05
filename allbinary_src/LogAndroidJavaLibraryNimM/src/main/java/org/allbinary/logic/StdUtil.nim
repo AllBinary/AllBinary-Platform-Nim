@@ -1,70 +1,87 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/ABHashMap as ABHashMapModule
+export ABHashMapModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/util/ABStack as ABStackModule
+export ABStackModule
+import org/allbinary/util/ABVector as ABVectorModule
+export ABVectorModule
 
 #ActualPlatform
-class StdUtil:
-    instance: StdUtil = None
+type
+    StdUtil* = ref object of JObject
+        EMPTY_VECTOR*: ABVector
+        NULL_TABLE*: ABHashtable
+        NULL_MAP*: ABHashMap
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.ABHashMap import ABHashMap
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.allbinary.util.ABVector import ABVector
-        self.EMPTY_VECTOR: ABVector[object] = self.createVector()
-        self.NULL_TABLE: ABHashtable[object, object] = self.createHashtable()
-        self.NULL_MAP: ABHashMap[object, object] = self.createHashMap()
+proc newStdUtil*(): StdUtil
+proc getInstance*(t: typedesc[StdUtil]): StdUtil {.discardable.}
+method createStack*(this: StdUtil): ABStack {.base, discardable.}
+method createVector*(this: StdUtil): ABVector {.base, discardable.}
+method createHashtable*(this: StdUtil): ABHashtable {.base, discardable.}
+method createHashMap*(this: StdUtil): ABHashMap {.base, discardable.}
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
 
-    @staticmethod
-    def getInstance() -> StdUtil:
+var StdUtil_instanceValue: StdUtil
+var StdUtil_instanceSet = false
+proc instance*(t: typedesc[StdUtil]): StdUtil =
+    if not StdUtil_instanceSet:
+        StdUtil_instanceSet = true
+        StdUtil_instanceValue = newStdUtil()
+    StdUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsStdUtil(this: StdUtil) =
+    this.EMPTY_VECTOR = this.createVector()
+    this.NULL_TABLE = this.createHashtable()
+    this.NULL_MAP = this.createHashMap()
+    discard
+
+proc initStdUtil*(this: StdUtil) =
+    this.initFieldsStdUtil()
+
+proc newStdUtil*(): StdUtil =
+    result = StdUtil()
+    initStdUtil(result)
+
+proc getInstance*(t: typedesc[StdUtil]): StdUtil {.discardable.} =
         return StdUtil.instance
-    
 
-    def createStack(self) -> ABStack[object]:
-        from org.allbinary.util.ABStack import ABStack
-        return ABStack()
-    
+method createStack*(this: StdUtil): ABStack {.base, discardable.} =
+        return newABStack()
 
-    def createVector(self) -> ABVector[object]:
-        from org.allbinary.util.ABVector import ABVector
-        return ABVector()
-    
+method createVector*(this: StdUtil): ABVector {.base, discardable.} =
+        return newABVector()
 
-    def createHashtable(self) -> ABHashtable[object, object]:
-        from org.allbinary.util.ABHashtable import ABHashtable
-        return ABHashtable()
-    
+method createHashtable*(this: StdUtil): ABHashtable {.base, discardable.} =
+        return newABHashtable()
 
-    def createHashMap(self) -> ABHashMap[object, object]:
-        from org.allbinary.util.ABHashMap import ABHashMap
-        return ABHashMap()
-# from org.allbinary.util.ABHashMap import ABHashMap
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.ABStack import ABStack
-# from org.allbinary.util.ABVector import ABVector
+method createHashMap*(this: StdUtil): ABHashMap {.base, discardable.} =
+        return newABHashMap()
 
+when defined(jStaticCheck):
+    proc jStaticCheckStdUtil() {.used.} =
+        discard StdUtil.getInstance()
+        discard StdUtil.instance
 
-def _StdUtil_instance() -> object:
-    return StdUtil()
-
-lazy_static(StdUtil, "instance", _StdUtil_instance)
 

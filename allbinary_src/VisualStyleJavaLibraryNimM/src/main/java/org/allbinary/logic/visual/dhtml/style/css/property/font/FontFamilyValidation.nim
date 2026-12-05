@@ -1,90 +1,112 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property.font
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/dhtml/style/css/property/font/FontFamilyView as FontFamilyViewModule
+export FontFamilyViewModule
 
-from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-from org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyView import FontFamilyView
+type
+    FontFamilyValidation* = ref object of FontFamilyView
+        logUtil*: LogUtil
+
+converter jAsValidationInterface*(value: FontFamilyValidation): ValidationInterface = cast[ValidationInterface](value)
+proc newFontFamilyValidation*(): FontFamilyValidation
+proc newFontFamilyValidation*(node: Node): FontFamilyValidation
+proc initFontFamilyValidation*(this: FontFamilyValidation)
+proc initFontFamilyValidation*(this: FontFamilyValidation, node: Node)
+method isValid*(this: FontFamilyValidation): bool {.base, discardable.}
+method validationInfo*(this: FontFamilyValidation): string {.base, discardable.}
+method toValidationInfoDoc*(this: FontFamilyValidation): Document {.base, discardable.}
+method toValidationInfoNode*(this: FontFamilyValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class FontFamilyValidation(FontFamilyView, ValidationInterface):
+# Java field initializers run after the base initializer
+proc initFieldsFontFamilyValidation(this: FontFamilyValidation) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initFontFamilyValidation*(this: FontFamilyValidation) =
+        initFontFamilyView(this)
+        this.initFieldsFontFamilyValidation()
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc newFontFamilyValidation*(): FontFamilyValidation =
+    result = FontFamilyValidation()
+    initFontFamilyValidation(result)
 
-    def _constructor0(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initFontFamilyValidation*(this: FontFamilyValidation, node: Node) =
+        initFontFamilyView(this, node)
+        this.initFieldsFontFamilyValidation()
 
-    def _constructor1(self, node: Node) -> None:
-        from org.w3c.dom.Node import Node
-        super().__init__(node)
-        self._init_fields()
-    
+proc newFontFamilyValidation*(node: Node): FontFamilyValidation =
+    result = FontFamilyValidation()
+    initFontFamilyValidation(result, node)
 
-    # throws Exception
-    def isValid(self) -> bool:
+method isValid*(this: FontFamilyValidation): bool {.base, discardable.} =
         try:
-            valid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("FontFamilyValidation", self, self.commonStrings.IS_VALID)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("CssValidation: " + str(valid), self, self.commonStrings.IS_VALID)
+            var valid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF("FontFamilyValidation", this, this.commonStrings.IS_VALID)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("CssValidation: ") & jstr(valid), this, this.commonStrings.IS_VALID)
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate data", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put("Failed to validate data", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    # throws Exception
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: FontFamilyValidation): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Css Font Family Property Validation Error")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation info error", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put("Failed to generate validation info error", this, "validationInfo()", e)
             return "Error Validating Data"
-    
 
-    # throws Exception
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: FontFamilyValidation): Document {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toValidationInfoNode*(this: FontFamilyValidation, document: Document): Node {.base, discardable.} =
+        return nil
 
+when declared(newFontFamilyValidationHook0):
+    newFontFamilyValidationHook0 = proc (): FontFamilyView = newFontFamilyValidation()
+
+when declared(newFontFamilyValidationHook1):
+    newFontFamilyValidationHook1 = proc (node: Node): FontFamilyView = newFontFamilyValidation(node)
 

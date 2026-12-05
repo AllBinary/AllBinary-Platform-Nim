@@ -29,6 +29,7 @@ method getLevel*(this: ResourceLoadingLevel): int32 {.base, discardable.}
 method getName*(this: ResourceLoadingLevel): string {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsResourceLoadingLevel(this: ResourceLoadingLevel) =
     

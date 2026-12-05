@@ -22,6 +22,7 @@ proc getInstance*(t: typedesc[PlacedLayerFactory]): PlacedLayerFactory {.discard
 method getSize*(this: PlacedLayerFactory): int32 {.base, discardable.}
 method getRandomInstance*(this: PlacedLayerFactory): AllBinaryLayerFactoryInterface {.base, discardable.}
 method add*(this: PlacedLayerFactory, layerInterfaceFactoryInterface: AllBinaryLayerFactoryInterface) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[PlacedLayerFactory]): PlacedLayerFactory =
         PlacedLayerFactory_instanceSet = true
         PlacedLayerFactory_instanceValue = newPlacedLayerFactory()
     PlacedLayerFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlacedLayerFactory(this: PlacedLayerFactory) =
@@ -61,4 +63,10 @@ method getRandomInstance*(this: PlacedLayerFactory): AllBinaryLayerFactoryInterf
 
 method add*(this: PlacedLayerFactory, layerInterfaceFactoryInterface: AllBinaryLayerFactoryInterface) {.base.} =
         this.list.add(layerInterfaceFactoryInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlacedLayerFactory() {.used.} =
+        discard PlacedLayerFactory.getInstance()
+        discard PlacedLayerFactory.instance
+
 

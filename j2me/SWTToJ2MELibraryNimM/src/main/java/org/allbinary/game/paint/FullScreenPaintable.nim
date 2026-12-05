@@ -45,8 +45,8 @@ proc getInstance*(t: typedesc[FullScreenPaintable]): FullScreenPaintable {.disca
 method updateMeasurement*(this: FullScreenPaintable, graphics: Graphics)
 method paint*(this: FullScreenPaintable, graphics: Graphics)
 
-import javax/microedition/lcdui/Font as FontModule
-export FontModule
+import javax/microedition/lcdui/Font as JQ_javax_microedition_lcdui_FontModule
+export JQ_javax_microedition_lcdui_FontModule
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
 import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
@@ -76,7 +76,7 @@ proc newFullScreenPaintable*(): FullScreenPaintable =
     initFullScreenPaintable(result)
 
 method updateMeasurement*(this: FullScreenPaintable, graphics: Graphics) =
-        let font: Font = graphics.getFont()
+        let font: JQ_javax_microedition_lcdui_FontModule.Font = graphics.getFont()
         this.Y = 4 *% font.getHeight()
         this.beginWidth = (ashr(font.stringWidth(this.FULLSCREEN_TEXT), 1))
         this.myFontProcessor = MyFontProcessor.getInstance()
@@ -86,6 +86,11 @@ method paint*(this: FullScreenPaintable, graphics: Graphics) =
         let halfWidth: int32 = this.displayInfo.getLastHalfWidth()
         let height: int32 = this.displayInfo.getLastHeight()
         graphics.drawString(this.FULLSCREEN_TEXT, halfWidth -% this.beginWidth, height -% this.Y, this.anchor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFullScreenPaintable() {.used.} =
+        discard FullScreenPaintable.getInstance()
+
 
 when declared(newFullScreenPaintableHook0):
     newFullScreenPaintableHook0 = proc (): Paintable = newFullScreenPaintable()

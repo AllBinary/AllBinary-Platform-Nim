@@ -1,96 +1,111 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package bundle.input.automation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Collection as CollectionModule
+export CollectionModule
+import java/util/Map as MapModule
+export MapModule
+import java/util/Set as SetModule
+export SetModule
+import org/osgi/framework/ServiceReference as ServiceReferenceModule
+export ServiceReferenceModule
 
-from java.util.Map import Map
+type
+    ServiceReferenceMap* = ref object of Map
+        serviceReference*: ServiceReference
+
+proc newServiceReferenceMap*(serviceReference: ServiceReference): ServiceReferenceMap
+proc initServiceReferenceMap*(this: ServiceReferenceMap, serviceReference: ServiceReference)
+method size*(this: ServiceReferenceMap): int32 {.discardable.}
+method isEmpty*(this: ServiceReferenceMap): bool {.discardable.}
+method containsKey*(this: ServiceReferenceMap, key: JObject): bool {.discardable.}
+method containsValue*(this: ServiceReferenceMap, value: JObject): bool {.discardable.}
+method get*(this: ServiceReferenceMap, key: JObject): JObject {.discardable.}
+method put*(this: ServiceReferenceMap, key: JObject, value: JObject): JObject {.discardable.}
+method remove*(this: ServiceReferenceMap, key: JObject): JObject {.discardable.}
+method putAll*(this: ServiceReferenceMap, m: Map)
+method clear*(this: ServiceReferenceMap)
+method keySet*(this: ServiceReferenceMap): Set {.discardable.}
+method values*(this: ServiceReferenceMap): Collection {.discardable.}
+method entrySet*(this: ServiceReferenceMap): Set {.discardable.}
+proc toString*(t: typedesc[ServiceReferenceMap], map: Map): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class ServiceReferenceMap(Map):
-
-    def _init_fields(self) -> None:
-        from org.osgi.framework.ServiceReference import ServiceReference
-        self.serviceReference: ServiceReference = None
+# Java field initializers run after the base initializer
+proc initFieldsServiceReferenceMap(this: ServiceReferenceMap) =
     
+    discard
 
-    def __init__(self, serviceReference: ServiceReference) -> None:
-        from org.osgi.framework.ServiceReference import ServiceReference
-        self._init_fields()
-        self.serviceReference = serviceReference
-    
+proc initServiceReferenceMap*(this: ServiceReferenceMap, serviceReference: ServiceReference) =
+        this.initFieldsServiceReferenceMap()
+        this.serviceReference = serviceReference
 
-    def size(self) -> int:
+proc newServiceReferenceMap*(serviceReference: ServiceReference): ServiceReferenceMap =
+    result = ServiceReferenceMap()
+    initServiceReferenceMap(result, serviceReference)
+
+method size*(this: ServiceReferenceMap): int32 {.discardable.} =
         return -1
-    
 
-    def isEmpty(self) -> bool:
-        return False
-    
+method isEmpty*(this: ServiceReferenceMap): bool {.discardable.} =
+        return false
 
-    def containsKey(self, key: object) -> bool:
-        return False
-    
+method containsKey*(this: ServiceReferenceMap, key: JObject): bool {.discardable.} =
+        return false
 
-    def containsValue(self, value: object) -> bool:
-        return False
-    
+method containsValue*(this: ServiceReferenceMap, value: JObject): bool {.discardable.} =
+        return false
 
-    def get(self, key: object) -> object:
-        return self.serviceReference.getProperty(key)
-    
+method get*(this: ServiceReferenceMap, key: JObject): JObject {.discardable.} =
+        return this.serviceReference.getProperty(jstr(key))
 
-    def put(self, key: object, value: object) -> object:
-        return None
-    
+method put*(this: ServiceReferenceMap, key: JObject, value: JObject): JObject {.discardable.} =
+        return nil
 
-    def remove(self, key: object) -> object:
-        return None
-    
+method remove*(this: ServiceReferenceMap, key: JObject): JObject {.discardable.} =
+        return nil
 
-    def putAll(self, m: Map) -> None:
-        pass
-    
+method putAll*(this: ServiceReferenceMap, m: Map) =
+        discard
 
-    def clear(self) -> None:
-        pass
-    
+method clear*(this: ServiceReferenceMap) =
+        discard
 
-    def keySet(self) -> Set:
-        from java.util.Set import Set
-        keyStringArray: list[str] = self.serviceReference.getPropertyKeys()
-        return None
-    
+method keySet*(this: ServiceReferenceMap): Set {.discardable.} =
+        var keyStringArray: JArray[string] = this.serviceReference.getPropertyKeys()
+        return nil
 
-    def values(self) -> Collection[object]:
-        from java.util.Collection import Collection
-        return None
-    
+method values*(this: ServiceReferenceMap): Collection {.discardable.} =
+        return nil
 
-    def entrySet(self) -> Set:
-        from java.util.Set import Set
-        return None
-    
+method entrySet*(this: ServiceReferenceMap): Set {.discardable.} =
+        return nil
 
-    @staticmethod
-    def toString(map: Map) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        return str(stringBuffer)
-# from java.util.Collection import Collection
-# from java.util.Set import Set
-# from org.osgi.framework.ServiceReference import ServiceReference
-# from org.allbinary.logic.string.StringMaker import StringMaker
+proc toString*(t: typedesc[ServiceReferenceMap], map: Map): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckServiceReferenceMap() {.used.} =
+        discard ServiceReferenceMap.toString(default(Map))
 
 

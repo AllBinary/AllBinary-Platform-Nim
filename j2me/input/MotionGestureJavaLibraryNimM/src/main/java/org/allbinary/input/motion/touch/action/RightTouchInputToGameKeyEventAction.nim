@@ -26,6 +26,7 @@ type
 proc newRightTouchInputToGameKeyEventAction*(): RightTouchInputToGameKeyEventAction
 proc initRightTouchInputToGameKeyEventAction*(this: RightTouchInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[RightTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[RightTouchInputToGameKeyEventAction], value: JObje
     RightTouchInputToGameKeyEventAction_instanceSet = true
     RightTouchInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[RightTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if RightTouchInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             RightTouchInputToGameKeyEventAction.instance = newRightTouchInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initRightTouchInputToGameKeyEventAction*(this: RightTouchInputToGameKeyEven
 proc newRightTouchInputToGameKeyEventAction*(): RightTouchInputToGameKeyEventAction =
     result = RightTouchInputToGameKeyEventAction()
     initRightTouchInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckRightTouchInputToGameKeyEventAction() {.used.} =
+        discard RightTouchInputToGameKeyEventAction.getInstance()
+        discard RightTouchInputToGameKeyEventAction.instance
+
 
 when declared(newRightTouchInputToGameKeyEventActionHook0):
     newRightTouchInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newRightTouchInputToGameKeyEventAction()

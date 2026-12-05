@@ -28,6 +28,9 @@ type
     RotationAnimationInterface* = ref object of IndexedAnimationInterface
 
 converter jAsDirectionalInterface*(value: RotationAnimationInterface): DirectionalInterface = cast[DirectionalInterface](value)
+proc newRotationAnimationInterface*(): RotationAnimationInterface = RotationAnimationInterface()
+
+
 
 method getAngleInfoP*(this: RotationAnimationInterface): AngleInfo {.base, discardable.} =
         raise newJException("AbstractMethodError", "getAngleInfoP")

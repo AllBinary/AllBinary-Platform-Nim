@@ -29,6 +29,7 @@ proc newPointsResources*(): PointsResources
 proc initPointsResources*(this: PointsResources)
 proc getInstance*(t: typedesc[PointsResources]): PointsResources {.discardable.}
 
+
 var PointsResources_SINGLETONValue: PointsResources
 var PointsResources_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[PointsResources]): PointsResources =
@@ -36,6 +37,7 @@ proc SINGLETON*(t: typedesc[PointsResources]): PointsResources =
         PointsResources_SINGLETONSet = true
         PointsResources_SINGLETONValue = newPointsResources()
     PointsResources_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPointsResources(this: PointsResources) =
@@ -55,4 +57,10 @@ proc newPointsResources*(): PointsResources =
 
 proc getInstance*(t: typedesc[PointsResources]): PointsResources {.discardable.} =
         return PointsResources.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckPointsResources() {.used.} =
+        discard PointsResources.getInstance()
+        discard PointsResources.SINGLETON
+
 

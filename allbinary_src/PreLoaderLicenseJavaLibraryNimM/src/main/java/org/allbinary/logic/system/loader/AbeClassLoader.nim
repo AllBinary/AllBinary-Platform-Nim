@@ -1,193 +1,237 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.loader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+export ClassLoaderModule
+import java/io/FileInputStream as FileInputStreamModule
+export FileInputStreamModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/util/Map as MapModule
+export MapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/AbCryptUtil as AbCryptUtilModule
+export AbCryptUtilModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.system.loader.ClassLoader import ClassLoader
+type
+    AbeClassLoader* = ref object of ClassLoader
+        logUtil*: LogUtil
+        abCryptUtil*: AbCryptUtil
+        LOAD_CLASS*: string
+        ENCRYPTED_EXTENSION*: string
+        key*: string
+
+proc newAbeClassLoader*(parent: ClassLoader, key: string): AbeClassLoader
+proc initAbeClassLoader*(this: AbeClassLoader, parent: ClassLoader, key: string)
+method findLoadedClass1*(this: AbeClassLoader, name: string): string {.discardable.}
+method loadClass*(this: AbeClassLoader, name: string): string {.discardable.}
+method loadClass*(this: AbeClassLoader, name: string, resolve: bool): string {.discardable.}
+method loadClassBytesFromFile*(this: AbeClassLoader, name: string): JArray[int8] {.discardable.}
+method oldLoadClass*(this: AbeClassLoader, name: string, resolve: bool): string {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/LogBuffer as LogBufferModule
+export LogBufferModule
+import org/allbinary/logic/communication/log/LogFactory as LogFactoryModule
+export LogFactoryModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/system/loader/NoClassDefFoundError as NoClassDefFoundErrorModule
+export NoClassDefFoundErrorModule
+
+var AbeClassLoader_classesValue: Map
+var AbeClassLoader_classesSet = false
+proc classes*(t: typedesc[AbeClassLoader]): Map =
+    if not AbeClassLoader_classesSet:
+        AbeClassLoader_classesSet = true
+        AbeClassLoader_classesValue = StdUtil.getInstance().createHashMap()
+    AbeClassLoader_classesValue
+proc `classes=`*(t: typedesc[AbeClassLoader], value: Map) =
+    AbeClassLoader_classesSet = true
+    AbeClassLoader_classesValue = value
+
+var AbeClassLoader_PATHValue: string
+var AbeClassLoader_PATHSet = false
+proc PATH*(t: typedesc[AbeClassLoader]): string =
+    if not AbeClassLoader_PATHSet:
+        AbeClassLoader_PATHSet = true
+    AbeClassLoader_PATHValue
+proc `PATH=`*(t: typedesc[AbeClassLoader], value: string) =
+    AbeClassLoader_PATHSet = true
+    AbeClassLoader_PATHValue = value
 
 
-class AbeClassLoader(ClassLoader):
-    classes: Map = None
-    PATH: str = None
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.system.security.AbCryptUtil import AbCryptUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.abCryptUtil: AbCryptUtil = AbCryptUtil.getInstance()
-        self.LOAD_CLASS: str = "loadClass"
-        self.ENCRYPTED_EXTENSION: str = str(AbPathData.getInstance().EXTENSION_SEP) + "abc"
-        self.key: str = None
+# Java field initializers run after the base initializer
+proc initFieldsAbeClassLoader(this: AbeClassLoader) =
+    this.logUtil = LogUtil.getInstance()
+    this.abCryptUtil = AbCryptUtil.getInstance()
+    this.LOAD_CLASS = "loadClass"
+    this.ENCRYPTED_EXTENSION = jstr(AbPathData.getInstance().EXTENSION_SEP) & jstr("abc")
     
+    discard
 
-    def __init__(self, parent: ClassLoader, key: str) -> None:
-        super().__init__(parent)
-        self._init_fields()
-        self.key = key
-        AbeClassLoader.PATH = str(org.allbinary.globals.URLGLOBALS.getWebappPath()) + "WEB-INF/classes/"
-    
+proc initAbeClassLoader*(this: AbeClassLoader, parent: ClassLoader, key: string) =
+        initClassLoader(this, parent)
+        this.initFieldsAbeClassLoader()
+        this.key = key
+        AbeClassLoader.PATH = jstr(URLGLOBALS.getWebappPath()) & jstr("WEB-INF/classes/")
 
-    def findLoadedClass1(self, name: str) -> type:
-        return AbeClassLoader.classes.get(name)
-    
+proc newAbeClassLoader*(parent: ClassLoader, key: string): AbeClassLoader =
+    result = AbeClassLoader()
+    initAbeClassLoader(result, parent, key)
 
-    # throws ClassNotFoundException
-    def loadClass(self, name: str) -> type:
-        with self._lock:
-            return self._loadClass_unlocked(name)
+method findLoadedClass1*(this: AbeClassLoader, name: string): string {.discardable.} =
+        return jstr(AbeClassLoader.classes.get(name))
 
-    def _loadClass_unlocked(self, name: str) -> type:
-        return self.loadClass(name, False)
-    
+method loadClass*(this: AbeClassLoader, name: string): string {.discardable.} =
+        return this.loadClass(name, false)
 
-    # throws ClassNotFoundException
-    # Java overloaded method: Python keeps the last definition
-    def loadClass(self, name: str, resolve: bool) -> type:
-        with self._lock:
-            return self._loadClass_unlocked(name, resolve)
-
-    def _loadClass_unlocked(self, name: str, resolve: bool) -> type:
-        from org.allbinary.logic.system.loader.ClassNotFoundException import ClassNotFoundException
-        from org.allbinary.logic.system.loader.ClassNotFoundException import ClassNotFoundException
-        from org.allbinary.logic.communication.log.LogBuffer import LogBuffer
-        from org.allbinary.logic.communication.log.LogFactory import LogFactory
-        loadedWith: str = "findLoadedClass1"
-        logBuffer: LogBuffer = LogBuffer()
+method loadClass*(this: AbeClassLoader, name: string, resolve: bool): string {.discardable.} =
+        var loadedWith: string = "findLoadedClass1"
+        var logBuffer: LogBuffer = newLogBuffer()
         try:
-            myClass: type = self.findLoadedClass1(name)
-            if myClass is None:
+            var myClass: string = this.findLoadedClass1(name)
+            if (jIsNil(myClass)):
                 try:
                     loadedWith = "super.loadClass"
-                    normalClass: type = super().loadClass(name, resolve)
-                    if normalClass is not None:
+                    var normalClass: string = procCall ClassLoader(this).loadClass(name, resolve)
+                    if (not jIsNil(normalClass)):
                         return normalClass
-                except ClassNotFoundException as e:
-                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS, e))
-                except Exception as e:
-                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS, e))
-                except NoClassDefFoundError as e:
-                    logBuffer.add(LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS))
-                classBytes: list[int] = self.loadClassBytesFromFile(name)
-                if classBytes is None:
-                    raise ClassNotFoundException("My Bytes not loaded for: " + name + "\nwith: " + "loadClassBytes")
-                myClass = self.defineClass(name, classBytes, 0, len(classBytes))
-                if myClass is None:
-                    raise ClassNotFoundException("My Class Not Defineable for: " + name + "\nwith: " + "loadClassBytes")
+                except CatchableError as jcaught:
+                    let jexception = jToException(jcaught)
+                    if jCatches(jexception, "ClassNotFoundException"):
+                        let e = jexception
+                        logBuffer.add(LogFactory.getInstance(jstr(jstr(jstr("Failed to Load Class: ") & jstr(name)) & jstr("\nwith: ")) & jstr(loadedWith), this, this.LOAD_CLASS, e))
+                    else:
+                        let e = jexception
+                        logBuffer.add(LogFactory.getInstance(jstr(jstr(jstr("Failed to Load Class: ") & jstr(name)) & jstr("\nwith: ")) & jstr(loadedWith), this, this.LOAD_CLASS, e))
+                    elif jCatches(jexception, "NoClassDefFoundError"):
+                        let e = jexception
+                        logBuffer.add(LogFactory.getInstanceF(jstr(jstr(jstr("NoClassDefFoundError Failed Loaded Class: ") & jstr(name)) & jstr("\nwith: ")) & jstr(loadedWith), this, this.LOAD_CLASS))
+                var classBytes: JArray[int8] = this.loadClassBytesFromFile(name)
+                if (jIsNil(classBytes)):
+                    raise newJException("ClassNotFoundException", jstr(jstr(jstr("My Bytes not loaded for: ") & jstr(name)) & jstr("\nwith: ")) & jstr("loadClassBytes"))
+                myClass = this.defineClass(name, classBytes, 0, classBytes.length)
+                if (jIsNil(myClass)):
+                    raise newJException("ClassNotFoundException", jstr(jstr(jstr("My Class Not Defineable for: ") & jstr(name)) & jstr("\nwith: ")) & jstr("loadClassBytes"))
                 AbeClassLoader.classes.put(name, myClass)
+                discard
             else:
-                logBuffer.add(LogFactory.getInstanceF("Already Loaded: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS))
-            self.resolveClass(myClass)
+                logBuffer.add(LogFactory.getInstanceF(jstr(jstr(jstr("Already Loaded: ") & jstr(name)) & jstr("\nwith: ")) & jstr(loadedWith), this, this.LOAD_CLASS))
+            this.resolveClass(myClass)
             return myClass
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
                 logBuffer.logAll()
-                self.logUtil.put("Failure loading: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS, e)
-            return None
-    
+                this.logUtil.put(jstr(jstr(jstr("Failure loading: ") & jstr(name)) & jstr("\nwith: ")) & jstr(loadedWith), this, this.LOAD_CLASS, e)
+            return nil
 
-    def loadClassBytesFromFile(self, name: str) -> list[int]:
-        from java.io.FileInputStream import FileInputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        in_: FileInputStream = None
-        cname: str = StringUtil.getInstance().EMPTY_STRING
+method loadClassBytesFromFile*(this: AbeClassLoader, name: string): JArray[int8] {.discardable.} =
+        var `in`: FileInputStream = nil
+        var cname: string = StringUtil.getInstance().EMPTY_STRING
         try:
-            cname = str(AbeClassLoader.PATH) + name.replace('.', AbPathData.getInstance().SEPARATORCHAR) + self.ENCRYPTED_EXTENSION
-            in_ = FileInputStream(cname)
-            decrypted: list[int] = self.abCryptUtil.decrypt(in_, self.key)
+            cname = jstr(jstr(AbeClassLoader.PATH) & jstr(jReplace(name, uint16(ord('.')), AbPathData.getInstance().SEPARATORCHAR))) & jstr(this.ENCRYPTED_EXTENSION)
+            `in` = newFileInputStream(cname)
+            let decrypted: JArray[int8] = this.abCryptUtil.decrypt(`in`, this.key)
             return decrypted
-        except OSError as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("(Before LogBuffer Output) Failure loading Encrypted: " + name + " File: " + cname, "AbeClassLoader", "loadClassBytes", e)
-            StreamUtil.getInstance().close(in_)
-        except Exception as e:
-            loadedWith: str = "loadClassBytes"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("(Before LogBuffer Output) Failed to Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, self, "loadClassBytes", e)
-        except NoClassDefFoundError as e:
-            loadedWith: str = "loadClassBytes"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, self, "loadClassBytes")
-        return None
-    
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "IOException"):
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    this.logUtil.put(jstr(jstr(jstr("(Before LogBuffer Output) Failure loading Encrypted: ") & jstr(name)) & jstr(" File: ")) & jstr(cname), "AbeClassLoader", "loadClassBytes", e)
+                StreamUtil.getInstance().close(`in`)
+            else:
+                let e = jexception
+                let loadedWith: string = "loadClassBytes"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    this.logUtil.put(jstr(jstr(jstr(jstr(jstr("(Before LogBuffer Output) Failed to Loaded Class: ") & jstr(name)) & jstr(" File: ")) & jstr(cname)) & jstr("\nwith: ")) & jstr(loadedWith), this, "loadClassBytes", e)
+            elif jCatches(jexception, "NoClassDefFoundError"):
+                let e = jexception
+                let loadedWith: string = "loadClassBytes"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    this.logUtil.putF(jstr(jstr(jstr(jstr(jstr("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: ") & jstr(name)) & jstr(" File: ")) & jstr(cname)) & jstr("\nwith: ")) & jstr(loadedWith), this, "loadClassBytes")
+        return nil
 
-    # throws ClassNotFoundException
-    def oldLoadClass(self, name: str, resolve: bool) -> type:
-        with self._lock:
-            return self._oldLoadClass_unlocked(name, resolve)
-
-    def _oldLoadClass_unlocked(self, name: str, resolve: bool) -> type:
-        from org.allbinary.logic.system.loader.ClassNotFoundException import ClassNotFoundException
-        from org.allbinary.logic.system.loader.ClassNotFoundException import ClassNotFoundException
-        loadedWith: str = "findLoadedClass1"
+method oldLoadClass*(this: AbeClassLoader, name: string, resolve: bool): string {.discardable.} =
+        var loadedWith: string = "findLoadedClass1"
         try:
-            myClass: type = self.findLoadedClass1(name)
-            if myClass is None:
+            var myClass: string = this.findLoadedClass1(name)
+            if (jIsNil(myClass)):
                 try:
                     loadedWith = "super.loadClass"
-                    normalClass: type = super().loadClass(name, resolve)
-                    if normalClass is not None:
+                    var normalClass: string = procCall ClassLoader(this).loadClass(name, resolve)
+                    if (not jIsNil(normalClass)):
                         return normalClass
-                except ClassNotFoundException as e:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADER):
-                        self.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
-                except Exception as e:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADER):
-                        self.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
-                except NoClassDefFoundError as e:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADER):
-                        self.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
+                except CatchableError as jcaught:
+                    let jexception = jToException(jcaught)
+                    if jCatches(jexception, "ClassNotFoundException"):
+                        let e = jexception
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
+                            this.logUtil.putF(jstr(jstr(jstr("Failed Loaded Class: ") & jstr(name)) & jstr(" with: ")) & jstr(loadedWith), this, this.LOAD_CLASS)
+                    else:
+                        let e = jexception
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
+                            this.logUtil.putF(jstr(jstr(jstr("Failed Loaded Class: ") & jstr(name)) & jstr(" with: ")) & jstr(loadedWith), this, this.LOAD_CLASS)
+                    elif jCatches(jexception, "NoClassDefFoundError"):
+                        let e = jexception
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
+                            this.logUtil.putF(jstr(jstr(jstr("Failed Loaded Class: ") & jstr(name)) & jstr(" with: ")) & jstr(loadedWith), this, this.LOAD_CLASS)
                 loadedWith = "loadClassBytes"
-                classBytes: list[int] = self.loadClassBytesFromFile(name)
-                if classBytes is None:
-                    raise ClassNotFoundException("Bytes not loaded for: " + name)
-                myClass = self.defineClass(name, classBytes, 0, len(classBytes))
-                if myClass is None:
-                    raise ClassNotFoundException("Class Not Defineable for: " + name)
+                var classBytes: JArray[int8] = this.loadClassBytesFromFile(name)
+                if (jIsNil(classBytes)):
+                    raise newJException("ClassNotFoundException", jstr("Bytes not loaded for: ") & jstr(name))
+                myClass = this.defineClass(name, classBytes, 0, classBytes.length)
+                if (jIsNil(myClass)):
+                    raise newJException("ClassNotFoundException", jstr("Class Not Defineable for: ") & jstr(name))
                 AbeClassLoader.classes.put(name, myClass)
+                discard
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADER):
-                    self.logUtil.putF("Already Loaded: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
-            self.resolveClass(myClass)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
+                    this.logUtil.putF(jstr(jstr(jstr("Already Loaded: ") & jstr(name)) & jstr(" with: ")) & jstr(loadedWith), this, this.LOAD_CLASS)
+            this.resolveClass(myClass)
             return myClass
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure loading: " + name, "AbeClassLoader", self.LOAD_CLASS, e)
-            return None
-# from java.io.FileInputStream import FileInputStream
-# from java.io.IOException import IOException
-# from java.util.Map import Map
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogBuffer import LogBuffer
-# from org.allbinary.logic.communication.log.LogFactory import LogFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.system.security.AbCryptUtil import AbCryptUtil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                this.logUtil.put(jstr("Failure loading: ") & jstr(name), "AbeClassLoader", this.LOAD_CLASS, e)
+            return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbeClassLoader() {.used.} =
+        discard AbeClassLoader.classes
+        discard AbeClassLoader.PATH
 
 
-def _AbeClassLoader_classes() -> object:
-    from java.util.Map import Map
-    from org.allbinary.logic.StdUtil import StdUtil
-    return StdUtil.getInstance().createHashMap()
-
-lazy_static(AbeClassLoader, "classes", _AbeClassLoader_classes)
+when declared(newAbeClassLoaderHook2):
+    newAbeClassLoaderHook2 = proc (parent: ClassLoader, key: string): ClassLoader = newAbeClassLoader(parent, key)
 

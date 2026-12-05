@@ -34,6 +34,7 @@ proc initLockablePaintable*(this: LockablePaintable, lockedIndex: int32)
 method paint*(this: LockablePaintable, graphics: Graphics, currentIndex: int32, x: int32, y: int32)
 method getLockedIndex*(this: LockablePaintable): int32 {.base, discardable.}
 method getAnimation*(this: LockablePaintable): Animation {.base, discardable.}
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/logic/system/security/licensing/LockedResources as LockedResourcesModule

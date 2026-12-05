@@ -54,3 +54,9 @@ method init*(this: GeographicMapCellHistoryProgressBase) {.base.} =
 method isAnyProgress*(this: GeographicMapCellHistoryProgressBase): bool {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapCellHistoryProgressBase() {.used.} =
+        discard GeographicMapCellHistoryProgressBase.getInstance()
+        discard GeographicMapCellHistoryProgressBase.instance
+
+

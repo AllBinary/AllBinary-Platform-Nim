@@ -27,6 +27,7 @@ proc newAnimationBehaviorFactory*(): AnimationBehaviorFactory
 proc getInstance*(t: typedesc[AnimationBehaviorFactory]): AnimationBehaviorFactory {.discardable.}
 method getOrCreateInstance*(this: AnimationBehaviorFactory): AnimationBehavior {.base, discardable.}
 
+
 var AnimationBehaviorFactory_instanceValue: AnimationBehaviorFactory
 var AnimationBehaviorFactory_instanceSet = false
 proc instance*(t: typedesc[AnimationBehaviorFactory]): AnimationBehaviorFactory =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[AnimationBehaviorFactory]): AnimationBehaviorFactory 
         AnimationBehaviorFactory_instanceSet = true
         AnimationBehaviorFactory_instanceValue = newAnimationBehaviorFactory()
     AnimationBehaviorFactory_instanceValue
+
 
 proc initAnimationBehaviorFactory*(this: AnimationBehaviorFactory) =
     discard
@@ -47,4 +49,10 @@ proc getInstance*(t: typedesc[AnimationBehaviorFactory]): AnimationBehaviorFacto
 
 method getOrCreateInstance*(this: AnimationBehaviorFactory): AnimationBehavior {.base, discardable.} =
         return AnimationBehavior.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnimationBehaviorFactory() {.used.} =
+        discard AnimationBehaviorFactory.getInstance()
+        discard AnimationBehaviorFactory.instance
+
 

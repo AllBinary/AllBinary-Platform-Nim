@@ -37,6 +37,7 @@ method setLoadingPaths*(this: ResourceUtil, path: string, ext: string) {.base.}
 method getResourceAsStream*(this: ResourceUtil, resource: string): InputStream {.base, discardable.}
 method getResourceAsStreamAtStart*(this: ResourceUtil, resource: string, startIndex: int32): InputStream {.base, discardable.}
 method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonSeps as CommonSepsModule
@@ -54,6 +55,7 @@ proc instance*(t: typedesc[ResourceUtil]): ResourceUtil =
 proc `instance=`*(t: typedesc[ResourceUtil], value: ResourceUtil) =
     ResourceUtil_instanceSet = true
     ResourceUtil_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsResourceUtil(this: ResourceUtil) =
@@ -130,4 +132,10 @@ method getResourceAsStreamAtStart*(this: ResourceUtil, resource: string, startIn
 
 method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckResourceUtil() {.used.} =
+        discard ResourceUtil.getInstance()
+        discard ResourceUtil.instance
+
 

@@ -25,6 +25,8 @@ import org/allbinary/logic/system/SoftwareInformation as SoftwareInformationModu
 export SoftwareInformationModule
 import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
 export AbeClientInformationInterfaceModule
+import org/allbinary/game/score/BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 as BasicHighScoresFactory_Anon_fetchHighScoresPreload_1Module
+export BasicHighScoresFactory_Anon_fetchHighScoresPreload_1Module
 import org/allbinary/game/score/HighScoresBase as HighScoresBaseModule
 export HighScoresBaseModule
 import org/allbinary/game/score/HighScores as HighScoresModule
@@ -52,6 +54,7 @@ method fetchHighScores*(this: BasicHighScoresFactory, gameInfo: GameInfo, highSc
 method fetchHighScoresPreload*(this: BasicHighScoresFactory, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener, preload: bool)
 method createHighScoresHelper*(this: BasicHighScoresFactory): HighScoresHelperBaseInterface {.discardable.}
 proc loaded*(t: typedesc[BasicHighScoresFactory], index2: int32): bool {.discardable.}
+
 import org/allbinary/thread/ARunnable as ARunnableModule
 export ARunnableModule
 import org/allbinary/game/BasicHighScoresGameInfoFactory as BasicHighScoresGameInfoFactoryModule
@@ -66,14 +69,14 @@ import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
 export BooleanFactoryModule
 import org/allbinary/thread/SecondaryThreadPool as SecondaryThreadPoolModule
 export SecondaryThreadPoolModule
+import org/allbinary/game/score/HighScoresHelper2 as HighScoresHelper2Module
+export HighScoresHelper2Module
 import org/allbinary/game/score/RecordStoreHighScores as RecordStoreHighScoresModule
 export RecordStoreHighScoresModule
 import org/allbinary/game/score/ScoreComparator as ScoreComparatorModule
 export ScoreComparatorModule
 import org/allbinary/game/score/LastFetchHighScoresFactory as LastFetchHighScoresFactoryModule
 export LastFetchHighScoresFactoryModule
-import org/allbinary/game/score/HighScoresHelper2 as HighScoresHelper2Module
-export HighScoresHelper2Module
 
 
 # Java field initializers run after the base initializer
@@ -104,27 +107,7 @@ method fetchHighScores*(this: BasicHighScoresFactory, gameInfo: GameInfo, highSc
         this.fetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
 
 method fetchHighScoresPreload*(this: BasicHighScoresFactory, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener, preload: bool) =
-        SecondaryThreadPool.getInstance().runTask(newARunnable() #[ Java anonymous class body: implement it as a named subclass
-            
-method run*(this: BasicHighScoresFactory) =
-                let logUtil: LogUtil = LogUtil.getInstance()
-                try:
-                    logUtil.putF(this.commonStrings.START, this, this.FETCH)
-                    this.highScoresArray[0] = RecordStoreHighScores.getInstance(this.abeClientInformation, gameInfo, this.TOP, this.PERSONAL_HIGH_SCORES, this.SCORES, newScoreComparator(true))
-                    let gameType: GameType = gameInfo.getGameType()
-                    let gameTypeFactory: GameTypeFactory = GameTypeFactory.getInstance()
-                    var gameInfo2: GameInfo = gameInfo
-                    if (jSame(gameType, gameTypeFactory.SINGLE_PLAYER)) or (jSame(gameType, gameTypeFactory.BOT)):
-                        gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().SINGLE_PLAYER_SERVER
-                    elif (jSame(gameType, gameTypeFactory.MULTI_PLAYER)):
-                        gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().MULTI_PLAYER_SERVER
-                    this.highScoresArray[1] = RemoteHighScores.getInstancePreload(this.abeClientInformation, this.softwareInformation, gameInfo2, this.WORLD_TOP_SCORES, this.SCORES, BooleanFactory.getInstance().FALSE, preload)
-                    logUtil.putF(this.commonStrings.END, this, this.FETCH)
-                    LastFetchHighScoresFactory.getInstance().highScoresArray = this.highScoresArray
-                    highScoresResultsListener.setHighScoresArray(this.highScoresArray)
-                except CatchableError as jcaught:
-                    let e = jToException(jcaught)
-                    logUtil.put(this.commonStrings.EXCEPTION, this, this.FETCH, e) ]#)
+        SecondaryThreadPool.getInstance().runTask(newBasicHighScoresFactory_Anon_fetchHighScoresPreload_1(gameInfo, preload, highScoresResultsListener, this))
 
 method createHighScoresHelper*(this: BasicHighScoresFactory): HighScoresHelperBaseInterface {.discardable.} =
         return newHighScoresHelper2()
@@ -133,6 +116,11 @@ proc loaded*(t: typedesc[BasicHighScoresFactory], index2: int32): bool {.discard
         if index2 >= 0:
             return true
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicHighScoresFactory() {.used.} =
+        discard BasicHighScoresFactory.loaded(default(int32))
+
 
 when declared(newBasicHighScoresFactoryHook2):
     newBasicHighScoresFactoryHook2 = proc (abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation): HighScoresBase = newBasicHighScoresFactory(abeClientInformation, softwareInformation)

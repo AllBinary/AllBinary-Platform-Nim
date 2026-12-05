@@ -23,6 +23,7 @@ type
 
 proc newPrimitiveArrayToString*(): PrimitiveArrayToString
 proc toString*(t: typedesc[PrimitiveArrayToString], floats: JArray[float32]): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
@@ -42,4 +43,9 @@ proc toString*(t: typedesc[PrimitiveArrayToString], floats: JArray[float32]): st
                 defer: index = index +% 1
                 stringBuffer.appendfloat(floats[index])
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckPrimitiveArrayToString() {.used.} =
+        discard PrimitiveArrayToString.toString(default(JArray[float32]))
+
 

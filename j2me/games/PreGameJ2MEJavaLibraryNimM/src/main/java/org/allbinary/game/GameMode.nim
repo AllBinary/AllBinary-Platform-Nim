@@ -27,6 +27,7 @@ proc initGameMode*(this: GameMode, name: string)
 method setName*(this: GameMode, name: string) {.base.}
 method getName*(this: GameMode): string {.base, discardable.}
 method toString*(this: GameMode): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -40,6 +41,7 @@ proc NONE*(t: typedesc[GameMode]): GameMode =
 proc `NONE=`*(t: typedesc[GameMode], value: GameMode) =
     GameMode_NONESet = true
     GameMode_NONEValue = value
+
 var GameMode_SERVERValue: GameMode
 var GameMode_SERVERSet = false
 proc SERVER*(t: typedesc[GameMode]): GameMode =
@@ -50,6 +52,7 @@ proc SERVER*(t: typedesc[GameMode]): GameMode =
 proc `SERVER=`*(t: typedesc[GameMode], value: GameMode) =
     GameMode_SERVERSet = true
     GameMode_SERVERValue = value
+
 var GameMode_CLIENTValue: GameMode
 var GameMode_CLIENTSet = false
 proc CLIENT*(t: typedesc[GameMode]): GameMode =
@@ -60,6 +63,7 @@ proc CLIENT*(t: typedesc[GameMode]): GameMode =
 proc `CLIENT=`*(t: typedesc[GameMode], value: GameMode) =
     GameMode_CLIENTSet = true
     GameMode_CLIENTValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameMode(this: GameMode) =
@@ -82,4 +86,11 @@ method getName*(this: GameMode): string {.base, discardable.} =
 
 method toString*(this: GameMode): string {.discardable.} =
         return this.getName()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameMode() {.used.} =
+        discard GameMode.NONE
+        discard GameMode.SERVER
+        discard GameMode.CLIENT
+
 

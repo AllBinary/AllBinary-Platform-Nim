@@ -55,6 +55,7 @@ method onPressedMotionGestureEvent*(this: GameMotionGestureListener, ev: MotionG
 method released*(this: GameMotionGestureListener, ev: MotionGestureEvent)
 method onScrolledMotionGestureEvent*(this: GameMotionGestureListener, motionGestureEvent: MotionGestureEvent)
 method onMotionGestureEvent*(this: GameMotionGestureListener, ev: MotionGestureEvent)
+
 import org/allbinary/input/motion/gesture/MotionGestureInput as MotionGestureInputModule
 export MotionGestureInputModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -137,8 +138,10 @@ method onMotionGestureEvent*(this: GameMotionGestureListener, ev: MotionGestureE
             var motionGestureInput: MotionGestureInput = ev.getMotionGesture()
             if (jSame(motionGestureInput, TouchMotionGestureFactory.getInstance().PRESSED)):
                 this.onPressedMotionGestureEvent(ev)
+                discard
             elif (jSame(motionGestureInput, TouchMotionGestureFactory.getInstance().RELEASED)):
                 this.released(ev)
+                discard
             else:
                 this.motionGestureCollection.add(motionGestureInput)
                 this.signed.onMotionGestureCompleted(this.motionGestureCollection)

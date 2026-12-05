@@ -41,6 +41,7 @@ method getAnimationInterface*(this: PickedUpLayerInterfaceFactory): Animation {.
 method getPickedUpLayerType*(this: PickedUpLayerInterfaceFactory): PickedUpLayerType {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPickedUpLayerInterfaceFactory(this: PickedUpLayerInterfaceFactory) =
     

@@ -26,13 +26,15 @@ type
 proc newNullRecordComparator*(): NullRecordComparator
 method compare*(this: NullRecordComparator, rec1: JArray[int8], rec2: JArray[int8]): int32 {.discardable.}
 
-var NullRecordComparator_NULL_RECORD_COMPARATORValue: NullRecordComparator
-var NullRecordComparator_NULL_RECORD_COMPARATORSet = false
+
+var NullRecordComparator_NULL_RECORD_COMPARATORStaticValue: NullRecordComparator
+var NullRecordComparator_NULL_RECORD_COMPARATORStaticSet = false
 proc NULL_RECORD_COMPARATORStatic*(t: typedesc[NullRecordComparator]): NullRecordComparator =
-    if not NullRecordComparator_NULL_RECORD_COMPARATORSet:
-        NullRecordComparator_NULL_RECORD_COMPARATORSet = true
-        NullRecordComparator_NULL_RECORD_COMPARATORValue = newNullRecordComparator()
-    NullRecordComparator_NULL_RECORD_COMPARATORValue
+    if not NullRecordComparator_NULL_RECORD_COMPARATORStaticSet:
+        NullRecordComparator_NULL_RECORD_COMPARATORStaticSet = true
+        NullRecordComparator_NULL_RECORD_COMPARATORStaticValue = newNullRecordComparator()
+    NullRecordComparator_NULL_RECORD_COMPARATORStaticValue
+
 
 proc initNullRecordComparator*(this: NullRecordComparator) =
     discard
@@ -43,4 +45,9 @@ proc newNullRecordComparator*(): NullRecordComparator =
 
 method compare*(this: NullRecordComparator, rec1: JArray[int8], rec2: JArray[int8]): int32 {.discardable.} =
         return 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullRecordComparator() {.used.} =
+        discard NullRecordComparator.NULL_RECORD_COMPARATORStatic
+
 

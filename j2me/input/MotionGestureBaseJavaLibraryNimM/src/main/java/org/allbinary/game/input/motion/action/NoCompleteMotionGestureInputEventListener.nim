@@ -32,6 +32,7 @@ proc initNoCompleteMotionGestureInputEventListener*(this: NoCompleteMotionGestur
 method onEvent*(this: NoCompleteMotionGestureInputEventListener, eventObject: AllBinaryEventObject)
 method onCompleteMotionGestureInputEvent*(this: NoCompleteMotionGestureInputEventListener, completeMotionGestureInputEvent: CompleteMotionGestureInputEvent)
 proc getInstance*(t: typedesc[NoCompleteMotionGestureInputEventListener]): NoCompleteMotionGestureInputEventListener {.discardable.}
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
@@ -45,8 +46,10 @@ proc instance*(t: typedesc[NoCompleteMotionGestureInputEventListener]): NoComple
         NoCompleteMotionGestureInputEventListener_instanceValue = newNoCompleteMotionGestureInputEventListener()
     NoCompleteMotionGestureInputEventListener_instanceValue
 
+
 proc initNoCompleteMotionGestureInputEventListener*(this: NoCompleteMotionGestureInputEventListener) =
         initCompleteMotionGestureInputEventListener(this)
+        discard
         discard
 
 proc newNoCompleteMotionGestureInputEventListener*(): NoCompleteMotionGestureInputEventListener =
@@ -61,6 +64,12 @@ method onCompleteMotionGestureInputEvent*(this: NoCompleteMotionGestureInputEven
 
 proc getInstance*(t: typedesc[NoCompleteMotionGestureInputEventListener]): NoCompleteMotionGestureInputEventListener {.discardable.} =
         return NoCompleteMotionGestureInputEventListener.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoCompleteMotionGestureInputEventListener() {.used.} =
+        discard NoCompleteMotionGestureInputEventListener.getInstance()
+        discard NoCompleteMotionGestureInputEventListener.instance
+
 
 when declared(newNoCompleteMotionGestureInputEventListenerHook0):
     newNoCompleteMotionGestureInputEventListenerHook0 = proc (): CompleteMotionGestureInputEventListener = newNoCompleteMotionGestureInputEventListener()

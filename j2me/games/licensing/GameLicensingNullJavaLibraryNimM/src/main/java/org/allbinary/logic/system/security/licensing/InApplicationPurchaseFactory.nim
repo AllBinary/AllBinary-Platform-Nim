@@ -38,6 +38,7 @@ method isPurchased*(this: InApplicationPurchaseFactory, lockableFeature: Lockabl
 method add*(this: InApplicationPurchaseFactory, lockableFeature: LockableFeature) {.base.}
 method getUserName*(this: InApplicationPurchaseFactory): string {.base, discardable.}
 method isEnabled*(this: InApplicationPurchaseFactory): bool {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -48,6 +49,7 @@ proc instance*(t: typedesc[InApplicationPurchaseFactory]): InApplicationPurchase
         InApplicationPurchaseFactory_instanceSet = true
         InApplicationPurchaseFactory_instanceValue = newInApplicationPurchaseFactory()
     InApplicationPurchaseFactory_instanceValue
+
 
 proc getInstance*(t: typedesc[InApplicationPurchaseFactory]): InApplicationPurchaseFactory {.discardable.} =
         return InApplicationPurchaseFactory.instance
@@ -95,4 +97,10 @@ method getUserName*(this: InApplicationPurchaseFactory): string {.base, discarda
 
 method isEnabled*(this: InApplicationPurchaseFactory): bool {.base, discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckInApplicationPurchaseFactory() {.used.} =
+        discard InApplicationPurchaseFactory.getInstance()
+        discard InApplicationPurchaseFactory.instance
+
 

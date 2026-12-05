@@ -21,6 +21,9 @@ import allbinary_java
 type
     GroupInterface* = ref object of JObject
 
+proc newGroupInterface*(): GroupInterface = GroupInterface()
+
+
 
 method getGroupName*(this: GroupInterface): string {.base, discardable.} =
         raise newJException("AbstractMethodError", "getGroupName")

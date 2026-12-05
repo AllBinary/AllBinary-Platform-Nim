@@ -41,6 +41,7 @@ method updateMeasurement*(this: GamePerformanceInitUpdatePaintable, graphics: Gr
 method init*(this: GamePerformanceInitUpdatePaintable)
 method update*(this: GamePerformanceInitUpdatePaintable)
 method paint*(this: GamePerformanceInitUpdatePaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/canvas/GameStatisticsFactory as GameStatisticsFactoryModule

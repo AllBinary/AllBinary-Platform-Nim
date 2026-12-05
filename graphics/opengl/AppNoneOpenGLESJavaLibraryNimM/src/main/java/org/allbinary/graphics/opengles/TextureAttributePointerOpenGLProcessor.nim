@@ -1,45 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor as ObjectThreedOpenGLProcessorModule
+export ObjectThreedOpenGLProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor import ObjectThreedOpenGLProcessor
+type
+    TextureAttributePointerOpenGLProcessor* = ref object of ObjectThreedOpenGLProcessor
+
+proc newTextureAttributePointerOpenGLProcessor*(): TextureAttributePointerOpenGLProcessor
+proc initTextureAttributePointerOpenGLProcessor*(this: TextureAttributePointerOpenGLProcessor)
+proc getInstance*(t: typedesc[TextureAttributePointerOpenGLProcessor]): TextureAttributePointerOpenGLProcessor {.discardable.}
+method process*(this: TextureAttributePointerOpenGLProcessor, gl: GL10, anyType: JObject)
 
 
-class TextureAttributePointerOpenGLProcessor(ObjectThreedOpenGLProcessor):
-    instance: TextureAttributePointerOpenGLProcessor = None
-    
+var TextureAttributePointerOpenGLProcessor_instanceValue: TextureAttributePointerOpenGLProcessor
+var TextureAttributePointerOpenGLProcessor_instanceSet = false
+proc instance*(t: typedesc[TextureAttributePointerOpenGLProcessor]): TextureAttributePointerOpenGLProcessor =
+    if not TextureAttributePointerOpenGLProcessor_instanceSet:
+        TextureAttributePointerOpenGLProcessor_instanceSet = true
+        TextureAttributePointerOpenGLProcessor_instanceValue = newTextureAttributePointerOpenGLProcessor()
+    TextureAttributePointerOpenGLProcessor_instanceValue
 
-    @staticmethod
-    def getInstance() -> TextureAttributePointerOpenGLProcessor:
+
+proc getInstance*(t: typedesc[TextureAttributePointerOpenGLProcessor]): TextureAttributePointerOpenGLProcessor {.discardable.} =
         return TextureAttributePointerOpenGLProcessor.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initTextureAttributePointerOpenGLProcessor*(this: TextureAttributePointerOpenGLProcessor) =
+        when declared(initObjectThreedOpenGLProcessor): initObjectThreedOpenGLProcessor(this)
+        discard
+        discard
 
-    def process(self, gl: GL10, anyType: object) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
+proc newTextureAttributePointerOpenGLProcessor*(): TextureAttributePointerOpenGLProcessor =
+    result = TextureAttributePointerOpenGLProcessor()
+    initTextureAttributePointerOpenGLProcessor(result)
+
+method process*(this: TextureAttributePointerOpenGLProcessor, gl: GL10, anyType: JObject) =
+        raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckTextureAttributePointerOpenGLProcessor() {.used.} =
+        discard TextureAttributePointerOpenGLProcessor.getInstance()
+        discard TextureAttributePointerOpenGLProcessor.instance
 
 
-def _TextureAttributePointerOpenGLProcessor_instance() -> object:
-    return TextureAttributePointerOpenGLProcessor()
-
-lazy_static(TextureAttributePointerOpenGLProcessor, "instance", _TextureAttributePointerOpenGLProcessor_instance)
+when declared(newTextureAttributePointerOpenGLProcessorHook0):
+    newTextureAttributePointerOpenGLProcessorHook0 = proc (): ObjectThreedOpenGLProcessor = newTextureAttributePointerOpenGLProcessor()
 

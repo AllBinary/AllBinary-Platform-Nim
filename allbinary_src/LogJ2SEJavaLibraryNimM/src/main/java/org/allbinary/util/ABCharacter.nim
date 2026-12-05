@@ -27,6 +27,7 @@ proc newABCharacter*(): ABCharacter
 proc toString*(t: typedesc[ABCharacter], ch: uint16): string {.discardable.}
 
 
+
 proc initABCharacter*(this: ABCharacter) =
     discard
 
@@ -36,4 +37,9 @@ proc newABCharacter*(): ABCharacter =
 
 proc toString*(t: typedesc[ABCharacter], ch: uint16): string {.discardable.} =
         return jstr(ch)
+
+when defined(jStaticCheck):
+    proc jStaticCheckABCharacter() {.used.} =
+        discard ABCharacter.toString(default(uint16))
+
 

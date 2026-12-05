@@ -1,90 +1,118 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.workflow
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/admin/workflow/WorkFlowView as WorkFlowViewModule
+export WorkFlowViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.admin.workflow.WorkFlowView import WorkFlowView
+type
+    AddValidationView* = ref object of WorkFlowView
+        logUtilOfAddValidationView*: LogUtil
+        abeClientInformationOfAddValidationView*: AbeClientInformationInterface
+
+converter jAsValidationComponentInterface*(value: AddValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: AddValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: AddValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: AddValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: AddValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newAddValidationView*(transformInfoInterface: TransformInfoInterface): AddValidationView
+proc initAddValidationView*(this: AddValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: AddValidationView): bool {.base, discardable.}
+method validationInfo*(this: AddValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: AddValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: AddValidationView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: AddValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/data/tables/workflow/WorkFlowEntityFactory as WorkFlowEntityFactoryModule
+export WorkFlowEntityFactoryModule
+import org/allbinary/logic/control/workflow/NewWorkFlowFactory as NewWorkFlowFactoryModule
+export NewWorkFlowFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AddValidationView(WorkFlowView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsAddValidationView(this: AddValidationView) =
+    this.logUtilOfAddValidationView = LogUtil.getInstance()
+    this.abeClientInformationOfAddValidationView = ServiceClientInformationInterfaceFactory.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-    
+proc initAddValidationView*(this: AddValidationView, transformInfoInterface: TransformInfoInterface) =
+        initWorkFlowView(this, transformInfoInterface)
+        this.initFieldsAddValidationView()
+        this.workFlowInterface = NewWorkFlowFactory.getInstance().getInstance(this.abeClientInformationOfAddValidationView, this.getPropertiesHashMap(), this.getPageContext())
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.control.workflow.NewWorkFlowFactory import NewWorkFlowFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.workFlowInterface = NewWorkFlowFactory.getInstance().getInstance(self.abeClientInformation, self.getPropertiesHashMap(), self.getPageContext())
-    
+proc newAddValidationView*(transformInfoInterface: TransformInfoInterface): AddValidationView =
+    result = AddValidationView()
+    initAddValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
+method isValid*(this: AddValidationView): bool {.base, discardable.} =
         try:
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfAddValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: AddValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if WorkFlowEntityFactory.getInstance().create2().get(self.workFlowInterface.getName(), self.getTransformInfoInterface().getStoreName()) is not None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Workflow already exist", self, "validationInfo()")
+            var stringBuffer: StringMaker = newStringMaker()
+            if (not jIsNil(WorkFlowEntityFactory.getInstance().create2().get(this.workFlowInterface.getName(), this.getTransformInfoInterface().getStoreName()))):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddValidationView.putF("Workflow already exist", this, "validationInfo()")
                 stringBuffer.append("The WorkFlow name you selected is already in use.<br/>  Please select another Name.<br />")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfAddValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: AddValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: AddValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.workflow.NewWorkFlowFactory import NewWorkFlowFactory
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: AddValidationView): TransformInfoInterface {.discardable.} =
+        return procCall WorkFlowView(this).getTransformInfoInterface()
 
+when declared(newAddValidationViewHook1):
+    newAddValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): WorkFlowView = newAddValidationView(transformInfoInterface)
 

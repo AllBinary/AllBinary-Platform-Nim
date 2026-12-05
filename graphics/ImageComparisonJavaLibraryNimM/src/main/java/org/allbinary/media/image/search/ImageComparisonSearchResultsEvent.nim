@@ -1,40 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.search
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/media/image/search/ImageComparisonSearch as ImageComparisonSearchModule
+export ImageComparisonSearchModule
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+type
+    ImageComparisonSearchResultsEvent* = ref object of AllBinaryEventObject
+        imageComparisonSearch*: ImageComparisonSearch
+
+proc newImageComparisonSearchResultsEvent*(anyType: JObject, imageComparisonSearch: ImageComparisonSearch): ImageComparisonSearchResultsEvent
+proc initImageComparisonSearchResultsEvent*(this: ImageComparisonSearchResultsEvent, anyType: JObject, imageComparisonSearch: ImageComparisonSearch)
+method getImageComparisonSearch*(this: ImageComparisonSearchResultsEvent): ImageComparisonSearch {.base, discardable.}
+method setImageComparisonSearch*(this: ImageComparisonSearchResultsEvent, imageComparisonSearch: ImageComparisonSearch) {.base.}
 
 
-class ImageComparisonSearchResultsEvent(AllBinaryEventObject):
 
-    def _init_fields(self) -> None:
-        self.imageComparisonSearch: ImageComparisonSearch = None
+# Java field initializers run after the base initializer
+proc initFieldsImageComparisonSearchResultsEvent(this: ImageComparisonSearchResultsEvent) =
     
+    discard
 
-    def __init__(self, anyType: object, imageComparisonSearch: ImageComparisonSearch) -> None:
-        super().__init__(anyType)
-        self._init_fields()
-        self.setImageComparisonSearch(imageComparisonSearch)
-    
+proc initImageComparisonSearchResultsEvent*(this: ImageComparisonSearchResultsEvent, anyType: JObject, imageComparisonSearch: ImageComparisonSearch) =
+        initAllBinaryEventObject(this, anyType)
+        this.initFieldsImageComparisonSearchResultsEvent()
+        this.setImageComparisonSearch(imageComparisonSearch)
 
-    def getImageComparisonSearch(self) -> ImageComparisonSearch:
-        return self.imageComparisonSearch
-    
+proc newImageComparisonSearchResultsEvent*(anyType: JObject, imageComparisonSearch: ImageComparisonSearch): ImageComparisonSearchResultsEvent =
+    result = ImageComparisonSearchResultsEvent()
+    initImageComparisonSearchResultsEvent(result, anyType, imageComparisonSearch)
 
-    def setImageComparisonSearch(self, imageComparisonSearch: ImageComparisonSearch) -> None:
-        self.imageComparisonSearch = imageComparisonSearch
+method getImageComparisonSearch*(this: ImageComparisonSearchResultsEvent): ImageComparisonSearch {.base, discardable.} =
+        return this.imageComparisonSearch
 
+method setImageComparisonSearch*(this: ImageComparisonSearchResultsEvent, imageComparisonSearch: ImageComparisonSearch) {.base.} =
+        this.imageComparisonSearch = imageComparisonSearch
+
+when declared(newImageComparisonSearchResultsEventHook2):
+    newImageComparisonSearchResultsEventHook2 = proc (anyType: JObject, imageComparisonSearch: ImageComparisonSearch): AllBinaryEventObject = newImageComparisonSearchResultsEvent(anyType, imageComparisonSearch)
 

@@ -1,47 +1,43 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    GenericProfileDataWorkerTypeInterface* = ref object of JObject
+
+proc newGenericProfileDataWorkerTypeInterface*(): GenericProfileDataWorkerTypeInterface = GenericProfileDataWorkerTypeInterface()
 
 
 
-# Java interface
-class GenericProfileDataWorkerTypeInterface:
-    
+method getName*(this: GenericProfileDataWorkerTypeInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method setName*(this: GenericProfileDataWorkerTypeInterface, name: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
 
-    def setName(self, name: str) -> None:
-        raise NotImplementedError()
-    
+method toString*(this: GenericProfileDataWorkerTypeInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "toString")
 
-    def toString(self) -> str:
-        raise NotImplementedError()
-
-    def __str__(self) -> str:
-        return self.toString()
-    
-
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        raise NotImplementedError()
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method toXmlNode*(this: GenericProfileDataWorkerTypeInterface, document: Document): Node {.base, discardable.} =
+        raise newJException("AbstractMethodError", "toXmlNode")
 

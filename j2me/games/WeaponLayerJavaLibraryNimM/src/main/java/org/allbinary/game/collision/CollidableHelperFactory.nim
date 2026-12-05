@@ -25,6 +25,7 @@ type
 
 proc newCollidableHelperFactory*(): CollidableHelperFactory
 proc getInstance*(t: typedesc[CollidableHelperFactory]): CollisionHelper {.discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
@@ -47,4 +48,9 @@ proc getInstance*(t: typedesc[CollidableHelperFactory]): CollisionHelper {.disca
             return newCollisionHelper(AllBinaryLayer.NULL_ALLBINARY_LAYER)
         else:
             return newSourceCollisionHelper(AllBinaryLayer.NULL_ALLBINARY_LAYER)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCollidableHelperFactory() {.used.} =
+        discard CollidableHelperFactory.getInstance()
+
 

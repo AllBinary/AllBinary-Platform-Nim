@@ -29,6 +29,7 @@ type
 proc newReleaseHelper*(touchButtonRecognizer: TouchButtonRecognizer): ReleaseHelper
 proc initReleaseHelper*(this: ReleaseHelper, touchButtonRecognizer: TouchButtonRecognizer)
 method release*(this: ReleaseHelper, touchButtonInput: TouchButtonInput, deviceId: int32) {.base.}
+
 import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
 export GameKeyEventModule
 

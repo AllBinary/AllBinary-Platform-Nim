@@ -159,6 +159,12 @@ method updateSelectionInfo*(this: BuildingInfoHudPaintable) =
 method setRtsLayer*(this: BuildingInfoHudPaintable, rtsLayer: PathFindingLayerInterface) {.base.} =
         this.rtsLayer = rtsLayer
 
+when defined(jStaticCheck):
+    proc jStaticCheckBuildingInfoHudPaintable() {.used.} =
+        discard BuildingInfoHudPaintable.getInstance()
+        discard BuildingInfoHudPaintable.instance
+
+
 when declared(newBuildingInfoHudPaintableHook0):
     newBuildingInfoHudPaintableHook0 = proc (): SelectionHudPaintable = newBuildingInfoHudPaintable()
 

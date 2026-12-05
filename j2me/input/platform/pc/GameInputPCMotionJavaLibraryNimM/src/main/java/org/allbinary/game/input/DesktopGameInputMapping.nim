@@ -27,6 +27,7 @@ type
 
 proc newDesktopGameInputMapping*(): DesktopGameInputMapping
 method getDefault*(this: DesktopGameInputMapping): InputToGameKeyMapping {.discardable.}
+
 import org/allbinary/game/input/DesktopDefaultGameInputMapping as DesktopDefaultGameInputMappingModule
 export DesktopDefaultGameInputMappingModule
 

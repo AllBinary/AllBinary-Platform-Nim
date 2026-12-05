@@ -1,70 +1,95 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicsItemInterfaceFactoryInterface as GraphicsItemInterfaceFactoryInterfaceModule
+export GraphicsItemInterfaceFactoryInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ToolFactory* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        selectedTool*: GraphicsItemInterfaceFactoryInterface
+        tool*: string
+        SELECTED_LABEL*: string
+
+proc newToolFactory*(): ToolFactory
+proc getInstance*(t: typedesc[ToolFactory]): ToolFactory {.discardable.}
+method setSelectedTool*(this: ToolFactory, tool: string) {.base.}
+method getSelectedToolFactory*(this: ToolFactory): GraphicsItemInterfaceFactoryInterface {.base, discardable.}
+
+import org/allbinary/graphics/j2me/StatusFactory as StatusFactoryModule
+export StatusFactoryModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemFactory as GraphicItemFactoryModule
+export GraphicItemFactoryModule
+
+var ToolFactory_instanceValue: ToolFactory
+var ToolFactory_instanceSet = false
+proc instance*(t: typedesc[ToolFactory]): ToolFactory =
+    if not ToolFactory_instanceSet:
+        ToolFactory_instanceSet = true
+        ToolFactory_instanceValue = newToolFactory()
+    ToolFactory_instanceValue
 
 
-class ToolFactory:
-    instance: ToolFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsToolFactory(this: ToolFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.selectedTool = nil
+    this.tool = ""
+    this.SELECTED_LABEL = "Selected: "
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.selectedTool: GraphicsItemInterfaceFactoryInterface = None
-        self.tool: str = None
-        self.SELECTED_LABEL: str = "Selected: "
+proc initToolFactory*(this: ToolFactory) =
+    this.initFieldsToolFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newToolFactory*(): ToolFactory =
+    result = ToolFactory()
+    initToolFactory(result)
 
-    @staticmethod
-    def getInstance() -> ToolFactory:
+proc getInstance*(t: typedesc[ToolFactory]): ToolFactory {.discardable.} =
         return ToolFactory.instance
-    
 
-    def setSelectedTool(self, tool: str) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
+method setSelectedTool*(this: ToolFactory, tool: string) {.base.} =
         try:
-            StatusFactory.getInstance().setStatus(self.SELECTED_LABEL + tool)
-            self.tool = tool
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "setSelectionTool", e)
-    
+            StatusFactory.getInstance().setStatus(jstr(this.SELECTED_LABEL) & jstr(tool))
+            this.tool = tool
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "setSelectionTool", e)
 
-    def getSelectedToolFactory(self) -> GraphicsItemInterfaceFactoryInterface:
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory import GraphicItemFactory
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        StatusFactory.getInstance().setStatus("Tool In Use: " + self.tool)
-        if self.tool is not None:
-            self.selectedTool = GraphicItemFactory.getInstance().getInstance(self.tool)
-            self.logUtil.putF("New Tool: " + str(self.selectedTool), self, "getSelectedToolFactory")
-            return self.selectedTool
+method getSelectedToolFactory*(this: ToolFactory): GraphicsItemInterfaceFactoryInterface {.base, discardable.} =
+        StatusFactory.getInstance().setStatus(jstr("Tool In Use: ") & jstr(this.tool))
+        if (not jIsNil(this.tool)):
+            this.selectedTool = GraphicItemFactory.getInstance().getInstance(this.tool)
+            this.logUtil.putF(jstr("New Tool: ") & jstr(this.selectedTool), this, "getSelectedToolFactory")
+            return this.selectedTool
         else:
-            return None
-# from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckToolFactory() {.used.} =
+        discard ToolFactory.getInstance()
+        discard ToolFactory.instance
 
-def _ToolFactory_instance() -> object:
-    return ToolFactory()
-
-lazy_static(ToolFactory, "instance", _ToolFactory_instance)
 

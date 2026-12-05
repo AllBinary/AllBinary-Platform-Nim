@@ -1,63 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    StoreFrontView* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        storeFrontInterface*: StoreFrontInterface
+
+proc newStoreFrontView*(storeFrontInterface: StoreFrontInterface): StoreFrontView
+proc initStoreFrontView*(this: StoreFrontView, storeFrontInterface: StoreFrontInterface)
+method toXmlNode*(this: StoreFrontView, document: Document): Node {.discardable.}
+
+import org/allbinary/business/user/commerce/inventory/basket/BasketData as BasketDataModule
+export BasketDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
 
 
-class StoreFrontView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.storeFrontInterface: StoreFrontInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontView(this: StoreFrontView) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, storeFrontInterface: StoreFrontInterface) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF("Constructing: StoreFrontView for: " + storeFrontInterface.getName(), self, commonStrings.GET_INSTANCE)
-        self.storeFrontInterface = storeFrontInterface
-    
+proc initStoreFrontView*(this: StoreFrontView, storeFrontInterface: StoreFrontInterface) =
+        this.initFieldsStoreFrontView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(jstr("Constructing: StoreFrontView for: ") & jstr(storeFrontInterface.getName()), this, commonStrings.GET_INSTANCE)
+        this.storeFrontInterface = storeFrontInterface
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = self.storeFrontInterface.toHashMap()
-        storeFrontData: StoreFrontData = StoreFrontData.getInstance()
-        hashMap.put(storeFrontData.CURRENTHOMEHOSTNAME, self.storeFrontInterface.getCurrentHomeHostName())
-        hashMap.put(storeFrontData.CURRENTHOMEHOSTNAMEPATH, self.storeFrontInterface.getCurrentHomeHostNamePath())
-        hashMap.put(storeFrontData.CURRENTHOSTNAME, self.storeFrontInterface.getCurrentHostName())
-        hashMap.put(storeFrontData.CURRENTHOSTNAMEPATH, self.storeFrontInterface.getCurrentHostNamePath())
-        hashMap.put(BasketData.NAME, self.storeFrontInterface.getBasketName())
-        node: Node = ModDomHelper.createNameValueNodes(document, storeFrontData.NAME, hashMap)
+proc newStoreFrontView*(storeFrontInterface: StoreFrontInterface): StoreFrontView =
+    result = StoreFrontView()
+    initStoreFrontView(result, storeFrontInterface)
+
+method toXmlNode*(this: StoreFrontView, document: Document): Node {.discardable.} =
+        var hashMap: HashMap = this.storeFrontInterface.toHashMap()
+        var storeFrontData: StoreFrontData = StoreFrontData.getInstance()
+        hashMap.put(storeFrontData.CURRENTHOMEHOSTNAME, this.storeFrontInterface.getCurrentHomeHostName())
+        hashMap.put(storeFrontData.CURRENTHOMEHOSTNAMEPATH, this.storeFrontInterface.getCurrentHomeHostNamePath())
+        hashMap.put(storeFrontData.CURRENTHOSTNAME, this.storeFrontInterface.getCurrentHostName())
+        hashMap.put(storeFrontData.CURRENTHOSTNAMEPATH, this.storeFrontInterface.getCurrentHostNamePath())
+        hashMap.put(BasketData.NAME, this.storeFrontInterface.getBasketName())
+        var node: Node = ModDomHelper.createNameValueNodes(document, storeFrontData.NAME, hashMap)
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

@@ -1,103 +1,127 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/BasicTable as BasicTableModule
+export BasicTableModule
 
-from admin.taghelpers.BasicTable import BasicTable
+type
+    InitHelper* = ref object of BasicTable
+        logUtil*: LogUtil
+
+proc newInitHelper*(hashMap: HashMap, pageContext: PageContext): InitHelper
+proc initInitHelper*(this: InitHelper, hashMap: HashMap, pageContext: PageContext)
+method drop*(this: InitHelper): string {.discardable.}
+method create*(this: InitHelper): string {.discardable.}
+method view*(this: InitHelper): string {.base, discardable.}
+method restore*(this: InitHelper): string {.discardable.}
+method backup*(this: InitHelper): string {.discardable.}
+
+import org/allbinary/business/init/InitInfoEntity as InitInfoEntityModule
+export InitInfoEntityModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InitHelper(BasicTable):
+# Java field initializers run after the base initializer
+proc initFieldsInitHelper(this: InitHelper) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initInitHelper*(this: InitHelper, hashMap: HashMap, pageContext: PageContext) =
+        initBasicTable(this)
+        this.initFieldsInitHelper()
+        discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-    
+proc newInitHelper*(hashMap: HashMap, pageContext: PageContext): InitHelper =
+    result = InitHelper()
+    initInitHelper(result, hashMap, pageContext)
 
-    def drop(self) -> str:
-        from org.allbinary.business.init.InitInfoEntity import InitInfoEntity
+method drop*(this: InitHelper): string {.discardable.} =
         try:
-            if InitInfoEntity().dropTable():
+            if newInitInfoEntity().dropTable():
                 return "Table Dropped Successfully"
             else:
                 return "Failed To Drop Table"
-        except Exception as e:
-            error: str = "Failed to drop log table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to drop log table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
             return error
-    
 
-    def create(self) -> str:
-        from org.allbinary.business.init.InitInfoEntity import InitInfoEntity
+method create*(this: InitHelper): string {.discardable.} =
         try:
-            return InitInfoEntity().createTable()
-        except Exception as e:
-            error: str = "Failed to create new log table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "create()", e)
+            return newInitInfoEntity().createTable()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to create new log table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
             return error
-    
 
-    def view(self) -> str:
+method view*(this: InitHelper): string {.base, discardable.} =
         try:
-            success: str = "Fix Me"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "view()")
+            var success: string = "Fix Me"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "view()")
             return success
-        except Exception as e:
-            error: str = "Failed to view Log table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to view Log table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
             return error
-    
 
-    def restore(self) -> str:
+method restore*(this: InitHelper): string {.discardable.} =
         try:
-            success: str = "Restore Successful"
-            result: str = "Fix Me"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "restore()")
-            return result
-        except Exception as e:
-            error: str = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "restore()", e)
+            var success: string = "Restore Successful"
+            var jresult: string = "Fix Me"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "restore()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to restore backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
             return error
-    
 
-    def backup(self) -> str:
+method backup*(this: InitHelper): string {.discardable.} =
         try:
-            success: str = "Restore Successful"
-            result: str = "Fix Me"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "backup()")
-            return result
-        except Exception as e:
-            error: str = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
+            var success: string = "Restore Successful"
+            var jresult: string = "Fix Me"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "backup()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to make backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.init.InitInfoEntity import InitInfoEntity
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when declared(newInitHelperHook2):
+    newInitHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): BasicTable = newInitHelper(hashMap, pageContext)
 

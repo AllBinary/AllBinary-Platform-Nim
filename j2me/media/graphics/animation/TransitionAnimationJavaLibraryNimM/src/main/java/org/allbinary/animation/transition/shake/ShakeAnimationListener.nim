@@ -31,6 +31,7 @@ method onShakeEvent*(this: ShakeAnimationListener, shakeEvent: ShakeEvent) {.bas
 method getType*(this: ShakeAnimationListener): int32 {.base, discardable.}
 
 
+
 proc initShakeAnimationListener*(this: ShakeAnimationListener) =
     discard
 

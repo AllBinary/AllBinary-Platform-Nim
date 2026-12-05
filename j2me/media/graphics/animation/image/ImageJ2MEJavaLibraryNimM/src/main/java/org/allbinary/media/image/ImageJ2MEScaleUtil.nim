@@ -29,6 +29,7 @@ proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discard
 method scaleArray*(this: ImageJ2MEScaleUtil, images: JArray[Image], width: int32, height: int32): JArray[Image] {.base, discardable.}
 method scale*(this: ImageJ2MEScaleUtil, image: Image, width: int32, height: int32): Image {.base, discardable.}
 
+
 var ImageJ2MEScaleUtil_instanceValue: ImageJ2MEScaleUtil
 var ImageJ2MEScaleUtil_instanceSet = false
 proc instance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil =
         ImageJ2MEScaleUtil_instanceSet = true
         ImageJ2MEScaleUtil_instanceValue = newImageJ2MEScaleUtil()
     ImageJ2MEScaleUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discardable.} =
         return ImageJ2MEScaleUtil.instance
@@ -78,4 +80,10 @@ method scale*(this: ImageJ2MEScaleUtil, image: Image, width: int32, height: int3
                         scaledData[jPostDecrement(scaledIndex)] = originalData[(sourceWidth *% dy) +% dx]
         let scaledImage: Image = Image.createRGBImage(scaledData, width, height, true)
         return scaledImage
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageJ2MEScaleUtil() {.used.} =
+        discard ImageJ2MEScaleUtil.getInstance()
+        discard ImageJ2MEScaleUtil.instance
+
 

@@ -25,6 +25,9 @@ export GameInitializedEventModule
 type
     GameInitializedListenerInterface* = ref object of EventListenerInterface
 
+proc newGameInitializedListenerInterface*(): GameInitializedListenerInterface = GameInitializedListenerInterface()
+
+
 
 method onGameInitialized*(this: GameInitializedListenerInterface, gameInitializedEvent: GameInitializedEvent) {.base.} =
         raise newJException("AbstractMethodError", "onGameInitialized")

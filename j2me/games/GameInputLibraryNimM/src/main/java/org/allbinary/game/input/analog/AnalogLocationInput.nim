@@ -25,6 +25,7 @@ method setRightTrigger*(this: AnalogLocationInput, rightTrigger: int32) {.base.}
 method getLeftTrigger*(this: AnalogLocationInput): int32 {.base, discardable.}
 method setLeftTrigger*(this: AnalogLocationInput, leftTrigger: int32) {.base.}
 
+
 var AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue: AnalogLocationInput
 var AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet = false
 proc NULL_ANALOG_LOCATION_INPUT*(t: typedesc[AnalogLocationInput]): AnalogLocationInput =
@@ -32,6 +33,7 @@ proc NULL_ANALOG_LOCATION_INPUT*(t: typedesc[AnalogLocationInput]): AnalogLocati
         AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet = true
         AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue = newAnalogLocationInput(-1)
     AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAnalogLocationInput(this: AnalogLocationInput) =
@@ -74,4 +76,9 @@ method getLeftTrigger*(this: AnalogLocationInput): int32 {.base, discardable.} =
 
 method setLeftTrigger*(this: AnalogLocationInput, leftTrigger: int32) {.base.} =
         this.leftTrigger = leftTrigger
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnalogLocationInput() {.used.} =
+        discard AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT
+
 

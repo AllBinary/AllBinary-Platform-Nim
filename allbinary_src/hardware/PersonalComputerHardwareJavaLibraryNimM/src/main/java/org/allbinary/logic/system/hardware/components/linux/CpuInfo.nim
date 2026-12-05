@@ -1,146 +1,212 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CpuInfo* = ref object of JObject
+        name*: string
+
+proc newCpuInfo*(name: string): CpuInfo
+proc initCpuInfo*(this: CpuInfo, name: string)
+method toString*(this: CpuInfo): string {.discardable.}
 
 
-class CpuInfo:
-    PROCESSOR: CpuInfo = None
-    VENDORID: CpuInfo = None
-    CPUFAMILY: CpuInfo = None
-    MODEL: CpuInfo = None
-    MODELNAME: CpuInfo = None
-    STEPPING: CpuInfo = None
-    CPUMHZ: CpuInfo = None
-    CACHESIZE: CpuInfo = None
-    FDIVBUG: CpuInfo = None
-    HLTBUG: CpuInfo = None
-    F00FBUG: CpuInfo = None
-    COMABUG: CpuInfo = None
-    FPU: CpuInfo = None
-    FPUEXCEPTION: CpuInfo = None
-    CPUIDLEVEL: CpuInfo = None
-    WP: CpuInfo = None
-    FLAGS: CpuInfo = None
-    BOGOMIPS: CpuInfo = None
+var CpuInfo_PROCESSORValue: CpuInfo
+var CpuInfo_PROCESSORSet = false
+proc PROCESSOR*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_PROCESSORSet:
+        CpuInfo_PROCESSORSet = true
+        CpuInfo_PROCESSORValue = newCpuInfo("processor")
+    CpuInfo_PROCESSORValue
 
-    def _init_fields(self) -> None:
-        self.name: str = None
+var CpuInfo_VENDORIDValue: CpuInfo
+var CpuInfo_VENDORIDSet = false
+proc VENDORID*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_VENDORIDSet:
+        CpuInfo_VENDORIDSet = true
+        CpuInfo_VENDORIDValue = newCpuInfo("vendor_id")
+    CpuInfo_VENDORIDValue
+
+var CpuInfo_CPUFAMILYValue: CpuInfo
+var CpuInfo_CPUFAMILYSet = false
+proc CPUFAMILY*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_CPUFAMILYSet:
+        CpuInfo_CPUFAMILYSet = true
+        CpuInfo_CPUFAMILYValue = newCpuInfo("cpu family")
+    CpuInfo_CPUFAMILYValue
+
+var CpuInfo_MODELValue: CpuInfo
+var CpuInfo_MODELSet = false
+proc MODEL*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_MODELSet:
+        CpuInfo_MODELSet = true
+        CpuInfo_MODELValue = newCpuInfo("model")
+    CpuInfo_MODELValue
+
+var CpuInfo_MODELNAMEValue: CpuInfo
+var CpuInfo_MODELNAMESet = false
+proc MODELNAME*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_MODELNAMESet:
+        CpuInfo_MODELNAMESet = true
+        CpuInfo_MODELNAMEValue = newCpuInfo("model name")
+    CpuInfo_MODELNAMEValue
+
+var CpuInfo_STEPPINGValue: CpuInfo
+var CpuInfo_STEPPINGSet = false
+proc STEPPING*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_STEPPINGSet:
+        CpuInfo_STEPPINGSet = true
+        CpuInfo_STEPPINGValue = newCpuInfo("stepping")
+    CpuInfo_STEPPINGValue
+
+var CpuInfo_CPUMHZValue: CpuInfo
+var CpuInfo_CPUMHZSet = false
+proc CPUMHZ*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_CPUMHZSet:
+        CpuInfo_CPUMHZSet = true
+        CpuInfo_CPUMHZValue = newCpuInfo("cpu MHz")
+    CpuInfo_CPUMHZValue
+
+var CpuInfo_CACHESIZEValue: CpuInfo
+var CpuInfo_CACHESIZESet = false
+proc CACHESIZE*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_CACHESIZESet:
+        CpuInfo_CACHESIZESet = true
+        CpuInfo_CACHESIZEValue = newCpuInfo("cache size")
+    CpuInfo_CACHESIZEValue
+
+var CpuInfo_FDIVBUGValue: CpuInfo
+var CpuInfo_FDIVBUGSet = false
+proc FDIVBUG*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_FDIVBUGSet:
+        CpuInfo_FDIVBUGSet = true
+        CpuInfo_FDIVBUGValue = newCpuInfo("fdiv_bug")
+    CpuInfo_FDIVBUGValue
+
+var CpuInfo_HLTBUGValue: CpuInfo
+var CpuInfo_HLTBUGSet = false
+proc HLTBUG*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_HLTBUGSet:
+        CpuInfo_HLTBUGSet = true
+        CpuInfo_HLTBUGValue = newCpuInfo("hlt_bug")
+    CpuInfo_HLTBUGValue
+
+var CpuInfo_F00FBUGValue: CpuInfo
+var CpuInfo_F00FBUGSet = false
+proc F00FBUG*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_F00FBUGSet:
+        CpuInfo_F00FBUGSet = true
+        CpuInfo_F00FBUGValue = newCpuInfo("f00f_bug")
+    CpuInfo_F00FBUGValue
+
+var CpuInfo_COMABUGValue: CpuInfo
+var CpuInfo_COMABUGSet = false
+proc COMABUG*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_COMABUGSet:
+        CpuInfo_COMABUGSet = true
+        CpuInfo_COMABUGValue = newCpuInfo("coma_bug")
+    CpuInfo_COMABUGValue
+
+var CpuInfo_FPUValue: CpuInfo
+var CpuInfo_FPUSet = false
+proc FPU*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_FPUSet:
+        CpuInfo_FPUSet = true
+        CpuInfo_FPUValue = newCpuInfo("fpu")
+    CpuInfo_FPUValue
+
+var CpuInfo_FPUEXCEPTIONValue: CpuInfo
+var CpuInfo_FPUEXCEPTIONSet = false
+proc FPUEXCEPTION*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_FPUEXCEPTIONSet:
+        CpuInfo_FPUEXCEPTIONSet = true
+        CpuInfo_FPUEXCEPTIONValue = newCpuInfo("fpu_exception")
+    CpuInfo_FPUEXCEPTIONValue
+
+var CpuInfo_CPUIDLEVELValue: CpuInfo
+var CpuInfo_CPUIDLEVELSet = false
+proc CPUIDLEVEL*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_CPUIDLEVELSet:
+        CpuInfo_CPUIDLEVELSet = true
+        CpuInfo_CPUIDLEVELValue = newCpuInfo("cache size")
+    CpuInfo_CPUIDLEVELValue
+
+var CpuInfo_WPValue: CpuInfo
+var CpuInfo_WPSet = false
+proc WP*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_WPSet:
+        CpuInfo_WPSet = true
+        CpuInfo_WPValue = newCpuInfo("yes")
+    CpuInfo_WPValue
+
+var CpuInfo_FLAGSValue: CpuInfo
+var CpuInfo_FLAGSSet = false
+proc FLAGS*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_FLAGSSet:
+        CpuInfo_FLAGSSet = true
+        CpuInfo_FLAGSValue = newCpuInfo("flags")
+    CpuInfo_FLAGSValue
+
+var CpuInfo_BOGOMIPSValue: CpuInfo
+var CpuInfo_BOGOMIPSSet = false
+proc BOGOMIPS*(t: typedesc[CpuInfo]): CpuInfo =
+    if not CpuInfo_BOGOMIPSSet:
+        CpuInfo_BOGOMIPSSet = true
+        CpuInfo_BOGOMIPSValue = newCpuInfo("bogomips")
+    CpuInfo_BOGOMIPSValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsCpuInfo(this: CpuInfo) =
     
+    discard
 
-    def __init__(self, name: str) -> None:
-        self._init_fields()
-        self.name = name
-    
+proc initCpuInfo*(this: CpuInfo, name: string) =
+        this.initFieldsCpuInfo()
+        this.name = name
 
-    def toString(self) -> str:
-        return self.name
+proc newCpuInfo*(name: string): CpuInfo =
+    result = CpuInfo()
+    initCpuInfo(result, name)
 
-    def __str__(self) -> str:
-        return self.toString()
+method toString*(this: CpuInfo): string {.discardable.} =
+        return this.name
 
+when defined(jStaticCheck):
+    proc jStaticCheckCpuInfo() {.used.} =
+        discard CpuInfo.PROCESSOR
+        discard CpuInfo.VENDORID
+        discard CpuInfo.CPUFAMILY
+        discard CpuInfo.MODEL
+        discard CpuInfo.MODELNAME
+        discard CpuInfo.STEPPING
+        discard CpuInfo.CPUMHZ
+        discard CpuInfo.CACHESIZE
+        discard CpuInfo.FDIVBUG
+        discard CpuInfo.HLTBUG
+        discard CpuInfo.F00FBUG
+        discard CpuInfo.COMABUG
+        discard CpuInfo.FPU
+        discard CpuInfo.FPUEXCEPTION
+        discard CpuInfo.CPUIDLEVEL
+        discard CpuInfo.WP
+        discard CpuInfo.FLAGS
+        discard CpuInfo.BOGOMIPS
 
-def _CpuInfo_PROCESSOR() -> object:
-    return CpuInfo("processor")
-
-lazy_static(CpuInfo, "PROCESSOR", _CpuInfo_PROCESSOR)
-
-def _CpuInfo_VENDORID() -> object:
-    return CpuInfo("vendor_id")
-
-lazy_static(CpuInfo, "VENDORID", _CpuInfo_VENDORID)
-
-def _CpuInfo_CPUFAMILY() -> object:
-    return CpuInfo("cpu family")
-
-lazy_static(CpuInfo, "CPUFAMILY", _CpuInfo_CPUFAMILY)
-
-def _CpuInfo_MODEL() -> object:
-    return CpuInfo("model")
-
-lazy_static(CpuInfo, "MODEL", _CpuInfo_MODEL)
-
-def _CpuInfo_MODELNAME() -> object:
-    return CpuInfo("model name")
-
-lazy_static(CpuInfo, "MODELNAME", _CpuInfo_MODELNAME)
-
-def _CpuInfo_STEPPING() -> object:
-    return CpuInfo("stepping")
-
-lazy_static(CpuInfo, "STEPPING", _CpuInfo_STEPPING)
-
-def _CpuInfo_CPUMHZ() -> object:
-    return CpuInfo("cpu MHz")
-
-lazy_static(CpuInfo, "CPUMHZ", _CpuInfo_CPUMHZ)
-
-def _CpuInfo_CACHESIZE() -> object:
-    return CpuInfo("cache size")
-
-lazy_static(CpuInfo, "CACHESIZE", _CpuInfo_CACHESIZE)
-
-def _CpuInfo_FDIVBUG() -> object:
-    return CpuInfo("fdiv_bug")
-
-lazy_static(CpuInfo, "FDIVBUG", _CpuInfo_FDIVBUG)
-
-def _CpuInfo_HLTBUG() -> object:
-    return CpuInfo("hlt_bug")
-
-lazy_static(CpuInfo, "HLTBUG", _CpuInfo_HLTBUG)
-
-def _CpuInfo_F00FBUG() -> object:
-    return CpuInfo("f00f_bug")
-
-lazy_static(CpuInfo, "F00FBUG", _CpuInfo_F00FBUG)
-
-def _CpuInfo_COMABUG() -> object:
-    return CpuInfo("coma_bug")
-
-lazy_static(CpuInfo, "COMABUG", _CpuInfo_COMABUG)
-
-def _CpuInfo_FPU() -> object:
-    return CpuInfo("fpu")
-
-lazy_static(CpuInfo, "FPU", _CpuInfo_FPU)
-
-def _CpuInfo_FPUEXCEPTION() -> object:
-    return CpuInfo("fpu_exception")
-
-lazy_static(CpuInfo, "FPUEXCEPTION", _CpuInfo_FPUEXCEPTION)
-
-def _CpuInfo_CPUIDLEVEL() -> object:
-    return CpuInfo("cache size")
-
-lazy_static(CpuInfo, "CPUIDLEVEL", _CpuInfo_CPUIDLEVEL)
-
-def _CpuInfo_WP() -> object:
-    return CpuInfo("yes")
-
-lazy_static(CpuInfo, "WP", _CpuInfo_WP)
-
-def _CpuInfo_FLAGS() -> object:
-    return CpuInfo("flags")
-
-lazy_static(CpuInfo, "FLAGS", _CpuInfo_FLAGS)
-
-def _CpuInfo_BOGOMIPS() -> object:
-    return CpuInfo("bogomips")
-
-lazy_static(CpuInfo, "BOGOMIPS", _CpuInfo_BOGOMIPS)
 

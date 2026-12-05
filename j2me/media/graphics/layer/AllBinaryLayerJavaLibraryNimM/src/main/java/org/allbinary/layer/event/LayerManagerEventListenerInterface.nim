@@ -25,6 +25,9 @@ export LayerManagerEventModule
 type
     LayerManagerEventListenerInterface* = ref object of EventListenerInterface
 
+proc newLayerManagerEventListenerInterface*(): LayerManagerEventListenerInterface = LayerManagerEventListenerInterface()
+
+
 
 method onCreateLayerManagerEvent*(this: LayerManagerEventListenerInterface, layerManagerEvent: LayerManagerEvent) {.base.} =
         raise newJException("AbstractMethodError", "onCreateLayerManagerEvent")

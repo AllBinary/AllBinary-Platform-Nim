@@ -1,57 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.shipping.modules
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/business/user/commerce/shipping/modules/ShippingInterface as ShippingInterfaceModule
+export ShippingInterfaceModule
 
-from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
+type
+    BasicWeightShippingModule* = ref object of ShippingInterface
+        commonStrings*: CommonStrings
+        name*: string
+        description*: string
+
+proc newBasicWeightShippingModule*(): BasicWeightShippingModule
+proc initBasicWeightShippingModule*(this: BasicWeightShippingModule)
+method getCost*(this: BasicWeightShippingModule, order: OrderInterface): Money {.discardable.}
+method getDescription*(this: BasicWeightShippingModule): string {.discardable.}
+method getName*(this: BasicWeightShippingModule): string {.discardable.}
+
+import org/allbinary/business/user/commerce/inventory/basket/BasketInterface as BasketInterfaceModule
+export BasketInterfaceModule
 
 
-class BasicWeightShippingModule(ShippingInterface):
+# Java field initializers run after the base initializer
+proc initFieldsBasicWeightShippingModule(this: BasicWeightShippingModule) =
+    this.commonStrings = CommonStrings.getInstance()
+    this.name = "Basic Shipping (5 to 7 working days)"
+    this.description = "We will soon provide a variety of shipping methods."
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.name: str = "Basic Shipping (5 to 7 working days)"
-        self.description: str = "We will soon provide a variety of shipping methods."
-    
+proc initBasicWeightShippingModule*(this: BasicWeightShippingModule) =
+        this.initFieldsBasicWeightShippingModule()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newBasicWeightShippingModule*(): BasicWeightShippingModule =
+    result = BasicWeightShippingModule()
+    initBasicWeightShippingModule(result)
 
-    def getCost(self, order: OrderInterface) -> Money:
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        basket: BasketInterface = order.getBasket()
-        money: Money = Money()
+method getCost*(this: BasicWeightShippingModule, order: OrderInterface): Money {.discardable.} =
+        var basket: BasketInterface = order.getBasket()
+        var money: Money = newMoney()
         money.add(basket.getTotalWeight())
         money.multiply(1)
         money.add("3.50")
         return money
-    
 
-    def getDescription(self) -> str:
-        return self.description
-    
+method getDescription*(this: BasicWeightShippingModule): string {.discardable.} =
+        return this.description
 
-    def getName(self) -> str:
-        return self.name
-# from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method getName*(this: BasicWeightShippingModule): string {.discardable.} =
+        return this.name
 

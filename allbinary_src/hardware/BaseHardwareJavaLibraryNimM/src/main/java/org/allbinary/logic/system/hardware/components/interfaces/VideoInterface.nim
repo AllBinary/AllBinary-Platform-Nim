@@ -21,4 +21,7 @@ import allbinary_java
 type
     VideoInterface* = ref object of JObject
 
+proc newVideoInterface*(): VideoInterface = VideoInterface()
+
+
 

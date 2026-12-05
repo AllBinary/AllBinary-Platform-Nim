@@ -1,157 +1,184 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item.download
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadableItem as DownloadableItemModule
+export DownloadableItemModule
 
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    DownloadableItemValidation* = ref object of Validation
+        logUtil*: LogUtil
+        downloadableItem*: DownloadableItem
+
+proc newDownloadableItemValidation*(downloadableItem: DownloadableItem): DownloadableItemValidation
+proc initDownloadableItemValidation*(this: DownloadableItemValidation, downloadableItem: DownloadableItem)
+method isValid*(this: DownloadableItemValidation): bool {.discardable.}
+method validationInfo*(this: DownloadableItemValidation): string {.discardable.}
+method toValidationInfoDoc*(this: DownloadableItemValidation): Document {.discardable.}
+method toValidationInfoNode*(this: DownloadableItemValidation, document: Document): Node {.discardable.}
+
+import org/allbinary/logic/communication/sql/AbSqlData as AbSqlDataModule
+export AbSqlDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class DownloadableItemValidation(Validation):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.downloadableItem: DownloadableItem = None
+# Java field initializers run after the base initializer
+proc initFieldsDownloadableItemValidation(this: DownloadableItemValidation) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, downloadableItem: DownloadableItem) -> None:
-        super().__init__()
-        self._init_fields()
-        self.downloadableItem = downloadableItem
-    
+proc initDownloadableItemValidation*(this: DownloadableItemValidation, downloadableItem: DownloadableItem) =
+        initValidation(this)
+        this.initFieldsDownloadableItemValidation()
+        this.downloadableItem = downloadableItem
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+proc newDownloadableItemValidation*(downloadableItem: DownloadableItem): DownloadableItemValidation =
+    result = DownloadableItemValidation()
+    initDownloadableItemValidation(result, downloadableItem)
+
+method isValid*(this: DownloadableItemValidation): bool {.discardable.} =
         try:
-            if self.downloadableItem.getId() is None or self.downloadableItem.getId().length() < 1 or self.downloadableItem.getId().length() > AbSqlData.MAXNUM:
-                return False
-            if self.downloadableItem.getId() is not None and not StringValidationUtil.getInstance().isNumber(self.downloadableItem.getId()):
-                return False
-            if self.downloadableItem.getSystem() is None or self.downloadableItem.getSystem().length() < 1 or self.downloadableItem.getSystem().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.downloadableItem.getPlatform() is None or self.downloadableItem.getPlatform().length() < 1 or self.downloadableItem.getPlatform().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.downloadableItem.getSpecialName() is None or self.downloadableItem.getSpecialName().length() < 0 or self.downloadableItem.getSpecialName().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.downloadableItem.getVersion() is None or self.downloadableItem.getVersion().length() < 1 or self.downloadableItem.getVersion().length() > AbSqlData.MAXSTRING:
-                return False
-            if self.downloadableItem.getChanges() is None or self.downloadableItem.getChanges().length() < 1 or self.downloadableItem.getChanges().length() > AbSqlData.MAXBLOB:
-                return False
-            if self.downloadableItem.getSize() is None:
-                return False
+            if (jIsNil(this.downloadableItem.getId())) or this.downloadableItem.getId().length() < 1 or this.downloadableItem.getId().length() > AbSqlData.MAXNUM:
+                return false
+            if (not jIsNil(this.downloadableItem.getId())) and (not StringValidationUtil.getInstance().isNumber(this.downloadableItem.getId())):
+                return false
+            if (jIsNil(this.downloadableItem.getSystem())) or this.downloadableItem.getSystem().length() < 1 or this.downloadableItem.getSystem().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.downloadableItem.getPlatform())) or this.downloadableItem.getPlatform().length() < 1 or this.downloadableItem.getPlatform().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.downloadableItem.getSpecialName())) or this.downloadableItem.getSpecialName().length() < 0 or this.downloadableItem.getSpecialName().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.downloadableItem.getVersion())) or this.downloadableItem.getVersion().length() < 1 or this.downloadableItem.getVersion().length() > AbSqlData.MAXSTRING:
+                return false
+            if (jIsNil(this.downloadableItem.getChanges())) or this.downloadableItem.getChanges().length() < 1 or this.downloadableItem.getChanges().length() > AbSqlData.MAXBLOB:
+                return false
+            if (jIsNil(this.downloadableItem.getSize())):
+                return false
             else:
-                size: str = str(self.downloadableItem.getSize())
-                if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
-                    return False
-            if self.downloadableItem.getValidTime() is None:
-                return False
+                var size: string = this.downloadableItem.getSize().toString()
+                if jLength(size) < 1 or jLength(size) > AbSqlData.MAXNUM:
+                    return false
+            if (jIsNil(this.downloadableItem.getValidTime())):
+                return false
             else:
-                size: str = str(self.downloadableItem.getValidTime())
-                if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
-                    return False
-            if self.downloadableItem.getRetries() is None:
-                return False
+                var size: string = this.downloadableItem.getValidTime().toString()
+                if jLength(size) < 1 or jLength(size) > AbSqlData.MAXNUM:
+                    return false
+            if (jIsNil(this.downloadableItem.getRetries())):
+                return false
             else:
-                size: str = str(self.downloadableItem.getRetries())
-                if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
-                    return False
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+                var size: string = this.downloadableItem.getRetries().toString()
+                if jLength(size) < 1 or jLength(size) > AbSqlData.MAXNUM:
+                    return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method validationInfo*(this: DownloadableItemValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if self.downloadableItem.getId() is None or self.downloadableItem.getId().length() < 1 or self.downloadableItem.getId().length() > AbSqlData.MAXNUM:
+            var stringBuffer: StringMaker = newStringMaker()
+            if (jIsNil(this.downloadableItem.getId())) or this.downloadableItem.getId().length() < 1 or this.downloadableItem.getId().length() > AbSqlData.MAXNUM:
                 stringBuffer.append("Id is invalid. Must be number < ")
-                stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                stringBuffer.appendint(AbSqlData.MAXNUM)
                 stringBuffer.append(" and > 0 digits.<br/>")
-            if self.downloadableItem.getId() is not None and not StringValidationUtil.getInstance().isNumber(self.downloadableItem.getId()):
+            if (not jIsNil(this.downloadableItem.getId())) and (not StringValidationUtil.getInstance().isNumber(this.downloadableItem.getId())):
                 stringBuffer.append("Id is invalid. Must be > 0.<br/>")
-            if self.downloadableItem.getSystem() is None or self.downloadableItem.getSystem().length() < 1 or self.downloadableItem.getSystem().length() > AbSqlData.MAXSTRING:
+            if (jIsNil(this.downloadableItem.getSystem())) or this.downloadableItem.getSystem().length() < 1 or this.downloadableItem.getSystem().length() > AbSqlData.MAXSTRING:
                 stringBuffer.append("System value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getPlatform() is None or self.downloadableItem.getPlatform().length() < 1 or self.downloadableItem.getPlatform().length() > AbSqlData.MAXSTRING:
+            if (jIsNil(this.downloadableItem.getPlatform())) or this.downloadableItem.getPlatform().length() < 1 or this.downloadableItem.getPlatform().length() > AbSqlData.MAXSTRING:
                 stringBuffer.append("Platform value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getSpecialName() is None or self.downloadableItem.getSpecialName().length() < 0 or self.downloadableItem.getSpecialName().length() > AbSqlData.MAXSTRING:
+            if (jIsNil(this.downloadableItem.getSpecialName())) or this.downloadableItem.getSpecialName().length() < 0 or this.downloadableItem.getSpecialName().length() > AbSqlData.MAXSTRING:
                 stringBuffer.append("Special Name value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getVersion() is None or self.downloadableItem.getVersion().length() < 1 or self.downloadableItem.getVersion().length() > AbSqlData.MAXSTRING:
+            if (jIsNil(this.downloadableItem.getVersion())) or this.downloadableItem.getVersion().length() < 1 or this.downloadableItem.getVersion().length() > AbSqlData.MAXSTRING:
                 stringBuffer.append("Version value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXSTRING))
+                stringBuffer.appendint(AbSqlData.MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
-            if self.downloadableItem.getChanges() is None or self.downloadableItem.getChanges().length() < 0 or self.downloadableItem.getChanges().length() > AbSqlData.MAXBLOB:
+            if (jIsNil(this.downloadableItem.getChanges())) or this.downloadableItem.getChanges().length() < 0 or this.downloadableItem.getChanges().length() > AbSqlData.MAXBLOB:
                 stringBuffer.append("Changes value is invalid. Must be < ")
-                stringBuffer.appendint(int(AbSqlData.MAXBLOB))
+                stringBuffer.appendint(AbSqlData.MAXBLOB)
                 stringBuffer.append(" and >= 0 characters long.<br/>")
-            if self.downloadableItem.getSize() is None:
+            if (jIsNil(this.downloadableItem.getSize())):
                 stringBuffer.append("File Size is null")
+                discard
             else:
-                size: str = str(self.downloadableItem.getSize())
-                if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
+                var size: string = this.downloadableItem.getSize().toString()
+                if jLength(size) < 1 or jLength(size) > AbSqlData.MAXNUM:
                     stringBuffer.append("File Size is invalid. Must be number < ")
-                    stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                    stringBuffer.appendint(AbSqlData.MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
-            if self.downloadableItem.getValidTime() is None:
+            if (jIsNil(this.downloadableItem.getValidTime())):
                 stringBuffer.append("Valid Time is null")
+                discard
             else:
-                size: str = str(self.downloadableItem.getValidTime())
-                if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
+                var size: string = this.downloadableItem.getValidTime().toString()
+                if jLength(size) < 1 or jLength(size) > AbSqlData.MAXNUM:
                     stringBuffer.append("Valid Time is invalid. Must be number < ")
-                    stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                    stringBuffer.appendint(AbSqlData.MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
-            if self.downloadableItem.getRetries() is None:
+            if (jIsNil(this.downloadableItem.getRetries())):
                 stringBuffer.append("Retries is null")
+                discard
             else:
-                size: str = str(self.downloadableItem.getRetries())
-                if len(size) < 1 or len(size) > AbSqlData.MAXNUM:
+                var size: string = this.downloadableItem.getRetries().toString()
+                if jLength(size) < 1 or jLength(size) > AbSqlData.MAXNUM:
                     stringBuffer.append("Retries is invalid. Must be number < ")
-                    stringBuffer.appendint(int(AbSqlData.MAXNUM))
+                    stringBuffer.appendint(AbSqlData.MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: DownloadableItemValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toValidationInfoNode*(this: DownloadableItemValidation, document: Document): Node {.discardable.} =
+        return nil
 
+when declared(newDownloadableItemValidationHook1):
+    newDownloadableItemValidationHook1 = proc (downloadableItem: DownloadableItem): Validation = newDownloadableItemValidation(downloadableItem)
 

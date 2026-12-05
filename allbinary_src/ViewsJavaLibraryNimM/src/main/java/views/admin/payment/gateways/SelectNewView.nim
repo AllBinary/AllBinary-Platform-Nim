@@ -1,58 +1,78 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.payment.gateways
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/admin/payment/gateway/PaymentGatewayViewAbstract as PaymentGatewayViewAbstractModule
+export PaymentGatewayViewAbstractModule
 
-from views.admin.payment.gateway.PaymentGatewayViewAbstract import PaymentGatewayViewAbstract
+type
+    SelectNewView* = ref object of PaymentGatewayViewAbstract
+        logUtilOfSelectNewView*: LogUtil
+
+proc newSelectNewView*(transformInfoInterface: TransformInfoInterface): SelectNewView
+proc initSelectNewView*(this: SelectNewView, transformInfoInterface: TransformInfoInterface)
+method view*(this: SelectNewView): string {.base, discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/types/BasicPaymentTypeUtil as BasicPaymentTypeUtilModule
+export BasicPaymentTypeUtilModule
+import org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntityFactory as PaymentGatewayEntityFactoryModule
+export PaymentGatewayEntityFactoryModule
+import org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntityInterface as PaymentGatewayEntityInterfaceModule
+export PaymentGatewayEntityInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/admin/payment/gateways/PaymentGatewaysView as PaymentGatewaysViewModule
+export PaymentGatewaysViewModule
 
 
-class SelectNewView(PaymentGatewayViewAbstract):
+# Java field initializers run after the base initializer
+proc initFieldsSelectNewView(this: SelectNewView) =
+    this.logUtilOfSelectNewView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initSelectNewView*(this: SelectNewView, transformInfoInterface: TransformInfoInterface) =
+        initPaymentGatewayViewAbstract(this, transformInfoInterface)
+        this.initFieldsSelectNewView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newSelectNewView*(transformInfoInterface: TransformInfoInterface): SelectNewView =
+    result = SelectNewView()
+    initSelectNewView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
-        from views.admin.payment.gateways.PaymentGatewaysView import PaymentGatewaysView
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil import BasicPaymentTypeUtil
-        from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory import PaymentGatewayEntityFactory
-        from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface import PaymentGatewayEntityInterface
+method view*(this: SelectNewView): string {.base, discardable.} =
         try:
-            paymentGatewayEntityInterface: PaymentGatewayEntityInterface = PaymentGatewayEntityFactory.getInstance()
-            existingGateways: BasicArrayList = paymentGatewayEntityInterface.findPaymentTypeVectorByStore(self.getPaymentGatewayPrimaryKey().getStoreName())
-            allGatewaysLessExisting: BasicArrayList = BasicPaymentTypeUtil.getInstance().difference(existingGateways)
-            return PaymentGatewaysView(self.getTransformInfoInterface(), allGatewaysLessExisting).view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view", e)
+            var paymentGatewayEntityInterface: PaymentGatewayEntityInterface = PaymentGatewayEntityFactory.getInstance()
+            var existingGateways: BasicArrayList = paymentGatewayEntityInterface.findPaymentTypeVectorByStore(this.getPaymentGatewayPrimaryKey().getStoreName())
+            var allGatewaysLessExisting: BasicArrayList = BasicPaymentTypeUtil.getInstance().difference(existingGateways)
+            return newPaymentGatewaysView(this.getTransformInfoInterface(), allGatewaysLessExisting).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfSelectNewView.put(this.commonStrings.EXCEPTION, this, "view", e)
             raise e
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil import BasicPaymentTypeUtil
-# from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory import PaymentGatewayEntityFactory
-# from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface import PaymentGatewayEntityInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
+when declared(newSelectNewViewHook1):
+    newSelectNewViewHook1 = proc (transformInfoInterface: TransformInfoInterface): PaymentGatewayViewAbstract = newSelectNewView(transformInfoInterface)
 

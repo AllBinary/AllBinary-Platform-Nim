@@ -1,72 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/allbinary/logic/visual/transform/data/TransformHttpRequestDocument as TransformHttpRequestDocumentModule
+export TransformHttpRequestDocumentModule
 
-from org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument import TransformHttpRequestDocument
+type
+    TransformStoreDocument* = ref object of TransformHttpRequestDocument
+        logUtilOfTransformStoreDocument*: LogUtil
+
+proc newTransformStoreDocument*(pageContext: PageContext, weblisketSession: WeblisketSession): TransformStoreDocument
+proc newTransformStoreDocument*(searchRequest: SearchRequest): TransformStoreDocument
+proc initTransformStoreDocument*(this: TransformStoreDocument, pageContext: PageContext, weblisketSession: WeblisketSession)
+proc initTransformStoreDocument*(this: TransformStoreDocument, searchRequest: SearchRequest)
+
+import org/allbinary/business/context/modules/storefront/StoreFrontViewFactory as StoreFrontViewFactoryModule
+export StoreFrontViewFactoryModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransformStoreDocument(TransformHttpRequestDocument):
+# Java field initializers run after the base initializer
+proc initFieldsTransformStoreDocument(this: TransformStoreDocument) =
+    this.logUtilOfTransformStoreDocument = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
-
-    def _constructor2(self, pageContext: PageContext, weblisketSession: WeblisketSession) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        super().__init__(pageContext, weblisketSession)
-        self._init_fields()
+proc initTransformStoreDocument*(this: TransformStoreDocument, pageContext: PageContext, weblisketSession: WeblisketSession) =
+        initTransformHttpRequestDocument(this, pageContext, weblisketSession)
+        this.initFieldsTransformStoreDocument()
         try:
-            storeName: str = weblisketSession.getStoreName()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Using Session StoreName: " + storeName, self, self.commonStrings.CONSTRUCTOR)
-            self.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(self.getDoc()))
-            self.getBaseNode().appendChild(RequestParams(pageContext.getRequest()).toXmlNode(self.getDoc()))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+            var storeName: string = weblisketSession.getStoreName()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfTransformStoreDocument.putF(jstr("Using Session StoreName: ") & jstr(storeName), this, this.commonStrings.CONSTRUCTOR)
+            this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(this.getDoc()))
+            this.getBaseNode().appendChild(newRequestParams(HttpServletRequest(JObject(pageContext.getRequest()))).toXmlNode(this.getDoc()))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfTransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
             raise e
-    
 
-    def _constructor1(self, searchRequest: SearchRequest) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        super().__init__(searchRequest)
-        self._init_fields()
+proc newTransformStoreDocument*(pageContext: PageContext, weblisketSession: WeblisketSession): TransformStoreDocument =
+    result = TransformStoreDocument()
+    initTransformStoreDocument(result, pageContext, weblisketSession)
+
+proc initTransformStoreDocument*(this: TransformStoreDocument, searchRequest: SearchRequest) =
+        initTransformHttpRequestDocument(this, searchRequest)
+        this.initFieldsTransformStoreDocument()
         try:
-            self.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest.getStoreFront().getName()).toXmlNode(self.getDoc()))
-            self.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(self.getDoc()))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+            this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest.getStoreFront().getName()).toXmlNode(this.getDoc()))
+            this.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(this.getDoc()))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfTransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
             raise e
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontViewFactory import StoreFrontViewFactory
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
 
+proc newTransformStoreDocument*(searchRequest: SearchRequest): TransformStoreDocument =
+    result = TransformStoreDocument()
+    initTransformStoreDocument(result, searchRequest)
+
+when declared(newTransformStoreDocumentHook2):
+    newTransformStoreDocumentHook2 = proc (pageContext: PageContext, weblisketSession: WeblisketSession): TransformHttpRequestDocument = newTransformStoreDocument(pageContext, weblisketSession)
+
+when declared(newTransformStoreDocumentHook1):
+    newTransformStoreDocumentHook1 = proc (searchRequest: SearchRequest): TransformHttpRequestDocument = newTransformStoreDocument(searchRequest)
 

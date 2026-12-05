@@ -1,112 +1,138 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.hedges.header
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/customizer/hedges/header/TopBarView as TopBarViewModule
+export TopBarViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.modules.storefront.customizer.hedges.header.TopBarView import TopBarView
+type
+    InsertHeaderValidationView* = ref object of TopBarView
+        logUtilOfInsertHeaderValidationView*: LogUtil
+        LOGOPATH*: string
+
+converter jAsValidationComponentInterface*(value: InsertHeaderValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: InsertHeaderValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: InsertHeaderValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: InsertHeaderValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: InsertHeaderValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newInsertHeaderValidationView*(transformInfoInterface: TransformInfoInterface): InsertHeaderValidationView
+proc initInsertHeaderValidationView*(this: InsertHeaderValidationView, transformInfoInterface: TransformInfoInterface)
+method toXmlDoc*(this: InsertHeaderValidationView): Document {.discardable.}
+method isValid*(this: InsertHeaderValidationView): bool {.base, discardable.}
+method validationInfo*(this: InsertHeaderValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: InsertHeaderValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: InsertHeaderValidationView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: InsertHeaderValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/http/request/MultipartRequestParams as MultipartRequestParamsModule
+export MultipartRequestParamsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/template/customizer/hedges/heading/HeadingValidation as HeadingValidationModule
+export HeadingValidationModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/logo/LogoData as LogoDataModule
+export LogoDataModule
+import views/business/context/modules/storefront/customizer/CustomizerUtil as CustomizerUtilModule
+export CustomizerUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InsertHeaderValidationView(TopBarView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsInsertHeaderValidationView(this: InsertHeaderValidationView) =
+    this.logUtilOfInsertHeaderValidationView = LogUtil.getInstance()
+    this.LOGOPATH = "logo/"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.LOGOPATH: str = "logo/"
-    
-
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.http.request.MultipartRequestParams import MultipartRequestParams
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation import HeadingValidation
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        multipartRequestHashMap: HashMap = MultipartRequestParams(self.getPageContext()).toHashMap()
-        storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
-        fullPath: str = str(self.URLGLOBALS.getWebappPath() + storeFrontInterface.getCurrentHostNamePath()) + self.LOGOPATH
+proc initInsertHeaderValidationView*(this: InsertHeaderValidationView, transformInfoInterface: TransformInfoInterface) =
+        initTopBarView(this, transformInfoInterface)
+        this.initFieldsInsertHeaderValidationView()
+        var multipartRequestHashMap: HashMap = newMultipartRequestParams(this.getPageContext()).toHashMap()
+        var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
+        var fullPath: string = jstr(jstr(URLGLOBALS.getWebappPath()) & jstr(storeFrontInterface.getCurrentHostNamePath())) & jstr(this.LOGOPATH)
         multipartRequestHashMap.put(LogoData.getInstance().IMAGEPATH, fullPath)
-        self.heading = HeadingValidation(multipartRequestHashMap)
-    
+        this.heading = newHeadingValidation(multipartRequestHashMap)
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+proc newInsertHeaderValidationView*(transformInfoInterface: TransformInfoInterface): InsertHeaderValidationView =
+    result = InsertHeaderValidationView()
+    initInsertHeaderValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
+method toXmlDoc*(this: InsertHeaderValidationView): Document {.discardable.} =
+        return nil
+
+method isValid*(this: InsertHeaderValidationView): bool {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("topbarValidation", self, self.commonStrings.IS_VALID)
-            isValid: bool = self.heading.isValid()
-            if isValid == True:
-                CustomizerUtil.getInstance().insert(self.getTransformInfoInterface(), self)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfInsertHeaderValidationView.putF("topbarValidation", this, this.commonStrings.IS_VALID)
+            var isValid: bool = jUnboxBoolean(this.heading.isValid())
+            if isValid == true:
+                CustomizerUtil.getInstance().insert(this.getTransformInfoInterface(), DomNodeInterface(JObject(this)))
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertHeaderValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: InsertHeaderValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.heading.validationInfo())
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.heading.validationInfo())
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertHeaderValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: InsertHeaderValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: InsertHeaderValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.http.request.MultipartRequestParams import MultipartRequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation import HeadingValidation
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData import LogoData
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
+method getTransformInfoInterface*(this: InsertHeaderValidationView): TransformInfoInterface {.discardable.} =
+        return procCall TopBarView(this).getTransformInfoInterface()
 
+when declared(newInsertHeaderValidationViewHook1):
+    newInsertHeaderValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TopBarView = newInsertHeaderValidationView(transformInfoInterface)
 

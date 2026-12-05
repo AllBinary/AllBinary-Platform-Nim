@@ -27,6 +27,7 @@ type
 
 proc newBasicProbabilityAIDataFactory*(): BasicProbabilityAIDataFactory
 method getInstance*(this: BasicProbabilityAIDataFactory): ABHashtable {.base, discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule

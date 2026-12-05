@@ -32,6 +32,7 @@ proc newTerrainEventCircularStaticPool*(): TerrainEventCircularStaticPool
 proc getInstance*(t: typedesc[TerrainEventCircularStaticPool]): TerrainEventCircularStaticPool {.discardable.}
 method init*(this: TerrainEventCircularStaticPool) {.base.}
 method getNext*(this: TerrainEventCircularStaticPool, basicTerrainInfo: BasicTerrainInfo): TerrainEvent {.base, discardable.}
+
 import org/allbinary/game/terrain/TerrainEventFactory as TerrainEventFactoryModule
 export TerrainEventFactoryModule
 
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[TerrainEventCircularStaticPool]): TerrainEventCircula
         TerrainEventCircularStaticPool_instanceSet = true
         TerrainEventCircularStaticPool_instanceValue = newTerrainEventCircularStaticPool()
     TerrainEventCircularStaticPool_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTerrainEventCircularStaticPool(this: TerrainEventCircularStaticPool) =
@@ -65,4 +67,10 @@ method getNext*(this: TerrainEventCircularStaticPool, basicTerrainInfo: BasicTer
         var trackingEvent: TerrainEvent = TerrainEvent(JObject(this.EVENT_POOL.getNextInstance()))
         trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
         return trackingEvent
+
+when defined(jStaticCheck):
+    proc jStaticCheckTerrainEventCircularStaticPool() {.used.} =
+        discard TerrainEventCircularStaticPool.getInstance()
+        discard TerrainEventCircularStaticPool.instance
+
 

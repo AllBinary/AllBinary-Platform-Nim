@@ -1,106 +1,126 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
+type
+    ViewHelper* = ref object of TransformInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        abeClientInformation*: AbeClientInformationInterface
+        componentInterface*: TransformInterface
+        NO_TYPE*: int32
+
+proc newViewHelper*(hashMap: HashMap, pageContext: PageContext): ViewHelper
+proc initViewHelper*(this: ViewHelper, hashMap: HashMap, pageContext: PageContext)
+method getTypeId*(this: ViewHelper): int32 {.discardable.}
+method view*(this: ViewHelper): string {.discardable.}
+method toXmlDoc*(this: ViewHelper): Document {.discardable.}
+method getViewObject*(this: ViewHelper): TransformInterface {.base, discardable.}
+method getTransformInfoInterface*(this: ViewHelper): TransformInfoInterface {.base, discardable.}
+method getTransformDocumentInterface*(this: ViewHelper): TransformDocumentInterface {.discardable.}
+method setTransformDocumentInterface*(this: ViewHelper, viewDocumentInterface: TransformDocumentInterface)
+
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/visual/transform/TransformFactory as TransformFactoryModule
+export TransformFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ViewHelper(TransformInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.componentInterface: TransformInterface = None
-        self.NO_TYPE: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsViewHelper(this: ViewHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
+    this.NO_TYPE = 0
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-        self._init_fields()
-        self.componentInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, hashMap, pageContext)
-    
+proc initViewHelper*(this: ViewHelper, hashMap: HashMap, pageContext: PageContext) =
+        this.initFieldsViewHelper()
+        this.componentInterface = TransformFactory.getInstance().getInstance(this.abeClientInformation, hashMap, pageContext)
 
-    def getTypeId(self) -> int:
-        return self.NO_TYPE
-    
+proc newViewHelper*(hashMap: HashMap, pageContext: PageContext): ViewHelper =
+    result = ViewHelper()
+    initViewHelper(result, hashMap, pageContext)
 
-    # throws Exception
-    def view(self) -> str:
+method getTypeId*(this: ViewHelper): int32 {.discardable.} =
+        return this.NO_TYPE
+
+method view*(this: ViewHelper): string {.discardable.} =
         try:
-            return self.componentInterface.view()
-        except Exception as e:
-            error: str = "Failed to View: "
-            if self.componentInterface is not None:
-                error += type(self.componentInterface).__module__ + "." + type(self.componentInterface).__qualname__
+            return this.componentInterface.view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to View: "
+            if (not jIsNil(this.componentInterface)):
+                error = error & jstr(jClassName(this.componentInterface))
+                discard
             else:
-                error += "Unknown"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+                error = error & jstr("Unknown")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
+method toXmlDoc*(this: ViewHelper): Document {.discardable.} =
         try:
-            raise Exception("Hmm: " + str(self.componentInterface.getTransformDocumentInterface().getDoc()))
-        except Exception as e:
-            error: str = "Failed to View: "
-            if self.componentInterface is not None:
-                error += type(self.componentInterface).__module__ + "." + type(self.componentInterface).__qualname__
+            raise newJException("Exception", jstr("Hmm: ") & jstr(this.componentInterface.getTransformDocumentInterface().getDoc()))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to View: "
+            if (not jIsNil(this.componentInterface)):
+                error = error & jstr(jClassName(this.componentInterface))
+                discard
             else:
-                error += "Unknown"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+                error = error & jstr("Unknown")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    def getViewObject(self) -> TransformInterface:
-        return self.componentInterface
-    
+method getViewObject*(this: ViewHelper): TransformInterface {.base, discardable.} =
+        return this.componentInterface
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return self.componentInterface.getTransformInfoInterface()
-    
+method getTransformInfoInterface*(this: ViewHelper): TransformInfoInterface {.base, discardable.} =
+        return this.componentInterface.getTransformInfoInterface()
 
-    def getTransformDocumentInterface(self) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        return None
-    
+method getTransformDocumentInterface*(this: ViewHelper): TransformDocumentInterface {.discardable.} =
+        return nil
 
-    def setTransformDocumentInterface(self, viewDocumentInterface: TransformDocumentInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
+method setTransformDocumentInterface*(this: ViewHelper, viewDocumentInterface: TransformDocumentInterface) =
         return
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-# from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-
 

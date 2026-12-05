@@ -29,6 +29,7 @@ type
 proc newInitGameProcessor*(gameCanvas: AllBinaryGameCanvas): InitGameProcessor
 proc initInitGameProcessor*(this: InitGameProcessor, gameCanvas: AllBinaryGameCanvas)
 method process*(this: InitGameProcessor)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
 export ProgressCanvasFactoryModule
 

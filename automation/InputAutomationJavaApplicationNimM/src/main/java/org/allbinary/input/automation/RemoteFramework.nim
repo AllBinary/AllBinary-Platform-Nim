@@ -1,41 +1,40 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Map as MapModule
+export MapModule
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+
+type
+    RemoteFramework* = ref object of JObject
+
+proc newRemoteFramework*(): RemoteFramework = RemoteFramework()
 
 
 
-# Java interface
-class RemoteFramework:
-    
+method connect*(this: RemoteFramework, host: string): BundleContext {.base, discardable.} =
+        raise newJException("AbstractMethodError", "connect")
 
-    def connect(self, host: str) -> BundleContext:
-        from org.osgi.framework.BundleContext import BundleContext
-        raise NotImplementedError()
-    
+method disconnect*(this: RemoteFramework, bc: BundleContext) {.base.} =
+        raise newJException("AbstractMethodError", "disconnect")
 
-    def disconnect(self, bc: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        raise NotImplementedError()
-    
-
-    def getSystemProperties(self, bc: BundleContext) -> Map:
-        from java.util.Map import Map
-        from org.osgi.framework.BundleContext import BundleContext
-        raise NotImplementedError()
-# from java.util.Map import Map
-# from org.osgi.framework.BundleContext import BundleContext
-
+method getSystemProperties*(this: RemoteFramework, bc: BundleContext): Map {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSystemProperties")
 

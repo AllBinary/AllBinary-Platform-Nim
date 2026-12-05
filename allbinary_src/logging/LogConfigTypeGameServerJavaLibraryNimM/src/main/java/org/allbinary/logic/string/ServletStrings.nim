@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ServletStrings* = ref object of JObject
+        DOPOST*: string
+        DOGET*: string
+        REQUEST_EXCEPTION*: string
+
+proc newServletStrings*(): ServletStrings
+proc getInstance*(t: typedesc[ServletStrings]): ServletStrings {.discardable.}
 
 
-class ServletStrings:
-    instance: ServletStrings = None
+var ServletStrings_instanceValue: ServletStrings
+var ServletStrings_instanceSet = false
+proc instance*(t: typedesc[ServletStrings]): ServletStrings =
+    if not ServletStrings_instanceSet:
+        ServletStrings_instanceSet = true
+        ServletStrings_instanceValue = newServletStrings()
+    ServletStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        self.DOPOST: str = "doPost"
-        self.DOGET: str = "doGet"
-        self.REQUEST_EXCEPTION: str = "Request Failed"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsServletStrings(this: ServletStrings) =
+    this.DOPOST = "doPost"
+    this.DOGET = "doGet"
+    this.REQUEST_EXCEPTION = "Request Failed"
+    discard
 
-    @staticmethod
-    def getInstance() -> ServletStrings:
+proc initServletStrings*(this: ServletStrings) =
+    this.initFieldsServletStrings()
+
+proc newServletStrings*(): ServletStrings =
+    result = ServletStrings()
+    initServletStrings(result)
+
+proc getInstance*(t: typedesc[ServletStrings]): ServletStrings {.discardable.} =
         return ServletStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckServletStrings() {.used.} =
+        discard ServletStrings.getInstance()
+        discard ServletStrings.instance
 
-def _ServletStrings_instance() -> object:
-    return ServletStrings()
-
-lazy_static(ServletStrings, "instance", _ServletStrings_instance)
 

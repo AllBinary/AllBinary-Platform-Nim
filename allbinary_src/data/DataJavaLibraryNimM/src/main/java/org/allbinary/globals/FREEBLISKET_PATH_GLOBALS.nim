@@ -1,84 +1,112 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.globals
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FREEBLISKET_PATH_GLOBALS* = ref object of JObject
+        INSTALLPATH*: string
+        XSLPATH*: string
+        TEMPLATEPATH*: string
+        STYLEPATH*: string
+        THEMEPATH*: string
+        DBINITPATH*: string
+        LINEDATAPATH*: string
+        CONFIGURATIONPATH*: string
+        USERCONFIGURATIONPATH*: string
+        CONTEXTCONFIGURATIONPATH*: string
+        LICENSEERRORPAGE*: string
+        ERRORPAGE*: string
+
+proc newFREEBLISKET_PATH_GLOBALS*(): FREEBLISKET_PATH_GLOBALS
+proc initFREEBLISKET_PATH_GLOBALS*(this: FREEBLISKET_PATH_GLOBALS)
+proc getInstance*(t: typedesc[FREEBLISKET_PATH_GLOBALS]): FREEBLISKET_PATH_GLOBALS {.discardable.}
+
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+
+var FREEBLISKET_PATH_GLOBALS_instanceValue: FREEBLISKET_PATH_GLOBALS
+var FREEBLISKET_PATH_GLOBALS_instanceSet = false
+proc instance*(t: typedesc[FREEBLISKET_PATH_GLOBALS]): FREEBLISKET_PATH_GLOBALS =
+    if not FREEBLISKET_PATH_GLOBALS_instanceSet:
+        FREEBLISKET_PATH_GLOBALS_instanceSet = true
+        FREEBLISKET_PATH_GLOBALS_instanceValue = newFREEBLISKET_PATH_GLOBALS()
+    FREEBLISKET_PATH_GLOBALS_instanceValue
 
 
-class FREEBLISKET_PATH_GLOBALS:
-    instance: FREEBLISKET_PATH_GLOBALS = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        self.INSTALLPATH: str = None
-        self.XSLPATH: str = None
-        self.TEMPLATEPATH: str = "template" + str(AbPathData.getInstance().SEPARATOR)
-        self.STYLEPATH: str = self.TEMPLATEPATH + "style" + str(AbPathData.getInstance().SEPARATOR)
-        self.THEMEPATH: str = self.STYLEPATH + "theme" + str(AbPathData.getInstance().SEPARATOR)
-        self.DBINITPATH: str = str(self.PATH_GLOBALS.getInstance().INIT_PATH) + "db" + str(AbPathData.getInstance().SEPARATOR)
-        self.LINEDATAPATH: str = str(self.PATH_GLOBALS.getInstance().INIT_PATH) + "lineData" + str(AbPathData.getInstance().SEPARATOR)
-        self.CONFIGURATIONPATH: str = None
-        self.USERCONFIGURATIONPATH: str = None
-        self.CONTEXTCONFIGURATIONPATH: str = None
-        self.LICENSEERRORPAGE: str = "LicensingError.jsp"
-        self.ERRORPAGE: str = "Error.jsp"
+# Java field initializers run after the base initializer
+proc initFieldsFREEBLISKET_PATH_GLOBALS(this: FREEBLISKET_PATH_GLOBALS) =
     
-
-    @staticmethod
-    def getInstance() -> FREEBLISKET_PATH_GLOBALS:
-        return self.FREEBLISKET_PATH_GLOBALS.instance
     
+    this.TEMPLATEPATH = jstr("template") & jstr(AbPathData.getInstance().SEPARATOR)
+    this.STYLEPATH = jstr(jstr(this.TEMPLATEPATH) & jstr("style")) & jstr(AbPathData.getInstance().SEPARATOR)
+    this.THEMEPATH = jstr(jstr(this.STYLEPATH) & jstr("theme")) & jstr(AbPathData.getInstance().SEPARATOR)
+    this.DBINITPATH = jstr(jstr(PATH_GLOBALS.getInstance().INIT_PATH) & jstr("db")) & jstr(AbPathData.getInstance().SEPARATOR)
+    this.LINEDATAPATH = jstr(jstr(PATH_GLOBALS.getInstance().INIT_PATH) & jstr("lineData")) & jstr(AbPathData.getInstance().SEPARATOR)
+    
+    
+    
+    this.LICENSEERRORPAGE = "LicensingError.jsp"
+    this.ERRORPAGE = "Error.jsp"
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self._init_fields()
-        stringBuffer: StringMaker = StringMaker()
+proc getInstance*(t: typedesc[FREEBLISKET_PATH_GLOBALS]): FREEBLISKET_PATH_GLOBALS {.discardable.} =
+        return FREEBLISKET_PATH_GLOBALS.instance
+
+proc initFREEBLISKET_PATH_GLOBALS*(this: FREEBLISKET_PATH_GLOBALS) =
+        this.initFieldsFREEBLISKET_PATH_GLOBALS()
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("install")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        self.INSTALLPATH = str(stringBuffer)
+        this.INSTALLPATH = stringBuffer.toString()
         stringBuffer.delete(0, stringBuffer.length())
-        stringBuffer.append(self.PATH_GLOBALS.getInstance().INIT_PATH)
+        stringBuffer.append(PATH_GLOBALS.getInstance().INIT_PATH)
         stringBuffer.append("views")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        self.XSLPATH = str(stringBuffer)
+        this.XSLPATH = stringBuffer.toString()
         stringBuffer.delete(0, stringBuffer.length())
-        stringBuffer.append(self.XSLPATH)
+        stringBuffer.append(this.XSLPATH)
         stringBuffer.append("configuration")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        self.CONFIGURATIONPATH = str(stringBuffer)
+        this.CONFIGURATIONPATH = stringBuffer.toString()
         stringBuffer.delete(0, stringBuffer.length())
-        stringBuffer.append(self.CONFIGURATIONPATH)
+        stringBuffer.append(this.CONFIGURATIONPATH)
         stringBuffer.append("user")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        self.USERCONFIGURATIONPATH = str(stringBuffer)
+        this.USERCONFIGURATIONPATH = stringBuffer.toString()
         stringBuffer.delete(0, stringBuffer.length())
-        stringBuffer.append(self.CONFIGURATIONPATH)
+        stringBuffer.append(this.CONFIGURATIONPATH)
         stringBuffer.append("context")
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        self.CONTEXTCONFIGURATIONPATH = str(stringBuffer)
+        this.CONTEXTCONFIGURATIONPATH = stringBuffer.toString()
         stringBuffer.delete(0, stringBuffer.length())
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
 
+proc newFREEBLISKET_PATH_GLOBALS*(): FREEBLISKET_PATH_GLOBALS =
+    result = FREEBLISKET_PATH_GLOBALS()
+    initFREEBLISKET_PATH_GLOBALS(result)
 
-def _FREEBLISKET_PATH_GLOBALS_instance() -> object:
-    return FREEBLISKET_PATH_GLOBALS()
+when defined(jStaticCheck):
+    proc jStaticCheckFREEBLISKET_PATH_GLOBALS() {.used.} =
+        discard FREEBLISKET_PATH_GLOBALS.getInstance()
+        discard FREEBLISKET_PATH_GLOBALS.instance
 
-lazy_static(FREEBLISKET_PATH_GLOBALS, "instance", _FREEBLISKET_PATH_GLOBALS_instance)
 

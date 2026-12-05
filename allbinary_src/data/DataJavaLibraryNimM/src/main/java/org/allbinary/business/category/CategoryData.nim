@@ -1,52 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CategoryData* = ref object of JObject
+        PARENT*: string
+        NAME*: string
+        PATH*: string
+        LABEL*: string
+        VIEW*: string
+        LEVEL*: string
+        REQUEST*: string
+        ROOTCATEGORY*: string
+        UNCRYPTED_EXTENSION*: string
+        ENCRYPTED_EXTENSION*: string
+
+proc newCategoryData*(): CategoryData
+proc initCategoryData*(this: CategoryData)
+proc getInstance*(t: typedesc[CategoryData]): CategoryData {.discardable.}
+
+import org/allbinary/logic/io/file/CommonDataFileStrings as CommonDataFileStringsModule
+export CommonDataFileStringsModule
+
+var CategoryData_instanceValue: CategoryData
+var CategoryData_instanceSet = false
+proc instance*(t: typedesc[CategoryData]): CategoryData =
+    if not CategoryData_instanceSet:
+        CategoryData_instanceSet = true
+        CategoryData_instanceValue = newCategoryData()
+    CategoryData_instanceValue
 
 
-class CategoryData:
-    instance: CategoryData = None
+# Java field initializers run after the base initializer
+proc initFieldsCategoryData(this: CategoryData) =
+    this.PARENT = "CATEGORY_PARENT"
+    this.NAME = "CATEGORY_NAME"
+    this.PATH = "CATEGORY_PATH"
+    this.LABEL = "CATEGORY_LABEL"
+    this.VIEW = "CATEGORY_VIEW_CATEGORY"
+    this.LEVEL = "CATEGORY_LEVEL"
+    this.REQUEST = "request"
+    this.ROOTCATEGORY = "Category"
+    this.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
+    this.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-        self.PARENT: str = "CATEGORY_PARENT"
-        self.NAME: str = "CATEGORY_NAME"
-        self.PATH: str = "CATEGORY_PATH"
-        self.LABEL: str = "CATEGORY_LABEL"
-        self.VIEW: str = "CATEGORY_VIEW_CATEGORY"
-        self.LEVEL: str = "CATEGORY_LEVEL"
-        self.REQUEST: str = "request"
-        self.ROOTCATEGORY: str = "Category"
-        self.UNCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
-        self.ENCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
-    
-
-    @staticmethod
-    def getInstance() -> CategoryData:
+proc getInstance*(t: typedesc[CategoryData]): CategoryData {.discardable.} =
         return CategoryData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-# from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
+proc initCategoryData*(this: CategoryData) =
+        this.initFieldsCategoryData()
+        discard
 
+proc newCategoryData*(): CategoryData =
+    result = CategoryData()
+    initCategoryData(result)
 
-def _CategoryData_instance() -> object:
-    return CategoryData()
+when defined(jStaticCheck):
+    proc jStaticCheckCategoryData() {.used.} =
+        discard CategoryData.getInstance()
+        discard CategoryData.instance
 
-lazy_static(CategoryData, "instance", _CategoryData_instance)
 

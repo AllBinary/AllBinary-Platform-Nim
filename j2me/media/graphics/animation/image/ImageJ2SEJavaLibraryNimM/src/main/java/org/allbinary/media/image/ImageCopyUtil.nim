@@ -1,87 +1,107 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
+import org/allbinary/media/image/ImageCreationUtil as ImageCreationUtilModule
+export ImageCreationUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageCopyUtil* = ref object of JObject
+        logUtil*: LogUtil
+        imageUtil*: ImageUtil
+        imageCreationUtil*: ImageCreationUtil
+        anchor*: int32
+
+proc newImageCopyUtil*(): ImageCopyUtil
+proc initImageCopyUtil*(this: ImageCopyUtil)
+proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.}
+method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
+method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
+method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.}
+
+import org/allbinary/graphics/Anchor as AnchorModule
+export AnchorModule
+import org/microemu/device/j2se/J2SEImmutableImage as J2SEImmutableImageModule
+export J2SEImmutableImageModule
+
+var ImageCopyUtil_instanceValue: ImageCopyUtil
+var ImageCopyUtil_instanceSet = false
+proc instance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil =
+    if not ImageCopyUtil_instanceSet:
+        ImageCopyUtil_instanceSet = true
+        ImageCopyUtil_instanceValue = newImageCopyUtil()
+    ImageCopyUtil_instanceValue
 
 
-class ImageCopyUtil:
-    instance: ImageCopyUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageCopyUtil(this: ImageCopyUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.imageUtil = ImageUtil.getInstance()
+    this.imageCreationUtil = ImageCreationUtil.getInstance()
+    this.anchor = Anchor.TOP_LEFT
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.Anchor import Anchor
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.imageUtil: ImageUtil = ImageUtil.getInstance()
-        self.imageCreationUtil: ImageCreationUtil = ImageCreationUtil.getInstance()
-        self.anchor: int = Anchor.TOP_LEFT
-    
-
-    @staticmethod
-    def getInstance() -> ImageCopyUtil:
+proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.} =
         return ImageCopyUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageCopyUtil*(this: ImageCopyUtil) =
+        this.initFieldsImageCopyUtil()
+        discard
 
-    # throws Exception
-    def createImageForRotation(self, originalImage: Image) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        return self.createImage(originalImage)
-    
+proc newImageCopyUtil*(): ImageCopyUtil =
+    result = ImageCopyUtil()
+    initImageCopyUtil(result)
 
-    # throws Exception
-    def createImage(self, originalImage: Image) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        image: Image = self.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
+method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+        return this.createImage(originalImage)
+
+method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+        let image: Image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
         if image.isMutable():
-            image.getGraphics().drawImage(originalImage, 0, 0, self.anchor)
+            image.getGraphics().drawImage(originalImage, 0, 0, this.anchor)
             return image
         else:
-            raise Exception("Not Mutable")
-    
+            raise newJException("Exception", "Not Mutable")
 
-    # throws Exception
-    def createImageScale(self, originalImage: Image, canvasScale: float, resize: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.j2se.J2SEImmutableImage import J2SEImmutableImage
-        newWidth: int = int((originalImage.getWidth() * canvasScale))
-        newHeight: int = int((originalImage.getHeight() * canvasScale))
+method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.} =
+        var newWidth: int32 = jToInt32(float64((float32(float32(originalImage.getWidth())) * canvasScale)))
+        var newHeight: int32 = jToInt32(float64((float32(float32(originalImage.getHeight())) * canvasScale)))
         if resize:
             if newWidth < newHeight:
                 newWidth = newHeight
             if newHeight < newWidth:
                 newHeight = newWidth
-        originalBufferedImage: BufferedImage = self.imageUtil.getBufferedImage(originalImage)
-        bufferedImage: BufferedImage = self.imageUtil.createBufferedImageWithLargerCanvas(originalBufferedImage, newWidth, newHeight)
-        image: J2SEImmutableImage = J2SEImmutableImage(bufferedImage)
+        let originalBufferedImage: BufferedImage = this.imageUtil.getBufferedImage(originalImage)
+        let bufferedImage: BufferedImage = this.imageUtil.createBufferedImageWithLargerCanvas(originalBufferedImage, newWidth, newHeight)
+        let image: J2SEImmutableImage = newJ2SEImmutableImage(bufferedImage)
         return image
-# from java.awt.image.BufferedImage import BufferedImage
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.Anchor import Anchor
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.microemu.device.j2se.J2SEImmutableImage import J2SEImmutableImage
-from org.allbinary.media.image.ImageUtil import ImageUtil
-from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageCopyUtil() {.used.} =
+        discard ImageCopyUtil.getInstance()
+        discard ImageCopyUtil.instance
 
-def _ImageCopyUtil_instance() -> object:
-    return ImageCopyUtil()
-
-lazy_static(ImageCopyUtil, "instance", _ImageCopyUtil_instance)
 

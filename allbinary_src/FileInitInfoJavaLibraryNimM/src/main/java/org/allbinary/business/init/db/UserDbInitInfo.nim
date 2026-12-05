@@ -1,38 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init.db
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DbInitInfo as DbInitInfoModule
+export DbInitInfoModule
 
-from org.allbinary.business.init.db.DbInitInfo import DbInitInfo
+type
+    UserDbInitInfo* = ref object of DbInitInfo
+
+proc newUserDbInitInfo*(): UserDbInitInfo
+proc newUserDbInitInfo*(read: bool): UserDbInitInfo
+proc initUserDbInitInfo*(this: UserDbInitInfo)
+proc initUserDbInitInfo*(this: UserDbInitInfo, read: bool)
+
+var UserDbInitInfo_INITFILEValue: string
+var UserDbInitInfo_INITFILESet = false
+proc INITFILE*(t: typedesc[UserDbInitInfo]): string =
+    if not UserDbInitInfo_INITFILESet:
+        UserDbInitInfo_INITFILESet = true
+        UserDbInitInfo_INITFILEValue = "userdbinitdata.dat"
+    UserDbInitInfo_INITFILEValue
 
 
-class UserDbInitInfo(DbInitInfo):
-    INITFILE: str = "userdbinitdata.dat"
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initUserDbInitInfo*(this: UserDbInitInfo) =
+        initDbInitInfo(this, UserDbInitInfo.INITFILE, true)
 
-    def _constructor0(self) -> None:
-        super().__init__(UserDbInitInfo.INITFILE, True)
-    
+proc newUserDbInitInfo*(): UserDbInitInfo =
+    result = UserDbInitInfo()
+    initUserDbInitInfo(result)
 
-    def _constructor1(self, read: bool) -> None:
-        super().__init__(UserDbInitInfo.INITFILE, read)
+proc initUserDbInitInfo*(this: UserDbInitInfo, read: bool) =
+        initDbInitInfo(this, UserDbInitInfo.INITFILE, read)
 
+proc newUserDbInitInfo*(read: bool): UserDbInitInfo =
+    result = UserDbInitInfo()
+    initUserDbInitInfo(result, read)
+
+when declared(newUserDbInitInfoHook0):
+    newUserDbInitInfoHook0 = proc (): DbInitInfo = newUserDbInitInfo()
+
+when declared(newUserDbInitInfoHook1):
+    newUserDbInitInfoHook1 = proc (read: bool): DbInitInfo = newUserDbInitInfo(read)
 

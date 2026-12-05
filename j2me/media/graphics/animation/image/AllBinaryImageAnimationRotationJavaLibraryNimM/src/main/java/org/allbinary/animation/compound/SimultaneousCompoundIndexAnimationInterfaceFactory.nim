@@ -39,6 +39,7 @@ method getInstance*(this: SimultaneousCompoundIndexAnimationInterfaceFactory, in
 method getOrCreate*(this: SimultaneousCompoundIndexAnimationInterfaceFactory, animationInterfaceArray: JArray[IndexedAnimation]): Animation {.base, discardable.}
 method getBasicAnimationInterfaceFactoryInterfaceArray*(this: SimultaneousCompoundIndexAnimationInterfaceFactory): JArray[AnimationInterfaceFactoryInterface] {.base, discardable.}
 method setInitialScale*(this: SimultaneousCompoundIndexAnimationInterfaceFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/compound/SimultaneousCompoundIndexAnimation as SimultaneousCompoundIndexAnimationModule
 export SimultaneousCompoundIndexAnimationModule
 

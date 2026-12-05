@@ -1,194 +1,172 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/microemu/device/ResourceCallbackStrings as ResourceCallbackStringsModule
+export ResourceCallbackStringsModule
+import playn/core/CoreImage as CoreImageModule
+export CoreImageModule
+import playn/html/HTMLPlaynUtil as HTMLPlaynUtilModule
+export HTMLPlaynUtilModule
+import org/allbinary/media/image/ImageCopyCallback as ImageCopyCallbackModule
+export ImageCopyCallbackModule
 
-from playn.core.Callback import Callback
+type
+    ImageModifierUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        resourceCallbackStrings*: ResourceCallbackStrings
+        playnUtil*: HTMLPlaynUtil
+        alphaArray*: JArray[bool]
+
+proc newImageModifierUtil*(): ImageModifierUtil
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.}
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method setAlpha*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alpha: int32) {.base.}
+method setAlphaF*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alpha: float32) {.base.}
+method setAlpha2*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alpha: float32) {.base.}
+method setAlpha3*(this: ImageModifierUtil, image: Image, alpha: float32) {.base.}
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
+method copy*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image, image3: CoreImage) {.base.}
+method reset*(this: ImageModifierUtil) {.base.}
+
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/graphics/Anchor as AnchorModule
+export AnchorModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/microemu/device/playn/PlaynImage as PlaynImageModule
+export PlaynImageModule
+import playn/core/Callback as CallbackModule
+export CallbackModule
+import playn/core/Canvas as CanvasModule
+export CanvasModule
+import playn/core/ImageImpl as ImageImplModule
+export ImageImplModule
 
 
-class ImageModifierUtil:
-    class ImageCopyCallback(Callback):
-
-        def _init_fields(self) -> None:
-            from javax.microedition.lcdui.Image import Image
-            from playn.core.CoreImage import CoreImage
-            self.imageModifierUtil: ImageModifierUtil = None
-            self.imageArray: list[Image] = None
-            self.index: int = None
-            self.image: Image = None
-            self.image3: CoreImage = None
-        
-
-        def __init__(self, imageModifierUtil: ImageModifierUtil, imageArray: list[Image], index: int, image: Image, image3: CoreImage) -> None:
-            from javax.microedition.lcdui.Image import Image
-            from playn.core.CoreImage import CoreImage
-            self._init_fields()
-            self.imageModifierUtil = imageModifierUtil
-            self.imageArray = imageArray
-            self.index = index
-            self.image = image
-            self.image3 = image3
-        
-
-        def onSuccess(self, resource: object) -> None:
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.microemu.device.ResourceCallbackStrings import ResourceCallbackStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            resourceCallbackStrings: ResourceCallbackStrings = self.imageModifierUtil.resourceCallbackStrings
-            logUtil.putF(str(resourceCallbackStrings.DONE) + self.image.getName(), self, resourceCallbackStrings.HANDLE_IMAGE)
-            self.imageModifierUtil.copy(self.imageArray, self.index, self.image, self.image3)
-        
-
-        def onFailure(self, e: BaseException) -> None:
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.logic.string.StringMaker import StringMaker
-            from org.microemu.device.ResourceCallbackStrings import ResourceCallbackStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            resourceCallbackStrings: ResourceCallbackStrings = self.imageModifierUtil.resourceCallbackStrings
-            logUtil.put(str(StringMaker().append(self.imageModifierUtil.commonStrings.EXCEPTION_LABEL).append(resourceCallbackStrings.ERROR).append(self.image.getName())), self, resourceCallbackStrings.HANDLE_IMAGE, e)
-
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.microemu.device.ResourceCallbackStrings import ResourceCallbackStrings
-        from playn.html.HTMLPlaynUtil import HTMLPlaynUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.resourceCallbackStrings: ResourceCallbackStrings = ResourceCallbackStrings.getInstance()
-        self.playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()
-        self.alphaArray: list[bool] = None
-
-    def __init__(self) -> None:
-        self._init_fields()
+# Java field initializers run after the base initializer
+proc initFieldsImageModifierUtil(this: ImageModifierUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.resourceCallbackStrings = ResourceCallbackStrings.getInstance()
+    this.playnUtil = HTMLPlaynUtil.getInstance()
     
+    discard
 
-    @staticmethod
-    def getInstanceOrCreate() -> ImageModifierUtil:
-        return ImageModifierUtil()
-    
+proc initImageModifierUtil*(this: ImageModifierUtil) =
+    this.initFieldsImageModifierUtil()
 
-    def setColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        pass
-    
+proc newImageModifierUtil*(): ImageModifierUtil =
+    result = ImageModifierUtil()
+    initImageModifierUtil(result)
 
-    def changeColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        pass
-    
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.} =
+        return newImageModifierUtil()
 
-    def setAlpha(self, originalImage: Image, image: Image, imageIndex: int, alpha: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        alphaF: float = float(alpha)
-        alphaFloat: float = alphaF / 255.0
-        self.setAlphaF(originalImage, image, imageIndex, alphaFloat)
-    
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        discard
 
-    def setAlphaF(self, originalImage: Image, image: Image, imageIndex: int, alpha: float) -> None:
-        from javax.microedition.lcdui.Image import Image
-        if self.alphaArray[imageIndex]:
-            self.alphaArray[imageIndex] = False
-            self.setAlpha2(originalImage, image, imageIndex, alpha)
-    
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        discard
 
-    def setAlpha2(self, originalImage: Image, image: Image, imageIndex: int, alpha: float) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynImage import PlaynImage
-        from playn.core.Canvas import Canvas
-        from playn.core.CoreImage import CoreImage
-        from playn.core.ImageImpl import ImageImpl
-        htmlImage: PlaynImage = image
-        canvasImage: ImageImpl = htmlImage.getImage()
-        originalPlaynImage: CoreImage = (originalImage).getImage()
-        canvas: Canvas = self.playnUtil.getCanvas(canvasImage)
+method setAlpha*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alpha: int32) {.base.} =
+        let alphaF: float32 = float32(alpha)
+        let alphaFloat: float32 = alphaF / float32(255'f32)
+        this.setAlphaF(originalImage, image, imageIndex, alphaFloat)
+
+method setAlphaF*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alpha: float32) {.base.} =
+        if this.alphaArray[imageIndex]:
+            this.alphaArray[imageIndex] = false
+            this.setAlpha2(originalImage, image, imageIndex, alpha)
+
+method setAlpha2*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alpha: float32) {.base.} =
+        let htmlImage: PlaynImage = PlaynImage(JObject(image))
+        let canvasImage: ImageImpl = ImageImpl(JObject(htmlImage.getImage()))
+        let originalPlaynImage: CoreImage = CoreImage(JObject((PlaynImage(JObject(originalImage))).getImage()))
+        let canvas: Canvas = this.playnUtil.getCanvas(canvasImage)
         canvas.clear()
         canvas.setAlpha(alpha)
         canvas.draw(originalPlaynImage, 0, 0)
-    
 
-    def setAlpha3(self, image: Image, alpha: float) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynImage import PlaynImage
-        from playn.core.Canvas import Canvas
-        from playn.core.ImageImpl import ImageImpl
-        alphaF: float = alpha
-        alphaFloat: float = alphaF / 255.0
-        htmlImage: PlaynImage = image
-        canvasImage: ImageImpl = htmlImage.getImage()
-        canvas: Canvas = self.playnUtil.getCanvas(canvasImage)
+method setAlpha3*(this: ImageModifierUtil, image: Image, alpha: float32) {.base.} =
+        let alphaF: float32 = alpha
+        let alphaFloat: float32 = alphaF / float32(255'f32)
+        let htmlImage: PlaynImage = PlaynImage(JObject(image))
+        let canvasImage: ImageImpl = ImageImpl(JObject(htmlImage.getImage()))
+        let canvas: Canvas = this.playnUtil.getCanvas(canvasImage)
         canvas.setAlpha(alphaFloat)
-    
 
-    def getImageArray(self, originalImageArray: list[Image]) -> list[Image]:
-        from javax.microedition.lcdui.Image import Image
-        size: int = len(originalImageArray)
-        self.alphaArray = [False] * (size)
-        imageArray: list[Image] = [None] * (size)
-        for index in range(0, size):
-            imageArray[index] = originalImageArray[index]
-            self.handleImage(imageArray, index, originalImageArray[index])
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.} =
+        let size: int32 = originalImageArray.length
+        this.alphaArray = newJArray[bool](size, default(bool))
+        let imageArray: JArray[Image] = newJArray[Image](size, default(Image))
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                imageArray[index] = originalImageArray[index]
+                this.handleImage(imageArray, index, originalImageArray[index])
         return imageArray
-    
 
-    def handleImage(self, imageArray: list[Image], index: int, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynImage import PlaynImage
-        from playn.core.CoreImage import CoreImage
-        image3: CoreImage = (image).getImage()
-        if image3 is not None:
-            if image3.isReady() or image3.width() + image3.height() <= 0 or image.getName() == self.resourceCallbackStrings.FROM_DATA:
-                self.copy(imageArray, index, image, image3)
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.} =
+        let image3: CoreImage = CoreImage(JObject((PlaynImage(JObject(image))).getImage()))
+        if (not jIsNil(image3)):
+            if image3.isReady() or image3.width() + image3.height() <= 0 or image.getName() == this.resourceCallbackStrings.FROM_DATA:
+                this.copy(imageArray, index, image, image3)
+                discard
             else:
-                callback: Callback = ImageCopyCallback(self, imageArray, index, image, image3)
+                let callback: Callback = newImageCopyCallback(this, this, imageArray, index, image, image3)
                 image3.addCallback(callback)
         else:
-            self.logUtil.putF(self.resourceCallbackStrings.NULL + image.isMutable(), self, self.resourceCallbackStrings.HANDLE_IMAGE)
-    
+            this.logUtil.putF(this.resourceCallbackStrings.NULL + image.isMutable(), this, this.resourceCallbackStrings.HANDLE_IMAGE)
 
-    def copy(self, imageArray: list[Image], index: int, image: Image, image3: CoreImage) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.Anchor import Anchor
-        from playn.core.CoreImage import CoreImage
+method copy*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image, image3: CoreImage) {.base.} =
         try:
-            image2: Image = Image.createImageWH(int(image3.width()), int(image3.height()))
-            graphics: Graphics = image2.getGraphics()
+            let image2: Image = Image.createImageWH(int32(image3.width()), int32(image3.height()))
+            let graphics: Graphics = image2.getGraphics()
             graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT)
             imageArray[index] = image2
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION_LABEL + self.resourceCallbackStrings.DONE, self, self.resourceCallbackStrings.HANDLE_IMAGE)
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(jstr(this.commonStrings.EXCEPTION_LABEL) & jstr(this.resourceCallbackStrings.DONE), this, this.resourceCallbackStrings.HANDLE_IMAGE)
 
-    def reset(self) -> None:
-        size: int = len(self.alphaArray)
-        for index in range(0, size):
-            self.alphaArray[index] = True
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.Anchor import Anchor
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.microemu.device.playn.PlaynImage import PlaynImage
-# from org.microemu.device.ResourceCallbackStrings import ResourceCallbackStrings
-# from playn.core.Canvas import Canvas
-# from playn.core.CoreImage import CoreImage
-# from playn.core.ImageImpl import ImageImpl
-# from playn.html.HTMLPlaynUtil import HTMLPlaynUtil
+method reset*(this: ImageModifierUtil) {.base.} =
+        let size: int32 = this.alphaArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                this.alphaArray[index] = true
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageModifierUtil() {.used.} =
+        discard ImageModifierUtil.getInstanceOrCreate()
 
 

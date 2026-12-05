@@ -27,6 +27,7 @@ type
 
 proc newBasicArrayListCacheableInterfaceFactory*(): BasicArrayListCacheableInterfaceFactory
 method getInstance*(this: BasicArrayListCacheableInterfaceFactory, key: JObject): CacheableInterface {.discardable.}
+
 import org/allbinary/logic/util/cache/BasicArrayListCacheable as BasicArrayListCacheableModule
 export BasicArrayListCacheableModule
 

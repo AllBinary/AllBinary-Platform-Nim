@@ -29,6 +29,7 @@ proc newAnalogLocationInputProcessor*(): AnalogLocationInputProcessor
 method process*(this: AnalogLocationInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInput: AnalogLocationInput) {.base.}
 
 
+
 proc initAnalogLocationInputProcessor*(this: AnalogLocationInputProcessor) =
     discard
 

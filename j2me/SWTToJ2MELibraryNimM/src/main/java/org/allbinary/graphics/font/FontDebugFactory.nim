@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Font as FontModule
-export FontModule
+import javax/microedition/lcdui/Font as JQ_javax_microedition_lcdui_FontModule
+export JQ_javax_microedition_lcdui_FontModule
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 
@@ -27,7 +27,7 @@ type
 
 proc newFontDebugFactory*(): FontDebugFactory
 proc getInstance*(t: typedesc[FontDebugFactory]): FontDebugFactory {.discardable.}
-method setFont*(this: FontDebugFactory, font: Font, graphics: Graphics) {.base.}
+method setFont*(this: FontDebugFactory, font: JQ_javax_microedition_lcdui_FontModule.Font, graphics: Graphics) {.base.}
 
 
 var FontDebugFactory_instanceValue: FontDebugFactory
@@ -49,6 +49,12 @@ proc newFontDebugFactory*(): FontDebugFactory =
 proc getInstance*(t: typedesc[FontDebugFactory]): FontDebugFactory {.discardable.} =
         return FontDebugFactory.instance
 
-method setFont*(this: FontDebugFactory, font: Font, graphics: Graphics) {.base.} =
+method setFont*(this: FontDebugFactory, font: JQ_javax_microedition_lcdui_FontModule.Font, graphics: Graphics) {.base.} =
         graphics.setFont(font)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFontDebugFactory() {.used.} =
+        discard FontDebugFactory.getInstance()
+        discard FontDebugFactory.instance
+
 

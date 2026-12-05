@@ -1,148 +1,114 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.order
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/business/user/commerce/money/payment/Payment as PaymentModule
+export PaymentModule
+
+type
+    OrderHistoryInterface* = ref object of JObject
+
+proc newOrderHistoryInterface*(): OrderHistoryInterface = OrderHistoryInterface()
 
 
 
-# Java interface
-class OrderHistoryInterface:
-    
+method setUserName*(this: OrderHistoryInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setUserName")
 
-    def setUserName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setDefaultShippingAddress*(this: OrderHistoryInterface, shippingAddress: StreetAddress) {.base.} =
+        raise newJException("AbstractMethodError", "setDefaultShippingAddress")
 
-    def setDefaultShippingAddress(self, shippingAddress: StreetAddress) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        raise NotImplementedError()
-    
+method setBillingAddress*(this: OrderHistoryInterface, billingAddress: StreetAddress) {.base.} =
+        raise newJException("AbstractMethodError", "setBillingAddress")
 
-    def setBillingAddress(self, billingAddress: StreetAddress) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        raise NotImplementedError()
-    
+method setPaymentInfo*(this: OrderHistoryInterface, payment: Payment) {.base.} =
+        raise newJException("AbstractMethodError", "setPaymentInfo")
 
-    def setPaymentInfo(self, payment: Payment) -> None:
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        raise NotImplementedError()
-    
+method setShipDate*(this: OrderHistoryInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setShipDate")
 
-    def setShipDate(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setOrderDate*(this: OrderHistoryInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setOrderDate")
 
-    def setOrderDate(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTransDate*(this: OrderHistoryInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTransDate")
 
-    def setTransDate(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setCancelDate*(this: OrderHistoryInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setCancelDate")
 
-    def setCancelDate(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setStatus*(this: OrderHistoryInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStatus")
 
-    def setStatus(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSubTotal*(this: OrderHistoryInterface, value: Money) {.base.} =
+        raise newJException("AbstractMethodError", "setSubTotal")
 
-    def setSubTotal(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method setShippingCost*(this: OrderHistoryInterface, value: Money) {.base.} =
+        raise newJException("AbstractMethodError", "setShippingCost")
 
-    def setShippingCost(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method setTaxes*(this: OrderHistoryInterface, value: Money) {.base.} =
+        raise newJException("AbstractMethodError", "setTaxes")
 
-    def setTaxes(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method setTotal*(this: OrderHistoryInterface, value: Money) {.base.} =
+        raise newJException("AbstractMethodError", "setTotal")
 
-    def setTotal(self, value: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getUserName*(this: OrderHistoryInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserName")
 
-    def getUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getShippingAddress*(this: OrderHistoryInterface): StreetAddress {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingAddress")
 
-    def getShippingAddress(self) -> StreetAddress:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        raise NotImplementedError()
-    
+method getBillingAddress*(this: OrderHistoryInterface): StreetAddress {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getBillingAddress")
 
-    def getBillingAddress(self) -> StreetAddress:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        raise NotImplementedError()
-    
+method getPaymentInfo*(this: OrderHistoryInterface): Payment {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPaymentInfo")
 
-    def getPaymentInfo(self) -> Payment:
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        raise NotImplementedError()
-    
+method getShipDate*(this: OrderHistoryInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShipDate")
 
-    def getShipDate(self) -> str:
-        raise NotImplementedError()
-    
+method getOrderDate*(this: OrderHistoryInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOrderDate")
 
-    def getOrderDate(self) -> str:
-        raise NotImplementedError()
-    
+method getTransDate*(this: OrderHistoryInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTransDate")
 
-    def getTransDate(self) -> str:
-        raise NotImplementedError()
-    
+method getCancelDate*(this: OrderHistoryInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCancelDate")
 
-    def getCancelDate(self) -> str:
-        raise NotImplementedError()
-    
+method getStatus*(this: OrderHistoryInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStatus")
 
-    def getStatus(self) -> str:
-        raise NotImplementedError()
-    
+method getSubTotal*(this: OrderHistoryInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSubTotal")
 
-    def getSubTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getShippingCost*(this: OrderHistoryInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingCost")
 
-    def getShippingCost(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getTaxes*(this: OrderHistoryInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTaxes")
 
-    def getTaxes(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getTotal*(this: OrderHistoryInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTotal")
 
-    def getTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
-
-    def getPaymentMethod(self) -> str:
-        raise NotImplementedError()
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-
+method getPaymentMethod*(this: OrderHistoryInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPaymentMethod")
 

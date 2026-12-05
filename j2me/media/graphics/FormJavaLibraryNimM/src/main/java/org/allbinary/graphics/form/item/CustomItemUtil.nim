@@ -27,6 +27,7 @@ type
 proc newCustomItemUtil*(): CustomItemUtil
 proc getInstance*(t: typedesc[CustomItemUtil]): CustomItemUtil {.discardable.}
 
+
 var CustomItemUtil_instanceValue: CustomItemUtil
 var CustomItemUtil_instanceSet = false
 proc instance*(t: typedesc[CustomItemUtil]): CustomItemUtil =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[CustomItemUtil]): CustomItemUtil =
         CustomItemUtil_instanceSet = true
         CustomItemUtil_instanceValue = newCustomItemUtil()
     CustomItemUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCustomItemUtil(this: CustomItemUtil) =
@@ -49,4 +51,10 @@ proc newCustomItemUtil*(): CustomItemUtil =
 
 proc getInstance*(t: typedesc[CustomItemUtil]): CustomItemUtil {.discardable.} =
         return CustomItemUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCustomItemUtil() {.used.} =
+        discard CustomItemUtil.getInstance()
+        discard CustomItemUtil.instance
+
 

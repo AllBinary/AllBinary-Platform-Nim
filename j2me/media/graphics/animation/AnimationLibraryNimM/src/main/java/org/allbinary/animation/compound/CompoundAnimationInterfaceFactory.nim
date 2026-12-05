@@ -38,6 +38,7 @@ method createArray*(this: CompoundAnimationInterfaceFactory, size: int32): JArra
 method createAnimation*(this: CompoundAnimationInterfaceFactory, animationInterfaceArray: JArray[Animation]): Animation {.base, discardable.}
 method getBasicAnimationInterfaceFactoryInterfaceArray*(this: CompoundAnimationInterfaceFactory): JArray[AnimationInterfaceFactoryInterface] {.base, discardable.}
 method setInitialScale*(this: CompoundAnimationInterfaceFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 

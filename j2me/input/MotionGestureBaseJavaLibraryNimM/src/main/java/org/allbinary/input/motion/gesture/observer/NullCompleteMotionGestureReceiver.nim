@@ -31,6 +31,7 @@ type
 proc newNullCompleteMotionGestureReceiver*(): NullCompleteMotionGestureReceiver
 proc initNullCompleteMotionGestureReceiver*(this: NullCompleteMotionGestureReceiver)
 method onMotionGestureCompleted*(this: NullCompleteMotionGestureReceiver, list: BasicArrayList)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 

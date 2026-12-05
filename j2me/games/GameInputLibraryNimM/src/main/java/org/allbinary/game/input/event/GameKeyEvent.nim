@@ -41,6 +41,7 @@ method setOriginalKey*(this: GameKeyEvent, originalKey: int32) {.base.}
 method getGameActionKey*(this: GameKeyEvent): int32 {.base, discardable.}
 method setGameActionKey*(this: GameKeyEvent, gameActionKey: int32) {.base.}
 method getSourceId*(this: GameKeyEvent): int32 {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -53,6 +54,7 @@ proc NONE*(t: typedesc[GameKeyEvent]): GameKeyEvent =
         GameKeyEvent_NONESet = true
         GameKeyEvent_NONEValue = newGameKeyEvent(NullUtil.getInstance().NULL_OBJECT, -1, -1, -1, -1, false)
     GameKeyEvent_NONEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameKeyEvent(this: GameKeyEvent) =
@@ -111,6 +113,12 @@ method setGameActionKey*(this: GameKeyEvent, gameActionKey: int32) {.base.} =
 
 method getSourceId*(this: GameKeyEvent): int32 {.base, discardable.} =
         return this.sourceId
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyEvent() {.used.} =
+        discard GameKeyEvent.createEvent(default(JObject), default(int32), default(int32))
+        discard GameKeyEvent.NONE
+
 
 when declared(newGameKeyEventHook6):
     newGameKeyEventHook6 = proc (anyType: JObject, sourceId: int32, originalKey: int32, gameActionKey: int32, key: int32, repeated: bool): AllBinaryEventObject = newGameKeyEvent(anyType, sourceId, originalKey, gameActionKey, key, repeated)

@@ -27,6 +27,7 @@ proc newScreenRepaintUtil*(): ScreenRepaintUtil
 proc repaint*(t: typedesc[ScreenRepaintUtil], displayable: Displayable)
 
 
+
 proc initScreenRepaintUtil*(this: ScreenRepaintUtil) =
     discard
 
@@ -36,4 +37,9 @@ proc newScreenRepaintUtil*(): ScreenRepaintUtil =
 
 proc repaint*(t: typedesc[ScreenRepaintUtil], displayable: Displayable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckScreenRepaintUtil() {.used.} =
+        ScreenRepaintUtil.repaint(default(Displayable))
+
 

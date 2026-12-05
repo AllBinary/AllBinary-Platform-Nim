@@ -1,129 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/advertisement/image/AdvertisementImageInterface as AdvertisementImageInterfaceModule
+export AdvertisementImageInterfaceModule
+import org/allbinary/business/advertisement/product/AdvertisementProductInterface as AdvertisementProductInterfaceModule
+export AdvertisementProductInterfaceModule
+import org/allbinary/business/advertisement/thumbnail/AdvertisementThumbnailInterface as AdvertisementThumbnailInterfaceModule
+export AdvertisementThumbnailInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/logic/control/contraints/display/browser/DisplayInBrowserContraintsInterface as DisplayInBrowserContraintsInterfaceModule
+export DisplayInBrowserContraintsInterfaceModule
+
+type
+    AdvertisementInterface* = ref object of JObject
+
+proc newAdvertisementInterface*(): AdvertisementInterface = AdvertisementInterface()
 
 
 
-# Java interface
-class AdvertisementInterface:
-    
+method getArtist*(this: AdvertisementInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getArtist")
 
-    def getArtist(self) -> str:
-        raise NotImplementedError()
-    
+method getArtistLink*(this: AdvertisementInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getArtistLink")
 
-    def getArtistLink(self) -> str:
-        raise NotImplementedError()
-    
+method getTitle*(this: AdvertisementInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTitle")
 
-    def getTitle(self) -> str:
-        raise NotImplementedError()
-    
+method getDateAdded*(this: AdvertisementInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDateAdded")
 
-    def getDateAdded(self) -> str:
-        raise NotImplementedError()
-    
+method getDirectory*(this: AdvertisementInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDirectory")
 
-    def getDirectory(self) -> str:
-        raise NotImplementedError()
-    
+method getFramedLink*(this: AdvertisementInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFramedLink")
 
-    def getFramedLink(self) -> str:
-        raise NotImplementedError()
-    
+method getListPrice*(this: AdvertisementInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getListPrice")
 
-    def getListPrice(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getOurPrice*(this: AdvertisementInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOurPrice")
 
-    def getOurPrice(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getRank*(this: AdvertisementInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRank")
 
-    def getRank(self) -> int:
-        raise NotImplementedError()
-    
+method getImage*(this: AdvertisementInterface): AdvertisementImageInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getImage")
 
-    def getImage(self) -> AdvertisementImageInterface:
-        from org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
-        raise NotImplementedError()
-    
+method getProduct*(this: AdvertisementInterface): AdvertisementProductInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProduct")
 
-    def getProduct(self) -> AdvertisementProductInterface:
-        from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
-        raise NotImplementedError()
-    
+method getThumbnail*(this: AdvertisementInterface): AdvertisementThumbnailInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getThumbnail")
 
-    def getThumbnail(self) -> AdvertisementThumbnailInterface:
-        from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
-        raise NotImplementedError()
-    
+method getDisplayInBrowserContraintsInterface*(this: AdvertisementInterface): DisplayInBrowserContraintsInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDisplayInBrowserContraintsInterface")
 
-    def getDisplayInBrowserContraintsInterface(self) -> DisplayInBrowserContraintsInterface:
-        from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
-        raise NotImplementedError()
-    
+method setArtist*(this: AdvertisementInterface, artist: string) {.base.} =
+        raise newJException("AbstractMethodError", "setArtist")
 
-    def setArtist(self, artist: str) -> None:
-        raise NotImplementedError()
-    
+method setArtistLink*(this: AdvertisementInterface, artistLink: string) {.base.} =
+        raise newJException("AbstractMethodError", "setArtistLink")
 
-    def setArtistLink(self, artistLink: str) -> None:
-        raise NotImplementedError()
-    
+method setTitle*(this: AdvertisementInterface, title: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTitle")
 
-    def setTitle(self, title: str) -> None:
-        raise NotImplementedError()
-    
+method setDateAdded*(this: AdvertisementInterface, dateAdded: string) {.base.} =
+        raise newJException("AbstractMethodError", "setDateAdded")
 
-    def setDateAdded(self, dateAdded: str) -> None:
-        raise NotImplementedError()
-    
+method setDirectory*(this: AdvertisementInterface, directory: string) {.base.} =
+        raise newJException("AbstractMethodError", "setDirectory")
 
-    def setDirectory(self, directory: str) -> None:
-        raise NotImplementedError()
-    
+method setFramedLink*(this: AdvertisementInterface, framedLink: string) {.base.} =
+        raise newJException("AbstractMethodError", "setFramedLink")
 
-    def setFramedLink(self, framedLink: str) -> None:
-        raise NotImplementedError()
-    
+method setRank*(this: AdvertisementInterface, rank: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setRank")
 
-    def setRank(self, rank: int) -> None:
-        raise NotImplementedError()
-    
+method setImage*(this: AdvertisementInterface, AdvertisementImageInterface: AdvertisementImageInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setImage")
 
-    def setImage(self, AdvertisementImageInterface: AdvertisementImageInterface) -> None:
-        from org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
-        raise NotImplementedError()
-    
+method setProduct*(this: AdvertisementInterface, AdvertisementProductInterface: AdvertisementProductInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setProduct")
 
-    def setProduct(self, AdvertisementProductInterface: AdvertisementProductInterface) -> None:
-        from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
-        raise NotImplementedError()
-    
-
-    def setThumbnail(self, AdvertisementThumbnailInterface: AdvertisementThumbnailInterface) -> None:
-        from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
-        raise NotImplementedError()
-# from org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
-# from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
-# from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
-
+method setThumbnail*(this: AdvertisementInterface, AdvertisementThumbnailInterface: AdvertisementThumbnailInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setThumbnail")
 

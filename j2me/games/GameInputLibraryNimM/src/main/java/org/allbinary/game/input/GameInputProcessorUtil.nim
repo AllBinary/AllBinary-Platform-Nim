@@ -25,6 +25,7 @@ type
 
 proc newGameInputProcessorUtil*(): GameInputProcessorUtil
 proc init*(t: typedesc[GameInputProcessorUtil], inputProcessorArray: JArray[GameInputProcessor])
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 
@@ -46,4 +47,9 @@ proc init*(t: typedesc[GameInputProcessorUtil], inputProcessorArray: JArray[Game
                 var inputProcessorCanBeNull: GameInputProcessor = inputProcessorArray[index]
                 if (jIsNil(inputProcessorCanBeNull)):
                     inputProcessorArray[index] = noInputProcessor
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInputProcessorUtil() {.used.} =
+        GameInputProcessorUtil.init(default(JArray[GameInputProcessor]))
+
 

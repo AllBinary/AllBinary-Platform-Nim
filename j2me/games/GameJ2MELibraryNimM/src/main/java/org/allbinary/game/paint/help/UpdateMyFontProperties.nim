@@ -29,6 +29,7 @@ type
         charHeight*: int32
 
 proc newUpdateMyFontProperties*(): UpdateMyFontProperties
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

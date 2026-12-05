@@ -1,126 +1,142 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import views/admin/inventory/listings/InventoryViewSearchInterface as InventoryViewSearchInterfaceModule
+export InventoryViewSearchInterfaceModule
 
-from views.admin.inventory.listings.InventoryViewSearchInterface import InventoryViewSearchInterface
+type
+    InventorySearch* = ref object of InventoryViewSearchInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        basicItemData*: BasicItemData
+        searchRequest*: SearchRequest
+
+proc newInventorySearch*(searchRequest: SearchRequest): InventorySearch
+proc initInventorySearch*(this: InventorySearch, searchRequest: SearchRequest)
+method searchSingleStaticPage*(this: InventorySearch): string {.discardable.}
+method searchSingleDynamicPage*(this: InventorySearch): string {.discardable.}
+method search*(this: InventorySearch): JArray[string] {.discardable.}
+method getProduct*(this: InventorySearch, product: string): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/data/tables/staticpages/StaticPagesEntity as StaticPagesEntityModule
+export StaticPagesEntityModule
+import org/allbinary/logic/control/search/SearchParams as SearchParamsModule
+export SearchParamsModule
+import org/allbinary/logic/io/InputOutputTypeData as InputOutputTypeDataModule
+export InputOutputTypeDataModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/generic/inventory/InventorySearchUtil as InventorySearchUtilModule
+export InventorySearchUtilModule
+import views/generic/inventory/InventorySearchProductUtil as InventorySearchProductUtilModule
+export InventorySearchProductUtilModule
 
 
-class InventorySearch(InventoryViewSearchInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.searchRequest: SearchRequest = None
+# Java field initializers run after the base initializer
+proc initFieldsInventorySearch(this: InventorySearch) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
+    discard
 
-    def __init__(self, searchRequest: SearchRequest) -> None:
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        super().__init__()
-        self._init_fields()
-        self.searchRequest = searchRequest
-    
+proc initInventorySearch*(this: InventorySearch, searchRequest: SearchRequest) =
+        discard
+        this.initFieldsInventorySearch()
+        this.searchRequest = searchRequest
 
-    # throws Exception
-    def searchSingleStaticPage(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.data.tables.staticpages.StaticPagesEntity import StaticPagesEntity
-        from org.allbinary.logic.control.search.SearchParams import SearchParams
-        from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.string.CommonSeps import CommonSeps
+proc newInventorySearch*(searchRequest: SearchRequest): InventorySearch =
+    result = InventorySearch()
+    initInventorySearch(result, searchRequest)
+
+method searchSingleStaticPage*(this: InventorySearch): string {.discardable.} =
         try:
-            storeFront: StoreFrontInterface = self.searchRequest.getStoreFront()
-            searchParams: SearchParams = self.searchRequest.getParams()
-            columnValueHashMap: HashMap = searchParams.get()
-            file: str = StaticPagesEntity().getFile(storeFront.getName(), Replace("-", CommonSeps.getInstance().SPACE).all(columnValueHashMap.get(self.basicItemData.KEYWORDS)))
+            var storeFront: StoreFrontInterface = this.searchRequest.getStoreFront()
+            var searchParams: SearchParams = this.searchRequest.getParams()
+            var columnValueHashMap: HashMap = searchParams.get()
+            var file: string = newStaticPagesEntity().getFile(storeFront.getName(), newReplace("-", CommonSeps.getInstance().SPACE).all(jstr(columnValueHashMap.get(this.basicItemData.KEYWORDS))))
             if StringValidationUtil.getInstance().isEmpty(file):
-                return None
+                return ""
             else:
-                stringBuffer: StringMaker = StringMaker()
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append(storeFront.getCurrentHostName())
                 stringBuffer.append(storeFront.getCurrentHostNamePath())
                 stringBuffer.append(storeFront.getStaticPath())
                 stringBuffer.append(file)
-                stringBuffer.append(self.searchRequest.getParams().getEndPage())
+                stringBuffer.append(this.searchRequest.getParams().getEndPage())
                 stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
                 stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT)
-                filePath: str = Replace(CommonSeps.getInstance().SPACE, "%20").all(str(stringBuffer))
+                var filePath: string = newReplace(CommonSeps.getInstance().SPACE, "%20").all(stringBuffer.toString())
                 return filePath
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "searchSingleStaticPage", e)
-            raise Exception("Failed retrieve Single Product Page Static")
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
+                this.logUtil.put(this.commonStrings.FAILURE, this, "searchSingleStaticPage", e)
+            raise newJException("Exception", "Failed retrieve Single Product Page Static")
 
-    # throws Exception
-    def searchSingleDynamicPage(self) -> str:
+method searchSingleDynamicPage*(this: InventorySearch): string {.discardable.} =
         try:
-            str_: list[str] = self.search()
-            return str_[int(self.searchRequest.getParams().getStartPageInt())]
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "searchSingleDynamicPage", e)
-            raise Exception("Failed retrieve Single Product Page Dynamically")
-    
+            var str: JArray[string] = this.search()
+            return str[this.searchRequest.getParams().getStartPageInt().intValue()]
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.FAILURE, this, "searchSingleDynamicPage", e)
+            raise newJException("Exception", "Failed retrieve Single Product Page Dynamically")
 
-    # throws Exception
-    def search(self) -> list[str]:
-        from views.generic.inventory.InventorySearchUtil import InventorySearchUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        inventorySearchUtil: InventorySearchUtil = InventorySearchUtil.getInstance()
-        vector: BasicArrayList = inventorySearchUtil.getBasicItemIdColumn(self.searchRequest)
-        return inventorySearchUtil.search(abeClientInformation, self.searchRequest, vector)
-    
+method search*(this: InventorySearch): JArray[string] {.discardable.} =
+        let abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        let inventorySearchUtil: InventorySearchUtil = InventorySearchUtil.getInstance()
+        let vector: BasicArrayList = inventorySearchUtil.getBasicItemIdColumn(this.searchRequest)
+        return inventorySearchUtil.search(abeClientInformation, this.searchRequest, vector)
 
-    # throws Exception
-    def getProduct(self, product: str) -> str:
-        from views.generic.inventory.InventorySearchProductUtil import InventorySearchProductUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        return InventorySearchProductUtil.getInstance().getProduct(abeClientInformation, self.searchRequest, product)
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.data.tables.staticpages.StaticPagesEntity import StaticPagesEntity
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchParams import SearchParams
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-# from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method getProduct*(this: InventorySearch, product: string): string {.discardable.} =
+        let abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        return InventorySearchProductUtil.getInstance().getProduct(abeClientInformation, this.searchRequest, product)
 

@@ -29,6 +29,7 @@ proc newGameConfigurationGauge*(gameConfiguration: GameConfiguration): GameConfi
 proc initGameConfigurationGauge*(this: GameConfigurationGauge, gameConfiguration: GameConfiguration)
 
 
+
 proc initGameConfigurationGauge*(this: GameConfigurationGauge, gameConfiguration: GameConfiguration) =
         initGauge(this, gameConfiguration.getName(), gameConfiguration.isModifiable().booleanValue(), gameConfiguration.getMaxValue().intValue() - gameConfiguration.getMinValue().intValue(), gameConfiguration.getValue().intValue() - gameConfiguration.getMinValue().intValue())
 

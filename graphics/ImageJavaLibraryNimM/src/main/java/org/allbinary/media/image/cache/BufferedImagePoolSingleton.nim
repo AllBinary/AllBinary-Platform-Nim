@@ -1,62 +1,87 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.cache
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/cache/PoolInterface as PoolInterfaceModule
+export PoolInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static_block
+type
+    BufferedImagePoolSingleton* = ref object of JObject
+
+proc newBufferedImagePoolSingleton*(): BufferedImagePoolSingleton
+proc initBufferedImagePoolSingleton*(this: BufferedImagePoolSingleton)
+proc getInstance*(t: typedesc[BufferedImagePoolSingleton]): PoolInterface {.discardable.}
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/cache/CachePolicyFactory as CachePolicyFactoryModule
+export CachePolicyFactoryModule
+import org/allbinary/logic/util/cache/PoolInterfaceFactory as PoolInterfaceFactoryModule
+export PoolInterfaceFactoryModule
+import org/allbinary/logic/util/cache/PoolTypeFactory as PoolTypeFactoryModule
+export PoolTypeFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/cache/BufferedImageCacheableFactory as BufferedImageCacheableFactoryModule
+export BufferedImageCacheableFactoryModule
+
+var BufferedImagePoolSingleton_poolInterfaceValue: PoolInterface
+var BufferedImagePoolSingleton_poolInterfaceSet = false
+proc poolInterface*(t: typedesc[BufferedImagePoolSingleton]): PoolInterface =
+    if not BufferedImagePoolSingleton_poolInterfaceSet:
+        BufferedImagePoolSingleton_poolInterfaceSet = true
+        BufferedImagePoolSingleton_poolInterfaceValue = nil
+    BufferedImagePoolSingleton_poolInterfaceValue
+proc `poolInterface=`*(t: typedesc[BufferedImagePoolSingleton], value: PoolInterface) =
+    BufferedImagePoolSingleton_poolInterfaceSet = true
+    BufferedImagePoolSingleton_poolInterfaceValue = value
 
 
-class BufferedImagePoolSingleton:
-    poolInterface: PoolInterface = None
-    
-
-    @staticmethod
-    def _static_init() -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-        from org.allbinary.logic.util.cache.PoolInterfaceFactory import PoolInterfaceFactory
-        from org.allbinary.logic.util.cache.PoolTypeFactory import PoolTypeFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        STATIC_BLOCK: str = "Static Block"
-        instance: str = "BufferedImagePoolSingleton"
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerBufferedImagePoolSingleton() =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let STATIC_BLOCK: string = "Static Block"
+        let instance: string = "BufferedImagePoolSingleton"
         try:
             logUtil.putF(commonStrings.START, instance, STATIC_BLOCK)
-            BufferedImagePoolSingleton.poolInterface = PoolInterfaceFactory.getInstance(BufferedImageCacheableFactory(), PoolTypeFactory.getInstance().VECTOR_POOL, CachePolicyFactory.getInstance().MAX_TIME_THOUSAND_MAX)
+            BufferedImagePoolSingleton.poolInterface = PoolInterfaceFactory.getInstance(newBufferedImageCacheableFactory(), PoolTypeFactory.getInstance().VECTOR_POOL, CachePolicyFactory.getInstance().MAX_TIME_THOUSAND_MAX)
             logUtil.putF(commonStrings.END, instance, STATIC_BLOCK)
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-    
+staticInitializerBufferedImagePoolSingleton()
 
-    def __init__(self) -> None:
-        pass
-    
 
-    @staticmethod
-    def getInstance() -> PoolInterface:
-        from org.allbinary.logic.util.cache.PoolInterface import PoolInterface
+proc initBufferedImagePoolSingleton*(this: BufferedImagePoolSingleton) =
+        discard
+        discard
+
+proc newBufferedImagePoolSingleton*(): BufferedImagePoolSingleton =
+    result = BufferedImagePoolSingleton()
+    initBufferedImagePoolSingleton(result)
+
+proc getInstance*(t: typedesc[BufferedImagePoolSingleton]): PoolInterface {.discardable.} =
         return BufferedImagePoolSingleton.poolInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-# from org.allbinary.logic.util.cache.PoolInterface import PoolInterface
-# from org.allbinary.logic.util.cache.PoolInterfaceFactory import PoolInterfaceFactory
-# from org.allbinary.logic.util.cache.PoolTypeFactory import PoolTypeFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.media.image.cache.BufferedImageCacheableFactory import BufferedImageCacheableFactory
 
+when defined(jStaticCheck):
+    proc jStaticCheckBufferedImagePoolSingleton() {.used.} =
+        discard BufferedImagePoolSingleton.getInstance()
+        discard BufferedImagePoolSingleton.poolInterface
 
-lazy_static_block(BufferedImagePoolSingleton, ("poolInterface", ), BufferedImagePoolSingleton._static_init)
 

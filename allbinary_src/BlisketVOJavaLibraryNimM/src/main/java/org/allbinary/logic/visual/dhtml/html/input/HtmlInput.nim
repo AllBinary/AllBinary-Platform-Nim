@@ -1,75 +1,99 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/dhtml/html/HtmlTag as HtmlTagModule
+export HtmlTagModule
 
-from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
+type
+    HtmlInput* = ref object of HtmlTag
+        END*: string
+        STARTINPUT*: string
+        ENDINPUT*: string
+        TYPE*: string
+        NAME*: string
+        before*: string
+        `type`*: string
+        name*: string
+        after*: string
+
+proc newHtmlInput*(before: string, `type`: string, name: string, after: string): HtmlInput
+proc initHtmlInput*(this: HtmlInput, before: string, `type`: string, name: string, after: string)
+method toString*(this: HtmlInput): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class HtmlInput(HtmlTag):
-
-    def _init_fields(self) -> None:
-        self.END: str = ">"
-        self.STARTINPUT: str = "<INPUT "
-        self.ENDINPUT: str = "</INPUT>"
-        self.TYPE: str = "TYPE=\""
-        self.NAME: str = "NAME=\""
-        self.before: str = None
-        self.type_: str = None
-        self.name: str = None
-        self.after: str = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlInput(this: HtmlInput) =
+    this.END = ">"
+    this.STARTINPUT = "<INPUT "
+    this.ENDINPUT = "</INPUT>"
+    this.TYPE = "TYPE=\""
+    this.NAME = "NAME=\""
     
-
-    def __init__(self, before: str, type_: str, name: str, after: str) -> None:
-        super().__init__()
-        self._init_fields()
-        self.before = before
-        self.type_ = type_
-        self.name = name
-        self.after = after
     
+    
+    
+    discard
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        result: str = stringUtil.EMPTY_STRING
-        attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
-        attributeSize: int = len(attributeKeys)
-        result = self.before
-        result += self.STARTINPUT
-        result += self.TYPE
-        result += self.type_
-        result += "\" "
-        result += self.NAME
-        result += self.name
-        result += "\" "
-        for i in range(0, attributeSize):
-            key: str = attributeKeys[i]
-            value: str = self.otherAttributes.get(key)
-            if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                result += key
-                result += "=\""
-                result += value
-                result += "\" "
-        result += self.END
-        result += self.ENDINPUT
-        result += self.after
-        return result
+proc initHtmlInput*(this: HtmlInput, before: string, `type`: string, name: string, after: string) =
+        initHtmlTag(this)
+        this.initFieldsHtmlInput()
+        this.before = before
+        this.`type` = `type`
+        this.name = name
+        this.after = after
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringUtil import StringUtil
+proc newHtmlInput*(before: string, `type`: string, name: string, after: string): HtmlInput =
+    result = HtmlInput()
+    initHtmlInput(result, before, `type`, name, after)
 
+method toString*(this: HtmlInput): string {.discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var jresult: string = stringUtil.EMPTY_STRING
+        var attributeKeys: JArray[JObject] = this.otherAttributes.keySet().toArray()
+        var attributeSize: int32 = attributeKeys.length
+        jresult = this.before
+        jresult = jresult & jstr(this.STARTINPUT)
+        jresult = jresult & jstr(this.TYPE)
+        jresult = jresult & jstr(this.`type`)
+        jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.NAME)
+        jresult = jresult & jstr(this.name)
+        jresult = jresult & jstr("\" ")
+        block:
+            var i: int32 = 0
+            while i < attributeSize:
+                defer: i = i +% 1
+                var key: string = jstr(attributeKeys[i])
+                var value: string = jstr(this.otherAttributes.get(key))
+                if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
+                    jresult = jresult & jstr(key)
+                    jresult = jresult & jstr("=\"")
+                    jresult = jresult & jstr(value)
+                    jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.END)
+        jresult = jresult & jstr(this.ENDINPUT)
+        jresult = jresult & jstr(this.after)
+        return jresult
+
+when declared(newHtmlInputHook4):
+    newHtmlInputHook4 = proc (before: string, `type`: string, name: string, after: string): HtmlTag = newHtmlInput(before, `type`, name, after)
 

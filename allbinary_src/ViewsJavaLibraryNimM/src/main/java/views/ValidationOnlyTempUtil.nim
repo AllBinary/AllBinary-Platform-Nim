@@ -1,63 +1,86 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
 
 #Replace when validation node is added
-class ValidationOnlyTempUtil:
-    instance: ValidationOnlyTempUtil = None
+type
+    ValidationOnlyTempUtil* = ref object of JObject
+        logUtil*: LogUtil
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc newValidationOnlyTempUtil*(): ValidationOnlyTempUtil
+proc initValidationOnlyTempUtil*(this: ValidationOnlyTempUtil)
+proc getInstance*(t: typedesc[ValidationOnlyTempUtil]): ValidationOnlyTempUtil {.discardable.}
+method view*(this: ValidationOnlyTempUtil, validationComponentInterface: ValidationComponentInterface): string {.base, discardable.}
 
-    @staticmethod
-    def getInstance() -> ValidationOnlyTempUtil:
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var ValidationOnlyTempUtil_instanceValue: ValidationOnlyTempUtil
+var ValidationOnlyTempUtil_instanceSet = false
+proc instance*(t: typedesc[ValidationOnlyTempUtil]): ValidationOnlyTempUtil =
+    if not ValidationOnlyTempUtil_instanceSet:
+        ValidationOnlyTempUtil_instanceSet = true
+        ValidationOnlyTempUtil_instanceValue = newValidationOnlyTempUtil()
+    ValidationOnlyTempUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsValidationOnlyTempUtil(this: ValidationOnlyTempUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
+
+proc getInstance*(t: typedesc[ValidationOnlyTempUtil]): ValidationOnlyTempUtil {.discardable.} =
         return ValidationOnlyTempUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initValidationOnlyTempUtil*(this: ValidationOnlyTempUtil) =
+        this.initFieldsValidationOnlyTempUtil()
+        discard
 
-    # throws Exception
-    def view(self, validationComponentInterface: ValidationComponentInterface) -> str:
-        from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
+proc newValidationOnlyTempUtil*(): ValidationOnlyTempUtil =
+    result = ValidationOnlyTempUtil()
+    initValidationOnlyTempUtil(result)
+
+method view*(this: ValidationOnlyTempUtil, validationComponentInterface: ValidationComponentInterface): string {.base, discardable.} =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + validationComponentInterface.getTransformInfoInterface().getName(), self, "view()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("View Name: ") & jstr(validationComponentInterface.getTransformInfoInterface().getName()), this, "view()")
             return StringUtil.getInstance().EMPTY_STRING
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, "view()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckValidationOnlyTempUtil() {.used.} =
+        discard ValidationOnlyTempUtil.getInstance()
+        discard ValidationOnlyTempUtil.instance
 
-def _ValidationOnlyTempUtil_instance() -> object:
-    return ValidationOnlyTempUtil()
-
-lazy_static(ValidationOnlyTempUtil, "instance", _ValidationOnlyTempUtil_instance)
 

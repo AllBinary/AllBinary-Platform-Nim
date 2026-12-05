@@ -31,6 +31,7 @@ proc newDemoGameMidletStateFactory*(): DemoGameMidletStateFactory
 proc initDemoGameMidletStateFactory*(this: DemoGameMidletStateFactory)
 proc getInstance*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateFactory {.discardable.}
 
+
 var DemoGameMidletStateFactory_STATEValue: DemoGameMidletStateFactory
 var DemoGameMidletStateFactory_STATESet = false
 proc STATE*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateFactory =
@@ -41,6 +42,7 @@ proc STATE*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateFactory
 proc `STATE=`*(t: typedesc[DemoGameMidletStateFactory], value: DemoGameMidletStateFactory) =
     DemoGameMidletStateFactory_STATESet = true
     DemoGameMidletStateFactory_STATEValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDemoGameMidletStateFactory(this: DemoGameMidletStateFactory) =
@@ -60,4 +62,10 @@ proc newDemoGameMidletStateFactory*(): DemoGameMidletStateFactory =
 
 proc getInstance*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateFactory {.discardable.} =
         return DemoGameMidletStateFactory.STATE
+
+when defined(jStaticCheck):
+    proc jStaticCheckDemoGameMidletStateFactory() {.used.} =
+        discard DemoGameMidletStateFactory.getInstance()
+        discard DemoGameMidletStateFactory.STATE
+
 

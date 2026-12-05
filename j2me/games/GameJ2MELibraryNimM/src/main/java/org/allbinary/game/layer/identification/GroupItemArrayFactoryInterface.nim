@@ -25,6 +25,9 @@ export ABCustomItemModule
 type
     GroupItemArrayFactoryInterface* = ref object of JObject
 
+proc newGroupItemArrayFactoryInterface*(): GroupItemArrayFactoryInterface = GroupItemArrayFactoryInterface()
+
+
 
 method getInstance*(this: GroupItemArrayFactoryInterface, groupInterface: Group): JArray[ABCustomItem] {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

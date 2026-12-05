@@ -28,6 +28,7 @@ proc initTracking*(this: Tracking)
 method paint*(this: Tracking, graphics: Graphics) {.base.}
 
 
+
 proc initTracking*(this: Tracking) =
         discard
         discard

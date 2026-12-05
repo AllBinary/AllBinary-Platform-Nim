@@ -26,8 +26,9 @@ type
 proc newABHashSet*(): ABHashSet
 
 
+
 proc initABHashSet*(this: ABHashSet) =
-    initHashSet(this)
+    when declared(initHashSet): initHashSet(this)
 
 proc newABHashSet*(): ABHashSet =
     result = ABHashSet()

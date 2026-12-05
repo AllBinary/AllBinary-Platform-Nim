@@ -34,6 +34,7 @@ proc newSpriteFactory*(): SpriteFactory
 proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.}
 method createSprite*(this: SpriteFactory, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.}
 
+
 var SpriteFactory_instanceValue: SpriteFactory
 var SpriteFactory_instanceSet = false
 proc instance*(t: typedesc[SpriteFactory]): SpriteFactory =
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[SpriteFactory]): SpriteFactory =
         SpriteFactory_instanceSet = true
         SpriteFactory_instanceValue = newSpriteFactory()
     SpriteFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSpriteFactory(this: SpriteFactory) =
@@ -59,4 +61,10 @@ proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.} =
 
 method createSprite*(this: SpriteFactory, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.} =
         return newSprite(image, frameWidth, frameHeight)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSpriteFactory() {.used.} =
+        discard SpriteFactory.getInstance()
+        discard SpriteFactory.instance
+
 

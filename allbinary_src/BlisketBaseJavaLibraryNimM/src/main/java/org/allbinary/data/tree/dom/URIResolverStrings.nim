@@ -1,47 +1,72 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    URIResolverStrings* = ref object of JObject
+        IMPORT_URL*: string
+        ATTEMPT*: string
+        BASE*: string
+        NEW_PATH*: string
+        NOTE*: string
+        URL_GLOBAL*: string
+        REQUIRED_EXTENSION*: string
+        RESOLVE*: string
+
+proc newURIResolverStrings*(): URIResolverStrings
+proc getInstance*(t: typedesc[URIResolverStrings]): URIResolverStrings {.discardable.}
 
 
-class URIResolverStrings:
-    instance: URIResolverStrings = None
+var URIResolverStrings_instanceValue: URIResolverStrings
+var URIResolverStrings_instanceSet = false
+proc instance*(t: typedesc[URIResolverStrings]): URIResolverStrings =
+    if not URIResolverStrings_instanceSet:
+        URIResolverStrings_instanceSet = true
+        URIResolverStrings_instanceValue = newURIResolverStrings()
+    URIResolverStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        self.IMPORT_URL: str = "/{import url}"
-        self.ATTEMPT: str = "attempt to use xsl:import: href="
-        self.BASE: str = "\nBase= "
-        self.NEW_PATH: str = "\nNew path= "
-        self.NOTE: str = "\nNote: "
-        self.URL_GLOBAL: str = " is a urlglobal"
-        self.REQUIRED_EXTENSION: str = "\nRequired Extension: "
-        self.RESOLVE: str = "resolve"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsURIResolverStrings(this: URIResolverStrings) =
+    this.IMPORT_URL = "/{import url}"
+    this.ATTEMPT = "attempt to use xsl:import: href="
+    this.BASE = "\nBase= "
+    this.NEW_PATH = "\nNew path= "
+    this.NOTE = "\nNote: "
+    this.URL_GLOBAL = " is a urlglobal"
+    this.REQUIRED_EXTENSION = "\nRequired Extension: "
+    this.RESOLVE = "resolve"
+    discard
 
-    @staticmethod
-    def getInstance() -> URIResolverStrings:
+proc initURIResolverStrings*(this: URIResolverStrings) =
+    this.initFieldsURIResolverStrings()
+
+proc newURIResolverStrings*(): URIResolverStrings =
+    result = URIResolverStrings()
+    initURIResolverStrings(result)
+
+proc getInstance*(t: typedesc[URIResolverStrings]): URIResolverStrings {.discardable.} =
         return URIResolverStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckURIResolverStrings() {.used.} =
+        discard URIResolverStrings.getInstance()
+        discard URIResolverStrings.instance
 
-def _URIResolverStrings_instance() -> object:
-    return URIResolverStrings()
-
-lazy_static(URIResolverStrings, "instance", _URIResolverStrings_instance)
 

@@ -43,6 +43,7 @@ proc initTouchButtonInput*(this: TouchButtonInput, id: int32, name: string)
 method update*(this: TouchButtonInput, inputToGameKeyMapping: InputToGameKeyMapping) {.base.}
 method getSourceId*(this: TouchButtonInput): int32 {.discardable.}
 method getGameKeyEvent*(this: TouchButtonInput): GameKeyEvent {.base, discardable.}
+
 import org/allbinary/game/input/GameKey as GameKeyModule
 export GameKeyModule
 import org/allbinary/game/input/InputFactory as InputFactoryModule

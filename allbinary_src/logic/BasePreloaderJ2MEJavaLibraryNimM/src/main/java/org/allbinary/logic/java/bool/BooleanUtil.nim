@@ -30,6 +30,7 @@ proc getInstance*(t: typedesc[BooleanUtil]): BooleanUtil {.discardable.}
 method getFromString*(this: BooleanUtil, booleanString: string): bool {.base, discardable.}
 method isStringBoolean*(this: BooleanUtil, booleanString: string): bool {.base, discardable.}
 method toStringFromBooleanArray*(this: BooleanUtil, booleanArray: JArray[bool]): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[BooleanUtil]): BooleanUtil =
         BooleanUtil_instanceSet = true
         BooleanUtil_instanceValue = newBooleanUtil()
     BooleanUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBooleanUtil(this: BooleanUtil) =
@@ -90,4 +92,10 @@ method toStringFromBooleanArray*(this: BooleanUtil, booleanArray: JArray[bool]):
                 defer: index = index +% 1
                 stringMaker.appendboolean(booleanArray[index])
         return stringMaker.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckBooleanUtil() {.used.} =
+        discard BooleanUtil.getInstance()
+        discard BooleanUtil.instance
+
 

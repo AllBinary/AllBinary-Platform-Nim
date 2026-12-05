@@ -1,329 +1,315 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/category/hierarchy/CategoryHierarchyInterface as CategoryHierarchyInterfaceModule
+export CategoryHierarchyInterfaceModule
+import org/allbinary/business/category/properties/CategoryPropertiesFactoryInterface as CategoryPropertiesFactoryInterfaceModule
+export CategoryPropertiesFactoryInterfaceModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
 
-import threading
-from org.allbinary.business.category.CategoryInterface import CategoryInterface
+type
+    Category* = ref object of CategoryInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        categoryHierarchyInterface*: CategoryHierarchyInterface
+        categoryPropertiesInterface*: CategoryPropertiesInterface
+        childCategoryVector*: BasicArrayList
+        typeVector*: BasicArrayList
+        PROPERTIES*: int32
+        CATEGORY*: int32
+
+proc newCategory*(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): Category
+proc newCategory*(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32): Category
+proc newCategory*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): Category
+proc initCategory*(this: Category, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface)
+proc initCategory*(this: Category, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32)
+proc initCategory*(this: Category, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface)
+method getKey*(this: Category): JObject {.discardable.}
+method getRootFilePath*(this: Category): AbPath {.discardable.}
+method getFilePath*(this: Category): AbPath {.discardable.}
+method getWebAppPath*(this: Category): AbPath {.discardable.}
+method getPath*(this: Category): AbPath {.discardable.}
+method addChildProperty*(this: Category, categoryPropertiesInterface: CategoryPropertiesInterface): bool {.discardable.}
+method addChild*(this: Category, categoryInterface: CategoryInterface): bool {.discardable.}
+method getChildNodes*(this: Category): BasicArrayList {.discardable.}
+method removeChild*(this: Category, categoryInterface: CategoryInterface): bool {.discardable.}
+method removal*(this: Category, removalVector: BasicArrayList) {.base.}
+method removeDuplicateChild*(this: Category, categoryInterface: CategoryInterface): bool {.base, discardable.}
+method isLeaf*(this: Category): bool {.discardable.}
+method getProperties*(this: Category): CategoryPropertiesInterface {.discardable.}
+method setProperties*(this: Category, categoryPropertiesInterface: CategoryPropertiesInterface)
+method getHierarchy*(this: Category): CategoryHierarchyInterface {.discardable.}
+method setHierarchy*(this: Category, categoryHierarchyInterface: CategoryHierarchyInterface)
+method isValid*(this: Category): bool {.base, discardable.}
+method toValidationInfoDoc*(this: Category): Document {.base, discardable.}
+method toValidationInfoNode*(this: Category, document: Document): Node {.base, discardable.}
+method validationInfo*(this: Category): string {.base, discardable.}
+method toHashMap*(this: Category): HashMap {.discardable.}
+method toVector*(this: Category): BasicArrayList {.discardable.}
+method log*(this: Category)
+
+var Category_NOT_ROOTValue: string
+var Category_NOT_ROOTSet = false
+proc NOT_ROOTPrivate*(t: typedesc[Category]): string =
+    if not Category_NOT_ROOTSet:
+        Category_NOT_ROOTSet = true
+        Category_NOT_ROOTValue = "This is not the root so it has no file path."
+    Category_NOT_ROOTValue
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/category/hierarchy/CategoryHierarchy as CategoryHierarchyModule
+export CategoryHierarchyModule
+import org/allbinary/business/category/properties/root/RootCategoryPropertiesInterface as RootCategoryPropertiesInterfaceModule
+export RootCategoryPropertiesInterfaceModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class Category(CategoryInterface):
-    NOT_ROOT: str = "This is not the root so it has no file path."
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.categoryHierarchyInterface: CategoryHierarchyInterface = None
-        self.categoryPropertiesInterface: CategoryPropertiesInterface = None
-        self.childCategoryVector: BasicArrayList = BasicArrayListD()
-        self.typeVector: BasicArrayList = BasicArrayListD()
-        self.PROPERTIES: int = int(1)
-        self.CATEGORY: int = int(0)
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCategory(this: Category) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def _constructor1(self, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface) -> None:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchy import CategoryHierarchy
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, "Category(CategoryPropertiesFactoryInterface)")
-        self.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
-        self.categoryHierarchyInterface = CategoryHierarchy(self, self)
-        self.log()
     
+    this.childCategoryVector = newBasicArrayListD()
+    this.typeVector = newBasicArrayListD()
+    this.PROPERTIES = 1
+    this.CATEGORY = 0
+    discard
 
-    def _constructor2(self, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int) -> None:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchy import CategoryHierarchy
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-        self._init_fields()
-        self.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
-        self.categoryHierarchyInterface = CategoryHierarchy(self, self, level)
-        self.log()
-    
+proc initCategory*(this: Category, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface) =
+        this.initFieldsCategory()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "Category(CategoryPropertiesFactoryInterface)")
+        this.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
+        this.categoryHierarchyInterface = CategoryHierarchyInterface(JObject(newCategoryHierarchy(this, this)))
+        this.log()
 
-    def _constructor3(self, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface) -> None:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchy import CategoryHierarchy
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        self._init_fields()
-        self.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
-        self.categoryHierarchyInterface = CategoryHierarchy(rootCategoryInterface, parentCategoryInterface)
-        self.log()
-    
+proc newCategory*(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): Category =
+    result = Category()
+    initCategory(result, categoryPropertiesFactoryInterface)
 
-    # throws Exception
-    def getKey(self) -> object:
-        return self.categoryPropertiesInterface.getKey()
-    
+proc initCategory*(this: Category, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32) =
+        this.initFieldsCategory()
+        this.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
+        this.categoryHierarchyInterface = CategoryHierarchyInterface(JObject(newCategoryHierarchy(this, this, level)))
+        this.log()
 
-    # throws Exception
-    def getRootFilePath(self) -> AbPath:
-        from org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface import RootCategoryPropertiesInterface
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        rootAbPath: AbPath = AbPath(Category.NOT_ROOT, StringUtil.getInstance().EMPTY_STRING)
-        categoryInterface: CategoryInterface = self.categoryHierarchyInterface.getRoot()
+proc newCategory*(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32): Category =
+    result = Category()
+    initCategory(result, categoryPropertiesFactoryInterface, level)
+
+proc initCategory*(this: Category, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface) =
+        this.initFieldsCategory()
+        this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(categoryPropertiesFactoryInterface.getInstance()))
+        this.categoryHierarchyInterface = CategoryHierarchyInterface(JObject(newCategoryHierarchy(rootCategoryInterface, parentCategoryInterface)))
+        this.log()
+
+proc newCategory*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): Category =
+    result = Category()
+    initCategory(result, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
+
+method getKey*(this: Category): JObject {.discardable.} =
+        return this.categoryPropertiesInterface.getKey()
+
+method getRootFilePath*(this: Category): AbPath {.discardable.} =
+        var rootAbPath: AbPath = newAbPath(Category.NOT_ROOTPrivate, StringUtil.getInstance().EMPTY_STRING)
+        var categoryInterface: CategoryInterface = this.categoryHierarchyInterface.getRoot()
         if categoryInterface.getProperties().isRoot():
-            rootCategoryPropertiesInterface: RootCategoryPropertiesInterface = categoryInterface.getProperties()
+            var rootCategoryPropertiesInterface: RootCategoryPropertiesInterface = RootCategoryPropertiesInterface(JObject(categoryInterface.getProperties()))
             rootAbPath = rootCategoryPropertiesInterface.getRootFilePath()
         return rootAbPath
-    
 
-    # throws Exception
-    def getFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(str(self.getRootFilePath()) + str(self.getProperties().getPath(self.getHierarchy())), self.getProperties().getFileName())
-    
+method getFilePath*(this: Category): AbPath {.discardable.} =
+        return newAbPath(jstr(this.getRootFilePath().toString()) & jstr(this.getProperties().getPath(this.getHierarchy()).toString()), this.getProperties().getFileName())
 
-    # throws Exception
-    def getWebAppPath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        categoryInterface: CategoryInterface = self.categoryHierarchyInterface.getRoot()
+method getWebAppPath*(this: Category): AbPath {.discardable.} =
+        var categoryInterface: CategoryInterface = this.categoryHierarchyInterface.getRoot()
         return categoryInterface.getProperties().getWebAppPath()
-    
 
-    # throws Exception
-    def getPath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return self.categoryPropertiesInterface.getPath(self.categoryHierarchyInterface)
-    
+method getPath*(this: Category): AbPath {.discardable.} =
+        return this.categoryPropertiesInterface.getPath(this.categoryHierarchyInterface)
 
-    def addChildProperty(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> bool:
-        with self._lock:
-            return self._addChildProperty_unlocked(categoryPropertiesInterface)
+method addChildProperty*(this: Category, categoryPropertiesInterface: CategoryPropertiesInterface): bool {.discardable.} =
+        this.typeVector.add(this.PROPERTIES)
+        return this.childCategoryVector.add(categoryPropertiesInterface)
 
-    def _addChildProperty_unlocked(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> bool:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        self.typeVector.add(self.PROPERTIES)
-        return self.childCategoryVector.add(categoryPropertiesInterface)
-    
-
-    def addChild(self, categoryInterface: CategoryInterface) -> bool:
-        with self._lock:
-            return self._addChild_unlocked(categoryInterface)
-
-    def _addChild_unlocked(self, categoryInterface: CategoryInterface) -> bool:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        self.removeDuplicateChild(categoryInterface)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("adding", self, "addChild")
-        childCategoryHierarchyInterface: CategoryHierarchyInterface = categoryInterface.getHierarchy()
-        childCategoryHierarchyInterface.setParent(self)
-        childCategoryHierarchyInterface.setRoot(self.getHierarchy().getRoot())
+method addChild*(this: Category, categoryInterface: CategoryInterface): bool {.discardable.} =
+        this.removeDuplicateChild(categoryInterface)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtil.putF("adding", this, "addChild")
+        var childCategoryHierarchyInterface: CategoryHierarchyInterface = categoryInterface.getHierarchy()
+        childCategoryHierarchyInterface.setParent(this)
+        childCategoryHierarchyInterface.setRoot(this.getHierarchy().getRoot())
         categoryInterface.setHierarchy(childCategoryHierarchyInterface)
-        self.typeVector.add(self.CATEGORY)
-        return self.childCategoryVector.add(categoryInterface)
-    
+        this.typeVector.add(this.CATEGORY)
+        return this.childCategoryVector.add(categoryInterface)
 
-    def getChildNodes(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.childCategoryVector
-    
+method getChildNodes*(this: Category): BasicArrayList {.discardable.} =
+        return this.childCategoryVector
 
-    def removeChild(self, categoryInterface: CategoryInterface) -> bool:
-        with self._lock:
-            return self._removeChild_unlocked(categoryInterface)
-
-    def _removeChild_unlocked(self, categoryInterface: CategoryInterface) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        removalVector: BasicArrayList = BasicArrayListD()
-        bool_return: bool = False
-        size: int = self.childCategoryVector.size()
-        for index in range(0, size):
-            if self.CATEGORY == self.typeVector.get(index):
-                anyType: object = self.childCategoryVector.get(index)
-                currentCategoryInterface: CategoryInterface = anyType
-                if currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface.getProperties().getValue()) == 0:
-                    removalVector.add(currentCategoryInterface)
-                    bool_return = True
-        self.removal(removalVector)
+method removeChild*(this: Category, categoryInterface: CategoryInterface): bool {.discardable.} =
+        let removalVector: BasicArrayList = newBasicArrayListD()
+        var bool_return: bool = false
+        let size: int32 = this.childCategoryVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                if this.CATEGORY == this.typeVector.get(index):
+                    var anyType: JObject = this.childCategoryVector.get(index)
+                    var currentCategoryInterface: CategoryInterface = CategoryInterface(JObject(anyType))
+                    if currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface.getProperties().getValue()) == 0:
+                        removalVector.add(currentCategoryInterface)
+                        bool_return = true
+        this.removal(removalVector)
         return bool_return
-    
 
-    def removal(self, removalVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        removalSize: int = removalVector.size()
-        for index in range(0, removalSize):
-            anyType: object = removalVector.get(index)
-            objectIndex: int = self.childCategoryVector.indexOf(anyType)
-            self.typeVector.remove(objectIndex)
-            self.childCategoryVector.remove(objectIndex)
-    
+method removal*(this: Category, removalVector: BasicArrayList) {.base.} =
+        let removalSize: int32 = removalVector.size()
+        block:
+            var index: int32 = 0
+            while index < removalSize:
+                defer: index = index +% 1
+                var anyType: JObject = removalVector.get(index)
+                var objectIndex: int32 = this.childCategoryVector.indexOf(anyType)
+                this.typeVector.remove(objectIndex)
+                this.childCategoryVector.remove(objectIndex)
 
-    def removeDuplicateChild(self, categoryInterface: CategoryInterface) -> bool:
-        with self._lock:
-            return self._removeDuplicateChild_unlocked(categoryInterface)
-
-    def _removeDuplicateChild_unlocked(self, categoryInterface: CategoryInterface) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        removalVector: BasicArrayList = BasicArrayListD()
-        bool_return: bool = False
-        size: int = self.childCategoryVector.size()
-        for index in range(0, size):
-            anyType: object = self.childCategoryVector.get(index)
-            if self.PROPERTIES == self.typeVector.get(index):
-                categoryPropertiesInterface: CategoryPropertiesInterface = anyType
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
-                    removalVector.add(categoryPropertiesInterface)
-                    bool_return = True
-                    break
-            elif self.CATEGORY == self.typeVector.get(index):
-                existingCategoryInterface: CategoryInterface = anyType
-                categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface.getProperties()
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
-                    removalVector.add(existingCategoryInterface)
-                    bool_return = True
-                    break
-        self.removal(removalVector)
+method removeDuplicateChild*(this: Category, categoryInterface: CategoryInterface): bool {.base, discardable.} =
+        let removalVector: BasicArrayList = newBasicArrayListD()
+        var bool_return: bool = false
+        let size: int32 = this.childCategoryVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var anyType: JObject = this.childCategoryVector.get(index)
+                if this.PROPERTIES == this.typeVector.get(index):
+                    var categoryPropertiesInterface: CategoryPropertiesInterface = CategoryPropertiesInterface(JObject(anyType))
+                    if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
+                        removalVector.add(categoryPropertiesInterface)
+                        bool_return = true
+                        break
+                elif this.CATEGORY == this.typeVector.get(index):
+                    var existingCategoryInterface: CategoryInterface = CategoryInterface(JObject(anyType))
+                    var categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface.getProperties()
+                    if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
+                        removalVector.add(existingCategoryInterface)
+                        bool_return = true
+                        break
+        this.removal(removalVector)
         return bool_return
-    
 
-    # throws Exception
-    def isLeaf(self) -> bool:
-        if self.childCategoryVector is None:
-            raise Exception("Category Error")
-        if self.childCategoryVector.size() == 0:
-            return True
+method isLeaf*(this: Category): bool {.discardable.} =
+        if (jIsNil(this.childCategoryVector)):
+            raise newJException("Exception", "Category Error")
+        if this.childCategoryVector.size() == 0:
+            return true
         else:
-            return False
-    
+            return false
 
-    def getProperties(self) -> CategoryPropertiesInterface:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        return self.categoryPropertiesInterface
-    
+method getProperties*(this: Category): CategoryPropertiesInterface {.discardable.} =
+        return this.categoryPropertiesInterface
 
-    def setProperties(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> None:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        self.categoryPropertiesInterface = categoryPropertiesInterface
-    
+method setProperties*(this: Category, categoryPropertiesInterface: CategoryPropertiesInterface) =
+        this.categoryPropertiesInterface = categoryPropertiesInterface
 
-    def getHierarchy(self) -> CategoryHierarchyInterface:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        return self.categoryHierarchyInterface
-    
+method getHierarchy*(this: Category): CategoryHierarchyInterface {.discardable.} =
+        return this.categoryHierarchyInterface
 
-    def setHierarchy(self, categoryHierarchyInterface: CategoryHierarchyInterface) -> None:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        self.categoryHierarchyInterface = categoryHierarchyInterface
-    
+method setHierarchy*(this: Category, categoryHierarchyInterface: CategoryHierarchyInterface) =
+        this.categoryHierarchyInterface = categoryHierarchyInterface
 
-    # throws Exception
-    def isValid(self) -> bool:
-        with self._lock:
-            return self._isValid_unlocked()
+method isValid*(this: Category): bool {.base, discardable.} =
+        if (not this.categoryPropertiesInterface.isValid().booleanValue()):
+            return false
+        let size: int32 = this.childCategoryVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var anyType: JObject = this.childCategoryVector.get(index)
+                if this.PROPERTIES == this.typeVector.get(index):
+                    var categoryPropertiesInterface: CategoryPropertiesInterface = CategoryPropertiesInterface(JObject(anyType))
+                    if (not categoryPropertiesInterface.isValid().booleanValue()):
+                        return false
+                elif this.CATEGORY == this.typeVector.get(index):
+                    var categoryInterface: CategoryInterface = CategoryInterface(JObject(anyType))
+                    if (not categoryInterface.isValid().booleanValue()):
+                        return false
+        return true
 
-    def _isValid_unlocked(self) -> bool:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        if not self.categoryPropertiesInterface.isValid():
-            return False
-        size: int = self.childCategoryVector.size()
-        for index in range(0, size):
-            anyType: object = self.childCategoryVector.get(index)
-            if self.PROPERTIES == self.typeVector.get(index):
-                categoryPropertiesInterface: CategoryPropertiesInterface = anyType
-                if not categoryPropertiesInterface.isValid():
-                    return False
-            elif self.CATEGORY == self.typeVector.get(index):
-                categoryInterface: CategoryInterface = anyType
-                if not categoryInterface.isValid():
-                    return False
-        return True
-    
+method toValidationInfoDoc*(this: Category): Document {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoNode*(this: Category, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method validationInfo*(this: Category): string {.base, discardable.} =
+        return ""
 
-    # throws Exception
-    def validationInfo(self) -> str:
-        return None
-    
-
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        categoryHashMap: HashMap = self.categoryPropertiesInterface.toHashMap()
+method toHashMap*(this: Category): HashMap {.discardable.} =
+        var categoryHashMap: HashMap = this.categoryPropertiesInterface.toHashMap()
         return categoryHashMap
-    
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        categoryVector: BasicArrayList = self.categoryPropertiesInterface.toVector()
-        categoryVector.add(self.childCategoryVector)
+method toVector*(this: Category): BasicArrayList {.discardable.} =
+        var categoryVector: BasicArrayList = this.categoryPropertiesInterface.toVector()
+        categoryVector.add(this.childCategoryVector)
         return categoryVector
-    
 
-    # throws Exception
-    def log(self) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            stringBuffer: StringMaker = StringMaker()
+method log*(this: Category) =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Category Name: ")
-            stringBuffer.append(self.categoryPropertiesInterface.getValue())
+            stringBuffer.append(this.categoryPropertiesInterface.getValue())
             stringBuffer.append("\nPath = ")
-            stringBuffer.append(str(self.getPath()))
+            stringBuffer.append(this.getPath().toString())
             stringBuffer.append("\nFile Path: ")
-            stringBuffer.append(str(self.getFilePath()))
-            self.logUtil.putF(str(stringBuffer), self, "log()")
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.category.hierarchy.CategoryHierarchy import CategoryHierarchy
-# from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-# from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
-# from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-# from org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface import RootCategoryPropertiesInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+            stringBuffer.append(this.getFilePath().toString())
+            this.logUtil.putF(stringBuffer.toString(), this, "log()")
 

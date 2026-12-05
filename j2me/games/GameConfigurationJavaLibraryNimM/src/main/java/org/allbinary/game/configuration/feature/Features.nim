@@ -44,6 +44,7 @@ method init*(this: Features) {.base.}
 method isDefault*(this: Features, gameFeature: Feature): bool {.base, discardable.}
 method isFeature*(this: Features, gameFeature: Feature): bool {.base, discardable.}
 method toggle*(this: Features, gameFeature: Feature) {.base.}
+
 import org/allbinary/game/configuration/event/GameFeatureEvent as GameFeatureEventModule
 export GameFeatureEventModule
 import org/allbinary/game/configuration/event/GameFeatureEventHandler as GameFeatureEventHandlerModule
@@ -83,6 +84,7 @@ proc SINGLETON*(t: typedesc[Features]): JObject =
 proc `SINGLETON=`*(t: typedesc[Features], value: JObject) =
     Features_SINGLETONSet = true
     Features_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFeatures(this: Features) =
@@ -147,6 +149,7 @@ method init*(this: Features) {.base.} =
             if operatingSystemInterface.isOverScan():
                 this.addDefault(sensorFeatureFactory.NO_ORIENTATION)
                 this.addDefault(touchFeatureFactory.HIDE_SCREEN_BUTTONS)
+                discard
             else:
                 this.addDefault(sensorFeatureFactory.ORIENTATION_SENSORS)
                 this.addDefault(touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS)
@@ -166,6 +169,13 @@ method isFeature*(this: Features, gameFeature: Feature): bool {.base, discardabl
 method toggle*(this: Features, gameFeature: Feature) {.base.} =
         if this.isFeature(gameFeature):
             this.remove(gameFeature)
+            discard
         else:
             this.add(gameFeature)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFeatures() {.used.} =
+        discard Features.getInstance()
+        discard Features.SINGLETON
+
 

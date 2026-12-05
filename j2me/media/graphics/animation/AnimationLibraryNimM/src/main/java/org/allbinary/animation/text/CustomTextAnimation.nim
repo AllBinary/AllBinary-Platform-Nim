@@ -51,6 +51,7 @@ method setText*(this: CustomTextAnimation, text: string)
 method getText*(this: CustomTextAnimation): string {.discardable.}
 method getWidth*(this: CustomTextAnimation): int32 {.discardable.}
 method getFontHeight*(this: CustomTextAnimation): int32 {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -86,7 +87,7 @@ method setScale*(this: CustomTextAnimation, scaleX: float32, scaleY: float32) =
         if scaleX != scaleY:
             raise newJException("RuntimeException", "")
         this.hasChanged = true
-        this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, jToInt32(float64((float32(this.fontSize) * scaleX))))
+        this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, jToInt32(float64((float32(float32(this.fontSize)) * scaleX))))
 
 method setTextWithOnMeasure*(this: CustomTextAnimation, text: string, textChangeListener: TextChangeListener) =
         jSuperStatement(procCall TextAnimation(this).setTextWithOnMeasure(text, textChangeListener))

@@ -1,61 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/Serializable as SerializableModule
+export SerializableModule
+import org/allbinary/business/user/UserFactoryInterface as UserFactoryInterfaceModule
+export UserFactoryInterfaceModule
+import org/allbinary/business/user/role/BasicUserRole as BasicUserRoleModule
+export BasicUserRoleModule
 
-# from java.io.Serializable import Serializable
+type
+    UserRole* = ref object of Serializable
+        basicUserRole*: BasicUserRole
+        userFactoryInterface*: UserFactoryInterface
+
+proc newUserRole*(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface): UserRole
+proc initUserRole*(this: UserRole, aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface)
+method toString*(this: UserRole): string {.discardable.}
+method getBasicUserRole*(this: UserRole): BasicUserRole {.discardable.}
+method getUserFactory*(this: UserRole): UserFactoryInterface {.discardable.}
+method getSessionTimeout*(this: UserRole): int64 {.discardable.}
+method getSessionInactivityTimeout*(this: UserRole): int64 {.discardable.}
 
 
-class UserRole(object):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
-        self.basicUserRole: BasicUserRole = None
-        self.userFactoryInterface: UserFactoryInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsUserRole(this: UserRole) =
     
-
-    def __init__(self, aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface) -> None:
-        from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
-        self._init_fields()
-        self.basicUserRole = aBasicUserRole
-        self.userFactoryInterface = aUserFactoryInterface
     
+    discard
 
-    def toString(self) -> str:
-        return str(self.basicUserRole)
+proc initUserRole*(this: UserRole, aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface) =
+        this.initFieldsUserRole()
+        this.basicUserRole = aBasicUserRole
+        this.userFactoryInterface = aUserFactoryInterface
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+proc newUserRole*(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface): UserRole =
+    result = UserRole()
+    initUserRole(result, aBasicUserRole, aUserFactoryInterface)
 
-    def getBasicUserRole(self) -> BasicUserRole:
-        return self.basicUserRole
-    
+method toString*(this: UserRole): string {.discardable.} =
+        return this.basicUserRole.toString()
 
-    # throws Exception
-    def getUserFactory(self) -> UserFactoryInterface:
-        from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
-        return self.userFactoryInterface
-    
+method getBasicUserRole*(this: UserRole): BasicUserRole {.discardable.} =
+        return this.basicUserRole
 
-    def getSessionTimeout(self) -> int:
-        return self.basicUserRole.getSessionTimeout()
-    
+method getUserFactory*(this: UserRole): UserFactoryInterface {.discardable.} =
+        return this.userFactoryInterface
 
-    def getSessionInactivityTimeout(self) -> int:
-        return self.basicUserRole.getSessionInactivityTimeout()
-# from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
+method getSessionTimeout*(this: UserRole): int64 {.discardable.} =
+        return this.basicUserRole.getSessionTimeout()
 
+method getSessionInactivityTimeout*(this: UserRole): int64 {.discardable.} =
+        return this.basicUserRole.getSessionInactivityTimeout()
 

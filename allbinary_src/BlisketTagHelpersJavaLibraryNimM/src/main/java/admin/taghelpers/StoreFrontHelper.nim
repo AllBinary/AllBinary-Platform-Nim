@@ -1,68 +1,86 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    StoreFrontHelper* = ref object of TagHelper
+        storeFrontInterface*: StoreFrontInterface
+        currentLocation*: string
+        currentHomeLocation*: string
+
+proc newStoreFrontHelper*(hashMap: HashMap, pageContext: PageContext): StoreFrontHelper
+proc initStoreFrontHelper*(this: StoreFrontHelper, hashMap: HashMap, pageContext: PageContext)
+method getCurrentLocation*(this: StoreFrontHelper): string {.base, discardable.}
+method getCurrentHomeLocation*(this: StoreFrontHelper): string {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFront as StoreFrontModule
+export StoreFrontModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
 
 
-class StoreFrontHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        self.storeFrontInterface: StoreFrontInterface = None
-        self.currentLocation: str = None
-        self.currentHomeLocation: str = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontHelper(this: StoreFrontHelper) =
     
+    this.currentLocation = ""
+    this.currentHomeLocation = ""
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.string.CommonSeps import CommonSeps
-        super().__init__()
-        self._init_fields()
-        storeName: str = hashMap.get(StoreFrontData.getInstance().NAME)
-        if storeName is not None:
-            self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-            self.currentLocation = Replace(CommonSeps.getInstance().SPACE, "%20").all(self.storeFrontInterface.getCurrentHostName() + self.storeFrontInterface.getCurrentHostNamePath())
-            self.currentHomeLocation = Replace(CommonSeps.getInstance().SPACE, "%20").all(self.storeFrontInterface.getCurrentHomeHostName() + self.storeFrontInterface.getCurrentHomeHostNamePath())
+proc initStoreFrontHelper*(this: StoreFrontHelper, hashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsStoreFrontHelper()
+        var storeName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        if (not jIsNil(storeName)):
+            this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
+            this.currentLocation = newReplace(CommonSeps.getInstance().SPACE, "%20").all(jstr(this.storeFrontInterface.getCurrentHostName()) & jstr(this.storeFrontInterface.getCurrentHostNamePath()))
+            this.currentHomeLocation = newReplace(CommonSeps.getInstance().SPACE, "%20").all(jstr(this.storeFrontInterface.getCurrentHomeHostName()) & jstr(this.storeFrontInterface.getCurrentHomeHostNamePath()))
+            discard
         else:
-            stringUtil: StringUtil = StringUtil.getInstance()
-            self.storeFrontInterface = StoreFront()
-            self.currentLocation = stringUtil.EMPTY_STRING
-            self.currentHomeLocation = stringUtil.EMPTY_STRING
-    
+            let stringUtil: StringUtil = StringUtil.getInstance()
+            this.storeFrontInterface = newStoreFront()
+            this.currentLocation = stringUtil.EMPTY_STRING
+            this.currentHomeLocation = stringUtil.EMPTY_STRING
 
-    def getCurrentLocation(self) -> str:
-        return self.currentLocation
-    
+proc newStoreFrontHelper*(hashMap: HashMap, pageContext: PageContext): StoreFrontHelper =
+    result = StoreFrontHelper()
+    initStoreFrontHelper(result, hashMap, pageContext)
 
-    def getCurrentHomeLocation(self) -> str:
-        return self.currentHomeLocation
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.string.CommonSeps import CommonSeps
+method getCurrentLocation*(this: StoreFrontHelper): string {.base, discardable.} =
+        return this.currentLocation
 
+method getCurrentHomeLocation*(this: StoreFrontHelper): string {.base, discardable.} =
+        return this.currentHomeLocation
+
+when declared(newStoreFrontHelperHook2):
+    newStoreFrontHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): TagHelper = newStoreFrontHelper(hashMap, pageContext)
 

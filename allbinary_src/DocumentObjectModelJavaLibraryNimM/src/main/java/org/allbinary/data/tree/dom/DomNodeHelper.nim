@@ -1,81 +1,95 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+
+type
+    DomNodeHelper* = ref object of JObject
+
+proc newDomNodeHelper*(): DomNodeHelper
+proc initDomNodeHelper*(this: DomNodeHelper)
+proc getFirstChildElement*(t: typedesc[DomNodeHelper], parentNode: Node): Node {.discardable.}
+proc getTextNodeValue*(t: typedesc[DomNodeHelper], node: Node): string {.discardable.}
+proc getTextNodeValue*(t: typedesc[DomNodeHelper], nodeName: string, nodeList: NodeList): string {.discardable.}
+proc getTextNodesValue*(t: typedesc[DomNodeHelper], node: Node): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
 
 
+proc initDomNodeHelper*(this: DomNodeHelper) =
+        discard
+        discard
 
-class DomNodeHelper:
-    
+proc newDomNodeHelper*(): DomNodeHelper =
+    result = DomNodeHelper()
+    initDomNodeHelper(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def getFirstChildElement(parentNode: Node) -> Node:
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        node: Node = parentNode.getFirstChild()
-        if node is not None and node.getNodeType() != Node.ELEMENT_NODE:
-            nodeList: NodeList = parentNode.getChildNodes()
-            for index in range(0, nodeList.getLength()):
-                node = nodeList.item(index)
-                if node.getNodeType() == 1:
-                    break
+proc getFirstChildElement*(t: typedesc[DomNodeHelper], parentNode: Node): Node {.discardable.} =
+        var node: Node = parentNode.getFirstChild()
+        if (not jIsNil(node)) and node.getNodeType() != Node.ELEMENT_NODE:
+            var nodeList: NodeList = parentNode.getChildNodes()
+            block:
+                var index: int32 = 0
+                while index < nodeList.getLength():
+                    defer: index = index +% 1
+                    node = nodeList.item(index)
+                    if node.getNodeType() == 1:
+                        break
         return node
-    
 
-    @staticmethod
-    def getTextNodeValue(node: Node) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Node import Node
-        nodeTextNode: Node = node.getFirstChild()
-        if nodeTextNode is not None:
+proc getTextNodeValue*(t: typedesc[DomNodeHelper], node: Node): string {.discardable.} =
+        var nodeTextNode: Node = node.getFirstChild()
+        if (not jIsNil(nodeTextNode)):
             return nodeTextNode.getNodeValue()
         else:
             return StringUtil.getInstance().EMPTY_STRING
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getTextNodeValue(nodeName: str, nodeList: NodeList) -> str:
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        node: Node = DomSearchHelper.getNode(nodeName, nodeList)
+proc getTextNodeValue*(t: typedesc[DomNodeHelper], nodeName: string, nodeList: NodeList): string {.discardable.} =
+        var node: Node = DomSearchHelper.getNode(nodeName, nodeList)
         return DomNodeHelper.getTextNodeValue(node)
-    
 
-    @staticmethod
-    def getTextNodesValue(node: Node) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        stringBuffer: StringMaker = StringMaker()
-        nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
-            nodeTextNode: Node = nodeList.item(index)
-            if nodeTextNode.getNodeType() == Node.TEXT_NODE:
-                if nodeTextNode is not None:
-                    stringBuffer.append(nodeTextNode.getNodeValue())
-        return str(stringBuffer)
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+proc getTextNodesValue*(t: typedesc[DomNodeHelper], node: Node): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        var nodeList: NodeList = node.getChildNodes()
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var nodeTextNode: Node = nodeList.item(index)
+                if nodeTextNode.getNodeType() == Node.TEXT_NODE:
+                    if (not jIsNil(nodeTextNode)):
+                        stringBuffer.append(nodeTextNode.getNodeValue())
+        return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckDomNodeHelper() {.used.} =
+        discard DomNodeHelper.getFirstChildElement(default(Node))
+        discard DomNodeHelper.getTextNodeValue(default(Node))
+        discard DomNodeHelper.getTextNodeValue(default(string), default(NodeList))
+        discard DomNodeHelper.getTextNodesValue(default(Node))
 
 

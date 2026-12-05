@@ -44,6 +44,7 @@ proc getInstance*(t: typedesc[ChoiceGroupImageFactory]): ChoiceGroupImageFactory
 method getImageArray*(this: ChoiceGroupImageFactory): JArray[Image] {.base, discardable.}
 method init*(this: ChoiceGroupImageFactory, imageArray: JArray[Image]) {.base.}
 
+
 var ChoiceGroupImageFactory_instanceValue: ChoiceGroupImageFactory
 var ChoiceGroupImageFactory_instanceSet = false
 proc instance*(t: typedesc[ChoiceGroupImageFactory]): ChoiceGroupImageFactory =
@@ -51,6 +52,7 @@ proc instance*(t: typedesc[ChoiceGroupImageFactory]): ChoiceGroupImageFactory =
         ChoiceGroupImageFactory_instanceSet = true
         ChoiceGroupImageFactory_instanceValue = newChoiceGroupImageFactory()
     ChoiceGroupImageFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsChoiceGroupImageFactory(this: ChoiceGroupImageFactory) =
@@ -92,4 +94,10 @@ method init*(this: ChoiceGroupImageFactory, imageArray: JArray[Image]) {.base.} 
         this.imageArray[2] = this.imgRadioOff
         this.imgRadioOn = imageArray[3]
         this.imageArray[3] = this.imgRadioOn
+
+when defined(jStaticCheck):
+    proc jStaticCheckChoiceGroupImageFactory() {.used.} =
+        discard ChoiceGroupImageFactory.getInstance()
+        discard ChoiceGroupImageFactory.instance
+
 

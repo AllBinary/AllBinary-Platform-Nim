@@ -38,6 +38,7 @@ proc newFlockingAI*(hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer,
 proc initFlockingAI*(this: FlockingAI, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: FlockingAI, allBinaryLayerManager: AllBinaryLayerManager)
 method getXYDistance*(this: FlockingAI, allBinaryLayer: AllBinaryLayer): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/identification/BasicGroupFactory as BasicGroupFactoryModule
@@ -94,10 +95,13 @@ method processAI*(this: FlockingAI, allBinaryLayerManager: AllBinaryLayerManager
                 ownerLayerInterface = this.getOwnerLayerInterface()
                 if farAllbinaryLayer.getXP() < ownerLayerInterface.getXP():
                     this.processKeyAI(Canvas.LEFT)
+                    discard
                 elif farAllbinaryLayer.getXP() > ownerLayerInterface.getXP():
                     this.processKeyAI(Canvas.RIGHT)
+                    discard
                 elif farAllbinaryLayer.getYP() > ownerLayerInterface.getYP():
                     this.processKeyAI(Canvas.UP)
+                    discard
                 elif farAllbinaryLayer.getYP() < ownerLayerInterface.getYP():
                     this.processKeyAI(Canvas.DOWN)
 

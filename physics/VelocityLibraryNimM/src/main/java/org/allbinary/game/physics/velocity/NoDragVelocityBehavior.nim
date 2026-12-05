@@ -25,6 +25,7 @@ type
 
 proc newNoDragVelocityBehavior*(): NoDragVelocityBehavior
 
+
 var NoDragVelocityBehavior_instanceValue: NoDragVelocityBehavior
 var NoDragVelocityBehavior_instanceSet = false
 proc instance*(t: typedesc[NoDragVelocityBehavior]): NoDragVelocityBehavior =
@@ -33,12 +34,18 @@ proc instance*(t: typedesc[NoDragVelocityBehavior]): NoDragVelocityBehavior =
         NoDragVelocityBehavior_instanceValue = newNoDragVelocityBehavior()
     NoDragVelocityBehavior_instanceValue
 
+
 proc initNoDragVelocityBehavior*(this: NoDragVelocityBehavior) =
     initVelocityBehaviorBase(this)
 
 proc newNoDragVelocityBehavior*(): NoDragVelocityBehavior =
     result = NoDragVelocityBehavior()
     initNoDragVelocityBehavior(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoDragVelocityBehavior() {.used.} =
+        discard NoDragVelocityBehavior.instance
+
 
 when declared(newNoDragVelocityBehaviorHook0):
     newNoDragVelocityBehaviorHook0 = proc (): VelocityBehaviorBase = newNoDragVelocityBehavior()

@@ -36,6 +36,7 @@ proc newCommonGameInitialization*(resourceInitializationArray: JArray[ResourceIn
 proc initCommonGameInitialization*(this: CommonGameInitialization, resourceInitializationArray: JArray[ResourceInitialization], portion: int32)
 method init*(this: CommonGameInitialization, abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, level: int32)
 method initGame*(this: CommonGameInitialization) {.base.}
+
 import org/allbinary/game/resource/ResourceLoadingLevelFactory as ResourceLoadingLevelFactoryModule
 export ResourceLoadingLevelFactoryModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule

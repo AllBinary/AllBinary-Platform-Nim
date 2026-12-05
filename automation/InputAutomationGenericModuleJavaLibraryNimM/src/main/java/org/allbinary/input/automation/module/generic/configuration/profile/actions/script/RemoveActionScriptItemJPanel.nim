@@ -1,72 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionInterface as ProfileActionScriptConditionInterfaceModule
+export ProfileActionScriptConditionInterfaceModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionJPanel as GenericProfileActionJPanelModule
+export GenericProfileActionJPanelModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
+import java/awt/Panel as PanelModule
+export PanelModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/RemoveActionScriptItemJPanel_Anon_initComponents_1 as RemoveActionScriptItemJPanel_Anon_initComponents_1Module
+export RemoveActionScriptItemJPanel_Anon_initComponents_1Module
 
-from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.Panel import Panel
+type
+    RemoveActionScriptItemJPanel* = ref object of Panel
+        logUtil*: LogUtil
+        genericProfileActionJPanel*: GenericProfileActionJPanel
+        profileActionScriptConditionInterface*: ProfileActionScriptConditionInterface
+        removeJButton*: JButton
+
+proc newRemoveActionScriptItemJPanel*(genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface): RemoveActionScriptItemJPanel
+proc initRemoveActionScriptItemJPanel*(this: RemoveActionScriptItemJPanel, genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface)
+method initComponents*(this: RemoveActionScriptItemJPanel)
+method removeJButtonActionPerformed*(this: RemoveActionScriptItemJPanel, evt: ActionEvent)
+
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileAction as GenericProfileActionModule
+export GenericProfileActionModule
 
 
-class RemoveActionScriptItemJPanel(Panel):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel import GenericProfileActionJPanel
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.genericProfileActionJPanel: GenericProfileActionJPanel = None
-        self.profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = None
-        self.removeJButton: JButton = None
+# Java field initializers run after the base initializer
+proc initFieldsRemoveActionScriptItemJPanel(this: RemoveActionScriptItemJPanel) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface) -> None:
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel import GenericProfileActionJPanel
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        self.genericProfileActionJPanel = genericProfileActionJPanel
-        self.profileActionScriptConditionInterface = profileActionScriptConditionInterface
     
-
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.JButton import JButton
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GridLayout import GridLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.ActionListener import ActionListener
-        self.removeJButton = JButton()
-        self.setLayout(GridLayout())
-        self.removeJButton.setText("Remove")
-        self.removeJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.removeJButtonActionPerformed(evt)
-))
-        self.add(self.removeJButton)
     
+    discard
 
-    def removeJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
-        genericProfileAction: GenericProfileAction = self.genericProfileActionJPanel.getGenericProfileAction()
-        if genericProfileAction is None:
-            self.logUtil.putF("GenericProfileAction was null", self, "removeJButtonActionPerformed")
+proc initRemoveActionScriptItemJPanel*(this: RemoveActionScriptItemJPanel, genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface) =
+        when declared(initPanel): initPanel(this)
+        this.initFieldsRemoveActionScriptItemJPanel()
+        this.initComponents()
+        this.genericProfileActionJPanel = genericProfileActionJPanel
+        this.profileActionScriptConditionInterface = profileActionScriptConditionInterface
+
+proc newRemoveActionScriptItemJPanel*(genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface): RemoveActionScriptItemJPanel =
+    result = RemoveActionScriptItemJPanel()
+    initRemoveActionScriptItemJPanel(result, genericProfileActionJPanel, profileActionScriptConditionInterface)
+
+method initComponents*(this: RemoveActionScriptItemJPanel) =
+        this.removeJButton = newJButton()
+        this.setLayout(newGridLayout())
+        this.removeJButton.setText("Remove")
+        this.removeJButton.addActionListener(newRemoveActionScriptItemJPanel_Anon_initComponents_1(this))
+        this.add(this.removeJButton)
+
+method removeJButtonActionPerformed*(this: RemoveActionScriptItemJPanel, evt: ActionEvent) =
+        let genericProfileAction: GenericProfileAction = this.genericProfileActionJPanel.getGenericProfileAction()
+        if (jIsNil(genericProfileAction)):
+            this.logUtil.putF("GenericProfileAction was null", this, "removeJButtonActionPerformed")
             return
-        genericProfileAction.getGenericProfileActionScript().removeCondition(self.profileActionScriptConditionInterface)
-        self.genericProfileActionJPanel.updateProfileActionUI()
-# from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel import GenericProfileActionJPanel
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        genericProfileAction.getGenericProfileActionScript().removeCondition(this.profileActionScriptConditionInterface)
+        this.genericProfileActionJPanel.updateProfileActionUI()
 
+when declared(newRemoveActionScriptItemJPanelHook2):
+    newRemoveActionScriptItemJPanelHook2 = proc (genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface): Panel = newRemoveActionScriptItemJPanel(genericProfileActionJPanel, profileActionScriptConditionInterface)
 

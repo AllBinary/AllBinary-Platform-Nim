@@ -1,207 +1,222 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    AuthenticationRequestHelper* = ref object of TagHelper
+        logUtil*: LogUtil
+        abeClientInformation*: AbeClientInformationInterface
+        weblisketSession*: WeblisketSession
+        request*: HttpServletRequest
+
+proc newAuthenticationRequestHelper*(hashMap: HashMap, pageContext: PageContext): AuthenticationRequestHelper
+proc newAuthenticationRequestHelper*(hashMap: HashMap, httpServletRequest: HttpServletRequest): AuthenticationRequestHelper
+proc initAuthenticationRequestHelper*(this: AuthenticationRequestHelper, hashMap: HashMap, pageContext: PageContext)
+proc initAuthenticationRequestHelper*(this: AuthenticationRequestHelper, hashMap: HashMap, httpServletRequest: HttpServletRequest)
+method generateNewPassword*(this: AuthenticationRequestHelper): string {.base, discardable.}
+method newPassword*(this: AuthenticationRequestHelper): bool {.base, discardable.}
+method changePassword*(this: AuthenticationRequestHelper): bool {.base, discardable.}
+method isRoleValid*(this: AuthenticationRequestHelper, userName: string, password: string, roles: BasicArrayList): bool {.base, discardable.}
+
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/business/user/password/Password as PasswordModule
+export PasswordModule
+import org/allbinary/business/user/role/BasicUserRole as BasicUserRoleModule
+export BasicUserRoleModule
+import org/allbinary/data/tables/user/UserEntityFactory as UserEntityFactoryModule
+export UserEntityFactoryModule
+import org/allbinary/data/tables/user/UserEntityInterface as UserEntityInterfaceModule
+export UserEntityInterfaceModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionData as WeblisketSessionDataModule
+export WeblisketSessionDataModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
+import org/allbinary/logic/communication/smtp/email/NewPasswordEmail as NewPasswordEmailModule
+export NewPasswordEmailModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AuthenticationRequestHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.weblisketSession: WeblisketSession = None
-        self.request: HttpServletRequest = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsAuthenticationRequestHelper(this: AuthenticationRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
-
-    def _constructor2(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        super().__init__()
-        self._init_fields()
-        self.weblisketSession = WeblisketSession(hashMap, pageContext)
-        self.request = pageContext.getRequest()
     
+    discard
 
-    def _constructor2(self, hashMap: HashMap, httpServletRequest: HttpServletRequest) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        super().__init__()
-        self._init_fields()
-        self.weblisketSession = WeblisketSession(hashMap, httpServletRequest)
-        self.request = httpServletRequest
-    
+proc initAuthenticationRequestHelper*(this: AuthenticationRequestHelper, hashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsAuthenticationRequestHelper()
+        this.weblisketSession = newWeblisketSession(hashMap, pageContext)
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
 
-    # throws Exception
-    def generateNewPassword(self) -> str:
-        if self.weblisketSession is not None and self.weblisketSession.getId() is not None:
-            startIndex: int = self.weblisketSession.getId().length()
+proc newAuthenticationRequestHelper*(hashMap: HashMap, pageContext: PageContext): AuthenticationRequestHelper =
+    result = AuthenticationRequestHelper()
+    initAuthenticationRequestHelper(result, hashMap, pageContext)
+
+proc initAuthenticationRequestHelper*(this: AuthenticationRequestHelper, hashMap: HashMap, httpServletRequest: HttpServletRequest) =
+        initTagHelper(this)
+        this.initFieldsAuthenticationRequestHelper()
+        this.weblisketSession = newWeblisketSession(hashMap, httpServletRequest)
+        this.request = httpServletRequest
+
+proc newAuthenticationRequestHelper*(hashMap: HashMap, httpServletRequest: HttpServletRequest): AuthenticationRequestHelper =
+    result = AuthenticationRequestHelper()
+    initAuthenticationRequestHelper(result, hashMap, httpServletRequest)
+
+method generateNewPassword*(this: AuthenticationRequestHelper): string {.base, discardable.} =
+        if (not jIsNil(this.weblisketSession)) and (not jIsNil(this.weblisketSession.getId())):
+            var startIndex: int32 = this.weblisketSession.getId().length()
             if startIndex >= 8:
-                return self.weblisketSession.getId().substring(startIndex - 8)
+                return jSubstring(this.weblisketSession.getId(), startIndex -% 8)
             else:
-                raise Exception("Error Generating New Password")
+                raise newJException("Exception", "Error Generating New Password")
         else:
-            raise Exception("No Session Available For Generating New Password")
-    
+            raise newJException("Exception", "No Session Available For Generating New Password")
 
-    def newPassword(self) -> bool:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.logic.communication.smtp.email.NewPasswordEmail import NewPasswordEmail
+method newPassword*(this: AuthenticationRequestHelper): bool {.base, discardable.} =
         try:
-            userName: str = self.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
-            email: str = self.request.getParameter(UserData.MAINEMAIL)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Generating New Password For: " + userName, self, "newPassword()")
-            userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
-            userInterface: UserInterface = userEntityInterface.getUser(userName)
+            var userName: string = this.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
+            var email: string = this.request.getParameter(UserData.MAINEMAIL)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtil.putF(jstr("Generating New Password For: ") & jstr(userName), this, "newPassword()")
+            var userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
+            var userInterface: UserInterface = userEntityInterface.getUser(userName)
             if userInterface.getMainEmail().compareTo(email) != 0:
-                if userInterface.getSecondaryEmail() is not None and userInterface.getSecondaryEmail().compareTo(email) != 0:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                        self.logUtil.putF("Requested Email Is Not In User Profile", self, "newPassword()")
-                    return False
-            newPassword: str = self.generateNewPassword()
+                if (not jIsNil(userInterface.getSecondaryEmail())) and userInterface.getSecondaryEmail().compareTo(email) != 0:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                        this.logUtil.putF("Requested Email Is Not In User Profile", this, "newPassword()")
+                    return false
+            var newPassword: string = this.generateNewPassword()
             userInterface.setPassword(newPassword)
-            newPasswordHashMap: HashMap = userInterface.toPasswordHashMap()
+            var newPasswordHashMap: HashMap = userInterface.toPasswordHashMap()
             UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
-            NewPasswordEmail(self.abeClientInformation, userInterface, newPassword).process()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Generated New Password For: " + userName, self, "newPassword()")
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "newPassword()", e)
-            return False
-    
+            newNewPasswordEmail(this.abeClientInformation, userInterface, newPassword).process()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtil.putF(jstr("Generated New Password For: ") & jstr(userName), this, "newPassword()")
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "newPassword()", e)
+            return false
 
-    def changePassword(self) -> bool:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.business.user.password.Password import Password
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.logic.communication.smtp.email.NewPasswordEmail import NewPasswordEmail
+method changePassword*(this: AuthenticationRequestHelper): bool {.base, discardable.} =
         try:
-            userName: str = self.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
-            passwordString: str = self.request.getParameter(WeblisketSessionData.REMOVABLEPASSWORD)
-            newPassword: str = self.request.getParameter(WeblisketSessionData.REMOVABLENEWPASSWORD)
-            newReenteredPassword: str = self.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Changing Password For User: " + userName, self, "changePassword()")
-            password: Password = Password(newPassword)
-            if not password.isValid():
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("New Password Is Not Valid", self, "changePassword()")
-                return False
-            if ((newPassword > newReenteredPassword) - (newPassword < newReenteredPassword)) != 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("New Password Fields Do Not Match", self, "changePassword()")
-                return False
-            sessionPassword: str = self.weblisketSession.getPassword()
-            userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
-            userInterface: UserInterface = userEntityInterface.getUser(userName)
-            login: str = userEntityInterface.login(userName, passwordString)
-            if ((login > self.GLOBALS2.LOGINSUCCESS) - (login < self.GLOBALS2.LOGINSUCCESS)) == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("Authentication Successful", self, "changePassword()")
-                newPasswordHashMap: HashMap = password.toHashMap(None)
+            var userName: string = this.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
+            var passwordString: string = this.request.getParameter(WeblisketSessionData.REMOVABLEPASSWORD)
+            var newPassword: string = this.request.getParameter(WeblisketSessionData.REMOVABLENEWPASSWORD)
+            var newReenteredPassword: string = this.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtil.putF(jstr("Changing Password For User: ") & jstr(userName), this, "changePassword()")
+            var password: Password = newPassword(newPassword)
+            if (not password.isValid().booleanValue()):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                    this.logUtil.putF("New Password Is Not Valid", this, "changePassword()")
+                return false
+            if jCompareTo(newPassword, newReenteredPassword) != 0:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                    this.logUtil.putF("New Password Fields Do Not Match", this, "changePassword()")
+                return false
+            var sessionPassword: string = this.weblisketSession.getPassword()
+            var userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
+            var userInterface: UserInterface = userEntityInterface.getUser(userName)
+            var login: string = userEntityInterface.login(userName, passwordString)
+            if jCompareTo(login, GLOBALS2.LOGINSUCCESS) == 0:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                    this.logUtil.putF("Authentication Successful", this, "changePassword()")
+                var newPasswordHashMap: HashMap = password.toHashMap(nil)
                 UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
-                NewPasswordEmail(self.abeClientInformation, userInterface, newPassword).process()
-                return True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                self.logUtil.putF("Authentication Failed", self, "changePassword()")
-            return False
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put("Authentication Failed", self, "changePassword()", e)
-            return False
-    
+                newNewPasswordEmail(this.abeClientInformation, userInterface, newPassword).process()
+                return true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                this.logUtil.putF("Authentication Failed", this, "changePassword()")
+            return false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put("Authentication Failed", this, "changePassword()", e)
+            return false
 
-    def isRoleValid(self, userName: str, password: str, roles: BasicArrayList) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method isRoleValid*(this: AuthenticationRequestHelper, userName: string, password: string, roles: BasicArrayList): bool {.base, discardable.} =
         try:
-            userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
-            userInterface: UserInterface = userEntityInterface.getUser(userName)
-            if userInterface.getRole() is None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("Role is null: " + str(userInterface.getRole()) + " Valid Roles: " + str(roles), self, "isRoleValid()")
-                return False
-            basicUserRoleArray: list[object] = roles.toArray()
-            size: int = len(basicUserRoleArray)
-            for index in range(0, size):
-                nextRole: BasicUserRole = basicUserRoleArray[index]
-                if userInterface.getRole().getBasicUserRole().equals(nextRole):
-                    userInterface.validateSession(self.weblisketSession)
-                    self.request.removeAttribute(WeblisketSessionData.REMOVABLEUSERNAME)
-                    self.request.removeAttribute(WeblisketSessionData.REMOVABLEPASSWORD)
-                    return True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-                stringBuffer: StringMaker = StringMaker()
+            var userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
+            var userInterface: UserInterface = userEntityInterface.getUser(userName)
+            if (jIsNil(userInterface.getRole())):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                    this.logUtil.putF(jstr(jstr(jstr("Role is null: ") & jstr(userInterface.getRole())) & jstr(" Valid Roles: ")) & jstr(roles.toString()), this, "isRoleValid()")
+                return false
+            let basicUserRoleArray: JArray[JObject] = roles.toArray()
+            let size: int32 = basicUserRoleArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var nextRole: BasicUserRole = BasicUserRole(JObject(basicUserRoleArray[index]))
+                    if userInterface.getRole().getBasicUserRole().equals(nextRole):
+                        userInterface.validateSession(WeblisketSessionInterface(JObject(this.weblisketSession)))
+                        this.request.removeAttribute(WeblisketSessionData.REMOVABLEUSERNAME)
+                        this.request.removeAttribute(WeblisketSessionData.REMOVABLEPASSWORD)
+                        return true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Role is not valid: ")
-                stringBuffer.append(str(userInterface.getRole()))
+                stringBuffer.append(userInterface.getRole().toString())
                 stringBuffer.append(" Valid Roles: ")
-                stringBuffer.append(str(roles))
-                self.logUtil.putF(str(stringBuffer), self, "isRoleValid()")
-            return False
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "isRoleValid()", e)
-            return False
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.business.user.password.Password import Password
-# from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
-# from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-# from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.email.NewPasswordEmail import NewPasswordEmail
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
+                stringBuffer.append(roles.toString())
+                this.logUtil.putF(stringBuffer.toString(), this, "isRoleValid()")
+            return false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "isRoleValid()", e)
+            return false
 
+when declared(newAuthenticationRequestHelperHook2):
+    newAuthenticationRequestHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): TagHelper = newAuthenticationRequestHelper(hashMap, pageContext)
+
+when declared(newAuthenticationRequestHelperHook2):
+    newAuthenticationRequestHelperHook2 = proc (hashMap: HashMap, httpServletRequest: HttpServletRequest): TagHelper = newAuthenticationRequestHelper(hashMap, httpServletRequest)
 

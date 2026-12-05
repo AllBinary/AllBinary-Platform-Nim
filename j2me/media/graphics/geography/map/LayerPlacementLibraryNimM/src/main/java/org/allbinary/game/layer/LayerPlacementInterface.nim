@@ -25,6 +25,9 @@ export LayerPlacementTypeModule
 type
     LayerPlacementInterface* = ref object of JObject
 
+proc newLayerPlacementInterface*(): LayerPlacementInterface = LayerPlacementInterface()
+
+
 
 method getWidth*(this: LayerPlacementInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getWidth")

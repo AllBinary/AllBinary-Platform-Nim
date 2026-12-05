@@ -1,43 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/user/UserEntity as UserEntityModule
+export UserEntityModule
+
+type
+    UserEntityFactory* = ref object of JObject
+
+proc newUserEntityFactory*(): UserEntityFactory
+proc initUserEntityFactory*(this: UserEntityFactory)
+proc getInstance*(t: typedesc[UserEntityFactory]): UserEntity {.discardable.}
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
+proc initUserEntityFactory*(this: UserEntityFactory) =
+        discard
+        discard
 
-class UserEntityFactory:
-    
+proc newUserEntityFactory*(): UserEntityFactory =
+    result = UserEntityFactory()
+    initUserEntityFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def getInstance() -> UserEntity:
-        from org.allbinary.data.tables.user.UserEntity import UserEntity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[UserEntityFactory]): UserEntity {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            return UserEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+            return UserEntity(JObject(newUserEntity()))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
                 logUtil.put(commonStrings.EXCEPTION, "UserEntityFactory", commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckUserEntityFactory() {.used.} =
+        discard UserEntityFactory.getInstance()
 
 

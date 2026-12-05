@@ -40,6 +40,7 @@ method getByteArray*(this: TsUtil, string: string): JArray[int8] {.base, discard
 method isItemListener*(this: TsUtil, owner: Displayable): bool {.base, discardable.}
 method printAvailableMethods*(this: TsUtil, anyType: JObject) {.base.}
 method gc*(this: TsUtil) {.base.}
+
 import javax/microedition/lcdui/Form as FormModule
 export FormModule
 import javax/microedition/rms/InvalidRecordIDException as InvalidRecordIDExceptionModule
@@ -60,6 +61,7 @@ proc instance*(t: typedesc[TsUtil]): TsUtil =
         TsUtil_instanceSet = true
         TsUtil_instanceValue = newTsUtil()
     TsUtil_instanceValue
+
 
 proc initTsUtil*(this: TsUtil) =
     discard
@@ -115,4 +117,10 @@ method printAvailableMethods*(this: TsUtil, anyType: JObject) {.base.} =
 
 method gc*(this: TsUtil) {.base.} =
         System.gc()
+
+when defined(jStaticCheck):
+    proc jStaticCheckTsUtil() {.used.} =
+        discard TsUtil.getInstance()
+        discard TsUtil.instance
+
 

@@ -25,6 +25,9 @@ export CompleteMotionGestureInputEventModule
 type
     CompleteMotionGestureInputEventListenerInterface* = ref object of EventListenerInterface
 
+proc newCompleteMotionGestureInputEventListenerInterface*(): CompleteMotionGestureInputEventListenerInterface = CompleteMotionGestureInputEventListenerInterface()
+
+
 
 method onCompleteMotionGestureInputEvent*(this: CompleteMotionGestureInputEventListenerInterface, completeMotionGestureInputEvent: CompleteMotionGestureInputEvent) {.base.} =
         raise newJException("AbstractMethodError", "onCompleteMotionGestureInputEvent")

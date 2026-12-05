@@ -1,111 +1,138 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.order
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/generic/order/OrderView as OrderViewModule
+export OrderViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.generic.order.OrderView import OrderView
+type
+    ValidationView* = ref object of OrderView
+        logUtilOfValidationView*: LogUtil
+
+converter jAsValidationComponentInterface*(value: ValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: ValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: ValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: ValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: ValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newValidationView*(transformInfoInterface: TransformInfoInterface): ValidationView
+proc initValidationView*(this: ValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: ValidationView): bool {.base, discardable.}
+method validationInfo*(this: ValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: ValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: ValidationView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: ValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryFactory as OrderHistoryFactoryModule
+export OrderHistoryFactoryModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderItemsEntity as OrderItemsEntityModule
+export OrderItemsEntityModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ValidationView(OrderView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsValidationView(this: ValidationView) =
+    this.logUtilOfValidationView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initValidationView*(this: ValidationView, transformInfoInterface: TransformInfoInterface) =
+        initOrderView(this, transformInfoInterface)
+        this.initFieldsValidationView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newValidationView*(transformInfoInterface: TransformInfoInterface): ValidationView =
+    result = ValidationView()
+    initValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryFactory import OrderHistoryFactory
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity import OrderItemsEntity
+method isValid*(this: ValidationView): bool {.base, discardable.} =
         try:
-            valid: bool = True
-            if self.order.isIdValid() == False:
-                return False
+            var valid: bool = true
+            if this.order.isIdValid() == false:
+                return false
             else:
-                self.orderHistory = OrderHistoryFactory.getInstance(self.order.getId())
-                if self.orderHistory is None or self.orderHistory.isValid() == False:
-                    return False
-                orderItems: OrderItemsEntity = OrderItemsEntity()
-                self.basketReview = orderItems.getBasketReview(self.order.getId())
-                if self.basketReview is None or self.basketReview.isValid() == False:
-                    return False
+                this.orderHistory = OrderHistoryFactory.getInstance(this.order.getId())
+                if (jIsNil(this.orderHistory)) or this.orderHistory.isValid() == false:
+                    return false
+                var orderItems: OrderItemsEntity = newOrderItemsEntity()
+                this.basketReview = orderItems.getBasketReview(this.order.getId())
+                if (jIsNil(this.basketReview)) or this.basketReview.isValid() == false:
+                    return false
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfValidationView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryFactory import OrderHistoryFactory
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity import OrderItemsEntity
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: ValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if self.order.isIdValid() == False:
-                stringBuffer.append(self.order.getIdValidationInfo())
+            var stringBuffer: StringMaker = newStringMaker()
+            if this.order.isIdValid() == false:
+                stringBuffer.append(this.order.getIdValidationInfo())
+                discard
             else:
-                self.orderHistory = OrderHistoryFactory.getInstance(self.order.getId())
-                if self.orderHistory is None or self.orderHistory.isValid() == False:
+                this.orderHistory = OrderHistoryFactory.getInstance(this.order.getId())
+                if (jIsNil(this.orderHistory)) or this.orderHistory.isValid() == false:
                     stringBuffer.append("Order History data error for: ")
-                    stringBuffer.append(self.order.getId())
+                    stringBuffer.append(this.order.getId())
                     stringBuffer.append("<br />")
-                orderItems: OrderItemsEntity = OrderItemsEntity()
-                self.basketReview = orderItems.getBasketReview(self.order.getId())
-                if self.basketReview is None:
+                var orderItems: OrderItemsEntity = newOrderItemsEntity()
+                this.basketReview = orderItems.getBasketReview(this.order.getId())
+                if (jIsNil(this.basketReview)):
                     stringBuffer.append("Order Items data error - does not exist for: ")
-                    stringBuffer.append(self.order.getId())
+                    stringBuffer.append(this.order.getId())
                     stringBuffer.append("<br />")
-                elif self.basketReview.isValid() == False:
+                    discard
+                elif this.basketReview.isValid() == false:
                     stringBuffer.append("Order Items data error - not valid for: ")
-                    stringBuffer.append(self.order.getId())
+                    stringBuffer.append(this.order.getId())
                     stringBuffer.append("<br />")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: ValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: ValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryFactory import OrderHistoryFactory
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity import OrderItemsEntity
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: ValidationView): TransformInfoInterface {.discardable.} =
+        return procCall OrderView(this).getTransformInfoInterface()
 
+when declared(newValidationViewHook1):
+    newValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): OrderView = newValidationView(transformInfoInterface)
 

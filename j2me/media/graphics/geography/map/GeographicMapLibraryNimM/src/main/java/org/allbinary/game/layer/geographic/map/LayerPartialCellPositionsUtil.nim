@@ -88,3 +88,9 @@ method getAllDXY*(this: LayerPartialCellPositionsUtil, geographicMapInterface: B
 proc getInstance*(t: typedesc[LayerPartialCellPositionsUtil]): LayerPartialCellPositionsUtil {.discardable.} =
         return LayerPartialCellPositionsUtil.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckLayerPartialCellPositionsUtil() {.used.} =
+        discard LayerPartialCellPositionsUtil.getInstance()
+        discard LayerPartialCellPositionsUtil.instance
+
+

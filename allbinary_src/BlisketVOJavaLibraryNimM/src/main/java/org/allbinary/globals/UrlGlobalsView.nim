@@ -1,47 +1,59 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.globals
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    UrlGlobalsView* = ref object of DomNodeInterface
+
+proc newUrlGlobalsView*(): UrlGlobalsView
+proc initUrlGlobalsView*(this: UrlGlobalsView)
+method toXmlNode*(this: UrlGlobalsView, document: Document): Node {.discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/globals/UrlGlobalsData as UrlGlobalsDataModule
+export UrlGlobalsDataModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
 
 
-class UrlGlobalsView(DomNodeInterface):
-    
+proc initUrlGlobalsView*(this: UrlGlobalsView) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newUrlGlobalsView*(): UrlGlobalsView =
+    result = UrlGlobalsView()
+    initUrlGlobalsView(result)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.globals.UrlGlobalsData import UrlGlobalsData
-        from org.allbinary.globals.UrlGlobalsData import UrlGlobalsData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(UrlGlobalsData.WEBAPPPATH, org.allbinary.globals.URLGLOBALS.getWebappPath())
-        node: Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)
+method toXmlNode*(this: UrlGlobalsView, document: Document): Node {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(UrlGlobalsData.WEBAPPPATH, URLGLOBALS.getWebappPath())
+        var node: Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

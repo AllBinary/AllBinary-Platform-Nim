@@ -1,57 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/generic/inventory/InventoryView as InventoryViewModule
+export InventoryViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.generic.inventory.InventoryView import InventoryView
+type
+    AutoValidationInventoryView* = ref object of InventoryView
+
+converter jAsValidationComponentInterface*(value: AutoValidationInventoryView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: AutoValidationInventoryView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: AutoValidationInventoryView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: AutoValidationInventoryView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: AutoValidationInventoryView): ValidationInterface = cast[ValidationInterface](value)
+proc newAutoValidationInventoryView*(transformInfoInterface: TransformInfoInterface): AutoValidationInventoryView
+proc initAutoValidationInventoryView*(this: AutoValidationInventoryView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: AutoValidationInventoryView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: AutoValidationInventoryView): Document {.base, discardable.}
+method toValidationInfoNode*(this: AutoValidationInventoryView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: AutoValidationInventoryView): string {.base, discardable.}
+method getTransformInfoInterface*(this: AutoValidationInventoryView): TransformInfoInterface {.discardable.}
 
 
-class AutoValidationInventoryView(InventoryView, ValidationComponentInterface):
-    
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-    
+proc initAutoValidationInventoryView*(this: AutoValidationInventoryView, transformInfoInterface: TransformInfoInterface) =
+        initInventoryView(this, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        return True
-    
+proc newAutoValidationInventoryView*(transformInfoInterface: TransformInfoInterface): AutoValidationInventoryView =
+    result = AutoValidationInventoryView()
+    initAutoValidationInventoryView(result, transformInfoInterface)
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method isValid*(this: AutoValidationInventoryView): bool {.base, discardable.} =
+        return true
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoDoc*(this: AutoValidationInventoryView): Document {.base, discardable.} =
+        return nil
 
-    def validationInfo(self) -> str:
-        return None
-    
+method toValidationInfoNode*(this: AutoValidationInventoryView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method validationInfo*(this: AutoValidationInventoryView): string {.base, discardable.} =
+        return ""
 
+method getTransformInfoInterface*(this: AutoValidationInventoryView): TransformInfoInterface {.discardable.} =
+        return procCall InventoryView(this).getTransformInfoInterface()
+
+when declared(newAutoValidationInventoryViewHook1):
+    newAutoValidationInventoryViewHook1 = proc (transformInfoInterface: TransformInfoInterface): InventoryView = newAutoValidationInventoryView(transformInfoInterface)
 

@@ -25,6 +25,7 @@ type
 
 proc newCollidableInterfaceLayerManager*(): CollidableInterfaceLayerManager
 proc initCollidableInterfaceLayerManager*(this: CollidableInterfaceLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

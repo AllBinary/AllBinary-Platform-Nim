@@ -31,6 +31,8 @@ proc RESOURCE_TITLE*(t: typedesc[TitleResource]): string =
         TitleResource_RESOURCE_TITLEValue = "/title_sprite_100_by_100.png"
     TitleResource_RESOURCE_TITLEValue
 
+
+
 proc initTitleResource*(this: TitleResource) =
     discard
 

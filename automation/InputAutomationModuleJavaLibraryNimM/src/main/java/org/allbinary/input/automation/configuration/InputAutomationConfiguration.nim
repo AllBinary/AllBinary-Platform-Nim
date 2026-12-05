@@ -1,93 +1,110 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.configuration
 
-from __future__ import annotations
-
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/File as FileModule
+export FileModule
+import java/util/List as ListModule
+export ListModule
+import org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration as InputAutomationModuleConfigurationModule
+export InputAutomationModuleConfigurationModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
 #name="inputAutomationConfiguration", 
-class InputAutomationConfiguration:
-    FILENAME: str = "InputAutomationConfig.xml"
+type
+    InputAutomationConfiguration* = ref object of JObject
+        logUtil*: LogUtil
+        installed*: bool
+        inputAutomationModuleConfigurationList*: List
 
-    def _init_fields(self) -> None:
-        from java.util.List import List
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.installed: bool = False
-        self.inputAutomationModuleConfigurationList: List[InputAutomationModuleConfiguration] = None
+proc newInputAutomationConfiguration*(): InputAutomationConfiguration
+proc initInputAutomationConfiguration*(this: InputAutomationConfiguration)
+proc getFile*(t: typedesc[InputAutomationConfiguration]): JFile {.discardable.}
+method isInstalled*(this: InputAutomationConfiguration): bool {.base, discardable.}
+method setInstalled*(this: InputAutomationConfiguration, installed: bool) {.base.}
+method getInputAutomationModuleConfigurationList*(this: InputAutomationConfiguration): List {.base, discardable.}
+method save*(this: InputAutomationConfiguration) {.base.}
+
+var InputAutomationConfiguration_FILENAMEValue: string
+var InputAutomationConfiguration_FILENAMESet = false
+proc FILENAME*(t: typedesc[InputAutomationConfiguration]): string =
+    if not InputAutomationConfiguration_FILENAMESet:
+        InputAutomationConfiguration_FILENAMESet = true
+        InputAutomationConfiguration_FILENAMEValue = "InputAutomationConfig.xml"
+    InputAutomationConfiguration_FILENAMEValue
+
+import org/allbinary/data/tree/dom/document/DomDocumentFileHelper as DomDocumentFileHelperModule
+export DomDocumentFileHelperModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/logic/io/file/FileUtil as FileUtilModule
+export FileUtilModule
+import org/allbinary/logic/io/file/FileWrapperUtil as FileWrapperUtilModule
+export FileWrapperUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationConfiguration(this: InputAutomationConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.installed = false
     
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initInputAutomationConfiguration*(this: InputAutomationConfiguration) =
+        this.initFieldsInputAutomationConfiguration()
+        discard
 
-    @staticmethod
-    def getFile() -> File:
-        return File(InputAutomationConfiguration.FILENAME)
-    
+proc newInputAutomationConfiguration*(): InputAutomationConfiguration =
+    result = InputAutomationConfiguration()
+    initInputAutomationConfiguration(result)
 
-    def isInstalled(self) -> bool:
-        return self.installed
-    
+proc getFile*(t: typedesc[InputAutomationConfiguration]): JFile {.discardable.} =
+        return newJFile(InputAutomationConfiguration.FILENAME)
 
-    def setInstalled(self, installed: bool) -> None:
-        self.installed = installed
-        self.logUtil.putF("Installed: " + str(installed), self, "setIntalled")
-    
+method isInstalled*(this: InputAutomationConfiguration): bool {.base, discardable.} =
+        return this.installed
 
-    def getInputAutomationModuleConfigurationList(self) -> List[InputAutomationModuleConfiguration]:
-        from java.util.List import List
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        return self.inputAutomationModuleConfigurationList
-    
+method setInstalled*(this: InputAutomationConfiguration, installed: bool) {.base.} =
+        this.installed = installed
+        this.logUtil.putF(jstr("Installed: ") & jstr(installed), this, "setIntalled")
 
-    # throws Exception
-    def save(self) -> None:
-        from org.allbinary.data.tree.dom.document.DomDocumentFileHelper import DomDocumentFileHelper
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Document import Document
-        document: Document = DomDocumentHelper.create()
-        file: File = File(InputAutomationConfiguration.FILENAME)
-        FileUtil.getInstance().copy(AbPath(file.getAbsolutePath(), StringUtil.getInstance().EMPTY_STRING), AbPath(str(file.getAbsolutePath()) + ".bak.xml", StringUtil.getInstance().EMPTY_STRING))
-        jaxbContext: JAXBContext = JAXBContext.newInstance(InputAutomationConfiguration)
-        marshaller: Marshaller = jaxbContext.createMarshaller()
-        marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, True)
-        marshaller.marshal(self, document)
+method getInputAutomationModuleConfigurationList*(this: InputAutomationConfiguration): List {.base, discardable.} =
+        return this.inputAutomationModuleConfigurationList
+
+method save*(this: InputAutomationConfiguration) {.base.} =
+        var document: Document = DomDocumentHelper.create()
+        var file: JFile = newJFile(InputAutomationConfiguration.FILENAME)
+        FileUtil.getInstance().copy(newAbPath(file.getAbsolutePath(), StringUtil.getInstance().EMPTY_STRING), newAbPath(jstr(file.getAbsolutePath()) & jstr(".bak.xml"), StringUtil.getInstance().EMPTY_STRING))
+        var jaxbContext: JAXBContext = JAXBContext.newInstance("InputAutomationConfiguration")
+        var marshaller: Marshaller = jaxbContext.createMarshaller()
+        marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true)
+        marshaller.marshal(this, document)
         DomDocumentFileHelper.save(FileWrapperUtil.wrapFile(file), document)
-# from java.io.File import File
-# from java.util.List import List
-# from javax.xml.bind.JAXBContext import JAXBContext
-# from javax.xml.bind.Marshaller import Marshaller
-# from javax.xml.bind.annotation.XmlAccessType import XmlAccessType
-# from javax.xml.bind.annotation.XmlAccessorType import XmlAccessorType
-# from javax.xml.bind.annotation.XmlElement import XmlElement
-# from javax.xml.bind.annotation.XmlRootElement import XmlRootElement
-# from javax.xml.bind.annotation.XmlType import XmlType
-# from org.allbinary.data.tree.dom.document.DomDocumentFileHelper import DomDocumentFileHelper
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.FileUtil import FileUtil
-# from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.w3c.dom.Document import Document
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationConfiguration() {.used.} =
+        discard InputAutomationConfiguration.getFile()
 
 

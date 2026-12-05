@@ -39,6 +39,7 @@ type
 proc newExitRunnable*(midlet: AllBinaryMidlet, processor: Processor, isProgress: bool): ExitRunnable
 proc initExitRunnable*(this: ExitRunnable, midlet: AllBinaryMidlet, processor: Processor, isProgress: bool)
 method run*(this: ExitRunnable)
+
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
 export NullCanvasModule
 

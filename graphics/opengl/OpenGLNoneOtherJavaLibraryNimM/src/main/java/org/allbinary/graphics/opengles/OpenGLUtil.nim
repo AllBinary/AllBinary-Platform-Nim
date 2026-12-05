@@ -17,6 +17,7 @@ method addImage*(this: OpenGLUtil, image: Image): Image {.base, discardable.}
 method clear*(this: OpenGLUtil) {.base.}
 method addRunnable*(this: OpenGLUtil, runnable: Runnable) {.base.}
 
+
 var OpenGLUtil_instanceValue: OpenGLUtil
 var OpenGLUtil_instanceSet = false
 proc instance*(t: typedesc[OpenGLUtil]): OpenGLUtil =
@@ -24,6 +25,7 @@ proc instance*(t: typedesc[OpenGLUtil]): OpenGLUtil =
         OpenGLUtil_instanceSet = true
         OpenGLUtil_instanceValue = newOpenGLUtil()
     OpenGLUtil_instanceValue
+
 
 proc initOpenGLUtil*(this: OpenGLUtil) =
     discard
@@ -43,4 +45,10 @@ method clear*(this: OpenGLUtil) {.base.} =
 
 method addRunnable*(this: OpenGLUtil, runnable: Runnable) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLUtil() {.used.} =
+        discard OpenGLUtil.getInstance()
+        discard OpenGLUtil.instance
+
 

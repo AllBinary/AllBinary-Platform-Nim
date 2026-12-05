@@ -1,33 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    PermissionItemsTag* = ref object of TableTag
+
+proc newPermissionItemsTag*(): PermissionItemsTag
+proc initPermissionItemsTag*(this: PermissionItemsTag)
+
+import admin/taghelpers/PermissionItemsHelperFactory as PermissionItemsHelperFactoryModule
+export PermissionItemsHelperFactoryModule
+import admin/taghelpers/PermissionItemsRequestHelperFactory as PermissionItemsRequestHelperFactoryModule
+export PermissionItemsRequestHelperFactoryModule
 
 
-class PermissionItemsTag(TableTag):
-    
+proc initPermissionItemsTag*(this: PermissionItemsTag) =
+        initTableTag(this)
+        this.setTagHelperFactory(newPermissionItemsHelperFactory())
+        this.setTagRequestHelperFactory(newPermissionItemsRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.PermissionItemsHelperFactory import PermissionItemsHelperFactory
-        from admin.taghelpers.PermissionItemsRequestHelperFactory import PermissionItemsRequestHelperFactory
-        super().__init__()
-        self.setTagHelperFactory(PermissionItemsHelperFactory())
-        self.setTagRequestHelperFactory(PermissionItemsRequestHelperFactory())
-# from admin.taghelpers.PermissionItemsHelperFactory import PermissionItemsHelperFactory
-# from admin.taghelpers.PermissionItemsRequestHelperFactory import PermissionItemsRequestHelperFactory
+proc newPermissionItemsTag*(): PermissionItemsTag =
+    result = PermissionItemsTag()
+    initPermissionItemsTag(result)
 
+when declared(newPermissionItemsTagHook0):
+    newPermissionItemsTagHook0 = proc (): TableTag = newPermissionItemsTag()
 

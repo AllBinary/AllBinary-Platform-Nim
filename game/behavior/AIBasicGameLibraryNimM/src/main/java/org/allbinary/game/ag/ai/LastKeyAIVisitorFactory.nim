@@ -26,6 +26,7 @@ type
 proc newLastKeyAIVisitorFactory*(): LastKeyAIVisitorFactory
 proc getInstance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor {.discardable.}
 
+
 var LastKeyAIVisitorFactory_instanceValue: LastKeyAIVisitor
 var LastKeyAIVisitorFactory_instanceSet = false
 proc instance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor =
         LastKeyAIVisitorFactory_instanceSet = true
         LastKeyAIVisitorFactory_instanceValue = newLastKeyAIVisitor()
     LastKeyAIVisitorFactory_instanceValue
+
 
 proc initLastKeyAIVisitorFactory*(this: LastKeyAIVisitorFactory) =
     discard
@@ -43,4 +45,10 @@ proc newLastKeyAIVisitorFactory*(): LastKeyAIVisitorFactory =
 
 proc getInstance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor {.discardable.} =
         return LastKeyAIVisitorFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckLastKeyAIVisitorFactory() {.used.} =
+        discard LastKeyAIVisitorFactory.getInstance()
+        discard LastKeyAIVisitorFactory.instance
+
 

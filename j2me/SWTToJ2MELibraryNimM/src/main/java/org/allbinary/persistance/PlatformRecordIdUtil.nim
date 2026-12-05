@@ -60,3 +60,9 @@ proc getInstance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil {.dis
 method getRecordId*(this: PlatformRecordIdUtil, abeClientInformation: AbeClientInformationInterface, baseRecordId: string): string {.base, discardable.} =
         return newStringMaker().append(abeClientInformation.toShortString()).append(CommonSeps.getInstance().UNDERSCORE).append(this.PLATFORM_SHORT_NAME).append(baseRecordId).toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformRecordIdUtil() {.used.} =
+        discard PlatformRecordIdUtil.getInstance()
+        discard PlatformRecordIdUtil.instance
+
+

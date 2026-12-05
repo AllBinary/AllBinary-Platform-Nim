@@ -1,70 +1,92 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.includes.meta
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/template/customizer/includes/meta/MetasValidation as MetasValidationModule
+export MetasValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    MetaView* = ref object of HttpStoreComponentView
+        logUtilOfMetaView*: LogUtil
+        metasValidation*: MetasValidation
+
+converter jAsDomNodeInterface*(value: MetaView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newMetaView*(transformInfoInterface: TransformInfoInterface): MetaView
+proc initMetaView*(this: MetaView, transformInfoInterface: TransformInfoInterface)
+method addDomNodeInterfaces*(this: MetaView) {.base.}
+method toXmlNode*(this: MetaView, document: Document): Node {.base, discardable.}
+method view*(this: MetaView): string {.discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class MetaView(HttpStoreComponentView, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation import MetasValidation
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.metasValidation: MetasValidation = None
+# Java field initializers run after the base initializer
+proc initFieldsMetaView(this: MetaView) =
+    this.logUtilOfMetaView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation import MetasValidation
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.metasValidation = MetasValidation(self.getWeblisketSession().getStoreName())
-    
+proc initMetaView*(this: MetaView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsMetaView()
+        this.metasValidation = newMetasValidation(this.getWeblisketSession().getStoreName())
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self.metasValidation)
-    
+proc newMetaView*(transformInfoInterface: TransformInfoInterface): MetaView =
+    result = MetaView()
+    initMetaView(result, transformInfoInterface)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method addDomNodeInterfaces*(this: MetaView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this.metasValidation)))
+
+method toXmlNode*(this: MetaView, document: Document): Node {.base, discardable.} =
         try:
-            return self.metasValidation.toXmlNode(document)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
+            return this.metasValidation.toXmlNode(document)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtilOfMetaView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
             raise e
-    
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: MetaView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfMetaView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation import MetasValidation
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newMetaViewHook1):
+    newMetaViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newMetaView(transformInfoInterface)
 

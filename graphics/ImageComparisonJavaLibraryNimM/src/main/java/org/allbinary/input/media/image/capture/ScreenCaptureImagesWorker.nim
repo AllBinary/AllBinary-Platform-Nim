@@ -1,96 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.media.image.capture
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/input/media/image/capture/CaptureWorkerInterface as CaptureWorkerInterfaceModule
+export CaptureWorkerInterfaceModule
+import org/allbinary/input/media/image/capture/ScreenScavangerRobot as ScreenScavangerRobotModule
+export ScreenScavangerRobotModule
 
-import threading
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
-from org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
+type
+    ScreenCaptureImagesWorker* = ref object of BasicEventHandler
+        logUtilOfScreenCaptureImagesWorker*: LogUtil
+        commonStringsOfScreenCaptureImagesWorker*: CommonStrings
+        running*: bool
+        screenScavangerRobot*: ScreenScavangerRobot
+
+converter jAsCaptureWorkerInterface*(value: ScreenCaptureImagesWorker): CaptureWorkerInterface = cast[CaptureWorkerInterface](value)
+converter jAsRunnableInterface*(value: ScreenCaptureImagesWorker): RunnableInterface = cast[RunnableInterface](value)
+converter jAsBasicEventHandlerInterface*(value: ScreenCaptureImagesWorker): BasicEventHandlerInterface = cast[BasicEventHandlerInterface](value)
+proc newScreenCaptureImagesWorker*(): ScreenCaptureImagesWorker
+proc initScreenCaptureImagesWorker*(this: ScreenCaptureImagesWorker)
+method isRunning*(this: ScreenCaptureImagesWorker): bool {.base, discardable.}
+method setRunning*(this: ScreenCaptureImagesWorker, running: bool) {.base.}
+method setThread*(this: ScreenCaptureImagesWorker, thread: JThread) {.base.}
+method run*(this: ScreenCaptureImagesWorker)
+
+import org/allbinary/media/image/cache/BufferedImageFrameCacheable as BufferedImageFrameCacheableModule
+export BufferedImageFrameCacheableModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/input/media/image/capture/ProcessingFrameIndexFactory as ProcessingFrameIndexFactoryModule
+export ProcessingFrameIndexFactoryModule
+import org/allbinary/input/media/image/capture/CapturedBufferedImagesCacheSingleton as CapturedBufferedImagesCacheSingletonModule
+export CapturedBufferedImagesCacheSingletonModule
+import org/allbinary/input/media/image/capture/CapturedImageWorkerResultsEvent as CapturedImageWorkerResultsEventModule
+export CapturedImageWorkerResultsEventModule
+
+var ScreenCaptureImagesWorker_indexValue: int64
+var ScreenCaptureImagesWorker_indexSet = false
+proc index*(t: typedesc[ScreenCaptureImagesWorker]): int64 =
+    if not ScreenCaptureImagesWorker_indexSet:
+        ScreenCaptureImagesWorker_indexSet = true
+    ScreenCaptureImagesWorker_indexValue
+proc `index=`*(t: typedesc[ScreenCaptureImagesWorker], value: int64) =
+    ScreenCaptureImagesWorker_indexSet = true
+    ScreenCaptureImagesWorker_indexValue = value
 
 
-class ScreenCaptureImagesWorker(BasicEventHandler, CaptureWorkerInterface):
-    index: int = None
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.running: bool = False
-        self.screenScavangerRobot: ScreenScavangerRobot = None
+# Java field initializers run after the base initializer
+proc initFieldsScreenCaptureImagesWorker(this: ScreenCaptureImagesWorker) =
+    this.logUtilOfScreenCaptureImagesWorker = LogUtil.getInstance()
+    this.commonStringsOfScreenCaptureImagesWorker = CommonStrings.getInstance()
+    this.running = false
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.input.media.image.capture.ScreenScavangerRobot import ScreenScavangerRobot
-        from org.allbinary.input.media.image.capture.ProcessingFrameIndexFactory import ProcessingFrameIndexFactory
-        super().__init__()
-        self._init_fields()
-        self.screenScavangerRobot = ScreenScavangerRobot()
+proc initScreenCaptureImagesWorker*(this: ScreenCaptureImagesWorker) =
+        initBasicEventHandler(this)
+        this.initFieldsScreenCaptureImagesWorker()
+        this.screenScavangerRobot = newScreenScavangerRobot()
         ScreenCaptureImagesWorker.index = ProcessingFrameIndexFactory.next()
-    
 
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
+proc newScreenCaptureImagesWorker*(): ScreenCaptureImagesWorker =
+    result = ScreenCaptureImagesWorker()
+    initScreenCaptureImagesWorker(result)
 
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
-    
+method isRunning*(this: ScreenCaptureImagesWorker): bool {.base, discardable.} =
+        return this.running
 
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
+method setRunning*(this: ScreenCaptureImagesWorker, running: bool) {.base.} =
+        this.running = running
 
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
-    
+method setThread*(this: ScreenCaptureImagesWorker, thread: JThread) {.base.} =
+        discard
 
-    # throws Exception
-    def setThread(self, thread: threading.Thread) -> None:
-        pass
-    
-
-    def run(self) -> None:
-        from org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton import CapturedBufferedImagesCacheSingleton
-        from org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
-        from org.allbinary.media.image.cache.BufferedImageFrameCacheable import BufferedImageFrameCacheable
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+method run*(this: ScreenCaptureImagesWorker) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
-            while self.isRunning():
+            this.logUtilOfScreenCaptureImagesWorker.putF(this.commonStringsOfScreenCaptureImagesWorker.START, this, this.commonStringsOfScreenCaptureImagesWorker.RUN)
+            this.setRunning(true)
+            var timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
+            while this.isRunning():
                 timeHelper.setStartTimeTNT()
-                bufferedImage: BufferedImage = self.screenScavangerRobot.getScreenAsBufferedImages()[0]
-                frame: int = int(ScreenCaptureImagesWorker.index)
-                ScreenCaptureImagesWorker.index += 1
-                CapturedBufferedImagesCacheSingleton.getInstance().add(BufferedImageFrameCacheable(bufferedImage, frame))
-                capturedImageEvent: CapturedImageWorkerResultsEvent = CapturedImageWorkerResultsEvent(self, frame, bufferedImage)
-                self.fireEvent(capturedImageEvent)
-                self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
-                self.setRunning(False)
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.media.image.cache.BufferedImageFrameCacheable import BufferedImageFrameCacheable
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+                var bufferedImage: BufferedImage = this.screenScavangerRobot.getScreenAsBufferedImages()[0]
+                var frame: int64 = ScreenCaptureImagesWorker.index
+                ScreenCaptureImagesWorker.index = ScreenCaptureImagesWorker.index +% 1
+                CapturedBufferedImagesCacheSingleton.getInstance().add(newBufferedImageFrameCacheable(bufferedImage, frame))
+                var capturedImageEvent: CapturedImageWorkerResultsEvent = newCapturedImageWorkerResultsEvent(this, frame, bufferedImage)
+                this.fireEvent(capturedImageEvent)
+                this.logUtilOfScreenCaptureImagesWorker.putF(jstr(CommonLabels.getInstance().ELAPSED) & jstr(timeHelper.getElapsedTNT()), this, this.commonStringsOfScreenCaptureImagesWorker.RUN)
+                this.setRunning(false)
+            this.logUtilOfScreenCaptureImagesWorker.putF(this.commonStringsOfScreenCaptureImagesWorker.END, this, this.commonStringsOfScreenCaptureImagesWorker.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfScreenCaptureImagesWorker.put(this.commonStringsOfScreenCaptureImagesWorker.EXCEPTION, this, this.commonStringsOfScreenCaptureImagesWorker.RUN, e)
 
+when defined(jStaticCheck):
+    proc jStaticCheckScreenCaptureImagesWorker() {.used.} =
+        discard ScreenCaptureImagesWorker.index
+
+
+when declared(newScreenCaptureImagesWorkerHook0):
+    newScreenCaptureImagesWorkerHook0 = proc (): BasicEventHandler = newScreenCaptureImagesWorker()
 

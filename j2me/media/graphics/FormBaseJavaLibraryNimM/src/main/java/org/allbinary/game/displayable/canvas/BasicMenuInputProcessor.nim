@@ -44,6 +44,7 @@ method onScrolledMotionGestureEvent*(this: BasicMenuInputProcessor, motionGestur
 method setCanvas*(this: BasicMenuInputProcessor, canvas: MyCanvas) {.base.}
 method getCanvas*(this: BasicMenuInputProcessor): MyCanvas {.base, discardable.}
 method processInputList*(this: BasicMenuInputProcessor): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
 export NullCanvasModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

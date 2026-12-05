@@ -59,3 +59,9 @@ method createFakeRTSLayerHashtable*(this: AdvancedRTSLayerUtil, baseRaceTrackGeo
         hashtable.put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance().getAt(50))
         return hashtable
 
+when defined(jStaticCheck):
+    proc jStaticCheckAdvancedRTSLayerUtil() {.used.} =
+        discard AdvancedRTSLayerUtil.getInstance()
+        discard AdvancedRTSLayerUtil.instance
+
+

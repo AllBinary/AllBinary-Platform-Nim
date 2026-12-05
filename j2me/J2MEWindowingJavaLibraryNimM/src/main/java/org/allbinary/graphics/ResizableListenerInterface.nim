@@ -21,6 +21,9 @@ import allbinary_java
 type
     ResizableListenerInterface* = ref object of JObject
 
+proc newResizableListenerInterface*(): ResizableListenerInterface = ResizableListenerInterface()
+
+
 
 method onResizable*(this: ResizableListenerInterface, isResizable: bool) {.base.} =
         raise newJException("AbstractMethodError", "onResizable")

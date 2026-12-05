@@ -33,6 +33,7 @@ method tick*(this: CaptionAnimationHelperBase) {.base.}
 method update*(this: CaptionAnimationHelperBase, message: string, basicColor: BasicColor) {.base.}
 method paintXY*(this: CaptionAnimationHelperBase, graphics: Graphics, x: int32, y: int32)
 
+
 var CaptionAnimationHelperBase_INSTANCEValue: CaptionAnimationHelperBase
 var CaptionAnimationHelperBase_INSTANCESet = false
 proc INSTANCE*(t: typedesc[CaptionAnimationHelperBase]): CaptionAnimationHelperBase =
@@ -40,6 +41,7 @@ proc INSTANCE*(t: typedesc[CaptionAnimationHelperBase]): CaptionAnimationHelperB
         CaptionAnimationHelperBase_INSTANCESet = true
         CaptionAnimationHelperBase_INSTANCEValue = newCaptionAnimationHelperBase()
     CaptionAnimationHelperBase_INSTANCEValue
+
 
 proc initCaptionAnimationHelperBase*(this: CaptionAnimationHelperBase) =
     initAnimation(this)
@@ -59,6 +61,11 @@ method update*(this: CaptionAnimationHelperBase, message: string, basicColor: Ba
 
 method paintXY*(this: CaptionAnimationHelperBase, graphics: Graphics, x: int32, y: int32) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckCaptionAnimationHelperBase() {.used.} =
+        discard CaptionAnimationHelperBase.INSTANCE
+
 
 when declared(newCaptionAnimationHelperBaseHook0):
     newCaptionAnimationHelperBaseHook0 = proc (): Animation = newCaptionAnimationHelperBase()

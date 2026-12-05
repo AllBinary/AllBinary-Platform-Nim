@@ -1,52 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/android/input/VirtualKeyboard as VirtualKeyboardModule
+export VirtualKeyboardModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    VirtualKeyboardFactory* = ref object of JObject
+
+proc newVirtualKeyboardFactory*(): VirtualKeyboardFactory
+proc init*(t: typedesc[VirtualKeyboardFactory], activity: Activity)
+proc getInstance*(t: typedesc[VirtualKeyboardFactory]): VirtualKeyboard {.discardable.}
+
+import org/allbinary/android/AndroidInfoFactory as AndroidInfoFactoryModule
+export AndroidInfoFactoryModule
+import org/allbinary/android/input/api1/VirtualKeyboardAPI1 as VirtualKeyboardAPI1Module
+export VirtualKeyboardAPI1Module
+import org/allbinary/android/input/api3/VirtualKeyboardAPI3 as VirtualKeyboardAPI3Module
+export VirtualKeyboardAPI3Module
+
+var VirtualKeyboardFactory_virtualKeyboardValue: VirtualKeyboard
+var VirtualKeyboardFactory_virtualKeyboardSet = false
+proc virtualKeyboard*(t: typedesc[VirtualKeyboardFactory]): VirtualKeyboard =
+    if not VirtualKeyboardFactory_virtualKeyboardSet:
+        VirtualKeyboardFactory_virtualKeyboardSet = true
+        VirtualKeyboardFactory_virtualKeyboardValue = VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
+    VirtualKeyboardFactory_virtualKeyboardValue
+proc `virtualKeyboard=`*(t: typedesc[VirtualKeyboardFactory], value: VirtualKeyboard) =
+    VirtualKeyboardFactory_virtualKeyboardSet = true
+    VirtualKeyboardFactory_virtualKeyboardValue = value
 
 
-class VirtualKeyboardFactory:
-    virtualKeyboard: VirtualKeyboard = None
-    
+proc initVirtualKeyboardFactory*(this: VirtualKeyboardFactory) =
+    discard
 
-    @staticmethod
-    def init(activity: Activity) -> None:
-        from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
-        from org.allbinary.android.input.api1.VirtualKeyboardAPI1 import VirtualKeyboardAPI1
-        from org.allbinary.android.input.api3.VirtualKeyboardAPI3 import VirtualKeyboardAPI3
-        from android.app.Activity import Activity
-        SDK_VERSION: int = AndroidInfoFactory.getInstance().getVersion()
+proc newVirtualKeyboardFactory*(): VirtualKeyboardFactory =
+    result = VirtualKeyboardFactory()
+    initVirtualKeyboardFactory(result)
+
+proc init*(t: typedesc[VirtualKeyboardFactory], activity: Activity) =
+        var SDK_VERSION: int32 = AndroidInfoFactory.getInstance().getVersion()
         if SDK_VERSION <= 2:
-            VirtualKeyboardFactory.virtualKeyboard = VirtualKeyboardAPI1(activity)
+            VirtualKeyboardFactory.virtualKeyboard = newVirtualKeyboardAPI1(activity)
+            discard
         else:
-            VirtualKeyboardFactory.virtualKeyboard = VirtualKeyboardAPI3(activity)
-    
+            VirtualKeyboardFactory.virtualKeyboard = newVirtualKeyboardAPI3(activity)
 
-    @staticmethod
-    def getInstance() -> VirtualKeyboard:
+proc getInstance*(t: typedesc[VirtualKeyboardFactory]): VirtualKeyboard {.discardable.} =
         return VirtualKeyboardFactory.virtualKeyboard
-# from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
-# from org.allbinary.android.input.api1.VirtualKeyboardAPI1 import VirtualKeyboardAPI1
-# from org.allbinary.android.input.api3.VirtualKeyboardAPI3 import VirtualKeyboardAPI3
-# from android.app.Activity import Activity
 
+when defined(jStaticCheck):
+    proc jStaticCheckVirtualKeyboardFactory() {.used.} =
+        VirtualKeyboardFactory.init(default(Activity))
+        discard VirtualKeyboardFactory.getInstance()
+        discard VirtualKeyboardFactory.virtualKeyboard
 
-def _VirtualKeyboardFactory_virtualKeyboard() -> object:
-    from org.allbinary.android.input.VirtualKeyboard import VirtualKeyboard
-    return VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
-
-lazy_static(VirtualKeyboardFactory, "virtualKeyboard", _VirtualKeyboardFactory_virtualKeyboard)
 

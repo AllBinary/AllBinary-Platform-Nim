@@ -1,53 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.store.theme
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/category/store/theme/StoreThemeCategoryView as StoreThemeCategoryViewModule
+export StoreThemeCategoryViewModule
+import org/allbinary/business/category/store/theme/StoreThemeCategoryInterface as StoreThemeCategoryInterfaceModule
+export StoreThemeCategoryInterfaceModule
 
-from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-from org.allbinary.business.category.store.theme.StoreThemeCategoryView import StoreThemeCategoryView
+type
+    StoreThemeCategoryValidationView* = ref object of StoreThemeCategoryView
+
+converter jAsValidationInterface*(value: StoreThemeCategoryValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newStoreThemeCategoryValidationView*(categoryInterface: StoreThemeCategoryInterface): StoreThemeCategoryValidationView
+proc initStoreThemeCategoryValidationView*(this: StoreThemeCategoryValidationView, categoryInterface: StoreThemeCategoryInterface)
+method isValid*(this: StoreThemeCategoryValidationView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: StoreThemeCategoryValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: StoreThemeCategoryValidationView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: StoreThemeCategoryValidationView): string {.base, discardable.}
 
 
-class StoreThemeCategoryValidationView(StoreThemeCategoryView, ValidationInterface):
-    
 
-    def __init__(self, categoryInterface: StoreThemeCategoryInterface) -> None:
-        super().__init__(categoryInterface)
-    
+proc initStoreThemeCategoryValidationView*(this: StoreThemeCategoryValidationView, categoryInterface: StoreThemeCategoryInterface) =
+        initStoreThemeCategoryView(this, StoreThemeCategoryInterface(JObject(categoryInterface)))
 
-    # throws Exception
-    def isValid(self) -> bool:
-        return True
-    
+proc newStoreThemeCategoryValidationView*(categoryInterface: StoreThemeCategoryInterface): StoreThemeCategoryValidationView =
+    result = StoreThemeCategoryValidationView()
+    initStoreThemeCategoryValidationView(result, categoryInterface)
 
-    # throws Exception
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method isValid*(this: StoreThemeCategoryValidationView): bool {.base, discardable.} =
+        return true
 
-    # throws Exception
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoDoc*(this: StoreThemeCategoryValidationView): Document {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def validationInfo(self) -> str:
+method toValidationInfoNode*(this: StoreThemeCategoryValidationView, document: Document): Node {.base, discardable.} =
+        return nil
+
+method validationInfo*(this: StoreThemeCategoryValidationView): string {.base, discardable.} =
         return "Error"
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newStoreThemeCategoryValidationViewHook1):
+    newStoreThemeCategoryValidationViewHook1 = proc (categoryInterface: StoreThemeCategoryInterface): StoreThemeCategoryView = newStoreThemeCategoryValidationView(categoryInterface)
 

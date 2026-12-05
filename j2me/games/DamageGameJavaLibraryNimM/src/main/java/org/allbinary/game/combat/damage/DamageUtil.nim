@@ -34,6 +34,7 @@ proc initDamageUtil*(this: DamageUtil)
 proc getInstance*(t: typedesc[DamageUtil]): DamageUtil {.discardable.}
 method process*(this: DamageUtil, damageableInterface: DamageableInterface, damageableInterface2: DamageableInterface) {.base.}
 method debugDamage*(this: DamageUtil, collidableInterfaceCompositeInterface1: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) {.base.}
+
 import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
 export CollidableDestroyableDamageableLayerModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[DamageUtil]): DamageUtil =
         DamageUtil_instanceSet = true
         DamageUtil_instanceValue = newDamageUtil()
     DamageUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDamageUtil(this: DamageUtil) =
@@ -79,4 +81,10 @@ method debugDamage*(this: DamageUtil, collidableInterfaceCompositeInterface1: Co
             stringBuffer.append(" damage: ")
             stringBuffer.appendint(damage)
             this.logUtil.putF(stringBuffer.toString(), collidableInterfaceCompositeInterface1, this.COLLIDE)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDamageUtil() {.used.} =
+        discard DamageUtil.getInstance()
+        discard DamageUtil.instance
+
 

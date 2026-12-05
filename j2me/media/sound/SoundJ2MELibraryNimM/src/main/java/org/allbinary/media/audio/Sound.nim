@@ -37,6 +37,7 @@ method setPlayerP*(this: Sound, player: Player) {.base.}
 method init*(this: Sound)
 method getDuration*(this: Sound): int32 {.base, discardable.}
 method run*(this: Sound)
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule

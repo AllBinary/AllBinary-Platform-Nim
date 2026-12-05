@@ -1,75 +1,96 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface as PaymentGatewayInterfaceModule
+export PaymentGatewayInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    PaymentGatewayView* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        paymentGatewayInterface*: PaymentGatewayInterface
+
+proc newPaymentGatewayView*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayView
+proc initPaymentGatewayView*(this: PaymentGatewayView, paymentGatewayInterface: PaymentGatewayInterface)
+method getPaymentGatewayInterface*(this: PaymentGatewayView): PaymentGatewayInterface {.base, discardable.}
+method toHashMap*(this: PaymentGatewayView): HashMap {.base, discardable.}
+method toXmlNode*(this: PaymentGatewayView, document: Document): Node {.discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayMapping as PaymentGatewayMappingModule
+export PaymentGatewayMappingModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
 
 
-class PaymentGatewayView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.paymentGatewayInterface: PaymentGatewayInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentGatewayView(this: PaymentGatewayView) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self, paymentGatewayInterface: PaymentGatewayInterface) -> None:
-        self._init_fields()
-        self.paymentGatewayInterface = paymentGatewayInterface
-    
+proc initPaymentGatewayView*(this: PaymentGatewayView, paymentGatewayInterface: PaymentGatewayInterface) =
+        this.initFieldsPaymentGatewayView()
+        this.paymentGatewayInterface = paymentGatewayInterface
 
-    def getPaymentGatewayInterface(self) -> PaymentGatewayInterface:
-        return self.paymentGatewayInterface
-    
+proc newPaymentGatewayView*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayView =
+    result = PaymentGatewayView()
+    initPaymentGatewayView(result, paymentGatewayInterface)
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
+method getPaymentGatewayInterface*(this: PaymentGatewayView): PaymentGatewayInterface {.base, discardable.} =
+        return this.paymentGatewayInterface
+
+method toHashMap*(this: PaymentGatewayView): HashMap {.base, discardable.} =
+        let hashMap: HashMap = StdUtil.getInstance().createHashMap()
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayMapping import PaymentGatewayMapping
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method toXmlNode*(this: PaymentGatewayView, document: Document): Node {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
-            hashMap: HashMap = PaymentGatewayMapping(self.paymentGatewayInterface).toHashMap()
-            hashMap.putAll(self.toHashMap())
-            paymentGatewayNode: Node = ModDomHelper.createNodeWithValueNodes(document, str(PaymentGatewayData.NAME), hashMap)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(this.commonStrings.START, this, "toXmlNode")
+            let hashMap: HashMap = newPaymentGatewayMapping(this.paymentGatewayInterface).toHashMap()
+            hashMap.putAll(this.toHashMap())
+            let paymentGatewayNode: Node = ModDomHelper.createNodeWithValueNodes(document, PaymentGatewayData.NAME.toString(), hashMap)
             return paymentGatewayNode
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlNode", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode", e)
             raise e
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

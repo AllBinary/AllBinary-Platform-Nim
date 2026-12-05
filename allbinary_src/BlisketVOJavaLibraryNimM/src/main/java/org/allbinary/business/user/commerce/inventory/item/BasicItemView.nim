@@ -1,93 +1,119 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    BasicItemView* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        basicItemData*: BasicItemData
+        itemInterface*: ItemInterface
+        vector*: BasicArrayList
+
+proc newBasicItemView*(itemInterface: ItemInterface, vector: BasicArrayList): BasicItemView
+proc initBasicItemView*(this: BasicItemView, itemInterface: ItemInterface, vector: BasicArrayList)
+method toXmlNode*(this: BasicItemView, document: Document): Node {.discardable.}
+method toXmlDoc*(this: BasicItemView): Document {.base, discardable.}
+method view*(this: BasicItemView): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasicItemView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.itemInterface: ItemInterface = None
-        self.vector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicItemView(this: BasicItemView) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
-
-    def __init__(self, itemInterface: ItemInterface, vector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        self.itemInterface = itemInterface
-        self.vector = vector
     
+    discard
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
-            self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
-        hashMap: HashMap = self.itemInterface.toHashMap()
-        EMPTY_STRING: str = StringUtil.getInstance().EMPTY_STRING
-        hashMap.put(self.basicItemData.IMAGE, EMPTY_STRING)
-        stringUtil: StringUtil = StringUtil.getInstance()
-        keySet: Set = hashMap.keySet()
-        node: Node = document.createElement(self.basicItemData.ITEM)
-        nameArray: list[object] = keySet.toArray()
-        size2: int = len(nameArray)
-        for index in range(0, size2):
-            name: str = nameArray[index]
-            value: str = hashMap.get(name)
-            value = stringUtil.getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
-        totalNode: Node = ModDomHelper.createNameValueNodes(document, self.basicItemData.TOTAL, str(self.itemInterface.getTotal()))
+proc initBasicItemView*(this: BasicItemView, itemInterface: ItemInterface, vector: BasicArrayList) =
+        this.initFieldsBasicItemView()
+        this.itemInterface = itemInterface
+        this.vector = vector
+
+proc newBasicItemView*(itemInterface: ItemInterface, vector: BasicArrayList): BasicItemView =
+    result = BasicItemView()
+    initBasicItemView(result, itemInterface, vector)
+
+method toXmlNode*(this: BasicItemView, document: Document): Node {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
+            this.logUtil.putF(this.commonStrings.START, this, "toXmlNode")
+        var hashMap: HashMap = this.itemInterface.toHashMap()
+        let EMPTY_STRING: string = StringUtil.getInstance().EMPTY_STRING
+        hashMap.put(this.basicItemData.IMAGE, EMPTY_STRING)
+        var stringUtil: StringUtil = StringUtil.getInstance()
+        var keySet: Set = hashMap.keySet()
+        var node: Node = document.createElement(this.basicItemData.ITEM)
+        let nameArray: JArray[JObject] = keySet.toArray()
+        let size2: int32 = nameArray.length
+        block:
+            var index: int32 = 0
+            while index < size2:
+                defer: index = index +% 1
+                var name: string = jstr(nameArray[index])
+                var value: string = jstr(hashMap.get(name))
+                value = stringUtil.getNonNull(value)
+                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+        var totalNode: Node = ModDomHelper.createNameValueNodes(document, this.basicItemData.TOTAL, this.itemInterface.getTotal().toString())
         node.appendChild(totalNode)
-        size: int = self.vector.size()
-        for index in range(0, size):
-            domNodeInterface: DomNodeInterface = self.vector.get(index)
-            customNode: Node = domNodeInterface.toXmlNode(document)
-            node.appendChild(customNode)
+        let size: int32 = this.vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var domNodeInterface: DomNodeInterface = DomNodeInterface(JObject(this.vector.get(index)))
+                var customNode: Node = domNodeInterface.toXmlNode(document)
+                node.appendChild(customNode)
         return node
-    
 
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toXmlDoc*(this: BasicItemView): Document {.base, discardable.} =
+        return nil
 
-    def view(self) -> str:
-        return None
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-
+method view*(this: BasicItemView): string {.base, discardable.} =
+        return ""
 

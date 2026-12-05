@@ -1,36 +1,36 @@
 # Generated Code Do Not Modify
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    AppTest* = ref object of JObject
+
+proc newAppTest*(): AppTest
+method testAddition*(this: AppTest) {.base.}
+method testStringEquality*(this: AppTest) {.base.}
+method testBooleanAssertions*(this: AppTest) {.base.}
+
+import org/junit/jupiter/api/Assertions as AssertionsModule
+export AssertionsModule
 
 
+proc initAppTest*(this: AppTest) =
+    discard
 
-class AppTest:
-    
+proc newAppTest*(): AppTest =
+    result = AppTest()
+    initAppTest(result)
 
-    def testAddition(self) -> None:
-        from org.junit.jupiter.api.Assertions import Assertions
-        from org.junit.jupiter.api.DisplayName import DisplayName
-        from org.junit.jupiter.api.Test import Test
+method testAddition*(this: AppTest) {.base.} =
         Assertions.assertEquals(2, 1 + 1)
-    
 
-    def testStringEquality(self) -> None:
-        from org.junit.jupiter.api.Assertions import Assertions
-        from org.junit.jupiter.api.DisplayName import DisplayName
-        from org.junit.jupiter.api.Test import Test
-        expected: str = "Hello World!"
-        actual: str = "Hello World!"
+method testStringEquality*(this: AppTest) {.base.} =
+        var expected: string = "Hello World!"
+        var actual: string = "Hello World!"
         Assertions.assertEquals(expected, actual)
-    
 
-    def testBooleanAssertions(self) -> None:
-        from org.junit.jupiter.api.Assertions import Assertions
-        from org.junit.jupiter.api.DisplayName import DisplayName
-        from org.junit.jupiter.api.Test import Test
-        Assertions.assertTrue(True)
-        Assertions.assertFalse(False)
-# from org.junit.jupiter.api.Assertions import Assertions
-# from org.junit.jupiter.api.DisplayName import DisplayName
-# from org.junit.jupiter.api.Test import Test
-
+method testBooleanAssertions*(this: AppTest) {.base.} =
+        Assertions.assertTrue(true)
+        Assertions.assertFalse(false)
 

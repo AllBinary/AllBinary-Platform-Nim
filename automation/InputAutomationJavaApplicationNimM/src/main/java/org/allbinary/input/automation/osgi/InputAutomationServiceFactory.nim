@@ -1,64 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/Bundle as BundleModule
+export BundleModule
+import org/osgi/framework/ServiceFactory as ServiceFactoryModule
+export ServiceFactoryModule
+import org/osgi/framework/ServiceRegistration as ServiceRegistrationModule
+export ServiceRegistrationModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.osgi.framework.ServiceFactory import ServiceFactory
+type
+    InputAutomationServiceFactory* = ref object of ServiceFactory
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newInputAutomationServiceFactory*(): InputAutomationServiceFactory
+proc initInputAutomationServiceFactory*(this: InputAutomationServiceFactory)
+proc getInstance*(t: typedesc[InputAutomationServiceFactory]): InputAutomationServiceFactory {.discardable.}
+method getService*(this: InputAutomationServiceFactory, bundle: Bundle, registration: ServiceRegistration): JObject {.base, discardable.}
+method ungetService*(this: InputAutomationServiceFactory, bundle: Bundle, registration: ServiceRegistration, service: JObject) {.base.}
+
+import org/allbinary/input/automation/InputAutomationJFrame as InputAutomationJFrameModule
+export InputAutomationJFrameModule
+
+var InputAutomationServiceFactory_inputAutomationServiceFactoryValue: InputAutomationServiceFactory
+var InputAutomationServiceFactory_inputAutomationServiceFactorySet = false
+proc inputAutomationServiceFactory*(t: typedesc[InputAutomationServiceFactory]): InputAutomationServiceFactory =
+    if not InputAutomationServiceFactory_inputAutomationServiceFactorySet:
+        InputAutomationServiceFactory_inputAutomationServiceFactorySet = true
+        InputAutomationServiceFactory_inputAutomationServiceFactoryValue = newInputAutomationServiceFactory()
+    InputAutomationServiceFactory_inputAutomationServiceFactoryValue
 
 
-class InputAutomationServiceFactory(ServiceFactory):
-    inputAutomationServiceFactory: InputAutomationServiceFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationServiceFactory(this: InputAutomationServiceFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
+proc initInputAutomationServiceFactory*(this: InputAutomationServiceFactory) =
+        this.initFieldsInputAutomationServiceFactory()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newInputAutomationServiceFactory*(): InputAutomationServiceFactory =
+    result = InputAutomationServiceFactory()
+    initInputAutomationServiceFactory(result)
 
-    @staticmethod
-    def getInstance() -> InputAutomationServiceFactory:
+proc getInstance*(t: typedesc[InputAutomationServiceFactory]): InputAutomationServiceFactory {.discardable.} =
         return InputAutomationServiceFactory.inputAutomationServiceFactory
-    
 
-    def getService(self, bundle: Bundle, registration: ServiceRegistration) -> object:
-        from org.osgi.framework.Bundle import Bundle
-        from org.osgi.framework.ServiceRegistration import ServiceRegistration
-        from org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame
-        self.logUtil.putF(self.commonStrings.START, self, "getService")
+method getService*(this: InputAutomationServiceFactory, bundle: Bundle, registration: ServiceRegistration): JObject {.base, discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, "getService")
         return InputAutomationJFrame.getInstance()
-    
 
-    def ungetService(self, bundle: Bundle, registration: ServiceRegistration, service: object) -> None:
-        from org.osgi.framework.Bundle import Bundle
-        from org.osgi.framework.ServiceRegistration import ServiceRegistration
-        pass
-# from org.osgi.framework.Bundle import Bundle
-# from org.osgi.framework.ServiceRegistration import ServiceRegistration
-# from org.allbinary.input.automation.InputAutomationJFrame import InputAutomationJFrame
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method ungetService*(this: InputAutomationServiceFactory, bundle: Bundle, registration: ServiceRegistration, service: JObject) {.base.} =
+        discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationServiceFactory() {.used.} =
+        discard InputAutomationServiceFactory.getInstance()
+        discard InputAutomationServiceFactory.inputAutomationServiceFactory
 
-def _InputAutomationServiceFactory_inputAutomationServiceFactory() -> object:
-    return InputAutomationServiceFactory()
-
-lazy_static(InputAutomationServiceFactory, "inputAutomationServiceFactory", _InputAutomationServiceFactory_inputAutomationServiceFactory)
 

@@ -27,6 +27,7 @@ type
 proc newThreadPoolStrings*(): ThreadPoolStrings
 proc getInstance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings {.discardable.}
 
+
 var ThreadPoolStrings_instanceValue: ThreadPoolStrings
 var ThreadPoolStrings_instanceSet = false
 proc instance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings =
         ThreadPoolStrings_instanceSet = true
         ThreadPoolStrings_instanceValue = newThreadPoolStrings()
     ThreadPoolStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsThreadPoolStrings(this: ThreadPoolStrings) =
@@ -51,4 +53,10 @@ proc newThreadPoolStrings*(): ThreadPoolStrings =
 
 proc getInstance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings {.discardable.} =
         return ThreadPoolStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckThreadPoolStrings() {.used.} =
+        discard ThreadPoolStrings.getInstance()
+        discard ThreadPoolStrings.instance
+
 

@@ -1,77 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+
+type
+    Grid* = ref object of JObject
+        grid*: GPoint
+        isGridOn*: bool
+        isGridPossible*: bool
+        zoom*: int32
+        isChanged*: bool
+
+proc newGrid*(): Grid
+proc newGrid*(grid: Grid): Grid
+proc initGrid*(this: Grid)
+proc initGrid*(this: Grid, grid: Grid)
+method isGridOn*(this: Grid): bool {.base, discardable.}
+method isGridPossible*(this: Grid): bool {.base, discardable.}
+method getGrid*(this: Grid): GPoint {.base, discardable.}
+method getZoom*(this: Grid): int32 {.base, discardable.}
+method showGrid*(this: Grid, value: bool) {.base.}
+method setZoom*(this: Grid, zoom: int32) {.base.}
 
 
 
-class Grid:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        self.grid: GPoint = None
-        self.isGridOn: bool = True
-        self.isGridPossible: bool = False
-        self.zoom: int = 3
-        self.isChanged: bool = True
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsGrid(this: Grid) =
     
+    this.isGridOn = true
+    this.isGridPossible = false
+    this.zoom = 3
+    this.isChanged = true
+    discard
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-    
+proc initGrid*(this: Grid) =
+        this.initFieldsGrid()
+        discard
 
-    def _constructor1(self, grid: Grid) -> None:
-        self._init_fields()
-        self.grid = grid.grid
-        self.showGrid(grid.isGridOn)
-        self.isGridPossible = grid.isGridPossible
-        self.setZoom(grid.getZoom())
-    
+proc newGrid*(): Grid =
+    result = Grid()
+    initGrid(result)
 
-    def isGridOn(self) -> bool:
-        return self.isGridOn
-    
+proc initGrid*(this: Grid, grid: Grid) =
+        this.initFieldsGrid()
+        this.grid = grid.grid
+        this.showGrid(grid.isGridOn)
+        this.isGridPossible = grid.isGridPossible
+        this.setZoom(grid.getZoom())
 
-    def isGridPossible(self) -> bool:
-        return self.isGridPossible
-    
+proc newGrid*(grid: Grid): Grid =
+    result = Grid()
+    initGrid(result, grid)
 
-    def getGrid(self) -> GPoint:
-        from org.allbinary.graphics.GPoint import GPoint
-        return self.grid
-    
+method isGridOn*(this: Grid): bool {.base, discardable.} =
+        return this.isGridOn
 
-    def getZoom(self) -> int:
-        return self.zoom
-    
+method isGridPossible*(this: Grid): bool {.base, discardable.} =
+        return this.isGridPossible
 
-    def showGrid(self, value: bool) -> None:
-        self.isGridOn = value
-    
+method getGrid*(this: Grid): GPoint {.base, discardable.} =
+        return this.grid
 
-    def setZoom(self, zoom: int) -> None:
-        self.zoom = zoom
-        if self.zoom < 1:
+method getZoom*(this: Grid): int32 {.base, discardable.} =
+        return this.zoom
+
+method showGrid*(this: Grid, value: bool) {.base.} =
+        this.isGridOn = value
+
+method setZoom*(this: Grid, zoom: int32) {.base.} =
+        var zoom = zoom
+        this.zoom = zoom
+        if this.zoom < 1:
             zoom = 1
-        self.isChanged = True
-# from org.allbinary.graphics.GPoint import GPoint
-
+        this.isChanged = true
 

@@ -1,52 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.filter
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/io/File as FileModule
+export FileModule
+import java/io/FileFilter as FileFilterModule
+export FileFilterModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/util/visitor/VisitorInterface as VisitorInterfaceModule
+export VisitorInterfaceModule
 
-# from java.io.FileFilter import FileFilter
+type
+    VisitorFileFilter* = ref object of FileFilter
+        booleanVisitorInterface*: VisitorInterface
+
+proc newVisitorFileFilter*(booleanVisitorInterface: VisitorInterface): VisitorFileFilter
+proc initVisitorFileFilter*(this: VisitorFileFilter, booleanVisitorInterface: VisitorInterface)
+method accept*(this: VisitorFileFilter, file: JFile): bool {.discardable.}
+method accept*(this: VisitorFileFilter, file: AbFile): bool {.discardable.}
+
+import org/allbinary/logic/io/file/FileWrapperUtil as FileWrapperUtilModule
+export FileWrapperUtilModule
 
 
-class VisitorFileFilter(FileFilter):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
-        self.booleanVisitorInterface: VisitorInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsVisitorFileFilter(this: VisitorFileFilter) =
     
+    discard
 
-    def __init__(self, booleanVisitorInterface: VisitorInterface) -> None:
-        from org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
-        self._init_fields()
-        self.booleanVisitorInterface = booleanVisitorInterface
-    
+proc initVisitorFileFilter*(this: VisitorFileFilter, booleanVisitorInterface: VisitorInterface) =
+        this.initFieldsVisitorFileFilter()
+        this.booleanVisitorInterface = booleanVisitorInterface
 
-    def accept(self, file: File) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        abFile: AbFile = FileWrapperUtil.wrapFile(file)
-        isFileAcceptable: bool = (self.booleanVisitorInterface.visit(abFile))
+proc newVisitorFileFilter*(booleanVisitorInterface: VisitorInterface): VisitorFileFilter =
+    result = VisitorFileFilter()
+    initVisitorFileFilter(result, booleanVisitorInterface)
+
+method accept*(this: VisitorFileFilter, file: JFile): bool {.discardable.} =
+        var abFile: AbFile = FileWrapperUtil.wrapFile(file)
+        var isFileAcceptable: bool = (jUnboxBoolean(this.booleanVisitorInterface.visit(abFile))).booleanValue()
         return isFileAcceptable or file.isDirectory()
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def accept(self, file: AbFile) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        isFileAcceptable: bool = (self.booleanVisitorInterface.visit(file))
+method accept*(this: VisitorFileFilter, file: AbFile): bool {.discardable.} =
+        var isFileAcceptable: bool = (jUnboxBoolean(this.booleanVisitorInterface.visit(file))).booleanValue()
         return isFileAcceptable or file.isDirectory()
-# from java.io.File import File
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-# from org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
-
 

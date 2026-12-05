@@ -54,3 +54,9 @@ proc newCustomMapGeneratorBaseFactory*(): CustomMapGeneratorBaseFactory =
 method create*(this: CustomMapGeneratorBaseFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.} =
         return newCustomMapGeneratorBase()
 
+when defined(jStaticCheck):
+    proc jStaticCheckCustomMapGeneratorBaseFactory() {.used.} =
+        discard CustomMapGeneratorBaseFactory.getInstance()
+        discard CustomMapGeneratorBaseFactory.instance
+
+

@@ -36,6 +36,7 @@ method setServer*(this: LicenseInitInfo, value: string, index: int32) {.base.}
 method addServer*(this: LicenseInitInfo, value: string) {.base.}
 method getServerList*(this: LicenseInitInfo): BasicArrayList {.base, discardable.}
 method setServerList*(this: LicenseInitInfo, servers: BasicArrayList) {.base.}
+
 import org/allbinary/debug/DebugFactory as DebugFactoryModule
 export DebugFactoryModule
 import org/allbinary/debug/NoDebug as NoDebugModule

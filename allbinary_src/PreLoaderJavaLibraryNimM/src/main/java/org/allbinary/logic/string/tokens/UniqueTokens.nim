@@ -1,116 +1,141 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string.tokens
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashSet as HashSetModule
+export HashSetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    UniqueTokens* = ref object of JObject
+        specialCharacters*: BasicArrayList
+
+proc newUniqueTokens*(): UniqueTokens
+proc initUniqueTokens*(this: UniqueTokens)
+method getWhithoutDashesAndSkipNumberOnlyTokens*(this: UniqueTokens, stringVector: BasicArrayList): HashSet {.base, discardable.}
+method numberOnly*(this: UniqueTokens, subCleaningString: string): bool {.base, discardable.}
+method isSpecialCharacter*(this: UniqueTokens, subCleaningString: string): bool {.base, discardable.}
+
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/tokens/Tokenizer as TokenizerModule
+export TokenizerModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsUniqueTokens(this: UniqueTokens) =
+    this.specialCharacters = newBasicArrayListD()
+    discard
 
-class UniqueTokens:
+proc initUniqueTokens*(this: UniqueTokens) =
+        this.initFieldsUniqueTokens()
+        this.specialCharacters.add("!")
+        this.specialCharacters.add("@")
+        this.specialCharacters.add(CommonPhoneStrings.getInstance().POUND)
+        this.specialCharacters.add("$")
+        this.specialCharacters.add("%")
+        this.specialCharacters.add("^")
+        this.specialCharacters.add(CommonSeps.getInstance().AMPERSAND)
+        this.specialCharacters.add(CommonPhoneStrings.getInstance().STAR)
+        this.specialCharacters.add("(")
+        this.specialCharacters.add(")")
+        this.specialCharacters.add("-")
+        this.specialCharacters.add("_")
+        this.specialCharacters.add("+")
+        this.specialCharacters.add("=")
+        this.specialCharacters.add("\\")
+        this.specialCharacters.add("|")
+        this.specialCharacters.add(AbPathData.getInstance().EXTENSION_SEP)
+        this.specialCharacters.add(",")
+        this.specialCharacters.add("<")
+        this.specialCharacters.add(">")
+        this.specialCharacters.add("?")
+        this.specialCharacters.add("/")
+        this.specialCharacters.add("~")
+        this.specialCharacters.add("`")
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.specialCharacters: BasicArrayList = BasicArrayListD()
-    
+proc newUniqueTokens*(): UniqueTokens =
+    result = UniqueTokens()
+    initUniqueTokens(result)
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self._init_fields()
-        self.specialCharacters.add("!")
-        self.specialCharacters.add("@")
-        self.specialCharacters.add(CommonPhoneStrings.getInstance().POUND)
-        self.specialCharacters.add("$")
-        self.specialCharacters.add("%")
-        self.specialCharacters.add("^")
-        self.specialCharacters.add(CommonSeps.getInstance().AMPERSAND)
-        self.specialCharacters.add(CommonPhoneStrings.getInstance().STAR)
-        self.specialCharacters.add("(")
-        self.specialCharacters.add(")")
-        self.specialCharacters.add("-")
-        self.specialCharacters.add("_")
-        self.specialCharacters.add("+")
-        self.specialCharacters.add("=")
-        self.specialCharacters.add("\\")
-        self.specialCharacters.add("|")
-        self.specialCharacters.add(AbPathData.getInstance().EXTENSION_SEP)
-        self.specialCharacters.add(",")
-        self.specialCharacters.add("<")
-        self.specialCharacters.add(">")
-        self.specialCharacters.add("?")
-        self.specialCharacters.add("/")
-        self.specialCharacters.add("~")
-        self.specialCharacters.add("`")
-    
-
-    # throws Exception
-    def getWhithoutDashesAndSkipNumberOnlyTokens(self, stringVector: BasicArrayList) -> HashSet:
-        from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-        from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-        from java.util.HashSet import HashSet
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getWhithoutDashesAndSkipNumberOnlyTokens*(this: UniqueTokens, stringVector: BasicArrayList): HashSet {.base, discardable.} =
         try:
-            hashSet: HashSet = HashSet()
-            index: int = 0
-            commonSeps: CommonSeps = CommonSeps.getInstance()
+            var hashSet: HashSet = newHashSet()
+            var index: int32 = 0
+            var commonSeps: CommonSeps = CommonSeps.getInstance()
             while index < stringVector.size():
-                keywords: str = stringVector.get(index)
-                tokenizer: Tokenizer = Tokenizer(commonSeps.COMMA)
-                keywordVector: BasicArrayList = tokenizer.getTokensFromString(keywords, BasicArrayListD())
-                for forIndex in range(0, keywordVector.size()):
-                    cleanString: str = keywordVector.get(forIndex)
-                    cleanString = cleanString.strip()
-                    if cleanString.find('-') != -1:
-                        cleanString = Replace("-", commonSeps.SPACE).all(cleanString)
-                    hashSet.add(cleanString)
-                    if cleanString.find(' ') != -1:
-                        spaceTokenizer: Tokenizer = Tokenizer(commonSeps.SPACE)
-                        subKeywordVector: BasicArrayList = spaceTokenizer.getTokensFromString(cleanString, BasicArrayListD())
-                        for spaceIndex in range(0, subKeywordVector.size()):
-                            subCleanString: str = subKeywordVector.get(spaceIndex)
-                            if not self.isSpecialCharacter(subCleanString) and not self.numberOnly(subCleanString):
-                                hashSet.add(subCleanString)
-                index += 1
+                var keywords: string = jstr(stringVector.get(index))
+                var tokenizer: Tokenizer = newTokenizer(commonSeps.COMMA)
+                var keywordVector: BasicArrayList = tokenizer.getTokensFromString(keywords, newBasicArrayListD())
+                block:
+                    var forIndex: int32 = 0
+                    while forIndex < keywordVector.size():
+                        defer: forIndex = forIndex +% 1
+                        var cleanString: string = jstr(keywordVector.get(forIndex))
+                        cleanString = jTrim(cleanString)
+                        if jIndexOf(cleanString, uint16(ord('-'))) != -1:
+                            cleanString = newReplace("-", commonSeps.SPACE).all(cleanString)
+                        hashSet.add(cleanString)
+                        if jIndexOf(cleanString, uint16(ord(' '))) != -1:
+                            var spaceTokenizer: Tokenizer = newTokenizer(commonSeps.SPACE)
+                            var subKeywordVector: BasicArrayList = spaceTokenizer.getTokensFromString(cleanString, newBasicArrayListD())
+                            block:
+                                var spaceIndex: int32 = 0
+                                while spaceIndex < subKeywordVector.size():
+                                    defer: spaceIndex = spaceIndex +% 1
+                                    var subCleanString: string = jstr(subKeywordVector.get(spaceIndex))
+                                    if (not this.isSpecialCharacter(subCleanString)) and (not this.numberOnly(subCleanString)):
+                                        hashSet.add(subCleanString)
+                index = index +% 1
             return hashSet
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    def numberOnly(self, subCleaningString: str) -> bool:
+method numberOnly*(this: UniqueTokens, subCleaningString: string): bool {.base, discardable.} =
         try:
-            int(subCleaningString)
-            return True
-        except ValueError as e:
-            return False
-    
+            jParseInt(subCleaningString)
+            return true
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "NumberFormatException"):
+                let e = jexception
+                return false
+            else:
+                raise jcaught
 
-    def isSpecialCharacter(self, subCleaningString: str) -> bool:
-        for index in range(0, self.specialCharacters.size()):
-            if ((subCleaningString > self.specialCharacters.get(index)) - (subCleaningString < self.specialCharacters.get(index))) == 0:
-                return True
-        return False
-# from java.util.HashSet import HashSet
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+method isSpecialCharacter*(this: UniqueTokens, subCleaningString: string): bool {.base, discardable.} =
+        block:
+            var index: int32 = 0
+            while index < this.specialCharacters.size():
+                defer: index = index +% 1
+                if jCompareTo(subCleaningString, jstr(this.specialCharacters.get(index))) == 0:
+                    return true
+        return false
 

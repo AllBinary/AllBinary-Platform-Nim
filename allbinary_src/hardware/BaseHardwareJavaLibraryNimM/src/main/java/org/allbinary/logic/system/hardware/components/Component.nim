@@ -27,6 +27,7 @@ proc initComponent*(this: Component, componentName: string)
 method toString*(this: Component): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsComponent(this: Component) =
     

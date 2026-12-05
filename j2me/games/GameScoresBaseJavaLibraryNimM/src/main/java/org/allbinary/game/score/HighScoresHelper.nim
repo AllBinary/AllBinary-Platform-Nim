@@ -35,6 +35,7 @@ method getNextHighScores*(this: HighScoresHelper): HighScores {.discardable.}
 method isAnyHighScores*(this: HighScoresHelper): bool {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsHighScoresHelper(this: HighScoresHelper) =
     this.circularIndexUtil = CircularIndexUtil.createInstanceAt(0, 0)

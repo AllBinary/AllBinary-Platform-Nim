@@ -30,6 +30,7 @@ proc initNoPlayerGameInput*(this: NoPlayerGameInput)
 proc getInstance*(t: typedesc[NoPlayerGameInput]): NoPlayerGameInput {.discardable.}
 method onDownGameKeyEvent*(this: NoPlayerGameInput, gameKeyEvent: GameKeyEvent)
 method onUpGameKeyEvent*(this: NoPlayerGameInput, gameKeyEvent: GameKeyEvent)
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -40,6 +41,7 @@ proc SINGLETON*(t: typedesc[NoPlayerGameInput]): NoPlayerGameInput =
         NoPlayerGameInput_SINGLETONSet = true
         NoPlayerGameInput_SINGLETONValue = newNoPlayerGameInput()
     NoPlayerGameInput_SINGLETONValue
+
 
 proc getInstance*(t: typedesc[NoPlayerGameInput]): NoPlayerGameInput {.discardable.} =
         return NoPlayerGameInput.SINGLETON
@@ -56,6 +58,12 @@ method onDownGameKeyEvent*(this: NoPlayerGameInput, gameKeyEvent: GameKeyEvent) 
 
 method onUpGameKeyEvent*(this: NoPlayerGameInput, gameKeyEvent: GameKeyEvent) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoPlayerGameInput() {.used.} =
+        discard NoPlayerGameInput.getInstance()
+        discard NoPlayerGameInput.SINGLETON
+
 
 when declared(newNoPlayerGameInputHook0):
     newNoPlayerGameInputHook0 = proc (): PlayerGameInput = newNoPlayerGameInput()

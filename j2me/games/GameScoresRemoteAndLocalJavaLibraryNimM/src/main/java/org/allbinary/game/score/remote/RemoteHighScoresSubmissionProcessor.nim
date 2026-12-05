@@ -43,6 +43,7 @@ type
 proc newRemoteHighScoresSubmissionProcessor*(): RemoteHighScoresSubmissionProcessor
 proc initRemoteHighScoresSubmissionProcessor*(this: RemoteHighScoresSubmissionProcessor)
 method process*(this: RemoteHighScoresSubmissionProcessor, remoteHighScores: RemoteHighScores, abeClientInformation: AbeClientInformationInterface, highScore: HighScore)
+
 import org/allbinary/game/GameInfoData as GameInfoDataModule
 export GameInfoDataModule
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule

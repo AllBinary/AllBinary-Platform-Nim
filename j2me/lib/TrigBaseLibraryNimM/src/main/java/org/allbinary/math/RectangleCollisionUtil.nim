@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[RectangleCollisionUtil]): RectangleCollisionUtil {
 method isCollision*(this: RectangleCollisionUtil, rectX1: int32, rectY1: int32, rectX2: int32, rectY2: int32, rect2X1: int32, rect2Y1: int32, rect2X2: int32, rect2Y2: int32): bool {.base, discardable.}
 method isInside*(this: RectangleCollisionUtil, rectX1: int32, rectY1: int32, rectX2: int32, rectY2: int32, x: int32, y: int32): bool {.base, discardable.}
 
+
 var RectangleCollisionUtil_instanceValue: RectangleCollisionUtil
 var RectangleCollisionUtil_instanceSet = false
 proc instance*(t: typedesc[RectangleCollisionUtil]): RectangleCollisionUtil =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[RectangleCollisionUtil]): RectangleCollisionUtil =
         RectangleCollisionUtil_instanceSet = true
         RectangleCollisionUtil_instanceValue = newRectangleCollisionUtil()
     RectangleCollisionUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[RectangleCollisionUtil]): RectangleCollisionUtil {.discardable.} =
         return RectangleCollisionUtil.instance
@@ -57,4 +59,10 @@ method isInside*(this: RectangleCollisionUtil, rectX1: int32, rectY1: int32, rec
             return false
         else:
             return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckRectangleCollisionUtil() {.used.} =
+        discard RectangleCollisionUtil.getInstance()
+        discard RectangleCollisionUtil.instance
+
 

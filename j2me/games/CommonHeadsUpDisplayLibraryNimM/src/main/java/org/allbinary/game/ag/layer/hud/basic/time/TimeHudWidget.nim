@@ -43,6 +43,7 @@ method update*(this: TimeHudWidget) {.base.}
 method set*(this: TimeHudWidget) {.base.}
 method getTimer*(this: TimeHudWidget): HudTimer {.base, discardable.}
 method paint*(this: TimeHudWidget, graphics: Graphics) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/font/MyFontProcessor as MyFontProcessorModule
@@ -94,6 +95,11 @@ method getTimer*(this: TimeHudWidget): HudTimer {.base, discardable.} =
 
 method paint*(this: TimeHudWidget, graphics: Graphics) {.base.} =
         jSuperStatement(procCall BasicHud(this).paintDX(graphics, this.TIME_CHAR_ARRAY, 0, this.TIME_CHAR_ARRAY.length, this.string, 0, this.totalDigits, this.offset))
+
+when defined(jStaticCheck):
+    proc jStaticCheckTimeHudWidget() {.used.} =
+        discard TimeHudWidget.getInstance(default(int32), default(int32), default(BasicColor), default(HudTimer))
+
 
 when declared(newTimeHudWidgetHook5):
     newTimeHudWidgetHook5 = proc (location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor, timer: HudTimer): BasicHud = newTimeHudWidget(location, direction, bufferZone, basicColor, timer)

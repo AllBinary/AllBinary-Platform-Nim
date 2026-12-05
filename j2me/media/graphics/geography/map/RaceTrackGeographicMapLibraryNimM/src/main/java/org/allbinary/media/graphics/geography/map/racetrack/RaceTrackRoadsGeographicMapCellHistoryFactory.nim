@@ -51,3 +51,9 @@ proc newRaceTrackRoadsGeographicMapCellHistoryFactory*(): RaceTrackRoadsGeograph
 proc getInstance*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory {.discardable.} =
         return RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackRoadsGeographicMapCellHistoryFactory() {.used.} =
+        discard RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
+        discard RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory
+
+

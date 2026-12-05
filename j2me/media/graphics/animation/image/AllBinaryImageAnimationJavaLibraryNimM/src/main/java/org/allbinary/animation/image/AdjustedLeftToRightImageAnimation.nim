@@ -37,6 +37,7 @@ method init*(this: AdjustedLeftToRightImageAnimation, dx: int32, dy: int32) {.ba
 method paintXY*(this: AdjustedLeftToRightImageAnimation, graphics: Graphics, x: int32, y: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAdjustedLeftToRightImageAnimation(this: AdjustedLeftToRightImageAnimation) =
     this.dx = 0

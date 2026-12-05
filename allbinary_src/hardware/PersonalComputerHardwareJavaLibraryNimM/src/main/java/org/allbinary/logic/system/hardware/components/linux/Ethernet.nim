@@ -1,43 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/hardware/components/interfaces/EthernetInterface as EthernetInterfaceModule
+export EthernetInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
 
-from org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface import EthernetInterface
-from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
+type
+    Ethernet* = ref object of HardwareComponentInterface
+        data*: string
+
+converter jAsEthernetInterface*(value: Ethernet): EthernetInterface = cast[EthernetInterface](value)
+proc newEthernet*(data: string): Ethernet
+proc initEthernet*(this: Ethernet, data: string)
+method compareTo*(this: Ethernet, componentInterface: HardwareComponentInterface): bool {.discardable.}
+method toString*(this: Ethernet): string {.discardable.}
 
 
-class Ethernet(HardwareComponentInterface, EthernetInterface):
 
-    def _init_fields(self) -> None:
-        self.data: str = None
+# Java field initializers run after the base initializer
+proc initFieldsEthernet(this: Ethernet) =
     
+    discard
 
-    def __init__(self, data: str) -> None:
-        self._init_fields()
-        self.data = data
-    
+proc initEthernet*(this: Ethernet, data: string) =
+        this.initFieldsEthernet()
+        this.data = data
 
-    def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
-        return True
-    
+proc newEthernet*(data: string): Ethernet =
+    result = Ethernet()
+    initEthernet(result, data)
 
-    def toString(self) -> str:
-        return self.data
+method compareTo*(this: Ethernet, componentInterface: HardwareComponentInterface): bool {.discardable.} =
+        return true
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: Ethernet): string {.discardable.} =
+        return this.data
 

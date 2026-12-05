@@ -50,6 +50,7 @@ method getVelocityProperties*(this: BasicConstantVelocityMovement): BasicVelocit
 method setVelocityProperties*(this: BasicConstantVelocityMovement, velocityProperties: BasicVelocityProperties) {.base.}
 method setSpeedBasicDecimal*(this: BasicConstantVelocityMovement, speedBasicDecimal: BasicDecimal) {.base.}
 method getSpeedBasicDecimal*(this: BasicConstantVelocityMovement): BasicDecimal {.base, discardable.}
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 

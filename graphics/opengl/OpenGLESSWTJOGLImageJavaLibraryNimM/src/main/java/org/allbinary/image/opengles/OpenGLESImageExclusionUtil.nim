@@ -1,66 +1,89 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLESImageExclusionUtil* = ref object of JObject
+        EXCLUSION*: string
+        list*: BasicArrayList
+
+proc newOpenGLESImageExclusionUtil*(): OpenGLESImageExclusionUtil
+proc initOpenGLESImageExclusionUtil*(this: OpenGLESImageExclusionUtil)
+proc getInstance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionUtil {.discardable.}
+method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: Image): bool {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var OpenGLESImageExclusionUtil_instanceValue: OpenGLESImageExclusionUtil
+var OpenGLESImageExclusionUtil_instanceSet = false
+proc instance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionUtil =
+    if not OpenGLESImageExclusionUtil_instanceSet:
+        OpenGLESImageExclusionUtil_instanceSet = true
+        OpenGLESImageExclusionUtil_instanceValue = newOpenGLESImageExclusionUtil()
+    OpenGLESImageExclusionUtil_instanceValue
 
 
-class OpenGLESImageExclusionUtil:
-    instance: OpenGLESImageExclusionUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLESImageExclusionUtil(this: OpenGLESImageExclusionUtil) =
+    this.EXCLUSION = "font"
+    this.list = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.EXCLUSION: str = "font"
-        self.list_: BasicArrayList = BasicArrayListD()
-    
-
-    @staticmethod
-    def getInstance() -> OpenGLESImageExclusionUtil:
+proc getInstance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionUtil {.discardable.} =
         return OpenGLESImageExclusionUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initOpenGLESImageExclusionUtil*(this: OpenGLESImageExclusionUtil) =
+        this.initFieldsOpenGLESImageExclusionUtil()
+        discard
 
-    def isCustomScaling(self, image: Image) -> bool:
-        from javax.microedition.lcdui.Image import Image
-        imageName: str = image.getName()
-        isNormalScaling: bool = self.list_.size() == 0 or imageName.startswith(self.EXCLUSION)
+proc newOpenGLESImageExclusionUtil*(): OpenGLESImageExclusionUtil =
+    result = OpenGLESImageExclusionUtil()
+    initOpenGLESImageExclusionUtil(result)
+
+method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: Image): bool {.base, discardable.} =
+        let imageName: string = image.getName()
+        var isNormalScaling: bool = this.list.size() == 0 or jStartsWith(imageName, this.EXCLUSION)
         if isNormalScaling:
-            return False
+            return false
         else:
-            size: int = self.list_.size()
-            name: str = None
-            for index in range(0, size):
-                name = self.list_.get(index)
-                if imageName.startswith(name):
-                    isNormalScaling = True
+            let size: int32 = this.list.size()
+            var name: string = ""
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    name = jstr(this.list.get(index))
+                    if jStartsWith(imageName, name):
+                        isNormalScaling = true
         if isNormalScaling:
-            return False
+            return false
         else:
-            return True
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+            return true
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESImageExclusionUtil() {.used.} =
+        discard OpenGLESImageExclusionUtil.getInstance()
+        discard OpenGLESImageExclusionUtil.instance
 
-def _OpenGLESImageExclusionUtil_instance() -> object:
-    return OpenGLESImageExclusionUtil()
-
-lazy_static(OpenGLESImageExclusionUtil, "instance", _OpenGLESImageExclusionUtil_instance)
 

@@ -66,6 +66,12 @@ proc newNullShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[
     result = NullShaderComposite()
     initNullShaderComposite(result, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullShaderComposite() {.used.} =
+        discard NullShaderComposite.getInstance()
+        discard NullShaderComposite.instance
+
+
 when declared(newNullShaderCompositeHook8):
     newNullShaderCompositeHook8 = proc (requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor): ShaderComposite = newNullShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
 

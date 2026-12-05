@@ -42,6 +42,7 @@ method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.}
 method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.}
 method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32): JArray[int32] {.base, discardable.}
 
+
 var TrueTypeFontUtil_instanceValue: TrueTypeFontUtil
 var TrueTypeFontUtil_instanceSet = false
 proc instance*(t: typedesc[TrueTypeFontUtil]): TrueTypeFontUtil =
@@ -49,6 +50,7 @@ proc instance*(t: typedesc[TrueTypeFontUtil]): TrueTypeFontUtil =
         TrueTypeFontUtil_instanceSet = true
         TrueTypeFontUtil_instanceValue = newTrueTypeFontUtil()
     TrueTypeFontUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTrueTypeFontUtil(this: TrueTypeFontUtil) =
@@ -83,6 +85,12 @@ method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cell
 
 method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32): JArray[int32] {.base, discardable.} =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckTrueTypeFontUtil() {.used.} =
+        discard TrueTypeFontUtil.getInstance()
+        discard TrueTypeFontUtil.instance
+
 
 when declared(newTrueTypeFontUtilHook0):
     newTrueTypeFontUtilHook0 = proc (): TrueTypeFontUtilBase = newTrueTypeFontUtil()

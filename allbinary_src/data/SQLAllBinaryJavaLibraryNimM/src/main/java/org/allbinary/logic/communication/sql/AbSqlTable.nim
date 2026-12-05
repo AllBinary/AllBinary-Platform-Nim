@@ -1,83 +1,100 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBasic as AbSqlBasicModule
+export AbSqlBasicModule
 
-import threading
-from org.allbinary.logic.communication.sql.AbSqlBasic import AbSqlBasic
+type
+    AbSqlTable* = ref object of AbSqlBasic
+        logUtilOfAbSqlTable*: LogUtil
+        tableName*: string
+        METHOD_CREATED_TABLE*: string
+        METHOD_DROP_TABLE*: string
+        TABLE_CREATION_SUCCESS*: string
+        DROPPED_SUCCESS*: string
+
+proc newAbSqlTable*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlTable
+proc initAbSqlTable*(this: AbSqlTable, databaseConnectionInfoInterface: DbConnectionInfo)
+method setTableName*(this: AbSqlTable, tableName: string) {.base.}
+method getTableName*(this: AbSqlTable): string {.base, discardable.}
+method createTable*(this: AbSqlTable, data: string): string {.base, discardable.}
+method dropTable*(this: AbSqlTable): string {.base, discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AbSqlTable(AbSqlBasic):
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsAbSqlTable(this: AbSqlTable) =
+    this.logUtilOfAbSqlTable = LogUtil.getInstance()
+    this.tableName = ""
+    this.METHOD_CREATED_TABLE = "createTable()"
+    this.METHOD_DROP_TABLE = "dropTable()"
+    this.TABLE_CREATION_SUCCESS = "Table Creation Successful: "
+    this.DROPPED_SUCCESS = " Dropped Successfully"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = None
-        self.METHOD_CREATED_TABLE: str = "createTable()"
-        self.METHOD_DROP_TABLE: str = "dropTable()"
-        self.TABLE_CREATION_SUCCESS: str = "Table Creation Successful: "
-        self.DROPPED_SUCCESS: str = " Dropped Successfully"
-    
+proc initAbSqlTable*(this: AbSqlTable, databaseConnectionInfoInterface: DbConnectionInfo) =
+        initAbSqlBasic(this, databaseConnectionInfoInterface)
+        this.initFieldsAbSqlTable()
 
-    def __init__(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        super().__init__(databaseConnectionInfoInterface)
-        self._init_fields()
-    
+proc newAbSqlTable*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlTable =
+    result = AbSqlTable()
+    initAbSqlTable(result, databaseConnectionInfoInterface)
 
-    def setTableName(self, tableName: str) -> None:
-        self.tableName = tableName
-    
+method setTableName*(this: AbSqlTable, tableName: string) {.base.} =
+        this.tableName = tableName
 
-    def getTableName(self) -> str:
-        return self.tableName
-    
+method getTableName*(this: AbSqlTable): string {.base, discardable.} =
+        return this.tableName
 
-    def createTable(self, data: str) -> str:
-        with self._lock:
-            return self._createTable_unlocked(data)
-
-    def _createTable_unlocked(self, data: str) -> str:
+method createTable*(this: AbSqlTable, data: string): string {.base, discardable.} =
         try:
-            self.executeSQLStatement(data)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.TABLE_CREATION_SUCCESS + self.tableName + " with statement: " + data, self, self.METHOD_CREATED_TABLE)
-            return self.tableName + str(self.sqlStrings.CREATE_RETURN)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put("Table Creation Failed: " + self.tableName + " with statement: " + data, self, self.METHOD_CREATED_TABLE, e)
-            return "Failed to Create " + self.tableName + " table."
-    
+            this.executeSQLStatement(data)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfAbSqlTable.putF(jstr(jstr(jstr(this.TABLE_CREATION_SUCCESS) & jstr(this.tableName)) & jstr(" with statement: ")) & jstr(data), this, this.METHOD_CREATED_TABLE)
+            return jstr(this.tableName) & jstr(this.sqlStrings.CREATE_RETURN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlTable.put(jstr(jstr(jstr("Table Creation Failed: ") & jstr(this.tableName)) & jstr(" with statement: ")) & jstr(data), this, this.METHOD_CREATED_TABLE, e)
+            return jstr(jstr("Failed to Create ") & jstr(this.tableName)) & jstr(" table.")
 
-    def dropTable(self) -> str:
-        with self._lock:
-            return self._dropTable_unlocked()
-
-    def _dropTable_unlocked(self) -> str:
-        sqlStatement: str = str(self.sqlStrings.DROP_TABLE) + self.tableName
+method dropTable*(this: AbSqlTable): string {.base, discardable.} =
+        var sqlStatement: string = jstr(this.sqlStrings.DROP_TABLE) & jstr(this.tableName)
         try:
-            self.executeSQLStatement(sqlStatement)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.SUCCESS_SQL_STATEMENT) + sqlStatement, self, self.METHOD_DROP_TABLE)
-            return self.tableName + self.DROPPED_SUCCESS
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_DROP_TABLE, e)
-            return "Failed to Drop " + self.tableName + " table."
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+            this.executeSQLStatement(sqlStatement)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfAbSqlTable.putF(jstr(this.SUCCESS_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_DROP_TABLE)
+            return jstr(this.tableName) & jstr(this.DROPPED_SUCCESS)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtilOfAbSqlTable.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(sqlStatement), this, this.METHOD_DROP_TABLE, e)
+            return jstr(jstr("Failed to Drop ") & jstr(this.tableName)) & jstr(" table.")
 
+when declared(newAbSqlTableHook1):
+    newAbSqlTableHook1 = proc (databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBasic = newAbSqlTable(databaseConnectionInfoInterface)
 

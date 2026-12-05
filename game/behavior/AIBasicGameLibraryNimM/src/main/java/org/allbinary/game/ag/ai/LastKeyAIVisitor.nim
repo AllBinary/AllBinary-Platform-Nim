@@ -32,6 +32,7 @@ type
 proc newLastKeyAIVisitor*(): LastKeyAIVisitor
 proc initLastKeyAIVisitor*(this: LastKeyAIVisitor)
 method visit*(this: LastKeyAIVisitor, anyType: JObject): JObject {.discardable.}
+
 import org/allbinary/game/ai/BasicAI as BasicAIModule
 export BasicAIModule
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule

@@ -1,56 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.workflow
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
+import org/allbinary/logic/control/workflow/WorkFlowInterface as WorkFlowInterfaceModule
+export WorkFlowInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    WorkFlowEntityInterface* = ref object of BasicDataTableInterface
+
+proc newWorkFlowEntityInterface*(): WorkFlowEntityInterface = WorkFlowEntityInterface()
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
 
 
-# Java interface
-class WorkFlowEntityInterface(BasicDataTableInterface):
-    
+method get*(this: WorkFlowEntityInterface, storeName: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    def get(self, storeName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method get*(this: WorkFlowEntityInterface, name: string, storeName: string): WorkFlowInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    # throws Exception, LicensingException
-    # Java overloaded method: Python keeps the last definition
-    def get(self, name: str, storeName: str) -> WorkFlowInterface:
-        from org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        raise NotImplementedError()
-    
+method delete*(this: WorkFlowEntityInterface, name: string, storeName: string) {.base.} =
+        raise newJException("AbstractMethodError", "delete")
 
-    def delete(self, name: str, storeName: str) -> None:
-        raise NotImplementedError()
-    
+method insert*(this: WorkFlowEntityInterface, values: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "insert")
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
-
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
+method update*(this: WorkFlowEntityInterface, updatedValues: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

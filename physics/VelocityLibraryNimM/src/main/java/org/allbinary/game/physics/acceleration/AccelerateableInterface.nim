@@ -23,6 +23,9 @@ export BasicDecimalModule
 type
     AccelerateableInterface* = ref object of JObject
 
+proc newAccelerateableInterface*(): AccelerateableInterface = AccelerateableInterface()
+
+
 
 method accelerate*(this: AccelerateableInterface, accelerate: BasicDecimal) {.base.} =
         raise newJException("AbstractMethodError", "accelerate")

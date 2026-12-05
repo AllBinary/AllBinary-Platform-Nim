@@ -25,6 +25,9 @@ export IntermissionEnableListenerInterfaceModule
 type
     IntermissionInterface* = ref object of JObject
 
+proc newIntermissionInterface*(): IntermissionInterface = IntermissionInterface()
+
+
 
 method getTimeDelayHelper*(this: IntermissionInterface): TimeDelayHelper {.base, discardable.} =
         raise newJException("AbstractMethodError", "getTimeDelayHelper")

@@ -12,6 +12,7 @@ type
 proc newNullOpenGLProcessorFactory*(): NullOpenGLProcessorFactory
 proc getInstance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor {.discardable.}
 
+
 var NullOpenGLProcessorFactory_instanceValue: OpenGLProcessor
 var NullOpenGLProcessorFactory_instanceSet = false
 proc instance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor =
@@ -19,6 +20,7 @@ proc instance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor =
         NullOpenGLProcessorFactory_instanceSet = true
         NullOpenGLProcessorFactory_instanceValue = newOpenGLProcessor()
     NullOpenGLProcessorFactory_instanceValue
+
 
 proc initNullOpenGLProcessorFactory*(this: NullOpenGLProcessorFactory) =
     discard
@@ -29,4 +31,10 @@ proc newNullOpenGLProcessorFactory*(): NullOpenGLProcessorFactory =
 
 proc getInstance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor {.discardable.} =
         return NullOpenGLProcessorFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullOpenGLProcessorFactory() {.used.} =
+        discard NullOpenGLProcessorFactory.getInstance()
+        discard NullOpenGLProcessorFactory.instance
+
 

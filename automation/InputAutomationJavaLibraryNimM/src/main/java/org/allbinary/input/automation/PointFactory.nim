@@ -1,38 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/Point as PointModule
+export PointModule
+
+type
+    PointFactory* = ref object of JObject
+
+proc newPointFactory*(): PointFactory
+proc initPointFactory*(this: PointFactory)
+proc getInstance*(t: typedesc[PointFactory], x: int32, y: int32): Point {.discardable.}
 
 
+var PointFactory_pointArrayValue: JArray[JArray[Point]]
+var PointFactory_pointArraySet = false
+proc pointArray*(t: typedesc[PointFactory]): JArray[JArray[Point]] =
+    if not PointFactory_pointArraySet:
+        PointFactory_pointArraySet = true
+        PointFactory_pointArrayValue = newJArrayOf[JArray[Point]](3000, proc (): JArray[Point] = newJArray[Point](3000, default(Point)))
+    PointFactory_pointArrayValue
+proc `pointArray=`*(t: typedesc[PointFactory], value: JArray[JArray[Point]]) =
+    PointFactory_pointArraySet = true
+    PointFactory_pointArrayValue = value
 
-class PointFactory:
-    pointArray: list[list[Point]] = [[None] * (3000) for _ in range(3000)]
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initPointFactory*(this: PointFactory) =
+        discard
+        discard
 
-    @staticmethod
-    def getInstance(x: int, y: int) -> Point:
-        from org.allbinary.input.automation.Point import Point
-        point: Point = PointFactory.pointArray[x][y]
-        if point is None:
-            PointFactory.pointArray[x][y] = Point(x, y)
+proc newPointFactory*(): PointFactory =
+    result = PointFactory()
+    initPointFactory(result)
+
+proc getInstance*(t: typedesc[PointFactory], x: int32, y: int32): Point {.discardable.} =
+        var point: Point = PointFactory.pointArray[x][y]
+        if (jIsNil(point)):
+            PointFactory.pointArray[x][y] = newPoint(x, y)
             point = PointFactory.pointArray[x][y]
         return point
-# from java.awt import *
+
+when defined(jStaticCheck):
+    proc jStaticCheckPointFactory() {.used.} =
+        discard PointFactory.getInstance(default(int32), default(int32))
+        discard PointFactory.pointArray
 
 

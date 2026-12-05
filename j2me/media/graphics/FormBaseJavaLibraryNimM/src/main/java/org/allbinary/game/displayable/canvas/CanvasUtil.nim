@@ -24,6 +24,7 @@ type
 proc newCanvasUtil*(): CanvasUtil
 proc initCanvasUtil*(this: CanvasUtil)
 proc getKeyName*(t: typedesc[CanvasUtil], key: int32): string {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
@@ -51,4 +52,9 @@ proc getKeyName*(t: typedesc[CanvasUtil], key: int32): string {.discardable.} =
         elif key == Canvas.FIRE:
             return commonPhoneStrings.FIRE
         return "UNKNOWN KEY"
+
+when defined(jStaticCheck):
+    proc jStaticCheckCanvasUtil() {.used.} =
+        discard CanvasUtil.getKeyName(default(int32))
+
 

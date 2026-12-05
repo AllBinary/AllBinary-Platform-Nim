@@ -67,6 +67,15 @@ method threadStopped*(this: ThreadPool) {.base.}
 method startTask*(this: ThreadPool, task: Runnable) {.base.}
 method completedTask*(this: ThreadPool, task: Runnable) {.base.}
 method createName*(this: ThreadPool): string {.base, discardable.}
+
+var ThreadPool_ROOT_NAMEValue: string
+var ThreadPool_ROOT_NAMESet = false
+proc ROOT_NAMEPrivate*(t: typedesc[ThreadPool]): string =
+    if not ThreadPool_ROOT_NAMESet:
+        ThreadPool_ROOT_NAMESet = true
+        ThreadPool_ROOT_NAMEValue = "-PooledThread-"
+    ThreadPool_ROOT_NAMEValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -76,13 +85,6 @@ export BasicArrayListUtilModule
 import org/allbinary/thread/PooledThread as PooledThreadModule
 export PooledThreadModule
 
-var ThreadPool_ROOT_NAMEValue: string
-var ThreadPool_ROOT_NAMESet = false
-proc ROOT_NAME*(t: typedesc[ThreadPool]): string =
-    if not ThreadPool_ROOT_NAMESet:
-        ThreadPool_ROOT_NAMESet = true
-        ThreadPool_ROOT_NAMEValue = "-PooledThread-"
-    ThreadPool_ROOT_NAMEValue
 var ThreadPool_NORMAL_PRIORITYValue: int32
 var ThreadPool_NORMAL_PRIORITYSet = false
 proc NORMAL_PRIORITY*(t: typedesc[ThreadPool]): int32 =
@@ -90,6 +92,7 @@ proc NORMAL_PRIORITY*(t: typedesc[ThreadPool]): int32 =
         ThreadPool_NORMAL_PRIORITYSet = true
         ThreadPool_NORMAL_PRIORITYValue = JThread.NORM_PRIORITY
     ThreadPool_NORMAL_PRIORITYValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsThreadPool(this: ThreadPool) =
@@ -151,6 +154,7 @@ method runTaskWithPriority*(this: ThreadPool, task: PriorityRunnable) {.base.} =
                             break
                 if (jSame(lowerPriorityRunnable, this.threadObjectUtil.NULL_PRIORITY_RUNNABLE)):
                     this.taskQueue.add(task)
+                    discard
                 else:
                     let index: int32 = this.taskQueue.indexOf(lowerPriorityRunnable)
                     this.taskQueue.addAt(index, task)
@@ -214,5 +218,10 @@ method completedTask*(this: ThreadPool, task: Runnable) {.base.} =
         discard
 
 method createName*(this: ThreadPool): string {.base, discardable.} =
-        return newStringMaker().append(this.poolName).append(ThreadPool.ROOT_NAME).appendint(jPostIncrement(this.threadID)).toString()
+        return newStringMaker().append(this.poolName).append(ThreadPool.ROOT_NAMEPrivate).appendint(jPostIncrement(this.threadID)).toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckThreadPool() {.used.} =
+        discard ThreadPool.NORMAL_PRIORITY
+
 

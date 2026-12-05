@@ -27,16 +27,18 @@ type
 
 proc newNullXmlRpcHandler*(): NullXmlRpcHandler
 method execute*(this: NullXmlRpcHandler, `method`: string, params: BasicArrayList): JObject {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
-var NullXmlRpcHandler_NULL_XML_RPC_HANDLERValue: NullXmlRpcHandler
-var NullXmlRpcHandler_NULL_XML_RPC_HANDLERSet = false
+var NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticValue: NullXmlRpcHandler
+var NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticSet = false
 proc NULL_XML_RPC_HANDLERStatic*(t: typedesc[NullXmlRpcHandler]): NullXmlRpcHandler =
-    if not NullXmlRpcHandler_NULL_XML_RPC_HANDLERSet:
-        NullXmlRpcHandler_NULL_XML_RPC_HANDLERSet = true
-        NullXmlRpcHandler_NULL_XML_RPC_HANDLERValue = newNullXmlRpcHandler()
-    NullXmlRpcHandler_NULL_XML_RPC_HANDLERValue
+    if not NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticSet:
+        NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticSet = true
+        NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticValue = newNullXmlRpcHandler()
+    NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticValue
+
 
 proc initNullXmlRpcHandler*(this: NullXmlRpcHandler) =
     discard
@@ -47,4 +49,9 @@ proc newNullXmlRpcHandler*(): NullXmlRpcHandler =
 
 method execute*(this: NullXmlRpcHandler, `method`: string, params: BasicArrayList): JObject {.discardable.} =
         return NullUtil.getInstance().NULL_OBJECT
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullXmlRpcHandler() {.used.} =
+        discard NullXmlRpcHandler.NULL_XML_RPC_HANDLERStatic
+
 

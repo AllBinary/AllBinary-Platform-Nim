@@ -27,6 +27,7 @@ proc newItemIndexDx*(): ItemIndexDx
 proc getInstance*(t: typedesc[ItemIndexDx]): ItemIndexDx {.discardable.}
 method getDx*(this: ItemIndexDx, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.base, discardable.}
 
+
 var ItemIndexDx_instanceValue: ItemIndexDx
 var ItemIndexDx_instanceSet = false
 proc instance*(t: typedesc[ItemIndexDx]): ItemIndexDx =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[ItemIndexDx]): ItemIndexDx =
         ItemIndexDx_instanceSet = true
         ItemIndexDx_instanceValue = newItemIndexDx()
     ItemIndexDx_instanceValue
+
 
 proc initItemIndexDx*(this: ItemIndexDx) =
     discard
@@ -47,4 +49,10 @@ proc getInstance*(t: typedesc[ItemIndexDx]): ItemIndexDx {.discardable.} =
 
 method getDx*(this: ItemIndexDx, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.base, discardable.} =
         return 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckItemIndexDx() {.used.} =
+        discard ItemIndexDx.getInstance()
+        discard ItemIndexDx.instance
+
 

@@ -21,4 +21,7 @@ import allbinary_java
 type
     IndexedAnimationInterfaceCompositeInterface* = ref object of JObject
 
+proc newIndexedAnimationInterfaceCompositeInterface*(): IndexedAnimationInterfaceCompositeInterface = IndexedAnimationInterfaceCompositeInterface()
+
+
 

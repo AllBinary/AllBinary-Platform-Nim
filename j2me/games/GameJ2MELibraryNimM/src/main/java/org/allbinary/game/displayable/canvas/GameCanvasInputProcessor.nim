@@ -59,6 +59,7 @@ proc initGameCanvasInputProcessor*(this: GameCanvasInputProcessor, allBinaryGame
 method keyPressedByDevice*(this: GameCanvasInputProcessor, keyCode: int32, deviceId: int32)
 method keyReleasedByDevice*(this: GameCanvasInputProcessor, canvas: Canvas, keyCode: int32, deviceId: int32)
 method removeGameKeyEvent*(this: GameCanvasInputProcessor, canvas: Canvas, keyCode: int32, deviceId: int32, repeated: bool) {.base.}
+
 import org/allbinary/game/input/GameKeyEventSourceInterface as GameKeyEventSourceInterfaceModule
 export GameKeyEventSourceInterfaceModule
 import org/allbinary/game/input/GameKeyFactory as GameKeyFactoryModule
@@ -101,9 +102,10 @@ method keyPressedByDevice*(this: GameCanvasInputProcessor, keyCode: int32, devic
                 let gameKeyEvent: GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this.allBinaryGameCanvas, gameKey)
                 this.downGameKeyEventHandler.fireEvent(gameKeyEvent)
                 this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                discard
             else:
                 this.logUtil.putF(newStringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.ADD_KEY_EVENT)
-            let keyCodeAsInteger: int32 = this.smallIntegerSingletonFactory.getAtNoThrow(keyCode)
+            let keyCodeAsInteger: int32 = jUnboxInteger(this.smallIntegerSingletonFactory.getAtNoThrow(keyCode))
             this.downKeyEventHandler.fireEventI(keyCodeAsInteger)
             this.downKeyEventHandler.getInstanceForDevice(deviceId).fireEventI(keyCodeAsInteger)
         except CatchableError as jcaught:
@@ -121,6 +123,7 @@ method removeGameKeyEvent*(this: GameCanvasInputProcessor, canvas: Canvas, keyCo
                 let gameKeyEvent: GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey)
                 this.upGameKeyEventHandler.fireEvent(gameKeyEvent)
                 this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                discard
             else:
                 this.logUtil.putF(newStringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.REMOVE_KEY_EVENT)
         except CatchableError as jcaught:

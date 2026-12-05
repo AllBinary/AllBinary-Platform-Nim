@@ -34,6 +34,7 @@ method getOwnershipPaintableInterface*(this: MainGameDemoStatePaintable): Painta
 method getMenuPaintableInterface*(this: MainGameDemoStatePaintable): Paintable {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsMainGameDemoStatePaintable(this: MainGameDemoStatePaintable) =
     

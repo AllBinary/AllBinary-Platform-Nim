@@ -30,6 +30,7 @@ type
 proc newPointsLayerCircularStaticPool*(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32): PointsLayerCircularStaticPool
 proc initPointsLayerCircularStaticPool*(this: PointsLayerCircularStaticPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32)
 method visit*(this: PointsLayerCircularStaticPool, sourceLayerInterface: AllBinaryLayer) {.base.}
+
 import org/allbinary/game/score/ScoreableInterface as ScoreableInterfaceModule
 export ScoreableInterfaceModule
 import org/allbinary/game/ag/layer/pickup/points/PointsLayer as PointsLayerModule

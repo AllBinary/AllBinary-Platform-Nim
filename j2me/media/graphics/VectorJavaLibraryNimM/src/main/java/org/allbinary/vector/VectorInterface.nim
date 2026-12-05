@@ -21,6 +21,9 @@ import allbinary_java
 type
     VectorInterface* = ref object of JObject
 
+proc newVectorInterface*(): VectorInterface = VectorInterface()
+
+
 
 method getPoints*(this: VectorInterface, frame: int32): JArray[JArray[int32]] {.base, discardable.} =
         raise newJException("AbstractMethodError", "getPoints")

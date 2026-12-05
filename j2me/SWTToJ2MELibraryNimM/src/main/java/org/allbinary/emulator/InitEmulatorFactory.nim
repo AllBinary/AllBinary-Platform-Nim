@@ -58,3 +58,9 @@ method setInitEmulator*(this: InitEmulatorFactory, initEmulator: bool) {.base.} 
 method isInitEmulator*(this: InitEmulatorFactory): bool {.base, discardable.} =
         return this.initEmulator
 
+when defined(jStaticCheck):
+    proc jStaticCheckInitEmulatorFactory() {.used.} =
+        discard InitEmulatorFactory.getInstance()
+        discard InitEmulatorFactory.instance
+
+

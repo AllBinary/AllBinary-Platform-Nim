@@ -1,96 +1,117 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    OverrideObjectConfigRootContextView* = ref object of HttpStoreComponentView
+        logUtilOfOverrideObjectConfigRootContextView*: LogUtil
+
+proc newOverrideObjectConfigRootContextView*(transformInfoInterface: TransformInfoInterface): OverrideObjectConfigRootContextView
+proc initOverrideObjectConfigRootContextView*(this: OverrideObjectConfigRootContextView, transformInfoInterface: TransformInfoInterface)
+method view*(this: OverrideObjectConfigRootContextView): string {.discardable.}
+
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/TransformFactory as TransformFactoryModule
+export TransformFactoryModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/info/GeneratorTransformInfoData as GeneratorTransformInfoDataModule
+export GeneratorTransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/RootTransformInfoData as RootTransformInfoDataModule
+export RootTransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttp as TransformInfoHttpModule
+export TransformInfoHttpModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactory as TransformInfoObjectConfigAndManipulatorFactoryModule
+export TransformInfoObjectConfigAndManipulatorFactoryModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
+import org/allbinary/logic/visual/transform/template/TransformTemplateInterface as TransformTemplateInterfaceModule
+export TransformTemplateInterfaceModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class OverrideObjectConfigRootContextView(HttpStoreComponentView):
+# Java field initializers run after the base initializer
+proc initFieldsOverrideObjectConfigRootContextView(this: OverrideObjectConfigRootContextView) =
+    this.logUtilOfOverrideObjectConfigRootContextView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initOverrideObjectConfigRootContextView*(this: OverrideObjectConfigRootContextView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsOverrideObjectConfigRootContextView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfOverrideObjectConfigRootContextView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "OverrideObjectRootContextView()")
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "OverrideObjectRootContextView()")
-    
+proc newOverrideObjectConfigRootContextView*(transformInfoInterface: TransformInfoInterface): OverrideObjectConfigRootContextView =
+    result = OverrideObjectConfigRootContextView()
+    initOverrideObjectConfigRootContextView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-        from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-        from org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData import GeneratorTransformInfoData
-        from org.allbinary.logic.visual.transform.info.RootTransformInfoData import RootTransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttp import TransformInfoHttp
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        from org.allbinary.logic.visual.transform.template.TransformTemplateInterface import TransformTemplateInterface
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.w3c.dom.Document import Document
+method view*(this: OverrideObjectConfigRootContextView): string {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, "view()")
-            rootTransformInfoInterface: TransformInfoInterface = TransformInfoHttp(self.getTransformInfoInterface())
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.getTransformInfoInterface().getStoreName())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfOverrideObjectConfigRootContextView.putF(jstr("View Name: ") & jstr(this.getTransformInfoInterface().getName()), this, "view()")
+            var rootTransformInfoInterface: TransformInfoInterface = TransformInfoInterface(JObject(newTransformInfoHttp(TransformInfoHttp(JObject(this.getTransformInfoInterface())))))
+            var stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.getTransformInfoInterface().getStoreName())
             stringBuffer.append(CommonSeps.getInstance().SPACE)
-            nameStart: str = str(stringBuffer)
-            if self.getTransformInfoInterface().getName().indexOf(GeneratorTransformInfoData.NAME) > 0:
-                rootTransformInfoInterface.setName(nameStart + str(GeneratorTransformInfoData.NAME))
-            elif self.getTransformInfoInterface().getName().indexOf(RootTransformInfoData.NAME) > 0:
-                rootTransformInfoInterface.setName(nameStart + str(RootTransformInfoData.NAME))
+            var nameStart: string = stringBuffer.toString()
+            if this.getTransformInfoInterface().getName().indexOf(GeneratorTransformInfoData.NAME) > 0:
+                rootTransformInfoInterface.setName(jstr(nameStart) & jstr(GeneratorTransformInfoData.NAME))
+                discard
+            elif this.getTransformInfoInterface().getName().indexOf(RootTransformInfoData.NAME) > 0:
+                rootTransformInfoInterface.setName(jstr(nameStart) & jstr(RootTransformInfoData.NAME))
+                discard
             else:
-                raise Exception("Override Currently Not Supported")
-            overrideObjectConfigDocument: Document = self.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Retrieved OverrideObjectConfig: " + XmlDocumentHelper.toString(overrideObjectConfigDocument), self, "view()")
-            transformFactory: TransformFactory = TransformFactory.getInstance()
-            rootComponentInterface: TransformInterface = transformFactory.getInstance(self.abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
-            transformTemplateInterface: TransformTemplateInterface = rootComponentInterface
-            componentInterface: TransformInterface = transformFactory.getInstance(self.abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface())
-            transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
+                raise newJException("Exception", "Override Currently Not Supported")
+            var overrideObjectConfigDocument: Document = this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfOverrideObjectConfigRootContextView.putF(jstr("Retrieved OverrideObjectConfig: ") & jstr(XmlDocumentHelper.toString(overrideObjectConfigDocument)), this, "view()")
+            let transformFactory: TransformFactory = TransformFactory.getInstance()
+            var rootComponentInterface: TransformInterface = transformFactory.getInstance(this.abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
+            var transformTemplateInterface: TransformTemplateInterface = TransformTemplateInterface(JObject(rootComponentInterface))
+            var componentInterface: TransformInterface = transformFactory.getInstance(this.abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface())
+            var transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(this.abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
             componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Set OverrideObjectConfig: " + str(componentInterface.getTransformInfoInterface().getObjectConfigInterface()), self, "view()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfOverrideObjectConfigRootContextView.putF(jstr("Set OverrideObjectConfig: ") & jstr(componentInterface.getTransformInfoInterface().getObjectConfigInterface().toString()), this, "view()")
             return componentInterface.view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfOverrideObjectConfigRootContextView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-# from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-# from org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData import GeneratorTransformInfoData
-# from org.allbinary.logic.visual.transform.info.RootTransformInfoData import RootTransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttp import TransformInfoHttp
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-# from org.allbinary.logic.visual.transform.template.TransformTemplateInterface import TransformTemplateInterface
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.w3c.dom.Document import Document
 
+when declared(newOverrideObjectConfigRootContextViewHook1):
+    newOverrideObjectConfigRootContextViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newOverrideObjectConfigRootContextView(transformInfoInterface)
 

@@ -57,6 +57,7 @@ method getDrawHeight*(this: ImageSegmentAnimation): int32 {.base, discardable.}
 method setDrawHeight*(this: ImageSegmentAnimation, drawHeight: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageSegmentAnimation(this: ImageSegmentAnimation) =
     

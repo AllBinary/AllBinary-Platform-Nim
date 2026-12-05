@@ -1,28 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    InputAutomationModuleData* = ref object of JObject
+
+proc newInputAutomationModuleData*(): InputAutomationModuleData
+proc initInputAutomationModuleData*(this: InputAutomationModuleData)
+
+var InputAutomationModuleData_NAMEValue: string
+var InputAutomationModuleData_NAMESet = false
+proc NAME*(t: typedesc[InputAutomationModuleData]): string =
+    if not InputAutomationModuleData_NAMESet:
+        InputAutomationModuleData_NAMESet = true
+        InputAutomationModuleData_NAMEValue = "INPUT_AUTOMATION_MODULE"
+    InputAutomationModuleData_NAMEValue
+proc `NAME=`*(t: typedesc[InputAutomationModuleData], value: string) =
+    InputAutomationModuleData_NAMESet = true
+    InputAutomationModuleData_NAMEValue = value
+
+var InputAutomationModuleData_MODULE_NAME_ENDValue: string
+var InputAutomationModuleData_MODULE_NAME_ENDSet = false
+proc MODULE_NAME_END*(t: typedesc[InputAutomationModuleData]): string =
+    if not InputAutomationModuleData_MODULE_NAME_ENDSet:
+        InputAutomationModuleData_MODULE_NAME_ENDSet = true
+        InputAutomationModuleData_MODULE_NAME_ENDValue = " Module"
+    InputAutomationModuleData_MODULE_NAME_ENDValue
+proc `MODULE_NAME_END=`*(t: typedesc[InputAutomationModuleData], value: string) =
+    InputAutomationModuleData_MODULE_NAME_ENDSet = true
+    InputAutomationModuleData_MODULE_NAME_ENDValue = value
 
 
 
-class InputAutomationModuleData:
-    NAME: str = "INPUT_AUTOMATION_MODULE"
-    MODULE_NAME_END: str = " Module"
-    
+proc initInputAutomationModuleData*(this: InputAutomationModuleData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newInputAutomationModuleData*(): InputAutomationModuleData =
+    result = InputAutomationModuleData()
+    initInputAutomationModuleData(result)
 

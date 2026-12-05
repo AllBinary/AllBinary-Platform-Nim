@@ -37,6 +37,7 @@ type
 proc newNumberInSameGroupSequence*(): NumberInSameGroupSequence
 proc initNumberInSameGroupSequence*(this: NumberInSameGroupSequence)
 proc getInstance*(t: typedesc[NumberInSameGroupSequence]): NumberInSameGroupSequence {.discardable.}
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 
@@ -77,4 +78,9 @@ proc initNumberInSameGroupSequence*(this: NumberInSameGroupSequence) =
 proc newNumberInSameGroupSequence*(): NumberInSameGroupSequence =
     result = NumberInSameGroupSequence()
     initNumberInSameGroupSequence(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNumberInSameGroupSequence() {.used.} =
+        discard NumberInSameGroupSequence.getInstance()
+
 

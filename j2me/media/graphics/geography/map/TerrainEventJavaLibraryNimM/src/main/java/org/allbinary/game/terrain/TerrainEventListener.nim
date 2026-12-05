@@ -20,6 +20,7 @@ proc newTerrainEventListener*(): TerrainEventListener
 method onEvent*(this: TerrainEventListener, eventObject: AllBinaryEventObject)
 method onTerrainEvent*(this: TerrainEventListener, terrainEvent: TerrainEvent)
 method getList*(this: TerrainEventListener): BasicArrayList {.base, discardable.}
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule

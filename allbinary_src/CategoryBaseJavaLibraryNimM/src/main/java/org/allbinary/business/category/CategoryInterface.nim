@@ -1,102 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/category/hierarchy/CategoryHierarchyInterface as CategoryHierarchyInterfaceModule
+export CategoryHierarchyInterfaceModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
+type
+    CategoryInterface* = ref object of TableMappingInterface
+
+converter jAsValidationInterface*(value: CategoryInterface): ValidationInterface = cast[ValidationInterface](value)
+proc newCategoryInterface*(): CategoryInterface = CategoryInterface()
 
 
-# Java interface
-class CategoryInterface(TableMappingInterface, ValidationInterface):
-    
 
-    def getChildNodes(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getChildNodes*(this: CategoryInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getChildNodes")
 
-    def addChildProperty(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> bool:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        raise NotImplementedError()
-    
+method addChildProperty*(this: CategoryInterface, categoryPropertiesInterface: CategoryPropertiesInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "addChildProperty")
 
-    def addChild(self, categoryInterface: CategoryInterface) -> bool:
-        raise NotImplementedError()
-    
+method addChild*(this: CategoryInterface, categoryInterface: CategoryInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "addChild")
 
-    def removeChild(self, categoryInterface: CategoryInterface) -> bool:
-        raise NotImplementedError()
-    
+method removeChild*(this: CategoryInterface, categoryInterface: CategoryInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "removeChild")
 
-    # throws Exception
-    def isLeaf(self) -> bool:
-        raise NotImplementedError()
-    
+method isLeaf*(this: CategoryInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isLeaf")
 
-    def getProperties(self) -> CategoryPropertiesInterface:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        raise NotImplementedError()
-    
+method getProperties*(this: CategoryInterface): CategoryPropertiesInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProperties")
 
-    def setProperties(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> None:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        raise NotImplementedError()
-    
+method setProperties*(this: CategoryInterface, categoryPropertiesInterface: CategoryPropertiesInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setProperties")
 
-    def getHierarchy(self) -> CategoryHierarchyInterface:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        raise NotImplementedError()
-    
+method getHierarchy*(this: CategoryInterface): CategoryHierarchyInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHierarchy")
 
-    def setHierarchy(self, categoryHierarchyInterface: CategoryHierarchyInterface) -> None:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        raise NotImplementedError()
-    
+method setHierarchy*(this: CategoryInterface, categoryHierarchyInterface: CategoryHierarchyInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setHierarchy")
 
-    # throws Exception
-    def getPath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getPath*(this: CategoryInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPath")
 
-    # throws Exception
-    def getFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getFilePath*(this: CategoryInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFilePath")
 
-    # throws Exception
-    def getWebAppPath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getWebAppPath*(this: CategoryInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWebAppPath")
 
-    # throws Exception
-    def getRootFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getRootFilePath*(this: CategoryInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRootFilePath")
 
-    # throws Exception
-    def log(self) -> None:
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-# from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-# from org.allbinary.logic.io.path.AbPath import AbPath
-
+method log*(this: CategoryInterface) {.base.} =
+        raise newJException("AbstractMethodError", "log")
 

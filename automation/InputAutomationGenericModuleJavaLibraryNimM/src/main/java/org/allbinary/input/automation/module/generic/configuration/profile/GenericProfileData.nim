@@ -1,27 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    GenericProfileData* = ref object of JObject
+
+proc newGenericProfileData*(): GenericProfileData
+proc initGenericProfileData*(this: GenericProfileData)
+
+var GenericProfileData_NAMEValue: string
+var GenericProfileData_NAMESet = false
+proc NAME*(t: typedesc[GenericProfileData]): string =
+    if not GenericProfileData_NAMESet:
+        GenericProfileData_NAMESet = true
+        GenericProfileData_NAMEValue = "GENERIC_PROFILE_NAME"
+    GenericProfileData_NAMEValue
+proc `NAME=`*(t: typedesc[GenericProfileData], value: string) =
+    GenericProfileData_NAMESet = true
+    GenericProfileData_NAMEValue = value
 
 
 
-class GenericProfileData:
-    NAME: str = "GENERIC_PROFILE_NAME"
-    
+proc initGenericProfileData*(this: GenericProfileData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newGenericProfileData*(): GenericProfileData =
+    result = GenericProfileData()
+    initGenericProfileData(result)
 

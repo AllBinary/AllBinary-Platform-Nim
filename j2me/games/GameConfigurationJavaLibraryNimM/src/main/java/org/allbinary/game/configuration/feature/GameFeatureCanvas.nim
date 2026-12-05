@@ -30,8 +30,10 @@ proc initGameFeatureCanvas*(this: GameFeatureCanvas)
 method paint*(this: GameFeatureCanvas, graphics: Graphics)
 
 
+
 proc initGameFeatureCanvas*(this: GameFeatureCanvas) =
         initCanvas(this)
+        discard
         discard
 
 proc newGameFeatureCanvas*(): GameFeatureCanvas =

@@ -27,6 +27,7 @@ proc newDisplayChangeEvent*(anyType: JObject): DisplayChangeEvent
 proc initDisplayChangeEvent*(this: DisplayChangeEvent, anyType: JObject)
 
 
+
 proc initDisplayChangeEvent*(this: DisplayChangeEvent, anyType: JObject) =
         initAllBinaryEventObject(this, anyType)
 

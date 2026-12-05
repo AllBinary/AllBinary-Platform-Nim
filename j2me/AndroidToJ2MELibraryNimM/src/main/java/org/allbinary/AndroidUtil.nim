@@ -1,51 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import android/app/Activity as ActivityModule
+export ActivityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AndroidUtil* = ref object of JObject
+
+proc newAndroidUtil*(): AndroidUtil
+proc isMemoryRestrictive*(t: typedesc[AndroidUtil]): bool {.discardable.}
+proc isAndroid*(t: typedesc[AndroidUtil]): bool {.discardable.}
+
+import android/os/Build as BuildModule
+export BuildModule
+
+var AndroidUtil_NULL_ACTIVITYValue: Activity
+var AndroidUtil_NULL_ACTIVITYSet = false
+proc NULL_ACTIVITY*(t: typedesc[AndroidUtil]): Activity =
+    if not AndroidUtil_NULL_ACTIVITYSet:
+        AndroidUtil_NULL_ACTIVITYSet = true
+        AndroidUtil_NULL_ACTIVITYValue = newActivity()
+    AndroidUtil_NULL_ACTIVITYValue
+
+var AndroidUtil_versionValue: int32
+var AndroidUtil_versionSet = false
+proc version*(t: typedesc[AndroidUtil]): int32 =
+    if not AndroidUtil_versionSet:
+        AndroidUtil_versionSet = true
+        AndroidUtil_versionValue = jParseInt(Build.VERSION.SDK)
+    AndroidUtil_versionValue
 
 
-class AndroidUtil:
-    NULL_ACTIVITY: Activity = None
-    version: int = None
-    
+proc initAndroidUtil*(this: AndroidUtil) =
+    discard
 
-    @staticmethod
-    def isMemoryRestrictive() -> bool:
+proc newAndroidUtil*(): AndroidUtil =
+    result = AndroidUtil()
+    initAndroidUtil(result)
+
+proc isMemoryRestrictive*(t: typedesc[AndroidUtil]): bool {.discardable.} =
         if AndroidUtil.version < 30:
-            return True
-        return False
-    
+            return true
+        return false
 
-    @staticmethod
-    def isAndroid() -> bool:
-        return True
-# from android.app.Activity import Activity
-# from android.os.Build import Build
+proc isAndroid*(t: typedesc[AndroidUtil]): bool {.discardable.} =
+        return true
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidUtil() {.used.} =
+        discard AndroidUtil.isMemoryRestrictive()
+        discard AndroidUtil.isAndroid()
+        discard AndroidUtil.NULL_ACTIVITY
+        discard AndroidUtil.version
 
-def _AndroidUtil_NULL_ACTIVITY() -> object:
-    from android.app.Activity import Activity
-    return Activity()
-
-lazy_static(AndroidUtil, "NULL_ACTIVITY", _AndroidUtil_NULL_ACTIVITY)
-
-def _AndroidUtil_version() -> object:
-    from android.os.Build import Build
-    return int(Build.VERSION.SDK)
-
-lazy_static(AndroidUtil, "version", _AndroidUtil_version)
 

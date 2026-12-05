@@ -35,6 +35,7 @@ method remove*(this: CurrentlyPressedTouchButtonSingleton, touchButtonInput: Tou
 method get*(this: CurrentlyPressedTouchButtonSingleton, index: int32): TouchButtonInput {.base, discardable.}
 method contains*(this: CurrentlyPressedTouchButtonSingleton, touchButtonInput: TouchButtonInput): bool {.base, discardable.}
 method add*(this: CurrentlyPressedTouchButtonSingleton, touchButtonInput: TouchButtonInput) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[CurrentlyPressedTouchButtonSingleton]): CurrentlyPres
         CurrentlyPressedTouchButtonSingleton_instanceSet = true
         CurrentlyPressedTouchButtonSingleton_instanceValue = newCurrentlyPressedTouchButtonSingleton()
     CurrentlyPressedTouchButtonSingleton_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCurrentlyPressedTouchButtonSingleton(this: CurrentlyPressedTouchButtonSingleton) =
@@ -79,4 +81,10 @@ method contains*(this: CurrentlyPressedTouchButtonSingleton, touchButtonInput: T
 
 method add*(this: CurrentlyPressedTouchButtonSingleton, touchButtonInput: TouchButtonInput) {.base.} =
         this.list.add(touchButtonInput)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCurrentlyPressedTouchButtonSingleton() {.used.} =
+        discard CurrentlyPressedTouchButtonSingleton.getInstance()
+        discard CurrentlyPressedTouchButtonSingleton.instance
+
 

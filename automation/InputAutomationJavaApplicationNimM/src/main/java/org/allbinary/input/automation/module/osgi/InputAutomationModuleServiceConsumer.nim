@@ -1,32 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/allbinary/osgi/service/InputAutomationServiceConsumer as InputAutomationServiceConsumerModule
+export InputAutomationServiceConsumerModule
 
-from org.allbinary.osgi.service.InputAutomationServiceConsumer import InputAutomationServiceConsumer
+type
+    InputAutomationModuleServiceConsumer* = ref object of InputAutomationServiceConsumer
+
+proc newInputAutomationModuleServiceConsumer*(bundleContext: BundleContext): InputAutomationModuleServiceConsumer
+proc initInputAutomationModuleServiceConsumer*(this: InputAutomationModuleServiceConsumer, bundleContext: BundleContext)
+
+import bundle/input/automation/module/InputAutomationModuleServiceInterface as InputAutomationModuleServiceInterfaceModule
+export InputAutomationModuleServiceInterfaceModule
+import org/allbinary/input/automation/module/osgi/InputAutomationModuleOSGIServiceVisitor as InputAutomationModuleOSGIServiceVisitorModule
+export InputAutomationModuleOSGIServiceVisitorModule
 
 
-class InputAutomationModuleServiceConsumer(InputAutomationServiceConsumer):
-    
+proc initInputAutomationModuleServiceConsumer*(this: InputAutomationModuleServiceConsumer, bundleContext: BundleContext) =
+        initInputAutomationServiceConsumer(this, "InputAutomationModuleServiceInterface".getName(), bundleContext, newInputAutomationModuleOSGIServiceVisitor())
 
-    def __init__(self, bundleContext: BundleContext) -> None:
-        from org.allbinary.input.automation.module.osgi.InputAutomationModuleOSGIServiceVisitor import InputAutomationModuleOSGIServiceVisitor
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.module.InputAutomationModuleServiceInterface import InputAutomationModuleServiceInterface
-        super().__init__(InputAutomationModuleServiceInterface.getName(), bundleContext, InputAutomationModuleOSGIServiceVisitor())
-# from org.osgi.framework.BundleContext import BundleContext
-# from bundle.input.automation.module.InputAutomationModuleServiceInterface import InputAutomationModuleServiceInterface
+proc newInputAutomationModuleServiceConsumer*(bundleContext: BundleContext): InputAutomationModuleServiceConsumer =
+    result = InputAutomationModuleServiceConsumer()
+    initInputAutomationModuleServiceConsumer(result, bundleContext)
 
+when declared(newInputAutomationModuleServiceConsumerHook1):
+    newInputAutomationModuleServiceConsumerHook1 = proc (bundleContext: BundleContext): InputAutomationServiceConsumer = newInputAutomationModuleServiceConsumer(bundleContext)
 

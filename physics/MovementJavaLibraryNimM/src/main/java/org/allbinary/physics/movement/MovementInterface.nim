@@ -25,6 +25,9 @@ export BasicDecimalModule
 type
     MovementInterface* = ref object of JObject
 
+proc newMovementInterface*(): MovementInterface = MovementInterface()
+
+
 
 method init*(this: MovementInterface, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32) {.base.} =
         raise newJException("AbstractMethodError", "init")

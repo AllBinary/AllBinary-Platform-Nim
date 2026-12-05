@@ -1,250 +1,258 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.opengles
 
-from __future__ import annotations
-
-from org.allbinary.opengles.JOGL10 import JOGL10
-from org.allbinary.opengles.GL11 import GL11
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import com/jogamp/opengl/GL as GLModule
+export GLModule
+import com/jogamp/opengl/GL2 as GL2Module
+export GL2Module
+import java/nio/Buffer as BufferModule
+export BufferModule
+import java/nio/FloatBuffer as FloatBufferModule
+export FloatBufferModule
+import java/nio/IntBuffer as IntBufferModule
+export IntBufferModule
+import javax/microedition/khronos/opengles/GL11 as GL11Module
+export GL11Module
+import org/allbinary/opengles/JOGL10 as JOGL10Module
+export JOGL10Module
 
 #JOGLEToKhronosGL11
-class JOGL11(JOGL10, GL11):
+type
+    JOGL11* = ref object of JOGL10
+        gl11*: GL2
 
-    def _init_fields(self) -> None:
-        from com.jogamp.opengl.GL2 import GL2
-        self.gl11: GL2 = None
+converter jAsGL11*(value: JOGL11): GL11 = cast[GL11](value)
+proc newJOGL11*(gl: GL): JOGL11
+proc newJOGL11*(gl: GL, gl2: GL2): JOGL11
+proc initJOGL11*(this: JOGL11, gl: GL)
+proc initJOGL11*(this: JOGL11, gl: GL, gl2: GL2)
+method glBindBuffer*(this: JOGL11, target: int32, buffer: int32) {.base.}
+method glBufferData*(this: JOGL11, target: int32, size: int32, data: Buffer, usage: int32) {.base.}
+method glBufferSubData*(this: JOGL11, target: int32, offset: int32, size: int32, data: Buffer) {.base.}
+method glClipPlanef*(this: JOGL11, plane: int32, equation: JArray[float32], offset: int32) {.base.}
+method glClipPlanef*(this: JOGL11, plane: int32, equation: FloatBuffer) {.base.}
+method glColor4ub*(this: JOGL11, red: int8, green: int8, blue: int8, alpha: int8) {.base.}
+method glColorPointer*(this: JOGL11, size: int32, `type`: int32, stride: int32, offset: int32)
+method glDeleteBuffers*(this: JOGL11, n: int32, buffers: JArray[int32], offset: int32) {.base.}
+method glDeleteBuffers*(this: JOGL11, n: int32, buffers: IntBuffer) {.base.}
+method glDrawElements*(this: JOGL11, mode: int32, count: int32, `type`: int32, offset: int32)
+method glGenBuffers*(this: JOGL11, n: int32, buffers: JArray[int32], offset: int32) {.base.}
+method glGenBuffers*(this: JOGL11, n: int32, buffers: IntBuffer) {.base.}
+method glGetBufferParameteriv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.}
+method glGetBufferParameteriv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.}
+method glGetClipPlanef*(this: JOGL11, pname: int32, eqn: JArray[float32], offset: int32) {.base.}
+method glGetClipPlanef*(this: JOGL11, pname: int32, eqn: FloatBuffer) {.base.}
+method glGetFloatv*(this: JOGL11, pname: int32, params: JArray[float32], offset: int32) {.base.}
+method glGetFloatv*(this: JOGL11, pname: int32, params: FloatBuffer) {.base.}
+method glGetLightfv*(this: JOGL11, light: int32, pname: int32, params: JArray[float32], offset: int32) {.base.}
+method glGetLightfv*(this: JOGL11, light: int32, pname: int32, params: FloatBuffer) {.base.}
+method glGetMaterialfv*(this: JOGL11, face: int32, pname: int32, params: JArray[float32], offset: int32) {.base.}
+method glGetMaterialfv*(this: JOGL11, face: int32, pname: int32, params: FloatBuffer) {.base.}
+method glGetTexEnviv*(this: JOGL11, env: int32, pname: int32, params: JArray[int32], offset: int32) {.base.}
+method glGetTexEnviv*(this: JOGL11, env: int32, pname: int32, params: IntBuffer) {.base.}
+method glGetTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: JArray[float32], offset: int32) {.base.}
+method glGetTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: FloatBuffer) {.base.}
+method glGetTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.}
+method glGetTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.}
+method glIsBuffer*(this: JOGL11, buffer: int32): bool {.base, discardable.}
+method glIsEnabled*(this: JOGL11, cap: int32): bool {.base, discardable.}
+method glIsTexture*(this: JOGL11, texture: int32): bool {.base, discardable.}
+method glNormalPointer*(this: JOGL11, `type`: int32, stride: int32, offset: int32)
+method glPointParameterf*(this: JOGL11, pname: int32, param: float32) {.base.}
+method glPointParameterfv*(this: JOGL11, pname: int32, params: JArray[float32], offset: int32) {.base.}
+method glPointParameterfv*(this: JOGL11, pname: int32, params: FloatBuffer) {.base.}
+method glTexCoordPointer*(this: JOGL11, size: int32, `type`: int32, stride: int32, offset: int32)
+method glTexEnvi*(this: JOGL11, target: int32, pname: int32, param: int32) {.base.}
+method glTexEnviv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.}
+method glTexEnviv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.}
+method glTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: JArray[float32], offset: int32) {.base.}
+method glTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: FloatBuffer) {.base.}
+method glTexParameteri*(this: JOGL11, target: int32, pname: int32, param: int32)
+method glTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.}
+method glTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.}
+method glTexParameterxv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.}
+method glVertexPointer*(this: JOGL11, size: int32, `type`: int32, stride: int32, offset: int32)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+
+
+# Java field initializers run after the base initializer
+proc initFieldsJOGL11(this: JOGL11) =
     
+    discard
 
-    def _constructor1(self, gl: GL) -> None:
-        from com.jogamp.opengl.GL import GL
-        from com.jogamp.opengl.GL2 import GL2
-        self._constructor2(gl, gl)
-    
+proc initJOGL11*(this: JOGL11, gl: GL) =
+        initJOGL11(this, gl, GL2(JObject(gl)))
 
-    def _constructor2(self, gl: GL, gl2: GL2) -> None:
-        from com.jogamp.opengl.GL import GL
-        from com.jogamp.opengl.GL2 import GL2
-        super().__init__(gl, gl2)
-        self._init_fields()
-        self.gl11 = self.getJOGLGL()
-    
+proc newJOGL11*(gl: GL): JOGL11 =
+    result = JOGL11()
+    initJOGL11(result, gl)
 
-    def glBindBuffer(self, target: int, buffer: int) -> None:
-        self.gl11.glBindBuffer(target, buffer)
-    
+proc initJOGL11*(this: JOGL11, gl: GL, gl2: GL2) =
+        initJOGL10(this, gl, gl2)
+        this.initFieldsJOGL11()
+        this.gl11 = this.getJOGLGL()
 
-    def glBufferData(self, target: int, size: int, data: Buffer, usage: int) -> None:
-        self.gl11.glBufferData(target, size, data, usage)
-    
+proc newJOGL11*(gl: GL, gl2: GL2): JOGL11 =
+    result = JOGL11()
+    initJOGL11(result, gl, gl2)
 
-    def glBufferSubData(self, target: int, offset: int, size: int, data: Buffer) -> None:
-        self.gl11.glBufferSubData(target, offset, size, data)
-    
+method glBindBuffer*(this: JOGL11, target: int32, buffer: int32) {.base.} =
+        this.gl11.glBindBuffer(target, buffer)
 
-    def glClipPlanef(self, plane: int, equation: list[float], offset: int) -> None:
-        self.gl11.glClipPlanef(plane, equation, offset)
-    
+method glBufferData*(this: JOGL11, target: int32, size: int32, data: Buffer, usage: int32) {.base.} =
+        this.gl11.glBufferData(target, size, data, usage)
 
-    # Java overloaded method: Python keeps the last definition
-    def glClipPlanef(self, plane: int, equation: FloatBuffer) -> None:
-        self.gl11.glClipPlanef(plane, equation)
-    
+method glBufferSubData*(this: JOGL11, target: int32, offset: int32, size: int32, data: Buffer) {.base.} =
+        this.gl11.glBufferSubData(target, offset, size, data)
 
-    def glColor4ub(self, red: int, green: int, blue: int, alpha: int) -> None:
-        self.gl11.glColor4ub(red, green, blue, alpha)
-    
+method glClipPlanef*(this: JOGL11, plane: int32, equation: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glClipPlanef(plane, equation, offset)
 
-    def glColorPointer(self, size: int, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glColorPointer(size, type_, stride, offset)
-    
+method glClipPlanef*(this: JOGL11, plane: int32, equation: FloatBuffer) {.base.} =
+        this.gl11.glClipPlanef(plane, equation)
 
-    def glDeleteBuffers(self, n: int, buffers: list[int], offset: int) -> None:
-        self.gl11.glDeleteBuffers(n, buffers, offset)
-    
+method glColor4ub*(this: JOGL11, red: int8, green: int8, blue: int8, alpha: int8) {.base.} =
+        this.gl11.glColor4ub(red, green, blue, alpha)
 
-    # Java overloaded method: Python keeps the last definition
-    def glDeleteBuffers(self, n: int, buffers: IntBuffer) -> None:
-        self.gl11.glDeleteBuffers(n, buffers)
-    
+method glColorPointer*(this: JOGL11, size: int32, `type`: int32, stride: int32, offset: int32) =
+        this.gl11.glColorPointer(size, `type`, stride, offset)
 
-    def glDrawElements(self, mode: int, count: int, type_: int, offset: int) -> None:
-        self.gl11.glDrawElements(mode, count, type_, offset)
-    
+method glDeleteBuffers*(this: JOGL11, n: int32, buffers: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glDeleteBuffers(n, buffers, offset)
 
-    def glGenBuffers(self, n: int, buffers: list[int], offset: int) -> None:
-        self.gl11.glGenBuffers(n, buffers, offset)
-    
+method glDeleteBuffers*(this: JOGL11, n: int32, buffers: IntBuffer) {.base.} =
+        this.gl11.glDeleteBuffers(n, buffers)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGenBuffers(self, n: int, buffers: IntBuffer) -> None:
-        self.gl11.glGenBuffers(n, buffers)
-    
+method glDrawElements*(this: JOGL11, mode: int32, count: int32, `type`: int32, offset: int32) =
+        this.gl11.glDrawElements(mode, count, `type`, offset)
 
-    def glGetBufferParameteriv(self, target: int, pname: int, params: list[int], offset: int) -> None:
-        self.gl11.glGetBufferParameteriv(target, pname, params, offset)
-    
+method glGenBuffers*(this: JOGL11, n: int32, buffers: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glGenBuffers(n, buffers, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetBufferParameteriv(self, target: int, pname: int, params: IntBuffer) -> None:
-        self.gl11.glGetBufferParameteriv(target, pname, params)
-    
+method glGenBuffers*(this: JOGL11, n: int32, buffers: IntBuffer) {.base.} =
+        this.gl11.glGenBuffers(n, buffers)
 
-    def glGetClipPlanef(self, pname: int, eqn: list[float], offset: int) -> None:
-        self.gl11.glGetClipPlanef(pname, eqn, offset)
-    
+method glGetBufferParameteriv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glGetBufferParameteriv(target, pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetClipPlanef(self, pname: int, eqn: FloatBuffer) -> None:
-        self.gl11.glGetClipPlanef(pname, eqn)
-    
+method glGetBufferParameteriv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.} =
+        this.gl11.glGetBufferParameteriv(target, pname, params)
 
-    def glGetFloatv(self, pname: int, params: list[float], offset: int) -> None:
-        self.gl11.glGetFloatv(pname, params, offset)
-    
+method glGetClipPlanef*(this: JOGL11, pname: int32, eqn: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glGetClipPlanef(pname, eqn, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetFloatv(self, pname: int, params: FloatBuffer) -> None:
-        self.gl11.glGetFloatv(pname, params)
-    
+method glGetClipPlanef*(this: JOGL11, pname: int32, eqn: FloatBuffer) {.base.} =
+        this.gl11.glGetClipPlanef(pname, eqn)
 
-    def glGetLightfv(self, light: int, pname: int, params: list[float], offset: int) -> None:
-        self.gl11.glGetLightfv(light, pname, params, offset)
-    
+method glGetFloatv*(this: JOGL11, pname: int32, params: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glGetFloatv(pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetLightfv(self, light: int, pname: int, params: FloatBuffer) -> None:
-        self.gl11.glGetLightfv(light, pname, params)
-    
+method glGetFloatv*(this: JOGL11, pname: int32, params: FloatBuffer) {.base.} =
+        this.gl11.glGetFloatv(pname, params)
 
-    def glGetMaterialfv(self, face: int, pname: int, params: list[float], offset: int) -> None:
-        self.gl11.glGetMaterialfv(face, pname, params, offset)
-    
+method glGetLightfv*(this: JOGL11, light: int32, pname: int32, params: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glGetLightfv(light, pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetMaterialfv(self, face: int, pname: int, params: FloatBuffer) -> None:
-        self.gl11.glGetMaterialfv(face, pname, params)
-    
+method glGetLightfv*(this: JOGL11, light: int32, pname: int32, params: FloatBuffer) {.base.} =
+        this.gl11.glGetLightfv(light, pname, params)
 
-    def glGetTexEnviv(self, env: int, pname: int, params: list[int], offset: int) -> None:
-        self.gl11.glGetTexEnviv(env, pname, params, offset)
-    
+method glGetMaterialfv*(this: JOGL11, face: int32, pname: int32, params: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glGetMaterialfv(face, pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetTexEnviv(self, env: int, pname: int, params: IntBuffer) -> None:
-        self.gl11.glGetTexEnviv(env, pname, params)
-    
+method glGetMaterialfv*(this: JOGL11, face: int32, pname: int32, params: FloatBuffer) {.base.} =
+        this.gl11.glGetMaterialfv(face, pname, params)
 
-    def glGetTexParameterfv(self, target: int, pname: int, params: list[float], offset: int) -> None:
-        self.gl11.glGetTexParameterfv(target, pname, params, offset)
-    
+method glGetTexEnviv*(this: JOGL11, env: int32, pname: int32, params: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glGetTexEnviv(env, pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetTexParameterfv(self, target: int, pname: int, params: FloatBuffer) -> None:
-        self.gl11.glGetTexParameterfv(target, pname, params)
-    
+method glGetTexEnviv*(this: JOGL11, env: int32, pname: int32, params: IntBuffer) {.base.} =
+        this.gl11.glGetTexEnviv(env, pname, params)
 
-    def glGetTexParameteriv(self, target: int, pname: int, params: list[int], offset: int) -> None:
-        self.gl11.glGetTexParameteriv(target, pname, params, offset)
-    
+method glGetTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glGetTexParameterfv(target, pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetTexParameteriv(self, target: int, pname: int, params: IntBuffer) -> None:
-        self.gl11.glGetTexParameteriv(target, pname, params)
-    
+method glGetTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: FloatBuffer) {.base.} =
+        this.gl11.glGetTexParameterfv(target, pname, params)
 
-    def glIsBuffer(self, buffer: int) -> bool:
-        return self.gl11.glIsBuffer(buffer)
-    
+method glGetTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glGetTexParameteriv(target, pname, params, offset)
 
-    def glIsEnabled(self, cap: int) -> bool:
-        return self.gl11.glIsEnabled(cap)
-    
+method glGetTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.} =
+        this.gl11.glGetTexParameteriv(target, pname, params)
 
-    def glIsTexture(self, texture: int) -> bool:
-        return self.gl11.glIsTexture(texture)
-    
+method glIsBuffer*(this: JOGL11, buffer: int32): bool {.base, discardable.} =
+        return this.gl11.glIsBuffer(buffer)
 
-    def glNormalPointer(self, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glNormalPointer(type_, stride, offset)
-    
+method glIsEnabled*(this: JOGL11, cap: int32): bool {.base, discardable.} =
+        return this.gl11.glIsEnabled(cap)
 
-    def glPointParameterf(self, pname: int, param: float) -> None:
-        self.gl11.glPointParameterf(pname, param)
-    
+method glIsTexture*(this: JOGL11, texture: int32): bool {.base, discardable.} =
+        return this.gl11.glIsTexture(texture)
 
-    def glPointParameterfv(self, pname: int, params: list[float], offset: int) -> None:
-        self.gl11.glPointParameterfv(pname, params, offset)
-    
+method glNormalPointer*(this: JOGL11, `type`: int32, stride: int32, offset: int32) =
+        this.gl11.glNormalPointer(`type`, stride, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glPointParameterfv(self, pname: int, params: FloatBuffer) -> None:
-        self.gl11.glPointParameterfv(pname, params)
-    
+method glPointParameterf*(this: JOGL11, pname: int32, param: float32) {.base.} =
+        this.gl11.glPointParameterf(pname, param)
 
-    def glTexCoordPointer(self, size: int, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glTexCoordPointer(size, type_, stride, offset)
-    
+method glPointParameterfv*(this: JOGL11, pname: int32, params: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glPointParameterfv(pname, params, offset)
 
-    def glTexEnvi(self, target: int, pname: int, param: int) -> None:
-        self.gl11.glTexEnvi(target, pname, param)
-    
+method glPointParameterfv*(this: JOGL11, pname: int32, params: FloatBuffer) {.base.} =
+        this.gl11.glPointParameterfv(pname, params)
 
-    def glTexEnviv(self, target: int, pname: int, params: list[int], offset: int) -> None:
-        self.gl11.glTexEnviv(target, pname, params, offset)
-    
+method glTexCoordPointer*(this: JOGL11, size: int32, `type`: int32, stride: int32, offset: int32) =
+        this.gl11.glTexCoordPointer(size, `type`, stride, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glTexEnviv(self, target: int, pname: int, params: IntBuffer) -> None:
-        self.gl11.glTexEnviv(target, pname, params)
-    
+method glTexEnvi*(this: JOGL11, target: int32, pname: int32, param: int32) {.base.} =
+        this.gl11.glTexEnvi(target, pname, param)
 
-    def glTexParameterfv(self, target: int, pname: int, params: list[float], offset: int) -> None:
-        self.gl11.glTexParameterfv(target, pname, params, offset)
-    
+method glTexEnviv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glTexEnviv(target, pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glTexParameterfv(self, target: int, pname: int, params: FloatBuffer) -> None:
-        self.gl11.glTexParameterfv(target, pname, params)
-    
+method glTexEnviv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.} =
+        this.gl11.glTexEnviv(target, pname, params)
 
-    def glTexParameteri(self, target: int, pname: int, param: int) -> None:
-        self.gl11.glTexParameteri(target, pname, param)
-    
+method glTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: JArray[float32], offset: int32) {.base.} =
+        this.gl11.glTexParameterfv(target, pname, params, offset)
 
-    def glTexParameteriv(self, target: int, pname: int, params: list[int], offset: int) -> None:
-        self.gl11.glTexParameteriv(target, pname, params, offset)
-    
+method glTexParameterfv*(this: JOGL11, target: int32, pname: int32, params: FloatBuffer) {.base.} =
+        this.gl11.glTexParameterfv(target, pname, params)
 
-    # Java overloaded method: Python keeps the last definition
-    def glTexParameteriv(self, target: int, pname: int, params: IntBuffer) -> None:
-        self.gl11.glTexParameteriv(target, pname, params)
-    
+method glTexParameteri*(this: JOGL11, target: int32, pname: int32, param: int32) =
+        this.gl11.glTexParameteri(target, pname, param)
 
-    def glTexParameterxv(self, target: int, pname: int, params: list[int], offset: int) -> None:
-        self.gl11.glTexParameteriv(target, pname, params, offset)
-    
+method glTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glTexParameteriv(target, pname, params, offset)
 
-    def glVertexPointer(self, size: int, type_: int, stride: int, offset: int) -> None:
-        self.gl11.glVertexPointer(size, type_, stride, offset)
-# from com.jogamp.opengl.GL import GL
-# from com.jogamp.opengl.GL2 import GL2
+method glTexParameteriv*(this: JOGL11, target: int32, pname: int32, params: IntBuffer) {.base.} =
+        this.gl11.glTexParameteriv(target, pname, params)
 
+method glTexParameterxv*(this: JOGL11, target: int32, pname: int32, params: JArray[int32], offset: int32) {.base.} =
+        this.gl11.glTexParameteriv(target, pname, params, offset)
+
+method glVertexPointer*(this: JOGL11, size: int32, `type`: int32, stride: int32, offset: int32) =
+        this.gl11.glVertexPointer(size, `type`, stride, offset)
+
+when declared(newJOGL11Hook1):
+    newJOGL11Hook1 = proc (gl: GL): JOGL10 = newJOGL11(gl)
+
+when declared(newJOGL11Hook2):
+    newJOGL11Hook2 = proc (gl: GL, gl2: GL2): JOGL10 = newJOGL11(gl, gl2)
 

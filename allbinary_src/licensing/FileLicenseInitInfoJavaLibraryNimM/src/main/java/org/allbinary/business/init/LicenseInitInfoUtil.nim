@@ -40,6 +40,7 @@ method write*(this: LicenseInitInfoUtil, initData: LicenseInitInfo) {.base.}
 method read*(this: LicenseInitInfoUtil): LicenseInitInfo {.base, discardable.}
 method readAgain*(this: LicenseInitInfoUtil, initializeCounter: int32): LicenseInitInfo {.base, discardable.}
 method getFilePath*(this: LicenseInitInfoUtil): string {.base, discardable.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
@@ -72,6 +73,7 @@ proc instance*(t: typedesc[LicenseInitInfoUtil]): LicenseInitInfoUtil =
         LicenseInitInfoUtil_instanceSet = true
         LicenseInitInfoUtil_instanceValue = newLicenseInitInfoUtil()
     LicenseInitInfoUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLicenseInitInfoUtil(this: LicenseInitInfoUtil) =
@@ -161,4 +163,10 @@ method readAgain*(this: LicenseInitInfoUtil, initializeCounter: int32): LicenseI
 
 method getFilePath*(this: LicenseInitInfoUtil): string {.base, discardable.} =
         return this.filePath
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseInitInfoUtil() {.used.} =
+        discard LicenseInitInfoUtil.getInstance()
+        discard LicenseInitInfoUtil.instance
+
 

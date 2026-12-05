@@ -30,16 +30,18 @@ method write*(this: NullOutputStream, b: int32)
 method write*(this: NullOutputStream, b: JArray[int8], off: int32, len: int32)
 method close*(this: NullOutputStream)
 
-var NullOutputStream_NULL_OUTPUT_STREAMValue: NullOutputStream
-var NullOutputStream_NULL_OUTPUT_STREAMSet = false
+
+var NullOutputStream_NULL_OUTPUT_STREAMStaticValue: NullOutputStream
+var NullOutputStream_NULL_OUTPUT_STREAMStaticSet = false
 proc NULL_OUTPUT_STREAMStatic*(t: typedesc[NullOutputStream]): NullOutputStream =
-    if not NullOutputStream_NULL_OUTPUT_STREAMSet:
-        NullOutputStream_NULL_OUTPUT_STREAMSet = true
-        NullOutputStream_NULL_OUTPUT_STREAMValue = newNullOutputStream()
-    NullOutputStream_NULL_OUTPUT_STREAMValue
+    if not NullOutputStream_NULL_OUTPUT_STREAMStaticSet:
+        NullOutputStream_NULL_OUTPUT_STREAMStaticSet = true
+        NullOutputStream_NULL_OUTPUT_STREAMStaticValue = newNullOutputStream()
+    NullOutputStream_NULL_OUTPUT_STREAMStaticValue
+
 
 proc initNullOutputStream*(this: NullOutputStream) =
-    initOutputStream(this)
+    when declared(initOutputStream): initOutputStream(this)
 
 proc newNullOutputStream*(): NullOutputStream =
     result = NullOutputStream()
@@ -53,6 +55,11 @@ method write*(this: NullOutputStream, b: JArray[int8], off: int32, len: int32) =
 
 method close*(this: NullOutputStream) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullOutputStream() {.used.} =
+        discard NullOutputStream.NULL_OUTPUT_STREAMStatic
+
 
 when declared(newNullOutputStreamHook0):
     newNullOutputStreamHook0 = proc (): OutputStream = newNullOutputStream()

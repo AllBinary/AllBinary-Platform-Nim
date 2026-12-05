@@ -1,106 +1,125 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item.download
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadableItem as DownloadableItemModule
+export DownloadableItemModule
 
-import datetime
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    DownloadableItemView* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        downloadableItem*: DownloadableItem
+
+proc newDownloadableItemView*(downloadableItem: DownloadableItem): DownloadableItemView
+proc initDownloadableItemView*(this: DownloadableItemView, downloadableItem: DownloadableItem)
+method toXmlNode*(this: DownloadableItemView, document: Document): Node {.discardable.}
+method toXmlDoc*(this: DownloadableItemView): Document {.base, discardable.}
+method view*(this: DownloadableItemView): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadItemData as DownloadItemDataModule
+export DownloadItemDataModule
 
 
-class DownloadableItemView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.downloadableItem: DownloadableItem = None
+# Java field initializers run after the base initializer
+proc initFieldsDownloadableItemView(this: DownloadableItemView) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self, downloadableItem: DownloadableItem) -> None:
-        self._init_fields()
-        self.downloadableItem = downloadableItem
-    
+proc initDownloadableItemView*(this: DownloadableItemView, downloadableItem: DownloadableItem) =
+        this.initFieldsDownloadableItemView()
+        this.downloadableItem = downloadableItem
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
-            self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
-        hashMap: HashMap = self.downloadableItem.toHashMap()
-        totalTime: int = int(self.downloadableItem.getValidTime())
-        calendar: datetime.datetime = datetime.datetime.now()
-        year: int = calendar.get(Calendar.YEAR)
-        month: int = calendar.get(Calendar.MONTH)
-        day: int = calendar.get(Calendar.DAY_OF_MONTH)
-        hour: int = calendar.get(Calendar.HOUR)
-        minute: int = calendar.get(Calendar.MINUTE)
-        second: int = calendar.get(Calendar.SECOND)
-        calendar.setTimeInMillis(calendar.getTimeInMillis() + totalTime)
-        yearDelta: int = calendar.get(Calendar.YEAR)
-        monthDelta: int = calendar.get(Calendar.MONTH)
-        dayDelta: int = calendar.get(Calendar.DAY_OF_MONTH)
-        hourDelta: int = calendar.get(Calendar.HOUR)
-        minuteDelta: int = calendar.get(Calendar.MINUTE)
-        secondDelta: int = calendar.get(Calendar.SECOND)
-        hashMap.put(DownloadItemData.VALID_TIME_YEARS, str(yearDelta - year))
-        hashMap.put(DownloadItemData.VALID_TIME_MONTHS, str(monthDelta - month))
-        hashMap.put(DownloadItemData.VALID_TIME_DAYS, str(dayDelta - day))
-        hashMap.put(DownloadItemData.VALID_TIME_HOURS, str(hourDelta - hour))
-        hashMap.put(DownloadItemData.VALID_TIME_MINUTES, str(minuteDelta - minute))
-        hashMap.put(DownloadItemData.VALID_TIME_SECONDS, str(secondDelta - second))
-        keySet: Set = hashMap.keySet()
-        node: Node = document.createElement(DownloadItemData.NAME)
-        stringUtil: StringUtil = StringUtil.getInstance()
-        nameArray: list[object] = keySet.toArray()
-        size: int = len(nameArray)
-        for index in range(0, size):
-            name: str = nameArray[index]
-            value: str = hashMap.get(name)
-            value = stringUtil.getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+proc newDownloadableItemView*(downloadableItem: DownloadableItem): DownloadableItemView =
+    result = DownloadableItemView()
+    initDownloadableItemView(result, downloadableItem)
+
+method toXmlNode*(this: DownloadableItemView, document: Document): Node {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
+            this.logUtil.putF(this.commonStrings.START, this, "toXmlNode")
+        var hashMap: HashMap = this.downloadableItem.toHashMap()
+        var totalTime: int64 = this.downloadableItem.getValidTime().longValue()
+        var calendar: Calendar = Calendar.getInstance()
+        var year: int32 = calendar.get(Calendar.YEAR)
+        var month: int32 = calendar.get(Calendar.MONTH)
+        var day: int32 = calendar.get(Calendar.DAY_OF_MONTH)
+        var hour: int32 = calendar.get(Calendar.HOUR)
+        var minute: int32 = calendar.get(Calendar.MINUTE)
+        var second: int32 = calendar.get(Calendar.SECOND)
+        calendar.setTimeInMillis(calendar.getTimeInMillis() +% totalTime)
+        var yearDelta: int32 = calendar.get(Calendar.YEAR)
+        var monthDelta: int32 = calendar.get(Calendar.MONTH)
+        var dayDelta: int32 = calendar.get(Calendar.DAY_OF_MONTH)
+        var hourDelta: int32 = calendar.get(Calendar.HOUR)
+        var minuteDelta: int32 = calendar.get(Calendar.MINUTE)
+        var secondDelta: int32 = calendar.get(Calendar.SECOND)
+        hashMap.put(DownloadItemData.VALID_TIME_YEARS, jValueOfInt(yearDelta -% year))
+        hashMap.put(DownloadItemData.VALID_TIME_MONTHS, jValueOfInt(monthDelta -% month))
+        hashMap.put(DownloadItemData.VALID_TIME_DAYS, jValueOfInt(dayDelta -% day))
+        hashMap.put(DownloadItemData.VALID_TIME_HOURS, jValueOfInt(hourDelta -% hour))
+        hashMap.put(DownloadItemData.VALID_TIME_MINUTES, jValueOfInt(minuteDelta -% minute))
+        hashMap.put(DownloadItemData.VALID_TIME_SECONDS, jValueOfInt(secondDelta -% second))
+        var keySet: Set = hashMap.keySet()
+        var node: Node = document.createElement(DownloadItemData.NAME)
+        var stringUtil: StringUtil = StringUtil.getInstance()
+        let nameArray: JArray[JObject] = keySet.toArray()
+        let size: int32 = nameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var name: string = jstr(nameArray[index])
+                var value: string = jstr(hashMap.get(name))
+                value = stringUtil.getNonNull(value)
+                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         return node
-    
 
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toXmlDoc*(this: DownloadableItemView): Document {.base, discardable.} =
+        return nil
 
-    def view(self) -> str:
-        return None
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method view*(this: DownloadableItemView): string {.base, discardable.} =
+        return ""
 

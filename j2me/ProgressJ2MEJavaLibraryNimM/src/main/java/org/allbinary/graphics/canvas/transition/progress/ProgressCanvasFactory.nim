@@ -28,6 +28,7 @@ type
 proc newProgressCanvasFactory*(): ProgressCanvasFactory
 proc getInstance*(t: typedesc[ProgressCanvasFactory]): ProgressCanvas {.discardable.}
 proc getLazyInstance*(t: typedesc[ProgressCanvasFactory]): PaintableInterface {.discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
@@ -48,6 +49,7 @@ proc `PROGRESS_FORM_SCREEN=`*(t: typedesc[ProgressCanvasFactory], value: JObject
     ProgressCanvasFactory_PROGRESS_FORM_SCREENSet = true
     ProgressCanvasFactory_PROGRESS_FORM_SCREENValue = value
 
+
 proc initProgressCanvasFactory*(this: ProgressCanvasFactory) =
     discard
 
@@ -62,4 +64,11 @@ proc getInstance*(t: typedesc[ProgressCanvasFactory]): ProgressCanvas {.discarda
 
 proc getLazyInstance*(t: typedesc[ProgressCanvasFactory]): PaintableInterface {.discardable.} =
         return NullPaintable.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckProgressCanvasFactory() {.used.} =
+        discard ProgressCanvasFactory.getInstance()
+        discard ProgressCanvasFactory.getLazyInstance()
+        discard ProgressCanvasFactory.PROGRESS_FORM_SCREEN
+
 

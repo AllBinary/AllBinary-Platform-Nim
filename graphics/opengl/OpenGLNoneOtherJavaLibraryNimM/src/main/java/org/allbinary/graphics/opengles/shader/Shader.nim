@@ -28,6 +28,7 @@ type
         shaderHandle*: int32
 
 proc newShader*(): Shader
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule

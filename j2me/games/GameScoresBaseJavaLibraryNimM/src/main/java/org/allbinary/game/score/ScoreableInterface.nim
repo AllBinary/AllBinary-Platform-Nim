@@ -21,6 +21,9 @@ import allbinary_java
 type
     ScoreableInterface* = ref object of JObject
 
+proc newScoreableInterface*(): ScoreableInterface = ScoreableInterface()
+
+
 
 method getPoints*(this: ScoreableInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getPoints")

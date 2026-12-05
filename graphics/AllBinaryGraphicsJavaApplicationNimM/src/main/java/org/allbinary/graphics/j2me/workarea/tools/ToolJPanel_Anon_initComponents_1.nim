@@ -1,0 +1,57 @@
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
+
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/event/MouseAdapter as MouseAdapterModule
+export MouseAdapterModule
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel as ToolJPanelModule
+export ToolJPanelModule
+
+type
+    ToolJPanel_Anon_initComponents_1* = ref object of MouseAdapter
+        jouter*: ToolJPanel
+
+proc newToolJPanel_Anon_initComponents_1*(jouter: ToolJPanel): ToolJPanel_Anon_initComponents_1
+proc initToolJPanel_Anon_initComponents_1*(this: ToolJPanel_Anon_initComponents_1, jouter: ToolJPanel)
+method mouseClicked*(this: ToolJPanel_Anon_initComponents_1, evt: MouseEvent)
+
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel as ToolJPanelOuterModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsToolJPanel_Anon_initComponents_1(this: ToolJPanel_Anon_initComponents_1) =
+    
+    discard
+
+proc initToolJPanel_Anon_initComponents_1*(this: ToolJPanel_Anon_initComponents_1, jouter: ToolJPanel) =
+        when declared(initMouseAdapter): initMouseAdapter(this)
+        this.initFieldsToolJPanel_Anon_initComponents_1()
+        this.jouter = jouter
+
+proc newToolJPanel_Anon_initComponents_1*(jouter: ToolJPanel): ToolJPanel_Anon_initComponents_1 =
+    result = ToolJPanel_Anon_initComponents_1()
+    initToolJPanel_Anon_initComponents_1(result, jouter)
+
+method mouseClicked*(this: ToolJPanel_Anon_initComponents_1, evt: MouseEvent) =
+        this.jouter.lineJButtonMouseClicked(evt)
+
+when declared(newToolJPanel_Anon_initComponents_1Hook1):
+    newToolJPanel_Anon_initComponents_1Hook1 = proc (jouter: ToolJPanel): MouseAdapter = newToolJPanel_Anon_initComponents_1(jouter)
+

@@ -217,3 +217,9 @@ method createFakeRTSLayerHashtable*(this: RTSLayerUtil, baseRaceTrackGeographicM
         hashtable.put(this.groupCommonFactory.ID, BasicGroupFactory.getInstance().NONE_ARRAY)
         return hashtable
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSLayerUtil() {.used.} =
+        discard RTSLayerUtil.getInstance()
+        discard RTSLayerUtil.instance
+
+

@@ -61,6 +61,7 @@ method setDx*(this: Animation, dx: int32) {.base.}
 method getDx*(this: Animation): int32 {.base, discardable.}
 method setDy*(this: Animation, dy: int32) {.base.}
 method getDy*(this: Animation): int32 {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

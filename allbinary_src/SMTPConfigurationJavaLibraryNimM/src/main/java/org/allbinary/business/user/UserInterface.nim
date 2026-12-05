@@ -1,236 +1,192 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/modules/configuration/UserConfigurationInterface as UserConfigurationInterfaceModule
+export UserConfigurationInterfaceModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
+type
+    UserInterface* = ref object of TableMappingInterface
+
+converter jAsValidationInterface*(value: UserInterface): ValidationInterface = cast[ValidationInterface](value)
+proc newUserInterface*(): UserInterface = UserInterface()
 
 
-# Java interface
-class UserInterface(TableMappingInterface, ValidationInterface):
-    
 
-    def setUserName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setUserName*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setUserName")
 
-    def setPrefixName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPrefixName*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPrefixName")
 
-    def setFirstName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setFirstName*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setFirstName")
 
-    def setLastName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setLastName*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setLastName")
 
-    def setMiddleName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setMiddleName*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setMiddleName")
 
-    def setSuffixName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSuffixName*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSuffixName")
 
-    def setCompany(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setCompany*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setCompany")
 
-    def setPositionAtCompany(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPositionAtCompany*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPositionAtCompany")
 
-    def setMainEmail(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setMainEmail*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setMainEmail")
 
-    def setSecondaryEmail(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSecondaryEmail*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSecondaryEmail")
 
-    def setHomePhone(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setHomePhone*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setHomePhone")
 
-    def setCellPhone(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setCellPhone*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setCellPhone")
 
-    def setWorkPhone(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setWorkPhone*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setWorkPhone")
 
-    def setOtherContact(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setOtherContact*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setOtherContact")
 
-    def setElectronicContact(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setElectronicContact*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setElectronicContact")
 
-    def setFax(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setFax*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setFax")
 
-    def setRole(self, aRole: UserRole) -> None:
-        from org.allbinary.business.user.role.UserRole import UserRole
-        raise NotImplementedError()
-    
+method setRole*(this: UserInterface, aRole: UserRole) {.base.} =
+        raise newJException("AbstractMethodError", "setRole")
 
-    def setEncryption(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setEncryption*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setEncryption")
 
-    def setSecret(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSecret*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSecret")
 
-    def setPassword(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPassword*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPassword")
 
-    def setPermissions(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setPermissions*(this: UserInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPermissions")
 
-    def enable(self) -> None:
-        raise NotImplementedError()
-    
+method enable*(this: UserInterface) {.base.} =
+        raise newJException("AbstractMethodError", "enable")
 
-    def setEnable(self, enable: str) -> None:
-        raise NotImplementedError()
-    
+method setEnable*(this: UserInterface, enable: string) {.base.} =
+        raise newJException("AbstractMethodError", "setEnable")
 
-    def getUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getUserName*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserName")
 
-    def getPrefixName(self) -> str:
-        raise NotImplementedError()
-    
+method getPrefixName*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPrefixName")
 
-    def getFirstName(self) -> str:
-        raise NotImplementedError()
-    
+method getFirstName*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFirstName")
 
-    def getLastName(self) -> str:
-        raise NotImplementedError()
-    
+method getLastName*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastName")
 
-    def getMiddleName(self) -> str:
-        raise NotImplementedError()
-    
+method getMiddleName*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMiddleName")
 
-    def getSuffixName(self) -> str:
-        raise NotImplementedError()
-    
+method getSuffixName*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSuffixName")
 
-    def getCompany(self) -> str:
-        raise NotImplementedError()
-    
+method getCompany*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCompany")
 
-    def getPositionAtCompany(self) -> str:
-        raise NotImplementedError()
-    
+method getPositionAtCompany*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPositionAtCompany")
 
-    def getMainEmail(self) -> str:
-        raise NotImplementedError()
-    
+method getMainEmail*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMainEmail")
 
-    def getSecondaryEmail(self) -> str:
-        raise NotImplementedError()
-    
+method getSecondaryEmail*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSecondaryEmail")
 
-    def getHomePhone(self) -> str:
-        raise NotImplementedError()
-    
+method getHomePhone*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHomePhone")
 
-    def getCellPhone(self) -> str:
-        raise NotImplementedError()
-    
+method getCellPhone*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCellPhone")
 
-    def getWorkPhone(self) -> str:
-        raise NotImplementedError()
-    
+method getWorkPhone*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWorkPhone")
 
-    def getOtherContact(self) -> str:
-        raise NotImplementedError()
-    
+method getOtherContact*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOtherContact")
 
-    def getElectronicContact(self) -> str:
-        raise NotImplementedError()
-    
+method getElectronicContact*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getElectronicContact")
 
-    def getFax(self) -> str:
-        raise NotImplementedError()
-    
+method getFax*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFax")
 
-    def getRole(self) -> UserRole:
-        from org.allbinary.business.user.role.UserRole import UserRole
-        raise NotImplementedError()
-    
+method getRole*(this: UserInterface): UserRole {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRole")
 
-    def getEncryption(self) -> str:
-        raise NotImplementedError()
-    
+method getEncryption*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getEncryption")
 
-    def getSecret(self) -> str:
-        raise NotImplementedError()
-    
+method getSecret*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSecret")
 
-    def getPassword(self) -> str:
-        raise NotImplementedError()
-    
+method getPassword*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPassword")
 
-    def getPermissions(self) -> str:
-        raise NotImplementedError()
-    
+method getPermissions*(this: UserInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPermissions")
 
-    def getUserConfigurationInterface(self) -> UserConfigurationInterface:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
-        raise NotImplementedError()
-    
+method getUserConfigurationInterface*(this: UserInterface): UserConfigurationInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserConfigurationInterface")
 
-    def setUserConfigurationInterface(self, userConfigurationInterface: UserConfigurationInterface) -> None:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
-        raise NotImplementedError()
-    
+method setUserConfigurationInterface*(this: UserInterface, userConfigurationInterface: UserConfigurationInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setUserConfigurationInterface")
 
-    def toPasswordHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-    
+method toPasswordHashMap*(this: UserInterface): HashMap {.base, discardable.} =
+        raise newJException("AbstractMethodError", "toPasswordHashMap")
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        raise NotImplementedError()
-    
+method validateSession*(this: UserInterface, weblisketSession: WeblisketSessionInterface) {.base.} =
+        raise newJException("AbstractMethodError", "validateSession")
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        raise NotImplementedError()
-    
+method updateSession*(this: UserInterface, weblisketSession: WeblisketSessionInterface) {.base.} =
+        raise newJException("AbstractMethodError", "updateSession")
 
-    def isSessionValid(self) -> bool:
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
-# from org.allbinary.business.user.role.UserRole import UserRole
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-
+method isSessionValid*(this: UserInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isSessionValid")
 

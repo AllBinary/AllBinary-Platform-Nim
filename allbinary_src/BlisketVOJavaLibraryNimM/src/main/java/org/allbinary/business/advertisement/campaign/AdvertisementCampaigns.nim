@@ -1,62 +1,72 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.campaign
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/advertisement/AdvertisementInterface as AdvertisementInterfaceModule
+export AdvertisementInterfaceModule
+import org/allbinary/business/advertisement/AdvertisementsInterface as AdvertisementsInterfaceModule
+export AdvertisementsInterfaceModule
+import org/allbinary/business/advertisement/search/AdvertisementSearchInterface as AdvertisementSearchInterfaceModule
+export AdvertisementSearchInterfaceModule
+import org/allbinary/business/advertisement/campaign/AdvertisementCampaignsInterface as AdvertisementCampaignsInterfaceModule
+export AdvertisementCampaignsInterfaceModule
 
-from org.allbinary.business.advertisement.campaign.AdvertisementCampaignsInterface import AdvertisementCampaignsInterface
+type
+    AdvertisementCampaigns* = ref object of AdvertisementCampaignsInterface
+        advertisementsVector*: BasicArrayList
+
+proc newAdvertisementCampaigns*(vector: BasicArrayList): AdvertisementCampaigns
+proc initAdvertisementCampaigns*(this: AdvertisementCampaigns, vector: BasicArrayList)
+method add*(this: AdvertisementCampaigns, advertisementInterface: AdvertisementInterface)
+method get*(this: AdvertisementCampaigns, index: int32): AdvertisementInterface {.discardable.}
+method size*(this: AdvertisementCampaigns): int32 {.discardable.}
+method isEnabled*(this: AdvertisementCampaigns): bool {.discardable.}
+method search*(this: AdvertisementCampaigns, advertisementSearchInterface: AdvertisementSearchInterface): AdvertisementsInterface {.base, discardable.}
 
 
-class AdvertisementCampaigns(AdvertisementCampaignsInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.advertisementsVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementCampaigns(this: AdvertisementCampaigns) =
     
+    discard
 
-    def __init__(self, vector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        self.advertisementsVector = self.advertisementsVector
-    
+proc initAdvertisementCampaigns*(this: AdvertisementCampaigns, vector: BasicArrayList) =
+        this.initFieldsAdvertisementCampaigns()
+        this.advertisementsVector = this.advertisementsVector
 
-    def add(self, advertisementInterface: AdvertisementInterface) -> None:
-        from org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
-        self.advertisementsVector.add(advertisementInterface)
-    
+proc newAdvertisementCampaigns*(vector: BasicArrayList): AdvertisementCampaigns =
+    result = AdvertisementCampaigns()
+    initAdvertisementCampaigns(result, vector)
 
-    def get(self, index: int) -> AdvertisementInterface:
-        from org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
-        return self.advertisementsVector.get(index)
-    
+method add*(this: AdvertisementCampaigns, advertisementInterface: AdvertisementInterface) =
+        this.advertisementsVector.add(advertisementInterface)
 
-    def size(self) -> int:
-        return self.advertisementsVector.size()
-    
+method get*(this: AdvertisementCampaigns, index: int32): AdvertisementInterface {.discardable.} =
+        return AdvertisementInterface(JObject(this.advertisementsVector.get(index)))
 
-    def isEnabled(self) -> bool:
-        return True
-    
+method size*(this: AdvertisementCampaigns): int32 {.discardable.} =
+        return this.advertisementsVector.size()
 
-    def search(self, advertisementSearchInterface: AdvertisementSearchInterface) -> AdvertisementsInterface:
-        from org.allbinary.business.advertisement.AdvertisementsInterface import AdvertisementsInterface
-        from org.allbinary.business.advertisement.search.AdvertisementSearchInterface import AdvertisementSearchInterface
-        return None
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
-# from org.allbinary.business.advertisement.AdvertisementsInterface import AdvertisementsInterface
-# from org.allbinary.business.advertisement.search.AdvertisementSearchInterface import AdvertisementSearchInterface
+method isEnabled*(this: AdvertisementCampaigns): bool {.discardable.} =
+        return true
 
+method search*(this: AdvertisementCampaigns, advertisementSearchInterface: AdvertisementSearchInterface): AdvertisementsInterface {.base, discardable.} =
+        return nil
 

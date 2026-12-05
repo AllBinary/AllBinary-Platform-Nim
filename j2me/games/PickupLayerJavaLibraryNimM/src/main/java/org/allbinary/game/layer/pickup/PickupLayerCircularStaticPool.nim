@@ -31,6 +31,7 @@ proc newPickupLayerCircularStaticPool*(): PickupLayerCircularStaticPool
 proc initPickupLayerCircularStaticPool*(this: PickupLayerCircularStaticPool)
 proc getInstance*(t: typedesc[PickupLayerCircularStaticPool]): PickupLayerCircularStaticPool {.discardable.}
 method getInstanceXYZ*(this: PickupLayerCircularStaticPool, pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface, x: int32, y: int32, z: int32): PickedUpLayerInterface {.base, discardable.}
+
 import org/allbinary/game/layer/pickup/PickupLayer as PickupLayerModule
 export PickupLayerModule
 
@@ -45,8 +46,10 @@ proc `SINGLETON=`*(t: typedesc[PickupLayerCircularStaticPool], value: PickupLaye
     PickupLayerCircularStaticPool_SINGLETONSet = true
     PickupLayerCircularStaticPool_SINGLETONValue = value
 
+
 proc initPickupLayerCircularStaticPool*(this: PickupLayerCircularStaticPool) =
         initAllBinaryLayerCircularPool(this)
+        discard
         discard
 
 proc newPickupLayerCircularStaticPool*(): PickupLayerCircularStaticPool =
@@ -61,6 +64,12 @@ method getInstanceXYZ*(this: PickupLayerCircularStaticPool, pickedUpLayerInterfa
         pickupLayer.initXYZ(x, y, z)
         pickupLayer.init(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterfaceFactoryInterface.getAnimationInterface())
         return pickupLayer
+
+when defined(jStaticCheck):
+    proc jStaticCheckPickupLayerCircularStaticPool() {.used.} =
+        discard PickupLayerCircularStaticPool.getInstance()
+        discard PickupLayerCircularStaticPool.SINGLETON
+
 
 when declared(newPickupLayerCircularStaticPoolHook0):
     newPickupLayerCircularStaticPoolHook0 = proc (): AllBinaryLayerCircularPool = newPickupLayerCircularStaticPool()

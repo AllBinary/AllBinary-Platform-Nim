@@ -37,6 +37,7 @@ method getTotalFrames*(this: VectorInfo): int32 {.base, discardable.}
 method setTotalFrames*(this: VectorInfo, totalFrames: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsVectorInfo(this: VectorInfo) =
     

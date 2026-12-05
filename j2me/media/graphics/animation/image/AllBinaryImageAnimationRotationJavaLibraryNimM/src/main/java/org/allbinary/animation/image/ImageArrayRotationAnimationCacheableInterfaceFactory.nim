@@ -27,6 +27,7 @@ type
 
 proc newImageArrayRotationAnimationCacheableInterfaceFactory*(): ImageArrayRotationAnimationCacheableInterfaceFactory
 method getInstance*(this: ImageArrayRotationAnimationCacheableInterfaceFactory, key: JObject): CacheableInterface {.discardable.}
+
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/image/ImageArrayRotationAnimationCacheable as ImageArrayRotationAnimationCacheableModule

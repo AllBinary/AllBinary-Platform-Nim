@@ -32,13 +32,15 @@ method setMidlet*(this: NullEmulatorView, midlet: MIDlet)
 method onEmulatorInitComplete*(this: NullEmulatorView, midletActivity: JObject)
 method onSetDisplayable*(this: NullEmulatorView, displayable: Displayable)
 
-var NullEmulatorView_NULL_EMULATOR_VIEWValue: NullEmulatorView
-var NullEmulatorView_NULL_EMULATOR_VIEWSet = false
+
+var NullEmulatorView_NULL_EMULATOR_VIEWStaticValue: NullEmulatorView
+var NullEmulatorView_NULL_EMULATOR_VIEWStaticSet = false
 proc NULL_EMULATOR_VIEWStatic*(t: typedesc[NullEmulatorView]): NullEmulatorView =
-    if not NullEmulatorView_NULL_EMULATOR_VIEWSet:
-        NullEmulatorView_NULL_EMULATOR_VIEWSet = true
-        NullEmulatorView_NULL_EMULATOR_VIEWValue = newNullEmulatorView()
-    NullEmulatorView_NULL_EMULATOR_VIEWValue
+    if not NullEmulatorView_NULL_EMULATOR_VIEWStaticSet:
+        NullEmulatorView_NULL_EMULATOR_VIEWStaticSet = true
+        NullEmulatorView_NULL_EMULATOR_VIEWStaticValue = newNullEmulatorView()
+    NullEmulatorView_NULL_EMULATOR_VIEWStaticValue
+
 
 proc initNullEmulatorView*(this: NullEmulatorView) =
     discard
@@ -55,4 +57,9 @@ method onEmulatorInitComplete*(this: NullEmulatorView, midletActivity: JObject) 
 
 method onSetDisplayable*(this: NullEmulatorView, displayable: Displayable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullEmulatorView() {.used.} =
+        discard NullEmulatorView.NULL_EMULATOR_VIEWStatic
+
 

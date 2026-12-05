@@ -26,6 +26,7 @@ type
 proc newDiagonalDownLeftTouchInputToGameKeyEventAction*(): DiagonalDownLeftTouchInputToGameKeyEventAction
 proc initDiagonalDownLeftTouchInputToGameKeyEventAction*(this: DiagonalDownLeftTouchInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[DiagonalDownLeftTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[DiagonalDownLeftTouchInputToGameKeyEventAction], v
     DiagonalDownLeftTouchInputToGameKeyEventAction_instanceSet = true
     DiagonalDownLeftTouchInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[DiagonalDownLeftTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if DiagonalDownLeftTouchInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             DiagonalDownLeftTouchInputToGameKeyEventAction.instance = newDiagonalDownLeftTouchInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initDiagonalDownLeftTouchInputToGameKeyEventAction*(this: DiagonalDownLeftT
 proc newDiagonalDownLeftTouchInputToGameKeyEventAction*(): DiagonalDownLeftTouchInputToGameKeyEventAction =
     result = DiagonalDownLeftTouchInputToGameKeyEventAction()
     initDiagonalDownLeftTouchInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDiagonalDownLeftTouchInputToGameKeyEventAction() {.used.} =
+        discard DiagonalDownLeftTouchInputToGameKeyEventAction.getInstance()
+        discard DiagonalDownLeftTouchInputToGameKeyEventAction.instance
+
 
 when declared(newDiagonalDownLeftTouchInputToGameKeyEventActionHook0):
     newDiagonalDownLeftTouchInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newDiagonalDownLeftTouchInputToGameKeyEventAction()

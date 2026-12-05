@@ -26,6 +26,7 @@ type
 proc newPartInterfaceUtil*(): PartInterfaceUtil
 proc getZeroArray*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] {.discardable.}
 
+
 var PartInterfaceUtil_SINGLETONValue: JArray[PartInterface]
 var PartInterfaceUtil_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] =
@@ -33,6 +34,7 @@ proc SINGLETON*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] =
         PartInterfaceUtil_SINGLETONSet = true
         PartInterfaceUtil_SINGLETONValue = newJArray[PartInterface](0, default(PartInterface))
     PartInterfaceUtil_SINGLETONValue
+
 
 proc initPartInterfaceUtil*(this: PartInterfaceUtil) =
     discard
@@ -43,4 +45,10 @@ proc newPartInterfaceUtil*(): PartInterfaceUtil =
 
 proc getZeroArray*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] {.discardable.} =
         return PartInterfaceUtil.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckPartInterfaceUtil() {.used.} =
+        discard PartInterfaceUtil.getZeroArray()
+        discard PartInterfaceUtil.SINGLETON
+
 

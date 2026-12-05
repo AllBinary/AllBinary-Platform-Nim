@@ -25,6 +25,9 @@ export HighScoreModule
 type
     HighScoresInterface* = ref object of JObject
 
+proc newHighScoresInterface*(): HighScoresInterface = HighScoresInterface()
+
+
 
 method getList*(this: HighScoresInterface): BasicArrayList {.base, discardable.} =
         raise newJException("AbstractMethodError", "getList")

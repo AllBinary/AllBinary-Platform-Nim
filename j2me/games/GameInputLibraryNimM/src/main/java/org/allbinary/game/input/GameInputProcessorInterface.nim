@@ -23,6 +23,9 @@ export BasicArrayListModule
 type
     GameInputProcessorInterface* = ref object of JObject
 
+proc newGameInputProcessorInterface*(): GameInputProcessorInterface = GameInputProcessorInterface()
+
+
 
 method onInput*(this: GameInputProcessorInterface, list: BasicArrayList) {.base.} =
         raise newJException("AbstractMethodError", "onInput")

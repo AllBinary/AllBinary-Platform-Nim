@@ -12,6 +12,7 @@ type
 proc newOpenGLESNullGraphicsFactory*(): OpenGLESNullGraphicsFactory
 proc getInstance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics {.discardable.}
 
+
 var OpenGLESNullGraphicsFactory_instanceValue: OpenGLESGraphics
 var OpenGLESNullGraphicsFactory_instanceSet = false
 proc instance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics =
@@ -19,6 +20,7 @@ proc instance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics =
         OpenGLESNullGraphicsFactory_instanceSet = true
         OpenGLESNullGraphicsFactory_instanceValue = newOpenGLESGraphics()
     OpenGLESNullGraphicsFactory_instanceValue
+
 
 proc initOpenGLESNullGraphicsFactory*(this: OpenGLESNullGraphicsFactory) =
     discard
@@ -29,4 +31,10 @@ proc newOpenGLESNullGraphicsFactory*(): OpenGLESNullGraphicsFactory =
 
 proc getInstance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics {.discardable.} =
         return OpenGLESNullGraphicsFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESNullGraphicsFactory() {.used.} =
+        discard OpenGLESNullGraphicsFactory.getInstance()
+        discard OpenGLESNullGraphicsFactory.instance
+
 

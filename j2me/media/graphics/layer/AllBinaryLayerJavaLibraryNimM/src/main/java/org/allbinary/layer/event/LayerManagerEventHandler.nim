@@ -43,6 +43,7 @@ method removeListener*(this: LayerManagerEventHandler, eventListenerInterface: E
 method fireEvent*(this: LayerManagerEventHandler, eventObject: AllBinaryEventObject)
 method fireDeleteEvent*(this: LayerManagerEventHandler, eventObject: AllBinaryEventObject) {.base.}
 method process*(this: LayerManagerEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
 export EventStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -62,6 +63,7 @@ proc instance*(t: typedesc[LayerManagerEventHandler]): LayerManagerEventHandler 
 proc `instance=`*(t: typedesc[LayerManagerEventHandler], value: LayerManagerEventHandler) =
     LayerManagerEventHandler_instanceSet = true
     LayerManagerEventHandler_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLayerManagerEventHandler(this: LayerManagerEventHandler) =
@@ -133,6 +135,12 @@ method fireDeleteEvent*(this: LayerManagerEventHandler, eventObject: AllBinaryEv
 method process*(this: LayerManagerEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let layerManagerEventListenerInterface: LayerManagerEventListenerInterface = (LayerManagerEventListenerInterface(JObject(eventListenerInterface)))
         layerManagerEventListenerInterface.onCreateLayerManagerEvent(LayerManagerEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayerManagerEventHandler() {.used.} =
+        discard LayerManagerEventHandler.getInstance()
+        discard LayerManagerEventHandler.instance
+
 
 when declared(newLayerManagerEventHandlerHook0):
     newLayerManagerEventHandlerHook0 = proc (): BasicEventHandler = newLayerManagerEventHandler()

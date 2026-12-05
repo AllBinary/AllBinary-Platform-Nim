@@ -1,84 +1,97 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationInterface as EmailServerConfigurationInterfaceModule
+export EmailServerConfigurationInterfaceModule
+
+type
+    BasicEmailInfo* = ref object of JObject
+        logUtil*: LogUtil
+        subject*: string
+        textBody*: string
+        emailServerConfigurationInterface*: EmailServerConfigurationInterface
+
+proc newBasicEmailInfo*(subject: string, textBody: string): BasicEmailInfo
+proc initBasicEmailInfo*(this: BasicEmailInfo, subject: string, textBody: string)
+method getSubject*(this: BasicEmailInfo): string {.base, discardable.}
+method getTextBody*(this: BasicEmailInfo): string {.base, discardable.}
+method getEmailServerConfigurationInterface*(this: BasicEmailInfo): EmailServerConfigurationInterface {.base, discardable.}
+method setEmailServerConfigurationInterface*(this: BasicEmailInfo, emailServerConfigurationInterface: EmailServerConfigurationInterface) {.base.}
+method toString*(this: BasicEmailInfo): string {.discardable.}
+method init*(this: BasicEmailInfo) {.base.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class BasicEmailInfo:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.subject: str = None
-        self.textBody: str = None
-        self.emailServerConfigurationInterface: EmailServerConfigurationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicEmailInfo(this: BasicEmailInfo) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, subject: str, textBody: str) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-        self.subject = subject
-        self.textBody = textBody
     
-
-    def getSubject(self) -> str:
-        return self.subject
     
+    discard
 
-    def getTextBody(self) -> str:
-        return self.textBody
-    
+proc initBasicEmailInfo*(this: BasicEmailInfo, subject: string, textBody: string) =
+        this.initFieldsBasicEmailInfo()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
+        this.subject = subject
+        this.textBody = textBody
 
-    def getEmailServerConfigurationInterface(self) -> EmailServerConfigurationInterface:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        return self.emailServerConfigurationInterface
-    
+proc newBasicEmailInfo*(subject: string, textBody: string): BasicEmailInfo =
+    result = BasicEmailInfo()
+    initBasicEmailInfo(result, subject, textBody)
 
-    def setEmailServerConfigurationInterface(self, emailServerConfigurationInterface: EmailServerConfigurationInterface) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        self.emailServerConfigurationInterface = emailServerConfigurationInterface
-    
+method getSubject*(this: BasicEmailInfo): string {.base, discardable.} =
+        return this.subject
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(str(self.getEmailServerConfigurationInterface()))
+method getTextBody*(this: BasicEmailInfo): string {.base, discardable.} =
+        return this.textBody
+
+method getEmailServerConfigurationInterface*(this: BasicEmailInfo): EmailServerConfigurationInterface {.base, discardable.} =
+        return this.emailServerConfigurationInterface
+
+method setEmailServerConfigurationInterface*(this: BasicEmailInfo, emailServerConfigurationInterface: EmailServerConfigurationInterface) {.base.} =
+        this.emailServerConfigurationInterface = emailServerConfigurationInterface
+
+method toString*(this: BasicEmailInfo): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.getEmailServerConfigurationInterface().toString())
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         stringBuffer.append("Subject: \n")
-        stringBuffer.append(self.getSubject())
+        stringBuffer.append(this.getSubject())
         stringBuffer.append("\nText Body: \n")
-        stringBuffer.append(self.getTextBody())
-        return str(stringBuffer)
+        stringBuffer.append(this.getTextBody())
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
-
-    # throws Exception
-    def init(self) -> None:
-        raise RuntimeError()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method init*(this: BasicEmailInfo) {.base.} =
+        raise newJException("RuntimeException", "")
 

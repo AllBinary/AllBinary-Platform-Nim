@@ -21,4 +21,7 @@ import allbinary_java
 type
     MediaInterface* = ref object of JObject
 
+proc newMediaInterface*(): MediaInterface = MediaInterface()
+
+
 

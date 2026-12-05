@@ -1,53 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInputInterface as MouseActionScriptInputInterfaceModule
+export MouseActionScriptInputInterfaceModule
 
-import time
-import threading
+type
+    MouseInputAutomationProcessor* = ref object of JObject
+
+proc newMouseInputAutomationProcessor*(): MouseInputAutomationProcessor
+proc initMouseInputAutomationProcessor*(this: MouseInputAutomationProcessor)
+proc process*(t: typedesc[MouseInputAutomationProcessor], mouseActionScriptInputInterface: MouseActionScriptInputInterface)
+
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
-class MouseInputAutomationProcessor:
-    
+proc initMouseInputAutomationProcessor*(this: MouseInputAutomationProcessor) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newMouseInputAutomationProcessor*(): MouseInputAutomationProcessor =
+    result = MouseInputAutomationProcessor()
+    initMouseInputAutomationProcessor(result)
 
-    # throws Exception
-    @staticmethod
-    def process(mouseActionScriptInputInterface: MouseActionScriptInputInterface) -> None:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(str(StringMaker().append("Start - Processing Mouse Input at: ").append(str(mouseActionScriptInputInterface.getPoint())).append(" clicks: ").appendint(int(mouseActionScriptInputInterface.getButtonClicks()))), "MouseInputAutomationProcessor", commonStrings.PROCESS)
-        inputRobotInterface: InputRobotInterface = mouseActionScriptInputInterface.getInputRobotInterface()
+proc process*(t: typedesc[MouseInputAutomationProcessor], mouseActionScriptInputInterface: MouseActionScriptInputInterface) =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        logUtil.putF(newStringMaker().append("Start - Processing Mouse Input at: ").append(mouseActionScriptInputInterface.getPoint().toString()).append(" clicks: ").appendint(mouseActionScriptInputInterface.getButtonClicks()).toString(), "MouseInputAutomationProcessor", commonStrings.PROCESS)
+        var inputRobotInterface: InputRobotInterface = mouseActionScriptInputInterface.getInputRobotInterface()
         if mouseActionScriptInputInterface.getPoint().x != -1 and mouseActionScriptInputInterface.getPoint().y != -1:
             inputRobotInterface.mouseMove(mouseActionScriptInputInterface.getPoint())
-        time.sleep((mouseActionScriptInputInterface.getTime()) / 1000)
+        JThread.sleep(mouseActionScriptInputInterface.getTime())
         if mouseActionScriptInputInterface.getButtonClicks() != 0:
             inputRobotInterface.mousePress(mouseActionScriptInputInterface.getButtonClicks())
-            time.sleep((mouseActionScriptInputInterface.getTime()) / 1000)
+            JThread.sleep(mouseActionScriptInputInterface.getTime())
             inputRobotInterface.mouseRelease(mouseActionScriptInputInterface.getButtonClicks())
-        time.sleep((mouseActionScriptInputInterface.getTime()) / 1000)
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonStrings import CommonStrings
+        JThread.sleep(mouseActionScriptInputInterface.getTime())
+
+when defined(jStaticCheck):
+    proc jStaticCheckMouseInputAutomationProcessor() {.used.} =
+        MouseInputAutomationProcessor.process(default(MouseActionScriptInputInterface))
 
 

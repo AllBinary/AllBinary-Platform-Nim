@@ -25,6 +25,7 @@ proc newDemoGameMidletState*(): DemoGameMidletState
 proc initDemoGameMidletState*(this: DemoGameMidletState)
 
 
+
 proc initDemoGameMidletState*(this: DemoGameMidletState) =
         discard
         discard

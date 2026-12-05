@@ -34,6 +34,7 @@ proc newGameInitializationUtil*(): GameInitializationUtil
 method initDemo*(this: GameInitializationUtil, abeClientInformation: AbeClientInformationInterface, canvas: MyCanvas, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory) {.base.}
 method initGame*(this: GameInitializationUtil, abeClientInformation: AbeClientInformationInterface, canvas: MyCanvas, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory) {.base.}
 proc getInstance*(t: typedesc[GameInitializationUtil]): GameInitializationUtil {.discardable.}
+
 import org/allbinary/game/configuration/event/ChangedGameFeatureListener as ChangedGameFeatureListenerModule
 export ChangedGameFeatureListenerModule
 import org/allbinary/game/configuration/event/GameInitializedEventHandler as GameInitializedEventHandlerModule
@@ -55,6 +56,7 @@ proc instance*(t: typedesc[GameInitializationUtil]): GameInitializationUtil =
         GameInitializationUtil_instanceValue = newGameInitializationUtil()
     GameInitializationUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameInitializationUtil(this: GameInitializationUtil) =
     this.EVENT = newGameInitializedEvent(this)
@@ -74,10 +76,12 @@ method initDemo*(this: GameInitializationUtil, abeClientInformation: AbeClientIn
             var features: Features = Features.getInstance()
             if features.isFeature(mainFeatureFactory.LOAD_ALL):
                 this.initGame(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface)
+                discard
             elif features.isFeature(mainFeatureFactory.LOAD_ONDEMAND):
                 var resourceLoadingLevelFactory: ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
                 gameInitializationInterface.init(abeClientInformation, canvas.getCustomCommandListener(), resourceLoadingLevelFactory.LOAD_EARLY.getLevel())
                 this.EVENT.setResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_EARLY)
+                discard
             else:
                 raise newJException("Exception", "No Loading Feature Available")
             GameInitializedEventHandler.getInstance().fireEvent(this.EVENT)
@@ -93,4 +97,10 @@ method initGame*(this: GameInitializationUtil, abeClientInformation: AbeClientIn
 
 proc getInstance*(t: typedesc[GameInitializationUtil]): GameInitializationUtil {.discardable.} =
         return GameInitializationUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInitializationUtil() {.used.} =
+        discard GameInitializationUtil.getInstance()
+        discard GameInitializationUtil.instance
+
 

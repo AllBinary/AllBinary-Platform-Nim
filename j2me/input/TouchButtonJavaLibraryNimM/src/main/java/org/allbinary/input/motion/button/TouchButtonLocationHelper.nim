@@ -36,6 +36,7 @@ method getRowsRemainder*(this: TouchButtonLocationHelper): int32 {.base, discard
 method getColumnsRemainderHalf*(this: TouchButtonLocationHelper): int32 {.base, discardable.}
 method getRowsRemainderHalf*(this: TouchButtonLocationHelper): int32 {.base, discardable.}
 method toString*(this: TouchButtonLocationHelper): string {.discardable.}
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -58,8 +59,8 @@ proc initTouchButtonLocationHelper*(this: TouchButtonLocationHelper) =
         this.initFieldsTouchButtonLocationHelper()
         var buttonSize: int32 = CommonButtons.getInstance().STANDARD_BUTTON_SIZE
         var displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        this.totalColumns = jround(float32(displayInfo.getLastWidth()) / float32(buttonSize))
-        this.totalRows = jround(float32(displayInfo.getLastHeight()) / float32(buttonSize))
+        this.totalColumns = jround(float32(displayInfo.getLastWidth()) / float32(float32(buttonSize)))
+        this.totalRows = jround(float32(displayInfo.getLastHeight()) / float32(float32(buttonSize)))
         this.columnsRemainder = displayInfo.getLastWidth() mod buttonSize
         this.columnsRemainderHalf = (ashr(this.columnsRemainder, 1))
         this.rowsRemainder = displayInfo.getLastHeight() mod buttonSize

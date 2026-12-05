@@ -1,33 +1,42 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2009 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2009 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/view/MotionEvent as MotionEventModule
+export MotionEventModule
+
+type
+    MotionEventProcessor* = ref object of JObject
+
+proc newMotionEventProcessor*(): MotionEventProcessor
+proc initMotionEventProcessor*(this: MotionEventProcessor)
+method process*(this: MotionEventProcessor, motionEvent: MotionEvent) {.base.}
 
 
 
-class MotionEventProcessor:
-    
+proc initMotionEventProcessor*(this: MotionEventProcessor) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newMotionEventProcessor*(): MotionEventProcessor =
+    result = MotionEventProcessor()
+    initMotionEventProcessor(result)
 
-    # throws Exception
-    def process(self, motionEvent: MotionEvent) -> None:
-        from android.view.MotionEvent import MotionEvent
-        pass
-# from android.view.MotionEvent import MotionEvent
-
+method process*(this: MotionEventProcessor, motionEvent: MotionEvent) {.base.} =
+        discard
 

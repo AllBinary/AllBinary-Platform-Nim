@@ -31,8 +31,10 @@ method getOrientation*(this: NoAccelerometerSensor): Orientation {.discardable.}
 method onSensorChange*(this: NoAccelerometerSensor)
 
 
+
 proc initNoAccelerometerSensor*(this: NoAccelerometerSensor) =
         initAllBinaryOrientationSensor(this)
+        discard
         discard
 
 proc newNoAccelerometerSensor*(): NoAccelerometerSensor =

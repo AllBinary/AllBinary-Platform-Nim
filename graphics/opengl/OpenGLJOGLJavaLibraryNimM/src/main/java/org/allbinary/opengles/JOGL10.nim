@@ -1,442 +1,468 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.opengles
 
-from __future__ import annotations
-
-from org.allbinary.opengles.GL10 import GL10
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import com/jogamp/opengl/glu/GLU as GLUModule
+export GLUModule
+import com/jogamp/opengl/GL as GLModule
+export GLModule
+import com/jogamp/opengl/GL2 as GL2Module
+export GL2Module
+import java/nio/Buffer as BufferModule
+export BufferModule
+import java/nio/FloatBuffer as FloatBufferModule
+export FloatBufferModule
+import java/nio/IntBuffer as IntBufferModule
+export IntBufferModule
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
 
 #JOGLEToKhronosGL10
-class JOGL10(GL10):
-
-    def _init_fields(self) -> None:
-        from com.jogamp.opengl.glu.GLU import GLU
-        self.RED: str = "red: "
-        self.GREEN: str = " green: "
-        self.BLUE: str = " blue: "
-        self.ALPHA: str = " alpha: "
-        self.PNAME: str = "pname: "
-        self._PNAME: str = " pname: "
-        self.PARAM: str = " param: "
-        self.PARAMS: str = " params: "
-        self.LIGHT: str = "light: "
-        self.FACE: str = "face: "
-        self.TARGET: str = "target: "
-        self.gl10: GL2 = None
-        self.glu: GLU = None
-        self.GL_LINE: int = None
-        self.GL_QUAD_STRIP: int = None
-    
+type
+    JOGL10* = ref object of GL10
+        RED*: string
+        GREEN*: string
+        BLUE*: string
+        ALPHA*: string
+        PNAME*: string
+        U_PNAME*: string
+        PARAM*: string
+        PARAMS*: string
+        LIGHT*: string
+        FACE*: string
+        TARGET*: string
+        gl10*: GL2
+        glu*: GLU
+        GL_LINE*: int32
+        GL_QUAD_STRIP*: int32
+
+proc newJOGL10*(gl: GL, gl2: GL2): JOGL10
+proc initJOGL10*(this: JOGL10, gl: GL, gl2: GL2)
+method getJOGLGL*(this: JOGL10): GL2 {.base, discardable.}
+method glActiveTexture*(this: JOGL10, texture: int32)
+method glAlphaFunc*(this: JOGL10, `func`: int32, `ref`: float32)
+method glBindTexture*(this: JOGL10, target: int32, texture: int32)
+method glBlendFunc*(this: JOGL10, sfactor: int32, dfactor: int32)
+method glClear*(this: JOGL10, mask: int32)
+method glClearColor*(this: JOGL10, red: float32, green: float32, blue: float32, alpha: float32)
+method glClearDepthf*(this: JOGL10, depth: float32)
+method glClearStencil*(this: JOGL10, s: int32)
+method glClientActiveTexture*(this: JOGL10, texture: int32)
+method glColor4f*(this: JOGL10, red: float32, green: float32, blue: float32, alpha: float32)
+method glColorMask*(this: JOGL10, red: bool, green: bool, blue: bool, alpha: bool)
+method glColorPointer*(this: JOGL10, size: int32, `type`: int32, stride: int32, pointer: Buffer)
+method glCompressedTexImage2D*(this: JOGL10, target: int32, level: int32, internalformat: int32, width: int32, height: int32, border: int32, imageSize: int32, data: Buffer)
+method glCompressedTexSubImage2D*(this: JOGL10, target: int32, level: int32, xoffset: int32, yoffset: int32, width: int32, height: int32, format: int32, imageSize: int32, data: Buffer)
+method glCopyTexImage2D*(this: JOGL10, target: int32, level: int32, internalformat: int32, x: int32, y: int32, width: int32, height: int32, border: int32)
+method glCopyTexSubImage2D*(this: JOGL10, target: int32, level: int32, xoffset: int32, yoffset: int32, x: int32, y: int32, width: int32, height: int32)
+method glCullFace*(this: JOGL10, mode: int32)
+method glDeleteTextures*(this: JOGL10, n: int32, textures: JArray[int32], offset: int32)
+method glDeleteTextures*(this: JOGL10, n: int32, textures: IntBuffer)
+method glDepthFunc*(this: JOGL10, `func`: int32)
+method glDepthMask*(this: JOGL10, flag: bool)
+method glDepthRangef*(this: JOGL10, zNear: float32, zFar: float32)
+method glDisable*(this: JOGL10, cap: int32)
+method glDisableClientState*(this: JOGL10, array: int32)
+method glDrawArrays*(this: JOGL10, mode: int32, first: int32, count: int32)
+method glDrawElements*(this: JOGL10, mode: int32, count: int32, `type`: int32, indices: Buffer)
+method glEnable*(this: JOGL10, cap: int32)
+method glEnableClientState*(this: JOGL10, array: int32)
+method glFinish*(this: JOGL10)
+method glFlush*(this: JOGL10)
+method glFogf*(this: JOGL10, pname: int32, param: float32)
+method glFogfv*(this: JOGL10, pname: int32, params: JArray[float32], offset: int32)
+method glFogfv*(this: JOGL10, pname: int32, params: FloatBuffer)
+method glFrontFace*(this: JOGL10, mode: int32)
+method glFrustumf*(this: JOGL10, left: float32, right: float32, bottom: float32, top: float32, zNear: float32, zFar: float32)
+method glGenTextures*(this: JOGL10, n: int32, textures: JArray[int32], offset: int32)
+method glGenTextures*(this: JOGL10, n: int32, textures: IntBuffer)
+method glGetError*(this: JOGL10): int32 {.discardable.}
+method glGetIntegerv*(this: JOGL10, pname: int32, params: JArray[int32], offset: int32)
+method glGetIntegerv*(this: JOGL10, pname: int32, params: IntBuffer)
+method glGetString*(this: JOGL10, name: int32): string {.discardable.}
+method glHint*(this: JOGL10, target: int32, mode: int32)
+method glLightModelf*(this: JOGL10, pname: int32, param: float32)
+method glLightModelfv*(this: JOGL10, pname: int32, params: JArray[float32], offset: int32)
+method glLightModelfv*(this: JOGL10, pname: int32, params: FloatBuffer)
+method glLightf*(this: JOGL10, light: int32, pname: int32, param: float32)
+method glLightfv*(this: JOGL10, light: int32, pname: int32, params: JArray[float32], offset: int32)
+method glLightfv*(this: JOGL10, light: int32, pname: int32, params: FloatBuffer)
+method glLineWidth*(this: JOGL10, width: float32)
+method glLoadIdentity*(this: JOGL10)
+method glLoadMatrixf*(this: JOGL10, m: JArray[float32], offset: int32)
+method glLoadMatrixf*(this: JOGL10, m: FloatBuffer)
+method glLogicOp*(this: JOGL10, opcode: int32)
+method glMaterialf*(this: JOGL10, face: int32, pname: int32, param: float32)
+method glMaterialfv*(this: JOGL10, face: int32, pname: int32, params: JArray[float32], offset: int32)
+method glMaterialfv*(this: JOGL10, face: int32, pname: int32, params: FloatBuffer)
+method glMatrixMode*(this: JOGL10, mode: int32)
+method glMultMatrixf*(this: JOGL10, m: JArray[float32], offset: int32)
+method glMultMatrixf*(this: JOGL10, m: FloatBuffer)
+method glMultiTexCoord4f*(this: JOGL10, target: int32, s: float32, jt: float32, r: float32, q: float32)
+method glNormal3f*(this: JOGL10, nx: float32, ny: float32, nz: float32)
+method glNormalPointer*(this: JOGL10, `type`: int32, stride: int32, pointer: Buffer)
+method glOrthof*(this: JOGL10, left: float32, right: float32, bottom: float32, top: float32, zNear: float32, zFar: float32)
+method glPixelStorei*(this: JOGL10, pname: int32, param: int32)
+method glPointSize*(this: JOGL10, size: float32)
+method glPolygonOffset*(this: JOGL10, factor: float32, units: float32)
+method glPopMatrix*(this: JOGL10)
+method glPushMatrix*(this: JOGL10)
+method glReadPixels*(this: JOGL10, x: int32, y: int32, width: int32, height: int32, format: int32, `type`: int32, pixels: Buffer)
+method glRotatef*(this: JOGL10, angle: float32, x: float32, y: float32, z: float32)
+method glRotatex*(this: JOGL10, angle: int32, x: int32, y: int32, z: int32)
+method glSampleCoverage*(this: JOGL10, value: float32, invert: bool)
+method glScalef*(this: JOGL10, x: float32, y: float32, z: float32)
+method glScalex*(this: JOGL10, x: int32, y: int32, z: int32)
+method glScissor*(this: JOGL10, x: int32, y: int32, width: int32, height: int32)
+method glShadeModel*(this: JOGL10, mode: int32)
+method glStencilFunc*(this: JOGL10, `func`: int32, `ref`: int32, mask: int32)
+method glStencilMask*(this: JOGL10, mask: int32)
+method glStencilOp*(this: JOGL10, fail: int32, zfail: int32, zpass: int32)
+method glTexCoordPointer*(this: JOGL10, size: int32, `type`: int32, stride: int32, pointer: Buffer)
+method glTexEnvf*(this: JOGL10, target: int32, pname: int32, param: float32)
+method glTexEnvfv*(this: JOGL10, target: int32, pname: int32, params: JArray[float32], offset: int32)
+method glTexEnvfv*(this: JOGL10, target: int32, pname: int32, params: FloatBuffer)
+method glTexImage2D*(this: JOGL10, target: int32, level: int32, internalformat: int32, width: int32, height: int32, border: int32, format: int32, `type`: int32, pixels: Buffer)
+method glTexParameterf*(this: JOGL10, target: int32, pname: int32, param: float32)
+method glTexParameteri*(this: JOGL10, target: int32, pname: int32, param: int32)
+method glTexSubImage2D*(this: JOGL10, target: int32, level: int32, xoffset: int32, yoffset: int32, width: int32, height: int32, format: int32, `type`: int32, pixels: Buffer)
+method glTranslatef*(this: JOGL10, x: float32, y: float32, z: float32)
+method glVertexPointer*(this: JOGL10, size: int32, `type`: int32, stride: int32, pointer: Buffer)
+method glViewport*(this: JOGL10, x: int32, y: int32, width: int32, height: int32)
+method glBegin*(this: JOGL10, i: int32)
+method glEnd*(this: JOGL10)
+method glVertex3f*(this: JOGL10, f: float32, f2: float32, f3: float32)
+method glPolygonMode*(this: JOGL10, i: int32, i1: int32)
 
-    def __init__(self, gl: GL, gl2: GL2) -> None:
-        from com.jogamp.opengl.glu.GLU import GLU
-        self._init_fields()
-        self.gl10 = gl2
-        self.glu = GLU.createGLU(self.gl10)
-        self.GL_LINE = com.jogamp.opengl.GL2.GL_LINE
-        self.GL_QUAD_STRIP = com.jogamp.opengl.GL2.GL_QUAD_STRIP
-    
 
-    def getJOGLGL(self) -> GL2:
-        return self.gl10
-    
 
-    def glActiveTexture(self, texture: int) -> None:
-        self.gl10.glActiveTexture(texture)
+# Java field initializers run after the base initializer
+proc initFieldsJOGL10(this: JOGL10) =
+    this.RED = "red: "
+    this.GREEN = " green: "
+    this.BLUE = " blue: "
+    this.ALPHA = " alpha: "
+    this.PNAME = "pname: "
+    this.U_PNAME = " pname: "
+    this.PARAM = " param: "
+    this.PARAMS = " params: "
+    this.LIGHT = "light: "
+    this.FACE = "face: "
+    this.TARGET = "target: "
     
-
-    def glAlphaFunc(self, func: int, ref: float) -> None:
-        self.gl10.glAlphaFunc(func, ref)
     
-
-    def glBindTexture(self, target: int, texture: int) -> None:
-        self.gl10.glBindTexture(target, texture)
     
-
-    def glBlendFunc(self, sfactor: int, dfactor: int) -> None:
-        self.gl10.glBlendFunc(sfactor, dfactor)
     
+    discard
 
-    def glClear(self, mask: int) -> None:
-        self.gl10.glClear(mask)
-    
+proc initJOGL10*(this: JOGL10, gl: GL, gl2: GL2) =
+        this.initFieldsJOGL10()
+        this.gl10 = gl2
+        this.glu = GLU.createGLU(this.gl10)
+        this.GL_LINE = GL2.GL_LINE
+        this.GL_QUAD_STRIP = GL2.GL_QUAD_STRIP
 
-    def glClearColor(self, red: float, green: float, blue: float, alpha: float) -> None:
-        self.gl10.glClearColor(red, green, blue, alpha)
-    
+proc newJOGL10*(gl: GL, gl2: GL2): JOGL10 =
+    result = JOGL10()
+    initJOGL10(result, gl, gl2)
 
-    def glClearDepthf(self, depth: float) -> None:
-        self.gl10.glClearDepthf(depth)
-    
+method getJOGLGL*(this: JOGL10): GL2 {.base, discardable.} =
+        return this.gl10
 
-    def glClearStencil(self, s: int) -> None:
-        self.gl10.glClearStencil(s)
-    
+method glActiveTexture*(this: JOGL10, texture: int32) =
+        this.gl10.glActiveTexture(texture)
 
-    def glClientActiveTexture(self, texture: int) -> None:
-        self.gl10.glClientActiveTexture(texture)
-    
+method glAlphaFunc*(this: JOGL10, `func`: int32, `ref`: float32) =
+        this.gl10.glAlphaFunc(`func`, `ref`)
 
-    def glColor4f(self, red: float, green: float, blue: float, alpha: float) -> None:
-        self.gl10.glColor4f(red, green, blue, alpha)
-    
+method glBindTexture*(this: JOGL10, target: int32, texture: int32) =
+        this.gl10.glBindTexture(target, texture)
 
-    def glColorMask(self, red: bool, green: bool, blue: bool, alpha: bool) -> None:
-        self.gl10.glColorMask(red, green, blue, alpha)
-    
+method glBlendFunc*(this: JOGL10, sfactor: int32, dfactor: int32) =
+        this.gl10.glBlendFunc(sfactor, dfactor)
 
-    def glColorPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
-        self.gl10.glColorPointer(size, type_, stride, pointer)
-    
+method glClear*(this: JOGL10, mask: int32) =
+        this.gl10.glClear(mask)
 
-    def glCompressedTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, data: Buffer) -> None:
-        self.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
-    
+method glClearColor*(this: JOGL10, red: float32, green: float32, blue: float32, alpha: float32) =
+        this.gl10.glClearColor(red, green, blue, alpha)
 
-    def glCompressedTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, imageSize: int, data: Buffer) -> None:
-        self.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
-    
+method glClearDepthf*(this: JOGL10, depth: float32) =
+        this.gl10.glClearDepthf(depth)
 
-    def glCopyTexImage2D(self, target: int, level: int, internalformat: int, x: int, y: int, width: int, height: int, border: int) -> None:
-        self.gl10.glCopyTexImage2D(target, level, internalformat, x, y, width, height, border)
-    
+method glClearStencil*(this: JOGL10, s: int32) =
+        this.gl10.glClearStencil(s)
 
-    def glCopyTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, x: int, y: int, width: int, height: int) -> None:
-        self.gl10.glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height)
-    
+method glClientActiveTexture*(this: JOGL10, texture: int32) =
+        this.gl10.glClientActiveTexture(texture)
 
-    def glCullFace(self, mode: int) -> None:
-        self.gl10.glCullFace(mode)
-    
+method glColor4f*(this: JOGL10, red: float32, green: float32, blue: float32, alpha: float32) =
+        this.gl10.glColor4f(red, green, blue, alpha)
 
-    def glDeleteTextures(self, n: int, textures: list[int], offset: int) -> None:
-        self.gl10.glDeleteTextures(n, textures, offset)
-    
+method glColorMask*(this: JOGL10, red: bool, green: bool, blue: bool, alpha: bool) =
+        this.gl10.glColorMask(red, green, blue, alpha)
 
-    # Java overloaded method: Python keeps the last definition
-    def glDeleteTextures(self, n: int, textures: IntBuffer) -> None:
-        self.gl10.glDeleteTextures(n, textures)
-    
+method glColorPointer*(this: JOGL10, size: int32, `type`: int32, stride: int32, pointer: Buffer) =
+        this.gl10.glColorPointer(size, `type`, stride, pointer)
 
-    def glDepthFunc(self, func: int) -> None:
-        self.gl10.glDepthFunc(func)
-    
+method glCompressedTexImage2D*(this: JOGL10, target: int32, level: int32, internalformat: int32, width: int32, height: int32, border: int32, imageSize: int32, data: Buffer) =
+        this.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
 
-    def glDepthMask(self, flag: bool) -> None:
-        self.gl10.glDepthMask(flag)
-    
+method glCompressedTexSubImage2D*(this: JOGL10, target: int32, level: int32, xoffset: int32, yoffset: int32, width: int32, height: int32, format: int32, imageSize: int32, data: Buffer) =
+        this.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
 
-    def glDepthRangef(self, zNear: float, zFar: float) -> None:
-        self.gl10.glDepthRangef(zNear, zFar)
-    
+method glCopyTexImage2D*(this: JOGL10, target: int32, level: int32, internalformat: int32, x: int32, y: int32, width: int32, height: int32, border: int32) =
+        this.gl10.glCopyTexImage2D(target, level, internalformat, x, y, width, height, border)
 
-    def glDisable(self, cap: int) -> None:
-        self.gl10.glDisable(cap)
-    
+method glCopyTexSubImage2D*(this: JOGL10, target: int32, level: int32, xoffset: int32, yoffset: int32, x: int32, y: int32, width: int32, height: int32) =
+        this.gl10.glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height)
 
-    def glDisableClientState(self, array: int) -> None:
-        self.gl10.glDisableClientState(array)
-    
+method glCullFace*(this: JOGL10, mode: int32) =
+        this.gl10.glCullFace(mode)
 
-    def glDrawArrays(self, mode: int, first: int, count: int) -> None:
-        self.gl10.glDrawArrays(mode, first, count)
-    
+method glDeleteTextures*(this: JOGL10, n: int32, textures: JArray[int32], offset: int32) =
+        this.gl10.glDeleteTextures(n, textures, offset)
 
-    def glDrawElements(self, mode: int, count: int, type_: int, indices: Buffer) -> None:
-        self.gl10.glDrawElements(mode, count, type_, indices)
-    
+method glDeleteTextures*(this: JOGL10, n: int32, textures: IntBuffer) =
+        this.gl10.glDeleteTextures(n, textures)
 
-    def glEnable(self, cap: int) -> None:
-        self.gl10.glEnable(cap)
-    
+method glDepthFunc*(this: JOGL10, `func`: int32) =
+        this.gl10.glDepthFunc(`func`)
 
-    def glEnableClientState(self, array: int) -> None:
-        self.gl10.glEnableClientState(array)
-    
+method glDepthMask*(this: JOGL10, flag: bool) =
+        this.gl10.glDepthMask(flag)
 
-    def glFinish(self) -> None:
-        self.gl10.glFinish()
-    
+method glDepthRangef*(this: JOGL10, zNear: float32, zFar: float32) =
+        this.gl10.glDepthRangef(zNear, zFar)
 
-    def glFlush(self) -> None:
-        self.gl10.glFlush()
-    
+method glDisable*(this: JOGL10, cap: int32) =
+        this.gl10.glDisable(cap)
 
-    def glFogf(self, pname: int, param: float) -> None:
-        self.gl10.glFogf(pname, param)
-    
+method glDisableClientState*(this: JOGL10, array: int32) =
+        this.gl10.glDisableClientState(array)
 
-    def glFogfv(self, pname: int, params: list[float], offset: int) -> None:
-        self.gl10.glFogfv(pname, params, offset)
-    
+method glDrawArrays*(this: JOGL10, mode: int32, first: int32, count: int32) =
+        this.gl10.glDrawArrays(mode, first, count)
 
-    # Java overloaded method: Python keeps the last definition
-    def glFogfv(self, pname: int, params: FloatBuffer) -> None:
-        self.gl10.glFogfv(pname, params)
-    
+method glDrawElements*(this: JOGL10, mode: int32, count: int32, `type`: int32, indices: Buffer) =
+        this.gl10.glDrawElements(mode, count, `type`, indices)
 
-    def glFrontFace(self, mode: int) -> None:
-        self.gl10.glFrontFace(mode)
-    
+method glEnable*(this: JOGL10, cap: int32) =
+        this.gl10.glEnable(cap)
 
-    def glFrustumf(self, left: float, right: float, bottom: float, top: float, zNear: float, zFar: float) -> None:
-        self.gl10.glFrustumf(left, right, bottom, top, zNear, zFar)
-    
+method glEnableClientState*(this: JOGL10, array: int32) =
+        this.gl10.glEnableClientState(array)
 
-    def glGenTextures(self, n: int, textures: list[int], offset: int) -> None:
-        self.gl10.glGenTextures(n, textures, offset)
-    
+method glFinish*(this: JOGL10) =
+        this.gl10.glFinish()
 
-    # Java overloaded method: Python keeps the last definition
-    def glGenTextures(self, n: int, textures: IntBuffer) -> None:
-        self.gl10.glGenTextures(n, textures)
-    
+method glFlush*(this: JOGL10) =
+        this.gl10.glFlush()
 
-    def glGetError(self) -> int:
-        return self.gl10.glGetError()
-    
+method glFogf*(this: JOGL10, pname: int32, param: float32) =
+        this.gl10.glFogf(pname, param)
 
-    def glGetIntegerv(self, pname: int, params: list[int], offset: int) -> None:
-        self.gl10.glGetIntegerv(pname, params, offset)
-    
+method glFogfv*(this: JOGL10, pname: int32, params: JArray[float32], offset: int32) =
+        this.gl10.glFogfv(pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glGetIntegerv(self, pname: int, params: IntBuffer) -> None:
-        self.gl10.glGetIntegerv(pname, params)
-    
+method glFogfv*(this: JOGL10, pname: int32, params: FloatBuffer) =
+        this.gl10.glFogfv(pname, params)
 
-    def glGetString(self, name: int) -> str:
-        return self.gl10.glGetString(name)
-    
+method glFrontFace*(this: JOGL10, mode: int32) =
+        this.gl10.glFrontFace(mode)
 
-    def glHint(self, target: int, mode: int) -> None:
-        self.gl10.glHint(target, mode)
-    
+method glFrustumf*(this: JOGL10, left: float32, right: float32, bottom: float32, top: float32, zNear: float32, zFar: float32) =
+        this.gl10.glFrustumf(left, right, bottom, top, zNear, zFar)
 
-    def glLightModelf(self, pname: int, param: float) -> None:
-        self.gl10.glLightModelf(pname, param)
-    
+method glGenTextures*(this: JOGL10, n: int32, textures: JArray[int32], offset: int32) =
+        this.gl10.glGenTextures(n, textures, offset)
 
-    def glLightModelfv(self, pname: int, params: list[float], offset: int) -> None:
-        self.gl10.glLightModelfv(pname, params, offset)
-    
+method glGenTextures*(this: JOGL10, n: int32, textures: IntBuffer) =
+        this.gl10.glGenTextures(n, textures)
 
-    # Java overloaded method: Python keeps the last definition
-    def glLightModelfv(self, pname: int, params: FloatBuffer) -> None:
-        self.gl10.glLightModelfv(pname, params)
-    
+method glGetError*(this: JOGL10): int32 {.discardable.} =
+        return this.gl10.glGetError()
 
-    def glLightf(self, light: int, pname: int, param: float) -> None:
-        self.gl10.glLightf(light, pname, param)
-    
+method glGetIntegerv*(this: JOGL10, pname: int32, params: JArray[int32], offset: int32) =
+        this.gl10.glGetIntegerv(pname, params, offset)
 
-    def glLightfv(self, light: int, pname: int, params: list[float], offset: int) -> None:
-        self.gl10.glLightfv(light, pname, params, offset)
-    
+method glGetIntegerv*(this: JOGL10, pname: int32, params: IntBuffer) =
+        this.gl10.glGetIntegerv(pname, params)
 
-    # Java overloaded method: Python keeps the last definition
-    def glLightfv(self, light: int, pname: int, params: FloatBuffer) -> None:
-        self.gl10.glLightfv(light, pname, params)
-    
+method glGetString*(this: JOGL10, name: int32): string {.discardable.} =
+        return this.gl10.glGetString(name)
 
-    def glLineWidth(self, width: float) -> None:
-        self.gl10.glLineWidth(width)
-    
+method glHint*(this: JOGL10, target: int32, mode: int32) =
+        this.gl10.glHint(target, mode)
 
-    def glLoadIdentity(self) -> None:
-        self.gl10.glLoadIdentity()
-    
+method glLightModelf*(this: JOGL10, pname: int32, param: float32) =
+        this.gl10.glLightModelf(pname, param)
 
-    def glLoadMatrixf(self, m: list[float], offset: int) -> None:
-        self.gl10.glLoadMatrixf(m, offset)
-    
+method glLightModelfv*(this: JOGL10, pname: int32, params: JArray[float32], offset: int32) =
+        this.gl10.glLightModelfv(pname, params, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glLoadMatrixf(self, m: FloatBuffer) -> None:
-        self.gl10.glLoadMatrixf(m)
-    
+method glLightModelfv*(this: JOGL10, pname: int32, params: FloatBuffer) =
+        this.gl10.glLightModelfv(pname, params)
 
-    def glLogicOp(self, opcode: int) -> None:
-        self.gl10.glLogicOp(opcode)
-    
+method glLightf*(this: JOGL10, light: int32, pname: int32, param: float32) =
+        this.gl10.glLightf(light, pname, param)
 
-    def glMaterialf(self, face: int, pname: int, param: float) -> None:
-        self.gl10.glMaterialf(face, pname, param)
-    
+method glLightfv*(this: JOGL10, light: int32, pname: int32, params: JArray[float32], offset: int32) =
+        this.gl10.glLightfv(light, pname, params, offset)
 
-    def glMaterialfv(self, face: int, pname: int, params: list[float], offset: int) -> None:
-        self.gl10.glMaterialfv(face, pname, params, offset)
-    
+method glLightfv*(this: JOGL10, light: int32, pname: int32, params: FloatBuffer) =
+        this.gl10.glLightfv(light, pname, params)
 
-    # Java overloaded method: Python keeps the last definition
-    def glMaterialfv(self, face: int, pname: int, params: FloatBuffer) -> None:
-        self.gl10.glMaterialfv(face, pname, params)
-    
+method glLineWidth*(this: JOGL10, width: float32) =
+        this.gl10.glLineWidth(width)
 
-    def glMatrixMode(self, mode: int) -> None:
-        self.gl10.glMatrixMode(mode)
-    
+method glLoadIdentity*(this: JOGL10) =
+        this.gl10.glLoadIdentity()
 
-    def glMultMatrixf(self, m: list[float], offset: int) -> None:
-        self.gl10.glMultMatrixf(m, offset)
-    
+method glLoadMatrixf*(this: JOGL10, m: JArray[float32], offset: int32) =
+        this.gl10.glLoadMatrixf(m, offset)
 
-    # Java overloaded method: Python keeps the last definition
-    def glMultMatrixf(self, m: FloatBuffer) -> None:
-        self.gl10.glMultMatrixf(m)
-    
+method glLoadMatrixf*(this: JOGL10, m: FloatBuffer) =
+        this.gl10.glLoadMatrixf(m)
 
-    def glMultiTexCoord4f(self, target: int, s: float, t: float, r: float, q: float) -> None:
-        self.gl10.glMultiTexCoord4f(target, s, t, r, q)
-    
+method glLogicOp*(this: JOGL10, opcode: int32) =
+        this.gl10.glLogicOp(opcode)
 
-    def glNormal3f(self, nx: float, ny: float, nz: float) -> None:
-        self.gl10.glNormal3f(nx, ny, nz)
-    
+method glMaterialf*(this: JOGL10, face: int32, pname: int32, param: float32) =
+        this.gl10.glMaterialf(face, pname, param)
 
-    def glNormalPointer(self, type_: int, stride: int, pointer: Buffer) -> None:
-        self.gl10.glNormalPointer(type_, stride, pointer)
-    
+method glMaterialfv*(this: JOGL10, face: int32, pname: int32, params: JArray[float32], offset: int32) =
+        this.gl10.glMaterialfv(face, pname, params, offset)
 
-    def glOrthof(self, left: float, right: float, bottom: float, top: float, zNear: float, zFar: float) -> None:
-        self.gl10.glOrthof(left, right, bottom, top, zNear, zFar)
-    
+method glMaterialfv*(this: JOGL10, face: int32, pname: int32, params: FloatBuffer) =
+        this.gl10.glMaterialfv(face, pname, params)
 
-    def glPixelStorei(self, pname: int, param: int) -> None:
-        self.gl10.glPixelStorei(pname, param)
-    
+method glMatrixMode*(this: JOGL10, mode: int32) =
+        this.gl10.glMatrixMode(mode)
 
-    def glPointSize(self, size: float) -> None:
-        self.gl10.glPointSize(size)
-    
+method glMultMatrixf*(this: JOGL10, m: JArray[float32], offset: int32) =
+        this.gl10.glMultMatrixf(m, offset)
 
-    def glPolygonOffset(self, factor: float, units: float) -> None:
-        self.gl10.glPolygonOffset(factor, units)
-    
+method glMultMatrixf*(this: JOGL10, m: FloatBuffer) =
+        this.gl10.glMultMatrixf(m)
 
-    def glPopMatrix(self) -> None:
-        self.gl10.glPopMatrix()
-    
+method glMultiTexCoord4f*(this: JOGL10, target: int32, s: float32, jt: float32, r: float32, q: float32) =
+        this.gl10.glMultiTexCoord4f(target, s, jt, r, q)
 
-    def glPushMatrix(self) -> None:
-        self.gl10.glPushMatrix()
-    
+method glNormal3f*(this: JOGL10, nx: float32, ny: float32, nz: float32) =
+        this.gl10.glNormal3f(nx, ny, nz)
 
-    def glReadPixels(self, x: int, y: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
-        self.gl10.glReadPixels(x, y, width, height, format, type_, pixels)
-    
+method glNormalPointer*(this: JOGL10, `type`: int32, stride: int32, pointer: Buffer) =
+        this.gl10.glNormalPointer(`type`, stride, pointer)
 
-    def glRotatef(self, angle: float, x: float, y: float, z: float) -> None:
-        self.gl10.glRotatef(angle, x, y, z)
-    
+method glOrthof*(this: JOGL10, left: float32, right: float32, bottom: float32, top: float32, zNear: float32, zFar: float32) =
+        this.gl10.glOrthof(left, right, bottom, top, zNear, zFar)
 
-    def glRotatex(self, angle: int, x: int, y: int, z: int) -> None:
-        self.gl10.glRotatef(angle, x, y, z)
-    
+method glPixelStorei*(this: JOGL10, pname: int32, param: int32) =
+        this.gl10.glPixelStorei(pname, param)
 
-    def glSampleCoverage(self, value: float, invert: bool) -> None:
-        self.gl10.glSampleCoverage(value, invert)
-    
+method glPointSize*(this: JOGL10, size: float32) =
+        this.gl10.glPointSize(size)
 
-    def glScalef(self, x: float, y: float, z: float) -> None:
-        self.gl10.glScalef(x, y, z)
-    
+method glPolygonOffset*(this: JOGL10, factor: float32, units: float32) =
+        this.gl10.glPolygonOffset(factor, units)
 
-    def glScalex(self, x: int, y: int, z: int) -> None:
-        self.gl10.glScalef(x, y, z)
-    
+method glPopMatrix*(this: JOGL10) =
+        this.gl10.glPopMatrix()
 
-    def glScissor(self, x: int, y: int, width: int, height: int) -> None:
-        self.gl10.glScissor(x, y, width, height)
-    
+method glPushMatrix*(this: JOGL10) =
+        this.gl10.glPushMatrix()
 
-    def glShadeModel(self, mode: int) -> None:
-        self.gl10.glShadeModel(mode)
-    
+method glReadPixels*(this: JOGL10, x: int32, y: int32, width: int32, height: int32, format: int32, `type`: int32, pixels: Buffer) =
+        this.gl10.glReadPixels(x, y, width, height, format, `type`, pixels)
 
-    def glStencilFunc(self, func: int, ref: int, mask: int) -> None:
-        self.gl10.glStencilFunc(func, ref, mask)
-    
+method glRotatef*(this: JOGL10, angle: float32, x: float32, y: float32, z: float32) =
+        this.gl10.glRotatef(angle, x, y, z)
 
-    def glStencilMask(self, mask: int) -> None:
-        self.gl10.glStencilMask(mask)
-    
+method glRotatex*(this: JOGL10, angle: int32, x: int32, y: int32, z: int32) =
+        this.gl10.glRotatef(angle, x, y, z)
 
-    def glStencilOp(self, fail: int, zfail: int, zpass: int) -> None:
-        self.gl10.glStencilOp(fail, zfail, zpass)
-    
+method glSampleCoverage*(this: JOGL10, value: float32, invert: bool) =
+        this.gl10.glSampleCoverage(value, invert)
 
-    def glTexCoordPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
-        self.gl10.glTexCoordPointer(size, type_, stride, pointer)
-    
+method glScalef*(this: JOGL10, x: float32, y: float32, z: float32) =
+        this.gl10.glScalef(x, y, z)
 
-    def glTexEnvf(self, target: int, pname: int, param: float) -> None:
-        self.gl10.glTexEnvf(target, pname, param)
-    
+method glScalex*(this: JOGL10, x: int32, y: int32, z: int32) =
+        this.gl10.glScalef(x, y, z)
 
-    def glTexEnvfv(self, target: int, pname: int, params: list[float], offset: int) -> None:
-        self.gl10.glTexEnvfv(target, pname, params, offset)
-    
+method glScissor*(this: JOGL10, x: int32, y: int32, width: int32, height: int32) =
+        this.gl10.glScissor(x, y, width, height)
 
-    # Java overloaded method: Python keeps the last definition
-    def glTexEnvfv(self, target: int, pname: int, params: FloatBuffer) -> None:
-        self.gl10.glTexEnvfv(target, pname, params)
-    
+method glShadeModel*(this: JOGL10, mode: int32) =
+        this.gl10.glShadeModel(mode)
 
-    def glTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: Buffer) -> None:
-        self.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, type_, pixels)
-    
+method glStencilFunc*(this: JOGL10, `func`: int32, `ref`: int32, mask: int32) =
+        this.gl10.glStencilFunc(`func`, `ref`, mask)
 
-    def glTexParameterf(self, target: int, pname: int, param: float) -> None:
-        self.gl10.glTexParameterf(target, pname, param)
-    
+method glStencilMask*(this: JOGL10, mask: int32) =
+        this.gl10.glStencilMask(mask)
 
-    def glTexParameteri(self, target: int, pname: int, param: int) -> None:
-        self.gl10.glTexParameteri(target, pname, param)
-    
+method glStencilOp*(this: JOGL10, fail: int32, zfail: int32, zpass: int32) =
+        this.gl10.glStencilOp(fail, zfail, zpass)
 
-    def glTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
-        self.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels)
-    
+method glTexCoordPointer*(this: JOGL10, size: int32, `type`: int32, stride: int32, pointer: Buffer) =
+        this.gl10.glTexCoordPointer(size, `type`, stride, pointer)
 
-    def glTranslatef(self, x: float, y: float, z: float) -> None:
-        self.gl10.glTranslatef(x, y, z)
-    
+method glTexEnvf*(this: JOGL10, target: int32, pname: int32, param: float32) =
+        this.gl10.glTexEnvf(target, pname, param)
 
-    def glVertexPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
-        self.gl10.glVertexPointer(size, type_, stride, pointer)
-    
+method glTexEnvfv*(this: JOGL10, target: int32, pname: int32, params: JArray[float32], offset: int32) =
+        this.gl10.glTexEnvfv(target, pname, params, offset)
 
-    def glViewport(self, x: int, y: int, width: int, height: int) -> None:
-        self.gl10.glViewport(x, y, width, height)
-    
+method glTexEnvfv*(this: JOGL10, target: int32, pname: int32, params: FloatBuffer) =
+        this.gl10.glTexEnvfv(target, pname, params)
 
-    def glBegin(self, i: int) -> None:
-        self.gl10.glBegin(i)
-    
+method glTexImage2D*(this: JOGL10, target: int32, level: int32, internalformat: int32, width: int32, height: int32, border: int32, format: int32, `type`: int32, pixels: Buffer) =
+        this.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, `type`, pixels)
 
-    def glEnd(self) -> None:
-        self.gl10.glEnd()
-    
+method glTexParameterf*(this: JOGL10, target: int32, pname: int32, param: float32) =
+        this.gl10.glTexParameterf(target, pname, param)
 
-    def glVertex3f(self, f: float, f2: float, f3: float) -> None:
-        self.gl10.glVertex3f(f, f2, f3)
-    
+method glTexParameteri*(this: JOGL10, target: int32, pname: int32, param: int32) =
+        this.gl10.glTexParameteri(target, pname, param)
+
+method glTexSubImage2D*(this: JOGL10, target: int32, level: int32, xoffset: int32, yoffset: int32, width: int32, height: int32, format: int32, `type`: int32, pixels: Buffer) =
+        this.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, `type`, pixels)
+
+method glTranslatef*(this: JOGL10, x: float32, y: float32, z: float32) =
+        this.gl10.glTranslatef(x, y, z)
+
+method glVertexPointer*(this: JOGL10, size: int32, `type`: int32, stride: int32, pointer: Buffer) =
+        this.gl10.glVertexPointer(size, `type`, stride, pointer)
+
+method glViewport*(this: JOGL10, x: int32, y: int32, width: int32, height: int32) =
+        this.gl10.glViewport(x, y, width, height)
+
+method glBegin*(this: JOGL10, i: int32) =
+        this.gl10.glBegin(i)
+
+method glEnd*(this: JOGL10) =
+        this.gl10.glEnd()
 
-    def glPolygonMode(self, i: int, i1: int) -> None:
-        self.gl10.glPolygonMode(i, i1)
-# from com.jogamp.opengl.glu.GLU import GLU
+method glVertex3f*(this: JOGL10, f: float32, f2: float32, f3: float32) =
+        this.gl10.glVertex3f(f, f2, f3)
 
+method glPolygonMode*(this: JOGL10, i: int32, i1: int32) =
+        this.gl10.glPolygonMode(i, i1)
 

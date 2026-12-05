@@ -33,6 +33,7 @@ type
 
 proc newHorizontalScreenPatrolFiringAIFactory*(): HorizontalScreenPatrolFiringAIFactory
 method getInstance*(this: HorizontalScreenPatrolFiringAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/ag/ai/scroller/HorizontalScreenPatrolAI as HorizontalScreenPatrolAIModule
 export HorizontalScreenPatrolAIModule
 

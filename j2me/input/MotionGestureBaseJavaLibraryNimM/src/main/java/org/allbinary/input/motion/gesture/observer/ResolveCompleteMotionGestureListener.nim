@@ -31,6 +31,7 @@ type
 proc newResolveCompleteMotionGestureListener*(): ResolveCompleteMotionGestureListener
 proc initResolveCompleteMotionGestureListener*(this: ResolveCompleteMotionGestureListener)
 method onMotionGestureCompleted*(this: ResolveCompleteMotionGestureListener, list: BasicArrayList)
+
 import org/allbinary/game/input/CompleteMotionGestureInputEventHandler as CompleteMotionGestureInputEventHandlerModule
 export CompleteMotionGestureInputEventHandlerModule
 import org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent as GameKeyCompleteMotionGestureInputEventModule

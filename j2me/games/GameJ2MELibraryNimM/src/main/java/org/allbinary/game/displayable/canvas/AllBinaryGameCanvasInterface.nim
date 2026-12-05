@@ -25,6 +25,9 @@ export DisplayableInterfaceModule
 type
     AllBinaryGameCanvasInterface* = ref object of DisplayableInterface
 
+proc newAllBinaryGameCanvasInterface*(): AllBinaryGameCanvasInterface = AllBinaryGameCanvasInterface()
+
+
 
 method getLayerManager*(this: AllBinaryGameCanvasInterface): AllBinaryGameLayerManager {.base, discardable.} =
         raise newJException("AbstractMethodError", "getLayerManager")

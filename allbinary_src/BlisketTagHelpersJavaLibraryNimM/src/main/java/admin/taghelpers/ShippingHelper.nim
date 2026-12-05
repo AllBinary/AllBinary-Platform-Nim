@@ -1,83 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    ShippingHelper* = ref object of TagHelper
+        logUtil*: LogUtil
+        weblisketSession*: WeblisketSession
+        storeFrontInterface*: StoreFrontInterface
+        propertiesHashMap*: HashMap
+        pageContext*: PageContext
+        request*: HttpServletRequest
+        shippingType*: string
+
+proc newShippingHelper*(hashMap: HashMap, pageContext: PageContext): ShippingHelper
+proc initShippingHelper*(this: ShippingHelper, hashMap: HashMap, pageContext: PageContext)
+method getFormData*(this: ShippingHelper) {.base.}
+method setShippingType*(this: ShippingHelper): string {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodData as ShippingMethodDataModule
+export ShippingMethodDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class ShippingHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.weblisketSession: WeblisketSession = None
-        self.storeFrontInterface: StoreFrontInterface = None
-        self.propertiesHashMap: HashMap = None
-        self.pageContext: PageContext = None
-        self.request: HttpServletRequest = None
-        self.shippingType: str = None
+# Java field initializers run after the base initializer
+proc initFieldsShippingHelper(this: ShippingHelper) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        super().__init__()
-        self._init_fields()
-        self.pageContext = pageContext
-        self.request = pageContext.getRequest()
-        storeName: str = hashMap.get(StoreFrontData.getInstance().NAME)
-        if storeName is not None:
-            self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-        self.weblisketSession = WeblisketSession(hashMap, pageContext)
-        self.getFormData()
     
-
-    def getFormData(self) -> None:
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        self.shippingType = self.request.getParameter(ShippingMethodData.NAME)
     
+    
+    
+    this.shippingType = ""
+    discard
 
-    def setShippingType(self) -> str:
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
+proc initShippingHelper*(this: ShippingHelper, hashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsShippingHelper()
+        this.pageContext = pageContext
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        var storeName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        if (not jIsNil(storeName)):
+            this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
+        this.weblisketSession = newWeblisketSession(hashMap, pageContext)
+        this.getFormData()
+
+proc newShippingHelper*(hashMap: HashMap, pageContext: PageContext): ShippingHelper =
+    result = ShippingHelper()
+    initShippingHelper(result, hashMap, pageContext)
+
+method getFormData*(this: ShippingHelper) {.base.} =
+        this.shippingType = this.request.getParameter(ShippingMethodData.NAME)
+
+method setShippingType*(this: ShippingHelper): string {.base, discardable.} =
         try:
-            success: str = "Successfully Set Shipping Type"
-            order: OrderInterface = self.weblisketSession.getOrder()
-            order.setShippingMethod(self.shippingType)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "setShippingType()")
+            var success: string = "Successfully Set Shipping Type"
+            var order: OrderInterface = this.weblisketSession.getOrder()
+            order.setShippingMethod(this.shippingType)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "setShippingType()")
             return success
-        except Exception as e:
-            error: str = "Failed to view Shipping Type"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setShippingType()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to view Shipping Type"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "setShippingType()", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when declared(newShippingHelperHook2):
+    newShippingHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): TagHelper = newShippingHelper(hashMap, pageContext)
 

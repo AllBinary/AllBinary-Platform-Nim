@@ -1,71 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    PaymentInterface* = ref object of JObject
+
+proc newPaymentInterface*(): PaymentInterface = PaymentInterface()
 
 
 
-# Java interface
-class PaymentInterface:
-    
+method setName*(this: PaymentInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
 
-    def setName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setType*(this: PaymentInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setType")
 
-    def setType(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setExpiration*(this: PaymentInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setExpiration")
 
-    def setExpiration(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setNumber*(this: PaymentInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setNumber")
 
-    def setNumber(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method getId*(this: PaymentInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getId")
 
-    def getId(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: PaymentInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getType*(this: PaymentInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getType")
 
-    def getType(self) -> str:
-        raise NotImplementedError()
-    
+method getExpiration*(this: PaymentInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getExpiration")
 
-    def getExpiration(self) -> str:
-        raise NotImplementedError()
-    
+method getEncryption*(this: PaymentInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getEncryption")
 
-    def getEncryption(self) -> str:
-        raise NotImplementedError()
-    
+method getNumber*(this: PaymentInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNumber")
 
-    def getNumber(self) -> str:
-        raise NotImplementedError()
-    
+method getLastFour*(this: PaymentInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastFour")
 
-    def getLastFour(self) -> str:
-        raise NotImplementedError()
-    
-
-    def isDefault(self) -> bool:
-        raise NotImplementedError()
-
+method isDefault*(this: PaymentInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isDefault")
 

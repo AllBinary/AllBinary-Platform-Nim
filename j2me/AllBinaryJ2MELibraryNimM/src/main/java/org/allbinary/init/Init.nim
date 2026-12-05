@@ -30,6 +30,7 @@ proc newInit*(): Init
 method init*(this: Init)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsInit(this: Init) =
     this.commonStrings = CommonStrings.getInstance()

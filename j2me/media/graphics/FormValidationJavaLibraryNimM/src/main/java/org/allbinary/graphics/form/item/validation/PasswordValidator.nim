@@ -29,6 +29,7 @@ proc newPasswordValidator*(textFieldItem: ABTextFieldItem, min: int32, max: int3
 proc initPasswordValidator*(this: PasswordValidator, textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool)
 
 
+
 proc initPasswordValidator*(this: PasswordValidator, textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool) =
         initTextFieldItemValidator(this, textFieldItem, min, max, allowOnEmpty)
 

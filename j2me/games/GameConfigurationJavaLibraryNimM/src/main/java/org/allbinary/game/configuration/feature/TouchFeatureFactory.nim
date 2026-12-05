@@ -31,6 +31,7 @@ proc newTouchFeatureFactory*(): TouchFeatureFactory
 proc initTouchFeatureFactory*(this: TouchFeatureFactory)
 proc getInstance*(t: typedesc[TouchFeatureFactory]): TouchFeatureFactory {.discardable.}
 
+
 var TouchFeatureFactory_instanceValue: TouchFeatureFactory
 var TouchFeatureFactory_instanceSet = false
 proc instance*(t: typedesc[TouchFeatureFactory]): TouchFeatureFactory =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[TouchFeatureFactory]): TouchFeatureFactory =
         TouchFeatureFactory_instanceSet = true
         TouchFeatureFactory_instanceValue = newTouchFeatureFactory()
     TouchFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTouchFeatureFactory(this: TouchFeatureFactory) =
@@ -57,4 +59,10 @@ proc initTouchFeatureFactory*(this: TouchFeatureFactory) =
 proc newTouchFeatureFactory*(): TouchFeatureFactory =
     result = TouchFeatureFactory()
     initTouchFeatureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchFeatureFactory() {.used.} =
+        discard TouchFeatureFactory.getInstance()
+        discard TouchFeatureFactory.instance
+
 

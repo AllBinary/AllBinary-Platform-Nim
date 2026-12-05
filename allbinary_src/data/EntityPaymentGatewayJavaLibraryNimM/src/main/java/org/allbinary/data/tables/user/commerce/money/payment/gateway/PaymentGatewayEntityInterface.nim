@@ -1,54 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface as PaymentGatewayInterfaceModule
+export PaymentGatewayInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/types/BasicPaymentType as BasicPaymentTypeModule
+export BasicPaymentTypeModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    PaymentGatewayEntityInterface* = ref object of BasicDataTableInterface
+
+proc newPaymentGatewayEntityInterface*(): PaymentGatewayEntityInterface = PaymentGatewayEntityInterface()
 
 
-# Java interface
-class PaymentGatewayEntityInterface(BasicDataTableInterface):
-    
 
-    def getPaymentGatewayInterface(self, storeName: str, paymentType: BasicPaymentType) -> PaymentGatewayInterface:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType import BasicPaymentType
-        raise NotImplementedError()
-    
+method getPaymentGatewayInterface*(this: PaymentGatewayEntityInterface, storeName: string, paymentType: BasicPaymentType): PaymentGatewayInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPaymentGatewayInterface")
 
-    def findPaymentTypeVectorByStore(self, storeName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method findPaymentTypeVectorByStore*(this: PaymentGatewayEntityInterface, storeName: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "findPaymentTypeVectorByStore")
 
-    def remove(self, storeName: str, paymentType: BasicPaymentType) -> None:
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType import BasicPaymentType
-        raise NotImplementedError()
-    
+method remove*(this: PaymentGatewayEntityInterface, storeName: string, paymentType: BasicPaymentType) {.base.} =
+        raise newJException("AbstractMethodError", "remove")
 
-    def add(self, paymentGatewayInterface: PaymentGatewayInterface) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-        raise NotImplementedError()
-    
+method add*(this: PaymentGatewayEntityInterface, paymentGatewayInterface: PaymentGatewayInterface) {.base.} =
+        raise newJException("AbstractMethodError", "add")
 
-    def update(self, paymentGatewayInterface: PaymentGatewayInterface) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-# from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType import BasicPaymentType
-
+method update*(this: PaymentGatewayEntityInterface, paymentGatewayInterface: PaymentGatewayInterface) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

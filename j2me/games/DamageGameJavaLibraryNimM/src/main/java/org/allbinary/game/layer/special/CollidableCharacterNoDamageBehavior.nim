@@ -31,6 +31,7 @@ proc newCollidableCharacterNoDamageBehavior*(collidable: bool): CollidableCharac
 proc initCollidableCharacterNoDamageBehavior*(this: CollidableCharacterNoDamageBehavior, collidable: bool)
 method collide*(this: CollidableCharacterNoDamageBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer)
 method collideInterface*(this: CollidableCharacterNoDamageBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface)
+
 import org/allbinary/game/collision/CollisionType as CollisionTypeModule
 export CollisionTypeModule
 import org/allbinary/game/collision/CollisionTypeFactory as CollisionTypeFactoryModule
@@ -56,6 +57,7 @@ method collide*(this: CollidableCharacterNoDamageBehavior, ownerLayer: Collidabl
         if (jSame(collisionType, collisionTypeFactory.PICKUP)):
             let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(JObject(ownerLayer))
             collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(PickedUpLayerInterface(JObject(collidableInterfaceCompositeInterface)))
+            discard
         else:
             discard
 

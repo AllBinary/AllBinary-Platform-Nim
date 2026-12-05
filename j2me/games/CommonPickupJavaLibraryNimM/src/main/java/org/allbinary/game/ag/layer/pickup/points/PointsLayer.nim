@@ -32,6 +32,7 @@ proc newPointsLayer*(points: int32): PointsLayer
 proc initPointsLayer*(this: PointsLayer, points: int32)
 method paint*(this: PointsLayer, graphics: Graphics)
 method visit*(this: PointsLayer, scoreableInterface: ScoreableInterface) {.base.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/Rectangle as RectangleModule

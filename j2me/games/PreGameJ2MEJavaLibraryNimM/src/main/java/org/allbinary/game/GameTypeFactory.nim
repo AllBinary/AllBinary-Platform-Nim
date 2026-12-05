@@ -30,6 +30,7 @@ type
 
 proc newGameTypeFactory*(): GameTypeFactory
 proc getInstance*(t: typedesc[GameTypeFactory]): GameTypeFactory {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[GameTypeFactory]): GameTypeFactory =
         GameTypeFactory_instanceSet = true
         GameTypeFactory_instanceValue = newGameTypeFactory()
     GameTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameTypeFactory(this: GameTypeFactory) =
@@ -59,4 +61,10 @@ proc newGameTypeFactory*(): GameTypeFactory =
 
 proc getInstance*(t: typedesc[GameTypeFactory]): GameTypeFactory {.discardable.} =
         return GameTypeFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameTypeFactory() {.used.} =
+        discard GameTypeFactory.getInstance()
+        discard GameTypeFactory.instance
+
 

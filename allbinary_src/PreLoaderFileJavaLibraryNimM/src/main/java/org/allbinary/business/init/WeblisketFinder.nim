@@ -1,97 +1,123 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/directory/SubDirectory as SubDirectoryModule
+export SubDirectoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    WeblisketFinder* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        subDirectory*: SubDirectory
+
+proc newWeblisketFinder*(): WeblisketFinder
+proc initWeblisketFinder*(this: WeblisketFinder)
+proc getInstance*(t: typedesc[WeblisketFinder]): WeblisketFinder {.discardable.}
+method findAll*(this: WeblisketFinder, path: string): BasicArrayList {.base, discardable.}
+method getInstallationPath*(this: WeblisketFinder, file: AbFile): string {.base, discardable.}
+proc main*(t: typedesc[WeblisketFinder], args: JArray[string])
+
+var WeblisketFinder_KEYValue: string
+var WeblisketFinder_KEYSet = false
+proc KEY*(t: typedesc[WeblisketFinder]): string =
+    if not WeblisketFinder_KEYSet:
+        WeblisketFinder_KEYSet = true
+        WeblisketFinder_KEYValue = "installerdata.dat"
+    WeblisketFinder_KEYValue
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+
+var WeblisketFinder_instanceValue: WeblisketFinder
+var WeblisketFinder_instanceSet = false
+proc instance*(t: typedesc[WeblisketFinder]): WeblisketFinder =
+    if not WeblisketFinder_instanceSet:
+        WeblisketFinder_instanceSet = true
+        WeblisketFinder_instanceValue = newWeblisketFinder()
+    WeblisketFinder_instanceValue
 
 
-class WeblisketFinder:
-    instance: WeblisketFinder = None
-    KEY: str = "installerdata.dat"
+# Java field initializers run after the base initializer
+proc initFieldsWeblisketFinder(this: WeblisketFinder) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.subDirectory = SubDirectory.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.subDirectory: SubDirectory = SubDirectory.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> WeblisketFinder:
+proc getInstance*(t: typedesc[WeblisketFinder]): WeblisketFinder {.discardable.} =
         return WeblisketFinder.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initWeblisketFinder*(this: WeblisketFinder) =
+        this.initFieldsWeblisketFinder()
+        discard
 
-    def findAll(self, path: str) -> BasicArrayList:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc newWeblisketFinder*(): WeblisketFinder =
+    result = WeblisketFinder()
+    initWeblisketFinder(result)
+
+method findAll*(this: WeblisketFinder, path: string): BasicArrayList {.base, discardable.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "findAll")
-            return self.subDirectory.search(WeblisketFinder.KEY, AbFile.createAbFile(path))
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "findAll", e)
+            this.logUtil.putF(this.commonStrings.START, this, "findAll")
+            return this.subDirectory.search(WeblisketFinder.KEY, AbFile.createAbFile(path))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "findAll", e)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "findAll", e)
-            return None
-    
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "findAll", e)
+            return nil
 
-    def getInstallationPath(self, file: AbFile) -> str:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.io.file.AbFile import AbFile
+method getInstallationPath*(this: WeblisketFinder, file: AbFile): string {.base, discardable.} =
         try:
-            filePath: str = file.getPath()
-            end: int = filePath.find(WeblisketFinder.KEY)
-            if end < 0:
-                return None
-            return filePath[0:end]
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getInstallationPath", e)
-            return None
-    
+            var filePath: string = file.getPath()
+            var `end`: int32 = jIndexOf(filePath, WeblisketFinder.KEY)
+            if `end` < 0:
+                return ""
+            return jSubstring(filePath, 0, `end`)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstallationPath", e)
+            return ""
 
-    # throws Exception
-    @staticmethod
-    def main(args: list[str]) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringUtil: StringUtil = StringUtil.getInstance()
-        vector: BasicArrayList = WeblisketFinder.getInstance().findAll(stringUtil.EMPTY_STRING)
-        print(vector.size())
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+proc main*(t: typedesc[WeblisketFinder], args: JArray[string]) =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        let vector: BasicArrayList = WeblisketFinder.getInstance().findAll(stringUtil.EMPTY_STRING)
+        echo jstr(vector.size())
 
+when defined(jStaticCheck):
+    proc jStaticCheckWeblisketFinder() {.used.} =
+        discard WeblisketFinder.getInstance()
+        WeblisketFinder.main(default(JArray[string]))
+        discard WeblisketFinder.instance
 
-def _WeblisketFinder_instance() -> object:
-    return WeblisketFinder()
-
-lazy_static(WeblisketFinder, "instance", _WeblisketFinder_instance)
 

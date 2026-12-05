@@ -1,64 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    UserTag* = ref object of TableTag
+        role*: string
+        enable*: string
+
+proc newUserTag*(): UserTag
+proc initUserTag*(this: UserTag)
+method setRole*(this: UserTag, value: string)
+method setEnable*(this: UserTag, value: string)
+method doStartTag*(this: UserTag): int32 {.discardable.}
+
+import admin/taghelpers/UserHelperFactory as UserHelperFactoryModule
+export UserHelperFactoryModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/role/UserRoleData as UserRoleDataModule
+export UserRoleDataModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
 
 
-class UserTag(TableTag):
+# Java field initializers run after the base initializer
+proc initFieldsUserTag(this: UserTag) =
+    this.role = ""
+    this.enable = ""
+    discard
 
-    def _init_fields(self) -> None:
-        self.role: str = None
-        self.enable: str = None
-    
+proc initUserTag*(this: UserTag) =
+        initTableTag(this)
+        this.initFieldsUserTag()
+        this.setTagHelperFactory(newUserHelperFactory())
+        this.setTagRequestHelperFactory(newUserHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.UserHelperFactory import UserHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(UserHelperFactory())
-        self.setTagRequestHelperFactory(UserHelperFactory())
-    
+proc newUserTag*(): UserTag =
+    result = UserTag()
+    initUserTag(result)
 
-    def setRole(self, value: str) -> None:
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        self.role = value
-        self.getPropertiesHashMap().put(UserRoleData.NAME, self.role)
-    
+method setRole*(this: UserTag, value: string) =
+        this.role = value
+        this.getPropertiesHashMap().put(UserRoleData.NAME, this.role)
 
-    def setEnable(self, value: str) -> None:
-        from org.allbinary.business.entry.EntryData import EntryData
-        self.enable = value
-        self.getPropertiesHashMap().put(EntryData.getInstance().ENABLE, self.enable)
-    
+method setEnable*(this: UserTag, value: string) =
+        this.enable = value
+        this.getPropertiesHashMap().put(EntryData.getInstance().ENABLE, this.enable)
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+method doStartTag*(this: UserTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                return super().doStartTag()
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.UserHelperFactory import UserHelperFactory
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.role.UserRoleData import UserRoleData
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+            if this.isEnabled():
+                return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+            return TableTag.SKIP_BODY
 
+when declared(newUserTagHook0):
+    newUserTagHook0 = proc (): TableTag = newUserTag()
 

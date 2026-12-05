@@ -1,93 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/io/DataOutputStream as DataOutputStreamModule
+export DataOutputStreamModule
+import java/io/FileOutputStream as FileOutputStreamModule
+export FileOutputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    SmallInsert* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        fileName*: string
+        string*: string
+
+proc newSmallInsert*(fileName: string): SmallInsert
+proc initSmallInsert*(this: SmallInsert, fileName: string)
+method atBeginning*(this: SmallInsert, text: string): bool {.base, discardable.}
+method after*(this: SmallInsert, text: string, after: string): bool {.base, discardable.}
+method atEnd*(this: SmallInsert, text: string): bool {.base, discardable.}
+
+import org/allbinary/logic/io/file/AbFileSystem as AbFileSystemModule
+export AbFileSystemModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class SmallInsert:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.fileName: str = None
-        self.string: str = None
+# Java field initializers run after the base initializer
+proc initFieldsSmallInsert(this: SmallInsert) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, fileName: str) -> None:
-        from org.allbinary.logic.io.file.AbFileSystem import AbFileSystem
-        self._init_fields()
-        self.fileName = fileName
-        self.string = AbFileSystem.getInstance().readAsString(fileName)
     
+    discard
 
-    def atBeginning(self, text: str) -> bool:
-        from java.io.DataOutputStream import DataOutputStream
-        from java.io.FileOutputStream import FileOutputStream
+proc initSmallInsert*(this: SmallInsert, fileName: string) =
+        this.initFieldsSmallInsert()
+        this.fileName = fileName
+        this.string = AbFileSystem.getInstance().readAsString(fileName)
+
+proc newSmallInsert*(fileName: string): SmallInsert =
+    result = SmallInsert()
+    initSmallInsert(result, fileName)
+
+method atBeginning*(this: SmallInsert, text: string): bool {.base, discardable.} =
         try:
-            idFile: FileOutputStream = FileOutputStream(self.fileName)
-            idOutData: DataOutputStream = DataOutputStream(idFile)
-            idOutData.writeBytes(text + self.string)
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().IDLOGGING):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insertAtBeginning", e)
-            return False
-    
+            var idFile: FileOutputStream = newFileOutputStream(this.fileName)
+            var idOutData: DataOutputStream = newDataOutputStream(idFile)
+            idOutData.writeBytes(jstr(text) & jstr(this.string))
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insertAtBeginning", e)
+            return false
 
-    def after(self, text: str, after: str) -> bool:
-        from java.io.DataOutputStream import DataOutputStream
-        from java.io.FileOutputStream import FileOutputStream
+method after*(this: SmallInsert, text: string, after: string): bool {.base, discardable.} =
         try:
-            index: int = self.string.find(after)
+            var index: int32 = jIndexOf(this.string, after)
             if index < 0:
-                print("No such start: " + after + " in: " + self.string)
-                return False
-            index = index + len(after)
-            start: str = self.string[0:index]
-            end: str = self.string[index + 1:len(self.string)]
-            idFile: FileOutputStream = FileOutputStream(self.fileName)
-            idOutData: DataOutputStream = DataOutputStream(idFile)
-            idOutData.writeBytes(start + text + end)
+                echo jstr(jstr(jstr(jstr("No such start: ") & jstr(after)) & jstr(" in: ")) & jstr(this.string))
+                return false
+            index = index +% jLength(after)
+            var start: string = jSubstring(this.string, 0, index)
+            var `end`: string = jSubstring(this.string, index +% 1, jLength(this.string))
+            var idFile: FileOutputStream = newFileOutputStream(this.fileName)
+            var idOutData: DataOutputStream = newDataOutputStream(idFile)
+            idOutData.writeBytes(jstr(jstr(start) & jstr(text)) & jstr(`end`))
             idOutData.close()
             idFile.close()
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().IDLOGGING):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "after", e)
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "after", e)
+            return false
 
-    def atEnd(self, text: str) -> bool:
-        from java.io.DataOutputStream import DataOutputStream
-        from java.io.FileOutputStream import FileOutputStream
+method atEnd*(this: SmallInsert, text: string): bool {.base, discardable.} =
         try:
-            idFile: FileOutputStream = FileOutputStream(self.fileName)
-            idOutData: DataOutputStream = DataOutputStream(idFile)
-            idOutData.writeBytes(self.string + text)
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().IDLOGGING):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insertAtEnd", e)
-            return False
-# from java.io.DataOutputStream import DataOutputStream
-# from java.io.FileOutputStream import FileOutputStream
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFileSystem import AbFileSystem
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+            var idFile: FileOutputStream = newFileOutputStream(this.fileName)
+            var idOutData: DataOutputStream = newDataOutputStream(idFile)
+            idOutData.writeBytes(jstr(this.string) & jstr(text))
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insertAtEnd", e)
+            return false
 

@@ -1,75 +1,84 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/graphics/Paint as PaintModule
+export PaintModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+
+type
+    ImageModifierUtil* = ref object of JObject
+        paint*: Paint
+
+proc newImageModifierUtil*(): ImageModifierUtil
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.}
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method setAlpha*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.}
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
+method reset*(this: ImageModifierUtil) {.base.}
+
+import android/graphics/PorterDuff as PorterDuffModule
+export PorterDuffModule
+import android/graphics/PorterDuffColorFilter as PorterDuffColorFilterModule
+export PorterDuffColorFilterModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsImageModifierUtil(this: ImageModifierUtil) =
+    this.paint = newPaint(Paint.ANTI_ALIAS_FLAG)
+    discard
 
-class ImageModifierUtil:
+proc initImageModifierUtil*(this: ImageModifierUtil) =
+    this.initFieldsImageModifierUtil()
 
-    def _init_fields(self) -> None:
-        from android.graphics.Paint import Paint
-        self.paint: Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+proc newImageModifierUtil*(): ImageModifierUtil =
+    result = ImageModifierUtil()
+    initImageModifierUtil(result)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.} =
+        return newImageModifierUtil()
 
-    @staticmethod
-    def getInstanceOrCreate() -> ImageModifierUtil:
-        return ImageModifierUtil()
-    
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        this.paint.setColorFilter(newPorterDuffColorFilter(basicColor.intValue(), PorterDuff.Mode.SRC_IN))
 
-    def setColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from android.graphics.PorterDuff import PorterDuff
-        from android.graphics.PorterDuffColorFilter import PorterDuffColorFilter
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.paint.setColorFilter(PorterDuffColorFilter(int(basicColor), PorterDuff.Mode.SRC_IN))
-    
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        this.paint.setColorFilter(newPorterDuffColorFilter(basicColor.intValue(), PorterDuff.Mode.SRC_IN))
 
-    def changeColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from android.graphics.PorterDuff import PorterDuff
-        from android.graphics.PorterDuffColorFilter import PorterDuffColorFilter
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.paint.setColorFilter(PorterDuffColorFilter(int(basicColor), PorterDuff.Mode.SRC_IN))
-    
+method setAlpha*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.} =
+        if alphaInt != this.paint.getAlpha():
+            this.paint.setAlpha(alphaInt)
 
-    def setAlpha(self, originalImage: Image, image: Image, imageIndex: int, alphaInt: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        if alphaInt != self.paint.getAlpha():
-            self.paint.setAlpha(alphaInt)
-    
-
-    def getImageArray(self, originalImageArray: list[Image]) -> list[Image]:
-        from javax.microedition.lcdui.Image import Image
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.} =
         return originalImageArray
-    
 
-    def handleImage(self, imageArray: list[Image], index: int, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        pass
-    
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.} =
+        discard
 
-    def reset(self) -> None:
-        pass
-# from android.graphics.Paint import Paint
-# from android.graphics.PorterDuff import PorterDuff
-# from android.graphics.PorterDuffColorFilter import PorterDuffColorFilter
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.color.BasicColor import BasicColor
+method reset*(this: ImageModifierUtil) {.base.} =
+        discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageModifierUtil() {.used.} =
+        discard ImageModifierUtil.getInstanceOrCreate()
 
 

@@ -1,63 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    MyGraphicItemEventSource* = ref object of JObject
+        command*: string
+        treeNode*: MutableTreeNode
+        angle*: float64
+
+proc newMyGraphicItemEventSource*(command: string, treeNode: MutableTreeNode): MyGraphicItemEventSource
+proc newMyGraphicItemEventSource*(command: string, angle: float64, treeNode: MutableTreeNode): MyGraphicItemEventSource
+proc initMyGraphicItemEventSource*(this: MyGraphicItemEventSource, command: string, treeNode: MutableTreeNode)
+proc initMyGraphicItemEventSource*(this: MyGraphicItemEventSource, command: string, angle: float64, treeNode: MutableTreeNode)
+method getCommand*(this: MyGraphicItemEventSource): string {.base, discardable.}
+method getTreeNode*(this: MyGraphicItemEventSource): MutableTreeNode {.base, discardable.}
+method getAngle*(this: MyGraphicItemEventSource): float64 {.base, discardable.}
+method setAngle*(this: MyGraphicItemEventSource, angle: float64) {.base.}
 
 
 
-class MyGraphicItemEventSource:
-
-    def _init_fields(self) -> None:
-        self.command: str = None
-        self.treeNode: MutableTreeNode = None
-        self.angle: float = 0.0
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsMyGraphicItemEventSource(this: MyGraphicItemEventSource) =
     
-
-    def _constructor2(self, command: str, treeNode: MutableTreeNode) -> None:
-        self._init_fields()
-        self.command = command
-        self.treeNode = treeNode
     
+    this.angle = 0.0
+    discard
 
-    def _constructor3(self, command: str, angle: float, treeNode: MutableTreeNode) -> None:
-        self._init_fields()
-        self.command = command
-        self.treeNode = treeNode
-        self.setAngle(angle)
-    
+proc initMyGraphicItemEventSource*(this: MyGraphicItemEventSource, command: string, treeNode: MutableTreeNode) =
+        this.initFieldsMyGraphicItemEventSource()
+        this.command = command
+        this.treeNode = treeNode
 
-    def getCommand(self) -> str:
-        return self.command
-    
+proc newMyGraphicItemEventSource*(command: string, treeNode: MutableTreeNode): MyGraphicItemEventSource =
+    result = MyGraphicItemEventSource()
+    initMyGraphicItemEventSource(result, command, treeNode)
 
-    def getTreeNode(self) -> MutableTreeNode:
-        return self.treeNode
-    
+proc initMyGraphicItemEventSource*(this: MyGraphicItemEventSource, command: string, angle: float64, treeNode: MutableTreeNode) =
+        this.initFieldsMyGraphicItemEventSource()
+        this.command = command
+        this.treeNode = treeNode
+        this.setAngle(angle)
 
-    def getAngle(self) -> float:
-        return self.angle
-    
+proc newMyGraphicItemEventSource*(command: string, angle: float64, treeNode: MutableTreeNode): MyGraphicItemEventSource =
+    result = MyGraphicItemEventSource()
+    initMyGraphicItemEventSource(result, command, angle, treeNode)
 
-    def setAngle(self, angle: float) -> None:
-        self.angle = angle
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
+method getCommand*(this: MyGraphicItemEventSource): string {.base, discardable.} =
+        return this.command
 
+method getTreeNode*(this: MyGraphicItemEventSource): MutableTreeNode {.base, discardable.} =
+        return this.treeNode
+
+method getAngle*(this: MyGraphicItemEventSource): float64 {.base, discardable.} =
+        return this.angle
+
+method setAngle*(this: MyGraphicItemEventSource, angle: float64) {.base.} =
+        this.angle = angle
 

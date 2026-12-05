@@ -18,6 +18,7 @@ method abslong*(this: MathUtil, value: int64): int64 {.base, discardable.}
 method min*(this: MathUtil, value: int32, value2: int32): int32 {.base, discardable.}
 method max*(this: MathUtil, value: int32, value2: int32): int32 {.base, discardable.}
 
+
 var MathUtil_instanceValue: MathUtil
 var MathUtil_instanceSet = false
 proc instance*(t: typedesc[MathUtil]): MathUtil =
@@ -25,6 +26,7 @@ proc instance*(t: typedesc[MathUtil]): MathUtil =
         MathUtil_instanceSet = true
         MathUtil_instanceValue = newMathUtil()
     MathUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMathUtil(this: MathUtil) =
@@ -53,11 +55,11 @@ method sqrt*(this: MathUtil, value: int32): int32 {.base, discardable.} =
         if value <= 1:
             return value
         var accumulated: int32 = ashr(value, 1)
-        var `result`: int32 = ashr((accumulated +% (value div accumulated)), 1)
+        var jresult: int32 = ashr((accumulated +% (value div accumulated)), 1)
         while true:
-            accumulated = `result`
-            `result` = ashr((accumulated +% (value div accumulated)), 1)
-            if not (accumulated > `result`): break
+            accumulated = jresult
+            jresult = ashr((accumulated +% (value div accumulated)), 1)
+            if not (accumulated > jresult): break
         return accumulated
 
 method sqrtd*(this: MathUtil, x: int32): float64 {.base, discardable.} =
@@ -65,13 +67,13 @@ method sqrtd*(this: MathUtil, x: int32): float64 {.base, discardable.} =
             return float64(0.0'f32)
         if x < 0:
             return float64(-1.0'f32)
-        var `result`: float64 = float64(x)
+        var jresult: float64 = float64(x)
         block:
             var index: int32 = 0
             while index < this.ACCURACY:
                 defer: index = index +% 1
-                `result` = (`result` + (float64(x) / `result`)) / 2.0
-        return `result`
+                jresult = (jresult + (float64(float64(x)) / jresult)) / float64(2.0)
+        return jresult
 
 method abs*(this: MathUtil, value: int32): int32 {.base, discardable.} =
         return (if (value < 0): -value else: value)
@@ -84,4 +86,10 @@ method min*(this: MathUtil, value: int32, value2: int32): int32 {.base, discarda
 
 method max*(this: MathUtil, value: int32, value2: int32): int32 {.base, discardable.} =
         return (if (value >= value2): value else: value2)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMathUtil() {.used.} =
+        discard MathUtil.getInstance()
+        discard MathUtil.instance
+
 

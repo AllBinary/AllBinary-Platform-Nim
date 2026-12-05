@@ -10,6 +10,7 @@ type
 proc newKotlinUtil*(): KotlinUtil
 proc isKotlin*(t: typedesc[KotlinUtil]): bool {.discardable.}
 proc getShortName*(t: typedesc[KotlinUtil]): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -26,4 +27,10 @@ proc isKotlin*(t: typedesc[KotlinUtil]): bool {.discardable.} =
 
 proc getShortName*(t: typedesc[KotlinUtil]): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckKotlinUtil() {.used.} =
+        discard KotlinUtil.isKotlin()
+        discard KotlinUtil.getShortName()
+
 

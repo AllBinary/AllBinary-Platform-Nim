@@ -1,37 +1,52 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Hashtable as HashtableModule
+export HashtableModule
 
-from java.util.Hashtable import Hashtable
+type
+    ABHashtable* = ref object of Hashtable
+
+proc newABHashtable*(initialCapacity: int32): ABHashtable
+proc newABHashtable*(): ABHashtable
+proc initABHashtable*(this: ABHashtable, initialCapacity: int32)
+proc initABHashtable*(this: ABHashtable)
 
 
-class ABHashtable(Hashtable):
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
-    
+proc initABHashtable*(this: ABHashtable, initialCapacity: int32) =
+        initHashtable(this, initialCapacity)
 
-    def _constructor1(self, initialCapacity: int) -> None:
-        super().__init__(initialCapacity)
-    
+proc newABHashtable*(initialCapacity: int32): ABHashtable =
+    result = ABHashtable()
+    initABHashtable(result, initialCapacity)
 
-    def _constructor0(self) -> None:
-        super().__init__()
+proc initABHashtable*(this: ABHashtable) =
+        when declared(initHashtable): initHashtable(this)
 
+proc newABHashtable*(): ABHashtable =
+    result = ABHashtable()
+    initABHashtable(result)
+
+when declared(newABHashtableHook1):
+    newABHashtableHook1 = proc (initialCapacity: int32): Hashtable = newABHashtable(initialCapacity)
+
+when declared(newABHashtableHook0):
+    newABHashtableHook0 = proc (): Hashtable = newABHashtable()
 

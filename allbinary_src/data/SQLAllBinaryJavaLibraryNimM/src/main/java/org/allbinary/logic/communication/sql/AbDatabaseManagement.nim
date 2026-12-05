@@ -1,119 +1,158 @@
-# 
-# To change this license header, choose License Headers in Project Properties. 
-# To change this template file, choose Tools | Templates 
-# and open the template in the editor.  
+#[
+  
+  To change this license header, choose License Headers in Project Properties. 
+  To change this template file, choose Tools | Templates 
+  and open the template in the editor.  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/net/InetAddress as InetAddressModule
+export InetAddressModule
+import org/allbinary/business/init/db/DatabaseConnectionInfoInterface as DatabaseConnectionInfoInterfaceModule
+export DatabaseConnectionInfoInterfaceModule
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
+type
+    AbDatabaseManagement* = ref object of AbSqlBean
+        logUtilOfAbDatabaseManagement*: LogUtil
+        commonStringsOfAbDatabaseManagement*: CommonStrings
+        sqlCommandLog*: StringMaker
+        GRANT_ALL*: string
+        DOT_STAR*: string
+        TO*: string
+        AT_LOCALHOST*: string
+        IDENTIFIED_BY*: string
+        WITH_GRANT_OPTION*: string
+        FAILED*: string
+        GET_HOST_NAME*: string
+        METHOD_ADD_USER*: string
+        METHOD_ADD_USERS*: string
+        METHOD_ADD_DB*: string
+        METHOD_ADD_DATABASES*: string
+        METHOD_ADD_TABLES*: string
+        UNABLE_TO_CREATE_USER*: string
+        UNABLE_TO_CREATE_DATABASE*: string
+        UNABLE_TO_CREATE_TABLES*: string
+        ADD_TABLES_RESULTS_LABEL*: string
+
+proc newAbDatabaseManagement*(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): AbDatabaseManagement
+proc newAbDatabaseManagement*(connectionInfo: DbConnectionInfo): AbDatabaseManagement
+proc initAbDatabaseManagement*(this: AbDatabaseManagement, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface)
+proc initAbDatabaseManagement*(this: AbDatabaseManagement, connectionInfo: DbConnectionInfo)
+method getHostName*(this: AbDatabaseManagement): string {.base, discardable.}
+method addDbUser*(this: AbDatabaseManagement, hostName: string, db: string, userName: string, password: string): bool {.base, discardable.}
+method addDbUser*(this: AbDatabaseManagement, db: string, userName: string, password: string): bool {.base, discardable.}
+method addDb*(this: AbDatabaseManagement, db: string): bool {.base, discardable.}
 
 
-class AbDatabaseManagement(AbSqlBean):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.sqlCommandLog: StringMaker = StringMaker()
-        self.GRANT_ALL: str = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON "
-        self.DOT_STAR: str = ".*"
-        self.TO: str = " TO "
-        self.AT_LOCALHOST: str = "@localhost"
-        self.IDENTIFIED_BY: str = " IDENTIFIED BY '"
-        self.WITH_GRANT_OPTION: str = "' WITH GRANT OPTION"
-        self.FAILED: str = "Failed"
-        self.GET_HOST_NAME: str = "getHostName()"
-        self.METHOD_ADD_USER: str = "addUser()"
-        self.METHOD_ADD_USERS: str = "addUsers()"
-        self.METHOD_ADD_DB: str = "addDb()"
-        self.METHOD_ADD_DATABASES: str = "addDatabases()"
-        self.METHOD_ADD_TABLES: str = "addTables()"
-        self.UNABLE_TO_CREATE_USER: str = "Unable to Create User: "
-        self.UNABLE_TO_CREATE_DATABASE: str = "Unable to Create Database: "
-        self.UNABLE_TO_CREATE_TABLES: str = "Unable to Create Tables"
-        self.ADD_TABLES_RESULTS_LABEL: str = "Add Table Results: "
+# Java field initializers run after the base initializer
+proc initFieldsAbDatabaseManagement(this: AbDatabaseManagement) =
+    this.logUtilOfAbDatabaseManagement = LogUtil.getInstance()
+    this.commonStringsOfAbDatabaseManagement = CommonStrings.getInstance()
+    this.sqlCommandLog = newStringMaker()
+    this.GRANT_ALL = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON "
+    this.DOT_STAR = ".*"
+    this.TO = " TO "
+    this.AT_LOCALHOST = "@localhost"
+    this.IDENTIFIED_BY = " IDENTIFIED BY '"
+    this.WITH_GRANT_OPTION = "' WITH GRANT OPTION"
+    this.FAILED = "Failed"
+    this.GET_HOST_NAME = "getHostName()"
+    this.METHOD_ADD_USER = "addUser()"
+    this.METHOD_ADD_USERS = "addUsers()"
+    this.METHOD_ADD_DB = "addDb()"
+    this.METHOD_ADD_DATABASES = "addDatabases()"
+    this.METHOD_ADD_TABLES = "addTables()"
+    this.UNABLE_TO_CREATE_USER = "Unable to Create User: "
+    this.UNABLE_TO_CREATE_DATABASE = "Unable to Create Database: "
+    this.UNABLE_TO_CREATE_TABLES = "Unable to Create Tables"
+    this.ADD_TABLES_RESULTS_LABEL = "Add Table Results: "
+    discard
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initAbDatabaseManagement*(this: AbDatabaseManagement, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface) =
+        initAbSqlBean(this, DbConnectionInfo(JObject(databaseConnectionInfoInterface)))
+        this.initFieldsAbDatabaseManagement()
 
-    def _constructor1(self, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface) -> None:
-        from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        super().__init__(databaseConnectionInfoInterface)
-        self._init_fields()
-    
+proc newAbDatabaseManagement*(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): AbDatabaseManagement =
+    result = AbDatabaseManagement()
+    initAbDatabaseManagement(result, databaseConnectionInfoInterface)
 
-    def _constructor1(self, connectionInfo: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        super().__init__(connectionInfo)
-        self._init_fields()
-    
+proc initAbDatabaseManagement*(this: AbDatabaseManagement, connectionInfo: DbConnectionInfo) =
+        initAbSqlBean(this, connectionInfo)
+        this.initFieldsAbDatabaseManagement()
 
-    def getHostName(self) -> str:
+proc newAbDatabaseManagement*(connectionInfo: DbConnectionInfo): AbDatabaseManagement =
+    result = AbDatabaseManagement()
+    initAbDatabaseManagement(result, connectionInfo)
+
+method getHostName*(this: AbDatabaseManagement): string {.base, discardable.} =
         try:
-            addr: InetAddress = InetAddress.getLocalHost()
-            return addr.getHostName()
-        except Exception as e:
-            self.logUtil.put(self.FAILED, self, self.GET_HOST_NAME, e)
-            return None
-    
+            var `addr`: InetAddress = InetAddress.getLocalHost()
+            return `addr`.getHostName()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfAbDatabaseManagement.put(this.FAILED, this, this.GET_HOST_NAME, e)
+            return ""
 
-    # throws Exception
-    def addDbUser(self, hostName: str, db: str, userName: str, password: str) -> bool:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.GRANT_ALL)
+method addDbUser*(this: AbDatabaseManagement, hostName: string, db: string, userName: string, password: string): bool {.base, discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.GRANT_ALL)
         stringBuffer.append(db)
-        stringBuffer.append(self.DOT_STAR)
-        stringBuffer.append(self.TO)
+        stringBuffer.append(this.DOT_STAR)
+        stringBuffer.append(this.TO)
         stringBuffer.append(userName)
         stringBuffer.append(hostName)
-        stringBuffer.append(self.IDENTIFIED_BY)
+        stringBuffer.append(this.IDENTIFIED_BY)
         stringBuffer.append(password)
-        stringBuffer.append(self.WITH_GRANT_OPTION)
-        sqlStatement: str = str(stringBuffer)
-        self.sqlCommandLog.append(sqlStatement)
-        self.sqlCommandLog.append(self.commonSeps.NEW_LINE)
-        super().executeSQLStatement(sqlStatement)
-        return True
-    
+        stringBuffer.append(this.WITH_GRANT_OPTION)
+        var sqlStatement: string = stringBuffer.toString()
+        this.sqlCommandLog.append(sqlStatement)
+        this.sqlCommandLog.append(this.commonSeps.NEW_LINE)
+        jSuperStatement(procCall AbSqlBean(this).executeSQLStatement(sqlStatement))
+        return true
 
-    # Java overloaded method: Python keeps the last definition
-    def addDbUser(self, db: str, userName: str, password: str) -> bool:
+method addDbUser*(this: AbDatabaseManagement, db: string, userName: string, password: string): bool {.base, discardable.} =
         try:
-            self.addDbUser(self.AT_LOCALHOST, db, userName, password)
-            hostName: str = self.getHostName()
-            if hostName is not None:
-                self.addDbUser(hostName, db, userName, password)
-            return True
-        except Exception as e:
-            self.logUtil.put(self.UNABLE_TO_CREATE_USER + userName, self, self.METHOD_ADD_USER, e)
-            return False
-    
+            this.addDbUser(this.AT_LOCALHOST, db, userName, password)
+            var hostName: string = this.getHostName()
+            if (not jIsNil(hostName)):
+                this.addDbUser(hostName, db, userName, password)
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfAbDatabaseManagement.put(jstr(this.UNABLE_TO_CREATE_USER) & jstr(userName), this, this.METHOD_ADD_USER, e)
+            return false
 
-    def addDb(self, db: str) -> bool:
+method addDb*(this: AbDatabaseManagement, db: string): bool {.base, discardable.} =
         try:
-            sqlStatement: str = str(self.sqlStrings.CREATE_DATABASE) + db
-            self.sqlCommandLog.append(sqlStatement)
-            self.sqlCommandLog.append(self.commonSeps.NEW_LINE)
-            super().executeSQLStatement(sqlStatement)
-            return True
-        except Exception as e:
-            self.logUtil.put(self.UNABLE_TO_CREATE_DATABASE + db, self, self.METHOD_ADD_DB, e)
-            return False
-# from java.net.InetAddress import InetAddress
-# from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonStrings import CommonStrings
+            var sqlStatement: string = jstr(this.sqlStrings.CREATE_DATABASE) & jstr(db)
+            this.sqlCommandLog.append(sqlStatement)
+            this.sqlCommandLog.append(this.commonSeps.NEW_LINE)
+            jSuperStatement(procCall AbSqlBean(this).executeSQLStatement(sqlStatement))
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfAbDatabaseManagement.put(jstr(this.UNABLE_TO_CREATE_DATABASE) & jstr(db), this, this.METHOD_ADD_DB, e)
+            return false
 
+when declared(newAbDatabaseManagementHook1):
+    newAbDatabaseManagementHook1 = proc (databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): AbSqlBean = newAbDatabaseManagement(databaseConnectionInfoInterface)
+
+when declared(newAbDatabaseManagementHook1):
+    newAbDatabaseManagementHook1 = proc (connectionInfo: DbConnectionInfo): AbSqlBean = newAbDatabaseManagement(connectionInfo)
 

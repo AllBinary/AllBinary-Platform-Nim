@@ -1,144 +1,160 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.resource
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import android/app/Activity as ActivityModule
+export ActivityModule
+import android/content/Context as ContextModule
+export ContextModule
+import android/content/res/Resources as ResourcesModule
+export ResourcesModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
 
 #Android
-class ResourceUtil:
-    instance: ResourceUtil = None
+type
+    ResourceUtil* = ref object of JObject
+        logUtil*: LogUtil
+        context*: JObject
+        resources*: JObject
+        hashMap*: ABHashtable
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.context: object = NullUtil.getInstance().NULL_OBJECT
-        self.resources: object = NullUtil.getInstance().NULL_OBJECT
-        self.hashMap: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-    
+proc newResourceUtil*(): ResourceUtil
+proc initResourceUtil*(this: ResourceUtil)
+proc getInstance*(t: typedesc[ResourceUtil]): ResourceUtil {.discardable.}
+method setLoadingPaths*(this: ResourceUtil, path: string, ext: string) {.base.}
+method getContext*(this: ResourceUtil): Context {.base, discardable.}
+method setContextFromActivity*(this: ResourceUtil, activity: Activity) {.base.}
+method setContext*(this: ResourceUtil, aContext: Context) {.base.}
+method getResourceId*(this: ResourceUtil, resource: string): int32 {.base, discardable.}
+method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.}
+method containsDuplicate*(this: ResourceUtil, resource: string, value: int32): bool {.base, discardable.}
+method setResources*(this: ResourceUtil, resources: Resources) {.base.}
+method getResourceAsStream*(this: ResourceUtil, resource: string): InputStream {.base, discardable.}
 
-    @staticmethod
-    def getInstance() -> ResourceUtil:
+import org/allbinary/debug/DebugFactory as DebugFactoryModule
+export DebugFactoryModule
+import org/allbinary/debug/NoDebug as NoDebugModule
+export NoDebugModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/HashtableUtil as HashtableUtilModule
+export HashtableUtilModule
+
+var ResourceUtil_instanceValue: ResourceUtil
+var ResourceUtil_instanceSet = false
+proc instance*(t: typedesc[ResourceUtil]): ResourceUtil =
+    if not ResourceUtil_instanceSet:
+        ResourceUtil_instanceSet = true
+        ResourceUtil_instanceValue = newResourceUtil()
+    ResourceUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsResourceUtil(this: ResourceUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.context = NullUtil.getInstance().NULL_OBJECT
+    this.resources = NullUtil.getInstance().NULL_OBJECT
+    this.hashMap = StdUtil.getInstance().createHashtable()
+    discard
+
+proc getInstance*(t: typedesc[ResourceUtil]): ResourceUtil {.discardable.} =
         return ResourceUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initResourceUtil*(this: ResourceUtil) =
+        this.initFieldsResourceUtil()
+        discard
 
-    def setLoadingPaths(self, path: str, ext: str) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil.putF(CommonStrings.getInstance().NOT_IMPLEMENTED, self, "setLoadingPaths")
-    
+proc newResourceUtil*(): ResourceUtil =
+    result = ResourceUtil()
+    initResourceUtil(result)
 
-    def getContext(self) -> Context:
-        from android.content.Context import Context
-        return self.context
-    
+method setLoadingPaths*(this: ResourceUtil, path: string, ext: string) {.base.} =
+        this.logUtil.putF(CommonStrings.getInstance().NOT_IMPLEMENTED, this, "setLoadingPaths")
 
-    def setContextFromActivity(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        self.context = activity
-    
+method getContext*(this: ResourceUtil): Context {.base, discardable.} =
+        return Context(JObject(this.context))
 
-    def setContext(self, aContext: Context) -> None:
-        from android.content.Context import Context
-        self.context = aContext
-    
+method setContextFromActivity*(this: ResourceUtil, activity: Activity) {.base.} =
+        this.context = activity
 
-    def getResourceId(self, resource: str) -> int:
-        from org.allbinary.debug.DebugFactory import DebugFactory
-        from org.allbinary.debug.NoDebug import NoDebug
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        value: int = self.hashMap.get(resource)
+method setContext*(this: ResourceUtil, aContext: Context) {.base.} =
+        this.context = aContext
+
+method getResourceId*(this: ResourceUtil, resource: string): int32 {.base, discardable.} =
+        let value: int32 = jUnboxInteger(this.hashMap.get(resource))
         if DebugFactory.getInstance() != NoDebug.getInstance():
-            PreLogUtil.put(str(StringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(str(value))), self, "getResourceId")
+            PreLogUtil.put(newStringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(value.toString()).toString(), this, "getResourceId")
         return value
-    
 
-    def addResource(self, resource: str, value: int) -> None:
-        from org.allbinary.debug.DebugFactory import DebugFactory
-        from org.allbinary.debug.NoDebug import NoDebug
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
+method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.} =
         if DebugFactory.getInstance() != NoDebug.getInstance():
-            PreLogUtil.put(str(StringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(str(value))), self, "addResource")
-            if self.containsDuplicate(resource, value):
-                ForcedLogUtil.log(str(StringMaker().append("Found Duplicate Resource: ").append(resource)), self)
-        self.hashMap.put(resource, value)
-    
+            PreLogUtil.put(newStringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(value.toString()).toString(), this, "addResource")
+            if this.containsDuplicate(resource, value):
+                ForcedLogUtil.log(newStringMaker().append("Found Duplicate Resource: ").append(resource).toString(), this)
+        this.hashMap.put(resource, value)
 
-    def containsDuplicate(self, resource: str, value: int) -> bool:
-        from org.allbinary.util.HashtableUtil import HashtableUtil
-        objectArray: list[object] = HashtableUtil.getInstance().getKeysAsArray(self.hashMap)
-        index = len(objectArray)
-        while (index := index - 1) >= 0:
-            integer: int = self.hashMap.get(objectArray[index])
-            if resource != objectArray[index]:
-                if value != integer:
-                    if int(value) == int(integer):
-                        return True
-        return False
-    
+method containsDuplicate*(this: ResourceUtil, resource: string, value: int32): bool {.base, discardable.} =
+        var objectArray: JArray[JObject] = HashtableUtil.getInstance().getKeysAsArray(this.hashMap)
+        block:
+            var index: int32 = objectArray.length
+            while jPreDecrement(index) >= 0:
+                var integer: int32 = jUnboxInteger(this.hashMap.get(JObject(JObject(objectArray[index]))))
+                if resource != objectArray[index]:
+                    if value != integer:
+                        if value.intValue() == integer.intValue():
+                            return true
+        return false
 
-    def setResources(self, resources: Resources) -> None:
-        from android.content.res.Resources import Resources
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append("Resource Loader: ").append(type(resources).__module__ + "." + type(resources).__qualname__)), self, "setResources")
-        self.resources = resources
-    
+method setResources*(this: ResourceUtil, resources: Resources) {.base.} =
+        this.logUtil.putF(newStringMaker().append("Resource Loader: ").append(jClassName(resources)).toString(), this, "setResources")
+        this.resources = resources
 
-    # throws Exception
-    def getResourceAsStream(self, resource: str) -> InputStream:
-        from java.io.InputStream import InputStream
-        from android.content.res.Resources import Resources
-        integer: int = self.hashMap.get(resource)
-        id: int = int(integer)
-        resources: Resources = (self.resources)
-        inputStream: InputStream = resources.openRawResource(id)
-        if inputStream is not None:
+method getResourceAsStream*(this: ResourceUtil, resource: string): InputStream {.base, discardable.} =
+        let integer: int32 = jUnboxInteger(this.hashMap.get(resource))
+        let id: int32 = integer.intValue()
+        let resources: Resources = (Resources(JObject(this.resources)))
+        let inputStream: InputStream = resources.openRawResource(id)
+        if (not jIsNil(inputStream)):
             return inputStream
         return inputStream
-# from java.io.InputStream import InputStream
-# from android.app.Activity import Activity
-# from android.content.Context import Context
-# from android.content.res.Resources import Resources
-# from org.allbinary.debug.DebugFactory import DebugFactory
-# from org.allbinary.debug.NoDebug import NoDebug
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.HashtableUtil import HashtableUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckResourceUtil() {.used.} =
+        discard ResourceUtil.getInstance()
+        discard ResourceUtil.instance
 
-def _ResourceUtil_instance() -> object:
-    return ResourceUtil()
-
-lazy_static(ResourceUtil, "instance", _ResourceUtil_instance)
 

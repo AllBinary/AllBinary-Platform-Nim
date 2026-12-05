@@ -1,42 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.gui
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/image/gui/ImageIcon as ImageIconModule
+export ImageIconModule
 
-from org.allbinary.image.gui.ImageIcon import ImageIcon
+type
+    ImageIconUnique* = ref object of ImageIcon
+        id*: int32
+
+proc newImageIconUnique*(bufferedImage: BufferedImage, index: int32): ImageIconUnique
+proc initImageIconUnique*(this: ImageIconUnique, bufferedImage: BufferedImage, index: int32)
+method getId*(this: ImageIconUnique): int32 {.discardable.}
+method setId*(this: ImageIconUnique, id: int32)
 
 
-class ImageIconUnique(ImageIcon):
 
-    def _init_fields(self) -> None:
-        self.id: int = 0
-    
+# Java field initializers run after the base initializer
+proc initFieldsImageIconUnique(this: ImageIconUnique) =
+    this.id = 0
+    discard
 
-    def __init__(self, bufferedImage: BufferedImage, index: int) -> None:
-        super().__init__(bufferedImage)
-        self._init_fields()
-        self.setId(index)
-    
+proc initImageIconUnique*(this: ImageIconUnique, bufferedImage: BufferedImage, index: int32) =
+        initImageIcon(this, bufferedImage)
+        this.initFieldsImageIconUnique()
+        this.setId(index)
 
-    def getId(self) -> int:
-        return self.id
-    
+proc newImageIconUnique*(bufferedImage: BufferedImage, index: int32): ImageIconUnique =
+    result = ImageIconUnique()
+    initImageIconUnique(result, bufferedImage, index)
 
-    def setId(self, id: int) -> None:
-        self.id = id
-# from java.awt.image.BufferedImage import BufferedImage
-# from javax.swing import *
+method getId*(this: ImageIconUnique): int32 {.discardable.} =
+        return this.id
 
+method setId*(this: ImageIconUnique, id: int32) =
+        this.id = id
+
+when declared(newImageIconUniqueHook2):
+    newImageIconUniqueHook2 = proc (bufferedImage: BufferedImage, index: int32): ImageIcon = newImageIconUnique(bufferedImage, index)
 

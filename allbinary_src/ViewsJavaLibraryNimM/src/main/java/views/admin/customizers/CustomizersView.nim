@@ -1,109 +1,139 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package views.admin.customizers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Arrays as ArraysModule
+export ArraysModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    CustomizersView* = ref object of HttpStoreComponentView
+        logUtilOfCustomizersView*: LogUtil
+        commonStringsOfCustomizersView*: CommonStrings
+        customizersVector*: BasicArrayList
+
+converter jAsDomNodeInterface*(value: CustomizersView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newCustomizersView*(transformInfoInterface: TransformInfoInterface): CustomizersView
+proc initCustomizersView*(this: CustomizersView, transformInfoInterface: TransformInfoInterface)
+method toXmlNode*(this: CustomizersView, document: Document): Node {.base, discardable.}
+method addDomNodeInterfaces*(this: CustomizersView) {.base.}
+method view*(this: CustomizersView): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/data/tables/transform/info/TransformInfoEntityBuilder as TransformInfoEntityBuilderModule
+export TransformInfoEntityBuilderModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/control/sort/StringComparator as StringComparatorModule
+export StringComparatorModule
+import org/allbinary/logic/visual/transform/info/CustomizerTransformInfoData as CustomizerTransformInfoDataModule
+export CustomizerTransformInfoDataModule
+import org/allbinary/logic/visual/transform/template/customizer/TransformTemplateCustomizerData as TransformTemplateCustomizerDataModule
+export TransformTemplateCustomizerDataModule
+import org/allbinary/logic/visual/transform/template/customizer/TransformTemplateCustomizersData as TransformTemplateCustomizersDataModule
+export TransformTemplateCustomizersDataModule
+import org/allbinary/logic/visual/transform/template/customizer/bodies/BodyData as BodyDataModule
+export BodyDataModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData as TitleDataModule
+export TitleDataModule
+import org/allbinary/logic/visual/transform/template/util/TransformTemplateCustomizerUtil as TransformTemplateCustomizerUtilModule
+export TransformTemplateCustomizerUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CustomizersView(HttpStoreComponentView, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.customizersVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsCustomizersView(this: CustomizersView) =
+    this.logUtilOfCustomizersView = LogUtil.getInstance()
+    this.commonStringsOfCustomizersView = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.customizersVector = TransformInfoEntityBuilder.getInstance().getNames(self.getWeblisketSession().getStoreName())
-    
+proc initCustomizersView*(this: CustomizersView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsCustomizersView()
+        this.customizersVector = TransformInfoEntityBuilder.getInstance().getNames(this.getWeblisketSession().getStoreName())
 
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.control.sort.StringComparator import StringComparator
-        from org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData import CustomizerTransformInfoData
-        from org.allbinary.logic.visual.transform.template.customizer.TransformTemplateCustomizerData import TransformTemplateCustomizerData
-        from org.allbinary.logic.visual.transform.template.customizer.TransformTemplateCustomizersData import TransformTemplateCustomizersData
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil import TransformTemplateCustomizerUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc newCustomizersView*(transformInfoInterface: TransformInfoInterface): CustomizersView =
+    result = CustomizersView()
+    initCustomizersView(result, transformInfoInterface)
+
+method toXmlNode*(this: CustomizersView, document: Document): Node {.base, discardable.} =
         try:
-            node: Node = document.createElement(TransformTemplateCustomizersData.NAME)
-            unsortedCustomizerViewVector: BasicArrayList = BasicArrayListD()
-            size: int = self.customizersVector.size()
-            for index in range(0, size):
-                viewName: str = self.customizersVector.get(index)
-                if viewName.find(CustomizerTransformInfoData.NAME) > 0 and viewName.find(self.GLOBALS2.EDIT) > 0 and viewName.find(BodyData.getInstance().VIEWNAMEKEY) > 0 and viewName.find(TitleData.getInstance().VIEWNAMEKEY) > 0:
-                    unsortedCustomizerViewVector.add(viewName)
-            objectArray: list[object] = unsortedCustomizerViewVector.toArray()
-            Arrays.sort(objectArray, StringComparator())
-            for index in range(0, len(objectArray)):
-                viewName: str = objectArray[index]
-                viewNameNode: Node = ModDomHelper.createNameValueNodes(document, TransformTemplateCustomizerData.NAME, viewName, TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, self.getWeblisketSession().getStoreName()))
-                node.appendChild(viewNameNode)
+            let node: Node = document.createElement(TransformTemplateCustomizersData.NAME)
+            let unsortedCustomizerViewVector: BasicArrayList = newBasicArrayListD()
+            let size: int32 = this.customizersVector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    let viewName: string = jstr(this.customizersVector.get(index))
+                    if jIndexOf(viewName, CustomizerTransformInfoData.NAME) > 0 and jIndexOf(viewName, GLOBALS2.EDIT) > 0 and jIndexOf(viewName, BodyData.getInstance().VIEWNAMEKEY) > 0 and jIndexOf(viewName, TitleData.getInstance().VIEWNAMEKEY) > 0:
+                        unsortedCustomizerViewVector.add(viewName)
+            let objectArray: JArray[JObject] = cast[JArray[JObject]](unsortedCustomizerViewVector.toArray())
+            Arrays.sort(objectArray, newStringComparator())
+            block:
+                var index: int32 = 0
+                while index < objectArray.length:
+                    defer: index = index +% 1
+                    let viewName: string = jstr(objectArray[index])
+                    let viewNameNode: Node = ModDomHelper.createNameValueNodes(document, TransformTemplateCustomizerData.NAME, viewName, TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, this.getWeblisketSession().getStoreName()))
+                    node.appendChild(viewNameNode)
             return node
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtilOfCustomizersView.put(this.commonStringsOfCustomizersView.FAILURE, this, "toXmlNode", e)
+            return nil
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method addDomNodeInterfaces*(this: CustomizersView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: CustomizersView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfCustomizersView.put(this.commonStringsOfCustomizersView.EXCEPTION, this, "view()", e)
             raise e
-# from java.util.Arrays import Arrays
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.sort.StringComparator import StringComparator
-# from org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData import CustomizerTransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.template.customizer.TransformTemplateCustomizerData import TransformTemplateCustomizerData
-# from org.allbinary.logic.visual.transform.template.customizer.TransformTemplateCustomizersData import TransformTemplateCustomizersData
-# from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-# from org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil import TransformTemplateCustomizerUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newCustomizersViewHook1):
+    newCustomizersViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newCustomizersView(transformInfoInterface)
 

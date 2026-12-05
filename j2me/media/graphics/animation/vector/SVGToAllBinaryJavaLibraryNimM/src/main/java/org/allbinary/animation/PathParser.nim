@@ -53,7 +53,7 @@ proc tokenize*(t: typedesc[PathParser], d: string): JArray[string] {.discardable
                     sb.append(c)
         if sb.length() > 0:
             tokens.add(sb.toString())
-        let res: JArray[string] = newJArray[string](tokens.size(), default(string))
+        let res: JArray[string] = newJArray[system.string](tokens.size(), "")
         jFillStrings(res, tokens.toArrayType(jObjectArrayOf(res)))
         return res
 
@@ -154,4 +154,11 @@ proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: J
 proc isCommand*(t: typedesc[PathParser], tok: string): bool {.discardable.} =
         var c: uint16 = jCharAt(tok, 0)
         return jIndexOf("MmLlVvCcZz", c) >= 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckPathParser() {.used.} =
+        discard PathParser.tokenize(default(string))
+        discard PathParser.parsePath(default(string), default(JArray[int32]), default(JArray[int32]), default(int32))
+        discard PathParser.isCommand(default(string))
+
 

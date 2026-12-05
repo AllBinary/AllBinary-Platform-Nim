@@ -1,40 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.constraints
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/input/automation/module/ImageComparatorConstraints as ImageComparatorConstraintsModule
+export ImageComparatorConstraintsModule
+import org/allbinary/input/automation/module/generic/constraints/Color as ColorModule
+export ColorModule
 
-from org.allbinary.input.automation.module.ImageComparatorConstraints import ImageComparatorConstraints
+type
+    NoImageComparatorConstraints* = ref object of ImageComparatorConstraints
+
+proc newNoImageComparatorConstraints*(): NoImageComparatorConstraints
+proc initNoImageComparatorConstraints*(this: NoImageComparatorConstraints)
+method isColorAllowed*(this: NoImageComparatorConstraints, frame: int32, point: GPoint, color: Color): bool {.discardable.}
+method isImageValid*(this: NoImageComparatorConstraints, bufferedImage: BufferedImage): bool {.discardable.}
 
 
-class NoImageComparatorConstraints(ImageComparatorConstraints):
-    
 
-    def __init__(self) -> None:
-        super().__init__(1)
-        self.setMaxNonMatchingPixelDeltas(2147483647)
-    
+proc initNoImageComparatorConstraints*(this: NoImageComparatorConstraints) =
+        initImageComparatorConstraints(this, 1)
+        this.setMaxNonMatchingPixelDeltas(Integer.MAX_VALUE)
 
-    def isColorAllowed(self, frame: int, point: GPoint, color: Color) -> bool:
-        from org.allbinary.graphics.GPoint import GPoint
-        return True
-    
+proc newNoImageComparatorConstraints*(): NoImageComparatorConstraints =
+    result = NoImageComparatorConstraints()
+    initNoImageComparatorConstraints(result)
 
-    def isImageValid(self, bufferedImage: BufferedImage) -> bool:
-        return True
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.graphics.GPoint import GPoint
+method isColorAllowed*(this: NoImageComparatorConstraints, frame: int32, point: GPoint, color: Color): bool {.discardable.} =
+        return true
 
+method isImageValid*(this: NoImageComparatorConstraints, bufferedImage: BufferedImage): bool {.discardable.} =
+        return true
+
+when declared(newNoImageComparatorConstraintsHook0):
+    newNoImageComparatorConstraintsHook0 = proc (): ImageComparatorConstraints = newNoImageComparatorConstraints()
 

@@ -38,6 +38,7 @@ proc newBasicWeaponPartCircularPool*(): BasicWeaponPartCircularPool
 method init*(this: BasicWeaponPartCircularPool, basicWeaponPartFactoryInterface: BasicWeaponPartFactoryInterface) {.base.}
 method getInstance*(this: BasicWeaponPartCircularPool, sourceLayerInterface: AllBinaryLayer, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): BasicWeaponPart {.base, discardable.}
 
+
 var BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue: BasicWeaponPartCircularPool
 var BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet = false
 proc NULL_BASIC_WEAPON_PART_CIRCULAR_POOL*(t: typedesc[BasicWeaponPartCircularPool]): BasicWeaponPartCircularPool =
@@ -45,6 +46,7 @@ proc NULL_BASIC_WEAPON_PART_CIRCULAR_POOL*(t: typedesc[BasicWeaponPartCircularPo
         BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet = true
         BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue = newBasicWeaponPartCircularPool()
     BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicWeaponPartCircularPool(this: BasicWeaponPartCircularPool) =
@@ -64,4 +66,9 @@ method init*(this: BasicWeaponPartCircularPool, basicWeaponPartFactoryInterface:
 method getInstance*(this: BasicWeaponPartCircularPool, sourceLayerInterface: AllBinaryLayer, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): BasicWeaponPart {.base, discardable.} =
         this.basicWeaponPart.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
         return this.basicWeaponPart
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicWeaponPartCircularPool() {.used.} =
+        discard BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL
+
 

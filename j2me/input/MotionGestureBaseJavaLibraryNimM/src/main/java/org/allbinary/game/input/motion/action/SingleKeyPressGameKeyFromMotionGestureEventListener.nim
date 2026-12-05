@@ -33,6 +33,7 @@ type
 proc newSingleKeyPressGameKeyFromMotionGestureEventListener*(): SingleKeyPressGameKeyFromMotionGestureEventListener
 method onEvent*(this: SingleKeyPressGameKeyFromMotionGestureEventListener, eventObject: AllBinaryEventObject)
 method onCompleteMotionGestureInputEvent*(this: SingleKeyPressGameKeyFromMotionGestureEventListener, completeMotionGestureInputEvent: CompleteMotionGestureInputEvent)
+
 import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
 export GameKeyEventModule
 import org/allbinary/game/input/event/PressGameKeyEventHandler as PressGameKeyEventHandlerModule

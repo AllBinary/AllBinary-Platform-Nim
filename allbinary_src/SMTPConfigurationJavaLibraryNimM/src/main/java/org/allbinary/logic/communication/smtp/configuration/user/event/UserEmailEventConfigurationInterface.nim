@@ -1,43 +1,42 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    UserEmailEventConfigurationInterface* = ref object of JObject
+
+proc newUserEmailEventConfigurationInterface*(): UserEmailEventConfigurationInterface = UserEmailEventConfigurationInterface()
 
 
 
-# Java interface
-class UserEmailEventConfigurationInterface:
-    
+method getName*(this: UserEmailEventConfigurationInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method setName*(this: UserEmailEventConfigurationInterface, name: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
 
-    def setName(self, name: str) -> None:
-        raise NotImplementedError()
-    
+method getEventListenerClassPath*(this: UserEmailEventConfigurationInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getEventListenerClassPath")
 
-    def getEventListenerClassPath(self) -> str:
-        raise NotImplementedError()
-    
+method setEventListenerClassPath*(this: UserEmailEventConfigurationInterface, eventListenerClassPath: string) {.base.} =
+        raise newJException("AbstractMethodError", "setEventListenerClassPath")
 
-    def setEventListenerClassPath(self, eventListenerClassPath: str) -> None:
-        raise NotImplementedError()
-    
-
-    def log(self) -> str:
-        raise NotImplementedError()
-
+method log*(this: UserEmailEventConfigurationInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "log")
 

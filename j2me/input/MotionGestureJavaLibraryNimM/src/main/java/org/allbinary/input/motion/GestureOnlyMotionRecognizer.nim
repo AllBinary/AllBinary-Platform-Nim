@@ -34,8 +34,6 @@ proc initGestureOnlyMotionRecognizer*(this: GestureOnlyMotionRecognizer)
 method processStartMotionEvent*(this: GestureOnlyMotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32)
 method processEndMotionEvent*(this: GestureOnlyMotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32)
 method processDraggedMotionEvent*(this: GestureOnlyMotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32)
-import org/allbinary/graphics/CustomGPoint as CustomGPointModule
-export CustomGPointModule
 
 var GestureOnlyMotionRecognizer_indexValue: int32
 var GestureOnlyMotionRecognizer_indexSet = false
@@ -47,6 +45,10 @@ proc index*(t: typedesc[GestureOnlyMotionRecognizer]): int32 =
 proc `index=`*(t: typedesc[GestureOnlyMotionRecognizer], value: int32) =
     GestureOnlyMotionRecognizer_indexSet = true
     GestureOnlyMotionRecognizer_indexValue = value
+
+import org/allbinary/graphics/CustomGPoint as CustomGPointModule
+export CustomGPointModule
+
 var GestureOnlyMotionRecognizer_pointCircularPoolValue: GPointCircularPool
 var GestureOnlyMotionRecognizer_pointCircularPoolSet = false
 proc pointCircularPool*(t: typedesc[GestureOnlyMotionRecognizer]): GPointCircularPool =
@@ -54,6 +56,7 @@ proc pointCircularPool*(t: typedesc[GestureOnlyMotionRecognizer]): GPointCircula
         GestureOnlyMotionRecognizer_pointCircularPoolSet = true
         GestureOnlyMotionRecognizer_pointCircularPoolValue = newGPointCircularPool(40)
     GestureOnlyMotionRecognizer_pointCircularPoolValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGestureOnlyMotionRecognizer(this: GestureOnlyMotionRecognizer) =
@@ -88,6 +91,11 @@ method processDraggedMotionEvent*(this: GestureOnlyMotionRecognizer, x: int32, y
         point.setX(x)
         point.setY(y)
         this.motionGestureRecognizer.processDraggedMotionEvent(point, deviceId, modifiers)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGestureOnlyMotionRecognizer() {.used.} =
+        discard GestureOnlyMotionRecognizer.pointCircularPool
+
 
 when declared(newGestureOnlyMotionRecognizerHook0):
     newGestureOnlyMotionRecognizerHook0 = proc (): MotionRecognizer = newGestureOnlyMotionRecognizer()

@@ -1,111 +1,136 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.includes.style.css.template.retail
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/customizer/includes/style/css/CssCustomizerView as CssCustomizerViewModule
+export CssCustomizerViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.modules.storefront.customizer.includes.style.css.CssCustomizerView import CssCustomizerView
+type
+    InsertCssValidationView* = ref object of CssCustomizerView
+        logUtilOfInsertCssValidationView*: LogUtil
+
+converter jAsValidationComponentInterface*(value: InsertCssValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: InsertCssValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: InsertCssValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: InsertCssValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: InsertCssValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newInsertCssValidationView*(transformInfoInterface: TransformInfoInterface): InsertCssValidationView
+proc initInsertCssValidationView*(this: InsertCssValidationView, transformInfoInterface: TransformInfoInterface)
+method toXmlDoc*(this: InsertCssValidationView): Document {.discardable.}
+method isValid*(this: InsertCssValidationView): bool {.base, discardable.}
+method validationInfo*(this: InsertCssValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: InsertCssValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: InsertCssValidationView, document: Document): Node {.base, discardable.}
+method view*(this: InsertCssValidationView): string {.discardable.}
+method getTransformInfoInterface*(this: InsertCssValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/http/request/NameSpaceRequestParams as NameSpaceRequestParamsModule
+export NameSpaceRequestParamsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/template/customizer/includes/style/css/template/retail/CssStyleValidation as CssStyleValidationModule
+export CssStyleValidationModule
+import views/business/context/modules/storefront/customizer/CustomizerUtil as CustomizerUtilModule
+export CustomizerUtilModule
+import views/business/context/modules/storefront/customizer/StoreCustomizerComponentUtil as StoreCustomizerComponentUtilModule
+export StoreCustomizerComponentUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InsertCssValidationView(CssCustomizerView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsInsertCssValidationView(this: InsertCssValidationView) =
+    this.logUtilOfInsertCssValidationView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initInsertCssValidationView*(this: InsertCssValidationView, transformInfoInterface: TransformInfoInterface) =
+        initCssCustomizerView(this, transformInfoInterface)
+        this.initFieldsInsertCssValidationView()
+        var requestHashMap: HashMap = newNameSpaceRequestParams(this.getPageContext()).toHashMap()
+        this.styleValidationInterface = newCssStyleValidation(requestHashMap)
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParams import NameSpaceRequestParams
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation import CssStyleValidation
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        requestHashMap: HashMap = NameSpaceRequestParams(self.getPageContext()).toHashMap()
-        self.styleValidationInterface = CssStyleValidation(requestHashMap)
-    
+proc newInsertCssValidationView*(transformInfoInterface: TransformInfoInterface): InsertCssValidationView =
+    result = InsertCssValidationView()
+    initInsertCssValidationView(result, transformInfoInterface)
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toXmlDoc*(this: InsertCssValidationView): Document {.discardable.} =
+        return nil
 
-    def isValid(self) -> bool:
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
+method isValid*(this: InsertCssValidationView): bool {.base, discardable.} =
         try:
-            isValid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Started Validation", self, self.commonStrings.IS_VALID)
-            if isValid == True:
-                CustomizerUtil.getInstance().insert(self.getTransformInfoInterface(), self.styleValidationInterface)
+            var isValid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfInsertCssValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID)
+            if isValid == true:
+                CustomizerUtil.getInstance().insert(this.getTransformInfoInterface(), DomNodeInterface(JObject(this.styleValidationInterface)))
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertCssValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: InsertCssValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertCssValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: InsertCssValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: InsertCssValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def view(self) -> str:
-        from views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil import StoreCustomizerComponentUtil
+method view*(this: InsertCssValidationView): string {.discardable.} =
         try:
-            return StoreCustomizerComponentUtil.getInstance().generate(self.abeClientInformation, self.getTransformInfoInterface())
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            return StoreCustomizerComponentUtil.getInstance().generate(this.abeClientInformation, this.getTransformInfoInterface())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfInsertCssValidationView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-# from org.allbinary.logic.communication.http.request.NameSpaceRequestParams import NameSpaceRequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation import CssStyleValidation
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
-# from views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil import StoreCustomizerComponentUtil
+method getTransformInfoInterface*(this: InsertCssValidationView): TransformInfoInterface {.discardable.} =
+        return procCall CssCustomizerView(this).getTransformInfoInterface()
 
+when declared(newInsertCssValidationViewHook1):
+    newInsertCssValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): CssCustomizerView = newInsertCssValidationView(transformInfoInterface)
 

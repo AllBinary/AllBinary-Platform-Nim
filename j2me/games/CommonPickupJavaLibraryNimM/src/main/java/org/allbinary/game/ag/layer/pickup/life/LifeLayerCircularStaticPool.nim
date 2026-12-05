@@ -30,6 +30,7 @@ type
 proc newLifeLayerCircularStaticPool*(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32): LifeLayerCircularStaticPool
 proc initLifeLayerCircularStaticPool*(this: LifeLayerCircularStaticPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32)
 method visit*(this: LifeLayerCircularStaticPool, sourceLayerInterface: AllBinaryLayer) {.base.}
+
 import org/allbinary/game/ag/life/Life as LifeModule
 export LifeModule
 import org/allbinary/game/ag/life/LifeInterfaceCompositeInterface as LifeInterfaceCompositeInterfaceModule

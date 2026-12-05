@@ -1,93 +1,117 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.bundle.logic.system.loader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/io/ByteArrayInputStream as ByteArrayInputStreamModule
+export ByteArrayInputStreamModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/AbCryptUtil as AbCryptUtilModule
+export AbCryptUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    CryptService* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        abCryptUtil*: AbCryptUtil
+
+proc newCryptService*(): CryptService
+proc initCryptService*(this: CryptService)
+method getDecryptedInputStream*(this: CryptService, abeClientInformation: AbeClientInformationInterface, name: string, inputStream: InputStream): InputStream {.base, discardable.}
+method showLicenseDialog*(this: CryptService, abeClientInformation: AbeClientInformationInterface, e: JException) {.base.}
+
+import org/allbinary/globals/Globals as GlobalsModule
+export GlobalsModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/gui/dialog/BasicTextJDialog as BasicTextJDialogModule
+export BasicTextJDialogModule
+import org/allbinary/gui/dialog/ExitCloseListener as ExitCloseListenerModule
+export ExitCloseListenerModule
+import org/allbinary/logic/system/security/AbKeys as AbKeysModule
+export AbKeysModule
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterface as AbeLicenseInterfaceModule
+export AbeLicenseInterfaceModule
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterfaceFactory as AbeLicenseInterfaceFactoryModule
+export AbeLicenseInterfaceFactoryModule
+import org/allbinary/logic/system/security/licensing/AbeNoLicense as AbeNoLicenseModule
+export AbeNoLicenseModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsCryptService(this: CryptService) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.abCryptUtil = AbCryptUtil.getInstance()
+    discard
 
-class CryptService:
+proc initCryptService*(this: CryptService) =
+        this.initFieldsCryptService()
+        Globals.getInstance().init(jClassName(this).getClassLoader(), "./")
+        this.logUtil.putF(jstr("Set Globals: ") & jstr(URLGLOBALS.getWebappPath()), this, this.commonStrings.CONSTRUCTOR)
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.AbCryptUtil import AbCryptUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.abCryptUtil: AbCryptUtil = AbCryptUtil.getInstance()
-    
+proc newCryptService*(): CryptService =
+    result = CryptService()
+    initCryptService(result)
 
-    def __init__(self) -> None:
-        from org.allbinary.globals.Globals import Globals
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        self._init_fields()
-        Globals.getInstance().init(type(self).getClassLoader(), "./")
-        self.logUtil.putF("Set Globals: " + str(self.URLGLOBALS.getWebappPath()), self, self.commonStrings.CONSTRUCTOR)
-    
-
-    def getDecryptedInputStream(self, abeClientInformation: AbeClientInformationInterface, name: str, inputStream: InputStream) -> InputStream:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.system.security.AbKeys import AbKeys
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getDecryptedInputStream*(this: CryptService, abeClientInformation: AbeClientInformationInterface, name: string, inputStream: InputStream): InputStream {.base, discardable.} =
         try:
-            key: str = AbKeys.getInstance().getKey(abeClientInformation, name)
-            decrypted: list[int] = self.abCryptUtil.decrypt(inputStream, key)
-            return ByteArrayInputStream(decrypted)
-        except LicensingException as e:
-            self.showLicenseDialog(abeClientInformation, e)
-        except Exception as e:
-            self.showLicenseDialog(abeClientInformation, e)
-        return None
-    
+            let key: string = AbKeys.getInstance().getKey(abeClientInformation, name)
+            let decrypted: JArray[int8] = this.abCryptUtil.decrypt(inputStream, key)
+            return newByteArrayInputStream(decrypted)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                this.showLicenseDialog(abeClientInformation, e)
+            else:
+                let e = jexception
+                this.showLicenseDialog(abeClientInformation, e)
+        return nil
 
-    def showLicenseDialog(self, abeClientInformation: AbeClientInformationInterface, e: Exception) -> None:
-        from org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
-        from org.allbinary.gui.dialog.ExitCloseListener import ExitCloseListener
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
-        from org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory import AbeLicenseInterfaceFactory
-        from org.allbinary.logic.system.security.licensing.AbeNoLicense import AbeNoLicense
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method showLicenseDialog*(this: CryptService, abeClientInformation: AbeClientInformationInterface, e: JException) {.base.} =
         try:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-            basicTextJDialog: BasicTextJDialog = BasicTextJDialog(str(e))
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
+            let basicTextJDialog: BasicTextJDialog = newBasicTextJDialog(e.getMessage())
             try:
-                abeLicenseInterface: AbeLicenseInterface = AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation)
-                if abeLicenseInterface != AbeNoLicense.getInstance():
+                let abeLicenseInterface: AbeLicenseInterface = AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation)
+                if (not jSame(abeLicenseInterface, AbeNoLicense.getInstance())):
                     if abeLicenseInterface.isValid():
                         basicTextJDialog.setText("Subscription Invalid")
-            except LicensingException as e2:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e2)
-            basicTextJDialog.addCloseListener(ExitCloseListener())
-            basicTextJDialog.setVisible(True)
-        except Exception as e3:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e3)
-# from java.io.ByteArrayInputStream import ByteArrayInputStream
-# from java.io.InputStream import InputStream
-# from org.allbinary.globals.Globals import Globals
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
-# from org.allbinary.gui.dialog.ExitCloseListener import ExitCloseListener
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.AbCryptUtil import AbCryptUtil
-# from org.allbinary.logic.system.security.AbKeys import AbKeys
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
-# from org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory import AbeLicenseInterfaceFactory
-# from org.allbinary.logic.system.security.licensing.AbeNoLicense import AbeNoLicense
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+            except CatchableError as jcaught:
+                let jexception = jToException(jcaught)
+                if jCatches(jexception, "LicensingException"):
+                    let e2 = LicensingException(jexception)
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e2)
+                else:
+                    raise jcaught
+            basicTextJDialog.addCloseListener(newExitCloseListener())
+            basicTextJDialog.setVisible(true)
+        except CatchableError as jcaught:
+            let e3 = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e3)
 

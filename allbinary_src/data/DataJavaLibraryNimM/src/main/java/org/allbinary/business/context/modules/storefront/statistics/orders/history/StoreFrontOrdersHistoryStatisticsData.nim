@@ -1,46 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StoreFrontOrdersHistoryStatisticsData* = ref object of JObject
+        NAME*: string
+        NUMBEROFORDERS*: string
+        SUBTOTAL*: string
+        SHIPPINGCOST*: string
+        TAXES*: string
+        TOTAL*: string
+
+proc newStoreFrontOrdersHistoryStatisticsData*(): StoreFrontOrdersHistoryStatisticsData
+proc initStoreFrontOrdersHistoryStatisticsData*(this: StoreFrontOrdersHistoryStatisticsData)
+proc getInstance*(t: typedesc[StoreFrontOrdersHistoryStatisticsData]): StoreFrontOrdersHistoryStatisticsData {.discardable.}
 
 
-class StoreFrontOrdersHistoryStatisticsData:
-    instance: StoreFrontOrdersHistoryStatisticsData = None
+var StoreFrontOrdersHistoryStatisticsData_instanceValue: StoreFrontOrdersHistoryStatisticsData
+var StoreFrontOrdersHistoryStatisticsData_instanceSet = false
+proc instance*(t: typedesc[StoreFrontOrdersHistoryStatisticsData]): StoreFrontOrdersHistoryStatisticsData =
+    if not StoreFrontOrdersHistoryStatisticsData_instanceSet:
+        StoreFrontOrdersHistoryStatisticsData_instanceSet = true
+        StoreFrontOrdersHistoryStatisticsData_instanceValue = newStoreFrontOrdersHistoryStatisticsData()
+    StoreFrontOrdersHistoryStatisticsData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "STOREFRONT_ORDERS_HISTORY_STATISTICS_NAME"
-        self.NUMBEROFORDERS: str = "STOREFRONT_ORDERS_HISTORY_STATISTICS_NUMBER_OF_ORDERS"
-        self.SUBTOTAL: str = "STOREFRONT_ORDERS_HISTORY_STATISTICS_SUBTOTAL"
-        self.SHIPPINGCOST: str = "STOREFRONT_ORDERS_HISTORY_STATISTICS_SHIPPINGCOST"
-        self.TAXES: str = "STOREFRONT_ORDERS_HISTORY_STATISTICS_TAXES"
-        self.TOTAL: str = "STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL"
-    
 
-    @staticmethod
-    def getInstance() -> StoreFrontOrdersHistoryStatisticsData:
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontOrdersHistoryStatisticsData(this: StoreFrontOrdersHistoryStatisticsData) =
+    this.NAME = "STOREFRONT_ORDERS_HISTORY_STATISTICS_NAME"
+    this.NUMBEROFORDERS = "STOREFRONT_ORDERS_HISTORY_STATISTICS_NUMBER_OF_ORDERS"
+    this.SUBTOTAL = "STOREFRONT_ORDERS_HISTORY_STATISTICS_SUBTOTAL"
+    this.SHIPPINGCOST = "STOREFRONT_ORDERS_HISTORY_STATISTICS_SHIPPINGCOST"
+    this.TAXES = "STOREFRONT_ORDERS_HISTORY_STATISTICS_TAXES"
+    this.TOTAL = "STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL"
+    discard
+
+proc getInstance*(t: typedesc[StoreFrontOrdersHistoryStatisticsData]): StoreFrontOrdersHistoryStatisticsData {.discardable.} =
         return StoreFrontOrdersHistoryStatisticsData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initStoreFrontOrdersHistoryStatisticsData*(this: StoreFrontOrdersHistoryStatisticsData) =
+        this.initFieldsStoreFrontOrdersHistoryStatisticsData()
+        discard
 
+proc newStoreFrontOrdersHistoryStatisticsData*(): StoreFrontOrdersHistoryStatisticsData =
+    result = StoreFrontOrdersHistoryStatisticsData()
+    initStoreFrontOrdersHistoryStatisticsData(result)
 
-def _StoreFrontOrdersHistoryStatisticsData_instance() -> object:
-    return StoreFrontOrdersHistoryStatisticsData()
+when defined(jStaticCheck):
+    proc jStaticCheckStoreFrontOrdersHistoryStatisticsData() {.used.} =
+        discard StoreFrontOrdersHistoryStatisticsData.getInstance()
+        discard StoreFrontOrdersHistoryStatisticsData.instance
 
-lazy_static(StoreFrontOrdersHistoryStatisticsData, "instance", _StoreFrontOrdersHistoryStatisticsData_instance)
 

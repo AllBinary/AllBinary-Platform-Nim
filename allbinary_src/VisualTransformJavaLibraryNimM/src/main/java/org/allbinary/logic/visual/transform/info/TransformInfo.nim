@@ -1,166 +1,276 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-import datetime
-from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+type
+    TransformInfo* = ref object of TransformInfoInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        abeClientInformation*: AbeClientInformationInterface
+        isChild*: bool
+        name*: string
+        storeName*: string
+        objectFileName*: string
+        anyType*: JObject
+        objectConfigFileName*: string
+        objectConfigInterface*: TransformInfoObjectConfigInterface
+        `template`*: string
+        templateFileName*: string
+        dataFileName*: string
+        data*: string
+
+proc newTransformInfo*(): TransformInfo
+proc newTransformInfo*(name: string): TransformInfo
+proc newTransformInfo*(name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): TransformInfo
+proc initTransformInfo*(this: TransformInfo)
+proc initTransformInfo*(this: TransformInfo, name: string)
+proc initTransformInfo*(this: TransformInfo, name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string)
+method override*(this: TransformInfo, hashMap: HashMap)
+method log*(this: TransformInfo): string {.discardable.}
+method setName*(this: TransformInfo, value: string)
+method setStoreName*(this: TransformInfo, value: string)
+method getStoreName*(this: TransformInfo): string {.discardable.}
+method setObject*(this: TransformInfo, anyType: JObject)
+method setObjectFile*(this: TransformInfo, value: string)
+method setTemplate*(this: TransformInfo, value: string)
+method setTemplateFile*(this: TransformInfo, value: string)
+method setObjectConfigFileName*(this: TransformInfo, value: string) {.base.}
+method setObjectConfigFile*(this: TransformInfo, value: string) {.base.}
+method setObjectConfig*(this: TransformInfo, value: string) {.base.}
+method setDataFile*(this: TransformInfo, value: string)
+method setData*(this: TransformInfo, value: string)
+method getName*(this: TransformInfo): string {.discardable.}
+method getObject*(this: TransformInfo): JObject {.discardable.}
+method getObjectFile*(this: TransformInfo): string {.discardable.}
+method getTemplate*(this: TransformInfo): string {.discardable.}
+method getTemplateFile*(this: TransformInfo): string {.discardable.}
+method getTemplateFilePath*(this: TransformInfo): AbPath {.discardable.}
+method getObjectConfigFilePath*(this: TransformInfo): AbPath {.base, discardable.}
+method getDataFilePath*(this: TransformInfo): AbPath {.discardable.}
+method getObjectConfigFile*(this: TransformInfo): string {.base, discardable.}
+method getData*(this: TransformInfo): string {.base, discardable.}
+method getDataDocument*(this: TransformInfo): Document {.discardable.}
+method getDataFile*(this: TransformInfo): string {.discardable.}
+method toHashMap*(this: TransformInfo): HashMap {.discardable.}
+method toVector*(this: TransformInfo): BasicArrayList {.discardable.}
+method getKey*(this: TransformInfo): JObject {.discardable.}
+method setChild*(this: TransformInfo)
+method isChild*(this: TransformInfo): bool {.discardable.}
+method getObjectConfigInterface*(this: TransformInfo): TransformInfoObjectConfigInterface {.discardable.}
+method setObjectConfigInterface*(this: TransformInfo, objectConfigInterface: TransformInfoObjectConfigInterface)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/crypt/Encoder as EncoderModule
+export EncoderModule
+import org/allbinary/logic/control/crypt/file/CryptFileReader as CryptFileReaderModule
+export CryptFileReaderModule
+import org/allbinary/logic/io/OutputTypeData as OutputTypeDataModule
+export OutputTypeDataModule
+import org/allbinary/logic/io/path/AbFilePath as AbFilePathModule
+export AbFilePathModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/visual/transform/info/data/TransformInfoDataData as TransformInfoDataDataModule
+export TransformInfoDataDataModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig as TransformInfoObjectConfigModule
+export TransformInfoObjectConfigModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactory as TransformInfoObjectConfigAndManipulatorFactoryModule
+export TransformInfoObjectConfigAndManipulatorFactoryModule
+import org/allbinary/logic/visual/transform/info/template/TransformInfoTemplateData as TransformInfoTemplateDataModule
+export TransformInfoTemplateDataModule
+import org/allbinary/logic/visual/transform/info/viewObject/TransformInfoObjectData as TransformInfoObjectDataModule
+export TransformInfoObjectDataModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
 
 
-class TransformInfo(TransformInfoInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.isChild: bool = False
-        self.name: str = None
-        self.storeName: str = None
-        self.objectFileName: str = None
-        self.anyType: object = None
-        self.objectConfigFileName: str = None
-        self.objectConfigInterface: TransformInfoObjectConfigInterface = None
-        self.template: str = None
-        self.templateFileName: str = None
-        self.dataFileName: str = None
-        self.data: str = StringUtil.getInstance().EMPTY_STRING
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 5:
-            self._constructor5(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfo(this: TransformInfo) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
+    this.isChild = false
+    this.name = ""
+    this.storeName = ""
+    this.objectFileName = ""
     
-
-    def _constructor0(self) -> None:
-        self._init_fields()
+    this.objectConfigFileName = ""
     
+    this.`template` = ""
+    this.templateFileName = ""
+    this.dataFileName = ""
+    this.data = StringUtil.getInstance().EMPTY_STRING
+    discard
 
-    def _constructor1(self, name: str) -> None:
-        self._init_fields()
-        self.setName(name)
-    
+proc initTransformInfo*(this: TransformInfo) =
+        this.initFieldsTransformInfo()
+        discard
 
-    def _constructor5(self, name: str, objectFileName: str, objectConfigFileName: str, templateFileName: str, dataFileName: str) -> None:
-        self._init_fields()
-        self.setName(name)
-        self.setObjectFile(objectFileName)
-        self.setObjectConfigFile(objectConfigFileName)
-        self.setTemplateFile(templateFileName)
-        self.setDataFile(dataFileName)
-    
+proc newTransformInfo*(): TransformInfo =
+    result = TransformInfo()
+    initTransformInfo(result)
 
-    # throws Exception
-    def override(self, hashMap: HashMap) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-        from org.allbinary.logic.io.OutputTypeData import OutputTypeData
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.data.TransformInfoDataData import TransformInfoDataData
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
-        from org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
-        from org.allbinary.logic.visual.transform.info.viewObject.TransformInfoObjectData import TransformInfoObjectData
-        transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        aName: str = hashMap.get(transformInfoData.NAME)
-        if not stringValidationUtil.isEmpty(aName):
-            self.name = aName
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            stringBuffer: StringMaker = StringMaker()
+proc initTransformInfo*(this: TransformInfo, name: string) =
+        this.initFieldsTransformInfo()
+        this.setName(name)
+
+proc newTransformInfo*(name: string): TransformInfo =
+    result = TransformInfo()
+    initTransformInfo(result, name)
+
+proc initTransformInfo*(this: TransformInfo, name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string) =
+        this.initFieldsTransformInfo()
+        this.setName(name)
+        this.setObjectFile(objectFileName)
+        this.setObjectConfigFile(objectConfigFileName)
+        this.setTemplateFile(templateFileName)
+        this.setDataFile(dataFileName)
+
+proc newTransformInfo*(name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): TransformInfo =
+    result = TransformInfo()
+    initTransformInfo(result, name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
+
+method override*(this: TransformInfo, hashMap: HashMap) =
+        var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        var aName: string = jstr(hashMap.get(transformInfoData.NAME))
+        if (not stringValidationUtil.isEmpty(aName)):
+            this.name = aName
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("TransformInfo properties overridden for: ")
-            stringBuffer.append(self.getName())
+            stringBuffer.append(this.getName())
             stringBuffer.append("\n properties: ")
-            stringBuffer.append(str(hashMap))
-            self.logUtil.putF(str(stringBuffer), self, "override(HashMap hashMap)")
-        aStoreName: str = hashMap.get(StoreFrontData.getInstance().NAME)
-        if not stringValidationUtil.isEmpty(aStoreName):
-            self.storeName = aStoreName
-        aObjectFileName: str = hashMap.get(transformInfoData.OBJECTFILENAME)
-        if not stringValidationUtil.isEmpty(aObjectFileName):
-            self.objectFileName = aObjectFileName
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getMainPath())
-        stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
-        stringBuffer.append(self.storeName)
+            stringBuffer.append(hashMap.toString())
+            this.logUtil.putF(stringBuffer.toString(), this, "override(HashMap hashMap)")
+        var aStoreName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        if (not stringValidationUtil.isEmpty(aStoreName)):
+            this.storeName = aStoreName
+        var aObjectFileName: string = jstr(hashMap.get(transformInfoData.OBJECTFILENAME))
+        if (not stringValidationUtil.isEmpty(aObjectFileName)):
+            this.objectFileName = aObjectFileName
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+        stringBuffer.append(this.storeName)
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        fileAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        aObject: str = hashMap.get(transformInfoData.OBJECT)
-        if not stringValidationUtil.isEmpty(aObject):
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override view Object for: " + self.getName(), self, "override(HashMap hashMap)")
-            fileDataString: str = CryptFileReader(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(str(fileAbPath), aObject))
-            if fileDataString is not None:
-                self.anyType = fileDataString
-        if not stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIG)):
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override ObjectConfig for: " + self.getName(), self, "override(HashMap hashMap)")
-            self.setObjectConfig(hashMap.get(transformInfoData.OBJECTCONFIG))
-        objectConfigFileName: str = hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)
-        if not stringValidationUtil.isEmpty(objectConfigFileName):
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override ObjectConfig File for: " + self.getName(), self, "override(HashMap hashMap)")
-            self.setObjectConfigFile(objectConfigFileName)
-        type_: str = hashMap.get(OutputTypeData.getInstance().NAME)
-        if not stringValidationUtil.isEmpty(type_):
-            if self.getObjectConfigInterface() is None:
-                self.setObjectConfigInterface(TransformInfoObjectConfig(self))
-            self.getObjectConfigInterface().setOutputTypeName(type_)
-        aTemplateFileName: str = hashMap.get(transformInfoData.TEMPLATEFILENAME)
-        if not stringValidationUtil.isEmpty(aTemplateFileName):
-            self.templateFileName = aTemplateFileName
-        aTemplate: str = hashMap.get(transformInfoData.TEMPLATE)
-        if not stringValidationUtil.isEmpty(aTemplate):
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override Template for: " + self.getName(), self, "override(HashMap hashMap)")
-            fileDataString: str = CryptFileReader(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(str(fileAbPath), aTemplate))
-            if not stringValidationUtil.isEmpty(fileDataString):
-                self.template = fileDataString
-        aDataFileName: str = hashMap.get(transformInfoData.DATAFILENAME)
-        if not stringValidationUtil.isEmpty(aDataFileName):
-            self.dataFileName = aDataFileName
-        aData: str = hashMap.get(transformInfoData.DATA)
-        if not stringValidationUtil.isEmpty(aData):
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TransformInfo override Data for: " + self.getName(), self, "override(HashMap hashMap)")
-            fileDataString: str = CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(str(fileAbPath), aData))
-            if not stringValidationUtil.isEmpty(fileDataString):
-                self.data = fileDataString
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            stringBuffer = StringMaker()
+        var fileAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
+        var aObject: string = jstr(hashMap.get(transformInfoData.OBJECT))
+        if (not stringValidationUtil.isEmpty(aObject)):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("TransformInfo override view Object for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
+            var fileDataString: string = newCryptFileReader(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION).get(newAbPath(fileAbPath.toString(), aObject))
+            if (not jIsNil(fileDataString)):
+                this.anyType = fileDataString
+        if (not stringValidationUtil.isEmpty(jstr(hashMap.get(transformInfoData.OBJECTCONFIG)))):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("TransformInfo override ObjectConfig for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
+            this.setObjectConfig(jstr(hashMap.get(transformInfoData.OBJECTCONFIG)))
+        var objectConfigFileName: string = jstr(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME))
+        if (not stringValidationUtil.isEmpty(objectConfigFileName)):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("TransformInfo override ObjectConfig File for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
+            this.setObjectConfigFile(objectConfigFileName)
+        var `type`: string = jstr(hashMap.get(OutputTypeData.getInstance().NAME))
+        if (not stringValidationUtil.isEmpty(`type`)):
+            if (jIsNil(this.getObjectConfigInterface())):
+                this.setObjectConfigInterface(newTransformInfoObjectConfig(this))
+            this.getObjectConfigInterface().setOutputTypeName(`type`)
+        var aTemplateFileName: string = jstr(hashMap.get(transformInfoData.TEMPLATEFILENAME))
+        if (not stringValidationUtil.isEmpty(aTemplateFileName)):
+            this.templateFileName = aTemplateFileName
+        var aTemplate: string = jstr(hashMap.get(transformInfoData.TEMPLATE))
+        if (not stringValidationUtil.isEmpty(aTemplate)):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("TransformInfo override Template for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
+            var fileDataString: string = newCryptFileReader(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(newAbPath(fileAbPath.toString(), aTemplate))
+            if (not stringValidationUtil.isEmpty(fileDataString)):
+                this.`template` = fileDataString
+        var aDataFileName: string = jstr(hashMap.get(transformInfoData.DATAFILENAME))
+        if (not stringValidationUtil.isEmpty(aDataFileName)):
+            this.dataFileName = aDataFileName
+        var aData: string = jstr(hashMap.get(transformInfoData.DATA))
+        if (not stringValidationUtil.isEmpty(aData)):
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("TransformInfo override Data for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
+            var fileDataString: string = newCryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(newAbPath(fileAbPath.toString(), aData))
+            if (not stringValidationUtil.isEmpty(fileDataString)):
+                this.data = fileDataString
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            stringBuffer = newStringMaker()
             stringBuffer.append("Name: ")
             stringBuffer.append(aName)
             stringBuffer.append("\nTemp Object File: ")
             stringBuffer.append(aObject)
             stringBuffer.append("\nTemp Object Config File: ")
-            stringBuffer.append(str(self.getObjectConfigFilePath()))
+            stringBuffer.append(this.getObjectConfigFilePath().toString())
             stringBuffer.append("\nTemp Template File: ")
             stringBuffer.append(aTemplate)
             stringBuffer.append("\nTemp Data File: ")
@@ -168,296 +278,194 @@ class TransformInfo(TransformInfoInterface):
             stringBuffer.append("\nStore Name: ")
             stringBuffer.append(aStoreName)
             stringBuffer.append("\nObjectFile: ")
-            stringBuffer.append(self.getObjectFile())
+            stringBuffer.append(this.getObjectFile())
             stringBuffer.append("->TransformInfo")
-            self.logUtil.putF(str(stringBuffer), self, "TransformInfoInterface(HashMap)")
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-            self.logUtil.putF(self.log(), self, "override")
-    
+            this.logUtil.putF(stringBuffer.toString(), this, "TransformInfoInterface(HashMap)")
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+            this.logUtil.putF(this.log(), this, "override")
 
-    def log(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuffer: StringMaker = StringMaker()
+method log*(this: TransformInfo): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("Name: ")
-        stringBuffer.append(self.name)
+        stringBuffer.append(this.name)
         stringBuffer.append("\nObject File: ")
-        stringBuffer.append(self.objectFileName)
+        stringBuffer.append(this.objectFileName)
         stringBuffer.append("\nObject Config File Path: ")
-        stringBuffer.append(self.getObjectConfigFile())
+        stringBuffer.append(this.getObjectConfigFile())
         stringBuffer.append("\nTemplate File: ")
-        stringBuffer.append(self.templateFileName)
+        stringBuffer.append(this.templateFileName)
         stringBuffer.append("\nData File: ")
-        stringBuffer.append(self.dataFileName)
+        stringBuffer.append(this.dataFileName)
         stringBuffer.append("\nStore Name: ")
-        stringBuffer.append(self.storeName)
+        stringBuffer.append(this.storeName)
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
-        stringBuffer.append(self.getObjectFile())
+        stringBuffer.append(this.getObjectFile())
         stringBuffer.append("->TransformInfo")
         stringBuffer.append("TransformInfoInterface(HashMap)")
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    def setName(self, value: str) -> None:
-        self.name = value
-    
+method setName*(this: TransformInfo, value: string) =
+        this.name = value
 
-    def setStoreName(self, value: str) -> None:
-        self.storeName = value
-    
+method setStoreName*(this: TransformInfo, value: string) =
+        this.storeName = value
 
-    def getStoreName(self) -> str:
-        return self.storeName
-    
+method getStoreName*(this: TransformInfo): string {.discardable.} =
+        return this.storeName
 
-    def setObject(self, anyType: object) -> None:
-        self.anyType = anyType
-    
+method setObject*(this: TransformInfo, anyType: JObject) =
+        this.anyType = anyType
 
-    def setObjectFile(self, value: str) -> None:
-        self.objectFileName = value
-    
+method setObjectFile*(this: TransformInfo, value: string) =
+        this.objectFileName = value
 
-    def setTemplate(self, value: str) -> None:
-        self.template = value
-    
+method setTemplate*(this: TransformInfo, value: string) =
+        this.`template` = value
 
-    def setTemplateFile(self, value: str) -> None:
-        self.templateFileName = value
-    
+method setTemplateFile*(this: TransformInfo, value: string) =
+        this.templateFileName = value
 
-    # throws Exception
-    def setObjectConfigFileName(self, value: str) -> None:
-        self.objectConfigFileName = value
-    
+method setObjectConfigFileName*(this: TransformInfo, value: string) {.base.} =
+        this.objectConfigFileName = value
 
-    # throws Exception
-    def setObjectConfigFile(self, value: str) -> None:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-        self.objectConfigFileName = value
-        self.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, self, self.getObjectConfigFilePath()))
-    
+method setObjectConfigFile*(this: TransformInfo, value: string) {.base.} =
+        this.objectConfigFileName = value
+        this.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(this.abeClientInformation, this, this.getObjectConfigFilePath()))
 
-    # throws Exception
-    def setObjectConfig(self, value: str) -> None:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-        from org.w3c.dom.Document import Document
-        document: Document = DomDocumentHelper.create(value)
-        self.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, self, document))
-    
+method setObjectConfig*(this: TransformInfo, value: string) {.base.} =
+        var document: Document = DomDocumentHelper.create(value)
+        this.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(this.abeClientInformation, this, document))
 
-    def setDataFile(self, value: str) -> None:
-        self.dataFileName = value
-    
+method setDataFile*(this: TransformInfo, value: string) =
+        this.dataFileName = value
 
-    def setData(self, value: str) -> None:
-        self.data = value
-    
+method setData*(this: TransformInfo, value: string) =
+        this.data = value
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: TransformInfo): string {.discardable.} =
+        return this.name
 
-    def getObject(self) -> object:
-        return self.anyType
-    
+method getObject*(this: TransformInfo): JObject {.discardable.} =
+        return this.anyType
 
-    def getObjectFile(self) -> str:
-        return self.objectFileName
-    
+method getObjectFile*(this: TransformInfo): string {.discardable.} =
+        return this.objectFileName
 
-    def getTemplate(self) -> str:
-        return self.template
-    
+method getTemplate*(this: TransformInfo): string {.discardable.} =
+        return this.`template`
 
-    def getTemplateFile(self) -> str:
-        return self.templateFileName
-    
+method getTemplateFile*(this: TransformInfo): string {.discardable.} =
+        return this.templateFileName
 
-    # throws Exception
-    def getTemplateFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbFilePath import AbFilePath
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbFilePath(self.getTemplateFile())
-    
+method getTemplateFilePath*(this: TransformInfo): AbPath {.discardable.} =
+        return newAbFilePath(this.getTemplateFile())
 
-    # throws Exception
-    def getObjectConfigFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbFilePath import AbFilePath
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbFilePath(self.getObjectConfigFile())
-    
+method getObjectConfigFilePath*(this: TransformInfo): AbPath {.base, discardable.} =
+        return newAbFilePath(this.getObjectConfigFile())
 
-    # throws Exception
-    def getDataFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbFilePath import AbFilePath
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbFilePath(self.getDataFile())
-    
+method getDataFilePath*(this: TransformInfo): AbPath {.discardable.} =
+        return newAbFilePath(this.getDataFile())
 
-    def getObjectConfigFile(self) -> str:
-        return self.objectConfigFileName
-    
+method getObjectConfigFile*(this: TransformInfo): string {.base, discardable.} =
+        return this.objectConfigFileName
 
-    def getData(self) -> str:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.data.TransformInfoDataData import TransformInfoDataData
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        dataFileString: str = self.getDataFile()
-        if not stringValidationUtil.isEmpty(dataFileString):
+method getData*(this: TransformInfo): string {.base, discardable.} =
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        var dataFileString: string = this.getDataFile()
+        if (not stringValidationUtil.isEmpty(dataFileString)):
             try:
-                fileData: str = CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(self.getDataFilePath())
-                if not stringValidationUtil.isEmpty(self.data):
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Data File overriding existing data: " + str(self.getDataFilePath()), self, "getData()")
-                self.data = fileData
-            except Exception as e:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                    self.logUtil.put("Could Not Load Data from: " + str(self.getDataFile()), self, "getData()", e)
+                var fileData: string = newCryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(this.getDataFilePath())
+                if (not stringValidationUtil.isEmpty(this.data)):
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        this.logUtil.putF(jstr("Data File overriding existing data: ") & jstr(this.getDataFilePath()), this, "getData()")
+                this.data = fileData
+            except CatchableError as jcaught:
+                let e = jToException(jcaught)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                    this.logUtil.put(jstr("Could Not Load Data from: ") & jstr(this.getDataFile()), this, "getData()", e)
         try:
-            if not stringValidationUtil.isEmpty(self.data):
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                    self.logUtil.putF("Data: " + XmlDocumentHelper.toString(DomDocumentHelper.create(self.data)), self, "getData()")
+            if (not stringValidationUtil.isEmpty(this.data)):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                    this.logUtil.putF(jstr("Data: ") & jstr(XmlDocumentHelper.toString(DomDocumentHelper.create(this.data))), this, "getData()")
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                    stringBuffer: StringMaker = StringMaker()
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Name: ")
-                    stringBuffer.append(self.name)
+                    stringBuffer.append(this.name)
                     stringBuffer.append("\nEmpty Data For: ")
                     stringBuffer.append(dataFileString)
                     stringBuffer.append("\nPath: ")
-                    stringBuffer.append(self.getDataFilePath().toFileSystemString())
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                        self.logUtil.putF(str(stringBuffer), self, "getData()")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Could Not Preview Data: " + self.data, self, "getData()", e)
-        return self.data
-    
+                    stringBuffer.append(this.getDataFilePath().toFileSystemString())
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                        this.logUtil.putF(stringBuffer.toString(), this, "getData()")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put(jstr("Could Not Preview Data: ") & jstr(this.data), this, "getData()", e)
+        return this.data
 
-    # throws Exception
-    def getDataDocument(self) -> Document:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.w3c.dom.Document import Document
-        localData: str = self.getData()
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+method getDataDocument*(this: TransformInfo): Document {.discardable.} =
+        var localData: string = this.getData()
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
         if stringValidationUtil.isEmpty(localData):
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.putF("No Data So Creating New Document", self, "getDataDocument()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.putF("No Data So Creating New Document", this, "getDataDocument()")
             return DomDocumentHelper.create()
         else:
-            document: Document = DomDocumentHelper.create(localData)
+            var document: Document = DomDocumentHelper.create(localData)
             return document
-    
 
-    def getDataFile(self) -> str:
-        return self.dataFileName
-    
+method getDataFile*(this: TransformInfo): string {.discardable.} =
+        return this.dataFileName
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.control.crypt.Encoder import Encoder
-        transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(transformInfoData.NAME, self.name)
-        hashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
-        hashMap.put(transformInfoData.OBJECTFILENAME, self.objectFileName)
-        hashMap.put(transformInfoData.OBJECT, self.anyType)
-        hashMap.put(transformInfoData.OBJECTCONFIGFILENAME, self.getObjectConfigFile())
-        hashMap.put(transformInfoData.OBJECTCONFIG, Encoder.encode(list(str(self.getObjectConfigInterface()).encode())))
-        hashMap.put(transformInfoData.TEMPLATEFILENAME, self.templateFileName)
-        hashMap.put(transformInfoData.TEMPLATE, self.template)
-        hashMap.put(transformInfoData.DATAFILENAME, self.dataFileName)
-        hashMap.put(transformInfoData.DATA, Encoder.encode(list(self.data.encode())))
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+method toHashMap*(this: TransformInfo): HashMap {.discardable.} =
+        var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(transformInfoData.NAME, this.name)
+        hashMap.put(StoreFrontData.getInstance().NAME, this.storeName)
+        hashMap.put(transformInfoData.OBJECTFILENAME, this.objectFileName)
+        hashMap.put(transformInfoData.OBJECT, this.anyType)
+        hashMap.put(transformInfoData.OBJECTCONFIGFILENAME, this.getObjectConfigFile())
+        hashMap.put(transformInfoData.OBJECTCONFIG, Encoder.encode(jGetBytes(this.getObjectConfigInterface().toString())))
+        hashMap.put(transformInfoData.TEMPLATEFILENAME, this.templateFileName)
+        hashMap.put(transformInfoData.TEMPLATE, this.`template`)
+        hashMap.put(transformInfoData.DATAFILENAME, this.dataFileName)
+        hashMap.put(transformInfoData.DATA, Encoder.encode(jGetBytes(this.data)))
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return hashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.control.crypt.Encoder import Encoder
-        vector: BasicArrayList = BasicArrayListD()
-        vector.add(self.name)
-        vector.add(self.storeName)
-        vector.add(self.objectFileName)
-        vector.add(self.anyType)
-        vector.add(self.getObjectConfigFile())
-        vector.add(Encoder.encode(list(str(self.getObjectConfigInterface()).encode())))
-        vector.add(self.templateFileName)
-        vector.add(self.template)
-        vector.add(self.dataFileName)
-        vector.add(Encoder.encode(list(self.data.encode())))
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+method toVector*(this: TransformInfo): BasicArrayList {.discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
+        vector.add(this.name)
+        vector.add(this.storeName)
+        vector.add(this.objectFileName)
+        vector.add(this.anyType)
+        vector.add(this.getObjectConfigFile())
+        vector.add(Encoder.encode(jGetBytes(this.getObjectConfigInterface().toString())))
+        vector.add(this.templateFileName)
+        vector.add(this.`template`)
+        vector.add(this.dataFileName)
+        vector.add(Encoder.encode(jGetBytes(this.data)))
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         vector.add(time)
         vector.add(time)
         return vector
-    
 
-    def getKey(self) -> object:
-        return self.getName()
-    
+method getKey*(this: TransformInfo): JObject {.discardable.} =
+        return JObject(JObject(this.getName()))
 
-    def setChild(self) -> None:
-        self.isChild = True
-    
+method setChild*(this: TransformInfo) =
+        this.isChild = true
 
-    def isChild(self) -> bool:
-        return self.isChild
-    
+method isChild*(this: TransformInfo): bool {.discardable.} =
+        return this.isChild
 
-    def getObjectConfigInterface(self) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        return self.objectConfigInterface
-    
+method getObjectConfigInterface*(this: TransformInfo): TransformInfoObjectConfigInterface {.discardable.} =
+        return this.objectConfigInterface
 
-    def setObjectConfigInterface(self, objectConfigInterface: TransformInfoObjectConfigInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        self.objectConfigInterface = objectConfigInterface
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.Encoder import Encoder
-# from org.allbinary.logic.control.crypt.file.CryptFileReader import CryptFileReader
-# from org.allbinary.logic.io.OutputTypeData import OutputTypeData
-# from org.allbinary.logic.io.path.AbFilePath import AbFilePath
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.logic.visual.transform.info.data.TransformInfoDataData import TransformInfoDataData
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-# from org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
-# from org.allbinary.logic.visual.transform.info.viewObject.TransformInfoObjectData import TransformInfoObjectData
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-
+method setObjectConfigInterface*(this: TransformInfo, objectConfigInterface: TransformInfoObjectConfigInterface) =
+        this.objectConfigInterface = objectConfigInterface
 

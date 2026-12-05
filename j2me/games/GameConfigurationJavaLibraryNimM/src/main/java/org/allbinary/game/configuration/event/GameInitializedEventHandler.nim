@@ -31,6 +31,7 @@ proc newGameInitializedEventHandler*(): GameInitializedEventHandler
 proc initGameInitializedEventHandler*(this: GameInitializedEventHandler)
 proc getInstance*(t: typedesc[GameInitializedEventHandler]): GameInitializedEventHandler {.discardable.}
 method process*(this: GameInitializedEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/configuration/event/GameInitializedListenerInterface as GameInitializedListenerInterfaceModule
 export GameInitializedListenerInterfaceModule
 import org/allbinary/game/configuration/event/GameInitializedEvent as GameInitializedEventModule
@@ -44,8 +45,10 @@ proc gameKeyEventHandler*(t: typedesc[GameInitializedEventHandler]): GameInitial
         GameInitializedEventHandler_gameKeyEventHandlerValue = newGameInitializedEventHandler()
     GameInitializedEventHandler_gameKeyEventHandlerValue
 
+
 proc initGameInitializedEventHandler*(this: GameInitializedEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newGameInitializedEventHandler*(): GameInitializedEventHandler =
@@ -58,6 +61,12 @@ proc getInstance*(t: typedesc[GameInitializedEventHandler]): GameInitializedEven
 method process*(this: GameInitializedEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let gameInitializedListenerInterface: GameInitializedListenerInterface = (GameInitializedListenerInterface(JObject(eventListenerInterface)))
         gameInitializedListenerInterface.onGameInitialized(GameInitializedEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInitializedEventHandler() {.used.} =
+        discard GameInitializedEventHandler.getInstance()
+        discard GameInitializedEventHandler.gameKeyEventHandler
+
 
 when declared(newGameInitializedEventHandlerHook0):
     newGameInitializedEventHandlerHook0 = proc (): BasicEventHandler = newGameInitializedEventHandler()

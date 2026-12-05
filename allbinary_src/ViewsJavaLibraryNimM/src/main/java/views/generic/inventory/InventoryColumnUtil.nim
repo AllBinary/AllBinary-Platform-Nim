@@ -1,68 +1,90 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InventoryColumnUtil* = ref object of JObject
+        logUtil*: LogUtil
+        basicItemData*: BasicItemData
+
+proc newInventoryColumnUtil*(): InventoryColumnUtil
+proc getInstance*(t: typedesc[InventoryColumnUtil]): InventoryColumnUtil {.discardable.}
+method getColumnWhereLike*(this: InventoryColumnUtil, inventoryEntity: InventoryEntity, category: string, column: string): BasicArrayList {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+
+var InventoryColumnUtil_instanceValue: InventoryColumnUtil
+var InventoryColumnUtil_instanceSet = false
+proc instance*(t: typedesc[InventoryColumnUtil]): InventoryColumnUtil =
+    if not InventoryColumnUtil_instanceSet:
+        InventoryColumnUtil_instanceSet = true
+        InventoryColumnUtil_instanceValue = newInventoryColumnUtil()
+    InventoryColumnUtil_instanceValue
 
 
-class InventoryColumnUtil:
-    instance: InventoryColumnUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsInventoryColumnUtil(this: InventoryColumnUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
+proc initInventoryColumnUtil*(this: InventoryColumnUtil) =
+    this.initFieldsInventoryColumnUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newInventoryColumnUtil*(): InventoryColumnUtil =
+    result = InventoryColumnUtil()
+    initInventoryColumnUtil(result)
 
-    @staticmethod
-    def getInstance() -> InventoryColumnUtil:
+proc getInstance*(t: typedesc[InventoryColumnUtil]): InventoryColumnUtil {.discardable.} =
         return InventoryColumnUtil.instance
-    
 
-    def getColumnWhereLike(self, inventoryEntity: InventoryEntity, category: str, column: str) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        self.logUtil.putF("Start Category: " + category, self, "getKeywords")
-        keywords: BasicArrayList = BasicArrayListD()
-        vectorOfHashMaps: BasicArrayList = inventoryEntity.getAllRows()
-        size: int = vectorOfHashMaps.size()
-        for index in range(0, size):
-            hashMap: HashMap = vectorOfHashMaps.get(index)
-            categoryName: str = hashMap.get(self.basicItemData.CATEGORY)
-            if not StringValidationUtil.getInstance().isEmpty(categoryName) and categoryName.startswith(category):
-                keywords.add(hashMap.get(column))
+method getColumnWhereLike*(this: InventoryColumnUtil, inventoryEntity: InventoryEntity, category: string, column: string): BasicArrayList {.base, discardable.} =
+        this.logUtil.putF(jstr("Start Category: ") & jstr(category), this, "getKeywords")
+        var keywords: BasicArrayList = newBasicArrayListD()
+        var vectorOfHashMaps: BasicArrayList = inventoryEntity.getAllRows()
+        var size: int32 = vectorOfHashMaps.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var hashMap: HashMap = HashMap(JObject(vectorOfHashMaps.get(index)))
+                var categoryName: string = jstr(hashMap.get(this.basicItemData.CATEGORY))
+                if (not StringValidationUtil.getInstance().isEmpty(categoryName)) and jStartsWith(categoryName, category):
+                    keywords.add(hashMap.get(column))
         return keywords
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckInventoryColumnUtil() {.used.} =
+        discard InventoryColumnUtil.getInstance()
+        discard InventoryColumnUtil.instance
 
-def _InventoryColumnUtil_instance() -> object:
-    return InventoryColumnUtil()
-
-lazy_static(InventoryColumnUtil, "instance", _InventoryColumnUtil_instance)
 

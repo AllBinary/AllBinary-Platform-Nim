@@ -38,6 +38,7 @@ method paintXY*(this: CaptionAnimation, graphics: Graphics, x: int32, y: int32)
 method paintThreedXYZ*(this: CaptionAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCaptionAnimation(this: CaptionAnimation) =
     

@@ -1,63 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.robot.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/osgi/OSGIServiceInterface as OSGIServiceInterfaceModule
+export OSGIServiceInterfaceModule
+import org/allbinary/osgi/OSGIServiceVisitorInterface as OSGIServiceVisitorInterfaceModule
+export OSGIServiceVisitorInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
+type
+    InputAutomationRobotOSGIServiceVisitor* = ref object of OSGIServiceVisitorInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newInputAutomationRobotOSGIServiceVisitor*(): InputAutomationRobotOSGIServiceVisitor
+proc initInputAutomationRobotOSGIServiceVisitor*(this: InputAutomationRobotOSGIServiceVisitor)
+method visit*(this: InputAutomationRobotOSGIServiceVisitor, anyType: JObject): JObject {.discardable.}
+method visit*(this: InputAutomationRobotOSGIServiceVisitor, osgiServiceInterface: OSGIServiceInterface): bool {.discardable.}
+
+import bundle/input/automation/robot/InputAutomationRobotServiceInterface as InputAutomationRobotServiceInterfaceModule
+export InputAutomationRobotServiceInterfaceModule
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
 
 
-class InputAutomationRobotOSGIServiceVisitor(OSGIServiceVisitorInterface):
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationRobotOSGIServiceVisitor(this: InputAutomationRobotOSGIServiceVisitor) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
+proc initInputAutomationRobotOSGIServiceVisitor*(this: InputAutomationRobotOSGIServiceVisitor) =
+        this.initFieldsInputAutomationRobotOSGIServiceVisitor()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newInputAutomationRobotOSGIServiceVisitor*(): InputAutomationRobotOSGIServiceVisitor =
+    result = InputAutomationRobotOSGIServiceVisitor()
+    initInputAutomationRobotOSGIServiceVisitor(result)
 
-    def visit(self, anyType: object) -> object:
-        from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
-        return self.visit(anyType)
-    
+method visit*(this: InputAutomationRobotOSGIServiceVisitor, anyType: JObject): JObject {.discardable.} =
+        return this.visit(OSGIServiceInterface(JObject(anyType)))
 
-    # Java overloaded method: Python keeps the last definition
-    def visit(self, osgiServiceInterface: OSGIServiceInterface) -> bool:
-        from bundle.input.automation.robot.InputAutomationRobotServiceInterface import InputAutomationRobotServiceInterface
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
+method visit*(this: InputAutomationRobotOSGIServiceVisitor, osgiServiceInterface: OSGIServiceInterface): bool {.discardable.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "visit")
-            inputAutomationRobotServiceInterface: InputAutomationRobotServiceInterface = osgiServiceInterface
-            inputRobotInterfaceArray: list[InputRobotInterface] = inputAutomationRobotServiceInterface.getInputRobotInterfaceArray()
-            for index in range(0, len(inputRobotInterfaceArray)):
-                self.logUtil.putF("Adding: " + inputRobotInterfaceArray[index].getName(), self, "visit")
-                InputRobotFactory.getInstance().add(inputRobotInterfaceArray[index])
-            return True
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "visit", e)
-            return False
-# from bundle.input.automation.robot.InputAutomationRobotServiceInterface import InputAutomationRobotServiceInterface
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+            this.logUtil.putF(this.commonStrings.START, this, "visit")
+            let inputAutomationRobotServiceInterface: InputAutomationRobotServiceInterface = InputAutomationRobotServiceInterface(JObject(osgiServiceInterface))
+            let inputRobotInterfaceArray: JArray[InputRobotInterface] = inputAutomationRobotServiceInterface.getInputRobotInterfaceArray()
+            block:
+                var index: int32 = 0
+                while index < inputRobotInterfaceArray.length:
+                    defer: index = index +% 1
+                    this.logUtil.putF(jstr("Adding: ") & jstr(inputRobotInterfaceArray[index].getName()), this, "visit")
+                    InputRobotFactory.getInstance().add(inputRobotInterfaceArray[index])
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "visit", e)
+            return false
 

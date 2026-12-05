@@ -23,6 +23,7 @@ proc newPreciseConstantVelocityMovement*(basicDecimal: BasicDecimal, velocityPro
 proc initPreciseConstantVelocityMovement*(this: PreciseConstantVelocityMovement, basicDecimal: BasicDecimal, velocityProperties: BasicVelocityProperties)
 method init*(this: PreciseConstantVelocityMovement, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32)
 method process*(this: PreciseConstantVelocityMovement, layer: AllBinaryGameLayer)
+
 import org/allbinary/logic/math/MathUtil as MathUtilModule
 export MathUtilModule
 import org/allbinary/logic/math/ScaleFactorFactory as ScaleFactorFactoryModule

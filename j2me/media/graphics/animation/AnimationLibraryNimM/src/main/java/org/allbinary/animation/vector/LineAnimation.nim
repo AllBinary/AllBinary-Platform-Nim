@@ -45,6 +45,7 @@ method paintXY*(this: LineAnimation, graphics: Graphics, x: int32, y: int32)
 method nextFrame*(this: LineAnimation)
 method getBasicColorP*(this: LineAnimation): BasicColor {.discardable.}
 method setBasicColorP*(this: LineAnimation, basicColor: BasicColor)
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 

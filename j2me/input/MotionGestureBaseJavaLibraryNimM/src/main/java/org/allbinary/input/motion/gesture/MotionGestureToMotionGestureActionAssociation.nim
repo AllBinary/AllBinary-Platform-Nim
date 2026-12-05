@@ -36,6 +36,7 @@ method setMotionGestureAction*(this: MotionGestureToMotionGestureActionAssociati
 method isMotionGestureArrayEquals*(this: MotionGestureToMotionGestureActionAssociation, aList: BasicArrayList): bool {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsMotionGestureToMotionGestureActionAssociation(this: MotionGestureToMotionGestureActionAssociation) =
     

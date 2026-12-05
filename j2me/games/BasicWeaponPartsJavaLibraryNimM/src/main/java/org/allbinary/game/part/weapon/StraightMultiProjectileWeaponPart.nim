@@ -46,6 +46,7 @@ proc newStraightMultiProjectileWeaponPart*(animationInterface: Animation, source
 proc initStraightMultiProjectileWeaponPart*(this: StraightMultiProjectileWeaponPart, animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, total: int32, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship)
 proc createStraightMultiProjectileWeaponPart*(t: typedesc[StraightMultiProjectileWeaponPart], animationInterface: Animation, weaponLayerCircularStaticPool: WeaponLayerCircularPool): StraightMultiProjectileWeaponPart {.discardable.}
 method processScore*(this: StraightMultiProjectileWeaponPart, allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface)
+
 import org/allbinary/game/layer/weapon/WeaponLayer as WeaponLayerModule
 export WeaponLayerModule
 import org/allbinary/game/score/NoScoreable as NoScoreableModule
@@ -96,6 +97,11 @@ method processScore*(this: StraightMultiProjectileWeaponPart, allbinaryLayerMana
                 weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x +% beamX, y +% beamY, 0, int32(angle), int32(otherAngle), weaponProperties, scoreableInterface)
                 allbinaryLayerManager.append(weaponLayer)
                 next = next +% increment
+
+when defined(jStaticCheck):
+    proc jStaticCheckStraightMultiProjectileWeaponPart() {.used.} =
+        discard StraightMultiProjectileWeaponPart.createStraightMultiProjectileWeaponPart(default(Animation), default(WeaponLayerCircularPool))
+
 
 when declared(newStraightMultiProjectileWeaponPartHook7):
     newStraightMultiProjectileWeaponPartHook7 = proc (animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, total: int32, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): BasicWeaponPart = newStraightMultiProjectileWeaponPart(animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, total, weaponProperties, scoreableInterface, relativeRelationship)

@@ -1,46 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbeHttpRequestInfoData* = ref object of JObject
+        HTTP_USER_AGENT*: string
+        REMOTE_ADDRESS*: string
+        REMOTE_HOST*: string
+        REMOTE_HOST_BY_ADDRESS*: string
+        REMOTE_PORT*: string
+        REQUEST_FILE_PATH*: string
+
+proc newAbeHttpRequestInfoData*(): AbeHttpRequestInfoData
+proc initAbeHttpRequestInfoData*(this: AbeHttpRequestInfoData)
+proc getInstance*(t: typedesc[AbeHttpRequestInfoData]): AbeHttpRequestInfoData {.discardable.}
 
 
-class AbeHttpRequestInfoData:
-    instance: AbeHttpRequestInfoData = None
+var AbeHttpRequestInfoData_instanceValue: AbeHttpRequestInfoData
+var AbeHttpRequestInfoData_instanceSet = false
+proc instance*(t: typedesc[AbeHttpRequestInfoData]): AbeHttpRequestInfoData =
+    if not AbeHttpRequestInfoData_instanceSet:
+        AbeHttpRequestInfoData_instanceSet = true
+        AbeHttpRequestInfoData_instanceValue = newAbeHttpRequestInfoData()
+    AbeHttpRequestInfoData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.HTTP_USER_AGENT: str = "HTTP_USER_AGENT"
-        self.REMOTE_ADDRESS: str = "REMOTE_ADDRESS"
-        self.REMOTE_HOST: str = "REMOTE_HOST"
-        self.REMOTE_HOST_BY_ADDRESS: str = "REMOTE_HOST_BY_ADDRESS"
-        self.REMOTE_PORT: str = "REMOTE_PORT"
-        self.REQUEST_FILE_PATH: str = "REQUEST_FILE_PATH"
-    
 
-    @staticmethod
-    def getInstance() -> AbeHttpRequestInfoData:
+# Java field initializers run after the base initializer
+proc initFieldsAbeHttpRequestInfoData(this: AbeHttpRequestInfoData) =
+    this.HTTP_USER_AGENT = "HTTP_USER_AGENT"
+    this.REMOTE_ADDRESS = "REMOTE_ADDRESS"
+    this.REMOTE_HOST = "REMOTE_HOST"
+    this.REMOTE_HOST_BY_ADDRESS = "REMOTE_HOST_BY_ADDRESS"
+    this.REMOTE_PORT = "REMOTE_PORT"
+    this.REQUEST_FILE_PATH = "REQUEST_FILE_PATH"
+    discard
+
+proc getInstance*(t: typedesc[AbeHttpRequestInfoData]): AbeHttpRequestInfoData {.discardable.} =
         return AbeHttpRequestInfoData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initAbeHttpRequestInfoData*(this: AbeHttpRequestInfoData) =
+        this.initFieldsAbeHttpRequestInfoData()
+        discard
 
+proc newAbeHttpRequestInfoData*(): AbeHttpRequestInfoData =
+    result = AbeHttpRequestInfoData()
+    initAbeHttpRequestInfoData(result)
 
-def _AbeHttpRequestInfoData_instance() -> object:
-    return AbeHttpRequestInfoData()
+when defined(jStaticCheck):
+    proc jStaticCheckAbeHttpRequestInfoData() {.used.} =
+        discard AbeHttpRequestInfoData.getInstance()
+        discard AbeHttpRequestInfoData.instance
 
-lazy_static(AbeHttpRequestInfoData, "instance", _AbeHttpRequestInfoData_instance)
 

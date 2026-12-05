@@ -25,6 +25,9 @@ export CommandListenerModule
 type
     DisplayableInterface* = ref object of JObject
 
+proc newDisplayableInterface*(): DisplayableInterface = DisplayableInterface()
+
+
 
 method addCommand*(this: DisplayableInterface, cmd: Command) {.base.} =
         raise newJException("AbstractMethodError", "addCommand")

@@ -26,6 +26,7 @@ type
 proc newHighScoreCommandsFactory*(): HighScoreCommandsFactory
 proc initHighScoreCommandsFactory*(this: HighScoreCommandsFactory)
 proc getInstance*(t: typedesc[HighScoreCommandsFactory]): HighScoreCommandsFactory {.discardable.}
+
 import javax/microedition/lcdui/Command as CommandModule
 export CommandModule
 import org/allbinary/game/score/HighScoreCommands as HighScoreCommandsModule
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[HighScoreCommandsFactory]): HighScoreCommandsFactory 
         HighScoreCommandsFactory_instanceValue = newHighScoreCommandsFactory()
     HighScoreCommandsFactory_instanceValue
 
+
 proc getInstance*(t: typedesc[HighScoreCommandsFactory]): HighScoreCommandsFactory {.discardable.} =
         return HighScoreCommandsFactory.instance
 
@@ -48,6 +50,12 @@ proc initHighScoreCommandsFactory*(this: HighScoreCommandsFactory) =
 proc newHighScoreCommandsFactory*(): HighScoreCommandsFactory =
     result = HighScoreCommandsFactory()
     initHighScoreCommandsFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckHighScoreCommandsFactory() {.used.} =
+        discard HighScoreCommandsFactory.getInstance()
+        discard HighScoreCommandsFactory.instance
+
 
 when declared(newHighScoreCommandsFactoryHook0):
     newHighScoreCommandsFactoryHook0 = proc (): HighScoreCommandsBaseFactory = newHighScoreCommandsFactory()

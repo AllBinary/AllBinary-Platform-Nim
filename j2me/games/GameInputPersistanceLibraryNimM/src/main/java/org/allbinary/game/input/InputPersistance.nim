@@ -48,6 +48,7 @@ proc newInputPersistance*(name: string): InputPersistance
 proc initInputPersistance*(this: InputPersistance, name: string)
 method loadAll*(this: InputPersistance, abeClientInformation: AbeClientInformationInterface) {.base.}
 method save*(this: InputPersistance, abeClientInformation: AbeClientInformationInterface, hashtable: ABHashtable) {.base.}
+
 import javax/microedition/rms/RecordEnumeration as RecordEnumerationModule
 export RecordEnumerationModule
 import javax/microedition/rms/RecordStore as RecordStoreModule
@@ -151,6 +152,7 @@ method loadAll*(this: InputPersistance, abeClientInformation: AbeClientInformati
                         hashtable.put(input, gameActionInput)
                     this.valueList.add(hashtable)
                     this.idList.add(smallIntegerSingletonFactory.getAt(id))
+                    discard
                 else:
                     discard
         except CatchableError as jcaught:

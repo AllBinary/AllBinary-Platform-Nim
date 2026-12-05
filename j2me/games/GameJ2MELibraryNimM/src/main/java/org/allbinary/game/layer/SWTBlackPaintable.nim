@@ -33,6 +33,7 @@ type
 
 proc newSWTBlackPaintable*(): SWTBlackPaintable
 method paint*(this: SWTBlackPaintable, graphics: Graphics)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

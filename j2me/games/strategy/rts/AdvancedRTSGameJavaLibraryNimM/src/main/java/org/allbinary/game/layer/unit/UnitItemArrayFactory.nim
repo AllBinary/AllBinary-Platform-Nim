@@ -119,3 +119,8 @@ method indexOf*(this: UnitItemArrayFactory, basicGameResources: BasicGameResourc
                     return index
         return -1
 
+when defined(jStaticCheck):
+    proc jStaticCheckUnitItemArrayFactory() {.used.} =
+        discard UnitItemArrayFactory.ITEMS
+
+

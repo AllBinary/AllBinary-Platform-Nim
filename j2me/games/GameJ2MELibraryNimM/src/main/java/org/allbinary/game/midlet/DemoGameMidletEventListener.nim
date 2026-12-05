@@ -25,6 +25,9 @@ export DemoGameMidletEventModule
 type
     DemoGameMidletEventListener* = ref object of EventListenerInterface
 
+proc newDemoGameMidletEventListener*(): DemoGameMidletEventListener = DemoGameMidletEventListener()
+
+
 
 method onDemoStart*(this: DemoGameMidletEventListener) {.base.} =
         raise newJException("AbstractMethodError", "onDemoStart")

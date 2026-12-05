@@ -1,48 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.api19
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/android/api5/ActivityFractureUtilAPI5 as ActivityFractureUtilAPI5Module
+export ActivityFractureUtilAPI5Module
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.api5.ActivityFractureUtilAPI5 import ActivityFractureUtilAPI5
+type
+    ActivityFractureUtilAPI19* = ref object of ActivityFractureUtilAPI5
+
+proc newActivityFractureUtilAPI19*(): ActivityFractureUtilAPI19
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI19]): ActivityFractureUtilAPI19 {.discardable.}
+method setFullScreen*(this: ActivityFractureUtilAPI19, activity: Activity)
+
+import android/view/View as ViewModule
+export ViewModule
+
+var ActivityFractureUtilAPI19_instance19Value: ActivityFractureUtilAPI19
+var ActivityFractureUtilAPI19_instance19Set = false
+proc instance19*(t: typedesc[ActivityFractureUtilAPI19]): ActivityFractureUtilAPI19 =
+    if not ActivityFractureUtilAPI19_instance19Set:
+        ActivityFractureUtilAPI19_instance19Set = true
+        ActivityFractureUtilAPI19_instance19Value = newActivityFractureUtilAPI19()
+    ActivityFractureUtilAPI19_instance19Value
 
 
-class ActivityFractureUtilAPI19(ActivityFractureUtilAPI5):
-    instance19: ActivityFractureUtilAPI19 = None
+proc initActivityFractureUtilAPI19*(this: ActivityFractureUtilAPI19) =
+    initActivityFractureUtilAPI5(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newActivityFractureUtilAPI19*(): ActivityFractureUtilAPI19 =
+    result = ActivityFractureUtilAPI19()
+    initActivityFractureUtilAPI19(result)
 
-    @staticmethod
-    def getInstance() -> ActivityFractureUtilAPI19:
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI19]): ActivityFractureUtilAPI19 {.discardable.} =
         return ActivityFractureUtilAPI19.instance19
-    
 
-    def setFullScreen(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        from android.view.View import View
-        decorView: View = activity.getWindow().getDecorView()
-        visibility: int = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+method setFullScreen*(this: ActivityFractureUtilAPI19, activity: Activity) =
+        let decorView: View = activity.getWindow().getDecorView()
+        let visibility: int32 = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_FULLSCREEN
         decorView.setSystemUiVisibility(visibility)
-# from android.app.Activity import Activity
-# from android.view.View import View
+
+when defined(jStaticCheck):
+    proc jStaticCheckActivityFractureUtilAPI19() {.used.} =
+        discard ActivityFractureUtilAPI19.getInstance()
+        discard ActivityFractureUtilAPI19.instance19
 
 
-def _ActivityFractureUtilAPI19_instance19() -> object:
-    return ActivityFractureUtilAPI19()
-
-lazy_static(ActivityFractureUtilAPI19, "instance19", _ActivityFractureUtilAPI19_instance19)
+when declared(newActivityFractureUtilAPI19Hook0):
+    newActivityFractureUtilAPI19Hook0 = proc (): ActivityFractureUtilAPI5 = newActivityFractureUtilAPI19()
 

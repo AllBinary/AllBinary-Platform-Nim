@@ -42,6 +42,7 @@ method isLoadingLevel*(this: ResourceRelativeRelationshipFactory, level: int32):
 method isFeature*(this: ResourceRelativeRelationshipFactory): bool {.discardable.}
 method setInitialized*(this: ResourceRelativeRelationshipFactory, initialized: bool) {.base.}
 method isInitialized*(this: ResourceRelativeRelationshipFactory): bool {.base, discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -66,7 +67,7 @@ method init*(this: ResourceRelativeRelationshipFactory, level: int32) =
         this.setInitialized(true)
 
 method getResourceRelativeRelationshipList*(this: ResourceRelativeRelationshipFactory, resource: string): BasicArrayList {.discardable.} =
-        let listCanBeNull: JObject = this.hashtable.get(resource)
+        let listCanBeNull: JObject = JObject(JObject(this.hashtable.get(resource)))
         if (jIsNil(listCanBeNull)):
             return this.basicArrayListUtil.getImmutableInstance()
         return BasicArrayList(JObject(listCanBeNull))

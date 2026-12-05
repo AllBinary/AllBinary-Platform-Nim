@@ -1,44 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformInfoDataData* = ref object of JObject
+        UNCRYPTED_EXTENSION*: string
+        ENCRYPTED_EXTENSION*: string
+
+proc newTransformInfoDataData*(): TransformInfoDataData
+proc initTransformInfoDataData*(this: TransformInfoDataData)
+proc getInstance*(t: typedesc[TransformInfoDataData]): TransformInfoDataData {.discardable.}
+
+import org/allbinary/logic/io/file/CommonDataFileStrings as CommonDataFileStringsModule
+export CommonDataFileStringsModule
+
+var TransformInfoDataData_instanceValue: TransformInfoDataData
+var TransformInfoDataData_instanceSet = false
+proc instance*(t: typedesc[TransformInfoDataData]): TransformInfoDataData =
+    if not TransformInfoDataData_instanceSet:
+        TransformInfoDataData_instanceSet = true
+        TransformInfoDataData_instanceValue = newTransformInfoDataData()
+    TransformInfoDataData_instanceValue
 
 
-class TransformInfoDataData:
-    instance: TransformInfoDataData = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoDataData(this: TransformInfoDataData) =
+    this.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
+    this.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-        self.UNCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
-        self.ENCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
-    
-
-    @staticmethod
-    def getInstance() -> TransformInfoDataData:
+proc getInstance*(t: typedesc[TransformInfoDataData]): TransformInfoDataData {.discardable.} =
         return TransformInfoDataData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-# from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
+proc initTransformInfoDataData*(this: TransformInfoDataData) =
+        this.initFieldsTransformInfoDataData()
+        discard
 
+proc newTransformInfoDataData*(): TransformInfoDataData =
+    result = TransformInfoDataData()
+    initTransformInfoDataData(result)
 
-def _TransformInfoDataData_instance() -> object:
-    return TransformInfoDataData()
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoDataData() {.used.} =
+        discard TransformInfoDataData.getInstance()
+        discard TransformInfoDataData.instance
 
-lazy_static(TransformInfoDataData, "instance", _TransformInfoDataData_instance)
 

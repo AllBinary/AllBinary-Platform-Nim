@@ -39,6 +39,7 @@ proc initVectorExplosionAnimationFactory*(this: VectorExplosionAnimationFactory,
 method getInstanceAnimation*(this: VectorExplosionAnimationFactory, animationInterface: Animation): Animation {.discardable.}
 method setBasicColorP*(this: VectorExplosionAnimationFactory, basicColor: BasicColor) {.base.}
 method getBasicColorP*(this: VectorExplosionAnimationFactory): BasicColor {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/animation/VectorAnimationInterface as VectorAnimationInterfaceModule

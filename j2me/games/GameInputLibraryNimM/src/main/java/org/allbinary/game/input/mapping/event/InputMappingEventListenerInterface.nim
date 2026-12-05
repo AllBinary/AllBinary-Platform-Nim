@@ -25,6 +25,9 @@ export InputMappingEventModule
 type
     InputMappingEventListenerInterface* = ref object of EventListenerInterface
 
+proc newInputMappingEventListenerInterface*(): InputMappingEventListenerInterface = InputMappingEventListenerInterface()
+
+
 
 method onInputMappingEvent*(this: InputMappingEventListenerInterface, inputMappingEvent: InputMappingEvent) {.base.} =
         raise newJException("AbstractMethodError", "onInputMappingEvent")

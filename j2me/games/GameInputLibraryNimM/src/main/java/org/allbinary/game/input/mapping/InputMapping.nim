@@ -49,6 +49,7 @@ method add*(this: InputMapping, input: Input, mappedToInput: Input) {.base.}
 method isMapped*(this: InputMapping, input: Input): bool {.base, discardable.}
 method getMappedInput*(this: InputMapping, id: Input): BasicArrayList {.base, discardable.}
 method getHashtable*(this: InputMapping): ABHashtable {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -108,6 +109,7 @@ method remove*(this: InputMapping, input: Input, mappedToInput: Input) {.base.} 
             stringBuffer.append(" == ")
             stringBuffer.append(stringUtil.toString(mappedToInput))
             this.logUtil.putF(stringBuffer.toString(), this, "InputMapping::remove")
+            discard
         else:
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Not Deleted: ")
@@ -129,7 +131,7 @@ method isMapped*(this: InputMapping, input: Input): bool {.base, discardable.} =
         return this.mappedList.contains(input)
 
 method getMappedInput*(this: InputMapping, id: Input): BasicArrayList {.base, discardable.} =
-        let mappingInputCanBeNullList: JObject = this.hashtable.get(id)
+        let mappingInputCanBeNullList: JObject = JObject(JObject(this.hashtable.get(id)))
         if (jIsNil(mappingInputCanBeNullList)):
             let list: BasicArrayList = newBasicArrayListD()
             this.hashtable.put(id, list)

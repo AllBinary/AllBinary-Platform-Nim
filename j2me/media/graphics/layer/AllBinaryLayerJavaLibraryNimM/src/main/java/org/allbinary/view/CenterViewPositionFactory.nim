@@ -26,6 +26,7 @@ type
 proc newCenterViewPositionFactory*(): CenterViewPositionFactory
 
 
+
 proc initCenterViewPositionFactory*(this: CenterViewPositionFactory) =
     initCenterStaticViewPositionFactory(this)
 

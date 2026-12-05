@@ -27,6 +27,7 @@ type
 
 proc newNormalJ2MEGameInputMapping*(): NormalJ2MEGameInputMapping
 method getDefault*(this: NormalJ2MEGameInputMapping): InputToGameKeyMapping {.discardable.}
+
 import org/allbinary/game/input/NormalJ2MEDefaultGameInputMapping as NormalJ2MEDefaultGameInputMappingModule
 export NormalJ2MEDefaultGameInputMappingModule
 

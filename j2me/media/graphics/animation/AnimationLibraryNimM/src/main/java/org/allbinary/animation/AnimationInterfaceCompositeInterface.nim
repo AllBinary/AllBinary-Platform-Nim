@@ -23,6 +23,9 @@ export AnimationModule
 type
     AnimationInterfaceCompositeInterface* = ref object of JObject
 
+proc newAnimationInterfaceCompositeInterface*(): AnimationInterfaceCompositeInterface = AnimationInterfaceCompositeInterface()
+
+
 
 method getAnimationInterface*(this: AnimationInterfaceCompositeInterface): Animation {.base, discardable.} =
         raise newJException("AbstractMethodError", "getAnimationInterface")

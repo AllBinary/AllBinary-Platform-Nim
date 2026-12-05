@@ -42,6 +42,7 @@ method isMultiTouchDistinct*(this: TouchScreenFactory): bool {.base, discardable
 method setTouchScreenType*(this: TouchScreenFactory, touchScreenType: TouchScreenType) {.base.}
 method getTouchScreenType*(this: TouchScreenFactory): TouchScreenType {.base, discardable.}
 method toString*(this: TouchScreenFactory): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -58,6 +59,7 @@ proc SINGLETON*(t: typedesc[TouchScreenFactory]): TouchScreenFactory =
         TouchScreenFactory_SINGLETONSet = true
         TouchScreenFactory_SINGLETONValue = newTouchScreenFactory()
     TouchScreenFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTouchScreenFactory(this: TouchScreenFactory) =
@@ -120,4 +122,10 @@ method toString*(this: TouchScreenFactory): string {.discardable.} =
         stringBuffer.append(" TouchScreenType: ")
         stringBuffer.append(StringUtil.getInstance().toString(this.getTouchScreenType()))
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchScreenFactory() {.used.} =
+        discard TouchScreenFactory.getInstance()
+        discard TouchScreenFactory.SINGLETON
+
 

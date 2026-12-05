@@ -35,6 +35,7 @@ type
 proc newLevelLayersFinder*(): LevelLayersFinder
 proc getInstance*(t: typedesc[LevelLayersFinder]): LevelLayersFinder {.discardable.}
 method get*(this: LevelLayersFinder, hashtable: ABHashtable): BasicArrayList {.base, discardable.}
+
 import org/allbinary/layer/Layer as LayerModule
 export LayerModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -49,6 +50,7 @@ proc instance*(t: typedesc[LevelLayersFinder]): LevelLayersFinder =
         LevelLayersFinder_instanceSet = true
         LevelLayersFinder_instanceValue = newLevelLayersFinder()
     LevelLayersFinder_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLevelLayersFinder(this: LevelLayersFinder) =
@@ -79,4 +81,10 @@ method get*(this: LevelLayersFinder, hashtable: ABHashtable): BasicArrayList {.b
             if (not list.contains(cachedIntegerCanBeNull)):
                 list.add(cachedIntegerCanBeNull)
         return list
+
+when defined(jStaticCheck):
+    proc jStaticCheckLevelLayersFinder() {.used.} =
+        discard LevelLayersFinder.getInstance()
+        discard LevelLayersFinder.instance
+
 

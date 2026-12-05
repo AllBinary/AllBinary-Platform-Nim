@@ -33,6 +33,7 @@ method setDemoGameMidletState*(this: DemoGameMidletEvent, demoGameMidletState: D
 method getDemoGameMidletState*(this: DemoGameMidletEvent): DemoGameMidletState {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsDemoGameMidletEvent(this: DemoGameMidletEvent) =
     

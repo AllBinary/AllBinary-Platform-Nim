@@ -1,43 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.time
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TimeData* = ref object of JObject
+        NAME*: string
+        START*: string
+        END*: string
+
+proc newTimeData*(): TimeData
+proc initTimeData*(this: TimeData)
+proc getInstance*(t: typedesc[TimeData]): TimeData {.discardable.}
 
 
-class TimeData:
-    instance: TimeData = None
+var TimeData_instanceValue: TimeData
+var TimeData_instanceSet = false
+proc instance*(t: typedesc[TimeData]): TimeData =
+    if not TimeData_instanceSet:
+        TimeData_instanceSet = true
+        TimeData_instanceValue = newTimeData()
+    TimeData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "TIME_NAME"
-        self.START: str = "TIME_START"
-        self.END: str = "TIME_END"
-    
 
-    @staticmethod
-    def getInstance() -> TimeData:
+# Java field initializers run after the base initializer
+proc initFieldsTimeData(this: TimeData) =
+    this.NAME = "TIME_NAME"
+    this.START = "TIME_START"
+    this.END = "TIME_END"
+    discard
+
+proc getInstance*(t: typedesc[TimeData]): TimeData {.discardable.} =
         return TimeData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initTimeData*(this: TimeData) =
+        this.initFieldsTimeData()
+        discard
 
+proc newTimeData*(): TimeData =
+    result = TimeData()
+    initTimeData(result)
 
-def _TimeData_instance() -> object:
-    return TimeData()
+when defined(jStaticCheck):
+    proc jStaticCheckTimeData() {.used.} =
+        discard TimeData.getInstance()
+        discard TimeData.instance
 
-lazy_static(TimeData, "instance", _TimeData_instance)
 

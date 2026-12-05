@@ -26,21 +26,29 @@ type
 proc newNoOperatingSystem*(): NoOperatingSystem
 proc initNoOperatingSystem*(this: NoOperatingSystem)
 
-var NoOperatingSystem_NO_OPERATING_SYSTEMValue: GenericOperatingSystem
-var NoOperatingSystem_NO_OPERATING_SYSTEMSet = false
+
+var NoOperatingSystem_NO_OPERATING_SYSTEMStaticValue: GenericOperatingSystem
+var NoOperatingSystem_NO_OPERATING_SYSTEMStaticSet = false
 proc NO_OPERATING_SYSTEMStatic*(t: typedesc[NoOperatingSystem]): GenericOperatingSystem =
-    if not NoOperatingSystem_NO_OPERATING_SYSTEMSet:
-        NoOperatingSystem_NO_OPERATING_SYSTEMSet = true
-        NoOperatingSystem_NO_OPERATING_SYSTEMValue = newGenericOperatingSystem()
-    NoOperatingSystem_NO_OPERATING_SYSTEMValue
+    if not NoOperatingSystem_NO_OPERATING_SYSTEMStaticSet:
+        NoOperatingSystem_NO_OPERATING_SYSTEMStaticSet = true
+        NoOperatingSystem_NO_OPERATING_SYSTEMStaticValue = newGenericOperatingSystem()
+    NoOperatingSystem_NO_OPERATING_SYSTEMStaticValue
+
 
 proc initNoOperatingSystem*(this: NoOperatingSystem) =
         initGenericOperatingSystem(this)
+        discard
         discard
 
 proc newNoOperatingSystem*(): NoOperatingSystem =
     result = NoOperatingSystem()
     initNoOperatingSystem(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoOperatingSystem() {.used.} =
+        discard NoOperatingSystem.NO_OPERATING_SYSTEMStatic
+
 
 when declared(newNoOperatingSystemHook0):
     newNoOperatingSystemHook0 = proc (): GenericOperatingSystem = newNoOperatingSystem()

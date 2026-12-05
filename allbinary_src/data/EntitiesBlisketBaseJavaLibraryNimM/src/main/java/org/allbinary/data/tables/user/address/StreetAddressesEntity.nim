@@ -1,85 +1,135 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.address
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/address/StreetAddressesEntityInterface as StreetAddressesEntityInterfaceModule
+export StreetAddressesEntityInterfaceModule
 
-import datetime
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.address.StreetAddressesEntityInterface import StreetAddressesEntityInterface
+type
+    StreetAddressesEntity* = ref object of AbSqlBean
+        logUtilOfStreetAddressesEntity*: LogUtil
+        userName*: string
+
+converter jAsStreetAddressesEntityInterface*(value: StreetAddressesEntity): StreetAddressesEntityInterface = cast[StreetAddressesEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: StreetAddressesEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newStreetAddressesEntity*(): StreetAddressesEntity
+proc newStreetAddressesEntity*(userName: string): StreetAddressesEntity
+proc initStreetAddressesEntity*(this: StreetAddressesEntity)
+proc initStreetAddressesEntity*(this: StreetAddressesEntity, userName: string)
+method remove*(this: StreetAddressesEntity, index: int32) {.base.}
+method add*(this: StreetAddressesEntity, address: StreetAddress) {.base.}
+method add*(this: StreetAddressesEntity, address: StreetAddress, index: string) {.base.}
+method update*(this: StreetAddressesEntity, address: StreetAddress) {.base.}
+method getLastId*(this: StreetAddressesEntity): string {.base, discardable.}
+method get*(this: StreetAddressesEntity): BasicArrayList {.base, discardable.}
+method get*(this: StreetAddressesEntity, index: int32): StreetAddress {.base, discardable.}
+method getDefault*(this: StreetAddressesEntity): StreetAddress {.base, discardable.}
+method setDefault*(this: StreetAddressesEntity, value: string) {.base.}
+method getUserName*(this: StreetAddressesEntity): string {.base, discardable.}
+method createTableStatement*(this: StreetAddressesEntity): string {.base, discardable.}
+method createTable*(this: StreetAddressesEntity): string {.base, discardable.}
+method drop*(this: StreetAddressesEntity): string {.base, discardable.}
+method dropTable*(this: StreetAddressesEntity): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/address/StreetAddressData as StreetAddressDataModule
+export StreetAddressDataModule
+import org/allbinary/data/tables/TableDataFactory as TableDataFactoryModule
+export TableDataFactoryModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StreetAddressesEntity(AbSqlBean, StreetAddressesEntityInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.userName: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsStreetAddressesEntity(this: StreetAddressesEntity) =
+    this.logUtilOfStreetAddressesEntity = LogUtil.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-    
+proc initStreetAddressesEntity*(this: StreetAddressesEntity) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsStreetAddressesEntity()
 
-    def _constructor1(self, userName: str) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.userName = userName
-    
+proc newStreetAddressesEntity*(): StreetAddressesEntity =
+    result = StreetAddressesEntity()
+    initStreetAddressesEntity(result)
 
-    def remove(self, index: int) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.logic.StdUtil import StdUtil
+proc initStreetAddressesEntity*(this: StreetAddressesEntity, userName: string) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsStreetAddressesEntity()
+        this.userName = userName
+
+proc newStreetAddressesEntity*(userName: string): StreetAddressesEntity =
+    result = StreetAddressesEntity()
+    initStreetAddressesEntity(result, userName)
+
+method remove*(this: StreetAddressesEntity, index: int32) {.base.} =
         try:
-            whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            whereHashMap.put(UserData.USERNAME, self.userName)
-            whereHashMap.put(StreetAddressData.ID, str(index))
-            super().deleteWhere(whereHashMap)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "remove")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "remove", e)
-    
+            var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            whereHashMap.put(UserData.USERNAME, this.userName)
+            whereHashMap.put(StreetAddressData.ID, jstr(index.toString()))
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "remove")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, "remove", e)
 
-    def add(self, address: StreetAddress) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.data.tables.TableDataFactory import TableDataFactory
-        self.add(address, TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING)
-    
+method add*(this: StreetAddressesEntity, address: StreetAddress) {.base.} =
+        this.add(address, TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING)
 
-    # Java overloaded method: Python keeps the last definition
-    def add(self, address: StreetAddress, index: str) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method add*(this: StreetAddressesEntity, address: StreetAddress, index: string) {.base.} =
         try:
-            values: BasicArrayList = BasicArrayListD()
+            var values: BasicArrayList = newBasicArrayListD()
             values.add(index)
-            values.add(self.userName)
+            values.add(this.userName)
             values.add(StringUtil.getInstance().EMPTY_STRING)
             values.add(address.getName())
             values.add(address.getStreet())
@@ -87,181 +137,136 @@ class StreetAddressesEntity(AbSqlBean, StreetAddressesEntityInterface):
             values.add(address.getState())
             values.add(address.getCode())
             values.add(address.getCountry())
-            calendar: datetime.datetime = datetime.datetime.now()
-            time: str = str(str(int(calendar.getTimeInMillis())))
+            var calendar: Calendar = Calendar.getInstance()
+            var time: string = jNewString(calendar.getTimeInMillis().toString())
             values.add(time)
-            super().insert(values)
-            self.setDefault(self.getLastId())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "add")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "add", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            this.setDefault(this.getLastId())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "add")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, "add", e)
 
-    def update(self, address: StreetAddress) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.logic.StdUtil import StdUtil
+method update*(this: StreetAddressesEntity, address: StreetAddress) {.base.} =
         try:
-            addressHashMap: HashMap = address.toHashMap()
-            whereKeyValuePairs: HashMap = StdUtil.getInstance().createHashMap()
+            var addressHashMap: HashMap = address.toHashMap()
+            var whereKeyValuePairs: HashMap = StdUtil.getInstance().createHashMap()
             whereKeyValuePairs.put(StreetAddressData.ID, address.getId())
-            whereKeyValuePairs.put(UserData.USERNAME, self.userName)
-            super().updateWhere(whereKeyValuePairs, addressHashMap)
-            self.setDefault(address.getId())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "update")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "add", e)
-    
+            whereKeyValuePairs.put(UserData.USERNAME, this.userName)
+            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyValuePairs, addressHashMap))
+            this.setDefault(address.getId())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "update")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, "add", e)
 
-    def getLastId(self) -> str:
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        return super().getLargestIntegerInColumnWhere(StreetAddressData.ID, UserData.USERNAME, self.userName)
-    
+method getLastId*(this: StreetAddressesEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).getLargestIntegerInColumnWhere(StreetAddressData.ID, UserData.USERNAME, this.userName)
 
-    def get(self) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.logic.StdUtil import StdUtil
+method get*(this: StreetAddressesEntity): BasicArrayList {.base, discardable.} =
         try:
-            streetAddressVector: BasicArrayList = BasicArrayListD()
-            keyAndValue: HashMap = StdUtil.getInstance().createHashMap()
-            keyAndValue.put(UserData.USERNAME, self.userName)
-            addressList: BasicArrayList = super().getRows(keyAndValue)
-            size: int = addressList.size()
-            for index in range(0, size):
-                addressHashMap: HashMap = addressList.get(index)
-                streetAddress: StreetAddress = StreetAddress(addressHashMap)
-                if streetAddress is not None:
-                    streetAddressVector.add(streetAddress)
+            var streetAddressVector: BasicArrayList = newBasicArrayListD()
+            var keyAndValue: HashMap = StdUtil.getInstance().createHashMap()
+            keyAndValue.put(UserData.USERNAME, this.userName)
+            var addressList: BasicArrayList = procCall AbSqlBean(this).getRows(keyAndValue)
+            let size: int32 = addressList.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var addressHashMap: HashMap = HashMap(JObject(addressList.get(index)))
+                    var streetAddress: StreetAddress = newStreetAddress(addressHashMap)
+                    if (not jIsNil(streetAddress)):
+                        streetAddressVector.add(streetAddress)
             return streetAddressVector
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def get(self, index: int) -> StreetAddress:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.logic.StdUtil import StdUtil
+method get*(this: StreetAddressesEntity, index: int32): StreetAddress {.base, discardable.} =
         try:
-            keyAndValue: HashMap = StdUtil.getInstance().createHashMap()
-            keyAndValue.put(UserData.USERNAME, self.userName)
-            keyAndValue.put(StreetAddressData.ID, str(index))
-            addressHashMap: HashMap = super().getRow(keyAndValue)
-            if addressHashMap is not None:
-                return StreetAddress(addressHashMap)
+            var keyAndValue: HashMap = StdUtil.getInstance().createHashMap()
+            keyAndValue.put(UserData.USERNAME, this.userName)
+            keyAndValue.put(StreetAddressData.ID, index.toString())
+            var addressHashMap: HashMap = procCall AbSqlBean(this).getRow(keyAndValue)
+            if (not jIsNil(addressHashMap)):
+                return newStreetAddress(addressHashMap)
             else:
-                return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.GET, e)
-            return None
-    
+                return nil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
+            return nil
 
-    def getDefault(self) -> StreetAddress:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.logic.StdUtil import StdUtil
+method getDefault*(this: StreetAddressesEntity): StreetAddress {.base, discardable.} =
         try:
-            addressHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
+            var addressHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             updateKeyAndValue.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT)
-            updateKeyAndValue.put(UserData.USERNAME, self.userName)
-            addressHashMap = super().getRow(updateKeyAndValue)
-            if addressHashMap is not None:
-                streetAddress: StreetAddress = StreetAddress(addressHashMap)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.commonStrings.SUCCESS, self, "getDefault")
+            updateKeyAndValue.put(UserData.USERNAME, this.userName)
+            addressHashMap = procCall AbSqlBean(this).getRow(updateKeyAndValue)
+            if (not jIsNil(addressHashMap)):
+                var streetAddress: StreetAddress = newStreetAddress(addressHashMap)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "getDefault")
                 return streetAddress
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("No Default Address Found", self, "getDefault")
-                return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "getDefault", e)
-            return None
-    
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtilOfStreetAddressesEntity.putF("No Default Address Found", this, "getDefault")
+                return nil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, "getDefault", e)
+            return nil
 
-    def setDefault(self, value: str) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method setDefault*(this: StreetAddressesEntity, value: string) {.base.} =
         try:
-            updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
-            whereKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
-            whereKeyAndValue.put(UserData.USERNAME, self.userName)
-            streetAddress: StreetAddress = self.getDefault()
-            if streetAddress is not None:
+            var updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
+            var whereKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
+            whereKeyAndValue.put(UserData.USERNAME, this.userName)
+            var streetAddress: StreetAddress = this.getDefault()
+            if (not jIsNil(streetAddress)):
                 updateKeyAndValue.put(StreetAddressData.DEFAULT, StringUtil.getInstance().EMPTY_STRING)
                 whereKeyAndValue.put(StreetAddressData.ID, streetAddress.getId())
-                super().updateWhere(whereKeyAndValue, updateKeyAndValue)
+                jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue))
             whereKeyAndValue.put(StreetAddressData.ID, value)
             updateKeyAndValue.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT)
-            super().updateWhere(whereKeyAndValue, updateKeyAndValue)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "setDefault")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "setShippingAddress", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "setDefault")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, "setShippingAddress", e)
 
-    def getUserName(self) -> str:
-        return self.userName
-    
+method getUserName*(this: StreetAddressesEntity): string {.base, discardable.} =
+        return this.userName
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.getTableName()).append(self.sqlStrings.START).append(StreetAddressData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StreetAddressData.DEFAULT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StreetAddressData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StreetAddressData.STREET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.CITY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.STATE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.CODE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.COUNTRY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(StreetAddressData.ID).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: StreetAddressesEntity): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(this.getTableName()).append(this.sqlStrings.START).append(StreetAddressData.ID).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StreetAddressData.DEFAULT).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StreetAddressData.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(StreetAddressData.STREET).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.CITY).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.STATE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.CODE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(StreetAddressData.COUNTRY).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(EntryData.getInstance().TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(StreetAddressData.ID).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: StreetAddressesEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def drop(self) -> str:
-        return super().dropTable()
-    
+method drop*(this: StreetAddressesEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-# from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-# from org.allbinary.data.tables.TableDataFactory import TableDataFactory
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method dropTable*(this: StreetAddressesEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
+when declared(newStreetAddressesEntityHook0):
+    newStreetAddressesEntityHook0 = proc (): AbSqlBean = newStreetAddressesEntity()
+
+when declared(newStreetAddressesEntityHook1):
+    newStreetAddressesEntityHook1 = proc (userName: string): AbSqlBean = newStreetAddressesEntity(userName)
 

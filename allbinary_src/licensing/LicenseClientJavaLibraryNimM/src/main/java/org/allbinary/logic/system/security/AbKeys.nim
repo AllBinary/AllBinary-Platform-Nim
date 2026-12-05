@@ -1,69 +1,85 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbKeys* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newAbKeys*(): AbKeys
+proc initAbKeys*(this: AbKeys)
+proc getInstance*(t: typedesc[AbKeys]): AbKeys {.discardable.}
+method getKey*(this: AbKeys, abeClientInformation: AbeClientInformationInterface, keyName: string): string {.base, discardable.}
+
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterfaceFactory as AbeLicenseInterfaceFactoryModule
+export AbeLicenseInterfaceFactoryModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+
+var AbKeys_instanceValue: AbKeys
+var AbKeys_instanceSet = false
+proc instance*(t: typedesc[AbKeys]): AbKeys =
+    if not AbKeys_instanceSet:
+        AbKeys_instanceSet = true
+        AbKeys_instanceValue = newAbKeys()
+    AbKeys_instanceValue
 
 
-class AbKeys:
-    instance: AbKeys = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsAbKeys(this: AbKeys) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> AbKeys:
+proc getInstance*(t: typedesc[AbKeys]): AbKeys {.discardable.} =
         return AbKeys.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAbKeys*(this: AbKeys) =
+        this.initFieldsAbKeys()
+        discard
 
-    # throws LicensingException
-    def getKey(self, abeClientInformation: AbeClientInformationInterface, keyName: str) -> str:
-        with self._lock:
-            return self._getKey_unlocked(abeClientInformation, keyName)
+proc newAbKeys*(): AbKeys =
+    result = AbKeys()
+    initAbKeys(result)
 
-    def _getKey_unlocked(self, abeClientInformation: AbeClientInformationInterface, keyName: str) -> str:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory import AbeLicenseInterfaceFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getKey*(this: AbKeys, abeClientInformation: AbeClientInformationInterface, keyName: string): string {.base, discardable.} =
         try:
-            self.logUtil.putF("Getting Key: " + keyName, self, "getKey")
-            if ((keyName > "DirectX 8") - (keyName < "DirectX 8")) == 0 or ((keyName > "DirectX") - (keyName < "DirectX")) == 0 or ((keyName > "Low Level") - (keyName < "Low Level")) == 0 or ((keyName > "System Drivers") - (keyName < "System Drivers")) == 0:
+            this.logUtil.putF(jstr("Getting Key: ") & jstr(keyName), this, "getKey")
+            if jCompareTo(keyName, "DirectX 8") == 0 or jCompareTo(keyName, "DirectX") == 0 or jCompareTo(keyName, "Low Level") == 0 or jCompareTo(keyName, "System Drivers") == 0:
                 return "Temp For Input Library"
             return AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation).getKey(keyName)
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            self.logUtil.put("Licensing Failure", self, "getKey()", e)
-            raise LicensingException("Unknown License Failure")
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory import AbeLicenseInterfaceFactory
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                this.logUtil.put("Licensing Failure", this, "getKey()", e)
+                raise newLicensingException("Unknown License Failure")
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbKeys() {.used.} =
+        discard AbKeys.getInstance()
+        discard AbKeys.instance
 
-def _AbKeys_instance() -> object:
-    return AbKeys()
-
-lazy_static(AbKeys, "instance", _AbKeys_instance)
 

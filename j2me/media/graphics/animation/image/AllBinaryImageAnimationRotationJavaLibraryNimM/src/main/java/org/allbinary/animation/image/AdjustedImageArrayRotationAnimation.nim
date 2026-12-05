@@ -44,6 +44,7 @@ method setDx*(this: AdjustedImageArrayRotationAnimation, dx: int32)
 method getDx*(this: AdjustedImageArrayRotationAnimation): int32 {.discardable.}
 method setDy*(this: AdjustedImageArrayRotationAnimation, dy: int32)
 method getDy*(this: AdjustedImageArrayRotationAnimation): int32 {.discardable.}
+
 import org/allbinary/animation/image/ImageArrayRotationAnimationInfo as ImageArrayRotationAnimationInfoModule
 export ImageArrayRotationAnimationInfoModule
 
@@ -88,6 +89,12 @@ method setDy*(this: AdjustedImageArrayRotationAnimation, dy: int32) =
 
 method getDy*(this: AdjustedImageArrayRotationAnimation): int32 {.discardable.} =
         return this.dy
+
+when defined(jStaticCheck):
+    proc jStaticCheckAdjustedImageArrayRotationAnimation() {.used.} =
+        discard AdjustedImageArrayRotationAnimation.createAdjustedImageArrayRotationAnimationInfo(default(JObject), default(AnimationBehavior))
+        discard AdjustedImageArrayRotationAnimation.createAnimation(default(JArray[Image]), default(AngleInfo), default(int32), default(AnimationBehavior))
+
 
 when declared(newAdjustedImageArrayRotationAnimationHook6):
     newAdjustedImageArrayRotationAnimationHook6 = proc (imageArray: JArray[Image], angleInfo: AngleInfo, totalAngle: int32, dx: int32, dy: int32, animationBehavior: AnimationBehavior): ImageArrayRotationAnimation = newAdjustedImageArrayRotationAnimation(imageArray, angleInfo, totalAngle, dx, dy, animationBehavior)

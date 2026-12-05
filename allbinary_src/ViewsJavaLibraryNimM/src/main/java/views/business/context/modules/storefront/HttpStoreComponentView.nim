@@ -1,62 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import views/HttpComponentView as HttpComponentViewModule
+export HttpComponentViewModule
 
-from views.HttpComponentView import HttpComponentView
+type
+    HttpStoreComponentView* = ref object of HttpComponentView
+        logUtilOfHttpStoreComponentView*: LogUtil
+        commonStringsOfHttpStoreComponentView*: CommonStrings
+
+proc newHttpStoreComponentView*(transformInfoInterface: TransformInfoInterface): HttpStoreComponentView
+proc initHttpStoreComponentView*(this: HttpStoreComponentView, transformInfoInterface: TransformInfoInterface)
+method view*(this: HttpStoreComponentView): string {.discardable.}
+
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/visual/transform/StoreTransformer as StoreTransformerModule
+export StoreTransformerModule
+import org/allbinary/logic/visual/transform/data/TransformStoreDocumentFactory as TransformStoreDocumentFactoryModule
+export TransformStoreDocumentFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class HttpStoreComponentView(HttpComponentView):
+# Java field initializers run after the base initializer
+proc initFieldsHttpStoreComponentView(this: HttpStoreComponentView) =
+    this.logUtilOfHttpStoreComponentView = LogUtil.getInstance()
+    this.commonStringsOfHttpStoreComponentView = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
+proc initHttpStoreComponentView*(this: HttpStoreComponentView, transformInfoInterface: TransformInfoInterface) =
+        initHttpComponentView(this, transformInfoInterface)
+        this.initFieldsHttpStoreComponentView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfHttpStoreComponentView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStringsOfHttpStoreComponentView.CONSTRUCTOR)
+        this.setTransformDocumentInterface(TransformStoreDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory import TransformStoreDocumentFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
-        self.setTransformDocumentInterface(TransformStoreDocumentFactory.getInstance(self.getPageContext(), self.getWeblisketSession()))
-    
+proc newHttpStoreComponentView*(transformInfoInterface: TransformInfoInterface): HttpStoreComponentView =
+    result = HttpStoreComponentView()
+    initHttpStoreComponentView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.visual.transform.StoreTransformer import StoreTransformer
+method view*(this: HttpStoreComponentView): string {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF(self.commonStrings.START, self, "view")
-            self.toXmlDoc()
-            success: str = XmlDocumentHelper.toString(self.getDoc())
-            result: str = StoreTransformer(self.abeClientInformation, self.getTransformInfoInterface()).translate(success)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view", e)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfHttpStoreComponentView.putF(this.commonStringsOfHttpStoreComponentView.START, this, "view")
+            this.toXmlDoc()
+            var success: string = XmlDocumentHelper.toString(this.getDoc())
+            var jresult: string = newStoreTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success)
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfHttpStoreComponentView.put(this.commonStringsOfHttpStoreComponentView.EXCEPTION, this, "view", e)
             raise e
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.StoreTransformer import StoreTransformer
-# from org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory import TransformStoreDocumentFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when declared(newHttpStoreComponentViewHook1):
+    newHttpStoreComponentViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpComponentView = newHttpStoreComponentView(transformInfoInterface)
 

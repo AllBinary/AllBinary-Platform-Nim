@@ -1,99 +1,128 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    InventoryView* = ref object of HttpStoreComponentView
+        logUtilOfInventoryView*: LogUtil
+
+converter jAsDomNodeInterface*(value: InventoryView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newInventoryView*(transformInfoInterface: TransformInfoInterface): InventoryView
+proc initInventoryView*(this: InventoryView, transformInfoInterface: TransformInfoInterface)
+method toXmlNode*(this: InventoryView, document: Document): Node {.base, discardable.}
+method addDomNodeInterfaces*(this: InventoryView) {.base.}
+method view*(this: InventoryView): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/user/commerce/inventory/InventoryData as InventoryDataModule
+export InventoryDataModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemView as BasicItemViewModule
+export BasicItemViewModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InventoryView(HttpStoreComponentView, DomNodeInterface):
+# Java field initializers run after the base initializer
+proc initFieldsInventoryView(this: InventoryView) =
+    this.logUtilOfInventoryView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initInventoryView*(this: InventoryView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsInventoryView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newInventoryView*(transformInfoInterface: TransformInfoInterface): InventoryView =
+    result = InventoryView()
+    initInventoryView(result, transformInfoInterface)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.user.commerce.inventory.InventoryData import InventoryData
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method toXmlNode*(this: InventoryView, document: Document): Node {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Starting", self, "toXmlNode")
-            inventoryEntityInterface: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            inventoryNode: Node = document.createElement(InventoryData.INVENTORY)
-            itemVector: BasicArrayList = inventoryEntityInterface.getItems(StoreFrontFactory.getInstance(self.getTransformInfoInterface().getStoreName()))
-            inventoryNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, str(int(itemVector.size()))))
-            size: int = itemVector.size()
-            for index in range(0, size):
-                itemInterface: ItemInterface = itemVector.get(index)
-                if itemInterface is not None:
-                    node: Node = BasicItemView(itemInterface, BasicArrayListD()).toXmlNode(document)
-                    inventoryNode.appendChild(node)
-                else:
-                    self.logUtil.putF("Inventory", self, "toXmlNode")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfInventoryView.putF("Starting", this, "toXmlNode")
+            var inventoryEntityInterface: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            var inventoryNode: Node = document.createElement(InventoryData.INVENTORY)
+            var itemVector: BasicArrayList = inventoryEntityInterface.getItems(StoreFrontFactory.getInstance(this.getTransformInfoInterface().getStoreName()))
+            inventoryNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, itemVector.size().toString()))
+            let size: int32 = itemVector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var itemInterface: ItemInterface = ItemInterface(JObject(itemVector.get(index)))
+                    if (not jIsNil(itemInterface)):
+                        var node: Node = newBasicItemView(itemInterface, newBasicArrayListD()).toXmlNode(document)
+                        inventoryNode.appendChild(node)
+                        discard
+                    else:
+                        this.logUtilOfInventoryView.putF("Inventory", this, "toXmlNode")
             return inventoryNode
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInventoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
             raise e
-    
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method addDomNodeInterfaces*(this: InventoryView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
 
-    def view(self) -> str:
+method view*(this: InventoryView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            error: str = "Failed to view Inventory"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to view Inventory"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfInventoryView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             return error
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.user.commerce.inventory.InventoryData import InventoryData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchData import SearchData
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newInventoryViewHook1):
+    newInventoryViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newInventoryView(transformInfoInterface)
 

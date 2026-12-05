@@ -1,109 +1,136 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    BillingAddressTag* = ref object of TableTag
+        logUtilOfBillingAddressTag*: LogUtil
+        value*: string
+
+proc newBillingAddressTag*(): BillingAddressTag
+proc initBillingAddressTag*(this: BillingAddressTag)
+method setValue*(this: BillingAddressTag, value: string)
+method set*(this: BillingAddressTag): string {.discardable.}
+method setToShippingAddress*(this: BillingAddressTag): string {.discardable.}
+method doStartTag*(this: BillingAddressTag): int32 {.discardable.}
+
+import admin/taghelpers/BillingAddressHelperFactory as BillingAddressHelperFactoryModule
+export BillingAddressHelperFactoryModule
+import org/allbinary/business/user/address/BillingAddressData as BillingAddressDataModule
+export BillingAddressDataModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BillingAddressTag(TableTag):
+# Java field initializers run after the base initializer
+proc initFieldsBillingAddressTag(this: BillingAddressTag) =
+    this.logUtilOfBillingAddressTag = LogUtil.getInstance()
+    this.value = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.value: str = None
-    
+proc initBillingAddressTag*(this: BillingAddressTag) =
+        initTableTag(this)
+        this.initFieldsBillingAddressTag()
+        this.setTagHelperFactory(newBillingAddressHelperFactory())
+        this.setTagRequestHelperFactory(newBillingAddressHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.BillingAddressHelperFactory import BillingAddressHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(BillingAddressHelperFactory())
-        self.setTagRequestHelperFactory(BillingAddressHelperFactory())
-    
+proc newBillingAddressTag*(): BillingAddressTag =
+    result = BillingAddressTag()
+    initBillingAddressTag(result)
 
-    def setValue(self, value: str) -> None:
-        self.value = value
-    
+method setValue*(this: BillingAddressTag, value: string) =
+        this.value = value
 
-    # throws LicensingException
-    def set(self) -> str:
-        from admin.taghelpers.BillingAddressHelperFactory import BillingAddressHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method set*(this: BillingAddressTag): string {.discardable.} =
         try:
-            anyType: object = BillingAddressHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("set", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to set billing Address"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "set()", e)
-            return error
-    
+            var anyType: JObject = newBillingAddressHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("set", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to set billing Address"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfBillingAddressTag.put(this.commonStrings.EXCEPTION, this, "set()", e)
+                return error
 
-    # throws LicensingException
-    def setToShippingAddress(self) -> str:
-        from admin.taghelpers.BillingAddressHelperFactory import BillingAddressHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method setToShippingAddress*(this: BillingAddressTag): string {.discardable.} =
         try:
-            anyType: object = BillingAddressHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("setToShippingAddress", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to Set Billing address to Shipping Address"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setToShippingAddress()", e)
-            return error
-    
+            var anyType: JObject = newBillingAddressHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("setToShippingAddress", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to Set Billing address to Shipping Address"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfBillingAddressTag.put(this.commonStrings.EXCEPTION, this, "setToShippingAddress()", e)
+                return error
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: BillingAddressTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                if self.getCommand() is not None:
-                    if self.getCommand().compareTo(BillingAddressData.SELECT) == 0:
-                        self.set()
-                        return self.EVAL_BODY_INCLUDE
-                    elif self.getCommand().compareTo(BillingAddressData.SETTOSHIPPINGADDRESS) == 0:
-                        self.setToShippingAddress()
+            if this.isEnabled():
+                if (not jIsNil(this.getCommand())):
+                    if this.getCommand().compareTo(BillingAddressData.SELECT) == 0:
+                        this.set()
+                        return this.EVAL_BODY_INCLUDE
+                    elif this.getCommand().compareTo(BillingAddressData.SETTOSHIPPINGADDRESS) == 0:
+                        this.setToShippingAddress()
+                        discard
                     else:
-                        return super().doStartTag()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.BillingAddressHelperFactory import BillingAddressHelperFactory
-# from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                        return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
 
+when declared(newBillingAddressTagHook0):
+    newBillingAddressTagHook0 = proc (): TableTag = newBillingAddressTag()
 

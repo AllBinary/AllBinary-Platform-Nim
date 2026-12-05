@@ -27,6 +27,7 @@ type
 proc newLimitCommandsVisitor*(): LimitCommandsVisitor
 proc initLimitCommandsVisitor*(this: LimitCommandsVisitor)
 method visit*(this: LimitCommandsVisitor, anyType: JObject): JObject {.discardable.}
+
 import javax/microedition/lcdui/Command as CommandModule
 export CommandModule
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule

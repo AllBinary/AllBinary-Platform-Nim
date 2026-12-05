@@ -1,123 +1,143 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.screen
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Command as CommandModule
+export CommandModule
+import javax/microedition/lcdui/CommandListener as CommandListenerModule
+export CommandListenerModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/graphics/form/item/CustomTextBox as CustomTextBoxModule
+export CustomTextBoxModule
+import org/allbinary/graphics/paint/Paintable as PaintableModule
+export PaintableModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.form.item.CustomTextBox import CustomTextBox
+type
+    LicenseRegistrationTextBox* = ref object of CustomTextBox
+        logUtilOfLicenseRegistrationTextBox*: LogUtil
+        pleaseWaitPaintable*: Paintable
+        paintable*: Paintable
+
+proc newLicenseRegistrationTextBox*(cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): LicenseRegistrationTextBox
+proc initLicenseRegistrationTextBox*(this: LicenseRegistrationTextBox, cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor)
+method initCommands*(this: LicenseRegistrationTextBox, cmdListener: CommandListener)
+method open*(this: LicenseRegistrationTextBox)
+method close*(this: LicenseRegistrationTextBox)
+method paint*(this: LicenseRegistrationTextBox, graphics: Graphics)
+method submit*(this: LicenseRegistrationTextBox)
+
+import javax/microedition/lcdui/Font as FontModule
+export FontModule
+import javax/microedition/lcdui/TextField as TextFieldModule
+export TextFieldModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
+export GameCommandsFactoryModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
+export NullPaintableModule
+import org/allbinary/graphics/paint/SimpleTextPaintable as SimpleTextPaintableModule
+export SimpleTextPaintableModule
+import org/allbinary/input/event/VirtualKeyboardEventHandler as VirtualKeyboardEventHandlerModule
+export VirtualKeyboardEventHandlerModule
+
+var LicenseRegistrationTextBox_DISPLAY_COMMANDValue: Command
+var LicenseRegistrationTextBox_DISPLAY_COMMANDSet = false
+proc DISPLAY_COMMAND*(t: typedesc[LicenseRegistrationTextBox]): Command =
+    if not LicenseRegistrationTextBox_DISPLAY_COMMANDSet:
+        LicenseRegistrationTextBox_DISPLAY_COMMANDSet = true
+        LicenseRegistrationTextBox_DISPLAY_COMMANDValue = newCommand("Register", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
+    LicenseRegistrationTextBox_DISPLAY_COMMANDValue
+
+var LicenseRegistrationTextBox_SUBMIT_COMMANDValue: Command
+var LicenseRegistrationTextBox_SUBMIT_COMMANDSet = false
+proc SUBMIT_COMMAND*(t: typedesc[LicenseRegistrationTextBox]): Command =
+    if not LicenseRegistrationTextBox_SUBMIT_COMMANDSet:
+        LicenseRegistrationTextBox_SUBMIT_COMMANDSet = true
+        LicenseRegistrationTextBox_SUBMIT_COMMANDValue = newCommand("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
+    LicenseRegistrationTextBox_SUBMIT_COMMANDValue
 
 
-class LicenseRegistrationTextBox(CustomTextBox):
-    DISPLAY_COMMAND: Command = None
-    SUBMIT_COMMAND: Command = None
+# Java field initializers run after the base initializer
+proc initFieldsLicenseRegistrationTextBox(this: LicenseRegistrationTextBox) =
+    this.logUtilOfLicenseRegistrationTextBox = LogUtil.getInstance()
+    this.pleaseWaitPaintable = newSimpleTextPaintable(this.commonStrings.PLEASE_WAIT, BasicColorFactory.getInstance().WHITE)
+    this.paintable = NullPaintable.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-        from org.allbinary.graphics.paint.Paintable import Paintable
-        from org.allbinary.graphics.paint.SimpleTextPaintable import SimpleTextPaintable
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.pleaseWaitPaintable: Paintable = SimpleTextPaintable(self.commonStrings.PLEASE_WAIT, BasicColorFactory.getInstance().WHITE)
-        self.paintable: Paintable = NullPaintable.getInstance()
-    
+proc initLicenseRegistrationTextBox*(this: LicenseRegistrationTextBox, cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor) =
+        initCustomTextBox(this, cmdListener, "Enter Registration Code:", StringUtil.getInstance().EMPTY_STRING, 60, TextField.ANY, Font.getDefaultFont(), backgrounBasicColor, foregroundBasicColor)
+        this.initFieldsLicenseRegistrationTextBox()
 
-    def __init__(self, cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.CommandListener import CommandListener
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.TextField import TextField
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().__init__(cmdListener, "Enter Registration Code:", StringUtil.getInstance().EMPTY_STRING, 60, TextField.ANY, Font.getDefaultFont(), backgrounBasicColor, foregroundBasicColor)
-        self._init_fields()
-    
+proc newLicenseRegistrationTextBox*(cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): LicenseRegistrationTextBox =
+    result = LicenseRegistrationTextBox()
+    initLicenseRegistrationTextBox(result, cmdListener, backgrounBasicColor, foregroundBasicColor)
 
-    def initCommands(self, cmdListener: CommandListener) -> None:
-        from javax.microedition.lcdui.CommandListener import CommandListener
-        from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
-        self.removeAllCommands()
-        self.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
-        self.addCommand(GameCommandsFactory.getInstance().TOGGLE_KEYBOARD)
-        self.addCommand(LicenseRegistrationTextBox.SUBMIT_COMMAND)
-        self.setCommandListener(cmdListener)
-    
+method initCommands*(this: LicenseRegistrationTextBox, cmdListener: CommandListener) =
+        this.removeAllCommands()
+        this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
+        this.addCommand(GameCommandsFactory.getInstance().TOGGLE_KEYBOARD)
+        this.addCommand(LicenseRegistrationTextBox.SUBMIT_COMMAND)
+        this.setCommandListener(cmdListener)
 
-    def open(self) -> None:
-        from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-        from org.allbinary.input.event.VirtualKeyboardEventHandler import VirtualKeyboardEventHandler
+method open*(this: LicenseRegistrationTextBox) =
         try:
-            virtualKeyboardEventHandler: VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
+            var virtualKeyboardEventHandler: VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
             virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.SHOW_EVENT)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "open", e)
-        super().open()
-        self.paintable = NullPaintable.getInstance()
-        self.repaint()
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfLicenseRegistrationTextBox.put(this.commonStrings.EXCEPTION, this, "open", e)
+        jSuperStatement(procCall CustomTextBox(this).open())
+        this.paintable = NullPaintable.getInstance()
+        this.repaint()
 
-    # throws Exception
-    def close(self) -> None:
-        from org.allbinary.input.event.VirtualKeyboardEventHandler import VirtualKeyboardEventHandler
+method close*(this: LicenseRegistrationTextBox) =
         try:
-            virtualKeyboardEventHandler: VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
+            var virtualKeyboardEventHandler: VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
             virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.HIDE_EVENT)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "open", e)
-        self.paintable = self.pleaseWaitPaintable
-        self.repaint()
-        super().close()
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfLicenseRegistrationTextBox.put(this.commonStrings.EXCEPTION, this, "open", e)
+        this.paintable = this.pleaseWaitPaintable
+        this.repaint()
+        jSuperStatement(procCall CustomTextBox(this).close())
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paint(graphics)
-        self.paintable.paint(graphics)
-    
+method paint*(this: LicenseRegistrationTextBox, graphics: Graphics) =
+        jSuperStatement(procCall CustomTextBox(this).paint(graphics))
+        this.paintable.paint(graphics)
 
-    def submit(self) -> None:
-        from javax.microedition.lcdui.CommandListener import CommandListener
-        commandListener: CommandListener = self.getCustomCommandListener()
-        commandListener.commandAction(LicenseRegistrationTextBox.SUBMIT_COMMAND, self)
-# from javax.microedition.lcdui.Command import Command
-# from javax.microedition.lcdui.CommandListener import CommandListener
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.TextField import TextField
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-# from org.allbinary.graphics.paint.Paintable import Paintable
-# from org.allbinary.graphics.paint.SimpleTextPaintable import SimpleTextPaintable
-# from org.allbinary.input.event.VirtualKeyboardEventHandler import VirtualKeyboardEventHandler
+method submit*(this: LicenseRegistrationTextBox) =
+        var commandListener: CommandListener = this.getCustomCommandListener()
+        commandListener.commandAction(LicenseRegistrationTextBox.SUBMIT_COMMAND, this)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseRegistrationTextBox() {.used.} =
+        discard LicenseRegistrationTextBox.DISPLAY_COMMAND
+        discard LicenseRegistrationTextBox.SUBMIT_COMMAND
 
 
-def _LicenseRegistrationTextBox_DISPLAY_COMMAND() -> object:
-    from javax.microedition.lcdui.Command import Command
-    from org.allbinary.logic.string.StringUtil import StringUtil
-    return Command("Register", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
-
-lazy_static(LicenseRegistrationTextBox, "DISPLAY_COMMAND", _LicenseRegistrationTextBox_DISPLAY_COMMAND)
-
-def _LicenseRegistrationTextBox_SUBMIT_COMMAND() -> object:
-    from javax.microedition.lcdui.Command import Command
-    from org.allbinary.logic.string.StringUtil import StringUtil
-    return Command("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
-
-lazy_static(LicenseRegistrationTextBox, "SUBMIT_COMMAND", _LicenseRegistrationTextBox_SUBMIT_COMMAND)
+when declared(newLicenseRegistrationTextBoxHook3):
+    newLicenseRegistrationTextBoxHook3 = proc (cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): CustomTextBox = newLicenseRegistrationTextBox(cmdListener, backgrounBasicColor, foregroundBasicColor)
 

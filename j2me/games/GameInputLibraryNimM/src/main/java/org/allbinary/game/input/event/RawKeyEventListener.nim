@@ -21,6 +21,9 @@ import allbinary_java
 type
     RawKeyEventListener* = ref object of JObject
 
+proc newRawKeyEventListener*(): RawKeyEventListener = RawKeyEventListener()
+
+
 
 method onEventRaw*(this: RawKeyEventListener, keyCode: int32, deviceId: int32, repeated: bool) {.base.} =
         raise newJException("AbstractMethodError", "onEventRaw")

@@ -25,6 +25,7 @@ type
 
 proc newGameInputLayerManager*(): GameInputLayerManager
 proc initGameInputLayerManager*(this: GameInputLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

@@ -46,6 +46,7 @@ method pause*(this: TimeDelayHelper) {.base.}
 method resume*(this: TimeDelayHelper): bool {.base, discardable.}
 method toStringAt*(this: TimeDelayHelper, currentTime: int64): string {.base, discardable.}
 method toString*(this: TimeDelayHelper): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

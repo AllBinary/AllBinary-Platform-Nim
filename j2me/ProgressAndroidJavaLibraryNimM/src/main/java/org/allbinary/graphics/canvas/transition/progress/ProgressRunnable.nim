@@ -1,46 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/android/activity/SimpleProgressActivityInterface as SimpleProgressActivityInterfaceModule
+export SimpleProgressActivityInterfaceModule
+import org/allbinary/thread/ARunnable as ARunnableModule
+export ARunnableModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
+export ProgressCanvasModule
 
-from org.allbinary.thread.ARunnable import ARunnable
+type
+    ProgressRunnable* = ref object of ARunnable
+        midletActivity*: SimpleProgressActivityInterface
+        progressCanvas*: ProgressCanvas
+
+proc newProgressRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): ProgressRunnable
+proc initProgressRunnable*(this: ProgressRunnable, midletActivity: Activity, progressCanvas: ProgressCanvas)
+method run*(this: ProgressRunnable)
+
+import org/allbinary/android/activity/MidletActivityBase as MidletActivityBaseModule
+export MidletActivityBaseModule
 
 
-class ProgressRunnable(ARunnable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.android.activity.SimpleProgressActivityInterface import SimpleProgressActivityInterface
-        self.midletActivity: SimpleProgressActivityInterface = None
-        self.progressCanvas: ProgressCanvas = None
+# Java field initializers run after the base initializer
+proc initFieldsProgressRunnable(this: ProgressRunnable) =
     
-
-    def __init__(self, midletActivity: Activity, progressCanvas: ProgressCanvas) -> None:
-        from android.app.Activity import Activity
-        from org.allbinary.android.activity.MidletActivityBase import MidletActivityBase
-        from org.allbinary.android.activity.SimpleProgressActivityInterface import SimpleProgressActivityInterface
-        super().__init__()
-        self._init_fields()
-        midletActivity2: MidletActivityBase = midletActivity
-        self.midletActivity = midletActivity2
-        self.progressCanvas = progressCanvas
     
+    discard
 
-    def run(self) -> None:
-        pass
-# from android.app.Activity import Activity
-# from org.allbinary.android.activity.MidletActivityBase import MidletActivityBase
-# from org.allbinary.android.activity.SimpleProgressActivityInterface import SimpleProgressActivityInterface
+proc initProgressRunnable*(this: ProgressRunnable, midletActivity: Activity, progressCanvas: ProgressCanvas) =
+        initARunnable(this)
+        this.initFieldsProgressRunnable()
+        let midletActivity2: MidletActivityBase = MidletActivityBase(JObject(midletActivity))
+        this.midletActivity = SimpleProgressActivityInterface(JObject(midletActivity2))
+        this.progressCanvas = progressCanvas
 
+proc newProgressRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): ProgressRunnable =
+    result = ProgressRunnable()
+    initProgressRunnable(result, midletActivity, progressCanvas)
+
+method run*(this: ProgressRunnable) =
+        discard
+
+when declared(newProgressRunnableHook2):
+    newProgressRunnableHook2 = proc (midletActivity: Activity, progressCanvas: ProgressCanvas): ARunnable = newProgressRunnable(midletActivity, progressCanvas)
 

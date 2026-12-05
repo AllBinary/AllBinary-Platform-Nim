@@ -29,6 +29,9 @@ export ABHashtableModule
 type
     ArtificialIntelligenceInterfaceFactoryInterface* = ref object of JObject
 
+proc newArtificialIntelligenceInterfaceFactoryInterface*(): ArtificialIntelligenceInterfaceFactoryInterface = ArtificialIntelligenceInterfaceFactoryInterface()
+
+
 
 method getInstance*(this: ArtificialIntelligenceInterfaceFactoryInterface, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

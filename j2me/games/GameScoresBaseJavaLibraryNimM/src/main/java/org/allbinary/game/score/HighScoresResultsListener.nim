@@ -23,6 +23,9 @@ export HighScoresModule
 type
     HighScoresResultsListener* = ref object of JObject
 
+proc newHighScoresResultsListener*(): HighScoresResultsListener = HighScoresResultsListener()
+
+
 
 method setHighScoresArray*(this: HighScoresResultsListener, highScoresArrayP: JArray[HighScores]) {.base.} =
         raise newJException("AbstractMethodError", "setHighScoresArray")

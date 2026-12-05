@@ -1,48 +1,67 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
+export ImageModifierUtilModule
+import org/allbinary/animation/image/ModifierBaseProcessor as ModifierBaseProcessorModule
+export ModifierBaseProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.animation.image.ModifierBaseProcessor import ModifierBaseProcessor
+type
+    SetColorProcessor* = ref object of ModifierBaseProcessor
+
+proc newSetColorProcessor*(): SetColorProcessor
+proc getInstance*(t: typedesc[SetColorProcessor]): SetColorProcessor {.discardable.}
+method updateColor*(this: SetColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor)
 
 
-class SetColorProcessor(ModifierBaseProcessor):
-    instanceC: SetColorProcessor = None
+var SetColorProcessor_instanceCValue: SetColorProcessor
+var SetColorProcessor_instanceCSet = false
+proc instanceC*(t: typedesc[SetColorProcessor]): SetColorProcessor =
+    if not SetColorProcessor_instanceCSet:
+        SetColorProcessor_instanceCSet = true
+        SetColorProcessor_instanceCValue = newSetColorProcessor()
+    SetColorProcessor_instanceCValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
 
-    @staticmethod
-    def getInstance() -> SetColorProcessor:
+proc initSetColorProcessor*(this: SetColorProcessor) =
+    initModifierBaseProcessor(this)
+
+proc newSetColorProcessor*(): SetColorProcessor =
+    result = SetColorProcessor()
+    initSetColorProcessor(result)
+
+proc getInstance*(t: typedesc[SetColorProcessor]): SetColorProcessor {.discardable.} =
         return SetColorProcessor.instanceC
-    
 
-    def updateColor(self, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+method updateColor*(this: SetColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor) =
         imageModifierUtil.setColor(originalImage, imageToShow, index, basicColor)
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+
+when defined(jStaticCheck):
+    proc jStaticCheckSetColorProcessor() {.used.} =
+        discard SetColorProcessor.getInstance()
+        discard SetColorProcessor.instanceC
 
 
-def _SetColorProcessor_instanceC() -> object:
-    return SetColorProcessor()
-
-lazy_static(SetColorProcessor, "instanceC", _SetColorProcessor_instanceC)
+when declared(newSetColorProcessorHook0):
+    newSetColorProcessorHook0 = proc (): ModifierBaseProcessor = newSetColorProcessor()
 

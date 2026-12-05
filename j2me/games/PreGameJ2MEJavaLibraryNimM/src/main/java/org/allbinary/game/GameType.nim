@@ -27,6 +27,7 @@ proc initGameType*(this: GameType, name: string)
 method toString*(this: GameType): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameType(this: GameType) =
     

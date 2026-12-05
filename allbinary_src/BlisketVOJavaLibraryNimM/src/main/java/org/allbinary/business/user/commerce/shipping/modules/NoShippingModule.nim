@@ -1,50 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.shipping.modules
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/business/user/commerce/shipping/modules/ShippingInterface as ShippingInterfaceModule
+export ShippingInterfaceModule
 
-from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
+type
+    NoShippingModule* = ref object of ShippingInterface
+        commonStrings*: CommonStrings
+        name*: string
+        description*: string
+
+proc newNoShippingModule*(): NoShippingModule
+proc initNoShippingModule*(this: NoShippingModule)
+method getCost*(this: NoShippingModule, order: OrderInterface): Money {.discardable.}
+method getDescription*(this: NoShippingModule): string {.discardable.}
+method getName*(this: NoShippingModule): string {.discardable.}
 
 
-class NoShippingModule(ShippingInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.name: str = "No Shipping"
-        self.description: str = "This shipping method is for items that are not shipped."
-    
+# Java field initializers run after the base initializer
+proc initFieldsNoShippingModule(this: NoShippingModule) =
+    this.commonStrings = CommonStrings.getInstance()
+    this.name = "No Shipping"
+    this.description = "This shipping method is for items that are not shipped."
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initNoShippingModule*(this: NoShippingModule) =
+        this.initFieldsNoShippingModule()
+        discard
 
-    def getCost(self, order: OrderInterface) -> Money:
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return Money()
-    
+proc newNoShippingModule*(): NoShippingModule =
+    result = NoShippingModule()
+    initNoShippingModule(result)
 
-    def getDescription(self) -> str:
-        return self.description
-    
+method getCost*(this: NoShippingModule, order: OrderInterface): Money {.discardable.} =
+        return newMoney()
 
-    def getName(self) -> str:
-        return self.name
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.string.CommonStrings import CommonStrings
+method getDescription*(this: NoShippingModule): string {.discardable.} =
+        return this.description
 
+method getName*(this: NoShippingModule): string {.discardable.} =
+        return this.name
 

@@ -1,83 +1,110 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/HttpContextView as HttpContextViewModule
+export HttpContextViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.HttpContextView import HttpContextView
+type
+    UsersView* = ref object of HttpContextView
+        logUtilOfUsersView*: LogUtil
+        userVector*: BasicArrayList
+
+converter jAsDomNodeInterface*(value: UsersView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newUsersView*(transformInfoInterface: TransformInfoInterface): UsersView
+proc initUsersView*(this: UsersView, transformInfoInterface: TransformInfoInterface)
+method toXmlNode*(this: UsersView, document: Document): Node {.base, discardable.}
+method addDomNodeInterfaces*(this: UsersView) {.base.}
+method view*(this: UsersView): string {.discardable.}
+
+import org/allbinary/business/user/UserDomNode as UserDomNodeModule
+export UserDomNodeModule
+import org/allbinary/business/user/UsersData as UsersDataModule
+export UsersDataModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class UsersView(HttpContextView, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.userVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsUsersView(this: UsersView) =
+    this.logUtilOfUsersView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc initUsersView*(this: UsersView, transformInfoInterface: TransformInfoInterface) =
+        initHttpContextView(this, transformInfoInterface)
+        this.initFieldsUsersView()
 
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.UserDomNode import UserDomNode
-        from org.allbinary.business.user.UsersData import UsersData
-        from org.allbinary.business.user.modules.User import User
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc newUsersView*(transformInfoInterface: TransformInfoInterface): UsersView =
+    result = UsersView()
+    initUsersView(result, transformInfoInterface)
+
+method toXmlNode*(this: UsersView, document: Document): Node {.base, discardable.} =
         try:
-            usersNode: Node = document.createElement(UsersData.NAME)
-            size: int = self.userVector.size()
-            for index in range(0, size):
-                userInterface: User = self.userVector.get(index)
-                if userInterface is not None:
-                    node: Node = UserDomNode(userInterface).toXmlNode(document)
-                    usersNode.appendChild(node)
-                else:
-                    self.logUtil.putF("UserHelper", self, "toXmlNode")
+            var usersNode: Node = document.createElement(UsersData.NAME)
+            var size: int32 = this.userVector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var userInterface: User = User(JObject(this.userVector.get(index)))
+                    if (not jIsNil(userInterface)):
+                        var node: Node = newUserDomNode(userInterface).toXmlNode(document)
+                        usersNode.appendChild(node)
+                        discard
+                    else:
+                        this.logUtilOfUsersView.putF("UserHelper", this, "toXmlNode")
             return usersNode
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtilOfUsersView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
+            return nil
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method addDomNodeInterfaces*(this: UsersView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: UsersView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpContextView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfUsersView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.UserDomNode import UserDomNode
-# from org.allbinary.business.user.UsersData import UsersData
-# from org.allbinary.business.user.modules.User import User
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newUsersViewHook1):
+    newUsersViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpContextView = newUsersView(transformInfoInterface)
 

@@ -38,6 +38,7 @@ proc initGameScrollMenuPaintable*(this: GameScrollMenuPaintable, mainDemoStatePa
 method setState*(this: GameScrollMenuPaintable, state: int32)
 method onEvent*(this: GameScrollMenuPaintable, eventObject: AllBinaryEventObject)
 method setColor*(this: GameScrollMenuPaintable, basicColor: BasicColor) {.base.}
+
 import org/allbinary/graphics/color/ColorChangeEventHandler as ColorChangeEventHandlerModule
 export ColorChangeEventHandlerModule
 import org/allbinary/graphics/form/FormPaintable as FormPaintableModule

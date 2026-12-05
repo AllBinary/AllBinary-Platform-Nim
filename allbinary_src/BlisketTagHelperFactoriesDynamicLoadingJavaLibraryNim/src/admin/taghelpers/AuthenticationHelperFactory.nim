@@ -1,50 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    AuthenticationHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newAuthenticationHelperFactory*(): AuthenticationHelperFactory
+proc initAuthenticationHelperFactory*(this: AuthenticationHelperFactory)
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, httpServletRequest: HttpServletRequest): JObject {.discardable.}
+
+var AuthenticationHelperFactory_CLASSNAMEValue: string
+var AuthenticationHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[AuthenticationHelperFactory]): string =
+    if not AuthenticationHelperFactory_CLASSNAMESet:
+        AuthenticationHelperFactory_CLASSNAMESet = true
+        AuthenticationHelperFactory_CLASSNAMEValue = "admin.taghelpers.AuthenticationHelper"
+    AuthenticationHelperFactory_CLASSNAMEValue
+
+var AuthenticationHelperFactory_FACTORYNAMEValue: string
+var AuthenticationHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[AuthenticationHelperFactory]): string =
+    if not AuthenticationHelperFactory_FACTORYNAMESet:
+        AuthenticationHelperFactory_FACTORYNAMESet = true
+        AuthenticationHelperFactory_FACTORYNAMEValue = "AuthenticationHelperFactory"
+    AuthenticationHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class AuthenticationHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.AuthenticationHelper"
-    FACTORYNAME: str = "AuthenticationHelperFactory"
-    
+proc initAuthenticationHelperFactory*(this: AuthenticationHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newAuthenticationHelperFactory*(): AuthenticationHelperFactory =
+    result = AuthenticationHelperFactory()
+    initAuthenticationHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(AuthenticationHelperFactory.FACTORYNAME, AuthenticationHelperFactory.CLASSNAME, hashMap, pageContext)
-    
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, hashMap: HashMap, httpServletRequest: HttpServletRequest) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, httpServletRequest: HttpServletRequest): JObject {.discardable.} =
         return HelperFactory.getInstance(AuthenticationHelperFactory.FACTORYNAME, AuthenticationHelperFactory.CLASSNAME, hashMap, httpServletRequest)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-
 

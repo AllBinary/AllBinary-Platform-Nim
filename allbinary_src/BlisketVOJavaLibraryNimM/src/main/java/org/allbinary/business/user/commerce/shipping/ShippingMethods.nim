@@ -1,76 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.shipping
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/shipping/modules/ShippingInterface as ShippingInterfaceModule
+export ShippingInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodsInterface as ShippingMethodsInterfaceModule
+export ShippingMethodsInterfaceModule
 
-from org.allbinary.business.user.commerce.shipping.ShippingMethodsInterface import ShippingMethodsInterface
+type
+    ShippingMethods* = ref object of ShippingMethodsInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        shippingVector*: BasicArrayList
+        defaultShippingMethodInterface*: ShippingInterface
+
+proc newShippingMethods*(abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): ShippingMethods
+proc initShippingMethods*(this: ShippingMethods, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface)
+method get*(this: ShippingMethods): BasicArrayList {.discardable.}
+method getShippingInterface*(this: ShippingMethods, name: string): ShippingInterface {.discardable.}
+method getDefault*(this: ShippingMethods): ShippingInterface {.discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodsFactory as ShippingMethodsFactoryModule
+export ShippingMethodsFactoryModule
 
 
-class ShippingMethods(ShippingMethodsInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.shippingVector: BasicArrayList = None
-        self.defaultShippingMethodInterface: ShippingInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsShippingMethods(this: ShippingMethods) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface) -> None:
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory import ShippingMethodsFactory
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory import ShippingMethodsFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        self._init_fields()
-        self.defaultShippingMethodInterface = ShippingMethodsFactory(abeClientInformation, storeFrontInterface).getDefaultInstance()
-        self.shippingVector = ShippingMethodsFactory(abeClientInformation, storeFrontInterface).getInstance()
     
+    discard
 
-    def get(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.shippingVector
-    
+proc initShippingMethods*(this: ShippingMethods, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface) =
+        this.initFieldsShippingMethods()
+        this.defaultShippingMethodInterface = newShippingMethodsFactory(abeClientInformation, storeFrontInterface).getDefaultInstance()
+        this.shippingVector = newShippingMethodsFactory(abeClientInformation, storeFrontInterface).getInstance()
 
-    # throws Exception
-    def getShippingInterface(self, name: str) -> ShippingInterface:
-        from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
-        shipping: ShippingInterface = None
-        size: int = self.shippingVector.size()
-        for index in range(0, size):
-            shipping = self.shippingVector.get(index)
-            if ((name > shipping.getName()) - (name < shipping.getName())) == 0:
-                return shipping
-        error: str = "Error Finding Shipping: " + name
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SHIPPINGERROR):
-            self.logUtil.putF(self.commonStrings.EXCEPTION, self, "getShippingInterface(String name)")
-        raise Exception(error)
-    
+proc newShippingMethods*(abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): ShippingMethods =
+    result = ShippingMethods()
+    initShippingMethods(result, abeClientInformation, storeFrontInterface)
 
-    # throws Exception
-    def getDefault(self) -> ShippingInterface:
-        from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
-        return self.defaultShippingMethodInterface
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
+method get*(this: ShippingMethods): BasicArrayList {.discardable.} =
+        return this.shippingVector
 
+method getShippingInterface*(this: ShippingMethods, name: string): ShippingInterface {.discardable.} =
+        var shipping: ShippingInterface = nil
+        let size: int32 = this.shippingVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                shipping = ShippingInterface(JObject(this.shippingVector.get(index)))
+                if jCompareTo(name, shipping.getName()) == 0:
+                    return shipping
+        var error: string = jstr("Error Finding Shipping: ") & jstr(name)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SHIPPINGERROR):
+            this.logUtil.putF(this.commonStrings.EXCEPTION, this, "getShippingInterface(String name)")
+        raise newJException("Exception", error)
+
+method getDefault*(this: ShippingMethods): ShippingInterface {.discardable.} =
+        return this.defaultShippingMethodInterface
 

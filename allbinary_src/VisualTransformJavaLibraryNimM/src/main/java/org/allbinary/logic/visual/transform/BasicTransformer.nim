@@ -1,201 +1,211 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayInputStream as ByteArrayInputStreamModule
+export ByteArrayInputStreamModule
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/AbTransformer as AbTransformerModule
+export AbTransformerModule
 
-from org.allbinary.logic.visual.transform.AbTransformer import AbTransformer
+type
+    BasicTransformer* = ref object of AbTransformer
+        logUtilOfBasicTransformer*: LogUtil
+        streamUtil*: StreamUtil
+        abeClientInformation*: AbeClientInformationInterface
+
+proc newBasicTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): BasicTransformer
+proc initBasicTransformer*(this: BasicTransformer, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface)
+method setEncryptedTemplateFileAsInputStream*(this: BasicTransformer, file: AbFile) {.base.}
+method setEncryptedTemplateAsInputStream*(this: BasicTransformer) {.base.}
+method setTemplateAsInputStream*(this: BasicTransformer) {.base.}
+
+import org/allbinary/data/tree/dom/BasicUriResolver as BasicUriResolverModule
+export BasicUriResolverModule
+import org/allbinary/logic/control/crypt/jcehelper/AbCrypt as AbCryptModule
+export AbCryptModule
+import org/allbinary/logic/control/crypt/jcehelper/KeySpecFactory as KeySpecFactoryModule
+export KeySpecFactoryModule
+import org/allbinary/logic/io/AbFileInputStream as AbFileInputStreamModule
+export AbFileInputStreamModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/io/path/PathUtil as PathUtilModule
+export PathUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/AbKeys as AbKeysModule
+export AbKeysModule
+import org/allbinary/logic/visual/transform/info/template/TransformInfoTemplateData as TransformInfoTemplateDataModule
+export TransformInfoTemplateDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasicTransformer(AbTransformer):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.streamUtil: StreamUtil = StreamUtil.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicTransformer(this: BasicTransformer) =
+    this.logUtilOfBasicTransformer = LogUtil.getInstance()
+    this.streamUtil = StreamUtil.getInstance()
     
+    discard
 
-    def __init__(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.abeClientInformation = abeClientInformation
-        self.setTemplateAsInputStream()
-    
+proc initBasicTransformer*(this: BasicTransformer, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) =
+        initAbTransformer(this, transformInfoInterface)
+        this.initFieldsBasicTransformer()
+        this.abeClientInformation = abeClientInformation
+        this.setTemplateAsInputStream()
 
-    # throws Exception
-    def setEncryptedTemplateFileAsInputStream(self, file: AbFile) -> None:
-        from java.io.InputStream import InputStream
-        from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-        from org.allbinary.logic.control.crypt.jcehelper.AbCrypt import AbCrypt
-        from org.allbinary.logic.control.crypt.jcehelper.KeySpecFactory import KeySpecFactory
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.AbKeys import AbKeys
-        from org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
-        outputStream: ByteArrayOutputStream = None
-        inputStream: AbFileInputStream = None
+proc newBasicTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): BasicTransformer =
+    result = BasicTransformer()
+    initBasicTransformer(result, abeClientInformation, transformInfoInterface)
+
+method setEncryptedTemplateFileAsInputStream*(this: BasicTransformer, file: AbFile) {.base.} =
+        var outputStream: ByteArrayOutputStream = nil
+        var inputStream: AbFileInputStream = nil
         try:
-            outputStream = ByteArrayOutputStream()
+            outputStream = newByteArrayOutputStream()
             inputStream = AbFileInputStream.createFromAbFile(file)
-            outputStream = self.streamUtil.get(inputStream, outputStream, [0] * (16384))
-            abCrypt: AbCrypt = AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(self.abeClientInformation, file.getAbsolutePath()))
-            decrypted: list[int] = abCrypt.decrypt(outputStream.toByteArray())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Decrypted Template: \n" + str(bytes(decrypted).decode()), self, "setEncryptedTemplateFileAsInputStream(file)")
-            self.setInputStream(ByteArrayInputStream(decrypted))
-            self.setURIResolver(BasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                stringBuffer: StringMaker = StringMaker()
+            outputStream = ByteArrayOutputStream(JObject(this.streamUtil.get(inputStream, outputStream, newJArray[int8](16384, default(int8)))))
+            let abCrypt: AbCrypt = newAbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(this.abeClientInformation, file.getAbsolutePath()))
+            let decrypted: JArray[int8] = abCrypt.decrypt(outputStream.toByteArray())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtilOfBasicTransformer.putF(jstr("Decrypted Template: \n") & jstr(jNewString(decrypted)), this, "setEncryptedTemplateFileAsInputStream(file)")
+            this.setInputStream(InputStream(JObject(newByteArrayInputStream(decrypted))))
+            this.setURIResolver(URIResolver(JObject(newBasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Failed to get Encrypted File: ")
                 stringBuffer.append(file.getPath())
                 stringBuffer.append(" \nName:")
                 stringBuffer.append(file.getName())
-                self.logUtil.put(str(stringBuffer), self, "setEncryptedTemplateFileAsInputStream()", e)
+                this.logUtilOfBasicTransformer.put(stringBuffer.toString(), this, "setEncryptedTemplateFileAsInputStream()", e)
             raise e
         finally:
-            self.streamUtil.close(outputStream)
-            self.streamUtil.close(inputStream)
-    
+            this.streamUtil.close(outputStream)
+            this.streamUtil.close(inputStream)
 
-    # throws Exception
-    def setEncryptedTemplateAsInputStream(self) -> None:
-        from java.io.InputStream import InputStream
-        from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-        from org.allbinary.logic.control.crypt.jcehelper.AbCrypt import AbCrypt
-        from org.allbinary.logic.control.crypt.jcehelper.KeySpecFactory import KeySpecFactory
-        from org.allbinary.logic.system.security.AbKeys import AbKeys
-        from org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
-        outputStream: ByteArrayOutputStream = None
-        inputStream: ByteArrayInputStream = None
+method setEncryptedTemplateAsInputStream*(this: BasicTransformer) {.base.} =
+        var outputStream: ByteArrayOutputStream = nil
+        var inputStream: ByteArrayInputStream = nil
         try:
-            outputStream = ByteArrayOutputStream()
-            inputStream = ByteArrayInputStream(self.getTransformInfoInterface().getTemplate().getBytes())
-            outputStream = self.streamUtil.get(inputStream, outputStream, [0] * (16384))
-            abCrypt: AbCrypt = AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(self.abeClientInformation, self.getTransformInfoInterface().getName()))
-            decrypted: list[int] = abCrypt.decrypt(outputStream.toByteArray())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Decrypted Template: \n" + str(decrypted), self, "setEncryptedTemplateAsInputStream()")
-            self.setInputStream(ByteArrayInputStream(decrypted))
-            self.setURIResolver(BasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put("Failed to set with template: " + str(self.getTransformInfoInterface().getTemplateFilePath()), self, "setEncryptedTemplateFileAsInputStream()", e)
+            outputStream = newByteArrayOutputStream()
+            inputStream = newByteArrayInputStream(this.getTransformInfoInterface().getTemplate().getBytes())
+            outputStream = ByteArrayOutputStream(JObject(this.streamUtil.get(inputStream, outputStream, newJArray[int8](16384, default(int8)))))
+            let abCrypt: AbCrypt = newAbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(this.abeClientInformation, this.getTransformInfoInterface().getName()))
+            let decrypted: JArray[int8] = abCrypt.decrypt(outputStream.toByteArray())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtilOfBasicTransformer.putF(jstr("Decrypted Template: \n") & jstr(decrypted.toString()), this, "setEncryptedTemplateAsInputStream()")
+            this.setInputStream(InputStream(JObject(newByteArrayInputStream(decrypted))))
+            this.setURIResolver(URIResolver(JObject(newBasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtilOfBasicTransformer.put(jstr("Failed to set with template: ") & jstr(this.getTransformInfoInterface().getTemplateFilePath()), this, "setEncryptedTemplateFileAsInputStream()", e)
             raise e
         finally:
-            self.streamUtil.close(outputStream)
-            self.streamUtil.close(inputStream)
-    
+            this.streamUtil.close(outputStream)
+            this.streamUtil.close(inputStream)
 
-    # throws Exception
-    def setTemplateAsInputStream(self) -> None:
-        from java.io.InputStream import InputStream
-        from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.io.path.PathUtil import PathUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
-        inputStream: AbFileInputStream = None
-        outputStream: ByteArrayOutputStream = None
+method setTemplateAsInputStream*(this: BasicTransformer) {.base.} =
+        var inputStream: AbFileInputStream = nil
+        var outputStream: ByteArrayOutputStream = nil
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF(self.getTransformInfoInterface().log(), self, "setTemplateAsInputStream()")
-            transformInfoTemplateData: TransformInfoTemplateData = TransformInfoTemplateData.getInstance()
-            pathUtil: PathUtil = PathUtil.getInstance()
-            if self.getTransformInfoInterface().getTemplateFilePath() is not None:
-                extension: str = pathUtil.getExtensionWithAbPath(self.getTransformInfoInterface().getTemplateFilePath())
-                filePath: str = pathUtil.getWithoutExtensionWithAbPath(self.getTransformInfoInterface().getTemplateFilePath())
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                    self.logUtil.putF(self.getTransformInfoInterface().log(), self, "setTemplateAsInputStream()")
-                if ((extension > transformInfoTemplateData.UNCRYPTED_EXTENSION) - (extension < transformInfoTemplateData.UNCRYPTED_EXTENSION)) == 0:
-                    stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtilOfBasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
+            let transformInfoTemplateData: TransformInfoTemplateData = TransformInfoTemplateData.getInstance()
+            let pathUtil: PathUtil = PathUtil.getInstance()
+            if (not jIsNil(this.getTransformInfoInterface().getTemplateFilePath())):
+                let extension: string = pathUtil.getExtensionWithAbPath(this.getTransformInfoInterface().getTemplateFilePath())
+                let filePath: string = pathUtil.getWithoutExtensionWithAbPath(this.getTransformInfoInterface().getTemplateFilePath())
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                    this.logUtilOfBasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
+                if jCompareTo(extension, transformInfoTemplateData.UNCRYPTED_EXTENSION) == 0:
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append(filePath)
                     stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
                     stringBuffer.append(transformInfoTemplateData.ENCRYPTED_EXTENSION)
-                    encFile: AbFile = AbFile.createAbFile(str(stringBuffer))
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                        self.logUtil.putF(self.getTransformInfoInterface().log(), self, "setTemplateAsInputStream()")
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                        stringBuffer = StringMaker()
+                    let encFile: AbFile = AbFile.createAbFile(stringBuffer.toString())
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                        this.logUtilOfBasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                        stringBuffer = newStringMaker()
                         stringBuffer.append("Encrypted Template File isFile=")
                         stringBuffer.appendboolean(encFile.isFile())
                         stringBuffer.append("\nEncTemplateFilePath: ")
                         stringBuffer.append(encFile.getPath())
-                        self.logUtil.putF(str(stringBuffer), self, "setTemplateAsInputStream()")
+                        this.logUtilOfBasicTransformer.putF(stringBuffer.toString(), this, "setTemplateAsInputStream()")
                     if encFile.isFile():
-                        self.setEncryptedTemplateFileAsInputStream(encFile)
+                        this.setEncryptedTemplateFileAsInputStream(encFile)
                         return
                     else:
-                        file: AbFile = AbFile.createAbFileFromAbPath(self.getTransformInfoInterface().getTemplateFilePath())
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                            self.logUtil.putF(self.getTransformInfoInterface().log(), self, "setTemplateAsInputStream()")
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                            self.logUtil.putF("Template File isFile=" + str(file.isFile()), self, "setTemplateAsInputStream()")
+                        let file: AbFile = AbFile.createAbFileFromAbPath(this.getTransformInfoInterface().getTemplateFilePath())
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                            this.logUtilOfBasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                            this.logUtilOfBasicTransformer.putF(jstr("Template File isFile=") & jstr(file.isFile()), this, "setTemplateAsInputStream()")
                         if file.isFile():
                             inputStream = AbFileInputStream.createFromAbFile(file)
-                            outputStream = ByteArrayOutputStream()
-                            outputStream = self.streamUtil.get(inputStream, outputStream, [0] * (16384))
-                            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                                self.logUtil.putF("Template: " + str(outputStream), self, "getTemplateAsInputStream()")
-                            self.setInputStream(ByteArrayInputStream(outputStream.toByteArray()))
-                            self.setURIResolver(BasicUriResolver(transformInfoTemplateData.UNCRYPTED_EXTENSION))
+                            outputStream = newByteArrayOutputStream()
+                            outputStream = ByteArrayOutputStream(JObject(this.streamUtil.get(inputStream, outputStream, newJArray[int8](16384, default(int8)))))
+                            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                                this.logUtilOfBasicTransformer.putF(jstr("Template: ") & jstr(outputStream.toString()), this, "getTemplateAsInputStream()")
+                            this.setInputStream(InputStream(JObject(newByteArrayInputStream(outputStream.toByteArray()))))
+                            this.setURIResolver(URIResolver(JObject(newBasicUriResolver(transformInfoTemplateData.UNCRYPTED_EXTENSION))))
                             return
-                elif ((extension > transformInfoTemplateData.ENCRYPTED_EXTENSION) - (extension < transformInfoTemplateData.ENCRYPTED_EXTENSION)) == 0:
-                    stringBuffer: StringMaker = StringMaker()
+                elif jCompareTo(extension, transformInfoTemplateData.ENCRYPTED_EXTENSION) == 0:
+                    let stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append(filePath)
                     stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
                     stringBuffer.append(transformInfoTemplateData.ENCRYPTED_EXTENSION)
-                    file: AbFile = AbFile.createAbFile(str(stringBuffer))
+                    let file: AbFile = AbFile.createAbFile(stringBuffer.toString())
                     if file.isFile():
-                        self.setEncryptedTemplateFileAsInputStream(file)
+                        this.setEncryptedTemplateFileAsInputStream(file)
                 else:
-                    raise Exception("View Template File Type Is Not Recognized: " + str(self.getTransformInfoInterface().getTemplateFilePath()))
+                    raise newJException("Exception", jstr("View Template File Type Is Not Recognized: ") & jstr(this.getTransformInfoInterface().getTemplateFilePath()))
             else:
-                self.setEncryptedTemplateAsInputStream()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put("Failed to get Template Data", self, "setTemplateAsInputStream()", e)
+                this.setEncryptedTemplateAsInputStream()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtilOfBasicTransformer.put("Failed to get Template Data", this, "setTemplateAsInputStream()", e)
             raise e
         finally:
-            self.streamUtil.close(outputStream)
-            self.streamUtil.close(inputStream)
-        raise Exception("Error setTemplateAsInputStream()")
-# from java.io.ByteArrayInputStream import ByteArrayInputStream
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.InputStream import InputStream
-# from javax.xml.transform.URIResolver import URIResolver
-# from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.jcehelper.AbCrypt import AbCrypt
-# from org.allbinary.logic.control.crypt.jcehelper.KeySpecFactory import KeySpecFactory
-# from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.io.path.PathUtil import PathUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.AbKeys import AbKeys
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData import TransformInfoTemplateData
+            this.streamUtil.close(outputStream)
+            this.streamUtil.close(inputStream)
+        raise newJException("Exception", "Error setTemplateAsInputStream()")
 
+when declared(newBasicTransformerHook2):
+    newBasicTransformerHook2 = proc (abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): AbTransformer = newBasicTransformer(abeClientInformation, transformInfoInterface)
 

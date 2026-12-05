@@ -33,6 +33,7 @@ type
 
 proc newCommandCurrentSelectionFormFactory*(): CommandCurrentSelectionFormFactory
 proc getInstance*(t: typedesc[CommandCurrentSelectionFormFactory], title: string, items: JArray[ABCustomItem], rectangle: Rectangle, formType: FormType, border: int32, moveForSmallScreen: bool, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollSelectionForm {.discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/TouchFeatureFactory as TouchFeatureFactoryModule
@@ -57,4 +58,9 @@ proc getInstance*(t: typedesc[CommandCurrentSelectionFormFactory], title: string
             return scrollSelectionForm
         else:
             return ScrollSelectionFormNoneFactory.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommandCurrentSelectionFormFactory() {.used.} =
+        discard CommandCurrentSelectionFormFactory.getInstance(default(string), default(JArray[ABCustomItem]), default(Rectangle), default(FormType), default(int32), default(bool), default(BasicColor), default(BasicColor))
+
 

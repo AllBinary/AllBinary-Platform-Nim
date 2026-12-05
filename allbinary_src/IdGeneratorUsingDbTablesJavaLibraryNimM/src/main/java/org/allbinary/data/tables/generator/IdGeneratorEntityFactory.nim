@@ -1,42 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/generator/IdGeneratorEntityInterface as IdGeneratorEntityInterfaceModule
+export IdGeneratorEntityInterfaceModule
+
+type
+    IdGeneratorEntityFactory* = ref object of JObject
+
+proc newIdGeneratorEntityFactory*(): IdGeneratorEntityFactory
+proc initIdGeneratorEntityFactory*(this: IdGeneratorEntityFactory)
+proc getInstance*(t: typedesc[IdGeneratorEntityFactory]): IdGeneratorEntityInterface {.discardable.}
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/data/tables/generator/IdGeneratorEntity as IdGeneratorEntityModule
+export IdGeneratorEntityModule
 
 
+proc initIdGeneratorEntityFactory*(this: IdGeneratorEntityFactory) =
+        discard
+        discard
 
-class IdGeneratorEntityFactory:
-    
+proc newIdGeneratorEntityFactory*(): IdGeneratorEntityFactory =
+    result = IdGeneratorEntityFactory()
+    initIdGeneratorEntityFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def getInstance() -> IdGeneratorEntityInterface:
-        from org.allbinary.data.tables.generator.IdGeneratorEntity import IdGeneratorEntity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc getInstance*(t: typedesc[IdGeneratorEntityFactory]): IdGeneratorEntityInterface {.discardable.} =
         try:
-            return IdGeneratorEntity()
-        except Exception as e:
-            logUtil: LogUtil = LogUtil.getInstance()
-            commonStrings: CommonStrings = CommonStrings.getInstance()
+            return IdGeneratorEntityInterface(JObject(newIdGeneratorEntity()))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let logUtil: LogUtil = LogUtil.getInstance()
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, "ServerLicenseRequestEntityFactory", commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckIdGeneratorEntityFactory() {.used.} =
+        discard IdGeneratorEntityFactory.getInstance()
 
 

@@ -1,69 +1,86 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.analysis
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/image/analysis/ColorRangeInterface as ColorRangeInterfaceModule
+export ColorRangeInterfaceModule
+
+type
+    ImageColorRangeResults* = ref object of JObject
+        colorRangeInterface*: ColorRangeInterface
+        matchingPixelsChecked*: int64
+        totalPixelsChecked*: int64
+
+proc newImageColorRangeResults*(): ImageColorRangeResults
+proc initImageColorRangeResults*(this: ImageColorRangeResults)
+method getColorRangeInterface*(this: ImageColorRangeResults): ColorRangeInterface {.base, discardable.}
+method setColorRangeInterface*(this: ImageColorRangeResults, colorRangeInterface: ColorRangeInterface) {.base.}
+method getMatchingPixelsChecked*(this: ImageColorRangeResults): int64 {.base, discardable.}
+method setMatchingPixelsChecked*(this: ImageColorRangeResults, matchingPixelsChecked: int64) {.base.}
+method addMatchingPixelsChecked*(this: ImageColorRangeResults) {.base.}
+method getTotalPixelsChecked*(this: ImageColorRangeResults): int64 {.base, discardable.}
+method addTotalPixelsChecked*(this: ImageColorRangeResults) {.base.}
+method setTotalPixelsChecked*(this: ImageColorRangeResults, totalPixelsChecked: int64) {.base.}
+method getPercent*(this: ImageColorRangeResults): float32 {.base, discardable.}
+
+import org/allbinary/media/image/analysis/ColorRange as ColorRangeModule
+export ColorRangeModule
 
 
-
-class ImageColorRangeResults:
-
-    def _init_fields(self) -> None:
-        self.colorRangeInterface: ColorRangeInterface = None
-        self.matchingPixelsChecked: int = 0
-        self.totalPixelsChecked: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsImageColorRangeResults(this: ImageColorRangeResults) =
     
+    this.matchingPixelsChecked = 0
+    this.totalPixelsChecked = 0
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.media.image.analysis.ColorRange import ColorRange
-        self._init_fields()
-        self.setColorRangeInterface(ColorRange())
-    
+proc initImageColorRangeResults*(this: ImageColorRangeResults) =
+        this.initFieldsImageColorRangeResults()
+        this.setColorRangeInterface(ColorRangeInterface(JObject(newColorRange())))
 
-    def getColorRangeInterface(self) -> ColorRangeInterface:
-        return self.colorRangeInterface
-    
+proc newImageColorRangeResults*(): ImageColorRangeResults =
+    result = ImageColorRangeResults()
+    initImageColorRangeResults(result)
 
-    def setColorRangeInterface(self, colorRangeInterface: ColorRangeInterface) -> None:
-        self.colorRangeInterface = colorRangeInterface
-    
+method getColorRangeInterface*(this: ImageColorRangeResults): ColorRangeInterface {.base, discardable.} =
+        return this.colorRangeInterface
 
-    def getMatchingPixelsChecked(self) -> int:
-        return self.matchingPixelsChecked
-    
+method setColorRangeInterface*(this: ImageColorRangeResults, colorRangeInterface: ColorRangeInterface) {.base.} =
+        this.colorRangeInterface = colorRangeInterface
 
-    def setMatchingPixelsChecked(self, matchingPixelsChecked: int) -> None:
-        self.matchingPixelsChecked = matchingPixelsChecked
-    
+method getMatchingPixelsChecked*(this: ImageColorRangeResults): int64 {.base, discardable.} =
+        return this.matchingPixelsChecked
 
-    def addMatchingPixelsChecked(self) -> None:
-        self.matchingPixelsChecked += 1
-    
+method setMatchingPixelsChecked*(this: ImageColorRangeResults, matchingPixelsChecked: int64) {.base.} =
+        this.matchingPixelsChecked = matchingPixelsChecked
 
-    def getTotalPixelsChecked(self) -> int:
-        return self.totalPixelsChecked
-    
+method addMatchingPixelsChecked*(this: ImageColorRangeResults) {.base.} =
+        this.matchingPixelsChecked = this.matchingPixelsChecked +% 1
 
-    def addTotalPixelsChecked(self) -> None:
-        self.totalPixelsChecked += 1
-    
+method getTotalPixelsChecked*(this: ImageColorRangeResults): int64 {.base, discardable.} =
+        return this.totalPixelsChecked
 
-    def setTotalPixelsChecked(self, totalPixelsChecked: int) -> None:
-        self.totalPixelsChecked = totalPixelsChecked
-    
+method addTotalPixelsChecked*(this: ImageColorRangeResults) {.base.} =
+        this.totalPixelsChecked = this.totalPixelsChecked +% 1
 
-    def getPercent(self) -> float:
-        return (float(self.getMatchingPixelsChecked()) / float(self.getTotalPixelsChecked()))
+method setTotalPixelsChecked*(this: ImageColorRangeResults, totalPixelsChecked: int64) {.base.} =
+        this.totalPixelsChecked = totalPixelsChecked
 
+method getPercent*(this: ImageColorRangeResults): float32 {.base, discardable.} =
+        return (float32(this.getMatchingPixelsChecked()) / float32(float32(this.getTotalPixelsChecked())))
 

@@ -1,89 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.search
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/advertisement/search/category/AdvertisementCategoryInterface as AdvertisementCategoryInterfaceModule
+export AdvertisementCategoryInterfaceModule
+import org/allbinary/business/advertisement/search/website/AdvertisementWebsiteInterface as AdvertisementWebsiteInterfaceModule
+export AdvertisementWebsiteInterfaceModule
+import org/allbinary/logic/control/contraints/price/PriceConstraintInterface as PriceConstraintInterfaceModule
+export PriceConstraintInterfaceModule
+import org/allbinary/logic/control/contraints/size/TwoDimensionalConstraintInterface as TwoDimensionalConstraintInterfaceModule
+export TwoDimensionalConstraintInterfaceModule
+
+type
+    AdvertisementSearchInterface* = ref object of JObject
+
+proc newAdvertisementSearchInterface*(): AdvertisementSearchInterface = AdvertisementSearchInterface()
 
 
 
-# Java interface
-class AdvertisementSearchInterface:
-    
+method getWebSite*(this: AdvertisementSearchInterface): AdvertisementWebsiteInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWebSite")
 
-    def getWebSite(self) -> AdvertisementWebsiteInterface:
-        from org.allbinary.business.advertisement.search.website.AdvertisementWebsiteInterface import AdvertisementWebsiteInterface
-        raise NotImplementedError()
-    
+method getCategory*(this: AdvertisementSearchInterface): AdvertisementCategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCategory")
 
-    def getCategory(self) -> AdvertisementCategoryInterface:
-        from org.allbinary.business.advertisement.search.category.AdvertisementCategoryInterface import AdvertisementCategoryInterface
-        raise NotImplementedError()
-    
+method getSizeConstraints*(this: AdvertisementSearchInterface): TwoDimensionalConstraintInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSizeConstraints")
 
-    def getSizeConstraints(self) -> TwoDimensionalConstraintInterface:
-        from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-        raise NotImplementedError()
-    
+method getPricingConstraints*(this: AdvertisementSearchInterface): PriceConstraintInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPricingConstraints")
 
-    def getPricingConstraints(self) -> PriceConstraintInterface:
-        from org.allbinary.logic.control.contraints.price.PriceConstraintInterface import PriceConstraintInterface
-        raise NotImplementedError()
-    
+method getPageNumber*(this: AdvertisementSearchInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPageNumber")
 
-    def getPageNumber(self) -> int:
-        raise NotImplementedError()
-    
+method getProductsPerPage*(this: AdvertisementSearchInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getProductsPerPage")
 
-    def getProductsPerPage(self) -> int:
-        raise NotImplementedError()
-    
+method getSearchParams*(this: AdvertisementSearchInterface): HashMap {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSearchParams")
 
-    def getSearchParams(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-    
+method setCategory*(this: AdvertisementSearchInterface, advertisementCategoryInterface: AdvertisementCategoryInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setCategory")
 
-    def setCategory(self, advertisementCategoryInterface: AdvertisementCategoryInterface) -> None:
-        from org.allbinary.business.advertisement.search.category.AdvertisementCategoryInterface import AdvertisementCategoryInterface
-        raise NotImplementedError()
-    
+method setSizeConstraints*(this: AdvertisementSearchInterface, twoDimensionConstraintsInterface: TwoDimensionalConstraintInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setSizeConstraints")
 
-    def setSizeConstraints(self, twoDimensionConstraintsInterface: TwoDimensionalConstraintInterface) -> None:
-        from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-        raise NotImplementedError()
-    
+method setPricingConstraints*(this: AdvertisementSearchInterface, priceConstraintInterface: PriceConstraintInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setPricingConstraints")
 
-    def setPricingConstraints(self, priceConstraintInterface: PriceConstraintInterface) -> None:
-        from org.allbinary.logic.control.contraints.price.PriceConstraintInterface import PriceConstraintInterface
-        raise NotImplementedError()
-    
+method setPageNumber*(this: AdvertisementSearchInterface, pageNumber: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setPageNumber")
 
-    def setPageNumber(self, pageNumber: int) -> None:
-        raise NotImplementedError()
-    
+method setProductsPerPage*(this: AdvertisementSearchInterface, productsPerPage: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setProductsPerPage")
 
-    def setProductsPerPage(self, productsPerPage: int) -> None:
-        raise NotImplementedError()
-    
-
-    def setSearchParams(self, columnAndKeywordHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.advertisement.search.category.AdvertisementCategoryInterface import AdvertisementCategoryInterface
-# from org.allbinary.business.advertisement.search.website.AdvertisementWebsiteInterface import AdvertisementWebsiteInterface
-# from org.allbinary.logic.control.contraints.price.PriceConstraintInterface import PriceConstraintInterface
-# from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-
+method setSearchParams*(this: AdvertisementSearchInterface, columnAndKeywordHashMap: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "setSearchParams")
 

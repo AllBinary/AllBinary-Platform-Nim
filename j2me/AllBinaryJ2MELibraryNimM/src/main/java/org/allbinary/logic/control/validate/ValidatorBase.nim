@@ -36,6 +36,7 @@ method isValid*(this: ValidatorBase): bool {.discardable.}
 method validationInfo*(this: ValidatorBase): string {.discardable.}
 method toHashtable*(this: ValidatorBase): ABHashtable {.discardable.}
 method toList*(this: ValidatorBase): BasicArrayList {.discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[ValidatorBase]): ValidatorBase =
         ValidatorBase_instanceSet = true
         ValidatorBase_instanceValue = newValidatorBase()
     ValidatorBase_instanceValue
+
 
 proc getInstance*(t: typedesc[ValidatorBase]): ValidatorBase {.discardable.} =
         return ValidatorBase.instance
@@ -75,4 +77,10 @@ method toHashtable*(this: ValidatorBase): ABHashtable {.discardable.} =
 
 method toList*(this: ValidatorBase): BasicArrayList {.discardable.} =
         return BasicArrayListUtil.getInstance().getImmutableInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckValidatorBase() {.used.} =
+        discard ValidatorBase.getInstance()
+        discard ValidatorBase.instance
+
 

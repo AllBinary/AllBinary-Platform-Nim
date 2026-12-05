@@ -1,174 +1,179 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import org/allbinary/logic/io/file/directory/SubDirectory as SubDirectoryModule
+export SubDirectoryModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-import traceback
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileListFetcher* = ref object of JObject
+        subDirectory*: SubDirectory
+
+proc newFileListFetcher*(): FileListFetcher
+proc getInstance*(t: typedesc[FileListFetcher]): FileListFetcher {.discardable.}
+method getFiles*(this: FileListFetcher, path: string): BasicArrayList {.base, discardable.}
+method getFiles*(this: FileListFetcher, path: string, includeExtensions: JArray[string]): BasicArrayList {.base, discardable.}
+method getFiles*(this: FileListFetcher, path: string, includeExtension: string): BasicArrayList {.base, discardable.}
+method getFiles*(this: FileListFetcher, path: string, pathIncludes: string, includeExtension: string): BasicArrayList {.base, discardable.}
+method getTrackedFiles*(this: FileListFetcher, path: string, includeExtensions: JArray[string]): BasicArrayList {.base, discardable.}
+method getTrackedFiles*(this: FileListFetcher, path: string, includeExtension: string): BasicArrayList {.base, discardable.}
+method getDirectories*(this: FileListFetcher, path: string): BasicArrayList {.base, discardable.}
+
+import org/allbinary/logic/io/file/directory/DirectoryBooleanFileVisitor as DirectoryBooleanFileVisitorModule
+export DirectoryBooleanFileVisitorModule
+import org/allbinary/logic/io/file/directory/DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor as DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitorModule
+export DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitorModule
+import org/allbinary/logic/io/file/directory/DirectoryOrIncludeFileExtensionBooleanFileVisitor as DirectoryOrIncludeFileExtensionBooleanFileVisitorModule
+export DirectoryOrIncludeFileExtensionBooleanFileVisitorModule
+import org/allbinary/logic/io/file/filter/VisitorFileFilter as VisitorFileFilterModule
+export VisitorFileFilterModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+
+var FileListFetcher_instanceValue: FileListFetcher
+var FileListFetcher_instanceSet = false
+proc instance*(t: typedesc[FileListFetcher]): FileListFetcher =
+    if not FileListFetcher_instanceSet:
+        FileListFetcher_instanceSet = true
+        FileListFetcher_instanceValue = newFileListFetcher()
+    FileListFetcher_instanceValue
 
 
-class FileListFetcher:
-    instance: FileListFetcher = None
+# Java field initializers run after the base initializer
+proc initFieldsFileListFetcher(this: FileListFetcher) =
+    this.subDirectory = SubDirectory.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-        self.subDirectory: SubDirectory = SubDirectory.getInstance()
+proc initFileListFetcher*(this: FileListFetcher) =
+    this.initFieldsFileListFetcher()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newFileListFetcher*(): FileListFetcher =
+    result = FileListFetcher()
+    initFileListFetcher(result)
 
-    @staticmethod
-    def getInstance() -> FileListFetcher:
+proc getInstance*(t: typedesc[FileListFetcher]): FileListFetcher {.discardable.} =
         return FileListFetcher.instance
-    
 
-    def getFiles(self, path: str) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method getFiles*(this: FileListFetcher, path: string): BasicArrayList {.base, discardable.} =
         try:
-            files: BasicArrayList = self.subDirectory.search(AbFile.createAbFile(path))
+            let files: BasicArrayList = this.subDirectory.search(AbFile.createAbFile(path))
             return files
-        except Exception as e:
-            traceback.print_exception(e)
-            print("Error: " + str(e) + "\nMsg: " + str(e))
-        return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
+            echo jstr(jstr(jstr(jstr("Error: ") & jstr(e)) & jstr("\nMsg: ")) & jstr(e.getMessage()))
+        return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getFiles(self, path: str, includeExtensions: list[str]) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor import DirectoryOrIncludeFileExtensionBooleanFileVisitor
-        from org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getFiles*(this: FileListFetcher, path: string, includeExtensions: JArray[string]): BasicArrayList {.base, discardable.} =
         try:
-            includeExtensionBasicArrayList: BasicArrayList = BasicArrayListD()
-            size: int = len(includeExtensions)
-            for index in range(0, size):
-                includeExtensionBasicArrayList.add(includeExtensions[index])
-            visitorFileFilter: VisitorFileFilter = VisitorFileFilter(DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
-            files: BasicArrayList = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            let includeExtensionBasicArrayList: BasicArrayList = newBasicArrayListD()
+            let size: int32 = includeExtensions.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    includeExtensionBasicArrayList.add(includeExtensions[index])
+            let visitorFileFilter: VisitorFileFilter = newVisitorFileFilter(newDirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
+            let files: BasicArrayList = this.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
-        except Exception as e:
-            traceback.print_exception(e)
-            print("Error: " + str(e) + "\nMsg: " + str(e))
-        return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
+            echo jstr(jstr(jstr(jstr("Error: ") & jstr(e)) & jstr("\nMsg: ")) & jstr(e.getMessage()))
+        return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getFiles(self, path: str, includeExtension: str) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor import DirectoryOrIncludeFileExtensionBooleanFileVisitor
-        from org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getFiles*(this: FileListFetcher, path: string, includeExtension: string): BasicArrayList {.base, discardable.} =
         try:
-            includeExtensionBasicArrayList: BasicArrayList = BasicArrayListD()
+            let includeExtensionBasicArrayList: BasicArrayList = newBasicArrayListD()
             includeExtensionBasicArrayList.add(includeExtension)
-            visitorFileFilter: VisitorFileFilter = VisitorFileFilter(DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
-            files: BasicArrayList = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            let visitorFileFilter: VisitorFileFilter = newVisitorFileFilter(newDirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
+            let files: BasicArrayList = this.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
-        except Exception as e:
-            traceback.print_exception(e)
-            print("Error: " + str(e) + "\nMsg: " + str(e))
-        return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
+            echo jstr(jstr(jstr(jstr("Error: ") & jstr(e)) & jstr("\nMsg: ")) & jstr(e.getMessage()))
+        return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getFiles(self, path: str, pathIncludes: str, includeExtension: str) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor import DirectoryOrIncludeFileExtensionBooleanFileVisitor
-        from org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getFiles*(this: FileListFetcher, path: string, pathIncludes: string, includeExtension: string): BasicArrayList {.base, discardable.} =
         try:
-            includeExtensionBasicArrayList: BasicArrayList = BasicArrayListD()
+            let includeExtensionBasicArrayList: BasicArrayList = newBasicArrayListD()
             includeExtensionBasicArrayList.add(includeExtension)
-            visitorFileFilter: VisitorFileFilter = VisitorFileFilter(DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList, pathIncludes))
-            files: BasicArrayList = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            let visitorFileFilter: VisitorFileFilter = newVisitorFileFilter(newDirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList, pathIncludes))
+            let files: BasicArrayList = this.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
-        except Exception as e:
-            traceback.print_exception(e)
-            print("Error: " + str(e) + "\nMsg: " + str(e))
-        return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
+            echo jstr(jstr(jstr(jstr("Error: ") & jstr(e)) & jstr("\nMsg: ")) & jstr(e.getMessage()))
+        return nil
 
-    def getTrackedFiles(self, path: str, includeExtensions: list[str]) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor import DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
-        from org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getTrackedFiles*(this: FileListFetcher, path: string, includeExtensions: JArray[string]): BasicArrayList {.base, discardable.} =
         try:
-            includeExtensionBasicArrayList: BasicArrayList = BasicArrayListD()
-            size: int = len(includeExtensions)
-            for index in range(0, size):
-                includeExtensionBasicArrayList.add(includeExtensions[index])
-            visitorFileFilter: VisitorFileFilter = VisitorFileFilter(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
-            files: BasicArrayList = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            let includeExtensionBasicArrayList: BasicArrayList = newBasicArrayListD()
+            let size: int32 = includeExtensions.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    includeExtensionBasicArrayList.add(includeExtensions[index])
+            let visitorFileFilter: VisitorFileFilter = newVisitorFileFilter(newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
+            let files: BasicArrayList = this.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
-        except Exception as e:
-            traceback.print_exception(e)
-            print("Error: " + str(e) + "\nMsg: " + str(e))
-        return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
+            echo jstr(jstr(jstr(jstr("Error: ") & jstr(e)) & jstr("\nMsg: ")) & jstr(e.getMessage()))
+        return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getTrackedFiles(self, path: str, includeExtension: str) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor import DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
-        from org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getTrackedFiles*(this: FileListFetcher, path: string, includeExtension: string): BasicArrayList {.base, discardable.} =
         try:
-            includeExtensionBasicArrayList: BasicArrayList = BasicArrayListD()
+            let includeExtensionBasicArrayList: BasicArrayList = newBasicArrayListD()
             includeExtensionBasicArrayList.add(includeExtension)
-            visitorFileFilter: VisitorFileFilter = VisitorFileFilter(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
-            files: BasicArrayList = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            let visitorFileFilter: VisitorFileFilter = newVisitorFileFilter(newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
+            let files: BasicArrayList = this.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
-        except Exception as e:
-            traceback.print_exception(e)
-            print("Error: " + str(e) + "\nMsg: " + str(e))
-        return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
+            echo jstr(jstr(jstr(jstr("Error: ") & jstr(e)) & jstr("\nMsg: ")) & jstr(e.getMessage()))
+        return nil
 
-    def getDirectories(self, path: str) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor import DirectoryBooleanFileVisitor
-        from org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method getDirectories*(this: FileListFetcher, path: string): BasicArrayList {.base, discardable.} =
         try:
-            visitorFileFilter: VisitorFileFilter = VisitorFileFilter(DirectoryBooleanFileVisitor())
-            files: BasicArrayList = self.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            let visitorFileFilter: VisitorFileFilter = newVisitorFileFilter(newDirectoryBooleanFileVisitor())
+            let files: BasicArrayList = this.subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
-        except Exception as e:
-            traceback.print_exception(e)
-            print("Error: " + str(e) + "\nMsg: " + str(e))
-        return None
-# from org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor import DirectoryBooleanFileVisitor
-# from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor import DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
-# from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor import DirectoryOrIncludeFileExtensionBooleanFileVisitor
-# from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-# from org.allbinary.logic.io.file.filter.VisitorFileFilter import VisitorFileFilter
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
+            echo jstr(jstr(jstr(jstr("Error: ") & jstr(e)) & jstr("\nMsg: ")) & jstr(e.getMessage()))
+        return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileListFetcher() {.used.} =
+        discard FileListFetcher.getInstance()
+        discard FileListFetcher.instance
 
-def _FileListFetcher_instance() -> object:
-    return FileListFetcher()
-
-lazy_static(FileListFetcher, "instance", _FileListFetcher_instance)
 

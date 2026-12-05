@@ -35,6 +35,7 @@ proc newBasicHudFactory*(): BasicHudFactory
 proc initBasicHudFactory*(this: BasicHudFactory)
 proc getInstance*(t: typedesc[BasicHudFactory]): BasicHudFactory {.discardable.}
 
+
 var BasicHudFactory_instanceValue: BasicHudFactory
 var BasicHudFactory_instanceSet = false
 proc instance*(t: typedesc[BasicHudFactory]): BasicHudFactory =
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[BasicHudFactory]): BasicHudFactory =
         BasicHudFactory_instanceSet = true
         BasicHudFactory_instanceValue = newBasicHudFactory()
     BasicHudFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicHudFactory(this: BasicHudFactory) =
@@ -67,4 +69,10 @@ proc initBasicHudFactory*(this: BasicHudFactory) =
 proc newBasicHudFactory*(): BasicHudFactory =
     result = BasicHudFactory()
     initBasicHudFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicHudFactory() {.used.} =
+        discard BasicHudFactory.getInstance()
+        discard BasicHudFactory.instance
+
 

@@ -1,120 +1,143 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttp as TransformInfoHttpModule
+export TransformInfoHttpModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpStoreInterface as TransformInfoHttpStoreInterfaceModule
+export TransformInfoHttpStoreInterfaceModule
 
-from org.allbinary.logic.visual.transform.info.TransformInfoHttp import TransformInfoHttp
-from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface import TransformInfoHttpStoreInterface
+type
+    TransformInfoHttpStore* = ref object of TransformInfoHttp
+        logUtilOfTransformInfoHttpStore*: LogUtil
+
+converter jAsTransformInfoHttpStoreInterface*(value: TransformInfoHttpStore): TransformInfoHttpStoreInterface = cast[TransformInfoHttpStoreInterface](value)
+converter jAsTransformInfoHttpInterface*(value: TransformInfoHttpStore): TransformInfoHttpInterface = cast[TransformInfoHttpInterface](value)
+converter jAsTransformInfoInterface*(value: TransformInfoHttpStore): TransformInfoInterface = cast[TransformInfoInterface](value)
+converter jAsTableMappingInterface*(value: TransformInfoHttpStore): TableMappingInterface = cast[TableMappingInterface](value)
+proc newTransformInfoHttpStore*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore
+proc newTransformInfoHttpStore*(databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore
+proc newTransformInfoHttpStore*(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore
+proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, propertiesHashMap: HashMap, pageContext: PageContext)
+proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext)
+proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext)
+method getPath*(this: TransformInfoHttpStore): string {.base, discardable.}
+method getTemplateFilePath*(this: TransformInfoHttpStore): AbPath {.discardable.}
+method getObjectConfigFilePath*(this: TransformInfoHttpStore): AbPath {.discardable.}
+method getDataFilePath*(this: TransformInfoHttpStore): AbPath {.discardable.}
+method setStoreName*(this: TransformInfoHttpStore, value: string)
+method getStoreName*(this: TransformInfoHttpStore): string {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransformInfoHttpStore(TransformInfoHttp, TransformInfoHttpStoreInterface):
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoHttpStore(this: TransformInfoHttpStore) =
+    this.logUtilOfTransformInfoHttpStore = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initTransformInfoHttp(this, propertiesHashMap, pageContext, true)
+        this.initFieldsTransformInfoHttpStore()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfTransformInfoHttpStore.putF(jstr("Properties HashMap: ") & jstr(propertiesHashMap.toString()), this, this.commonStrings.CONSTRUCTOR)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-    
+proc newTransformInfoHttpStore*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore =
+    result = TransformInfoHttpStore()
+    initTransformInfoHttpStore(result, propertiesHashMap, pageContext)
 
-    def _constructor2(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(propertiesHashMap, pageContext, True)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
-    
-
-    def _constructor3(self, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        super().__init__(databaseHashMap, propertiesHashMap, pageContext)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            stringBuffer: StringMaker = StringMaker()
+proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initTransformInfoHttp(this, databaseHashMap, propertiesHashMap, pageContext)
+        this.initFieldsTransformInfoHttpStore()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Database HashMap: ")
-            stringBuffer.append(str(databaseHashMap))
+            stringBuffer.append(databaseHashMap.toString())
             stringBuffer.append("\nProperties HashMap: ")
-            stringBuffer.append(str(propertiesHashMap))
-            self.logUtil.putF(str(stringBuffer), self, "Constructor(HashMap, HashMap , PageContext)")
-        self.setStoreName(databaseHashMap.get(StoreFrontData.getInstance().NAME))
-    
+            stringBuffer.append(propertiesHashMap.toString())
+            this.logUtilOfTransformInfoHttpStore.putF(stringBuffer.toString(), this, "Constructor(HashMap, HashMap , PageContext)")
+        this.setStoreName(jstr(databaseHashMap.get(StoreFrontData.getInstance().NAME)))
 
-    def _constructor3(self, storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        super().__init__(propertiesHashMap, pageContext)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
-        self.setStoreName(storeFrontInterface.getName())
-    
+proc newTransformInfoHttpStore*(databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore =
+    result = TransformInfoHttpStore()
+    initTransformInfoHttpStore(result, databaseHashMap, propertiesHashMap, pageContext)
 
-    # throws Exception
-    def getPath(self) -> str:
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getMainPath())
-        stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
-        stringBuffer.append(self.getStoreName())
+proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initTransformInfoHttp(this, propertiesHashMap, pageContext)
+        this.initFieldsTransformInfoHttpStore()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfTransformInfoHttpStore.putF(jstr("Properties HashMap: ") & jstr(propertiesHashMap.toString()), this, this.commonStrings.CONSTRUCTOR)
+        this.setStoreName(storeFrontInterface.getName())
+
+proc newTransformInfoHttpStore*(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore =
+    result = TransformInfoHttpStore()
+    initTransformInfoHttpStore(result, storeFrontInterface, propertiesHashMap, pageContext)
+
+method getPath*(this: TransformInfoHttpStore): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+        stringBuffer.append(this.getStoreName())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    # throws Exception
-    def getTemplateFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getTemplateFile())
-    
+method getTemplateFilePath*(this: TransformInfoHttpStore): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getTemplateFile())
 
-    # throws Exception
-    def getObjectConfigFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getObjectConfigFile())
-    
+method getObjectConfigFilePath*(this: TransformInfoHttpStore): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getObjectConfigFile())
 
-    # throws Exception
-    def getDataFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getDataFile())
-    
+method getDataFilePath*(this: TransformInfoHttpStore): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getDataFile())
 
-    def setStoreName(self, value: str) -> None:
-        super().setStoreName(value)
-    
+method setStoreName*(this: TransformInfoHttpStore, value: string) =
+        jSuperStatement(procCall TransformInfoHttp(this).setStoreName(value))
 
-    def getStoreName(self) -> str:
-        return super().getStoreName()
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method getStoreName*(this: TransformInfoHttpStore): string {.discardable.} =
+        return procCall TransformInfoHttp(this).getStoreName()
 
+when declared(newTransformInfoHttpStoreHook2):
+    newTransformInfoHttpStoreHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp = newTransformInfoHttpStore(propertiesHashMap, pageContext)
+
+when declared(newTransformInfoHttpStoreHook3):
+    newTransformInfoHttpStoreHook3 = proc (databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp = newTransformInfoHttpStore(databaseHashMap, propertiesHashMap, pageContext)
+
+when declared(newTransformInfoHttpStoreHook3):
+    newTransformInfoHttpStoreHook3 = proc (storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp = newTransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext)
 

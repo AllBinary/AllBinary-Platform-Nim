@@ -30,6 +30,7 @@ method processX*(this: DisplayPointScalar, value: int32): int32 {.base, discarda
 method processY*(this: DisplayPointScalar, value: int32): int32 {.base, discardable.}
 method process*(this: DisplayPointScalar, point: GPoint): GPoint {.base, discardable.}
 
+
 var DisplayPointScalar_instanceValue: DisplayPointScalar
 var DisplayPointScalar_instanceSet = false
 proc instance*(t: typedesc[DisplayPointScalar]): DisplayPointScalar =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[DisplayPointScalar]): DisplayPointScalar =
         DisplayPointScalar_instanceSet = true
         DisplayPointScalar_instanceValue = newDisplayPointScalar()
     DisplayPointScalar_instanceValue
+
 
 proc getInstance*(t: typedesc[DisplayPointScalar]): DisplayPointScalar {.discardable.} =
         return DisplayPointScalar.instance
@@ -57,4 +59,10 @@ method processY*(this: DisplayPointScalar, value: int32): int32 {.base, discarda
 
 method process*(this: DisplayPointScalar, point: GPoint): GPoint {.base, discardable.} =
         return point
+
+when defined(jStaticCheck):
+    proc jStaticCheckDisplayPointScalar() {.used.} =
+        discard DisplayPointScalar.getInstance()
+        discard DisplayPointScalar.instance
+
 

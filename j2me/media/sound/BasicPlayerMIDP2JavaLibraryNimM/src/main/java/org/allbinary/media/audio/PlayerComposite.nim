@@ -68,6 +68,7 @@ method getControl*(this: PlayerComposite, controlType: string): Control {.discar
 method getControls*(this: PlayerComposite): JArray[Control] {.discardable.}
 method setVolume*(this: PlayerComposite, leftVolume: int32, rightVolume: int32) {.base.}
 method getPlayerP*(this: PlayerComposite): Player {.base, discardable.}
+
 import javax/microedition/media/MediaException as MediaExceptionModule
 export MediaExceptionModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule

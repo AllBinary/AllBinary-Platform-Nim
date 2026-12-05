@@ -1,69 +1,95 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/inventory/order/OrderHistory as OrderHistoryModule
+export OrderHistoryModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterface as PaymentTransactionInterfaceModule
+export PaymentTransactionInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PaymentTransactionInterfaceFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newPaymentTransactionInterfaceFactory*(): PaymentTransactionInterfaceFactory
+proc initPaymentTransactionInterfaceFactory*(this: PaymentTransactionInterfaceFactory)
+proc getInstance*(t: typedesc[PaymentTransactionInterfaceFactory]): PaymentTransactionInterfaceFactory {.discardable.}
+method getInstance*(this: PaymentTransactionInterfaceFactory, orderReview: OrderHistory): PaymentTransactionInterface {.base, discardable.}
+
+import org/allbinary/business/user/commerce/money/payment/types/PaymentType as PaymentTypeModule
+export PaymentTypeModule
+import org/allbinary/business/user/commerce/money/payment/types/PaymentTypeUtil as PaymentTypeUtilModule
+export PaymentTypeUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterfaceFactoryInterface as PaymentTransactionInterfaceFactoryInterfaceModule
+export PaymentTransactionInterfaceFactoryInterfaceModule
+
+var PaymentTransactionInterfaceFactory_instanceValue: PaymentTransactionInterfaceFactory
+var PaymentTransactionInterfaceFactory_instanceSet = false
+proc instance*(t: typedesc[PaymentTransactionInterfaceFactory]): PaymentTransactionInterfaceFactory =
+    if not PaymentTransactionInterfaceFactory_instanceSet:
+        PaymentTransactionInterfaceFactory_instanceSet = true
+        PaymentTransactionInterfaceFactory_instanceValue = newPaymentTransactionInterfaceFactory()
+    PaymentTransactionInterfaceFactory_instanceValue
 
 
-class PaymentTransactionInterfaceFactory:
-    instance: PaymentTransactionInterfaceFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentTransactionInterfaceFactory(this: PaymentTransactionInterfaceFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> PaymentTransactionInterfaceFactory:
+proc getInstance*(t: typedesc[PaymentTransactionInterfaceFactory]): PaymentTransactionInterfaceFactory {.discardable.} =
         return PaymentTransactionInterfaceFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initPaymentTransactionInterfaceFactory*(this: PaymentTransactionInterfaceFactory) =
+        this.initFieldsPaymentTransactionInterfaceFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, orderReview: OrderHistory) -> PaymentTransactionInterface:
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-        from org.allbinary.business.user.commerce.money.payment.types.PaymentType import PaymentType
-        from org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newPaymentTransactionInterfaceFactory*(): PaymentTransactionInterfaceFactory =
+    result = PaymentTransactionInterfaceFactory()
+    initPaymentTransactionInterfaceFactory(result)
+
+method getInstance*(this: PaymentTransactionInterfaceFactory, orderReview: OrderHistory): PaymentTransactionInterface {.base, discardable.} =
         try:
-            gatewayName: str = orderReview.getPaymentMethod()
-            if gatewayName is not None:
-                paymentType: PaymentType = PaymentTypeUtil.getInstance().get(gatewayName)
-                paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface = paymentType.getPaymentTransactionInterfaceFactoryInterface()
-                paymentTransactionInterface: PaymentTransactionInterface = paymentTransactionInterfaceFactoryInterface.getInstance(orderReview)
+            var gatewayName: string = orderReview.getPaymentMethod()
+            if (not jIsNil(gatewayName)):
+                var paymentType: PaymentType = PaymentTypeUtil.getInstance().get(gatewayName)
+                var paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface = paymentType.getPaymentTransactionInterfaceFactoryInterface()
+                var paymentTransactionInterface: PaymentTransactionInterface = paymentTransactionInterfaceFactoryInterface.getInstance(orderReview)
                 return paymentTransactionInterface
-            raise Exception("Failed to create PaymentTransactionInterface: " + "GatewayName is: " + gatewayName)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENTERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put("Failed to generate test data", self, commonStrings.GET_INSTANCE, e)
+            raise newJException("Exception", jstr(jstr("Failed to create PaymentTransactionInterface: ") & jstr("GatewayName is: ")) & jstr(gatewayName))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put("Failed to generate test data", this, commonStrings.GET_INSTANCE, e)
             raise e
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-# from org.allbinary.business.user.commerce.money.payment.types.PaymentType import PaymentType
-# from org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckPaymentTransactionInterfaceFactory() {.used.} =
+        discard PaymentTransactionInterfaceFactory.getInstance()
+        discard PaymentTransactionInterfaceFactory.instance
 
-def _PaymentTransactionInterfaceFactory_instance() -> object:
-    return PaymentTransactionInterfaceFactory()
-
-lazy_static(PaymentTransactionInterfaceFactory, "instance", _PaymentTransactionInterfaceFactory_instance)
 

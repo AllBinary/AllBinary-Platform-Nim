@@ -1,50 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    InventorySearchLoopInfo* = ref object of JObject
+        lastPage*: int32
+        currentPage*: int32
+        numberOfResultsOnCurrentPage*: int32
+        numberOfResults*: int32
+        CURRENT*: string
+        NUM*: string
+        LAST*: string
+
+proc newInventorySearchLoopInfo*(): InventorySearchLoopInfo
+method toString*(this: InventorySearchLoopInfo): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsInventorySearchLoopInfo(this: InventorySearchLoopInfo) =
+    this.lastPage = -1
+    this.currentPage = -1
+    this.numberOfResultsOnCurrentPage = 0
+    this.numberOfResults = 0
+    this.CURRENT = "current: "
+    this.NUM = " num: "
+    this.LAST = " last: "
+    discard
 
-class InventorySearchLoopInfo:
+proc initInventorySearchLoopInfo*(this: InventorySearchLoopInfo) =
+    this.initFieldsInventorySearchLoopInfo()
 
-    def _init_fields(self) -> None:
-        self.lastPage: int = -1
-        self.currentPage: int = -1
-        self.numberOfResultsOnCurrentPage: int = 0
-        self.numberOfResults: int = 0
-        self.CURRENT: str = "current: "
-        self.NUM: str = " num: "
-        self.LAST: str = " last: "
+proc newInventorySearchLoopInfo*(): InventorySearchLoopInfo =
+    result = InventorySearchLoopInfo()
+    initInventorySearchLoopInfo(result)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.CURRENT)
-        stringBuffer.appendint(self.currentPage)
-        stringBuffer.append(self.NUM)
-        stringBuffer.appendint(self.numberOfResults)
-        stringBuffer.append(self.LAST)
-        stringBuffer.appendint(self.lastPage)
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
-
+method toString*(this: InventorySearchLoopInfo): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.CURRENT)
+        stringBuffer.appendint(this.currentPage)
+        stringBuffer.append(this.NUM)
+        stringBuffer.appendint(this.numberOfResults)
+        stringBuffer.append(this.LAST)
+        stringBuffer.appendint(this.lastPage)
+        return stringBuffer.toString()
 

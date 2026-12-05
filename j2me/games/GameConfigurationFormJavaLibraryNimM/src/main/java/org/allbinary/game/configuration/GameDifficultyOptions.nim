@@ -49,6 +49,7 @@ method getChoiceGroup*(this: GameDifficultyOptions, list: BasicArrayList, name: 
 method setSelectedId*(this: GameDifficultyOptions, id: int32) {.base.}
 method getSelectedId*(this: GameDifficultyOptions): int32 {.base, discardable.}
 method getSelectedText*(this: GameDifficultyOptions): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/Choice as ChoiceModule
 export ChoiceModule
 import javax/microedition/lcdui/NullImage as NullImageModule

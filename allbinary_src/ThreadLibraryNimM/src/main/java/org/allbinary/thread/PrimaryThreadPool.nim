@@ -33,6 +33,7 @@ proc getInstance*(t: typedesc[PrimaryThreadPool]): ThreadPool {.discardable.}
 method runTask*(this: PrimaryThreadPool, task: Runnable)
 method startTask*(this: PrimaryThreadPool, task: Runnable)
 method completedTask*(this: PrimaryThreadPool, task: Runnable)
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -40,14 +41,15 @@ export StringUtilModule
 
 var PrimaryThreadPool_THREAD_POOLValue: ThreadPool
 var PrimaryThreadPool_THREAD_POOLSet = false
-proc THREAD_POOLStatic*(t: typedesc[PrimaryThreadPool]): ThreadPool =
+proc THREAD_POOLPrivate*(t: typedesc[PrimaryThreadPool]): ThreadPool =
     if not PrimaryThreadPool_THREAD_POOLSet:
         PrimaryThreadPool_THREAD_POOLSet = true
         PrimaryThreadPool_THREAD_POOLValue = newThreadPool("Primary", 1, ThreadPool.NORMAL_PRIORITY)
     PrimaryThreadPool_THREAD_POOLValue
 
+
 proc getInstance*(t: typedesc[PrimaryThreadPool]): ThreadPool {.discardable.} =
-        return PrimaryThreadPool.THREAD_POOLStatic
+        return PrimaryThreadPool.THREAD_POOLPrivate
 
 proc initPrimaryThreadPool*(this: PrimaryThreadPool, poolName: string, numThreads: int32, priority: int32) =
         initThreadPool(this, poolName, numThreads, priority)
@@ -65,6 +67,12 @@ method startTask*(this: PrimaryThreadPool, task: Runnable) =
 
 method completedTask*(this: PrimaryThreadPool, task: Runnable) =
         this.logUtil.putF(newStringMaker().append(this.threadPoolStrings.COMPLETE_TASK).append(StringUtil.getInstance().toString(task)).toString(), this, this.commonStrings.RUN)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPrimaryThreadPool() {.used.} =
+        discard PrimaryThreadPool.getInstance()
+        discard PrimaryThreadPool.THREAD_POOLPrivate
+
 
 when declared(newPrimaryThreadPoolHook3):
     newPrimaryThreadPoolHook3 = proc (poolName: string, numThreads: int32, priority: int32): ThreadPool = newPrimaryThreadPool(poolName, numThreads, priority)

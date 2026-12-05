@@ -1,61 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/dhtml/style/css/property/CssProperty as CssPropertyModule
+export CssPropertyModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    CssPropertyView* = ref object of DomNodeInterface
+        commonStrings*: CommonStrings
+        cssProperty*: CssProperty
+
+proc newCssPropertyView*(name: string): CssPropertyView
+proc newCssPropertyView*(node: Node): CssPropertyView
+proc newCssPropertyView*(cssProperty: CssProperty): CssPropertyView
+proc initCssPropertyView*(this: CssPropertyView, name: string)
+proc initCssPropertyView*(this: CssPropertyView, node: Node)
+proc initCssPropertyView*(this: CssPropertyView, cssProperty: CssProperty)
+method getProperty*(this: CssPropertyView): CssProperty {.base, discardable.}
+method toXmlNode*(this: CssPropertyView, document: Document): Node {.discardable.}
 
 
-class CssPropertyView(DomNodeInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.cssProperty: CssProperty = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCssPropertyView(this: CssPropertyView) =
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor1(self, name: str) -> None:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssProperty import CssProperty
-        self._init_fields()
-        self.cssProperty = CssProperty(name)
-    
+proc initCssPropertyView*(this: CssPropertyView, name: string) =
+        this.initFieldsCssPropertyView()
+        this.cssProperty = newCssProperty(name)
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssProperty import CssProperty
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.cssProperty = CssProperty(node)
-    
+proc newCssPropertyView*(name: string): CssPropertyView =
+    result = CssPropertyView()
+    initCssPropertyView(result, name)
 
-    def getProperty(self) -> CssProperty:
-        return self.cssProperty
-    
+proc initCssPropertyView*(this: CssPropertyView, node: Node) =
+        this.initFieldsCssPropertyView()
+        this.cssProperty = newCssProperty(node)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return self.cssProperty.toXmlNode(document)
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+proc newCssPropertyView*(node: Node): CssPropertyView =
+    result = CssPropertyView()
+    initCssPropertyView(result, node)
 
+proc initCssPropertyView*(this: CssPropertyView, cssProperty: CssProperty) =
+        this.initFieldsCssPropertyView()
+        this.cssProperty = cssProperty
+
+proc newCssPropertyView*(cssProperty: CssProperty): CssPropertyView =
+    result = CssPropertyView()
+    initCssPropertyView(result, cssProperty)
+
+method getProperty*(this: CssPropertyView): CssProperty {.base, discardable.} =
+        return this.cssProperty
+
+method toXmlNode*(this: CssPropertyView, document: Document): Node {.discardable.} =
+        return this.cssProperty.toXmlNode(document)
 

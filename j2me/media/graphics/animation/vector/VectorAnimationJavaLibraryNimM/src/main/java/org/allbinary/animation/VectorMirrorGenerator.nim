@@ -34,6 +34,7 @@ proc initVectorMirrorGenerator*(this: VectorMirrorGenerator)
 proc getInstance*(t: typedesc[VectorMirrorGenerator]): VectorMirrorGenerator {.discardable.}
 method getInstance*(this: VectorMirrorGenerator, points: JArray[JArray[JArray[int32]]], width: int32): JArray[JArray[JArray[int32]]] {.base, discardable.}
 method getInstance*(this: VectorMirrorGenerator, pointBasicArrayList: BasicArrayList, width: int32): BasicArrayList {.base, discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/pipeline/BasicGraphicsPipeline as BasicGraphicsPipelineModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[VectorMirrorGenerator]): VectorMirrorGenerator =
         VectorMirrorGenerator_instanceSet = true
         VectorMirrorGenerator_instanceValue = newVectorMirrorGenerator()
     VectorMirrorGenerator_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsVectorMirrorGenerator(this: VectorMirrorGenerator) =
@@ -109,4 +111,10 @@ method getInstance*(this: VectorMirrorGenerator, pointBasicArrayList: BasicArray
         graphicsPipe.createMatrix()
         graphicsPipe.mirror(width)
         return graphicsPipe.getMatrix()
+
+when defined(jStaticCheck):
+    proc jStaticCheckVectorMirrorGenerator() {.used.} =
+        discard VectorMirrorGenerator.getInstance()
+        discard VectorMirrorGenerator.instance
+
 

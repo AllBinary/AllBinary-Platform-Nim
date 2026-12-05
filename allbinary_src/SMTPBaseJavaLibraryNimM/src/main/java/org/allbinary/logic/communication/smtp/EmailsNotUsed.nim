@@ -1,71 +1,95 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    EmailsNotUsed* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        emailInfoVector*: BasicArrayList
+
+proc newEmailsNotUsed*(): EmailsNotUsed
+proc initEmailsNotUsed*(this: EmailsNotUsed)
+method toXmlNode*(this: EmailsNotUsed, document: Document): Node {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/data/tree/dom/BasicErrorNodeUtil as BasicErrorNodeUtilModule
+export BasicErrorNodeUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/smtp/EmailData as EmailDataModule
+export EmailDataModule
+import org/allbinary/logic/communication/smtp/Email as EmailModule
+export EmailModule
 
 
-class EmailsNotUsed(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.emailInfoVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsEmailsNotUsed(this: EmailsNotUsed) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.emailInfoVector = BasicArrayListD()
-    
+proc initEmailsNotUsed*(this: EmailsNotUsed) =
+        this.initFieldsEmailsNotUsed()
+        this.emailInfoVector = newBasicArrayListD()
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.data.tree.dom.BasicErrorNodeUtil import BasicErrorNodeUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc newEmailsNotUsed*(): EmailsNotUsed =
+    result = EmailsNotUsed()
+    initEmailsNotUsed(result)
+
+method toXmlNode*(this: EmailsNotUsed, document: Document): Node {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENT):
-                self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
-            node: Node = document.createElement(EmailData.NAME)
-            size: int = self.emailInfoVector.size()
-            for index in range(0, size):
-                email: Email = self.emailInfoVector.get(index)
-                emailNode: Node = email.toXmlNode(document)
-                if emailNode is not None:
-                    node.appendChild(emailNode)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENT):
-                self.logUtil.putF(self.commonStrings.END, self, "toXmlNode()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
+                this.logUtil.putF(this.commonStrings.START, this, "toXmlNode")
+            var node: Node = document.createElement(EmailData.NAME)
+            let size: int32 = this.emailInfoVector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var email: Email = Email(JObject(this.emailInfoVector.get(index)))
+                    var emailNode: Node = email.toXmlNode(document)
+                    if (not jIsNil(emailNode)):
+                        node.appendChild(emailNode)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
+                this.logUtil.putF(this.commonStrings.END, this, "toXmlNode()")
             return node
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlNode()", e)
-            error: str = "Error Processing Order.  Please contact us if error persists.<p/>"
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode()", e)
+            var error: string = "Error Processing Order.  Please contact us if error persists.<p/>"
             return BasicErrorNodeUtil.get(document, error)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tree.dom.BasicErrorNodeUtil import BasicErrorNodeUtil
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

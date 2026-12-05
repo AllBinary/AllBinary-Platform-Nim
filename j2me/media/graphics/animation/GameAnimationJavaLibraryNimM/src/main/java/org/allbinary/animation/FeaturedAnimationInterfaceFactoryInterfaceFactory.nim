@@ -39,6 +39,7 @@ method getRectangleXY*(this: FeaturedAnimationInterfaceFactoryInterfaceFactory, 
 method getProcedural*(this: FeaturedAnimationInterfaceFactoryInterfaceFactory, resource: string): ProceduralAnimationInterfaceFactoryInterface {.base, discardable.}
 method get*(this: FeaturedAnimationInterfaceFactoryInterfaceFactory, resource: string): AnimationInterfaceFactoryInterface {.base, discardable.}
 method getBasicAnimationInterfaceFactoryInstance*(this: FeaturedAnimationInterfaceFactoryInterfaceFactory, resource: string): BasicAnimationInterfaceFactoryInterface {.base, discardable.}
+
 import org/allbinary/animation/resource/FeatureResourceAnimationInterfaceFactoryInterface as FeatureResourceAnimationInterfaceFactoryInterfaceModule
 export FeatureResourceAnimationInterfaceFactoryInterfaceModule
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
@@ -71,8 +72,10 @@ proc `INSTANCE=`*(t: typedesc[FeaturedAnimationInterfaceFactoryInterfaceFactory]
     FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet = true
     FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue = value
 
+
 proc initFeaturedAnimationInterfaceFactoryInterfaceFactory*(this: FeaturedAnimationInterfaceFactoryInterfaceFactory) =
         initFeaturedResourceFactory(this)
+        discard
         discard
 
 proc newFeaturedAnimationInterfaceFactoryInterfaceFactory*(): FeaturedAnimationInterfaceFactoryInterfaceFactory =
@@ -165,9 +168,15 @@ method getBasicAnimationInterfaceFactoryInstance*(this: FeaturedAnimationInterfa
                     featureInterface = FeatureResourceAnimationInterfaceFactoryInterface(JObject(list.objectArray[index]))
                     stringBuffer.append(featureInterface.toString())
                     stringBuffer.append(CommonSeps.getInstance().SPACE)
-            let `result`: string = stringBuffer.toString()
+            let jresult: string = stringBuffer.toString()
             stringBuffer.delete(0, stringBuffer.length())
-            raise newJException("Exception", stringBuffer.append("No feature resource type available for Resource: ").append(resource).append(" Resource Factories Available: ").append(`result`).toString())
+            raise newJException("Exception", stringBuffer.append("No feature resource type available for Resource: ").append(resource).append(" Resource Factories Available: ").append(jresult).toString())
+
+when defined(jStaticCheck):
+    proc jStaticCheckFeaturedAnimationInterfaceFactoryInterfaceFactory() {.used.} =
+        discard FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
+        discard FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE
+
 
 when declared(newFeaturedAnimationInterfaceFactoryInterfaceFactoryHook0):
     newFeaturedAnimationInterfaceFactoryInterfaceFactoryHook0 = proc (): FeaturedResourceFactory = newFeaturedAnimationInterfaceFactoryInterfaceFactory()

@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[AbIOSystem]): AbIOSystem {.discardable.}
 method getType*(this: AbIOSystem): string {.base, discardable.}
 method isType*(this: AbIOSystem, `type`: string): bool {.base, discardable.}
 
+
 var AbIOSystem_instanceValue: AbIOSystem
 var AbIOSystem_instanceSet = false
 proc instance*(t: typedesc[AbIOSystem]): AbIOSystem =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[AbIOSystem]): AbIOSystem =
         AbIOSystem_instanceSet = true
         AbIOSystem_instanceValue = newAbIOSystem()
     AbIOSystem_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAbIOSystem(this: AbIOSystem) =
@@ -58,4 +60,10 @@ method isType*(this: AbIOSystem, `type`: string): bool {.base, discardable.} =
             return true
         else:
             return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbIOSystem() {.used.} =
+        discard AbIOSystem.getInstance()
+        discard AbIOSystem.instance
+
 

@@ -1,48 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressRunnable as ProgressRunnableModule
+export ProgressRunnableModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
+export ProgressCanvasModule
 
-from org.allbinary.graphics.canvas.transition.progress.ProgressRunnable import ProgressRunnable
+type
+    DismissTitleProgressBarRunnable* = ref object of ProgressRunnable
+        logUtil*: LogUtil
+        ZOOM_OUT_AND_IN*: JArray[int32]
+
+proc newDismissTitleProgressBarRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): DismissTitleProgressBarRunnable
+proc initDismissTitleProgressBarRunnable*(this: DismissTitleProgressBarRunnable, midletActivity: Activity, progressCanvas: ProgressCanvas)
+method run*(this: DismissTitleProgressBarRunnable)
+
+import org/allbinary/animation/transition/TransistionTypes as TransistionTypesModule
+export TransistionTypesModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
-class DismissTitleProgressBarRunnable(ProgressRunnable):
+# Java field initializers run after the base initializer
+proc initFieldsDismissTitleProgressBarRunnable(this: DismissTitleProgressBarRunnable) =
+    this.logUtil = LogUtil.getInstance()
+    this.ZOOM_OUT_AND_IN = newJArrayFrom[int32]([int32(TransistionTypes.getInstance().ZOOM_OUT), int32(TransistionTypes.getInstance().ZOOM_IN)])
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.animation.transition.TransistionTypes import TransistionTypes
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.ZOOM_OUT_AND_IN: list[int] = [TransistionTypes.getInstance().ZOOM_OUT, TransistionTypes.getInstance().ZOOM_IN]
-    
+proc initDismissTitleProgressBarRunnable*(this: DismissTitleProgressBarRunnable, midletActivity: Activity, progressCanvas: ProgressCanvas) =
+        initProgressRunnable(this, midletActivity, progressCanvas)
+        this.initFieldsDismissTitleProgressBarRunnable()
 
-    def __init__(self, midletActivity: Activity, progressCanvas: ProgressCanvas) -> None:
-        from android.app.Activity import Activity
-        super().__init__(midletActivity, progressCanvas)
-        self._init_fields()
-    
+proc newDismissTitleProgressBarRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): DismissTitleProgressBarRunnable =
+    result = DismissTitleProgressBarRunnable()
+    initDismissTitleProgressBarRunnable(result, midletActivity, progressCanvas)
 
-    def run(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
+method run*(this: DismissTitleProgressBarRunnable) =
         try:
-            self.midletActivity.onDismissProgress(self.ZOOM_OUT_AND_IN)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-# from org.allbinary.animation.transition.TransistionTypes import TransistionTypes
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from android.app.Activity import Activity
+            this.midletActivity.onDismissProgress(this.ZOOM_OUT_AND_IN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
 
+when declared(newDismissTitleProgressBarRunnableHook2):
+    newDismissTitleProgressBarRunnableHook2 = proc (midletActivity: Activity, progressCanvas: ProgressCanvas): ProgressRunnable = newDismissTitleProgressBarRunnable(midletActivity, progressCanvas)
 

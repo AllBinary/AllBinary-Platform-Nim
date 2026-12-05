@@ -1,130 +1,147 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/media/image/capture/CapturedImageWorkerResultsEvent as CapturedImageWorkerResultsEventModule
+export CapturedImageWorkerResultsEventModule
+import org/allbinary/input/media/image/capture/CapturedImageWorkerResultsListener as CapturedImageWorkerResultsListenerModule
+export CapturedImageWorkerResultsListenerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/comparison/ImageComparatorConstraintsInterface as ImageComparatorConstraintsInterfaceModule
+export ImageComparatorConstraintsInterfaceModule
+import org/allbinary/media/image/comparison/ImageComparator as ImageComparatorModule
+export ImageComparatorModule
 
-import threading
-from org.allbinary.input.media.image.capture.CapturedImageWorkerResultsListener import CapturedImageWorkerResultsListener
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+type
+    ImageComparisonWorker* = ref object of BasicEventHandler
+        logUtilOfImageComparisonWorker*: LogUtil
+        commonStringsOfImageComparisonWorker*: CommonStrings
+        bufferedImageVector*: BasicArrayList
+        imageComparatorConstraintsInterface*: ImageComparatorConstraintsInterface
+        imageComparator*: ImageComparator
+        running*: bool
+        index2*: int32
+
+converter jAsCapturedImageWorkerResultsListener*(value: ImageComparisonWorker): CapturedImageWorkerResultsListener = cast[CapturedImageWorkerResultsListener](value)
+converter jAsBasicEventListenerInterface*(value: ImageComparisonWorker): BasicEventListenerInterface = cast[BasicEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: ImageComparisonWorker): EventListenerInterface = cast[EventListenerInterface](value)
+proc newImageComparisonWorker*(imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface): ImageComparisonWorker
+proc initImageComparisonWorker*(this: ImageComparisonWorker, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface)
+method isRunning*(this: ImageComparisonWorker): bool {.base, discardable.}
+method setRunning*(this: ImageComparisonWorker, running: bool) {.base.}
+method onCaptureEvent*(this: ImageComparisonWorker, capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent) {.base.}
+method onEvent*(this: ImageComparisonWorker, allBinaryEventObject: AllBinaryEventObject) {.base.}
+method run*(this: ImageComparisonWorker)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
+import org/allbinary/media/image/comparison/ImageComparisonResultFrameCacheable as ImageComparisonResultFrameCacheableModule
+export ImageComparisonResultFrameCacheableModule
+import org/allbinary/media/image/comparison/ImageComparisonResultCacheSingleton as ImageComparisonResultCacheSingletonModule
+export ImageComparisonResultCacheSingletonModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsEvent as ImageComparisonResultsEventModule
+export ImageComparisonResultsEventModule
 
 
-class ImageComparisonWorker(BasicEventHandler, CapturedImageWorkerResultsListener):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.bufferedImageVector: BasicArrayList = BasicArrayListD()
-        self.imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface = None
-        self.imageComparator: ImageComparator = None
-        self.running: bool = False
-        self.index2: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsImageComparisonWorker(this: ImageComparisonWorker) =
+    this.logUtilOfImageComparisonWorker = LogUtil.getInstance()
+    this.commonStringsOfImageComparisonWorker = CommonStrings.getInstance()
+    this.bufferedImageVector = newBasicArrayListD()
     
-
-    def __init__(self, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface) -> None:
-        from org.allbinary.media.image.comparison.ImageComparator import ImageComparator
-        super().__init__()
-        self._init_fields()
-        self.imageComparatorConstraintsInterface = imageComparatorConstraintsInterface
-        self.imageComparator = ImageComparator(imageComparatorConstraintsInterface)
     
+    this.running = false
+    this.index2 = 0
+    discard
 
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
+proc initImageComparisonWorker*(this: ImageComparisonWorker, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface) =
+        initBasicEventHandler(this)
+        this.initFieldsImageComparisonWorker()
+        this.imageComparatorConstraintsInterface = imageComparatorConstraintsInterface
+        this.imageComparator = newImageComparator(imageComparatorConstraintsInterface)
 
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
-    
+proc newImageComparisonWorker*(imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface): ImageComparisonWorker =
+    result = ImageComparisonWorker()
+    initImageComparisonWorker(result, imageComparatorConstraintsInterface)
 
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
+method isRunning*(this: ImageComparisonWorker): bool {.base, discardable.} =
+        return this.running
 
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
-    
+method setRunning*(this: ImageComparisonWorker, running: bool) {.base.} =
+        this.running = running
 
-    def onCaptureEvent(self, capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent) -> None:
-        with self._lock:
-            return self._onCaptureEvent_unlocked(capturedImageWorkerResultsEvent)
+method onCaptureEvent*(this: ImageComparisonWorker, capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent) {.base.} =
+        this.bufferedImageVector.add(capturedImageWorkerResultsEvent)
+        if this.bufferedImageVector.size() > 1:
+            this.run()
 
-    def _onCaptureEvent_unlocked(self, capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent) -> None:
-        from org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
-        self.bufferedImageVector.add(capturedImageWorkerResultsEvent)
-        if self.bufferedImageVector.size() > 1:
-            self.run()
-    
+method onEvent*(this: ImageComparisonWorker, allBinaryEventObject: AllBinaryEventObject) {.base.} =
+        this.onCaptureEvent(CapturedImageWorkerResultsEvent(JObject(allBinaryEventObject)))
 
-    def onEvent(self, allBinaryEventObject: AllBinaryEventObject) -> None:
-        with self._lock:
-            return self._onEvent_unlocked(allBinaryEventObject)
-
-    def _onEvent_unlocked(self, allBinaryEventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        self.onCaptureEvent(allBinaryEventObject)
-    
-
-    def run(self) -> None:
-        from org.allbinary.media.image.comparison.ImageComparisonResultFrameCacheable import ImageComparisonResultFrameCacheable
-        from org.allbinary.media.image.comparison.ImageComparisonResultCacheSingleton import ImageComparisonResultCacheSingleton
-        from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-        from org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+method run*(this: ImageComparisonWorker) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
+            this.logUtilOfImageComparisonWorker.putF(this.commonStringsOfImageComparisonWorker.START, this, this.commonStringsOfImageComparisonWorker.RUN)
+            this.setRunning(true)
+            var timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            if self.imageComparatorConstraintsInterface.isFrameAllowed(self.index2):
-                capturedImageWorkerResultsEvent: list[CapturedImageWorkerResultsEvent] = [None] * (2)
-                capturedImageWorkerResultsEvent[0] = self.bufferedImageVector.get(0)
-                capturedImageWorkerResultsEvent[1] = self.bufferedImageVector.get(1)
-                if self.imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent[0].getBufferedImage()) and self.imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent[1].getBufferedImage()):
-                    imageComparisonResult: ImageComparisonResult = self.imageComparator.compare(capturedImageWorkerResultsEvent[0].getBufferedImage(), capturedImageWorkerResultsEvent[1].getBufferedImage(), capturedImageWorkerResultsEvent[0].getFrame(), capturedImageWorkerResultsEvent[1].getFrame(), 0)
-                    frame: int = capturedImageWorkerResultsEvent[1].getFrame()
-                    imageComparisonResultFrameCacheable: ImageComparisonResultFrameCacheable = ImageComparisonResultFrameCacheable(imageComparisonResult, frame)
+            if this.imageComparatorConstraintsInterface.isFrameAllowed(this.index2):
+                let capturedImageWorkerResultsEvent: JArray[CapturedImageWorkerResultsEvent] = newJArray[CapturedImageWorkerResultsEvent](2, default(CapturedImageWorkerResultsEvent))
+                capturedImageWorkerResultsEvent[0] = CapturedImageWorkerResultsEvent(JObject(this.bufferedImageVector.get(0)))
+                capturedImageWorkerResultsEvent[1] = CapturedImageWorkerResultsEvent(JObject(this.bufferedImageVector.get(1)))
+                if this.imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent[0].getBufferedImage()) and this.imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent[1].getBufferedImage()):
+                    let imageComparisonResult: ImageComparisonResult = this.imageComparator.compare(capturedImageWorkerResultsEvent[0].getBufferedImage(), capturedImageWorkerResultsEvent[1].getBufferedImage(), capturedImageWorkerResultsEvent[0].getFrame(), capturedImageWorkerResultsEvent[1].getFrame(), 0)
+                    let frame: int64 = jUnboxLong(capturedImageWorkerResultsEvent[1].getFrame())
+                    let imageComparisonResultFrameCacheable: ImageComparisonResultFrameCacheable = newImageComparisonResultFrameCacheable(imageComparisonResult, frame)
                     ImageComparisonResultCacheSingleton.getInstance().add(imageComparisonResultFrameCacheable)
-                    self.fireEvent(ImageComparisonResultsEvent(self, imageComparisonResult))
-                    self.logUtil.putF(str(StringMaker().append("Image Comparison Result: ").append(str(imageComparisonResult)).append(" for frame: ").appendlong(frame)), self, self.commonStrings.RUN)
+                    this.fireEvent(newImageComparisonResultsEvent(this, imageComparisonResult))
+                    this.logUtilOfImageComparisonWorker.putF(newStringMaker().append("Image Comparison Result: ").append(imageComparisonResult.toString()).append(" for frame: ").appendlong(frame).toString(), this, this.commonStringsOfImageComparisonWorker.RUN)
+                    discard
                 else:
-                    self.logUtil.putF("An Image Was Not Valid: Image Worker Event Processing terminated", self, self.commonStrings.RUN)
-            self.bufferedImageVector.remove(0)
-            self.index2 += 1
-            message: str = str(StringMaker().append("Frame: ").appendint(self.index2).append(CommonLabels.getInstance().ELAPSED).appendlong(int(timeHelper.getElapsedTNT())))
-            self.logUtil.putF(message, self, self.commonStrings.RUN)
-            self.setRunning(False)
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent import CapturedImageWorkerResultsEvent
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+                    this.logUtilOfImageComparisonWorker.putF("An Image Was Not Valid: Image Worker Event Processing terminated", this, this.commonStringsOfImageComparisonWorker.RUN)
+            this.bufferedImageVector.remove(0)
+            this.index2 = this.index2 +% 1
+            let message: string = newStringMaker().append("Frame: ").appendint(this.index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeHelper.getElapsedTNT()).toString()
+            this.logUtilOfImageComparisonWorker.putF(message, this, this.commonStringsOfImageComparisonWorker.RUN)
+            this.setRunning(false)
+            this.logUtilOfImageComparisonWorker.putF(this.commonStringsOfImageComparisonWorker.END, this, this.commonStringsOfImageComparisonWorker.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfImageComparisonWorker.put(this.commonStringsOfImageComparisonWorker.EXCEPTION, this, this.commonStringsOfImageComparisonWorker.RUN, e)
 
+when declared(newImageComparisonWorkerHook1):
+    newImageComparisonWorkerHook1 = proc (imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface): BasicEventHandler = newImageComparisonWorker(imageComparatorConstraintsInterface)
 

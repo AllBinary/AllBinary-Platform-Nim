@@ -33,6 +33,7 @@ type
 
 proc newLurchRotationAIFactory*(): LurchRotationAIFactory
 method getInstance*(this: LurchRotationAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/ag/ai/LurchRotationAI as LurchRotationAIModule
 export LurchRotationAIModule
 

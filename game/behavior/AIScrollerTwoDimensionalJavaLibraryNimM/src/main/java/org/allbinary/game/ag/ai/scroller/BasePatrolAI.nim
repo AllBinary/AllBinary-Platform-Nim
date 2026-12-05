@@ -43,6 +43,7 @@ method updateTotalDistance*(this: BasePatrolAI) {.base.}
 method changeDirectionIfReachedPacingAreaMax*(this: BasePatrolAI) {.base.}
 method nextDirection*(this: BasePatrolAI) {.base.}
 method disable*(this: BasePatrolAI) {.base.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/physics/velocity/BasicVelocityProperties as BasicVelocityPropertiesModule
@@ -61,6 +62,7 @@ proc MAX_DISTANCE*(t: typedesc[BasePatrolAI]): int32 =
         BasePatrolAI_MAX_DISTANCESet = true
         BasePatrolAI_MAX_DISTANCEValue = SmallIntegerSingletonFactory.getInstance().getAt(2)
     BasePatrolAI_MAX_DISTANCEValue
+
 var BasePatrolAI_DIRECTION_ARRAYValue: int32
 var BasePatrolAI_DIRECTION_ARRAYSet = false
 proc DIRECTION_ARRAY*(t: typedesc[BasePatrolAI]): int32 =
@@ -68,6 +70,7 @@ proc DIRECTION_ARRAY*(t: typedesc[BasePatrolAI]): int32 =
         BasePatrolAI_DIRECTION_ARRAYSet = true
         BasePatrolAI_DIRECTION_ARRAYValue = SmallIntegerSingletonFactory.getInstance().getAt(3)
     BasePatrolAI_DIRECTION_ARRAYValue
+
 var BasePatrolAI_FIRING_DISTANCEValue: int32
 var BasePatrolAI_FIRING_DISTANCESet = false
 proc FIRING_DISTANCE*(t: typedesc[BasePatrolAI]): int32 =
@@ -75,6 +78,7 @@ proc FIRING_DISTANCE*(t: typedesc[BasePatrolAI]): int32 =
         BasePatrolAI_FIRING_DISTANCESet = true
         BasePatrolAI_FIRING_DISTANCEValue = SmallIntegerSingletonFactory.getInstance().getAt(4)
     BasePatrolAI_FIRING_DISTANCEValue
+
 var BasePatrolAI_SPEEDValue: int32
 var BasePatrolAI_SPEEDSet = false
 proc SPEED*(t: typedesc[BasePatrolAI]): int32 =
@@ -85,6 +89,7 @@ proc SPEED*(t: typedesc[BasePatrolAI]): int32 =
 proc `SPEED=`*(t: typedesc[BasePatrolAI], value: int32) =
     BasePatrolAI_SPEEDSet = true
     BasePatrolAI_SPEEDValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasePatrolAI(this: BasePatrolAI) =
@@ -125,6 +130,7 @@ method nextDirection*(this: BasePatrolAI) {.base.} =
             this.keyDirection = Canvas.RIGHT
             this.lastKeyDirection = this.keyDirection
             this.xTotalDistance = 0
+            discard
         elif this.lastKeyDirection == Canvas.RIGHT:
             this.keyDirection = Canvas.LEFT
             this.lastKeyDirection = this.keyDirection
@@ -132,6 +138,14 @@ method nextDirection*(this: BasePatrolAI) {.base.} =
 
 method disable*(this: BasePatrolAI) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasePatrolAI() {.used.} =
+        discard BasePatrolAI.MAX_DISTANCE
+        discard BasePatrolAI.DIRECTION_ARRAY
+        discard BasePatrolAI.FIRING_DISTANCE
+        discard BasePatrolAI.SPEED
+
 
 when declared(newBasePatrolAIHook3):
     newBasePatrolAIHook3 = proc (hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): BasicAI = newBasePatrolAI(hashtable, ownerLayerInterface, gameInput)

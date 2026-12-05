@@ -47,6 +47,12 @@ proc newTouchButtonUpgradeResource*(): TouchButtonUpgradeResource =
     result = TouchButtonUpgradeResource()
     initTouchButtonUpgradeResource(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonUpgradeResource() {.used.} =
+        discard TouchButtonUpgradeResource.getInstance()
+        discard TouchButtonUpgradeResource.instance
+
+
 when declared(newTouchButtonUpgradeResourceHook0):
     newTouchButtonUpgradeResourceHook0 = proc (): TouchButtonResource = newTouchButtonUpgradeResource()
 

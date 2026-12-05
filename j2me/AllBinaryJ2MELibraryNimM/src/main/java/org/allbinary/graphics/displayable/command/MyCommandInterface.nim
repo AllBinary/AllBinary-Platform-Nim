@@ -23,6 +23,9 @@ export CommandModule
 type
     MyCommandInterface* = ref object of JObject
 
+proc newMyCommandInterface*(): MyCommandInterface = MyCommandInterface()
+
+
 
 method addCommand*(this: MyCommandInterface, command: Command) {.base.} =
         raise newJException("AbstractMethodError", "addCommand")

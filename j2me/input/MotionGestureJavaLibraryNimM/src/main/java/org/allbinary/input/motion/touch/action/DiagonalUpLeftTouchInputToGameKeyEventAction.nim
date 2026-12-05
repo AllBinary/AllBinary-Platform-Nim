@@ -26,6 +26,7 @@ type
 proc newDiagonalUpLeftTouchInputToGameKeyEventAction*(): DiagonalUpLeftTouchInputToGameKeyEventAction
 proc initDiagonalUpLeftTouchInputToGameKeyEventAction*(this: DiagonalUpLeftTouchInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[DiagonalUpLeftTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[DiagonalUpLeftTouchInputToGameKeyEventAction], val
     DiagonalUpLeftTouchInputToGameKeyEventAction_instanceSet = true
     DiagonalUpLeftTouchInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[DiagonalUpLeftTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if DiagonalUpLeftTouchInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             DiagonalUpLeftTouchInputToGameKeyEventAction.instance = newDiagonalUpLeftTouchInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initDiagonalUpLeftTouchInputToGameKeyEventAction*(this: DiagonalUpLeftTouch
 proc newDiagonalUpLeftTouchInputToGameKeyEventAction*(): DiagonalUpLeftTouchInputToGameKeyEventAction =
     result = DiagonalUpLeftTouchInputToGameKeyEventAction()
     initDiagonalUpLeftTouchInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDiagonalUpLeftTouchInputToGameKeyEventAction() {.used.} =
+        discard DiagonalUpLeftTouchInputToGameKeyEventAction.getInstance()
+        discard DiagonalUpLeftTouchInputToGameKeyEventAction.instance
+
 
 when declared(newDiagonalUpLeftTouchInputToGameKeyEventActionHook0):
     newDiagonalUpLeftTouchInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newDiagonalUpLeftTouchInputToGameKeyEventAction()

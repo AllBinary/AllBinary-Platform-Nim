@@ -1,156 +1,183 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql.connection.pool
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/sql/Connection as ConnectionModule
+export ConnectionModule
+import java/sql/DriverManager as DriverManagerModule
+export DriverManagerModule
+import java/sql/SQLException as SQLExceptionModule
+export SQLExceptionModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    SqlConnectionPool* = ref object of JObject
+        logUtil*: LogUtil
+        stdUtil*: StdUtil
+        connectionHashMap*: HashMap
+        FIRST_NEW_CONNECTION_CREATED*: string
+        FIRST*: string
+        NEW_CONNECTION_FOR*: string
+        CREATED*: string
+        NUMBER_OF_SQL_CONNECTIONS_FOR*: string
+        NUMBER_OF_SQL_CONNECTION_VECTORS*: string
+        IS*: string
+        CONNECTION_ALLREADY_CLOSED*: string
+        METHOD_GET*: string
+        METHOD_ADD*: string
+
+proc newSqlConnectionPool*(): SqlConnectionPool
+proc initSqlConnectionPool*(this: SqlConnectionPool)
+proc getInstance*(t: typedesc[SqlConnectionPool]): SqlConnectionPool {.discardable.}
+method get*(this: SqlConnectionPool, url: string): Connection {.base, discardable.}
+method add*(this: SqlConnectionPool, url: string, sqlConnection: Connection) {.base.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var SqlConnectionPool_instanceValue: SqlConnectionPool
+var SqlConnectionPool_instanceSet = false
+proc instance*(t: typedesc[SqlConnectionPool]): SqlConnectionPool =
+    if not SqlConnectionPool_instanceSet:
+        SqlConnectionPool_instanceSet = true
+        SqlConnectionPool_instanceValue = newSqlConnectionPool()
+    SqlConnectionPool_instanceValue
 
 
-class SqlConnectionPool:
-    instance: SqlConnectionPool = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsSqlConnectionPool(this: SqlConnectionPool) =
+    this.logUtil = LogUtil.getInstance()
+    this.stdUtil = StdUtil.getInstance()
+    this.connectionHashMap = nil
+    this.FIRST_NEW_CONNECTION_CREATED = "First New Connection Created: "
+    this.FIRST = "First "
+    this.NEW_CONNECTION_FOR = "New Connection For "
+    this.CREATED = " Created"
+    this.NUMBER_OF_SQL_CONNECTIONS_FOR = "Number Of Sql Connections for: "
+    this.NUMBER_OF_SQL_CONNECTION_VECTORS = "Number Of Sql Connection Vectors: "
+    this.IS = " is "
+    this.CONNECTION_ALLREADY_CLOSED = "Connection AllReady Closed"
+    this.METHOD_GET = "get()"
+    this.METHOD_ADD = "add()"
+    discard
 
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.stdUtil: StdUtil = StdUtil.getInstance()
-        self.connectionHashMap: HashMap = None
-        self.FIRST_NEW_CONNECTION_CREATED: str = "First New Connection Created: "
-        self.FIRST: str = "First "
-        self.NEW_CONNECTION_FOR: str = "New Connection For "
-        self.CREATED: str = " Created"
-        self.NUMBER_OF_SQL_CONNECTIONS_FOR: str = "Number Of Sql Connections for: "
-        self.NUMBER_OF_SQL_CONNECTION_VECTORS: str = "Number Of Sql Connection Vectors: "
-        self.IS: str = " is "
-        self.CONNECTION_ALLREADY_CLOSED: str = "Connection AllReady Closed"
-        self.METHOD_GET: str = "get()"
-        self.METHOD_ADD: str = "add()"
-    
-
-    @staticmethod
-    def getInstance() -> SqlConnectionPool:
+proc getInstance*(t: typedesc[SqlConnectionPool]): SqlConnectionPool {.discardable.} =
         return SqlConnectionPool.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initSqlConnectionPool*(this: SqlConnectionPool) =
+        this.initFieldsSqlConnectionPool()
+        discard
 
-    # throws SQLException
-    def get(self, url: str) -> Connection:
-        with self._lock:
-            return self._get_unlocked(url)
+proc newSqlConnectionPool*(): SqlConnectionPool =
+    result = SqlConnectionPool()
+    initSqlConnectionPool(result)
 
-    def _get_unlocked(self, url: str) -> Connection:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if self.connectionHashMap is None:
-            self.connectionHashMap = self.stdUtil.createHashMap()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                self.logUtil.putF(self.FIRST_NEW_CONNECTION_CREATED + url, self, self.METHOD_GET)
+method get*(this: SqlConnectionPool, url: string): Connection {.base, discardable.} =
+        if (jIsNil(this.connectionHashMap)):
+            this.connectionHashMap = this.stdUtil.createHashMap()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                this.logUtil.putF(jstr(this.FIRST_NEW_CONNECTION_CREATED) & jstr(url), this, this.METHOD_GET)
             return DriverManager.getConnection(url)
         else:
-            connectionVector: BasicArrayList = self.connectionHashMap.get(url)
-            if connectionVector is None:
-                connectionVector = BasicArrayListD()
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                    stringBuffer: StringMaker = StringMaker()
-                    stringBuffer.append(self.FIRST)
-                    stringBuffer.append(self.NEW_CONNECTION_FOR)
+            var connectionVector: BasicArrayList = BasicArrayList(JObject(this.connectionHashMap.get(url)))
+            if (jIsNil(connectionVector)):
+                connectionVector = newBasicArrayListD()
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                    var stringBuffer: StringMaker = newStringMaker()
+                    stringBuffer.append(this.FIRST)
+                    stringBuffer.append(this.NEW_CONNECTION_FOR)
                     stringBuffer.append(url)
-                    stringBuffer.append(self.CREATED)
-                    self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET)
+                    stringBuffer.append(this.CREATED)
+                    this.logUtil.putF(stringBuffer.toString(), this, this.METHOD_GET)
                 return DriverManager.getConnection(url)
             elif connectionVector.size() == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                    self.logUtil.putF(str(StringMaker().append(self.NEW_CONNECTION_FOR).append(url).append(self.CREATED)), self, self.METHOD_GET)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                    this.logUtil.putF(newStringMaker().append(this.NEW_CONNECTION_FOR).append(url).append(this.CREATED).toString(), this, this.METHOD_GET)
                 return DriverManager.getConnection(url)
             else:
-                stringBuffer: StringMaker = StringMaker()
-                size: int = connectionVector.size()
-                for i in range(0, size):
-                    sqlConnection: Connection = connectionVector.get(i)
-                    if not sqlConnection.isClosed():
-                        connectionVector.remove(sqlConnection)
-                        self.connectionHashMap.put(url, connectionVector)
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                            stringBuffer.delete(0, stringBuffer.length())
-                            stringBuffer.append(self.NUMBER_OF_SQL_CONNECTIONS_FOR)
-                            stringBuffer.append(url)
-                            stringBuffer.append(self.IS)
-                            stringBuffer.appendint(connectionVector.size())
-                            self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + str(self.connectionHashMap.size()), self, self.METHOD_GET)
-                            self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET)
-                        return sqlConnection
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.NEW_CONNECTION_FOR)
+                var stringBuffer: StringMaker = newStringMaker()
+                var size: int32 = connectionVector.size()
+                block:
+                    var i: int32 = 0
+                    while i < size:
+                        defer: i = i +% 1
+                        var sqlConnection: Connection = Connection(JObject(connectionVector.get(i)))
+                        if (not sqlConnection.isClosed()):
+                            connectionVector.remove(sqlConnection)
+                            this.connectionHashMap.put(url, connectionVector)
+                            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                                stringBuffer.delete(0, stringBuffer.length())
+                                stringBuffer.append(this.NUMBER_OF_SQL_CONNECTIONS_FOR)
+                                stringBuffer.append(url)
+                                stringBuffer.append(this.IS)
+                                stringBuffer.appendint(connectionVector.size())
+                                this.logUtil.putF(jstr(this.NUMBER_OF_SQL_CONNECTION_VECTORS) & jstr(this.connectionHashMap.size()), this, this.METHOD_GET)
+                                this.logUtil.putF(stringBuffer.toString(), this, this.METHOD_GET)
+                            return Connection(JObject(sqlConnection))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+            var stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.NEW_CONNECTION_FOR)
             stringBuffer.append(url)
-            stringBuffer.append(self.CREATED)
-            self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET)
+            stringBuffer.append(this.CREATED)
+            this.logUtil.putF(stringBuffer.toString(), this, this.METHOD_GET)
         return DriverManager.getConnection(url)
-    
 
-    # throws SQLException
-    def add(self, url: str, sqlConnection: Connection) -> None:
-        with self._lock:
-            return self._add_unlocked(url, sqlConnection)
-
-    def _add_unlocked(self, url: str, sqlConnection: Connection) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if not sqlConnection.isClosed():
-            connectionVector: BasicArrayList = None
-            if self.connectionHashMap is None:
-                self.connectionHashMap = self.stdUtil.createHashMap()
-                connectionVector = BasicArrayListD()
+method add*(this: SqlConnectionPool, url: string, sqlConnection: Connection) {.base.} =
+        if (not sqlConnection.isClosed()):
+            var connectionVector: BasicArrayList = nil
+            if (jIsNil(this.connectionHashMap)):
+                this.connectionHashMap = this.stdUtil.createHashMap()
+                connectionVector = newBasicArrayListD()
                 connectionVector.add(sqlConnection)
+                discard
             else:
-                connectionVector = self.connectionHashMap.get(url)
-                if connectionVector is None:
-                    connectionVector = BasicArrayListD()
+                connectionVector = BasicArrayList(JObject(this.connectionHashMap.get(url)))
+                if (jIsNil(connectionVector)):
+                    connectionVector = newBasicArrayListD()
                 connectionVector.add(sqlConnection)
-                self.connectionHashMap.put(url, connectionVector)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.NUMBER_OF_SQL_CONNECTIONS_FOR)
+                this.connectionHashMap.put(url, connectionVector)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+                var stringBuffer: StringMaker = newStringMaker()
+                stringBuffer.append(this.NUMBER_OF_SQL_CONNECTIONS_FOR)
                 stringBuffer.append(url)
-                stringBuffer.append(self.IS)
+                stringBuffer.append(this.IS)
                 stringBuffer.appendint(connectionVector.size())
-                self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + str(self.connectionHashMap.size()), self, self.METHOD_ADD)
-                self.logUtil.putF(str(stringBuffer), self, self.METHOD_ADD)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-            self.logUtil.putF(self.CONNECTION_ALLREADY_CLOSED, self, self.METHOD_ADD)
-# from java.sql.Connection import Connection
-# from java.sql.DriverManager import DriverManager
-# from java.sql.SQLException import SQLException
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+                this.logUtil.putF(jstr(this.NUMBER_OF_SQL_CONNECTION_VECTORS) & jstr(this.connectionHashMap.size()), this, this.METHOD_ADD)
+                this.logUtil.putF(stringBuffer.toString(), this, this.METHOD_ADD)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
+            this.logUtil.putF(this.CONNECTION_ALLREADY_CLOSED, this, this.METHOD_ADD)
 
+when defined(jStaticCheck):
+    proc jStaticCheckSqlConnectionPool() {.used.} =
+        discard SqlConnectionPool.getInstance()
+        discard SqlConnectionPool.instance
 
-def _SqlConnectionPool_instance() -> object:
-    return SqlConnectionPool()
-
-lazy_static(SqlConnectionPool, "instance", _SqlConnectionPool_instance)
 

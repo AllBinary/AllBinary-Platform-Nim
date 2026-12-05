@@ -1,45 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor as ObjectThreedOpenGLProcessorModule
+export ObjectThreedOpenGLProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor import ObjectThreedOpenGLProcessor
+type
+    VertexAttributePointerOpenGLProcessor* = ref object of ObjectThreedOpenGLProcessor
+
+proc newVertexAttributePointerOpenGLProcessor*(): VertexAttributePointerOpenGLProcessor
+proc initVertexAttributePointerOpenGLProcessor*(this: VertexAttributePointerOpenGLProcessor)
+proc getInstance*(t: typedesc[VertexAttributePointerOpenGLProcessor]): VertexAttributePointerOpenGLProcessor {.discardable.}
+method process*(this: VertexAttributePointerOpenGLProcessor, gl: GL10, anyType: JObject)
 
 
-class VertexAttributePointerOpenGLProcessor(ObjectThreedOpenGLProcessor):
-    instance: VertexAttributePointerOpenGLProcessor = None
-    
+var VertexAttributePointerOpenGLProcessor_instanceValue: VertexAttributePointerOpenGLProcessor
+var VertexAttributePointerOpenGLProcessor_instanceSet = false
+proc instance*(t: typedesc[VertexAttributePointerOpenGLProcessor]): VertexAttributePointerOpenGLProcessor =
+    if not VertexAttributePointerOpenGLProcessor_instanceSet:
+        VertexAttributePointerOpenGLProcessor_instanceSet = true
+        VertexAttributePointerOpenGLProcessor_instanceValue = newVertexAttributePointerOpenGLProcessor()
+    VertexAttributePointerOpenGLProcessor_instanceValue
 
-    @staticmethod
-    def getInstance() -> VertexAttributePointerOpenGLProcessor:
+
+proc getInstance*(t: typedesc[VertexAttributePointerOpenGLProcessor]): VertexAttributePointerOpenGLProcessor {.discardable.} =
         return VertexAttributePointerOpenGLProcessor.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initVertexAttributePointerOpenGLProcessor*(this: VertexAttributePointerOpenGLProcessor) =
+        when declared(initObjectThreedOpenGLProcessor): initObjectThreedOpenGLProcessor(this)
+        discard
+        discard
 
-    def process(self, gl: GL10, anyType: object) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
+proc newVertexAttributePointerOpenGLProcessor*(): VertexAttributePointerOpenGLProcessor =
+    result = VertexAttributePointerOpenGLProcessor()
+    initVertexAttributePointerOpenGLProcessor(result)
+
+method process*(this: VertexAttributePointerOpenGLProcessor, gl: GL10, anyType: JObject) =
+        raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckVertexAttributePointerOpenGLProcessor() {.used.} =
+        discard VertexAttributePointerOpenGLProcessor.getInstance()
+        discard VertexAttributePointerOpenGLProcessor.instance
 
 
-def _VertexAttributePointerOpenGLProcessor_instance() -> object:
-    return VertexAttributePointerOpenGLProcessor()
-
-lazy_static(VertexAttributePointerOpenGLProcessor, "instance", _VertexAttributePointerOpenGLProcessor_instance)
+when declared(newVertexAttributePointerOpenGLProcessorHook0):
+    newVertexAttributePointerOpenGLProcessorHook0 = proc (): ObjectThreedOpenGLProcessor = newVertexAttributePointerOpenGLProcessor()
 

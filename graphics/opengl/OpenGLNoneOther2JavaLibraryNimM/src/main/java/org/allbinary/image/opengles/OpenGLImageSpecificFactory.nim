@@ -25,6 +25,7 @@ type
 proc newOpenGLImageSpecificFactory*(): OpenGLImageSpecificFactory
 proc getInstance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFactory {.discardable.}
 
+
 var OpenGLImageSpecificFactory_instanceValue: OpenGLImageSpecificFactory
 var OpenGLImageSpecificFactory_instanceSet = false
 proc instance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFactory =
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFact
         OpenGLImageSpecificFactory_instanceSet = true
         OpenGLImageSpecificFactory_instanceValue = newOpenGLImageSpecificFactory()
     OpenGLImageSpecificFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLImageSpecificFactory(this: OpenGLImageSpecificFactory) =
@@ -47,4 +49,10 @@ proc newOpenGLImageSpecificFactory*(): OpenGLImageSpecificFactory =
 
 proc getInstance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFactory {.discardable.} =
         return OpenGLImageSpecificFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLImageSpecificFactory() {.used.} =
+        discard OpenGLImageSpecificFactory.getInstance()
+        discard OpenGLImageSpecificFactory.instance
+
 

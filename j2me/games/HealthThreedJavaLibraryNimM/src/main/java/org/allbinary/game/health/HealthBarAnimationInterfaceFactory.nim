@@ -1,55 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.health
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/animation/AnimationInterfaceFactoryInterface as AnimationInterfaceFactoryInterfaceModule
+export AnimationInterfaceFactoryInterfaceModule
+import org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface as ProceduralAnimationInterfaceFactoryInterfaceModule
+export ProceduralAnimationInterfaceFactoryInterfaceModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/ScaleProperties as ScalePropertiesModule
+export ScalePropertiesModule
+import org/allbinary/game/health/HealthBarAnimation as HealthBarAnimationModule
+export HealthBarAnimationModule
 
-from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
+type
+    HealthBarAnimationInterfaceFactory* = ref object of AnimationInterfaceFactoryInterface
+
+converter jAsProceduralAnimationInterfaceFactoryInterface*(value: HealthBarAnimationInterfaceFactory): ProceduralAnimationInterfaceFactoryInterface = cast[ProceduralAnimationInterfaceFactoryInterface](value)
+proc newHealthBarAnimationInterfaceFactory*(): HealthBarAnimationInterfaceFactory
+proc initHealthBarAnimationInterfaceFactory*(this: HealthBarAnimationInterfaceFactory)
+method getInstanceByLocation*(this: HealthBarAnimationInterfaceFactory, layerInterface: AllBinaryLayer, location: int32): HealthBarAnimation {.base, discardable.}
+method getInstance*(this: HealthBarAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.}
+method getInstanceAnimation*(this: HealthBarAnimationInterfaceFactory, animationInterface: Animation): Animation {.discardable.}
+method setInitialScale*(this: HealthBarAnimationInterfaceFactory, scaleProperties: ScaleProperties)
+
+import org/allbinary/game/health/HealthBarThreedAnimation as HealthBarThreedAnimationModule
+export HealthBarThreedAnimationModule
 
 
-class HealthBarAnimationInterfaceFactory(AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface):
-    
+proc initHealthBarAnimationInterfaceFactory*(this: HealthBarAnimationInterfaceFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newHealthBarAnimationInterfaceFactory*(): HealthBarAnimationInterfaceFactory =
+    result = HealthBarAnimationInterfaceFactory()
+    initHealthBarAnimationInterfaceFactory(result)
 
-    # throws Exception
-    def getInstanceByLocation(self, layerInterface: AllBinaryLayer, location: int) -> HealthBarAnimation:
-        from org.allbinary.game.health.HealthBarThreedAnimation import HealthBarThreedAnimation
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        return HealthBarThreedAnimation(layerInterface, location)
-    
+method getInstanceByLocation*(this: HealthBarAnimationInterfaceFactory, layerInterface: AllBinaryLayer, location: int32): HealthBarAnimation {.base, discardable.} =
+        return newHealthBarThreedAnimation(layerInterface, location)
 
-    # throws Exception
-    def getInstance(self, instanceId: int) -> Animation:
-        from org.allbinary.animation.Animation import Animation
-        return None
-    
+method getInstance*(this: HealthBarAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.} =
+        return nil
 
-    # throws Exception
-    def getInstanceAnimation(self, animationInterface: Animation) -> Animation:
-        from org.allbinary.animation.Animation import Animation
-        return None
-    
+method getInstanceAnimation*(this: HealthBarAnimationInterfaceFactory, animationInterface: Animation): Animation {.discardable.} =
+        return nil
 
-    def setInitialScale(self, scaleProperties: ScaleProperties) -> None:
-        from org.allbinary.media.ScaleProperties import ScaleProperties
-        pass
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.ScaleProperties import ScaleProperties
-
+method setInitialScale*(this: HealthBarAnimationInterfaceFactory, scaleProperties: ScaleProperties) =
+        discard
 

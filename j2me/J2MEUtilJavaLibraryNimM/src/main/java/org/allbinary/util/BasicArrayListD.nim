@@ -27,6 +27,7 @@ proc newBasicArrayListD*(): BasicArrayListD
 proc initBasicArrayListD*(this: BasicArrayListD)
 
 
+
 proc initBasicArrayListD*(this: BasicArrayListD) =
         initBasicArrayListS(this, 7)
 

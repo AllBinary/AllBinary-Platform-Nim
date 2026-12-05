@@ -1,55 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/business/context/modules/storefront/generator/GeneratorStoreFrontContextView as GeneratorStoreFrontContextViewModule
+export GeneratorStoreFrontContextViewModule
 
-from views.business.context.modules.storefront.generator.GeneratorStoreFrontContextView import GeneratorStoreFrontContextView
+type
+    PreviewGeneratorStoreFrontContextView* = ref object of GeneratorStoreFrontContextView
+        logUtilOfPreviewGeneratorStoreFrontContextView*: LogUtil
+
+proc newPreviewGeneratorStoreFrontContextView*(transformInfoInterface: TransformInfoInterface): PreviewGeneratorStoreFrontContextView
+proc initPreviewGeneratorStoreFrontContextView*(this: PreviewGeneratorStoreFrontContextView, transformInfoInterface: TransformInfoInterface)
+method view*(this: PreviewGeneratorStoreFrontContextView): string {.discardable.}
+
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfosData as TransformInfosDataModule
+export TransformInfosDataModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PreviewGeneratorStoreFrontContextView(GeneratorStoreFrontContextView):
+# Java field initializers run after the base initializer
+proc initFieldsPreviewGeneratorStoreFrontContextView(this: PreviewGeneratorStoreFrontContextView) =
+    this.logUtilOfPreviewGeneratorStoreFrontContextView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initPreviewGeneratorStoreFrontContextView*(this: PreviewGeneratorStoreFrontContextView, transformInfoInterface: TransformInfoInterface) =
+        initGeneratorStoreFrontContextView(this, transformInfoInterface)
+        this.initFieldsPreviewGeneratorStoreFrontContextView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newPreviewGeneratorStoreFrontContextView*(transformInfoInterface: TransformInfoInterface): PreviewGeneratorStoreFrontContextView =
+    result = PreviewGeneratorStoreFrontContextView()
+    initPreviewGeneratorStoreFrontContextView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-        from org.allbinary.string.CommonSeps import CommonSeps
+method view*(this: PreviewGeneratorStoreFrontContextView): string {.discardable.} =
         try:
-            httpTransformInfoInterface: TransformInfoHttpInterface = self.getTransformInfoInterface()
-            httpTransformInfoInterface.getPropertiesHashMap().put(TransformInfoData.getInstance().PARTIAL, CommonSeps.getInstance().SPACE + TransformInfosData.getInstance().PREVIEW)
-            return self.view(TransformInfosData.getInstance().PREVIEW)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.getTransformInfoInterface()))
+            httpTransformInfoInterface.getPropertiesHashMap().put(TransformInfoData.getInstance().PARTIAL, jstr(CommonSeps.getInstance().SPACE) & jstr(TransformInfosData.getInstance().PREVIEW))
+            return this.view(TransformInfosData.getInstance().PREVIEW)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfPreviewGeneratorStoreFrontContextView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-# from org.allbinary.string.CommonSeps import CommonSeps
 
+when declared(newPreviewGeneratorStoreFrontContextViewHook1):
+    newPreviewGeneratorStoreFrontContextViewHook1 = proc (transformInfoInterface: TransformInfoInterface): GeneratorStoreFrontContextView = newPreviewGeneratorStoreFrontContextView(transformInfoInterface)
 

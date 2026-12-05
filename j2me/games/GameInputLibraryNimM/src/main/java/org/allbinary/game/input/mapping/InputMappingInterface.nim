@@ -25,6 +25,9 @@ export InputModule
 type
     InputMappingInterface* = ref object of JObject
 
+proc newInputMappingInterface*(): InputMappingInterface = InputMappingInterface()
+
+
 
 method processInputMapping*(this: InputMappingInterface, gameKey: GameKey, input: Input) {.base.} =
         raise newJException("AbstractMethodError", "processInputMapping")

@@ -1,50 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.servlet
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BlisketServletUtil* = ref object of JObject
+
+proc newBlisketServletUtil*(): BlisketServletUtil
+proc getInstance*(t: typedesc[BlisketServletUtil]): BlisketServletUtil {.discardable.}
+method init*(this: BlisketServletUtil, request: HttpServletRequest) {.base.}
+
+import org/allbinary/globals/AppUrlGlobals as AppUrlGlobalsModule
+export AppUrlGlobalsModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/system/loader/WebappClassLoaderInfo as WebappClassLoaderInfoModule
+export WebappClassLoaderInfoModule
+
+var BlisketServletUtil_instanceValue: BlisketServletUtil
+var BlisketServletUtil_instanceSet = false
+proc instance*(t: typedesc[BlisketServletUtil]): BlisketServletUtil =
+    if not BlisketServletUtil_instanceSet:
+        BlisketServletUtil_instanceSet = true
+        BlisketServletUtil_instanceValue = newBlisketServletUtil()
+    BlisketServletUtil_instanceValue
 
 
-class BlisketServletUtil:
-    instance: BlisketServletUtil = None
-    
+proc initBlisketServletUtil*(this: BlisketServletUtil) =
+    discard
 
-    @staticmethod
-    def getInstance() -> BlisketServletUtil:
+proc newBlisketServletUtil*(): BlisketServletUtil =
+    result = BlisketServletUtil()
+    initBlisketServletUtil(result)
+
+proc getInstance*(t: typedesc[BlisketServletUtil]): BlisketServletUtil {.discardable.} =
         return BlisketServletUtil.instance
-    
 
-    def init(self, request: HttpServletRequest) -> None:
-        from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
-        urlGlobals: AppUrlGlobals = AppUrlGlobals()
+method init*(this: BlisketServletUtil, request: HttpServletRequest) {.base.} =
+        var urlGlobals: AppUrlGlobals = newAppUrlGlobals()
         urlGlobals.setWebappPath(request.getServletContext().getRealPath(AbPathData.getInstance().SEPARATOR))
-        self.URLGLOBALS.init(urlGlobals)
-        WebappClassLoaderInfo.setLoader(type(self).getClassLoader())
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
+        URLGLOBALS.init(urlGlobals)
+        WebappClassLoaderInfo.setLoader(jClassName(this).getClassLoader())
 
+when defined(jStaticCheck):
+    proc jStaticCheckBlisketServletUtil() {.used.} =
+        discard BlisketServletUtil.getInstance()
+        discard BlisketServletUtil.instance
 
-def _BlisketServletUtil_instance() -> object:
-    return BlisketServletUtil()
-
-lazy_static(BlisketServletUtil, "instance", _BlisketServletUtil_instance)
 

@@ -1,46 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack.threed
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData as RaceTrackDataModule
+export RaceTrackDataModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo as RaceTrackInfoModule
+export RaceTrackInfoModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AllBinaryThreedTiledLayerFactory* = ref object of JObject
+
+proc newAllBinaryThreedTiledLayerFactory*(): AllBinaryThreedTiledLayerFactory
+proc getInstance*(t: typedesc[AllBinaryThreedTiledLayerFactory]): AllBinaryThreedTiledLayerFactory {.discardable.}
+method getInstance*(this: AllBinaryThreedTiledLayerFactory, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.base, discardable.}
 
 
-class AllBinaryThreedTiledLayerFactory:
-    instance: AllBinaryThreedTiledLayerFactory = None
-    
+var AllBinaryThreedTiledLayerFactory_instanceValue: AllBinaryThreedTiledLayerFactory
+var AllBinaryThreedTiledLayerFactory_instanceSet = false
+proc instance*(t: typedesc[AllBinaryThreedTiledLayerFactory]): AllBinaryThreedTiledLayerFactory =
+    if not AllBinaryThreedTiledLayerFactory_instanceSet:
+        AllBinaryThreedTiledLayerFactory_instanceSet = true
+        AllBinaryThreedTiledLayerFactory_instanceValue = newAllBinaryThreedTiledLayerFactory()
+    AllBinaryThreedTiledLayerFactory_instanceValue
 
-    @staticmethod
-    def getInstance() -> AllBinaryThreedTiledLayerFactory:
+
+proc initAllBinaryThreedTiledLayerFactory*(this: AllBinaryThreedTiledLayerFactory) =
+    discard
+
+proc newAllBinaryThreedTiledLayerFactory*(): AllBinaryThreedTiledLayerFactory =
+    result = AllBinaryThreedTiledLayerFactory()
+    initAllBinaryThreedTiledLayerFactory(result)
+
+proc getInstance*(t: typedesc[AllBinaryThreedTiledLayerFactory]): AllBinaryThreedTiledLayerFactory {.discardable.} =
         return AllBinaryThreedTiledLayerFactory.instance
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo import RaceTrackInfo
-        raise Exception("No Threed")
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo import RaceTrackInfo
+method getInstance*(this: AllBinaryThreedTiledLayerFactory, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.base, discardable.} =
+        raise newJException("Exception", "No Threed")
 
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryThreedTiledLayerFactory() {.used.} =
+        discard AllBinaryThreedTiledLayerFactory.getInstance()
+        discard AllBinaryThreedTiledLayerFactory.instance
 
-def _AllBinaryThreedTiledLayerFactory_instance() -> object:
-    return AllBinaryThreedTiledLayerFactory()
-
-lazy_static(AllBinaryThreedTiledLayerFactory, "instance", _AllBinaryThreedTiledLayerFactory_instance)
 

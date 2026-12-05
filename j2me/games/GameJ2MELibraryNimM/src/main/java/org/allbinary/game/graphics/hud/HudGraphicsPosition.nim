@@ -31,6 +31,7 @@ method getAnchor*(this: HudGraphicsPosition): int32 {.base, discardable.}
 method setAnchor*(this: HudGraphicsPosition, anchor: int32) {.base.}
 method getPoint*(this: HudGraphicsPosition): GPoint {.base, discardable.}
 method setPoint*(this: HudGraphicsPosition, point: GPoint) {.base.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 
@@ -41,6 +42,7 @@ proc NULL_HUD_GRAPHICS_POSITION*(t: typedesc[HudGraphicsPosition]): HudGraphicsP
         HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONSet = true
         HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue = newHudGraphicsPosition(PointFactory.getInstance().ZERO_ZERO, 9)
     HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHudGraphicsPosition(this: HudGraphicsPosition) =
@@ -68,4 +70,9 @@ method getPoint*(this: HudGraphicsPosition): GPoint {.base, discardable.} =
 
 method setPoint*(this: HudGraphicsPosition, point: GPoint) {.base.} =
         this.point = point
+
+when defined(jStaticCheck):
+    proc jStaticCheckHudGraphicsPosition() {.used.} =
+        discard HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION
+
 

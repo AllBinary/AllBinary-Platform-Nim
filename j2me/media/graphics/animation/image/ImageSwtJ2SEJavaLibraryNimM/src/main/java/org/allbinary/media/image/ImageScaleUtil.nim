@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
@@ -44,10 +44,10 @@ type
 proc newImageScaleUtil*(): ImageScaleUtil
 proc initImageScaleUtil*(this: ImageScaleUtil)
 proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.}
-method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.}
-method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.}
-method scale2*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.}
-method scale*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.}
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method scale2*(this: ImageScaleUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], ximageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.}
+method scale*(this: ImageScaleUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], ximageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.}
 
 
 var ImageScaleUtil_instanceValue: ImageScaleUtil
@@ -80,10 +80,10 @@ proc newImageScaleUtil*(): ImageScaleUtil =
     result = ImageScaleUtil()
     initImageScaleUtil(result)
 
-method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.} =
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
 
-method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.} =
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
@@ -91,15 +91,21 @@ method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage
         let height: int32 = originalImage.getHeight()
         let scaleX: float32 = scaleNominatorX / scaleDenominatorX
         let scaleY: float32 = scaleNominatorY / scaleDenominatorY
-        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(float32(width))))), jToInt32(float64((scaleY * float32(float32(height))))), mutable)
+        let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(float32(width))))), jToInt32(float64((scaleY * float32(float32(height))))), mutable)
         return scaledImage
 
-method scale2*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.} =
+method scale2*(this: ImageScaleUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], ximageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.} =
         this.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
 
-method scale*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.} =
+method scale*(this: ImageScaleUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], ximageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.} =
         let width: int32 = originalImage.getWidth()
         let height: int32 = originalImage.getHeight()
-        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(float32(width))))), jToInt32(float64((scaleY * float32(float32(height))))), mutable)
+        let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(float32(width))))), jToInt32(float64((scaleY * float32(float32(height))))), mutable)
         originalImageArray[0] = scaledImage
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageScaleUtil() {.used.} =
+        discard ImageScaleUtil.getInstance()
+        discard ImageScaleUtil.instance
+
 

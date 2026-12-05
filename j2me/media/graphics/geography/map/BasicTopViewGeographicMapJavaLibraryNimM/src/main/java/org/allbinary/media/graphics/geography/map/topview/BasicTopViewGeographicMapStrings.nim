@@ -64,3 +64,9 @@ proc newBasicTopViewGeographicMapStrings*(): BasicTopViewGeographicMapStrings =
 proc getInstance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGeographicMapStrings {.discardable.} =
         return BasicTopViewGeographicMapStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicTopViewGeographicMapStrings() {.used.} =
+        discard BasicTopViewGeographicMapStrings.getInstance()
+        discard BasicTopViewGeographicMapStrings.instance
+
+

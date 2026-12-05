@@ -21,6 +21,9 @@ import allbinary_java
 type
     HealthListenerInterface* = ref object of JObject
 
+proc newHealthListenerInterface*(): HealthListenerInterface = HealthListenerInterface()
+
+
 
 method onHealthChange*(this: HealthListenerInterface) {.base.} =
         raise newJException("AbstractMethodError", "onHealthChange")

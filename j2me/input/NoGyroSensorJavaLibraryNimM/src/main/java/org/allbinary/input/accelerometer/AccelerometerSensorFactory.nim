@@ -26,6 +26,7 @@ type
 proc newAccelerometerSensorFactory*(): AccelerometerSensorFactory
 proc init*(t: typedesc[AccelerometerSensorFactory])
 proc getInstance*(t: typedesc[AccelerometerSensorFactory]): AllBinaryOrientationSensor {.discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/SensorFeatureFactory as SensorFeatureFactoryModule
@@ -44,6 +45,7 @@ proc `allBinaryAccelerometerSensor=`*(t: typedesc[AccelerometerSensorFactory], v
     AccelerometerSensorFactory_allBinaryAccelerometerSensorSet = true
     AccelerometerSensorFactory_allBinaryAccelerometerSensorValue = value
 
+
 proc initAccelerometerSensorFactory*(this: AccelerometerSensorFactory) =
     discard
 
@@ -60,9 +62,17 @@ proc init*(t: typedesc[AccelerometerSensorFactory]) =
             raise newJException("Exception", "No Simulation Sensors")
         elif features.isFeature(sensorFeatureFactory.NO_ORIENTATION):
             AccelerometerSensorFactory.allBinaryAccelerometerSensor = newNoAccelerometerSensor()
+            discard
         else:
             raise newJException("Exception", "Not Such SensorFeature")
 
 proc getInstance*(t: typedesc[AccelerometerSensorFactory]): AllBinaryOrientationSensor {.discardable.} =
         return AccelerometerSensorFactory.allBinaryAccelerometerSensor
+
+when defined(jStaticCheck):
+    proc jStaticCheckAccelerometerSensorFactory() {.used.} =
+        AccelerometerSensorFactory.init()
+        discard AccelerometerSensorFactory.getInstance()
+        discard AccelerometerSensorFactory.allBinaryAccelerometerSensor
+
 

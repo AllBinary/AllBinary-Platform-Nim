@@ -1,128 +1,145 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/nio/channels/FileChannel as FileChannelModule
+export FileChannelModule
+import java/nio/channels/FileLock as FileLockModule
+export FileLockModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/AbFileOutputStream as AbFileOutputStreamModule
+export AbFileOutputStreamModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileLockUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newFileLockUtil*(): FileLockUtil
+proc initFileLockUtil*(this: FileLockUtil)
+proc getInstance*(t: typedesc[FileLockUtil]): FileLockUtil {.discardable.}
+method getAll*(this: FileLockUtil, vector: BasicArrayList, isReturnOnFailure: bool): BasicArrayList {.base, discardable.}
+method getAllPossible*(this: FileLockUtil, vector: BasicArrayList): BasicArrayList {.base, discardable.}
+method getAllOrNone*(this: FileLockUtil, vector: BasicArrayList): BasicArrayList {.base, discardable.}
+method getLock*(this: FileLockUtil, file: AbFile): FileLock {.base, discardable.}
+method getLock*(this: FileLockUtil, fileOutputStream: AbFileOutputStream): FileLock {.base, discardable.}
+method getLock*(this: FileLockUtil, fileChannel: FileChannel): FileLock {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+
+var FileLockUtil_instanceValue: FileLockUtil
+var FileLockUtil_instanceSet = false
+proc instance*(t: typedesc[FileLockUtil]): FileLockUtil =
+    if not FileLockUtil_instanceSet:
+        FileLockUtil_instanceSet = true
+        FileLockUtil_instanceValue = newFileLockUtil()
+    FileLockUtil_instanceValue
 
 
-class FileLockUtil:
-    instance: FileLockUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsFileLockUtil(this: FileLockUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> FileLockUtil:
+proc getInstance*(t: typedesc[FileLockUtil]): FileLockUtil {.discardable.} =
         return FileLockUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initFileLockUtil*(this: FileLockUtil) =
+        this.initFieldsFileLockUtil()
+        discard
 
-    # throws Exception
-    def getAll(self, vector: BasicArrayList, isReturnOnFailure: bool) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        fileLockVector: BasicArrayList = BasicArrayListD()
-        size: int = vector.size()
-        for index in range(0, size):
-            file: AbFile = vector.get(index)
-            fileLock: FileLock = self.getLock(file)
-            if fileLock is not None:
-                self.logUtil.putF("File Lock Obtained: " + str(file.getAbsolutePath()), self, "getAll")
-                fileLockVector.add(fileLock)
-            elif isReturnOnFailure:
-                self.logUtil.putF("Total Locks Obtained: " + str(fileLockVector.size()), self, "getAll")
-                return fileLockVector
-        self.logUtil.putF("Total Locks Obtained: " + str(fileLockVector.size()), self, "getAll")
+proc newFileLockUtil*(): FileLockUtil =
+    result = FileLockUtil()
+    initFileLockUtil(result)
+
+method getAll*(this: FileLockUtil, vector: BasicArrayList, isReturnOnFailure: bool): BasicArrayList {.base, discardable.} =
+        var fileLockVector: BasicArrayList = newBasicArrayListD()
+        let size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var file: AbFile = AbFile(JObject(vector.get(index)))
+                var fileLock: FileLock = this.getLock(file)
+                if (not jIsNil(fileLock)):
+                    this.logUtil.putF(jstr("File Lock Obtained: ") & jstr(file.getAbsolutePath()), this, "getAll")
+                    fileLockVector.add(fileLock)
+                    discard
+                elif isReturnOnFailure:
+                    this.logUtil.putF(jstr("Total Locks Obtained: ") & jstr(fileLockVector.size()), this, "getAll")
+                    return fileLockVector
+        this.logUtil.putF(jstr("Total Locks Obtained: ") & jstr(fileLockVector.size()), this, "getAll")
         return fileLockVector
-    
 
-    # throws Exception
-    def getAllPossible(self, vector: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.getAll(vector, False)
-    
+method getAllPossible*(this: FileLockUtil, vector: BasicArrayList): BasicArrayList {.base, discardable.} =
+        return this.getAll(vector, false)
 
-    # throws Exception
-    def getAllOrNone(self, vector: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        fileLockVector: BasicArrayList = self.getAll(vector, True)
+method getAllOrNone*(this: FileLockUtil, vector: BasicArrayList): BasicArrayList {.base, discardable.} =
+        var fileLockVector: BasicArrayList = this.getAll(vector, true)
         if vector.size() != fileLockVector.size():
-            return BasicArrayListD()
+            return newBasicArrayListD()
         else:
             return fileLockVector
-    
 
-    # throws Exception
-    def getLock(self, file: AbFile) -> FileLock:
-        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
+method getLock*(this: FileLockUtil, file: AbFile): FileLock {.base, discardable.} =
         try:
-            return self.getLock(AbFileOutputStream.createFromAbFileAppend(file, True))
-        except Exception as e:
-            self.logUtil.put("Exception returns null", self, "getLock", e)
-            return None
+            return this.getLock(AbFileOutputStream.createFromAbFileAppend(file, true))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Exception returns null", this, "getLock", e)
+            return nil
         finally:
-            pass
-    
+            discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getLock(self, fileOutputStream: AbFileOutputStream) -> FileLock:
-        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
+method getLock*(this: FileLockUtil, fileOutputStream: AbFileOutputStream): FileLock {.base, discardable.} =
         try:
-            fileLock: FileLock = self.getLock(fileOutputStream.getChannel())
+            var fileLock: FileLock = this.getLock(fileOutputStream.getChannel())
             return fileLock
-        except Exception as e:
-            self.logUtil.put("Exception returns null", self, "getLock", e)
-            return None
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Exception returns null", this, "getLock", e)
+            return nil
         finally:
-            self.logUtil.putF("Finally - Closing FileOutputStream", self, "getLock")
+            this.logUtil.putF("Finally - Closing FileOutputStream", this, "getLock")
             StreamUtil.getInstance().close(fileOutputStream)
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getLock(self, fileChannel: FileChannel) -> FileLock:
+method getLock*(this: FileLockUtil, fileChannel: FileChannel): FileLock {.base, discardable.} =
         try:
-            fileLock: FileLock = fileChannel.tryLock()
+            var fileLock: FileLock = fileChannel.tryLock()
             return fileLock
-        except Exception as e:
-            self.logUtil.put("Exception returns null", self, "getLock", e)
-            return None
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Exception returns null", this, "getLock", e)
+            return nil
         finally:
-            self.logUtil.putF("Finally - Closing FileChannel", self, "getLock")
+            this.logUtil.putF("Finally - Closing FileChannel", this, "getLock")
             fileChannel.close()
-# from java.nio.channels.FileChannel import FileChannel
-# from java.nio.channels.FileLock import FileLock
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileLockUtil() {.used.} =
+        discard FileLockUtil.getInstance()
+        discard FileLockUtil.instance
 
-def _FileLockUtil_instance() -> object:
-    return FileLockUtil()
-
-lazy_static(FileLockUtil, "instance", _FileLockUtil_instance)
 

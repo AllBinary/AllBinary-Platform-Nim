@@ -23,6 +23,9 @@ export LifeModule
 type
     LifeVisitorInterface* = ref object of JObject
 
+proc newLifeVisitorInterface*(): LifeVisitorInterface = LifeVisitorInterface()
+
+
 
 method visit*(this: LifeVisitorInterface, lifeInterface: Life) {.base.} =
         raise newJException("AbstractMethodError", "visit")

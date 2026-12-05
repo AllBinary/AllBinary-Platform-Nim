@@ -30,6 +30,7 @@ type
 proc newIndexedAnimationBehaviorFactory*(loopTotal: int32, frameDelayTime: int64): IndexedAnimationBehaviorFactory
 proc initIndexedAnimationBehaviorFactory*(this: IndexedAnimationBehaviorFactory, loopTotal: int32, frameDelayTime: int64)
 method getOrCreateInstance*(this: IndexedAnimationBehaviorFactory): AnimationBehavior {.discardable.}
+
 import org/allbinary/animation/IndexedAnimationBehavior as IndexedAnimationBehaviorModule
 export IndexedAnimationBehaviorModule
 

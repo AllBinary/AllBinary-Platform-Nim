@@ -27,6 +27,7 @@ type
 
 proc newPaintableToImageUtil*(): PaintableToImageUtil
 proc getImage*(t: typedesc[PaintableToImageUtil], paintableInterface: PaintableInterface, width: int32, height: int32): Image {.discardable.}
+
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[PaintableToImageUtil]): PaintableToImageUtil =
         PaintableToImageUtil_instanceValue = newPaintableToImageUtil()
     PaintableToImageUtil_instanceValue
 
+
 proc initPaintableToImageUtil*(this: PaintableToImageUtil) =
     discard
 
@@ -52,4 +54,10 @@ proc getImage*(t: typedesc[PaintableToImageUtil], paintableInterface: PaintableI
         var graphics: Graphics = image.getGraphics()
         paintableInterface.paint(graphics)
         return image
+
+when defined(jStaticCheck):
+    proc jStaticCheckPaintableToImageUtil() {.used.} =
+        discard PaintableToImageUtil.getImage(default(PaintableInterface), default(int32), default(int32))
+        discard PaintableToImageUtil.instance
+
 

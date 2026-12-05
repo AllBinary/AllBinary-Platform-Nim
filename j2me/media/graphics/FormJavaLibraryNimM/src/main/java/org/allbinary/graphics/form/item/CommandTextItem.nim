@@ -34,6 +34,7 @@ method isFocusable*(this: CommandTextItem): bool {.discardable.}
 method getCommand*(this: CommandTextItem): Command {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCommandTextItem(this: CommandTextItem) =
     

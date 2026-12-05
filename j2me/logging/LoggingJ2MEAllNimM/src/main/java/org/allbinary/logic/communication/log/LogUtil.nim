@@ -39,6 +39,7 @@ method putL*(this: LogUtil, log: Log) {.base.}
 method putF*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string) {.base.}
 method putFS*(this: LogUtil, specialMessage: string, className: string, functionName: string) {.base.}
 method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string, exception: JObject) {.base.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -55,6 +56,7 @@ proc instance*(t: typedesc[LogUtil]): LogUtil =
         LogUtil_instanceSet = true
         LogUtil_instanceValue = newLogUtil()
     LogUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLogUtil(this: LogUtil) =
@@ -102,4 +104,10 @@ method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionNam
         let message: string = this.logFormatUtil.get(className, functionName, specialMessage, exception)
         echo jstr(this.LOG_SUCCESS)
         echo jstr(message)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogUtil() {.used.} =
+        discard LogUtil.getInstance()
+        discard LogUtil.instance
+
 

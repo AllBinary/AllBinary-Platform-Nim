@@ -1,91 +1,114 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.advertisement.sales
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/advertisement/sales/AffiliateSalesEntityInterface as AffiliateSalesEntityInterfaceModule
+export AffiliateSalesEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.advertisement.sales.AffiliateSalesEntityInterface import AffiliateSalesEntityInterface
+type
+    AffiliateSalesEntity* = ref object of AbSqlBean
+        logUtilOfAffiliateSalesEntity*: LogUtil
+        tableNameOfAffiliateSalesEntity*: string
+
+converter jAsAffiliateSalesEntityInterface*(value: AffiliateSalesEntity): AffiliateSalesEntityInterface = cast[AffiliateSalesEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: AffiliateSalesEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newAffiliateSalesEntity*(): AffiliateSalesEntity
+proc initAffiliateSalesEntity*(this: AffiliateSalesEntity)
+method delete*(this: AffiliateSalesEntity, value: string) {.base.}
+method createTableStatement*(this: AffiliateSalesEntity): string {.base, discardable.}
+method createTable*(this: AffiliateSalesEntity): string {.base, discardable.}
+method update*(this: AffiliateSalesEntity, updatedValues: HashMap) {.base.}
+method dropTable*(this: AffiliateSalesEntity): string {.discardable.}
+method insert*(this: AffiliateSalesEntity, values: BasicArrayList)
+
+import org/allbinary/business/DynamicObjectData as DynamicObjectDataModule
+export DynamicObjectDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/business/user/group/GroupData as GroupDataModule
+export GroupDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AffiliateSalesEntity(AbSqlBean, AffiliateSalesEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsAffiliateSalesEntity(this: AffiliateSalesEntity) =
+    this.logUtilOfAffiliateSalesEntity = LogUtil.getInstance()
+    this.tableNameOfAffiliateSalesEntity = "affiliate"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "affiliate"
-    
+proc initAffiliateSalesEntity*(this: AffiliateSalesEntity) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsAffiliateSalesEntity()
+        this.setTableName(this.tableNameOfAffiliateSalesEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newAffiliateSalesEntity*(): AffiliateSalesEntity =
+    result = AffiliateSalesEntity()
+    initAffiliateSalesEntity(result)
 
-    def delete(self, value: str) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+method delete*(this: AffiliateSalesEntity, value: string) {.base.} =
         try:
-            super().deleteWhere(StoreFrontData.getInstance().NAME, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(StoreFrontData.getInstance().NAME, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfAffiliateSalesEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfAffiliateSalesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.DynamicObjectData import DynamicObjectData
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.group.GroupData import GroupData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        entryData: EntryData = EntryData.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(self.sqlStrings.START)
-        stringBuffer.append(entryData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(StoreFrontData.getInstance().NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(GroupData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(DynamicObjectData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(entryData.ID).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: AffiliateSalesEntity): string {.base, discardable.} =
+        var entryData: EntryData = EntryData.getInstance()
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE)
+        stringBuffer.append(this.getTableName())
+        stringBuffer.append(this.sqlStrings.START)
+        stringBuffer.append(entryData.ID).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(StoreFrontData.getInstance().NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(GroupData.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(DynamicObjectData.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(entryData.ID).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        returnStr: str = super().createTable(self.createTableStatement())
+method createTable*(this: AffiliateSalesEntity): string {.base, discardable.} =
+        var returnStr: string = procCall AbSqlBean(this).createTable(this.createTableStatement())
         return returnStr
-    
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        super().updateWhere(EntryData.getInstance().ID, updatedValues.get(EntryData.getInstance().ID), updatedValues)
-    
+method update*(this: AffiliateSalesEntity, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(EntryData.getInstance().ID, jstr(updatedValues.get(EntryData.getInstance().ID)), updatedValues))
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-    
+method dropTable*(this: AffiliateSalesEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().insert(values)
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.DynamicObjectData import DynamicObjectData
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.business.user.group.GroupData import GroupData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method insert*(this: AffiliateSalesEntity, values: BasicArrayList) =
+        jSuperStatement(procCall AbSqlBean(this).insert(values))
 
+when declared(newAffiliateSalesEntityHook0):
+    newAffiliateSalesEntityHook0 = proc (): AbSqlBean = newAffiliateSalesEntity()
 

@@ -60,3 +60,9 @@ method processY*(this: DisplayPointScalar, value: int32): int32 {.base, discarda
 method process*(this: DisplayPointScalar, point: GPoint): GPoint {.base, discardable.} =
         return point
 
+when defined(jStaticCheck):
+    proc jStaticCheckDisplayPointScalar() {.used.} =
+        discard DisplayPointScalar.getInstance()
+        discard DisplayPointScalar.instance
+
+

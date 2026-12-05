@@ -1,27 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    GenericProfileActionScriptProcessorData* = ref object of JObject
+
+proc newGenericProfileActionScriptProcessorData*(): GenericProfileActionScriptProcessorData
+proc initGenericProfileActionScriptProcessorData*(this: GenericProfileActionScriptProcessorData)
+
+var GenericProfileActionScriptProcessorData_NAMEValue: string
+var GenericProfileActionScriptProcessorData_NAMESet = false
+proc NAME*(t: typedesc[GenericProfileActionScriptProcessorData]): string =
+    if not GenericProfileActionScriptProcessorData_NAMESet:
+        GenericProfileActionScriptProcessorData_NAMESet = true
+        GenericProfileActionScriptProcessorData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_PROCESSOR_NAME"
+    GenericProfileActionScriptProcessorData_NAMEValue
+proc `NAME=`*(t: typedesc[GenericProfileActionScriptProcessorData], value: string) =
+    GenericProfileActionScriptProcessorData_NAMESet = true
+    GenericProfileActionScriptProcessorData_NAMEValue = value
 
 
 
-class GenericProfileActionScriptProcessorData:
-    NAME: str = "GENERIC_CONFIGURATION_PROFILE_ACTION_PROCESSOR_NAME"
-    
+proc initGenericProfileActionScriptProcessorData*(this: GenericProfileActionScriptProcessorData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newGenericProfileActionScriptProcessorData*(): GenericProfileActionScriptProcessorData =
+    result = GenericProfileActionScriptProcessorData()
+    initGenericProfileActionScriptProcessorData(result)
 

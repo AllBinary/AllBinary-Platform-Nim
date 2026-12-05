@@ -1,67 +1,78 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.time.modified
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/time/modified/TimeLastModified as TimeLastModifiedModule
+export TimeLastModifiedModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    TimeLastModifiedView* = ref object of DomNodeInterface
+        timeLastModified*: TimeLastModified
+
+proc newTimeLastModifiedView*(timeLastModified: TimeLastModified): TimeLastModifiedView
+proc newTimeLastModifiedView*(node: Node): TimeLastModifiedView
+proc initTimeLastModifiedView*(this: TimeLastModifiedView, timeLastModified: TimeLastModified)
+proc initTimeLastModifiedView*(this: TimeLastModifiedView, node: Node)
+method toXmlNode*(this: TimeLastModifiedView, document: Document): Node {.discardable.}
+method getTimeLastModified*(this: TimeLastModifiedView): TimeLastModified {.base, discardable.}
+method setTimeLastModified*(this: TimeLastModifiedView, timeLastModified: TimeLastModified) {.base.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
 
 
-class TimeLastModifiedView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        self.timeLastModified: TimeLastModified = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTimeLastModifiedView(this: TimeLastModifiedView) =
     
+    discard
 
-    def _constructor1(self, timeLastModified: TimeLastModified) -> None:
-        self._init_fields()
-        self.setTimeLastModified(timeLastModified)
-    
+proc initTimeLastModifiedView*(this: TimeLastModifiedView, timeLastModified: TimeLastModified) =
+        this.initFieldsTimeLastModifiedView()
+        this.setTimeLastModified(timeLastModified)
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.setTimeLastModified(TimeLastModified(DomNodeHelper.getTextNodeValue(node)))
-    
+proc newTimeLastModifiedView*(timeLastModified: TimeLastModified): TimeLastModifiedView =
+    result = TimeLastModifiedView()
+    initTimeLastModifiedView(result, timeLastModified)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return ModDomHelper.createTextNode(document, EntryData.getInstance().TIMECREATED, str(self.getTimeLastModified()))
-    
+proc initTimeLastModifiedView*(this: TimeLastModifiedView, node: Node) =
+        this.initFieldsTimeLastModifiedView()
+        this.setTimeLastModified(newTimeLastModified(DomNodeHelper.getTextNodeValue(node)))
 
-    def getTimeLastModified(self) -> TimeLastModified:
-        return self.timeLastModified
-    
+proc newTimeLastModifiedView*(node: Node): TimeLastModifiedView =
+    result = TimeLastModifiedView()
+    initTimeLastModifiedView(result, node)
 
-    def setTimeLastModified(self, timeLastModified: TimeLastModified) -> None:
-        self.timeLastModified = timeLastModified
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toXmlNode*(this: TimeLastModifiedView, document: Document): Node {.discardable.} =
+        return ModDomHelper.createTextNode(document, EntryData.getInstance().TIMECREATED, this.getTimeLastModified().toString())
 
+method getTimeLastModified*(this: TimeLastModifiedView): TimeLastModified {.base, discardable.} =
+        return this.timeLastModified
+
+method setTimeLastModified*(this: TimeLastModifiedView, timeLastModified: TimeLastModified) {.base.} =
+        this.timeLastModified = timeLastModified
 

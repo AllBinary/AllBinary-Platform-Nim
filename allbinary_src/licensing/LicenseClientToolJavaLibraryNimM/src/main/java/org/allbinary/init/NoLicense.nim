@@ -1,34 +1,49 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.init
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+export ClassLoaderModule
+
+type
+    NoLicense* = ref object of JObject
+
+proc newNoLicense*(): NoLicense
+proc initNoLicense*(this: NoLicense)
+proc init*(t: typedesc[NoLicense], classLoader: ClassLoader, pathString: string)
+
+import org/allbinary/globals/Globals as GlobalsModule
+export GlobalsModule
 
 
+proc initNoLicense*(this: NoLicense) =
+        discard
+        discard
 
-class NoLicense:
-    
+proc newNoLicense*(): NoLicense =
+    result = NoLicense()
+    initNoLicense(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def init(classLoader: ClassLoader, pathString: str) -> None:
-        from org.allbinary.globals.Globals import Globals
+proc init*(t: typedesc[NoLicense], classLoader: ClassLoader, pathString: string) =
         Globals.init(classLoader, pathString)
-# from org.allbinary.globals.Globals import Globals
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoLicense() {.used.} =
+        NoLicense.init(default(ClassLoader), default(string))
 
 

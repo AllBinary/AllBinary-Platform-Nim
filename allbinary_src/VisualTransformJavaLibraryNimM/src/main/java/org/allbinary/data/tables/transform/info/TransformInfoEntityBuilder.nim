@@ -1,34 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/transform/info/TransformInfoEntity as TransformInfoEntityModule
+export TransformInfoEntityModule
+
+type
+    TransformInfoEntityBuilder* = ref object of JObject
+
+proc newTransformInfoEntityBuilder*(): TransformInfoEntityBuilder
+proc getInstance*(t: typedesc[TransformInfoEntityBuilder]): TransformInfoEntity {.discardable.}
+
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpStoreFactory as TransformInfoHttpStoreFactoryModule
+export TransformInfoHttpStoreFactoryModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactory as TransformInfoObjectConfigAndManipulatorFactoryModule
+export TransformInfoObjectConfigAndManipulatorFactoryModule
+import org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGeneratorFactory as TransformInfoObjectConfigGeneratorFactoryModule
+export TransformInfoObjectConfigGeneratorFactoryModule
+import org/allbinary/data/tables/transform/info/TransformInfoEntityFactory as TransformInfoEntityFactoryModule
+export TransformInfoEntityFactoryModule
 
 
+proc initTransformInfoEntityBuilder*(this: TransformInfoEntityBuilder) =
+    discard
 
-class TransformInfoEntityBuilder:
-    
+proc newTransformInfoEntityBuilder*(): TransformInfoEntityBuilder =
+    result = TransformInfoEntityBuilder()
+    initTransformInfoEntityBuilder(result)
 
-    @staticmethod
-    def getInstance() -> TransformInfoEntity:
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityFactory import TransformInfoEntityFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreFactory import TransformInfoHttpStoreFactory
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-        from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory import TransformInfoObjectConfigGeneratorFactory
+proc getInstance*(t: typedesc[TransformInfoEntityBuilder]): TransformInfoEntity {.discardable.} =
         return TransformInfoEntityFactory.getInstance(TransformInfoObjectConfigGeneratorFactory.getInstance(), TransformInfoObjectConfigAndManipulatorFactory.getInstance(), TransformInfoHttpStoreFactory.getInstance())
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreFactory import TransformInfoHttpStoreFactory
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
-# from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory import TransformInfoObjectConfigGeneratorFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoEntityBuilder() {.used.} =
+        discard TransformInfoEntityBuilder.getInstance()
 
 

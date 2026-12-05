@@ -60,3 +60,9 @@ method getResourceAsStream*(this: OpenGLResources, resourceName: string): InputS
 method getPackageName*(this: OpenGLResources): string {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLResources() {.used.} =
+        discard OpenGLResources.getInstance()
+        discard OpenGLResources.instance
+
+

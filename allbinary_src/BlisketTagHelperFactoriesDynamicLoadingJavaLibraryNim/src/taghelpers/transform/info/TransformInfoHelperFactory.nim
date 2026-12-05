@@ -1,41 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package taghelpers.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    TransformInfoHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newTransformInfoHelperFactory*(): TransformInfoHelperFactory
+proc initTransformInfoHelperFactory*(this: TransformInfoHelperFactory)
+method getInstance*(this: TransformInfoHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var TransformInfoHelperFactory_CLASSNAMEValue: string
+var TransformInfoHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[TransformInfoHelperFactory]): string =
+    if not TransformInfoHelperFactory_CLASSNAMESet:
+        TransformInfoHelperFactory_CLASSNAMESet = true
+        TransformInfoHelperFactory_CLASSNAMEValue = "taghelpers.transform.info.TransformInfoHelper"
+    TransformInfoHelperFactory_CLASSNAMEValue
+
+var TransformInfoHelperFactory_FACTORYNAMEValue: string
+var TransformInfoHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[TransformInfoHelperFactory]): string =
+    if not TransformInfoHelperFactory_FACTORYNAMESet:
+        TransformInfoHelperFactory_FACTORYNAMESet = true
+        TransformInfoHelperFactory_FACTORYNAMEValue = "TransformInfoHelperFactory"
+    TransformInfoHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class TransformInfoHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "taghelpers.transform.info.TransformInfoHelper"
-    FACTORYNAME: str = "TransformInfoHelperFactory"
-    
+proc initTransformInfoHelperFactory*(this: TransformInfoHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newTransformInfoHelperFactory*(): TransformInfoHelperFactory =
+    result = TransformInfoHelperFactory()
+    initTransformInfoHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from admin.taghelpers.HelperFactory import HelperFactory
+method getInstance*(this: TransformInfoHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(TransformInfoHelperFactory.FACTORYNAME, TransformInfoHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from admin.taghelpers.HelperFactory import HelperFactory
-
 

@@ -26,6 +26,7 @@ type
 proc newFrictionProperties*(): FrictionProperties
 proc initFrictionProperties*(this: FrictionProperties)
 method friction*(this: FrictionProperties, velocityProperties: VelocityProperties, nominator: int32) {.base.}
+
 import org/allbinary/game/physics/friction/FrictionData as FrictionDataModule
 export FrictionDataModule
 import org/allbinary/game/physics/velocity/DragVelocityBehavior as DragVelocityBehaviorModule

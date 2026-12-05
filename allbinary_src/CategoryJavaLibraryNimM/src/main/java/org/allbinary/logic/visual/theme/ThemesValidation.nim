@@ -1,93 +1,121 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.theme
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    ThemesValidation* = ref object of Validation
+        themeVector*: BasicArrayList
+
+converter jAsDomNodeInterface*(value: ThemesValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newThemesValidation*(): ThemesValidation
+proc newThemesValidation*(node: Node): ThemesValidation
+proc newThemesValidation*(hashMap: HashMap): ThemesValidation
+proc initThemesValidation*(this: ThemesValidation)
+proc initThemesValidation*(this: ThemesValidation, node: Node)
+proc initThemesValidation*(this: ThemesValidation, hashMap: HashMap)
+method isValid*(this: ThemesValidation): bool {.discardable.}
+method validationInfo*(this: ThemesValidation): string {.discardable.}
+method toValidationInfoDoc*(this: ThemesValidation): Document {.discardable.}
+method toValidationInfoNode*(this: ThemesValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: ThemesValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/visual/theme/ThemesData as ThemesDataModule
+export ThemesDataModule
 
 
-class ThemesValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.themeVector: BasicArrayList = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsThemesValidation(this: ThemesValidation) =
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        super().__init__()
-        self._init_fields()
-        self.themeVector = BasicArrayListD()
-    
+proc initThemesValidation*(this: ThemesValidation) =
+        initValidation(this)
+        this.initFieldsThemesValidation()
+        this.themeVector = newBasicArrayListD()
 
-    def _constructor1(self, node: Node) -> None:
-        from org.w3c.dom.Node import Node
-        super().__init__()
-        self._init_fields()
-    
+proc newThemesValidation*(): ThemesValidation =
+    result = ThemesValidation()
+    initThemesValidation(result)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-    
+proc initThemesValidation*(this: ThemesValidation, node: Node) =
+        initValidation(this)
+        this.initFieldsThemesValidation()
+        discard
 
-    def isValid(self) -> bool:
-        return True
-    
+proc newThemesValidation*(node: Node): ThemesValidation =
+    result = ThemesValidation()
+    initThemesValidation(result, node)
 
-    def validationInfo(self) -> str:
-        return None
-    
+proc initThemesValidation*(this: ThemesValidation, hashMap: HashMap) =
+        initValidation(this)
+        this.initFieldsThemesValidation()
+        discard
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+proc newThemesValidation*(hashMap: HashMap): ThemesValidation =
+    result = ThemesValidation()
+    initThemesValidation(result, hashMap)
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method isValid*(this: ThemesValidation): bool {.discardable.} =
+        return true
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.theme.ThemesData import ThemesData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(ThemesData.getInstance().NAME)
-        size: int = self.themeVector.size()
-        for i in range(0, size):
-            themeDomNodeInterface: DomNodeInterface = self.themeVector.get(i)
-            node.appendChild(themeDomNodeInterface.toXmlNode(document))
+method validationInfo*(this: ThemesValidation): string {.discardable.} =
+        return ""
+
+method toValidationInfoDoc*(this: ThemesValidation): Document {.discardable.} =
+        return nil
+
+method toValidationInfoNode*(this: ThemesValidation, document: Document): Node {.discardable.} =
+        return nil
+
+method toXmlNode*(this: ThemesValidation, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(ThemesData.getInstance().NAME)
+        var size: int32 = this.themeVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var themeDomNodeInterface: DomNodeInterface = DomNodeInterface(JObject(this.themeVector.get(i)))
+                node.appendChild(themeDomNodeInterface.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newThemesValidationHook0):
+    newThemesValidationHook0 = proc (): Validation = newThemesValidation()
+
+when declared(newThemesValidationHook1):
+    newThemesValidationHook1 = proc (node: Node): Validation = newThemesValidation(node)
+
+when declared(newThemesValidationHook1):
+    newThemesValidationHook1 = proc (hashMap: HashMap): Validation = newThemesValidation(hashMap)
 

@@ -25,6 +25,9 @@ export AutomaticCacheInterfaceModule
 type
     J2SECacheInterface* = ref object of AutomaticCacheInterface
 
+proc newJ2SECacheInterface*(): J2SECacheInterface = J2SECacheInterface()
+
+
 
 method keySet*(this: J2SECacheInterface): Set {.base, discardable.} =
         raise newJException("AbstractMethodError", "keySet")

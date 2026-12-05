@@ -28,6 +28,7 @@ proc newCancelTouchButtonInputFactory*(): CancelTouchButtonInputFactory
 proc initCancelTouchButtonInputFactory*(this: CancelTouchButtonInputFactory)
 proc getInstance*(t: typedesc[CancelTouchButtonInputFactory]): CancelTouchButtonInputFactory {.discardable.}
 method getCancel*(this: CancelTouchButtonInputFactory, touchButtonInput: TouchButtonInput): TouchButtonInput {.base, discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[CancelTouchButtonInputFactory]): JObject =
 proc `instance=`*(t: typedesc[CancelTouchButtonInputFactory], value: JObject) =
     CancelTouchButtonInputFactory_instanceSet = true
     CancelTouchButtonInputFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCancelTouchButtonInputFactory(this: CancelTouchButtonInputFactory) =
@@ -75,4 +77,10 @@ proc newCancelTouchButtonInputFactory*(): CancelTouchButtonInputFactory =
 
 method getCancel*(this: CancelTouchButtonInputFactory, touchButtonInput: TouchButtonInput): TouchButtonInput {.base, discardable.} =
         return this.cancelInputArray[touchButtonInput.getId()]
+
+when defined(jStaticCheck):
+    proc jStaticCheckCancelTouchButtonInputFactory() {.used.} =
+        discard CancelTouchButtonInputFactory.getInstance()
+        discard CancelTouchButtonInputFactory.instance
+
 

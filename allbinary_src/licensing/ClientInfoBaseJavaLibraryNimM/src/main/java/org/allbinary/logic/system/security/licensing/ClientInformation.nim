@@ -61,6 +61,7 @@ method setOperatingSystemInterface*(this: ClientInformation, operatingSystemInte
 method setLicenseId*(this: ClientInformation, licenseId: string) {.base.}
 method setLicenseServers*(this: ClientInformation, licenseServers: BasicArrayList) {.base.}
 method toShortString*(this: ClientInformation): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

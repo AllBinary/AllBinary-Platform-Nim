@@ -1,351 +1,277 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/Font as FontModule
+export FontModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
+import java/awt/event/MouseAdapter as MouseAdapterModule
+export MouseAdapterModule
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_1 as ToolJPanel_Anon_initComponents_1Module
+export ToolJPanel_Anon_initComponents_1Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_2 as ToolJPanel_Anon_initComponents_2Module
+export ToolJPanel_Anon_initComponents_2Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_3 as ToolJPanel_Anon_initComponents_3Module
+export ToolJPanel_Anon_initComponents_3Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_4 as ToolJPanel_Anon_initComponents_4Module
+export ToolJPanel_Anon_initComponents_4Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_5 as ToolJPanel_Anon_initComponents_5Module
+export ToolJPanel_Anon_initComponents_5Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_6 as ToolJPanel_Anon_initComponents_6Module
+export ToolJPanel_Anon_initComponents_6Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_7 as ToolJPanel_Anon_initComponents_7Module
+export ToolJPanel_Anon_initComponents_7Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_8 as ToolJPanel_Anon_initComponents_8Module
+export ToolJPanel_Anon_initComponents_8Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_9 as ToolJPanel_Anon_initComponents_9Module
+export ToolJPanel_Anon_initComponents_9Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_10 as ToolJPanel_Anon_initComponents_10Module
+export ToolJPanel_Anon_initComponents_10Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_11 as ToolJPanel_Anon_initComponents_11Module
+export ToolJPanel_Anon_initComponents_11Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_12 as ToolJPanel_Anon_initComponents_12Module
+export ToolJPanel_Anon_initComponents_12Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_13 as ToolJPanel_Anon_initComponents_13Module
+export ToolJPanel_Anon_initComponents_13Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_14 as ToolJPanel_Anon_initComponents_14Module
+export ToolJPanel_Anon_initComponents_14Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_15 as ToolJPanel_Anon_initComponents_15Module
+export ToolJPanel_Anon_initComponents_15Module
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel_Anon_initComponents_16 as ToolJPanel_Anon_initComponents_16Module
+export ToolJPanel_Anon_initComponents_16Module
 
-from org.allbinary.graphics.j2me.workarea.tools.JPanel import JPanel
+type
+    ToolJPanel* = ref object of JPanel
+        arcJButton*: JButton
+        charJButton*: JButton
+        colorJList*: JList
+        colorJPanel*: JPanel
+        dottedArcJButton*: JButton
+        dottedFillArcJButton*: JButton
+        dottedFillRectJButton*: JButton
+        dottedFillRountRectJButton*: JButton
+        dottedLineJButton*: JButton
+        dottedRectButton*: JButton
+        fillArcJButton*: JButton
+        fillRectJButton*: JButton
+        fillRoundRectJButton*: JButton
+        imageJButton*: JButton
+        lineJButton*: JButton
+        rectJButton*: JButton
+        roundRectJButton*: JButton
+        stringJButton*: JButton
+
+proc newToolJPanel*(): ToolJPanel
+proc initToolJPanel*(this: ToolJPanel)
+method initComponents*(this: ToolJPanel)
+method dottedFillRountRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method dottedFillArcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method dottedFillRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method dottedArcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method dottedRectButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method dottedLineJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method fillRoundRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method fillRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method fillArcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method imageJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method roundRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method charJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method stringJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method arcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent)
+method rectJButtonMouseClicked*(this: ToolJPanel, evt: MouseEvent)
+method lineJButtonMouseClicked*(this: ToolJPanel, evt: MouseEvent)
+
+import org/allbinary/graphics/j2me/workarea/tools/LinesGraphicItem as LinesGraphicItemModule
+export LinesGraphicItemModule
+import org/allbinary/graphics/j2me/workarea/tools/ToolFactory as ToolFactoryModule
+export ToolFactoryModule
 
 
-class ToolJPanel(JPanel):
-
-    def _init_fields(self) -> None:
-        self.arcJButton: JButton = None
-        self.charJButton: JButton = None
-        self.colorJList: JList = None
-        self.colorJPanel: JPanel = None
-        self.dottedArcJButton: JButton = None
-        self.dottedFillArcJButton: JButton = None
-        self.dottedFillRectJButton: JButton = None
-        self.dottedFillRountRectJButton: JButton = None
-        self.dottedLineJButton: JButton = None
-        self.dottedRectButton: JButton = None
-        self.fillArcJButton: JButton = None
-        self.fillRectJButton: JButton = None
-        self.fillRoundRectJButton: JButton = None
-        self.imageJButton: JButton = None
-        self.lineJButton: JButton = None
-        self.rectJButton: JButton = None
-        self.roundRectJButton: JButton = None
-        self.stringJButton: JButton = None
+# Java field initializers run after the base initializer
+proc initFieldsToolJPanel(this: ToolJPanel) =
     
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
     
-
-    def initComponents(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.tools.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.tools.JList import JList
-        from org.allbinary.graphics.j2me.workarea.tools.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.Font import Font
-        from org.allbinary.graphics.j2me.workarea.tools.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.workarea.tools.GridLayout import GridLayout
-        self.lineJButton = JButton()
-        self.rectJButton = JButton()
-        self.arcJButton = JButton()
-        self.stringJButton = JButton()
-        self.charJButton = JButton()
-        self.roundRectJButton = JButton()
-        self.imageJButton = JButton()
-        self.fillArcJButton = JButton()
-        self.fillRectJButton = JButton()
-        self.fillRoundRectJButton = JButton()
-        self.dottedLineJButton = JButton()
-        self.dottedRectButton = JButton()
-        self.dottedArcJButton = JButton()
-        self.dottedFillRectJButton = JButton()
-        self.dottedFillArcJButton = JButton()
-        self.dottedFillRountRectJButton = JButton()
-        self.colorJPanel = JPanel()
-        self.colorJList = JList()
-        self.setLayout(GridLayout(17, 1))
-        self.lineJButton.setFont(Font("Dialog", 0, 10))
-        self.lineJButton.setText(LinesGraphicItem.getStaticName())
-        self.lineJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mouseClicked(self, evt: MouseEvent) -> None:
-#                 self.lineJButtonMouseClicked(evt)
-))
-        self.add(self.lineJButton)
-        self.rectJButton.setFont(Font("Dialog", 0, 10))
-        self.rectJButton.setText("Rect")
-        self.rectJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mouseClicked(self, evt: MouseEvent) -> None:
-#                 self.rectJButtonMouseClicked(evt)
-))
-        self.add(self.rectJButton)
-        self.arcJButton.setFont(Font("Dialog", 0, 10))
-        self.arcJButton.setText("Arc")
-        self.arcJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.arcJButtonMousePressed(evt)
-))
-        self.add(self.arcJButton)
-        self.stringJButton.setFont(Font("Dialog", 0, 10))
-        self.stringJButton.setText("String")
-        self.stringJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.stringJButtonMousePressed(evt)
-))
-        self.add(self.stringJButton)
-        self.charJButton.setFont(Font("Dialog", 0, 10))
-        self.charJButton.setText("Char")
-        self.charJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.charJButtonMousePressed(evt)
-))
-        self.add(self.charJButton)
-        self.roundRectJButton.setFont(Font("Dialog", 0, 10))
-        self.roundRectJButton.setText("Round Rect")
-        self.roundRectJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.roundRectJButtonMousePressed(evt)
-))
-        self.add(self.roundRectJButton)
-        self.imageJButton.setFont(Font("Dialog", 0, 10))
-        self.imageJButton.setText("Image")
-        self.imageJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.imageJButtonMousePressed(evt)
-))
-        self.add(self.imageJButton)
-        self.fillArcJButton.setFont(Font("Dialog", 0, 10))
-        self.fillArcJButton.setText("Fill Arc")
-        self.fillArcJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.fillArcJButtonMousePressed(evt)
-))
-        self.add(self.fillArcJButton)
-        self.fillRectJButton.setFont(Font("Dialog", 0, 10))
-        self.fillRectJButton.setText("Fill Rect")
-        self.fillRectJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.fillRectJButtonMousePressed(evt)
-))
-        self.add(self.fillRectJButton)
-        self.fillRoundRectJButton.setFont(Font("Dialog", 0, 10))
-        self.fillRoundRectJButton.setText("Fill Rnd Rect")
-        self.fillRoundRectJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.fillRoundRectJButtonMousePressed(evt)
-))
-        self.add(self.fillRoundRectJButton)
-        self.dottedLineJButton.setFont(Font("Dialog", 0, 10))
-        self.dottedLineJButton.setText("Dot Line")
-        self.dottedLineJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.dottedLineJButtonMousePressed(evt)
-))
-        self.add(self.dottedLineJButton)
-        self.dottedRectButton.setFont(Font("Dialog", 0, 10))
-        self.dottedRectButton.setText("Dot Rect")
-        self.dottedRectButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.dottedRectButtonMousePressed(evt)
-))
-        self.add(self.dottedRectButton)
-        self.dottedArcJButton.setFont(Font("Dialog", 0, 10))
-        self.dottedArcJButton.setText("Dot Arc")
-        self.dottedArcJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.dottedArcJButtonMousePressed(evt)
-))
-        self.add(self.dottedArcJButton)
-        self.dottedFillRectJButton.setFont(Font("Dialog", 0, 10))
-        self.dottedFillRectJButton.setText("Dot Fill Rect")
-        self.dottedFillRectJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.dottedFillRectJButtonMousePressed(evt)
-))
-        self.add(self.dottedFillRectJButton)
-        self.dottedFillArcJButton.setFont(Font("Dialog", 0, 10))
-        self.dottedFillArcJButton.setText("Dot Fill Arc")
-        self.dottedFillArcJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.dottedFillArcJButtonMousePressed(evt)
-))
-        self.add(self.dottedFillArcJButton)
-        self.dottedFillRountRectJButton.setFont(Font("Dialog", 0, 10))
-        self.dottedFillRountRectJButton.setText("Dot Fill Rnd Rect")
-        self.dottedFillRountRectJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.dottedFillRountRectJButtonMousePressed(evt)
-))
-        self.add(self.dottedFillRountRectJButton)
-        self.colorJPanel.setLayout(GridLayout(1, 1))
-        self.colorJPanel.add(self.colorJList)
-        self.add(self.colorJPanel)
     
-
-    def dottedFillRountRectJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.dottedFillRountRectJButton.getText())
     
-
-    def dottedFillArcJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.dottedFillArcJButton.getText())
     
-
-    def dottedFillRectJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.dottedFillRectJButton.getText())
     
-
-    def dottedArcJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.dottedArcJButton.getText())
     
-
-    def dottedRectButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.dottedRectButton.getText())
     
-
-    def dottedLineJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.dottedLineJButton.getText())
     
-
-    def fillRoundRectJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.fillRoundRectJButton.getText())
     
-
-    def fillRectJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.fillRectJButton.getText())
     
-
-    def fillArcJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.fillArcJButton.getText())
     
-
-    def imageJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.imageJButton.getText())
     
-
-    def roundRectJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.roundRectJButton.getText())
     
-
-    def charJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.charJButton.getText())
     
-
-    def stringJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.stringJButton.getText())
     
-
-    def arcJButtonMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.arcJButton.getText())
     
-
-    def rectJButtonMouseClicked(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.rectJButton.getText())
     
+    discard
 
-    def lineJButtonMouseClicked(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.ToolFactory import ToolFactory
-        ToolFactory.getInstance().setSelectedTool(self.lineJButton.getText())
+proc initToolJPanel*(this: ToolJPanel) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsToolJPanel()
+        this.initComponents()
 
+proc newToolJPanel*(): ToolJPanel =
+    result = ToolJPanel()
+    initToolJPanel(result)
+
+method initComponents*(this: ToolJPanel) =
+        this.lineJButton = newJButton()
+        this.rectJButton = newJButton()
+        this.arcJButton = newJButton()
+        this.stringJButton = newJButton()
+        this.charJButton = newJButton()
+        this.roundRectJButton = newJButton()
+        this.imageJButton = newJButton()
+        this.fillArcJButton = newJButton()
+        this.fillRectJButton = newJButton()
+        this.fillRoundRectJButton = newJButton()
+        this.dottedLineJButton = newJButton()
+        this.dottedRectButton = newJButton()
+        this.dottedArcJButton = newJButton()
+        this.dottedFillRectJButton = newJButton()
+        this.dottedFillArcJButton = newJButton()
+        this.dottedFillRountRectJButton = newJButton()
+        this.colorJPanel = newJPanel()
+        this.colorJList = newJList()
+        this.setLayout(newGridLayout(17, 1))
+        this.lineJButton.setFont(newFont("Dialog", 0, 10))
+        this.lineJButton.setText(LinesGraphicItem.getStaticName())
+        this.lineJButton.addMouseListener(newToolJPanel_Anon_initComponents_1(this))
+        this.add(this.lineJButton)
+        this.rectJButton.setFont(newFont("Dialog", 0, 10))
+        this.rectJButton.setText("Rect")
+        this.rectJButton.addMouseListener(newToolJPanel_Anon_initComponents_2(this))
+        this.add(this.rectJButton)
+        this.arcJButton.setFont(newFont("Dialog", 0, 10))
+        this.arcJButton.setText("Arc")
+        this.arcJButton.addMouseListener(newToolJPanel_Anon_initComponents_3(this))
+        this.add(this.arcJButton)
+        this.stringJButton.setFont(newFont("Dialog", 0, 10))
+        this.stringJButton.setText("String")
+        this.stringJButton.addMouseListener(newToolJPanel_Anon_initComponents_4(this))
+        this.add(this.stringJButton)
+        this.charJButton.setFont(newFont("Dialog", 0, 10))
+        this.charJButton.setText("Char")
+        this.charJButton.addMouseListener(newToolJPanel_Anon_initComponents_5(this))
+        this.add(this.charJButton)
+        this.roundRectJButton.setFont(newFont("Dialog", 0, 10))
+        this.roundRectJButton.setText("Round Rect")
+        this.roundRectJButton.addMouseListener(newToolJPanel_Anon_initComponents_6(this))
+        this.add(this.roundRectJButton)
+        this.imageJButton.setFont(newFont("Dialog", 0, 10))
+        this.imageJButton.setText("Image")
+        this.imageJButton.addMouseListener(newToolJPanel_Anon_initComponents_7(this))
+        this.add(this.imageJButton)
+        this.fillArcJButton.setFont(newFont("Dialog", 0, 10))
+        this.fillArcJButton.setText("Fill Arc")
+        this.fillArcJButton.addMouseListener(newToolJPanel_Anon_initComponents_8(this))
+        this.add(this.fillArcJButton)
+        this.fillRectJButton.setFont(newFont("Dialog", 0, 10))
+        this.fillRectJButton.setText("Fill Rect")
+        this.fillRectJButton.addMouseListener(newToolJPanel_Anon_initComponents_9(this))
+        this.add(this.fillRectJButton)
+        this.fillRoundRectJButton.setFont(newFont("Dialog", 0, 10))
+        this.fillRoundRectJButton.setText("Fill Rnd Rect")
+        this.fillRoundRectJButton.addMouseListener(newToolJPanel_Anon_initComponents_10(this))
+        this.add(this.fillRoundRectJButton)
+        this.dottedLineJButton.setFont(newFont("Dialog", 0, 10))
+        this.dottedLineJButton.setText("Dot Line")
+        this.dottedLineJButton.addMouseListener(newToolJPanel_Anon_initComponents_11(this))
+        this.add(this.dottedLineJButton)
+        this.dottedRectButton.setFont(newFont("Dialog", 0, 10))
+        this.dottedRectButton.setText("Dot Rect")
+        this.dottedRectButton.addMouseListener(newToolJPanel_Anon_initComponents_12(this))
+        this.add(this.dottedRectButton)
+        this.dottedArcJButton.setFont(newFont("Dialog", 0, 10))
+        this.dottedArcJButton.setText("Dot Arc")
+        this.dottedArcJButton.addMouseListener(newToolJPanel_Anon_initComponents_13(this))
+        this.add(this.dottedArcJButton)
+        this.dottedFillRectJButton.setFont(newFont("Dialog", 0, 10))
+        this.dottedFillRectJButton.setText("Dot Fill Rect")
+        this.dottedFillRectJButton.addMouseListener(newToolJPanel_Anon_initComponents_14(this))
+        this.add(this.dottedFillRectJButton)
+        this.dottedFillArcJButton.setFont(newFont("Dialog", 0, 10))
+        this.dottedFillArcJButton.setText("Dot Fill Arc")
+        this.dottedFillArcJButton.addMouseListener(newToolJPanel_Anon_initComponents_15(this))
+        this.add(this.dottedFillArcJButton)
+        this.dottedFillRountRectJButton.setFont(newFont("Dialog", 0, 10))
+        this.dottedFillRountRectJButton.setText("Dot Fill Rnd Rect")
+        this.dottedFillRountRectJButton.addMouseListener(newToolJPanel_Anon_initComponents_16(this))
+        this.add(this.dottedFillRountRectJButton)
+        this.colorJPanel.setLayout(newGridLayout(1, 1))
+        this.colorJPanel.add(this.colorJList)
+        this.add(this.colorJPanel)
+
+method dottedFillRountRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.dottedFillRountRectJButton.getText())
+
+method dottedFillArcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.dottedFillArcJButton.getText())
+
+method dottedFillRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.dottedFillRectJButton.getText())
+
+method dottedArcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.dottedArcJButton.getText())
+
+method dottedRectButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.dottedRectButton.getText())
+
+method dottedLineJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.dottedLineJButton.getText())
+
+method fillRoundRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.fillRoundRectJButton.getText())
+
+method fillRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.fillRectJButton.getText())
+
+method fillArcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.fillArcJButton.getText())
+
+method imageJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.imageJButton.getText())
+
+method roundRectJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.roundRectJButton.getText())
+
+method charJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.charJButton.getText())
+
+method stringJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.stringJButton.getText())
+
+method arcJButtonMousePressed*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.arcJButton.getText())
+
+method rectJButtonMouseClicked*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.rectJButton.getText())
+
+method lineJButtonMouseClicked*(this: ToolJPanel, evt: MouseEvent) =
+        ToolFactory.getInstance().setSelectedTool(this.lineJButton.getText())
+
+when declared(newToolJPanelHook0):
+    newToolJPanelHook0 = proc (): JPanel = newToolJPanel()
 

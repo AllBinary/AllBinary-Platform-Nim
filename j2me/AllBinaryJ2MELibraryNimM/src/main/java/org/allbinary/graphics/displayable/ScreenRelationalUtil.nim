@@ -16,6 +16,7 @@ method getScaleWH*(this: ScreenRelationalUtil, aWidth: int32, aHeight: int32): f
 method getScaleWHA*(this: ScreenRelationalUtil, aWidth: int32, aHeight: int32, add: int32): float32 {.base, discardable.}
 method getScaledHeight*(this: ScreenRelationalUtil, aWidth: int32, aHeight: int32): int32 {.base, discardable.}
 method getScaledHeightAdd*(this: ScreenRelationalUtil, aWidth: int32, aHeight: int32, add: int32): int32 {.base, discardable.}
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 
@@ -26,6 +27,7 @@ proc instance*(t: typedesc[ScreenRelationalUtil]): ScreenRelationalUtil =
         ScreenRelationalUtil_instanceSet = true
         ScreenRelationalUtil_instanceValue = newScreenRelationalUtil()
     ScreenRelationalUtil_instanceValue
+
 
 proc initScreenRelationalUtil*(this: ScreenRelationalUtil) =
     discard
@@ -51,12 +53,18 @@ method getScaleWHA*(this: ScreenRelationalUtil, aWidth: int32, aHeight: int32, a
         var largestSize: float32 = width
         if largestSize < height:
             largestSize = height
-        var scale: float32 = (largestSize) / float32(aWidth)
+        var scale: float32 = (largestSize) / float32(float32(aWidth))
         return scale
 
 method getScaledHeight*(this: ScreenRelationalUtil, aWidth: int32, aHeight: int32): int32 {.base, discardable.} =
-        return jToInt32(float64((this.getScaleWH(aWidth, aHeight) * float32(aHeight))))
+        return jToInt32(float64((this.getScaleWH(aWidth, aHeight) * float32(float32(aHeight)))))
 
 method getScaledHeightAdd*(this: ScreenRelationalUtil, aWidth: int32, aHeight: int32, add: int32): int32 {.base, discardable.} =
-        return jToInt32(float64((this.getScaleWHA(aWidth, aHeight, add) * float32(aHeight))))
+        return jToInt32(float64((this.getScaleWHA(aWidth, aHeight, add) * float32(float32(aHeight)))))
+
+when defined(jStaticCheck):
+    proc jStaticCheckScreenRelationalUtil() {.used.} =
+        discard ScreenRelationalUtil.getInstance()
+        discard ScreenRelationalUtil.instance
+
 

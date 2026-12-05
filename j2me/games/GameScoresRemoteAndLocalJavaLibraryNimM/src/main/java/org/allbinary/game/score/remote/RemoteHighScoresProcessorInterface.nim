@@ -27,6 +27,9 @@ export RemoteHighScoresModule
 type
     RemoteHighScoresProcessorInterface* = ref object of JObject
 
+proc newRemoteHighScoresProcessorInterface*(): RemoteHighScoresProcessorInterface = RemoteHighScoresProcessorInterface()
+
+
 
 method process*(this: RemoteHighScoresProcessorInterface, remoteHighScores: RemoteHighScores, abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo) {.base.} =
         raise newJException("AbstractMethodError", "process")

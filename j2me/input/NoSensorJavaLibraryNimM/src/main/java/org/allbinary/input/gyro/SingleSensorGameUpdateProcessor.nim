@@ -28,6 +28,7 @@ method process*(this: SingleSensorGameUpdateProcessor, anyType: JObject)
 method sendNotifications*(this: SingleSensorGameUpdateProcessor, anyType: JObject)
 
 
+
 proc initSingleSensorGameUpdateProcessor*(this: SingleSensorGameUpdateProcessor) =
     initSensorGameUpdateProcessor(this)
 

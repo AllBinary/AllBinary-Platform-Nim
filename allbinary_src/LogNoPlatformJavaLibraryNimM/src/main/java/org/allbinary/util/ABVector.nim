@@ -26,8 +26,9 @@ type
 proc newABVector*(): ABVector
 
 
+
 proc initABVector*(this: ABVector) =
-    initVector(this)
+    when declared(initVector): initVector(this)
 
 proc newABVector*(): ABVector =
     result = ABVector()

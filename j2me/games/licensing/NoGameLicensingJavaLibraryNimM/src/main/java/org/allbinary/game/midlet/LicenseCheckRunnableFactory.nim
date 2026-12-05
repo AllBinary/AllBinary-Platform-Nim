@@ -27,6 +27,7 @@ type
 
 proc newLicenseCheckRunnableFactory*(): LicenseCheckRunnableFactory
 method getInstance*(this: LicenseCheckRunnableFactory, specialDemoGameMidlet: SpecialDemoGameMidlet): ABRunnable {.base, discardable.}
+
 import org/allbinary/thread/NullABRunnable as NullABRunnableModule
 export NullABRunnableModule
 

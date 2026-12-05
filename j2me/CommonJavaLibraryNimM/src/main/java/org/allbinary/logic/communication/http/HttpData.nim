@@ -28,6 +28,7 @@ type
 proc newHttpData*(): HttpData
 proc initHttpData*(this: HttpData)
 proc getInstance*(t: typedesc[HttpData]): HttpData {.discardable.}
+
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[HttpData]): HttpData =
         HttpData_instanceSet = true
         HttpData_instanceValue = newHttpData()
     HttpData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHttpData(this: HttpData) =
@@ -60,4 +62,10 @@ proc initHttpData*(this: HttpData) =
 proc newHttpData*(): HttpData =
     result = HttpData()
     initHttpData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckHttpData() {.used.} =
+        discard HttpData.getInstance()
+        discard HttpData.instance
+
 

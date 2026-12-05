@@ -34,6 +34,7 @@ proc initLayerManagerEvent*(this: LayerManagerEvent, layerManager: LayerManager,
 method getLayerInterface*(this: LayerManagerEvent): AllBinaryLayer {.base, discardable.}
 method setLayerInterface*(this: LayerManagerEvent, layerInterface: AllBinaryLayer) {.base.}
 method toString*(this: LayerManagerEvent): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

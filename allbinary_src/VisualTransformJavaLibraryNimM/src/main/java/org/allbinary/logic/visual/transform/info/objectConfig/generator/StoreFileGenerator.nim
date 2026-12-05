@@ -1,132 +1,154 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayInputStream as ByteArrayInputStreamModule
+export ByteArrayInputStreamModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGenerator as TransformInfoObjectConfigGeneratorModule
+export TransformInfoObjectConfigGeneratorModule
 
-from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator import TransformInfoObjectConfigGenerator
+type
+    StoreFileGenerator* = ref object of TransformInfoObjectConfigGenerator
+        logUtil*: LogUtil
+        commonStringsOfStoreFileGenerator*: CommonStrings
+        output*: string
+        fileAbPath*: AbPath
+        file*: AbFile
+
+proc newStoreFileGenerator*(transformInfoInterface: TransformInfoInterface): StoreFileGenerator
+proc initStoreFileGenerator*(this: StoreFileGenerator, transformInfoInterface: TransformInfoInterface)
+method process*(this: StoreFileGenerator, input: string): string {.discardable.}
+
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/io/InputOutputTypeData as InputOutputTypeDataModule
+export InputOutputTypeDataModule
+import org/allbinary/logic/io/file/FileUtil as FileUtilModule
+export FileUtilModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpStoreInterface as TransformInfoHttpStoreInterfaceModule
+export TransformInfoHttpStoreInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfosData as TransformInfosDataModule
+export TransformInfosDataModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StoreFileGenerator(TransformInfoObjectConfigGenerator):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.output: str = None
-        self.fileAbPath: AbPath = None
-        self.file: AbFile = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFileGenerator(this: StoreFileGenerator) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStringsOfStoreFileGenerator = CommonStrings.getInstance()
     
+    
+    
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface import TransformInfoHttpStoreInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-        from org.allbinary.string.CommonSeps import CommonSeps
-        super().__init__()
-        self._init_fields()
-        httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface
-        weblisketSession: WeblisketSession = WeblisketSession(httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getWebappPath())
+proc initStoreFileGenerator*(this: StoreFileGenerator, transformInfoInterface: TransformInfoInterface) =
+        initTransformInfoObjectConfigGenerator(this)
+        this.initFieldsStoreFileGenerator()
+        var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
+        var weblisketSession: WeblisketSession = newWeblisketSession(httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getWebappPath())
         stringBuffer.append(weblisketSession.getStoreName())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        abPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        fileName: str = httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().FILE)
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        var abPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
+        var fileName: string = jstr(httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().FILE))
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
         if stringValidationUtil.isEmpty(fileName):
-            transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = transformInfoInterface
-            fileName = transformInfoInterface.getName().substring(transformInfoHttpStoreInterface.getStoreName().length() + 1)
-            outputMappingHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = TransformInfoHttpStoreInterface(JObject(transformInfoInterface))
+            fileName = jSubstring(transformInfoInterface.getName(), transformInfoHttpStoreInterface.getStoreName().length() +% 1)
+            var outputMappingHashMap: HashMap = StdUtil.getInstance().createHashMap()
             outputMappingHashMap.put(TransformInfosData.getInstance().PREVIEW, "Preview")
             outputMappingHashMap.put(TransformInfosData.getInstance().SMALL_PREVIEW, "SmallPreview")
             outputMappingHashMap.put(CommonSeps.getInstance().SPACE, StringUtil.getInstance().EMPTY_STRING)
-            replace: Replace = Replace(outputMappingHashMap)
+            var replace: Replace = newReplace(outputMappingHashMap)
             fileName = replace.all(fileName)
         if stringValidationUtil.isEmpty(fileName):
-            raise Exception("TransformInfoObjectConfigGenerator FileName Not Specified")
-        tempOutput: str = httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().NAME)
+            raise newJException("Exception", "TransformInfoObjectConfigGenerator FileName Not Specified")
+        var tempOutput: string = jstr(httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().NAME))
         if stringValidationUtil.isEmpty(tempOutput):
             tempOutput = InputOutputTypeData.getInstance().DEFAULT
-        self.output = tempOutput
-        if stringValidationUtil.isEmpty(self.output):
-            raise Exception("TransformInfoObjectConfigGenerator Output=extension Not Specified")
-        stringBuffer = StringMaker()
+        this.output = tempOutput
+        if stringValidationUtil.isEmpty(this.output):
+            raise newJException("Exception", "TransformInfoObjectConfigGenerator Output=extension Not Specified")
+        stringBuffer = newStringMaker()
         stringBuffer.append(fileName)
         stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
-        stringBuffer.append(self.output)
-        abPath = AbPath(str(abPath), str(stringBuffer))
-        self.fileAbPath = abPath
-        self.file = AbFile.createAbFileFromAbPath(self.fileAbPath)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("File: " + str(self.fileAbPath), self, self.commonStrings.CONSTRUCTOR)
-    
+        stringBuffer.append(this.output)
+        abPath = newAbPath(abPath.toString(), stringBuffer.toString())
+        this.fileAbPath = abPath
+        this.file = AbFile.createAbFileFromAbPath(this.fileAbPath)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("File: ") & jstr(this.fileAbPath.toString()), this, this.commonStringsOfStoreFileGenerator.CONSTRUCTOR)
 
-    # throws Exception
-    def process(self, input: str) -> str:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Processing", self, self.commonStrings.PROCESS)
-        if not self.file.exists():
-            self.file.createNewFile()
-        if self.file.exists():
-            inputStream: InputStream = ByteArrayInputStream(list(input.encode()))
-            FileUtil.getInstance().write(inputStream, self.file)
+proc newStoreFileGenerator*(transformInfoInterface: TransformInfoInterface): StoreFileGenerator =
+    result = StoreFileGenerator()
+    initStoreFileGenerator(result, transformInfoInterface)
+
+method process*(this: StoreFileGenerator, input: string): string {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF("Processing", this, this.commonStringsOfStoreFileGenerator.PROCESS)
+        if (not this.file.exists()):
+            this.file.createNewFile()
+        if this.file.exists():
+            var inputStream: InputStream = newByteArrayInputStream(jGetBytes(input))
+            FileUtil.getInstance().write(inputStream, this.file)
+            discard
         else:
-            raise Exception("Could Not Create: " + str(self.fileAbPath))
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Processed", self, self.commonStrings.PROCESS)
+            raise newJException("Exception", jstr("Could Not Create: ") & jstr(this.fileAbPath.toString()))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF("Processed", this, this.commonStringsOfStoreFileGenerator.PROCESS)
         return StringUtil.getInstance().EMPTY_STRING
-# from java.io.ByteArrayInputStream import ByteArrayInputStream
-# from java.io.InputStream import InputStream
-# from java.util.HashMap import HashMap
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileUtil import FileUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface import TransformInfoHttpStoreInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when declared(newStoreFileGeneratorHook1):
+    newStoreFileGeneratorHook1 = proc (transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigGenerator = newStoreFileGenerator(transformInfoInterface)
 

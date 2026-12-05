@@ -1,154 +1,125 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefronts
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    BasicStoreFrontInterface* = ref object of JObject
+
+proc newBasicStoreFrontInterface*(): BasicStoreFrontInterface = BasicStoreFrontInterface()
 
 
 
-# Java interface
-class BasicStoreFrontInterface:
-    
+method getTestHtmlPath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHtmlPath")
 
-    def getTestHtmlPath(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHostName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHostName")
 
-    def getCurrentHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHostNamePath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHostNamePath")
 
-    def getCurrentHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHomeHostName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHomeHostName")
 
-    def getCurrentHomeHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getCurrentHomeHostNamePath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentHomeHostNamePath")
 
-    def getCurrentHomeHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getUserName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserName")
 
-    def getUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getBasketName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getBasketName")
 
-    def getBasketName(self) -> str:
-        raise NotImplementedError()
-    
+method getHomeHostName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHomeHostName")
 
-    def getHomeHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getHomeHostNamePath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHomeHostNamePath")
 
-    def getHomeHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getHostName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHostName")
 
-    def getHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getHostNamePath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHostNamePath")
 
-    def getHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHomeHostName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHomeHostName")
 
-    def getTestHomeHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHomeHostNamePath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHomeHostNamePath")
 
-    def getTestHomeHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHostName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHostName")
 
-    def getTestHostName(self) -> str:
-        raise NotImplementedError()
-    
+method getTestHostNamePath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestHostNamePath")
 
-    def getTestHostNamePath(self) -> str:
-        raise NotImplementedError()
-    
+method getStaticPath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStaticPath")
 
-    def getStaticPath(self) -> str:
-        raise NotImplementedError()
-    
+method getCategoryPath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCategoryPath")
 
-    def getCategoryPath(self) -> str:
-        raise NotImplementedError()
-    
+method getSubStores*(this: BasicStoreFrontInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSubStores")
 
-    # throws Exception
-    def getSubStores(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getTagLocation*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTagLocation")
 
-    def getTagLocation(self) -> str:
-        raise NotImplementedError()
-    
+method getPackageLocation*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPackageLocation")
 
-    def getPackageLocation(self) -> str:
-        raise NotImplementedError()
-    
+method getInventoryControl*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInventoryControl")
 
-    def getInventoryControl(self) -> str:
-        raise NotImplementedError()
-    
+method getFtp*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtp")
 
-    def getFtp(self) -> str:
-        raise NotImplementedError()
-    
+method getFtpPath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtpPath")
 
-    def getFtpPath(self) -> str:
-        raise NotImplementedError()
-    
+method getFtpUserName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtpUserName")
 
-    def getFtpUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getFtpPassword*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFtpPassword")
 
-    def getFtpPassword(self) -> str:
-        raise NotImplementedError()
-    
+method getTestFtp*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtp")
 
-    def getTestFtp(self) -> str:
-        raise NotImplementedError()
-    
+method getTestFtpPath*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtpPath")
 
-    def getTestFtpPath(self) -> str:
-        raise NotImplementedError()
-    
+method getTestFtpUserName*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtpUserName")
 
-    def getTestFtpUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getTestFtpPassword*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTestFtpPassword")
 
-    def getTestFtpPassword(self) -> str:
-        raise NotImplementedError()
-    
+method getTimeCreated*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeCreated")
 
-    def getTimeCreated(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getLastModified(self) -> str:
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+method getLastModified*(this: BasicStoreFrontInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastModified")
 

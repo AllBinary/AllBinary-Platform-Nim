@@ -44,6 +44,15 @@ proc newGameInputMappingInstructionsCanvas*(commandListener: CommandListener, al
 proc initGameInputMappingInstructionsCanvas*(this: GameInputMappingInstructionsCanvas, commandListener: CommandListener, allBinaryGameLayerManager: AllBinaryGameLayerManager)
 method initCommands*(this: GameInputMappingInstructionsCanvas, cmdListener: CommandListener)
 method paint*(this: GameInputMappingInstructionsCanvas, graphics: Graphics)
+
+var GameInputMappingInstructionsCanvas_NAMEValue: string
+var GameInputMappingInstructionsCanvas_NAMESet = false
+proc NAME*(t: typedesc[GameInputMappingInstructionsCanvas]): string =
+    if not GameInputMappingInstructionsCanvas_NAMESet:
+        GameInputMappingInstructionsCanvas_NAMESet = true
+        GameInputMappingInstructionsCanvas_NAMEValue = "GameInputMappingInstructionsCanvas"
+    GameInputMappingInstructionsCanvas_NAMEValue
+
 import org/allbinary/game/paint/ColorFillPaintableFactory as ColorFillPaintableFactoryModule
 export ColorFillPaintableFactoryModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -58,6 +67,7 @@ proc DISPLAY*(t: typedesc[GameInputMappingInstructionsCanvas]): Command =
         GameInputMappingInstructionsCanvas_DISPLAYSet = true
         GameInputMappingInstructionsCanvas_DISPLAYValue = newCommand("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
     GameInputMappingInstructionsCanvas_DISPLAYValue
+
 var GameInputMappingInstructionsCanvas_CLOSEValue: Command
 var GameInputMappingInstructionsCanvas_CLOSESet = false
 proc CLOSE*(t: typedesc[GameInputMappingInstructionsCanvas]): Command =
@@ -65,13 +75,7 @@ proc CLOSE*(t: typedesc[GameInputMappingInstructionsCanvas]): Command =
         GameInputMappingInstructionsCanvas_CLOSESet = true
         GameInputMappingInstructionsCanvas_CLOSEValue = newCommand("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
     GameInputMappingInstructionsCanvas_CLOSEValue
-var GameInputMappingInstructionsCanvas_NAMEValue: string
-var GameInputMappingInstructionsCanvas_NAMESet = false
-proc NAME*(t: typedesc[GameInputMappingInstructionsCanvas]): string =
-    if not GameInputMappingInstructionsCanvas_NAMESet:
-        GameInputMappingInstructionsCanvas_NAMESet = true
-        GameInputMappingInstructionsCanvas_NAMEValue = "GameInputMappingInstructionsCanvas"
-    GameInputMappingInstructionsCanvas_NAMEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameInputMappingInstructionsCanvas(this: GameInputMappingInstructionsCanvas) =
@@ -106,6 +110,12 @@ method paint*(this: GameInputMappingInstructionsCanvas, graphics: Graphics) =
         graphics.drawString(this.TITLE, halfWidth -% beginWidth, this.fontHeight, this.anchor)
         this.drawStringUtil.drawCenterStrings(graphics, this.instructions, this.displayInfo.getLastWidth(), this.fontHeight, halfWidth, 3 *% this.fontHeight)
         jSuperStatement(procCall GameCommandCanvas(this).paint(graphics))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInputMappingInstructionsCanvas() {.used.} =
+        discard GameInputMappingInstructionsCanvas.DISPLAY
+        discard GameInputMappingInstructionsCanvas.CLOSE
+
 
 when declared(newGameInputMappingInstructionsCanvasHook2):
     newGameInputMappingInstructionsCanvasHook2 = proc (commandListener: CommandListener, allBinaryGameLayerManager: AllBinaryGameLayerManager): GameCommandCanvas = newGameInputMappingInstructionsCanvas(commandListener, allBinaryGameLayerManager)

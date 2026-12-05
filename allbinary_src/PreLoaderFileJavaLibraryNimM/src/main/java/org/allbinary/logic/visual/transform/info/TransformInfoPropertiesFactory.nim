@@ -1,85 +1,108 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/transform/info/TransformInfoProperties as TransformInfoPropertiesModule
+export TransformInfoPropertiesModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformInfoPropertiesFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newTransformInfoPropertiesFactory*(): TransformInfoPropertiesFactory
+proc initTransformInfoPropertiesFactory*(this: TransformInfoPropertiesFactory)
+proc getInstance*(t: typedesc[TransformInfoPropertiesFactory]): TransformInfoPropertiesFactory {.discardable.}
+method getInstance*(this: TransformInfoPropertiesFactory, node: Node): TransformInfoProperties {.base, discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/w3c/dom/Attr as AttrModule
+export AttrModule
+import org/w3c/dom/NamedNodeMap as NamedNodeMapModule
+export NamedNodeMapModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+
+var TransformInfoPropertiesFactory_instanceValue: TransformInfoPropertiesFactory
+var TransformInfoPropertiesFactory_instanceSet = false
+proc instance*(t: typedesc[TransformInfoPropertiesFactory]): TransformInfoPropertiesFactory =
+    if not TransformInfoPropertiesFactory_instanceSet:
+        TransformInfoPropertiesFactory_instanceSet = true
+        TransformInfoPropertiesFactory_instanceValue = newTransformInfoPropertiesFactory()
+    TransformInfoPropertiesFactory_instanceValue
 
 
-class TransformInfoPropertiesFactory:
-    instance: TransformInfoPropertiesFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoPropertiesFactory(this: TransformInfoPropertiesFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> TransformInfoPropertiesFactory:
+proc getInstance*(t: typedesc[TransformInfoPropertiesFactory]): TransformInfoPropertiesFactory {.discardable.} =
         return TransformInfoPropertiesFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTransformInfoPropertiesFactory*(this: TransformInfoPropertiesFactory) =
+        this.initFieldsTransformInfoPropertiesFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, node: Node) -> TransformInfoProperties:
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoProperties import TransformInfoProperties
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.w3c.dom.Attr import Attr
-        from org.w3c.dom.NamedNodeMap import NamedNodeMap
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        transformInfoChildNodeList: NodeList = node.getChildNodes()
-        transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-        attributes: NamedNodeMap = node.getAttributes()
-        attrNode: Attr = attributes.getNamedItem(transformInfoData.NAME)
-        name: str = attrNode.getValue()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF(str(CommonLabels.getInstance().NEXT) + " View Name: " + name, self, "toTransformInfoPropertiesHashMap()")
-        labelNode: Node = DomSearchHelper.getNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList)
-        label: str = DomNodeHelper.getTextNodesValue(labelNode)
-        if label is None:
+proc newTransformInfoPropertiesFactory*(): TransformInfoPropertiesFactory =
+    result = TransformInfoPropertiesFactory()
+    initTransformInfoPropertiesFactory(result)
+
+method getInstance*(this: TransformInfoPropertiesFactory, node: Node): TransformInfoProperties {.base, discardable.} =
+        let transformInfoChildNodeList: NodeList = node.getChildNodes()
+        let transformInfoData: TransformInfoData = TransformInfoData.getInstance()
+        let attributes: NamedNodeMap = node.getAttributes()
+        let attrNode: Attr = Attr(JObject(attributes.getNamedItem(transformInfoData.NAME)))
+        let name: string = attrNode.getValue()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr(jstr(CommonLabels.getInstance().NEXT) & jstr(" View Name: ")) & jstr(name), this, "toTransformInfoPropertiesHashMap()")
+        let labelNode: Node = DomSearchHelper.getNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList)
+        var label: string = DomNodeHelper.getTextNodesValue(labelNode)
+        if (jIsNil(label)):
             label = name
-        descriptionNode: Node = DomSearchHelper.getNode(transformInfoData.DESCRIPTION, transformInfoChildNodeList)
-        description: str = DomNodeHelper.getTextNodesValue(descriptionNode)
-        objectFileNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTFILENAME, transformInfoChildNodeList)
-        objectFileName: str = DomNodeHelper.getTextNodeValue(objectFileNode)
-        objectConfigFileNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTCONFIGFILENAME, transformInfoChildNodeList)
-        objectConfigFileName: str = DomNodeHelper.getTextNodeValue(objectConfigFileNode)
-        templateFileNode: Node = DomSearchHelper.getNode(transformInfoData.TEMPLATEFILENAME, transformInfoChildNodeList)
-        templateFileName: str = DomNodeHelper.getTextNodeValue(templateFileNode)
-        transformInfoProperties: TransformInfoProperties = TransformInfoProperties(name, label, description, objectFileName, objectConfigFileName, templateFileName)
+        let descriptionNode: Node = DomSearchHelper.getNode(transformInfoData.DESCRIPTION, transformInfoChildNodeList)
+        let description: string = DomNodeHelper.getTextNodesValue(descriptionNode)
+        let objectFileNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTFILENAME, transformInfoChildNodeList)
+        let objectFileName: string = DomNodeHelper.getTextNodeValue(objectFileNode)
+        let objectConfigFileNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTCONFIGFILENAME, transformInfoChildNodeList)
+        let objectConfigFileName: string = DomNodeHelper.getTextNodeValue(objectConfigFileNode)
+        let templateFileNode: Node = DomSearchHelper.getNode(transformInfoData.TEMPLATEFILENAME, transformInfoChildNodeList)
+        let templateFileName: string = DomNodeHelper.getTextNodeValue(templateFileNode)
+        let transformInfoProperties: TransformInfoProperties = newTransformInfoProperties(name, label, description, objectFileName, objectConfigFileName, templateFileName)
         return transformInfoProperties
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.w3c.dom.Attr import Attr
-# from org.w3c.dom.NamedNodeMap import NamedNodeMap
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
 
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoPropertiesFactory() {.used.} =
+        discard TransformInfoPropertiesFactory.getInstance()
+        discard TransformInfoPropertiesFactory.instance
 
-def _TransformInfoPropertiesFactory_instance() -> object:
-    return TransformInfoPropertiesFactory()
-
-lazy_static(TransformInfoPropertiesFactory, "instance", _TransformInfoPropertiesFactory_instance)
 

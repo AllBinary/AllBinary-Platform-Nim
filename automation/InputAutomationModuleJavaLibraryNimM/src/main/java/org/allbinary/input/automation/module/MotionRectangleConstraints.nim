@@ -1,93 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/media/image/comparison/motion/MotionRectangleConstraintsInterface as MotionRectangleConstraintsInterfaceModule
+export MotionRectangleConstraintsInterfaceModule
+import org/allbinary/input/automation/module/Dimension as DimensionModule
+export DimensionModule
+import org/allbinary/input/automation/module/Rectangle as RectangleModule
+export RectangleModule
 
-from org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface import MotionRectangleConstraintsInterface
+type
+    MotionRectangleConstraints* = ref object of MotionRectangleConstraintsInterface
+        minDimension*: Dimension
+        maxDimension*: Dimension
+        maxMotionRectangles*: int32
+        minArea*: int32
+
+proc newMotionRectangleConstraints*(): MotionRectangleConstraints
+proc initMotionRectangleConstraints*(this: MotionRectangleConstraints)
+method getMinDimension*(this: MotionRectangleConstraints): Dimension {.discardable.}
+method getMaxDimension*(this: MotionRectangleConstraints): Dimension {.discardable.}
+method isTooSmall*(this: MotionRectangleConstraints, rectangle: Rectangle): bool {.discardable.}
+method isAreaTooSmall*(this: MotionRectangleConstraints, rectangle: Rectangle): bool {.discardable.}
+method isTooBig*(this: MotionRectangleConstraints, rectangle: Rectangle): bool {.discardable.}
+method isValid*(this: MotionRectangleConstraints, frame: int64, bufferedImage: BufferedImage, rectangle: Rectangle): bool {.discardable.}
+method setMinDimension*(this: MotionRectangleConstraints, minDimension: Dimension) {.base.}
+method setMaxDimension*(this: MotionRectangleConstraints, maxDimension: Dimension) {.base.}
+method getMaxMotionRectangles*(this: MotionRectangleConstraints): int32 {.discardable.}
+method setMaxMotionRectangles*(this: MotionRectangleConstraints, maxMotionRectangles: int32) {.base.}
+method getMinArea*(this: MotionRectangleConstraints): int32 {.discardable.}
+method setMinArea*(this: MotionRectangleConstraints, minArea: int32) {.base.}
 
 
-class MotionRectangleConstraints(MotionRectangleConstraintsInterface):
 
-    def _init_fields(self) -> None:
-        self.minDimension: Dimension = None
-        self.maxDimension: Dimension = None
-        self.maxMotionRectangles: int = 0
-        self.minArea: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsMotionRectangleConstraints(this: MotionRectangleConstraints) =
     
-
-    def __init__(self) -> None:
-        self._init_fields()
     
+    this.maxMotionRectangles = 0
+    this.minArea = 0
+    discard
 
-    def getMinDimension(self) -> Dimension:
-        return self.minDimension
-    
+proc initMotionRectangleConstraints*(this: MotionRectangleConstraints) =
+        this.initFieldsMotionRectangleConstraints()
+        discard
 
-    def getMaxDimension(self) -> Dimension:
-        return self.maxDimension
-    
+proc newMotionRectangleConstraints*(): MotionRectangleConstraints =
+    result = MotionRectangleConstraints()
+    initMotionRectangleConstraints(result)
 
-    def isTooSmall(self, rectangle: Rectangle) -> bool:
-        if rectangle.width < self.getMinDimension().width or rectangle.height < self.getMinDimension().height:
-            return True
+method getMinDimension*(this: MotionRectangleConstraints): Dimension {.discardable.} =
+        return this.minDimension
+
+method getMaxDimension*(this: MotionRectangleConstraints): Dimension {.discardable.} =
+        return this.maxDimension
+
+method isTooSmall*(this: MotionRectangleConstraints, rectangle: Rectangle): bool {.discardable.} =
+        if rectangle.width < this.getMinDimension().width or rectangle.height < this.getMinDimension().height:
+            return true
         else:
-            return False
-    
+            return false
 
-    def isAreaTooSmall(self, rectangle: Rectangle) -> bool:
-        if rectangle.width * rectangle.height < self.getMinArea():
-            return True
+method isAreaTooSmall*(this: MotionRectangleConstraints, rectangle: Rectangle): bool {.discardable.} =
+        if rectangle.width *% rectangle.height < this.getMinArea():
+            return true
         else:
-            return False
-    
+            return false
 
-    def isTooBig(self, rectangle: Rectangle) -> bool:
-        if rectangle.width > self.getMaxDimension().width or rectangle.height > self.getMaxDimension().height:
-            return True
+method isTooBig*(this: MotionRectangleConstraints, rectangle: Rectangle): bool {.discardable.} =
+        if rectangle.width > this.getMaxDimension().width or rectangle.height > this.getMaxDimension().height:
+            return true
         else:
-            return False
-    
+            return false
 
-    # throws Exception
-    def isValid(self, frame: int, bufferedImage: BufferedImage, rectangle: Rectangle) -> bool:
-        raise RuntimeError()
-    
+method isValid*(this: MotionRectangleConstraints, frame: int64, bufferedImage: BufferedImage, rectangle: Rectangle): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def setMinDimension(self, minDimension: Dimension) -> None:
-        self.minDimension = minDimension
-    
+method setMinDimension*(this: MotionRectangleConstraints, minDimension: Dimension) {.base.} =
+        this.minDimension = minDimension
 
-    def setMaxDimension(self, maxDimension: Dimension) -> None:
-        self.maxDimension = maxDimension
-    
+method setMaxDimension*(this: MotionRectangleConstraints, maxDimension: Dimension) {.base.} =
+        this.maxDimension = maxDimension
 
-    def getMaxMotionRectangles(self) -> int:
-        return self.maxMotionRectangles
-    
+method getMaxMotionRectangles*(this: MotionRectangleConstraints): int32 {.discardable.} =
+        return this.maxMotionRectangles
 
-    def setMaxMotionRectangles(self, maxMotionRectangles: int) -> None:
-        self.maxMotionRectangles = maxMotionRectangles
-    
+method setMaxMotionRectangles*(this: MotionRectangleConstraints, maxMotionRectangles: int32) {.base.} =
+        this.maxMotionRectangles = maxMotionRectangles
 
-    def getMinArea(self) -> int:
-        return self.minArea
-    
+method getMinArea*(this: MotionRectangleConstraints): int32 {.discardable.} =
+        return this.minArea
 
-    def setMinArea(self, minArea: int) -> None:
-        self.minArea = minArea
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-
+method setMinArea*(this: MotionRectangleConstraints, minArea: int32) {.base.} =
+        this.minArea = minArea
 

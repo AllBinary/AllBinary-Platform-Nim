@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory {.disca
 method createBitmap*(this: OpenGLBitmapFactory, width: int32, height: int32, config: OpenGLBitmapConfig): OpenGLBitmap {.base, discardable.}
 method decodeStream*(this: OpenGLBitmapFactory, inputStream: InputStream): OpenGLBitmap {.base, discardable.}
 method createBitmap*(this: OpenGLBitmapFactory, image: Image): PlatformBitmapBase {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory =
         OpenGLBitmapFactory_instanceSet = true
         OpenGLBitmapFactory_instanceValue = newOpenGLBitmapFactory()
     OpenGLBitmapFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLBitmapFactory(this: OpenGLBitmapFactory) =
@@ -62,6 +64,12 @@ method decodeStream*(this: OpenGLBitmapFactory, inputStream: InputStream): OpenG
 
 method createBitmap*(this: OpenGLBitmapFactory, image: Image): PlatformBitmapBase {.discardable.} =
         return newOpenGLBitmap(NullUtil.getInstance().NULL_OBJECT)
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLBitmapFactory() {.used.} =
+        discard OpenGLBitmapFactory.getInstance()
+        discard OpenGLBitmapFactory.instance
+
 
 when declared(newOpenGLBitmapFactoryHook0):
     newOpenGLBitmapFactoryHook0 = proc (): PlatformBitmapBaseFactory = newOpenGLBitmapFactory()

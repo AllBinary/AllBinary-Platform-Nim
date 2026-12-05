@@ -25,6 +25,9 @@ export TrackingEventModule
 type
     TrackingEventListenerInterface* = ref object of EventListenerInterface
 
+proc newTrackingEventListenerInterface*(): TrackingEventListenerInterface = TrackingEventListenerInterface()
+
+
 
 method onMovement*(this: TrackingEventListenerInterface, trackingEvent: TrackingEvent) {.base.} =
         raise newJException("AbstractMethodError", "onMovement")

@@ -48,3 +48,9 @@ proc newNullRTSFormInputFactory*(): NullRTSFormInputFactory =
 proc getInstance*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput {.discardable.} =
         return NullRTSFormInputFactory.SINGLETON
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullRTSFormInputFactory() {.used.} =
+        discard NullRTSFormInputFactory.getInstance()
+        discard NullRTSFormInputFactory.SINGLETON
+
+

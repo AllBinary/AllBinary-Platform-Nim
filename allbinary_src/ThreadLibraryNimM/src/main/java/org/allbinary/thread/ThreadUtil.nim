@@ -32,6 +32,7 @@ proc getInstance*(t: typedesc[ThreadUtil]): ThreadUtil {.discardable.}
 method isRunning*(this: ThreadUtil, thread: JThread): bool {.base, discardable.}
 method join*(this: ThreadUtil, thread: JThread) {.base.}
 
+
 var ThreadUtil_instanceValue: ThreadUtil
 var ThreadUtil_instanceSet = false
 proc instance*(t: typedesc[ThreadUtil]): ThreadUtil =
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[ThreadUtil]): ThreadUtil =
         ThreadUtil_instanceSet = true
         ThreadUtil_instanceValue = newThreadUtil()
     ThreadUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsThreadUtil(this: ThreadUtil) =
@@ -66,4 +68,10 @@ method join*(this: ThreadUtil, thread: JThread) {.base.} =
         if ThreadUtil.getInstance().isRunning(thread):
             this.logUtil.putF("Waiting for Thread To Join/End", this, this.JOIN)
             thread.join()
+
+when defined(jStaticCheck):
+    proc jStaticCheckThreadUtil() {.used.} =
+        discard ThreadUtil.getInstance()
+        discard ThreadUtil.instance
+
 

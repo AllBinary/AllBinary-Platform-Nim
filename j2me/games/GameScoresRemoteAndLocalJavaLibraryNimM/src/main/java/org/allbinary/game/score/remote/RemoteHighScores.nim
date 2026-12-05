@@ -58,6 +58,7 @@ method update*(this: RemoteHighScores, hashtable: ABHashtable) {.base.}
 method setAscending*(this: RemoteHighScores, ascending: bool) {.base.}
 method getAscending*(this: RemoteHighScores): bool {.base, discardable.}
 method getSoftwareInformation*(this: RemoteHighScores): SoftwareInformation {.base, discardable.}
+
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 import org/allbinary/game/score/RemoteErrorHighScoresSingletonFactory as RemoteErrorHighScoresSingletonFactoryModule
@@ -84,6 +85,7 @@ proc hashTable*(t: typedesc[RemoteHighScores]): ABHashtable =
         RemoteHighScores_hashTableSet = true
         RemoteHighScores_hashTableValue = StdUtil.getInstance().createHashtable()
     RemoteHighScores_hashTableValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRemoteHighScores(this: RemoteHighScores) =
@@ -160,6 +162,13 @@ method getAscending*(this: RemoteHighScores): bool {.base, discardable.} =
 
 method getSoftwareInformation*(this: RemoteHighScores): SoftwareInformation {.base, discardable.} =
         return this.softwareInformation
+
+when defined(jStaticCheck):
+    proc jStaticCheckRemoteHighScores() {.used.} =
+        discard RemoteHighScores.getInstance(default(AbeClientInformationInterface), default(SoftwareInformation), default(GameInfo), default(string), default(string), default(bool))
+        discard RemoteHighScores.getInstancePreload(default(AbeClientInformationInterface), default(SoftwareInformation), default(GameInfo), default(string), default(string), default(bool), default(bool))
+        discard RemoteHighScores.hashTable
+
 
 when declared(newRemoteHighScoresHook7):
     newRemoteHighScoresHook7 = proc (abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation, gameInfo: GameInfo, heading: string, columnTwoHeading: string, ascending: bool, preload: bool): HighScores = newRemoteHighScores(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, ascending, preload)

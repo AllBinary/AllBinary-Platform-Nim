@@ -28,6 +28,7 @@ type
 proc newMidletExitProcessorFactory*(): MidletExitProcessorFactory
 proc getInstance*(t: typedesc[MidletExitProcessorFactory]): MidletExitProcessorFactory {.discardable.}
 method getExitInstance*(this: MidletExitProcessorFactory, midlet: MIDlet): Processor {.base, discardable.}
+
 import org/allbinary/AppletUtil as AppletUtilModule
 export AppletUtilModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[MidletExitProcessorFactory]): MidletExitProcessorFact
         MidletExitProcessorFactory_instanceSet = true
         MidletExitProcessorFactory_instanceValue = newMidletExitProcessorFactory()
     MidletExitProcessorFactory_instanceValue
+
 
 proc initMidletExitProcessorFactory*(this: MidletExitProcessorFactory) =
     discard
@@ -58,4 +60,10 @@ method getExitInstance*(this: MidletExitProcessorFactory, midlet: MIDlet): Proce
             return Processor.getInstance()
         else:
             return newMidletExitProcessor(midlet)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMidletExitProcessorFactory() {.used.} =
+        discard MidletExitProcessorFactory.getInstance()
+        discard MidletExitProcessorFactory.instance
+
 

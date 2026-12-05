@@ -44,6 +44,7 @@ method getWidth*(this: ImageBaseRotationAnimation): int32 {.discardable.}
 method getHeight*(this: ImageBaseRotationAnimation): int32 {.discardable.}
 method close*(this: ImageBaseRotationAnimation) {.base.}
 method finalize*(this: ImageBaseRotationAnimation)
+
 import org/allbinary/DisposalUtil as DisposalUtilModule
 export DisposalUtilModule
 import org/allbinary/graphics/Anchor as AnchorModule

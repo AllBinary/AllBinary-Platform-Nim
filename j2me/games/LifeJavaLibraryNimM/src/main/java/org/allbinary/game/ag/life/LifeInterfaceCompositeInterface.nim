@@ -23,6 +23,9 @@ export LifeModule
 type
     LifeInterfaceCompositeInterface* = ref object of JObject
 
+proc newLifeInterfaceCompositeInterface*(): LifeInterfaceCompositeInterface = LifeInterfaceCompositeInterface()
+
+
 
 method getLifeInterface*(this: LifeInterfaceCompositeInterface): Life {.base, discardable.} =
         raise newJException("AbstractMethodError", "getLifeInterface")

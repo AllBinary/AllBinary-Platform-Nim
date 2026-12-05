@@ -93,6 +93,7 @@ method paintDXY*(this: BasicHud, graphics: Graphics, charArray: JArray[uint16], 
 method paintDX*(this: BasicHud, graphics: Graphics, charArray: JArray[uint16], offset: int32, len: int32, charArray2: JArray[uint16], offset2: int32, len2: int32, xOffset: int32) {.base.}
 method paintOffsetAndLength*(this: BasicHud, graphics: Graphics, charArray: JArray[uint16], offset: int32, len: int32) {.base.}
 method paintString*(this: BasicHud, graphics: Graphics, string: string) {.base.}
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -173,26 +174,32 @@ method getHudGraphicsPositionWH*(this: BasicHud, width: int32, height: int32, ma
             x = this.bufferZone +% 2
             y = height -% maxHeight -% this.bufferZone
             anchor = Graphics.BOTTOM and Graphics.LEFT
+            discard
         elif basicHudFactory.BOTTOMRIGHT == this.getLocation():
             x = width -% maxWidth
             y = height -% maxHeight -% this.bufferZone
             anchor = Graphics.BOTTOM and Graphics.RIGHT
+            discard
         elif basicHudFactory.TOPLEFT == this.getLocation():
             x = this.bufferZone +% 2
             y = this.bufferZoneY
             anchor = Anchor.TOP_LEFT
+            discard
         elif basicHudFactory.TOPRIGHT == this.getLocation():
             x = width -% maxWidth
             y = this.bufferZoneY
             anchor = Graphics.TOP and Graphics.RIGHT
+            discard
         elif basicHudFactory.TOPCENTER == this.getLocation():
             x = ((width -% maxWidth) div 2)
             y = this.bufferZoneY
             anchor = Graphics.TOP and Graphics.HCENTER
+            discard
         elif basicHudFactory.BOTTOMCENTER == this.getLocation():
             x = ((width -% maxWidth) div 2)
             y = height -% maxHeight -% this.bufferZone
             anchor = Graphics.BOTTOM and Graphics.HCENTER
+            discard
         elif basicHudFactory.ABSOLUTE == this.getLocation():
             x = maxHeight
             y = maxWidth
@@ -215,6 +222,7 @@ method setBufferZone*(this: BasicHud, bufferZone: int32) {.base.} =
         this.bufferZone = bufferZone
         if J2MEUtil.isHTML():
             this.bufferZoneY = this.bufferZone
+            discard
         else:
             this.bufferZoneY = this.bufferZone +% 5
 

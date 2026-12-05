@@ -1,69 +1,78 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationInterface as EmailServerConfigurationInterfaceModule
+export EmailServerConfigurationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/business/context/configuration/ContextConfigurationInterface as ContextConfigurationInterfaceModule
+export ContextConfigurationInterfaceModule
 
-from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
+type
+    ContextConfiguration* = ref object of ContextConfigurationInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        emailServerConfigurationInterface*: EmailServerConfigurationInterface
+
+proc newContextConfiguration*(): ContextConfiguration
+proc newContextConfiguration*(hashMap: HashMap): ContextConfiguration
+proc initContextConfiguration*(this: ContextConfiguration)
+proc initContextConfiguration*(this: ContextConfiguration, hashMap: HashMap)
+method getEmailServerConfigurationInterface*(this: ContextConfiguration): EmailServerConfigurationInterface {.discardable.}
+method setEmailServerConfigurationInterface*(this: ContextConfiguration, emailServerConfigurationInterface: EmailServerConfigurationInterface)
+
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfiguration as EmailServerConfigurationModule
+export EmailServerConfigurationModule
 
 
-class ContextConfiguration(ContextConfigurationInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.emailServerConfigurationInterface: EmailServerConfigurationInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsContextConfiguration(this: ContextConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration import EmailServerConfiguration
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, "ContextConfiguration")
-        self.setEmailServerConfigurationInterface(EmailServerConfiguration())
-    
+proc initContextConfiguration*(this: ContextConfiguration) =
+        this.initFieldsContextConfiguration()
+        this.logUtil.putF(this.commonStrings.START, this, "ContextConfiguration")
+        this.setEmailServerConfigurationInterface(EmailServerConfigurationInterface(JObject(newEmailServerConfiguration())))
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration import EmailServerConfiguration
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, "ContextConfiguration(HashMap)")
-        self.setEmailServerConfigurationInterface(EmailServerConfiguration(hashMap))
-    
+proc newContextConfiguration*(): ContextConfiguration =
+    result = ContextConfiguration()
+    initContextConfiguration(result)
 
-    def getEmailServerConfigurationInterface(self) -> EmailServerConfigurationInterface:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        return self.emailServerConfigurationInterface
-    
+proc initContextConfiguration*(this: ContextConfiguration, hashMap: HashMap) =
+        this.initFieldsContextConfiguration()
+        this.logUtil.putF(this.commonStrings.START, this, "ContextConfiguration(HashMap)")
+        this.setEmailServerConfigurationInterface(EmailServerConfigurationInterface(JObject(newEmailServerConfiguration(hashMap))))
 
-    def setEmailServerConfigurationInterface(self, emailServerConfigurationInterface: EmailServerConfigurationInterface) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-        self.emailServerConfigurationInterface = emailServerConfigurationInterface
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration import EmailServerConfiguration
-# from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
+proc newContextConfiguration*(hashMap: HashMap): ContextConfiguration =
+    result = ContextConfiguration()
+    initContextConfiguration(result, hashMap)
 
+method getEmailServerConfigurationInterface*(this: ContextConfiguration): EmailServerConfigurationInterface {.discardable.} =
+        return this.emailServerConfigurationInterface
+
+method setEmailServerConfigurationInterface*(this: ContextConfiguration, emailServerConfigurationInterface: EmailServerConfigurationInterface) =
+        this.emailServerConfigurationInterface = emailServerConfigurationInterface
 

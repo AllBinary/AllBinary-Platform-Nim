@@ -1,56 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HttpRequestUtil* = ref object of JObject
+
+proc newHttpRequestUtil*(): HttpRequestUtil
+proc initHttpRequestUtil*(this: HttpRequestUtil)
+proc getInstance*(t: typedesc[HttpRequestUtil]): HttpRequestUtil {.discardable.}
+method getLastSeparatorIndex*(this: HttpRequestUtil, requestPath: string): int32 {.base, discardable.}
+method generateFileName*(this: HttpRequestUtil, requestPath: string): string {.base, discardable.}
+
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+
+var HttpRequestUtil_instanceValue: HttpRequestUtil
+var HttpRequestUtil_instanceSet = false
+proc instance*(t: typedesc[HttpRequestUtil]): HttpRequestUtil =
+    if not HttpRequestUtil_instanceSet:
+        HttpRequestUtil_instanceSet = true
+        HttpRequestUtil_instanceValue = newHttpRequestUtil()
+    HttpRequestUtil_instanceValue
 
 
-class HttpRequestUtil:
-    instance: HttpRequestUtil = None
-    
-
-    @staticmethod
-    def getInstance() -> HttpRequestUtil:
+proc getInstance*(t: typedesc[HttpRequestUtil]): HttpRequestUtil {.discardable.} =
         return HttpRequestUtil.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initHttpRequestUtil*(this: HttpRequestUtil) =
+        discard
+        discard
 
-    def getLastSeparatorIndex(self, requestPath: str) -> int:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        beginIndex: int = requestPath.rfind(AbPathData.getInstance().SEPARATOR)
+proc newHttpRequestUtil*(): HttpRequestUtil =
+    result = HttpRequestUtil()
+    initHttpRequestUtil(result)
+
+method getLastSeparatorIndex*(this: HttpRequestUtil, requestPath: string): int32 {.base, discardable.} =
+        var beginIndex: int32 = jLastIndexOf(requestPath, AbPathData.getInstance().SEPARATOR)
         if beginIndex < 0:
-            beginIndex = requestPath.rfind("\\")
+            beginIndex = jLastIndexOf(requestPath, "\\")
         return beginIndex
-    
 
-    # throws Exception
-    def generateFileName(self, requestPath: str) -> str:
-        beginIndex: int = self.getLastSeparatorIndex(requestPath)
+method generateFileName*(this: HttpRequestUtil, requestPath: string): string {.base, discardable.} =
+        var beginIndex: int32 = this.getLastSeparatorIndex(requestPath)
         if beginIndex < 0:
             return requestPath
         else:
-            return requestPath[beginIndex + 1:]
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
+            return jSubstring(requestPath, beginIndex +% 1)
 
+when defined(jStaticCheck):
+    proc jStaticCheckHttpRequestUtil() {.used.} =
+        discard HttpRequestUtil.getInstance()
+        discard HttpRequestUtil.instance
 
-def _HttpRequestUtil_instance() -> object:
-    return HttpRequestUtil()
-
-lazy_static(HttpRequestUtil, "instance", _HttpRequestUtil_instance)
 

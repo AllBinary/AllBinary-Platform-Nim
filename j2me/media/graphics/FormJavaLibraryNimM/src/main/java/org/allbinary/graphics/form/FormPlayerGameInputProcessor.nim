@@ -31,6 +31,7 @@ proc initFormPlayerGameInputProcessor*(this: FormPlayerGameInputProcessor, playe
 method process*(this: FormPlayerGameInputProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsFormPlayerGameInputProcessor(this: FormPlayerGameInputProcessor) =
     

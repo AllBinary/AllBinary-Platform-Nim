@@ -45,6 +45,7 @@ method add*(this: LoadGameForm, list: BasicArrayList, name: string, option: int3
 method getChoiceGroup*(this: LoadGameForm, list: BasicArrayList, name: string, option: int32): ChoiceGroup {.base, discardable.}
 method getSelectedId*(this: LoadGameForm): int32 {.base, discardable.}
 method getSelectedText*(this: LoadGameForm): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/Choice as ChoiceModule
 export ChoiceModule
 import javax/microedition/lcdui/Item as ItemModule
@@ -94,6 +95,7 @@ method update*(this: LoadGameForm) =
         if list.size() > 0:
             this.add(list, "Select A Saved Game", Choice.EXCLUSIVE)
             this.areChoices = true
+            discard
         else:
             this.meUtil.appendItem(this, newStringItem("No Saved Games", StringUtil.getInstance().EMPTY_STRING, Item.PLAIN))
             this.areChoices = false

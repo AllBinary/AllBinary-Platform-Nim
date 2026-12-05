@@ -25,6 +25,7 @@ type
 
 proc newShakeAnimationListenerFactory*(): ShakeAnimationListenerFactory
 proc getInstance*(t: typedesc[ShakeAnimationListenerFactory]): ShakeAnimationListener {.discardable.}
+
 import org/allbinary/animation/transition/shake/NoShakeAnimationListener as NoShakeAnimationListenerModule
 export NoShakeAnimationListenerModule
 
@@ -38,4 +39,9 @@ proc newShakeAnimationListenerFactory*(): ShakeAnimationListenerFactory =
 
 proc getInstance*(t: typedesc[ShakeAnimationListenerFactory]): ShakeAnimationListener {.discardable.} =
         return newNoShakeAnimationListener()
+
+when defined(jStaticCheck):
+    proc jStaticCheckShakeAnimationListenerFactory() {.used.} =
+        discard ShakeAnimationListenerFactory.getInstance()
+
 

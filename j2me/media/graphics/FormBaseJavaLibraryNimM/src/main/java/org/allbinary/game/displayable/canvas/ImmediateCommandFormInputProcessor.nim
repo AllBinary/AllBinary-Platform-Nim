@@ -45,6 +45,7 @@ method onUpGameKeyEvent*(this: ImmediateCommandFormInputProcessor, gameKeyEvent:
 method onMotionGestureEvent*(this: ImmediateCommandFormInputProcessor, motionGestureEvent: MotionGestureEvent)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImmediateCommandFormInputProcessor(this: ImmediateCommandFormInputProcessor) =
     this.timeHelper = newTimeDelayHelper(25)

@@ -30,6 +30,7 @@ proc newOrientation*(yaw: int32, pitch: int32, roll: int32): Orientation
 proc initOrientation*(this: Orientation, yaw: int32, pitch: int32, roll: int32)
 proc getInstance*(t: typedesc[Orientation], yaw: int32, pitch: int32, roll: int32): Orientation {.discardable.}
 method toString*(this: Orientation): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
@@ -43,6 +44,7 @@ proc NONE*(t: typedesc[Orientation]): Orientation =
 proc `NONE=`*(t: typedesc[Orientation], value: Orientation) =
     Orientation_NONESet = true
     Orientation_NONEValue = value
+
 var Orientation_SINGLETONValue: Orientation
 var Orientation_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[Orientation]): Orientation =
@@ -53,6 +55,7 @@ proc SINGLETON*(t: typedesc[Orientation]): Orientation =
 proc `SINGLETON=`*(t: typedesc[Orientation], value: Orientation) =
     Orientation_SINGLETONSet = true
     Orientation_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOrientation(this: Orientation) =
@@ -86,4 +89,11 @@ method toString*(this: Orientation): string {.discardable.} =
         stringBuffer.append(" R: ")
         stringBuffer.append(this.roll.toString())
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckOrientation() {.used.} =
+        discard Orientation.getInstance(default(int32), default(int32), default(int32))
+        discard Orientation.NONE
+        discard Orientation.SINGLETON
+
 

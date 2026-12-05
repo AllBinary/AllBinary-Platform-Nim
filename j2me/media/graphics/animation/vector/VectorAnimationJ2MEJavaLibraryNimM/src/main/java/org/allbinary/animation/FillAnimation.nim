@@ -29,6 +29,7 @@ method updateModifiers*(this: FillAnimation) {.base.}
 method paint*(this: FillAnimation, g: Graphics) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsFillAnimation(this: FillAnimation) =
     

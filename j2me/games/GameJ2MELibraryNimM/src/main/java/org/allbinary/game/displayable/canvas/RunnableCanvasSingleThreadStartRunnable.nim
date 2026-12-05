@@ -33,6 +33,7 @@ proc newRunnableCanvasSingleThreadStartRunnable*(demoCanvas: RunnableCanvas): Ru
 proc initRunnableCanvasSingleThreadStartRunnable*(this: RunnableCanvasSingleThreadStartRunnable, demoCanvas: RunnableCanvas)
 method run*(this: RunnableCanvasSingleThreadStartRunnable)
 method processLoopSleep*(this: RunnableCanvasSingleThreadStartRunnable)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 

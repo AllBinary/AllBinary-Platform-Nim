@@ -23,6 +23,9 @@ export BasicAnimationInterfaceFactoryInterfaceModule
 type
     ResourceAnimationInterfaceFactoryInterface* = ref object of JObject
 
+proc newResourceAnimationInterfaceFactoryInterface*(): ResourceAnimationInterfaceFactoryInterface = ResourceAnimationInterfaceFactoryInterface()
+
+
 
 method getBasicAnimationInterfaceFactoryInstance*(this: ResourceAnimationInterfaceFactoryInterface, resource: string): BasicAnimationInterfaceFactoryInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getBasicAnimationInterfaceFactoryInstance")

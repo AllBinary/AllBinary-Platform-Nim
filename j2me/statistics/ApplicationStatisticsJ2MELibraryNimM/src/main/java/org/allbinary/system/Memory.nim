@@ -26,6 +26,7 @@ type
 
 proc newMemory*(): Memory
 proc getInfo*(t: typedesc[Memory]): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
@@ -44,4 +45,9 @@ proc getInfo*(t: typedesc[Memory]): string {.discardable.} =
         stringBuffer.append(" Total: ")
         stringBuffer.appendlong(Runtime.getRuntime().totalMemory())
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckMemory() {.used.} =
+        discard Memory.getInfo()
+
 

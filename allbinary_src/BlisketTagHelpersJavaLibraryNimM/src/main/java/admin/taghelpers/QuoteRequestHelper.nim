@@ -1,108 +1,128 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
-
-from admin.taghelpers.ModifyTable import ModifyTable
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/quoterequest/QuoteRequest as QuoteRequestModule
+export QuoteRequestModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/ModifyTable as ModifyTableModule
+export ModifyTableModule
 
 #TWB - Am I missing the correct Quote Request? Probably not
-class QuoteRequestHelper(ModifyTable):
+type
+    QuoteRequestHelper* = ref object of ModifyTable
+        logUtil*: LogUtil
+        weblisketSession*: WeblisketSession
+        storeFrontInterface*: StoreFrontInterface
+        quoteRequest*: QuoteRequest
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.quoterequest.QuoteRequest import QuoteRequest
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.weblisketSession: WeblisketSession = None
-        self.storeFrontInterface: StoreFrontInterface = None
-        self.quoteRequest: QuoteRequest = None
+proc newQuoteRequestHelper*(hashMap: HashMap, pageContext: PageContext): QuoteRequestHelper
+proc initQuoteRequestHelper*(this: QuoteRequestHelper, hashMap: HashMap, pageContext: PageContext)
+method isValid*(this: QuoteRequestHelper): bool {.base, discardable.}
+method validationInfo*(this: QuoteRequestHelper): string {.base, discardable.}
+method insert*(this: QuoteRequestHelper): string {.discardable.}
+method update*(this: QuoteRequestHelper): string {.discardable.}
+method delete*(this: QuoteRequestHelper): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/data/tables/user/quoterequest/QuoteRequestEntityFactory as QuoteRequestEntityFactoryModule
+export QuoteRequestEntityFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsQuoteRequestHelper(this: QuoteRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.user.quoterequest.QuoteRequest import QuoteRequest
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        super().__init__()
-        self._init_fields()
-        request: HttpServletRequest = pageContext.getRequest()
-        self.weblisketSession = WeblisketSession(hashMap, pageContext)
-        self.quoteRequest = QuoteRequest(self.weblisketSession.getUserName(), request)
-        storeName: str = hashMap.get(StoreFrontData.getInstance().NAME)
-        if storeName is not None:
-            self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
     
-
-    def isValid(self) -> bool:
-        return self.quoteRequest.isValid()
     
+    discard
 
-    def validationInfo(self) -> str:
-        return self.quoteRequest.validationInfo()
-    
+proc initQuoteRequestHelper*(this: QuoteRequestHelper, hashMap: HashMap, pageContext: PageContext) =
+        initModifyTable(this)
+        this.initFieldsQuoteRequestHelper()
+        var request: HttpServletRequest = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.weblisketSession = newWeblisketSession(hashMap, pageContext)
+        this.quoteRequest = newQuoteRequest(this.weblisketSession.getUserName(), request)
+        var storeName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        if (not jIsNil(storeName)):
+            this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
 
-    def insert(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory import QuoteRequestEntityFactory
+proc newQuoteRequestHelper*(hashMap: HashMap, pageContext: PageContext): QuoteRequestHelper =
+    result = QuoteRequestHelper()
+    initQuoteRequestHelper(result, hashMap, pageContext)
+
+method isValid*(this: QuoteRequestHelper): bool {.base, discardable.} =
+        return this.quoteRequest.isValid()
+
+method validationInfo*(this: QuoteRequestHelper): string {.base, discardable.} =
+        return this.quoteRequest.validationInfo()
+
+method insert*(this: QuoteRequestHelper): string {.discardable.} =
         try:
-            values: BasicArrayList = self.quoteRequest.toVector()
+            var values: BasicArrayList = this.quoteRequest.toVector()
             QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().insert(values)
-            success: str = "New QuoteRequest Successfully added to the QuoteRequest Table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "add()")
+            var success: string = "New QuoteRequest Successfully added to the QuoteRequest Table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "add()")
             return success
-        except Exception as e:
-            error: str = "Failed to add QuoteRequest"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "add()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to add QuoteRequest"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e)
             return error
-    
 
-    def update(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory import QuoteRequestEntityFactory
+method update*(this: QuoteRequestHelper): string {.discardable.} =
         try:
-            values: HashMap = self.quoteRequest.toHashMap()
-            QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().update(self.quoteRequest.getUserName(), values)
-            success: str = "New QuoteRequest Successfully updated"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "update()")
+            var values: HashMap = this.quoteRequest.toHashMap()
+            QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().update(this.quoteRequest.getUserName(), values)
+            var success: string = "New QuoteRequest Successfully updated"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to update QuoteRequest"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to update QuoteRequest"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-    
 
-    def delete(self) -> str:
-        return self.commonStrings.NOT_IMPLEMENTED
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.quoterequest.QuoteRequest import QuoteRequest
-# from org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory import QuoteRequestEntityFactory
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method delete*(this: QuoteRequestHelper): string {.discardable.} =
+        return this.commonStrings.NOT_IMPLEMENTED
 
+when declared(newQuoteRequestHelperHook2):
+    newQuoteRequestHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): ModifyTable = newQuoteRequestHelper(hashMap, pageContext)
 

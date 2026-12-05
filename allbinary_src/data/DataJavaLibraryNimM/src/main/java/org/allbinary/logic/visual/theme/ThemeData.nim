@@ -1,44 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.theme
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ThemeData* = ref object of JObject
+        NAME*: string
+        PATH*: string
+        PREVIEW_IMAGE_NAME*: string
+        PREVIEW_IMAGE_PATH*: string
+
+proc newThemeData*(): ThemeData
+proc initThemeData*(this: ThemeData)
+proc getInstance*(t: typedesc[ThemeData]): ThemeData {.discardable.}
 
 
-class ThemeData:
-    instance: ThemeData = None
+var ThemeData_instanceValue: ThemeData
+var ThemeData_instanceSet = false
+proc instance*(t: typedesc[ThemeData]): ThemeData =
+    if not ThemeData_instanceSet:
+        ThemeData_instanceSet = true
+        ThemeData_instanceValue = newThemeData()
+    ThemeData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "THEME_NAME"
-        self.PATH: str = "THEME_PATH"
-        self.PREVIEW_IMAGE_NAME: str = "THEME_PREVIEW_IMAGE_NAME"
-        self.PREVIEW_IMAGE_PATH: str = "THEME_PREVIEW_IMAGE_PATH"
-    
 
-    @staticmethod
-    def getInstance() -> ThemeData:
+# Java field initializers run after the base initializer
+proc initFieldsThemeData(this: ThemeData) =
+    this.NAME = "THEME_NAME"
+    this.PATH = "THEME_PATH"
+    this.PREVIEW_IMAGE_NAME = "THEME_PREVIEW_IMAGE_NAME"
+    this.PREVIEW_IMAGE_PATH = "THEME_PREVIEW_IMAGE_PATH"
+    discard
+
+proc getInstance*(t: typedesc[ThemeData]): ThemeData {.discardable.} =
         return ThemeData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initThemeData*(this: ThemeData) =
+        this.initFieldsThemeData()
+        discard
 
+proc newThemeData*(): ThemeData =
+    result = ThemeData()
+    initThemeData(result)
 
-def _ThemeData_instance() -> object:
-    return ThemeData()
+when defined(jStaticCheck):
+    proc jStaticCheckThemeData() {.used.} =
+        discard ThemeData.getInstance()
+        discard ThemeData.instance
 
-lazy_static(ThemeData, "instance", _ThemeData_instance)
 

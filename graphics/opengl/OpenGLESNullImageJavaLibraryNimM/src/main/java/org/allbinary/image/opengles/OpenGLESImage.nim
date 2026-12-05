@@ -60,6 +60,15 @@ method initTexture*(this: OpenGLESImage, gl: GL10): bool {.base, discardable.}
 method drawRegion*(this: OpenGLESImage, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) {.base.}
 method draw*(this: OpenGLESImage, gl: GL10, x: int32, y: int32, z: int32) {.base.}
 method getType*(this: OpenGLESImage): int32 {.discardable.}
+
+var OpenGLESImage_TYPEValue: int32
+var OpenGLESImage_TYPESet = false
+proc TYPE*(t: typedesc[OpenGLESImage]): int32 =
+    if not OpenGLESImage_TYPESet:
+        OpenGLESImage_TYPESet = true
+        OpenGLESImage_TYPEValue = 4
+    OpenGLESImage_TYPEValue
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -72,6 +81,7 @@ proc NULL_OPENGL_IMAGE*(t: typedesc[OpenGLESImage]): OpenGLESImage =
         OpenGLESImage_NULL_OPENGL_IMAGESet = true
         OpenGLESImage_NULL_OPENGL_IMAGEValue = newOpenGLESImage(NullImage.NULL_IMAGEStatic, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY)
     OpenGLESImage_NULL_OPENGL_IMAGEValue
+
 var OpenGLESImage_texture2dListValue: BasicArrayList
 var OpenGLESImage_texture2dListSet = false
 proc texture2dList*(t: typedesc[OpenGLESImage]): BasicArrayList =
@@ -79,13 +89,7 @@ proc texture2dList*(t: typedesc[OpenGLESImage]): BasicArrayList =
         OpenGLESImage_texture2dListSet = true
         OpenGLESImage_texture2dListValue = newBasicArrayListD()
     OpenGLESImage_texture2dListValue
-var OpenGLESImage_TYPEValue: int32
-var OpenGLESImage_TYPESet = false
-proc TYPE*(t: typedesc[OpenGLESImage]): int32 =
-    if not OpenGLESImage_TYPESet:
-        OpenGLESImage_TYPESet = true
-        OpenGLESImage_TYPEValue = 4
-    OpenGLESImage_TYPEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESImage(this: OpenGLESImage) =
@@ -121,6 +125,12 @@ method draw*(this: OpenGLESImage, gl: GL10, x: int32, y: int32, z: int32) {.base
 
 method getType*(this: OpenGLESImage): int32 {.discardable.} =
         return OpenGLESImage.TYPE
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESImage() {.used.} =
+        discard OpenGLESImage.NULL_OPENGL_IMAGE
+        discard OpenGLESImage.texture2dList
+
 
 when declared(newOpenGLESImageHook3):
     newOpenGLESImageHook3 = proc (image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image = newOpenGLESImage(image, bitmapFactory, textureFactory)

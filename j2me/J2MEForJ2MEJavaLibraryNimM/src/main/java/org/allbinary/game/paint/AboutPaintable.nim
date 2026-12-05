@@ -50,6 +50,7 @@ proc getInstance*(t: typedesc[AboutPaintable], info: JArray[string], developers:
 method updateMeasurement*(this: AboutPaintable, graphics: Graphics)
 method getPaintableArrayInstance*(this: AboutPaintable): JArray[Paintable] {.base, discardable.}
 method paint*(this: AboutPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -127,6 +128,11 @@ method paint*(this: AboutPaintable, graphics: Graphics) =
             while index < size:
                 defer: index = index +% 1
                 graphics.drawString(this.developers[index], halfWidth -% this.developersBeginWidth[index], (5 +% infoSize +% index) *% this.charHeight, this.anchor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAboutPaintable() {.used.} =
+        discard AboutPaintable.getInstance(default(JArray[string]), default(JArray[string]))
+
 
 when declared(newAboutPaintableHook2):
     newAboutPaintableHook2 = proc (info: JArray[string], developers: JArray[string]): Paintable = newAboutPaintable(info, developers)

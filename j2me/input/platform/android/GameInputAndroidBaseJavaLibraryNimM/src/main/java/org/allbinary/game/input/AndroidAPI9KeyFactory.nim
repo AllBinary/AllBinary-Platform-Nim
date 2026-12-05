@@ -1,64 +1,70 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/AndroidKeyFactory as AndroidKeyFactoryModule
+export AndroidKeyFactoryModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.AndroidKeyFactory import AndroidKeyFactory
+type
+    AndroidAPI9KeyFactory* = ref object of AndroidKeyFactory
+
+proc newAndroidAPI9KeyFactory*(): AndroidAPI9KeyFactory
+proc initAndroidAPI9KeyFactory*(this: AndroidAPI9KeyFactory)
+proc getInstance*(t: typedesc[AndroidAPI9KeyFactory]): AndroidAPI9KeyFactory {.discardable.}
+
+import android/view/KeyEvent as KeyEventModule
+export KeyEventModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/game/input/AndroidGameKey as AndroidGameKeyModule
+export AndroidGameKeyModule
+
+var AndroidAPI9KeyFactory_instanceValue: JObject
+var AndroidAPI9KeyFactory_instanceSet = false
+proc instance*(t: typedesc[AndroidAPI9KeyFactory]): JObject =
+    if not AndroidAPI9KeyFactory_instanceSet:
+        AndroidAPI9KeyFactory_instanceSet = true
+        AndroidAPI9KeyFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+    AndroidAPI9KeyFactory_instanceValue
+proc `instance=`*(t: typedesc[AndroidAPI9KeyFactory], value: JObject) =
+    AndroidAPI9KeyFactory_instanceSet = true
+    AndroidAPI9KeyFactory_instanceValue = value
 
 
-class AndroidAPI9KeyFactory(AndroidKeyFactory):
-    instance: object = None
-    
-
-    @staticmethod
-    def getInstance() -> AndroidAPI9KeyFactory:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getInstance*(t: typedesc[AndroidAPI9KeyFactory]): AndroidAPI9KeyFactory {.discardable.} =
         if AndroidAPI9KeyFactory.instance == NullUtil.getInstance().NULL_OBJECT:
-            AndroidAPI9KeyFactory.instance = AndroidAPI9KeyFactory()
-        return AndroidAPI9KeyFactory.instance
-    
+            AndroidAPI9KeyFactory.instance = newAndroidAPI9KeyFactory()
+        return AndroidAPI9KeyFactory(JObject(AndroidAPI9KeyFactory.instance))
 
-    def __init__(self) -> None:
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from android.view.KeyEvent import KeyEvent
-        super().__init__()
-        self.KEYCODE_BUTTON_L1 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_L1, "BUTTON L1")
-        self.KEYCODE_BUTTON_R1 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_R1, "BUTTON R1")
-        self.KEYCODE_BUTTON_THUMBR = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_THUMBR, "BUTTON THUMBR")
-        self.KEYCODE_BUTTON_THUMBL = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_THUMBL, "BUTTON THUMBL")
-        self.KEYCODE_BUTTON_START = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_START, "BUTTON START")
-        self.KEYCODE_BUTTON_MODE = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_MODE, "BUTTON MODE")
-        self.KEYCODE_BUTTON_B = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_B, "BUTTON B")
-        self.KEYCODE_BUTTON_A = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_A, "BUTTON A")
-        self.KEYCODE_BUTTON_X = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_X, "BUTTON X")
-        self.KEYCODE_BUTTON_Y = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_Y, "BUTTON Y")
-        self.KEYCODE_BUTTON_L2 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_L2, "BUTTON L2")
-        self.KEYCODE_BUTTON_R2 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_R2, "BUTTON R2")
-        self.KEYCODE_BUTTON_SELECT = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_SELECT, "BUTTON SELECT")
-        self.KEYCODE_BUTTON_C = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_C, "BUTTON C")
-        self.KEYCODE_BUTTON_Z = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_Z, "BUTTON Z")
-# from android.view.KeyEvent import KeyEvent
-# from org.allbinary.logic.NullUtil import NullUtil
+proc initAndroidAPI9KeyFactory*(this: AndroidAPI9KeyFactory) =
+        initAndroidKeyFactory(this)
+        this.KEYCODE_BUTTON_L1 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_L1, "BUTTON L1")
+        this.KEYCODE_BUTTON_R1 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_R1, "BUTTON R1")
+        this.KEYCODE_BUTTON_THUMBR = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_THUMBR, "BUTTON THUMBR")
+        this.KEYCODE_BUTTON_THUMBL = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_THUMBL, "BUTTON THUMBL")
+        this.KEYCODE_BUTTON_START = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_START, "BUTTON START")
+        this.KEYCODE_BUTTON_MODE = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_MODE, "BUTTON MODE")
+        this.KEYCODE_BUTTON_B = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_B, "BUTTON B")
+        this.KEYCODE_BUTTON_A = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_A, "BUTTON A")
+        this.KEYCODE_BUTTON_X = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_X, "BUTTON X")
+        this.KEYCODE_BUTTON_Y = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_Y, "BUTTON Y")
+        this.KEYCODE_BUTTON_L2 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_L2, "BUTTON L2")
+        this.KEYCODE_BUTTON_R2 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_R2, "BUTTON R2")
+        this.KEYCODE_BUTTON_SELECT = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_SELECT, "BUTTON SELECT")
+        this.KEYCODE_BUTTON_C = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_C, "BUTTON C")
+        this.KEYCODE_BUTTON_Z = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_Z, "BUTTON Z")
+
+proc newAndroidAPI9KeyFactory*(): AndroidAPI9KeyFactory =
+    result = AndroidAPI9KeyFactory()
+    initAndroidAPI9KeyFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidAPI9KeyFactory() {.used.} =
+        discard AndroidAPI9KeyFactory.getInstance()
+        discard AndroidAPI9KeyFactory.instance
 
 
-def _AndroidAPI9KeyFactory_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(AndroidAPI9KeyFactory, "instance", _AndroidAPI9KeyFactory_instance)
+when declared(newAndroidAPI9KeyFactoryHook0):
+    newAndroidAPI9KeyFactoryHook0 = proc (): AndroidKeyFactory = newAndroidAPI9KeyFactory()
 

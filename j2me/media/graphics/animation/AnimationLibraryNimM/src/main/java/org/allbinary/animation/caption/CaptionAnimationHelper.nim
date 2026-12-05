@@ -43,6 +43,7 @@ method isShowing*(this: CaptionAnimationHelper): bool {.discardable.}
 method tick*(this: CaptionAnimationHelper)
 method update*(this: CaptionAnimationHelper, message: string, basicColor: BasicColor)
 method paintXY*(this: CaptionAnimationHelper, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule

@@ -54,6 +54,7 @@ method getSequence*(this: IndexedAnimation): JArray[int32] {.discardable.}
 method setState*(this: IndexedAnimation, indexedAnimation: IndexedAnimation) {.base.}
 method getWidth*(this: IndexedAnimation): int32 {.base, discardable.}
 method getHeight*(this: IndexedAnimation): int32 {.base, discardable.}
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 

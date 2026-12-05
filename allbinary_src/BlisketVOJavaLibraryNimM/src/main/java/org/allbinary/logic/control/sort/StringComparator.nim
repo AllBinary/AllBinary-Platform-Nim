@@ -1,33 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.sort
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Comparator as ComparatorModule
+export ComparatorModule
 
-# from java.util.Comparator import Comparator
+type
+    StringComparator* = ref object of Comparator
+
+proc newStringComparator*(): StringComparator
+proc initStringComparator*(this: StringComparator)
+method compare*(this: StringComparator, anyType: JObject, object2: JObject): int32 {.discardable.}
 
 
-class StringComparator(Comparator):
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initStringComparator*(this: StringComparator) =
+        discard
+        discard
 
-    def compare(self, anyType: object, object2: object) -> int:
-        string: str = anyType
-        string2: str = object2
-        return ((string > string2) - (string < string2))
+proc newStringComparator*(): StringComparator =
+    result = StringComparator()
+    initStringComparator(result)
 
+method compare*(this: StringComparator, anyType: JObject, object2: JObject): int32 {.discardable.} =
+        var string: string = jstr(anyType)
+        var string2: string = jstr(object2)
+        return jCompareTo(string, string2)
 

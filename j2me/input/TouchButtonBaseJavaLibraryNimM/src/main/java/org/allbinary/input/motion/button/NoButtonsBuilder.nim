@@ -30,6 +30,7 @@ type
 
 proc newNoButtonsBuilder*(): NoButtonsBuilder
 method getList*(this: NoButtonsBuilder): BasicArrayList {.discardable.}
+
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
 export BasicArrayListUtilModule
 

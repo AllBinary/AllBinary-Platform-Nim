@@ -1,84 +1,104 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/DataInputStream as DataInputStreamModule
+export DataInputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/io/AbFileInputStream as AbFileInputStreamModule
+export AbFileInputStreamModule
+
+type
+    LineReader* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        fileName*: string
+        string*: string
+        index*: int32
+        idFile*: AbFileInputStream
+        idData*: DataInputStream
+
+proc newLineReader*(fileName: string): LineReader
+proc initLineReader*(this: LineReader, fileName: string)
+method hasNext*(this: LineReader): bool {.base, discardable.}
+method next*(this: LineReader): string {.base, discardable.}
+
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
 
 
-
-class LineReader:
-
-    def _init_fields(self) -> None:
-        from java.io.DataInputStream import DataInputStream
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.fileName: str = None
-        self.string: str = None
-        self.index: int = 0
-        self.idFile: AbFileInputStream = None
-        self.idData: DataInputStream = None
+# Java field initializers run after the base initializer
+proc initFieldsLineReader(this: LineReader) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.fileName = ""
+    this.string = ""
+    this.index = 0
     
-
-    def __init__(self, fileName: str) -> None:
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        self._init_fields()
-        try:
-            bytes: list[int] = [0] * (100000)
-            self.fileName = fileName
-            self.idFile = AbFileInputStream(fileName)
-            self.idFile.read(bytes)
-            self.string = bytes(bytes).decode()
-        except Exception as e:
-            self.logUtil.put("File: " + fileName, self, "LineReader", e)
-            if True:
-                pass
     
+    discard
 
-    def hasNext(self) -> bool:
-        from org.allbinary.string.CommonSeps import CommonSeps
+proc initLineReader*(this: LineReader, fileName: string) =
+        this.initFieldsLineReader()
         try:
-            nextIndex: int = self.string.find(CommonSeps.getInstance().NEW_LINE, self.index)
+            var bytes: JArray[int8] = newJArray[int8](100000, default(int8))
+            this.fileName = fileName
+            this.idFile = newAbFileInputStream(fileName)
+            this.idFile.read(bytes)
+            this.string = jNewString(bytes)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(jstr("File: ") & jstr(fileName), this, "LineReader", e)
+            block:
+                discard
+
+proc newLineReader*(fileName: string): LineReader =
+    result = LineReader()
+    initLineReader(result, fileName)
+
+method hasNext*(this: LineReader): bool {.base, discardable.} =
+        try:
+            let nextIndex: int32 = jIndexOf(this.string, CommonSeps.getInstance().NEW_LINE, this.index)
             if nextIndex == -1:
-                return False
-            return True
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "hasNext", e)
-            if True:
-                pass
-            return False
-    
+                return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "hasNext", e)
+            block:
+                discard
+            return false
 
-    # throws Exception
-    def next(self) -> str:
-        from org.allbinary.string.CommonSeps import CommonSeps
+method next*(this: LineReader): string {.base, discardable.} =
         try:
-            nextIndex: int = self.string.find(CommonSeps.getInstance().NEW_LINE, self.index)
+            let nextIndex: int32 = jIndexOf(this.string, CommonSeps.getInstance().NEW_LINE, this.index)
             if nextIndex == -1:
-                raise Exception("next() should have been called first")
-            temp: str = self.string[self.index:nextIndex]
-            self.index = nextIndex + 1
+                raise newJException("Exception", "next() should have been called first")
+            let temp: string = jSubstring(this.string, this.index, nextIndex)
+            this.index = nextIndex +% 1
             return temp
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "next", e)
-            if True:
-                pass
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "next", e)
+            block:
+                discard
             raise e
-# from java.io.DataInputStream import DataInputStream
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-
 

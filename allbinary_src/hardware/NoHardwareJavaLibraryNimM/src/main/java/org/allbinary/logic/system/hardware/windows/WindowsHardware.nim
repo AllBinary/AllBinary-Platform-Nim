@@ -66,6 +66,7 @@ method getComponent*(this: WindowsHardware, index: int32): HardwareComponentInte
 method toString*(this: WindowsHardware): string {.discardable.}
 method compareTo*(this: WindowsHardware, hardwareInterface: HardwareInterface): bool {.discardable.}
 method difference*(this: WindowsHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

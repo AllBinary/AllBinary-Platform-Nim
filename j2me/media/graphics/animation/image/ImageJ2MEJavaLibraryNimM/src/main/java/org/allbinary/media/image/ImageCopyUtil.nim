@@ -46,6 +46,7 @@ proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.}
 method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
 method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
 method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.}
+
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -58,6 +59,7 @@ proc instance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil =
         ImageCopyUtil_instanceSet = true
         ImageCopyUtil_instanceValue = newImageCopyUtil()
     ImageCopyUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsImageCopyUtil(this: ImageCopyUtil) =
@@ -99,8 +101,8 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.put(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, newJException("Exception", ""))
             return originalImage
-        var newWidth: int32 = jToInt32(float64((float32(originalImage.getWidth()) * canvasScale)))
-        var newHeight: int32 = jToInt32(float64((float32(originalImage.getHeight()) * canvasScale)))
+        var newWidth: int32 = jToInt32(float64((float32(float32(originalImage.getWidth())) * canvasScale)))
+        var newHeight: int32 = jToInt32(float64((float32(float32(originalImage.getHeight())) * canvasScale)))
         if resize:
             if newWidth < newHeight:
                 newWidth = newHeight
@@ -115,4 +117,10 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
             return image
         else:
             raise newJException("Exception", "Not Mutable")
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageCopyUtil() {.used.} =
+        discard ImageCopyUtil.getInstance()
+        discard ImageCopyUtil.instance
+
 

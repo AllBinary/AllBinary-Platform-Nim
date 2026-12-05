@@ -23,6 +23,7 @@ type
 
 proc newOpenGLOptions*(): OpenGLOptions
 method init*(this: OpenGLOptions) {.base.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GameFeatureChoiceGroups as GameFeatureChoiceGroupsModule

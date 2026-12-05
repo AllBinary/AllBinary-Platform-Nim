@@ -47,6 +47,7 @@ method remove*(this: BaseChangedGameFeatureListener, gameFeature: Feature) {.bas
 method setChanged*(this: BaseChangedGameFeatureListener, initialized: bool) {.base.}
 method isChangedFeature*(this: BaseChangedGameFeatureListener, gameFeature: Feature): bool {.base, discardable.}
 method isChanged*(this: BaseChangedGameFeatureListener): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule

@@ -27,6 +27,7 @@ proc newGameFeatureImageCacheFactory*(): GameFeatureImageCacheFactory
 proc getInstance*(t: typedesc[GameFeatureImageCacheFactory]): ImageCache {.discardable.}
 proc init*(t: typedesc[GameFeatureImageCacheFactory])
 proc releaseAll*(t: typedesc[GameFeatureImageCacheFactory])
+
 import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
 export ImageCacheFactoryModule
 
@@ -46,4 +47,11 @@ proc init*(t: typedesc[GameFeatureImageCacheFactory]) =
 
 proc releaseAll*(t: typedesc[GameFeatureImageCacheFactory]) =
         ImageCacheFactory.getInstance().releaseAll()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameFeatureImageCacheFactory() {.used.} =
+        discard GameFeatureImageCacheFactory.getInstance()
+        GameFeatureImageCacheFactory.init()
+        GameFeatureImageCacheFactory.releaseAll()
+
 

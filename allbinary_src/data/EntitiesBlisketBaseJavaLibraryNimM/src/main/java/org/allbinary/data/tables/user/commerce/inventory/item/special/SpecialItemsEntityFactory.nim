@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.item.special
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/user/commerce/inventory/item/special/SpecialItemsEntity as SpecialItemsEntityModule
+export SpecialItemsEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    SpecialItemsEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newSpecialItemsEntityFactory*(): SpecialItemsEntityFactory
+proc initSpecialItemsEntityFactory*(this: SpecialItemsEntityFactory)
+proc getInstance*(t: typedesc[SpecialItemsEntityFactory]): SpecialItemsEntityFactory {.discardable.}
+method getSpecialItemsEntityInstance*(this: SpecialItemsEntityFactory): SpecialItemsEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var SpecialItemsEntityFactory_instanceValue: SpecialItemsEntityFactory
+var SpecialItemsEntityFactory_instanceSet = false
+proc instance*(t: typedesc[SpecialItemsEntityFactory]): SpecialItemsEntityFactory =
+    if not SpecialItemsEntityFactory_instanceSet:
+        SpecialItemsEntityFactory_instanceSet = true
+        SpecialItemsEntityFactory_instanceValue = newSpecialItemsEntityFactory()
+    SpecialItemsEntityFactory_instanceValue
 
 
-class SpecialItemsEntityFactory:
-    instance: SpecialItemsEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsSpecialItemsEntityFactory(this: SpecialItemsEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> SpecialItemsEntityFactory:
+proc getInstance*(t: typedesc[SpecialItemsEntityFactory]): SpecialItemsEntityFactory {.discardable.} =
         return SpecialItemsEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initSpecialItemsEntityFactory*(this: SpecialItemsEntityFactory) =
+        this.initFieldsSpecialItemsEntityFactory()
+        discard
 
-    def getSpecialItemsEntityInstance(self) -> SpecialItemsEntity:
-        from org.allbinary.data.tables.user.commerce.inventory.item.special.SpecialItemsEntity import SpecialItemsEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newSpecialItemsEntityFactory*(): SpecialItemsEntityFactory =
+    result = SpecialItemsEntityFactory()
+    initSpecialItemsEntityFactory(result)
+
+method getSpecialItemsEntityInstance*(this: SpecialItemsEntityFactory): SpecialItemsEntity {.base, discardable.} =
         try:
-            return SpecialItemsEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newSpecialItemsEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckSpecialItemsEntityFactory() {.used.} =
+        discard SpecialItemsEntityFactory.getInstance()
+        discard SpecialItemsEntityFactory.instance
 
-def _SpecialItemsEntityFactory_instance() -> object:
-    return SpecialItemsEntityFactory()
-
-lazy_static(SpecialItemsEntityFactory, "instance", _SpecialItemsEntityFactory_instance)
 

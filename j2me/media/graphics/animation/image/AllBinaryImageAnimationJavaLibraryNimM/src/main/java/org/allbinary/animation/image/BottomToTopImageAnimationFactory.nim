@@ -32,6 +32,7 @@ type
 proc newBottomToTopImageAnimationFactory*(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): BottomToTopImageAnimationFactory
 proc initBottomToTopImageAnimationFactory*(this: BottomToTopImageAnimationFactory, image: Image, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: BottomToTopImageAnimationFactory, instanceId: int32): Animation {.discardable.}
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 import org/allbinary/animation/image/BottomToTopImageAnimation as BottomToTopImageAnimationModule

@@ -1,43 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/thread/RunnableInterface as RunnableInterfaceModule
+export RunnableInterfaceModule
+import org/allbinary/input/automation/module/JPanel as JPanelModule
+export JPanelModule
+
+type
+    InputAutomationModuleFactoryInterface* = ref object of JObject
+
+proc newInputAutomationModuleFactoryInterface*(): InputAutomationModuleFactoryInterface
+method getName*(this: InputAutomationModuleFactoryInterface): string {.base, discardable.}
+method getConfigurationJPanel*(this: InputAutomationModuleFactoryInterface): JPanel {.base, discardable.}
+method getHelpSet*(this: InputAutomationModuleFactoryInterface): HelpSet {.base, discardable.}
+method getInstance*(this: InputAutomationModuleFactoryInterface): RunnableInterface {.base, discardable.}
 
 
 
-class InputAutomationModuleFactoryInterface:
-    
+proc initInputAutomationModuleFactoryInterface*(this: InputAutomationModuleFactoryInterface) =
+    discard
 
-    def getName(self) -> str:
-        return None
-    
+proc newInputAutomationModuleFactoryInterface*(): InputAutomationModuleFactoryInterface =
+    result = InputAutomationModuleFactoryInterface()
+    initInputAutomationModuleFactoryInterface(result)
 
-    def getConfigurationJPanel(self) -> JPanel:
-        return None
-    
+method getName*(this: InputAutomationModuleFactoryInterface): string {.base, discardable.} =
+        return ""
 
-    def getHelpSet(self) -> HelpSet:
-        return None
-    
+method getConfigurationJPanel*(this: InputAutomationModuleFactoryInterface): JPanel {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getInstance(self) -> RunnableInterface:
-        from org.allbinary.thread.RunnableInterface import RunnableInterface
-        return None
-# from javax.help.HelpSet import HelpSet
-# from javax.swing import *
-# from org.allbinary.thread.RunnableInterface import RunnableInterface
+method getHelpSet*(this: InputAutomationModuleFactoryInterface): HelpSet {.base, discardable.} =
+        return nil
 
+method getInstance*(this: InputAutomationModuleFactoryInterface): RunnableInterface {.base, discardable.} =
+        return nil
 

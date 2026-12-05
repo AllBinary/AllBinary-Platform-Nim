@@ -64,6 +64,7 @@ method getInputMappingEventListenerInterface*(this: PersistentInputMapping): Inp
 method getInputMapping*(this: PersistentInputMapping): InputToGameKeyMapping {.base, discardable.}
 method isDelete*(this: PersistentInputMapping, input: Input): bool {.base, discardable.}
 method isSystemInput*(this: PersistentInputMapping, input: Input): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/persistance/GamePersistanceStrings as GamePersistanceStringsModule
 export GamePersistanceStringsModule
 import org/allbinary/game/input/mapping/event/NullInputMappingEventListener as NullInputMappingEventListenerModule
@@ -89,6 +90,7 @@ proc instance*(t: typedesc[PersistentInputMapping]): JObject =
 proc `instance=`*(t: typedesc[PersistentInputMapping], value: JObject) =
     PersistentInputMapping_instanceSet = true
     PersistentInputMapping_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPersistentInputMapping(this: PersistentInputMapping) =
@@ -187,4 +189,10 @@ method isDelete*(this: PersistentInputMapping, input: Input): bool {.base, disca
 
 method isSystemInput*(this: PersistentInputMapping, input: Input): bool {.base, discardable.} =
         raise newJException("Exception", this.commonStrings.NOT_IMPLEMENTED)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPersistentInputMapping() {.used.} =
+        discard PersistentInputMapping.getNullInstance()
+        discard PersistentInputMapping.instance
+
 

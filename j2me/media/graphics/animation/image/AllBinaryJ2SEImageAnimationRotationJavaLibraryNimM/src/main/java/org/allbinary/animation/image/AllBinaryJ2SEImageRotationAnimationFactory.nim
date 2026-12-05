@@ -1,100 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
+export AnimationBehaviorFactoryModule
+import org/allbinary/animation/image/BaseImageAnimationFactory as BaseImageAnimationFactoryModule
+export BaseImageAnimationFactoryModule
 
-from org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
+type
+    AllBinaryJ2SEImageRotationAnimationFactory* = ref object of BaseImageAnimationFactory
+        angleIncrementP*: int16
+        resizeCanvasForRotation*: bool
+
+proc newAllBinaryJ2SEImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory
+proc initAllBinaryJ2SEImageRotationAnimationFactory*(this: AllBinaryJ2SEImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool)
+proc createDXY*(t: typedesc[AllBinaryJ2SEImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory {.discardable.}
+method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): Image {.base, discardable.}
+method getInstance*(this: AllBinaryJ2SEImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
+method getAngleIncrement*(this: AllBinaryJ2SEImageRotationAnimationFactory): int16 {.base, discardable.}
+
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
+import org/allbinary/graphics/opengles/OpenGLUtil as OpenGLUtilModule
+export OpenGLUtilModule
+import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
+export PrimitiveIntUtilModule
+import org/allbinary/math/AngleFactory as AngleFactoryModule
+export AngleFactoryModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
+export ImageCopyUtilModule
+import org/allbinary/animation/image/AllBinaryJ2SEImageRotationAnimation as AllBinaryJ2SEImageRotationAnimationModule
+export AllBinaryJ2SEImageRotationAnimationModule
+import org/allbinary/animation/image/AllBinaryAdjustedJ2SEImageRotationAnimation as AllBinaryAdjustedJ2SEImageRotationAnimationModule
+export AllBinaryAdjustedJ2SEImageRotationAnimationModule
 
 
-class AllBinaryJ2SEImageRotationAnimationFactory(BaseImageAnimationFactory):
-
-    def _init_fields(self) -> None:
-        self.angleIncrementP: int = None
-        self.resizeCanvasForRotation: bool = None
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryJ2SEImageRotationAnimationFactory(this: AllBinaryJ2SEImageRotationAnimationFactory) =
     
+    
+    discard
 
-    # throws Exception
-    @staticmethod
-    def createDXY(image: Image, width: int, height: int, dx: int, dy: int, angleIncrement: int, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) -> AllBinaryJ2SEImageRotationAnimationFactory:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        imageRotationAnimationFactory: AllBinaryJ2SEImageRotationAnimationFactory = AllBinaryJ2SEImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+proc createDXY*(t: typedesc[AllBinaryJ2SEImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory {.discardable.} =
+        let imageRotationAnimationFactory: AllBinaryJ2SEImageRotationAnimationFactory = newAllBinaryJ2SEImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.dx = dx
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.dy = dy
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.originalDx = dx
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.originalDy = dy
         return imageRotationAnimationFactory
-    
 
-    def __init__(self, image: Image, width: int, height: int, angleIncrement: int, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-        super().__init__(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
-        self._init_fields()
-        self.angleIncrementP = angleIncrement
-        self.resizeCanvasForRotation = resizeCanvasForRotation
-    
+proc initAllBinaryJ2SEImageRotationAnimationFactory*(this: AllBinaryJ2SEImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) =
+        initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        this.initFieldsAllBinaryJ2SEImageRotationAnimationFactory()
+        this.angleIncrementP = angleIncrement
+        this.resizeCanvasForRotation = resizeCanvasForRotation
 
-    # throws Exception
-    def getCanvasImage(self) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-        features: Features = Features.getInstance()
-        if self.resizeCanvasForRotation and not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
-            return ImageCopyUtil.getInstance().createImageScale(self.getImage(), 1.44, False)
+proc newAllBinaryJ2SEImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory =
+    result = AllBinaryJ2SEImageRotationAnimationFactory()
+    initAllBinaryJ2SEImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+
+method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): Image {.base, discardable.} =
+        let features: Features = Features.getInstance()
+        if this.resizeCanvasForRotation and (not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):
+            return ImageCopyUtil.getInstance().createImageScale(this.getImage(), 1.44'f32, false)
         else:
-            return self.getImage()
-    
+            return this.getImage()
 
-    # throws Exception
-    def getInstance(self, instanceId: int) -> Animation:
-        from org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimation import AllBinaryJ2SEImageRotationAnimation
-        from org.allbinary.animation.image.AllBinaryAdjustedJ2SEImageRotationAnimation import AllBinaryAdjustedJ2SEImageRotationAnimation
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.graphics.opengles.OpenGLUtil import OpenGLUtil
-        from org.allbinary.math.AngleFactory import AngleFactory
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-        imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()
-        canvasImage: Image = self.getCanvasImage()
-        scaledImage: Image = self.animationFactoryImageScaleUtil.createImage(canvasImage, self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-        openGLUtil: OpenGLUtil = OpenGLUtil.getInstance()
+method getInstance*(this: AllBinaryJ2SEImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =
+        let imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()
+        let canvasImage: Image = this.getCanvasImage()
+        var scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(canvasImage, this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let openGLUtil: OpenGLUtil = OpenGLUtil.getInstance()
         scaledImage = openGLUtil.addImage(scaledImage)
-        copyOfScaledImage: Image = imageCopyUtil.createImageForRotation(scaledImage)
-        if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
-            self.animationFactoryImageScaleUtil.processAdjust(self)
-            return AllBinaryAdjustedJ2SEImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrementP), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+        let copyOfScaledImage: Image = imageCopyUtil.createImageForRotation(scaledImage)
+        if this.animationFactoryInitializationVisitor.dx != 0 or this.animationFactoryInitializationVisitor.dy != 0:
+            this.animationFactoryImageScaleUtil.processAdjust(this)
+            return newAllBinaryAdjustedJ2SEImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(this.angleIncrementP), AngleFactory.getInstance().TOTAL_ANGLE, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance())
         else:
-            return AllBinaryJ2SEImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrementP), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
-    
+            return newAllBinaryJ2SEImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(this.angleIncrementP), AngleFactory.getInstance().TOTAL_ANGLE, this.animationBehaviorFactory.getOrCreateInstance())
 
-    def getAngleIncrement(self) -> int:
-        return self.angleIncrementP
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-# from org.allbinary.graphics.opengles.OpenGLUtil import OpenGLUtil
-# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-# from org.allbinary.math.AngleFactory import AngleFactory
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
+method getAngleIncrement*(this: AllBinaryJ2SEImageRotationAnimationFactory): int16 {.base, discardable.} =
+        return this.angleIncrementP
 
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryJ2SEImageRotationAnimationFactory() {.used.} =
+        discard AllBinaryJ2SEImageRotationAnimationFactory.createDXY(default(Image), default(int32), default(int32), default(int32), default(int32), default(int16), default(AnimationBehaviorFactory), default(bool))
+
+
+when declared(newAllBinaryJ2SEImageRotationAnimationFactoryHook6):
+    newAllBinaryJ2SEImageRotationAnimationFactoryHook6 = proc (image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): BaseImageAnimationFactory = newAllBinaryJ2SEImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 

@@ -32,6 +32,7 @@ proc newInputFeatureFactory*(): InputFeatureFactory
 proc initInputFeatureFactory*(this: InputFeatureFactory)
 proc getInstance*(t: typedesc[InputFeatureFactory]): InputFeatureFactory {.discardable.}
 method isSingleKeyProcessing*(this: InputFeatureFactory): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[InputFeatureFactory]): InputFeatureFactory =
         InputFeatureFactory_instanceSet = true
         InputFeatureFactory_instanceValue = newInputFeatureFactory()
     InputFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInputFeatureFactory(this: InputFeatureFactory) =
@@ -69,4 +71,10 @@ method isSingleKeyProcessing*(this: InputFeatureFactory): bool {.base, discardab
             return true
         else:
             return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputFeatureFactory() {.used.} =
+        discard InputFeatureFactory.getInstance()
+        discard InputFeatureFactory.instance
+
 

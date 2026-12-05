@@ -1,207 +1,204 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CustomizerUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newCustomizerUtil*(): CustomizerUtil
+proc initCustomizerUtil*(this: CustomizerUtil)
+proc getInstance*(t: typedesc[CustomizerUtil]): CustomizerUtil {.discardable.}
+method getTransformInfoInterfaceToCustomize*(this: CustomizerUtil, customizerTransformInfoInterface: TransformInfoInterface, transformInfoInterface: TransformInfoInterface): TransformInfoInterface {.base, discardable.}
+method getTransformInfoObjectConfigComponentNodesToCustomize*(this: CustomizerUtil, customizerTransformInfoInterface: TransformInfoInterface, transformInfoInterface: TransformInfoInterface): BasicArrayList {.base, discardable.}
+method getTransformInfoObjectConfigComponentNodes*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface): BasicArrayList {.base, discardable.}
+method getTransformInfoObjectConfigGroupComponentNodes*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface): BasicArrayList {.base, discardable.}
+method insert*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface, domNodeInterface: DomNodeInterface) {.base.}
+method write*(this: CustomizerUtil, specifiedTransformInfoInterface: TransformInfoInterface, documentString: string) {.base.}
+method getViewDataForComponentsInObjectConfig*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface): Document {.base, discardable.}
+
+import org/allbinary/data/tables/transform/info/TransformInfoEntity as TransformInfoEntityModule
+export TransformInfoEntityModule
+import org/allbinary/data/tables/transform/info/TransformInfoEntityBuilder as TransformInfoEntityBuilderModule
+export TransformInfoEntityBuilderModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/info/TransformInfo as TransformInfoModule
+export TransformInfoModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var CustomizerUtil_instanceValue: CustomizerUtil
+var CustomizerUtil_instanceSet = false
+proc instance*(t: typedesc[CustomizerUtil]): CustomizerUtil =
+    if not CustomizerUtil_instanceSet:
+        CustomizerUtil_instanceSet = true
+        CustomizerUtil_instanceValue = newCustomizerUtil()
+    CustomizerUtil_instanceValue
 
 
-class CustomizerUtil:
-    instance: CustomizerUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsCustomizerUtil(this: CustomizerUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> CustomizerUtil:
+proc getInstance*(t: typedesc[CustomizerUtil]): CustomizerUtil {.discardable.} =
         return CustomizerUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initCustomizerUtil*(this: CustomizerUtil) =
+        this.initFieldsCustomizerUtil()
+        discard
 
-    # throws Exception
-    def getTransformInfoInterfaceToCustomize(self, customizerTransformInfoInterface: TransformInfoInterface, transformInfoInterface: TransformInfoInterface) -> TransformInfoInterface:
-        from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + customizerTransformInfoInterface.getName(), self, "getTransformInfoInterfaceToCustomize()")
-        transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-        viewName: str = transformInfoInterface.getName()
-        httpTransformInfoInterface: TransformInfoHttpInterface = customizerTransformInfoInterface
-        customizedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+proc newCustomizerUtil*(): CustomizerUtil =
+    result = CustomizerUtil()
+    initCustomizerUtil(result)
+
+method getTransformInfoInterfaceToCustomize*(this: CustomizerUtil, customizerTransformInfoInterface: TransformInfoInterface, transformInfoInterface: TransformInfoInterface): TransformInfoInterface {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(customizerTransformInfoInterface.getName()), this, "getTransformInfoInterfaceToCustomize()")
+        var transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        var viewName: string = transformInfoInterface.getName()
+        var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(customizerTransformInfoInterface))
+        var customizedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
         return customizedTransformInfoInterface
-    
 
-    # throws Exception
-    def getTransformInfoObjectConfigComponentNodesToCustomize(self, customizerTransformInfoInterface: TransformInfoInterface, transformInfoInterface: TransformInfoInterface) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + customizerTransformInfoInterface.getName(), self, "getTransformInfoObjectConfigComponentNodesToCustomize()")
-        transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-        viewName: str = transformInfoInterface.getName()
-        httpTransformInfoInterface: TransformInfoHttpInterface = customizerTransformInfoInterface
-        customizedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
-        return self.getTransformInfoObjectConfigComponentNodes(customizedTransformInfoInterface)
-    
+method getTransformInfoObjectConfigComponentNodesToCustomize*(this: CustomizerUtil, customizerTransformInfoInterface: TransformInfoInterface, transformInfoInterface: TransformInfoInterface): BasicArrayList {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(customizerTransformInfoInterface.getName()), this, "getTransformInfoObjectConfigComponentNodesToCustomize()")
+        var transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        var viewName: string = transformInfoInterface.getName()
+        var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(customizerTransformInfoInterface))
+        var customizedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+        return this.getTransformInfoObjectConfigComponentNodes(customizedTransformInfoInterface)
 
-    # throws Exception
-    def getTransformInfoObjectConfigComponentNodes(self, transformInfoInterface: TransformInfoInterface) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "getTransformInfoObjectConfigComponentNodes()")
-        transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
+method getTransformInfoObjectConfigComponentNodes*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface): BasicArrayList {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "getTransformInfoObjectConfigComponentNodes()")
+        var transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         return transformInfoObjectConfigInterface.getTransforms()
-    
 
-    # throws Exception
-    def getTransformInfoObjectConfigGroupComponentNodes(self, transformInfoInterface: TransformInfoInterface) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "getTransformInfoObjectConfigComponentNodes()")
-        transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
+method getTransformInfoObjectConfigGroupComponentNodes*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface): BasicArrayList {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "getTransformInfoObjectConfigComponentNodes()")
+        var transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         return transformInfoObjectConfigInterface.getGroupTransforms()
-    
 
-    # throws Exception
-    def insert(self, transformInfoInterface: TransformInfoInterface, domNodeInterface: DomNodeInterface) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Document import Document
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "insert()")
-        transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-        allViewsToBeModified: BasicArrayList = self.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
-        document: Document = DomDocumentHelper.create()
+method insert*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface, domNodeInterface: DomNodeInterface) {.base.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "insert()")
+        var transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        var allViewsToBeModified: BasicArrayList = this.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
+        var document: Document = DomDocumentHelper.create()
         document.appendChild(domNodeInterface.toXmlNode(document))
-        documentString: str = XmlDocumentHelper.toString(document)
-        stringBuffer: StringMaker = StringMaker()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
+        var documentString: string = XmlDocumentHelper.toString(document)
+        var stringBuffer: StringMaker = newStringMaker()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             stringBuffer.append("Total Views For Modification: ")
             stringBuffer.appendint(allViewsToBeModified.size())
             stringBuffer.append(" New Xml/Data: ")
             stringBuffer.append(documentString)
-            self.logUtil.putF(str(stringBuffer), self, "insert()")
+            this.logUtil.putF(stringBuffer.toString(), this, "insert()")
         transformInfoInterface.setData(documentString)
-        size: int = allViewsToBeModified.size()
-        for index in range(0, size):
-            transformInfo: TransformInfo = allViewsToBeModified.get(index)
-            viewNameOfViewToBeModified: str = transformInfo.getName()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(transformInfoInterface.getName())
-                stringBuffer.append(" is modifying view: ")
-                stringBuffer.append(viewNameOfViewToBeModified)
-                self.logUtil.putF(str(stringBuffer), self, "insert()")
-            httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface
-            specifiedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
-            if specifiedTransformInfoInterface is None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
+        let size: int32 = allViewsToBeModified.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var transformInfo: TransformInfo = TransformInfo(JObject(allViewsToBeModified.get(index)))
+                var viewNameOfViewToBeModified: string = transformInfo.getName()
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append(transformInfoInterface.getName())
-                    stringBuffer.append(" is unable to add data to view: ")
+                    stringBuffer.append(" is modifying view: ")
                     stringBuffer.append(viewNameOfViewToBeModified)
-                    stringBuffer.append(" since it does not exist")
-                    self.logUtil.putF(str(stringBuffer), self, "insert()")
-            else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF(transformInfoInterface.getName() + " is adding data to view: " + viewNameOfViewToBeModified, self, "insert()")
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    stringBuffer.delete(0, stringBuffer.length())
-                    stringBuffer.append(viewNameOfViewToBeModified)
-                    stringBuffer.append(" is changing data in ")
-                    stringBuffer.append(str(specifiedTransformInfoInterface.getDataFilePath()))
-                    stringBuffer.append(" to the following data:\n")
-                    stringBuffer.append(documentString)
-                    self.logUtil.putF(str(stringBuffer), self, "insert()")
-                self.write(specifiedTransformInfoInterface, documentString)
-    
+                    this.logUtil.putF(stringBuffer.toString(), this, "insert()")
+                var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
+                var specifiedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+                if (jIsNil(specifiedTransformInfoInterface)):
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        stringBuffer.delete(0, stringBuffer.length())
+                        stringBuffer.append(transformInfoInterface.getName())
+                        stringBuffer.append(" is unable to add data to view: ")
+                        stringBuffer.append(viewNameOfViewToBeModified)
+                        stringBuffer.append(" since it does not exist")
+                        this.logUtil.putF(stringBuffer.toString(), this, "insert()")
+                else:
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        this.logUtil.putF(jstr(jstr(transformInfoInterface.getName()) & jstr(" is adding data to view: ")) & jstr(viewNameOfViewToBeModified), this, "insert()")
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        stringBuffer.delete(0, stringBuffer.length())
+                        stringBuffer.append(viewNameOfViewToBeModified)
+                        stringBuffer.append(" is changing data in ")
+                        stringBuffer.append(specifiedTransformInfoInterface.getDataFilePath().toString())
+                        stringBuffer.append(" to the following data:\n")
+                        stringBuffer.append(documentString)
+                        this.logUtil.putF(stringBuffer.toString(), this, "insert()")
+                    this.write(specifiedTransformInfoInterface, documentString)
 
-    # throws Exception
-    def write(self, specifiedTransformInfoInterface: TransformInfoInterface, documentString: str) -> None:
-        from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + specifiedTransformInfoInterface.getName(), self, "write()")
-        transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+method write*(this: CustomizerUtil, specifiedTransformInfoInterface: TransformInfoInterface, documentString: string) {.base.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(specifiedTransformInfoInterface.getName()), this, "write()")
+        var transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
         specifiedTransformInfoInterface.setData(documentString)
         transformInfoEntityInterface.update(specifiedTransformInfoInterface.toHashMap())
-    
 
-    # throws Exception
-    def getViewDataForComponentsInObjectConfig(self, transformInfoInterface: TransformInfoInterface) -> Document:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        from org.w3c.dom.Document import Document
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "getViewDataForComponentsInObjectConfig()")
-        transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
-        allViewsToBeModified: BasicArrayList = transformInfoObjectConfigInterface.getGroupTransforms()
-        transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-        size: int = allViewsToBeModified.size()
-        for index in range(0, size):
-            nextTransformInfoInterface: TransformInfo = allViewsToBeModified.get(index)
-            viewNameOfViewToBeModified: str = nextTransformInfoInterface.getName()
-            httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface
-            specifiedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
-            return specifiedTransformInfoInterface.getDataDocument()
-        raise Exception("No Components Specified in ObjectConfig")
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-# from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-# from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-# from org.w3c.dom.Document import Document
+method getViewDataForComponentsInObjectConfig*(this: CustomizerUtil, transformInfoInterface: TransformInfoInterface): Document {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "getViewDataForComponentsInObjectConfig()")
+        var transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
+        var allViewsToBeModified: BasicArrayList = transformInfoObjectConfigInterface.getGroupTransforms()
+        var transformInfoEntityInterface: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        let size: int32 = allViewsToBeModified.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var nextTransformInfoInterface: TransformInfo = TransformInfo(JObject(allViewsToBeModified.get(index)))
+                var viewNameOfViewToBeModified: string = nextTransformInfoInterface.getName()
+                var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
+                var specifiedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+                return specifiedTransformInfoInterface.getDataDocument()
+        raise newJException("Exception", "No Components Specified in ObjectConfig")
 
+when defined(jStaticCheck):
+    proc jStaticCheckCustomizerUtil() {.used.} =
+        discard CustomizerUtil.getInstance()
+        discard CustomizerUtil.instance
 
-def _CustomizerUtil_instance() -> object:
-    return CustomizerUtil()
-
-lazy_static(CustomizerUtil, "instance", _CustomizerUtil_instance)
 

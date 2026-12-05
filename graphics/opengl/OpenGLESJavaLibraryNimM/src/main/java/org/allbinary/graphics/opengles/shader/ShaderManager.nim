@@ -75,3 +75,9 @@ method load*(this: ShaderManager, gl: GL10, resource: string, shaderAsStringArra
 method loadShader*(this: ShaderManager, gl: GL10, resource: string, stringList: BasicArrayList, shaderType: int32): int32 {.base, discardable.} =
         return -1
 
+when defined(jStaticCheck):
+    proc jStaticCheckShaderManager() {.used.} =
+        discard ShaderManager.getInstance()
+        discard ShaderManager.instance
+
+

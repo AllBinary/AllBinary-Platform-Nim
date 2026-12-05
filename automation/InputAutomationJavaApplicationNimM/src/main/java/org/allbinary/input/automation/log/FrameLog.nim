@@ -1,104 +1,142 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.log
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/io/File as FileModule
+export FileModule
+import java/io/FileOutputStream as FileOutputStreamModule
+export FileOutputStreamModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FrameLog* = ref object of JObject
+        frame*: int64
+        infoStringBuffer*: StringMaker
+        actionsStringBuffer*: StringMaker
+
+proc newFrameLog*(frame: int64): FrameLog
+proc initFrameLog*(this: FrameLog, frame: int64)
+method addInfo*(this: FrameLog, infoString: string) {.base.}
+method addActions*(this: FrameLog, vectorOfStrings: BasicArrayList) {.base.}
+method addAction*(this: FrameLog, action: string) {.base.}
+method write*(this: FrameLog) {.base.}
+method getFrame*(this: FrameLog): int64 {.base, discardable.}
+
+import org/allbinary/input/automation/ImageOutputData as ImageOutputDataModule
+export ImageOutputDataModule
+import org/allbinary/logic/java/number/LongUtil as LongUtilModule
+export LongUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+
+var FrameLog_frameBytesValue: JArray[int8]
+var FrameLog_frameBytesSet = false
+proc frameBytes*(t: typedesc[FrameLog]): JArray[int8] =
+    if not FrameLog_frameBytesSet:
+        FrameLog_frameBytesSet = true
+        FrameLog_frameBytesValue = jGetBytes(jNewString("Frame: "))
+    FrameLog_frameBytesValue
+proc `frameBytes=`*(t: typedesc[FrameLog], value: JArray[int8]) =
+    FrameLog_frameBytesSet = true
+    FrameLog_frameBytesValue = value
+
+var FrameLog_infoValue: JArray[int8]
+var FrameLog_infoSet = false
+proc info*(t: typedesc[FrameLog]): JArray[int8] =
+    if not FrameLog_infoSet:
+        FrameLog_infoSet = true
+        FrameLog_infoValue = jGetBytes(jNewString("Info: \n"))
+    FrameLog_infoValue
+proc `info=`*(t: typedesc[FrameLog], value: JArray[int8]) =
+    FrameLog_infoSet = true
+    FrameLog_infoValue = value
+
+var FrameLog_actionsValue: JArray[int8]
+var FrameLog_actionsSet = false
+proc actions*(t: typedesc[FrameLog]): JArray[int8] =
+    if not FrameLog_actionsSet:
+        FrameLog_actionsSet = true
+        FrameLog_actionsValue = jGetBytes(jNewString("Actions: \n"))
+    FrameLog_actionsValue
+proc `actions=`*(t: typedesc[FrameLog], value: JArray[int8]) =
+    FrameLog_actionsSet = true
+    FrameLog_actionsValue = value
 
 
-class FrameLog:
-    frameBytes: list[int] = None
-    info: list[int] = None
-    actions: list[int] = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.frame: int = None
-        self.infoStringBuffer: StringMaker = StringMaker()
-        self.actionsStringBuffer: StringMaker = StringMaker()
+# Java field initializers run after the base initializer
+proc initFieldsFrameLog(this: FrameLog) =
     
+    this.infoStringBuffer = newStringMaker()
+    this.actionsStringBuffer = newStringMaker()
+    discard
 
-    def __init__(self, frame: int) -> None:
-        self._init_fields()
-        self.frame = frame
-    
+proc initFrameLog*(this: FrameLog, frame: int64) =
+        this.initFieldsFrameLog()
+        this.frame = frame
 
-    def addInfo(self, infoString: str) -> None:
-        self.infoStringBuffer.append(infoString)
-    
+proc newFrameLog*(frame: int64): FrameLog =
+    result = FrameLog()
+    initFrameLog(result, frame)
 
-    def addActions(self, vectorOfStrings: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        size: int = vectorOfStrings.size()
-        for index in range(0, size):
-            self.addAction(vectorOfStrings.get(index))
-    
+method addInfo*(this: FrameLog, infoString: string) {.base.} =
+        this.infoStringBuffer.append(infoString)
 
-    def addAction(self, action: str) -> None:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.actionsStringBuffer.append(action)
-        self.actionsStringBuffer.append(CommonSeps.getInstance().NEW_LINE)
-    
+method addActions*(this: FrameLog, vectorOfStrings: BasicArrayList) {.base.} =
+        let size: int32 = vectorOfStrings.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                this.addAction(jstr(vectorOfStrings.get(index)))
 
-    # throws Exception
-    def write(self) -> None:
-        from java.io.FileOutputStream import FileOutputStream
-        from org.allbinary.input.automation.ImageOutputData import ImageOutputData
-        from org.allbinary.logic.java.number.LongUtil import LongUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        filePathStringBuffer: StringMaker = StringMaker()
+method addAction*(this: FrameLog, action: string) {.base.} =
+        this.actionsStringBuffer.append(action)
+        this.actionsStringBuffer.append(CommonSeps.getInstance().NEW_LINE)
+
+method write*(this: FrameLog) {.base.} =
+        var filePathStringBuffer: StringMaker = newStringMaker()
         filePathStringBuffer.append(ImageOutputData.SAVE_PATH)
-        filePathStringBuffer.append(LongUtil.fillIn(str(self.frame)))
+        filePathStringBuffer.append(LongUtil.fillIn(this.frame.toString()))
         filePathStringBuffer.append(".txt")
-        filePath: str = str(filePathStringBuffer)
-        fileOutputStream: FileOutputStream = FileOutputStream(File(filePath))
+        var filePath: string = filePathStringBuffer.toString()
+        var fileOutputStream: FileOutputStream = newFileOutputStream(newJFile(filePath))
         fileOutputStream.write(FrameLog.frameBytes)
-        fileOutputStream.write(list(str(self.getFrame()).encode()))
-        fileOutputStream.write('\n')
+        fileOutputStream.write(jGetBytes(this.getFrame().toString()))
+        fileOutputStream.write(uint16(ord('\n')))
         fileOutputStream.write(FrameLog.info)
-        fileOutputStream.write(list(str(self.infoStringBuffer).encode()))
-        fileOutputStream.write('\n')
+        fileOutputStream.write(jGetBytes(this.infoStringBuffer.toString()))
+        fileOutputStream.write(uint16(ord('\n')))
         fileOutputStream.write(FrameLog.actions)
-        fileOutputStream.write(list(str(self.actionsStringBuffer).encode()))
+        fileOutputStream.write(jGetBytes(this.actionsStringBuffer.toString()))
         fileOutputStream.close()
-    
 
-    def getFrame(self) -> int:
-        return self.frame
-# from java.io.File import File
-# from java.io.FileOutputStream import FileOutputStream
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.input.automation.ImageOutputData import ImageOutputData
-# from org.allbinary.logic.java.number.LongUtil import LongUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
+method getFrame*(this: FrameLog): int64 {.base, discardable.} =
+        return this.frame
 
+when defined(jStaticCheck):
+    proc jStaticCheckFrameLog() {.used.} =
+        discard FrameLog.frameBytes
+        discard FrameLog.info
+        discard FrameLog.actions
 
-def _FrameLog_frameBytes() -> object:
-    return str("Frame: ").getBytes()
-
-lazy_static(FrameLog, "frameBytes", _FrameLog_frameBytes)
-
-def _FrameLog_info() -> object:
-    return str("Info: \n").getBytes()
-
-lazy_static(FrameLog, "info", _FrameLog_info)
-
-def _FrameLog_actions() -> object:
-    return str("Actions: \n").getBytes()
-
-lazy_static(FrameLog, "actions", _FrameLog_actions)
 

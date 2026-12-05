@@ -43,6 +43,7 @@ method reduce*(this: HudTimer, value: int32) {.base.}
 method add*(this: HudTimer, value: int32) {.base.}
 method getTimeChars*(this: HudTimer): JArray[uint16] {.base, discardable.}
 method getCurrentTotalDigits*(this: HudTimer): int32 {.base, discardable.}
+
 import org/allbinary/logic/math/PrimitiveLongSingleton as PrimitiveLongSingletonModule
 export PrimitiveLongSingletonModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule

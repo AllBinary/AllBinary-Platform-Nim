@@ -29,6 +29,7 @@ type
 proc newScreenRepaintProcessor*(displayable: Displayable): ScreenRepaintProcessor
 proc initScreenRepaintProcessor*(this: ScreenRepaintProcessor, displayable: Displayable)
 method process*(this: ScreenRepaintProcessor)
+
 import org/allbinary/graphics/displayable/screen/ScreenRepaintUtil as ScreenRepaintUtilModule
 export ScreenRepaintUtilModule
 

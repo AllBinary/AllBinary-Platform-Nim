@@ -1,107 +1,116 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/gateway/processor/PaymentProcessorInterfaceFactoryInterface as PaymentProcessorInterfaceFactoryInterfaceModule
+export PaymentProcessorInterfaceFactoryInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterfaceFactoryInterface as PaymentTransactionInterfaceFactoryInterfaceModule
+export PaymentTransactionInterfaceFactoryInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/types/BasicPaymentType as BasicPaymentTypeModule
+export BasicPaymentTypeModule
+
+type
+    PaymentType* = ref object of JObject
+        basicPaymentType*: BasicPaymentType
+        paymentTransactionInterfaceFactoryInterface*: PaymentTransactionInterfaceFactoryInterface
+        paymentProcessorInterfaceFactoryInterface*: PaymentProcessorInterfaceFactoryInterface
+
+proc newPaymentType*(basicPaymentType: BasicPaymentType): PaymentType
+proc newPaymentType*(basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface): PaymentType
+proc initPaymentType*(this: PaymentType, basicPaymentType: BasicPaymentType)
+proc initPaymentType*(this: PaymentType, basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface)
+method getPaymentTransactionInterfaceFactoryInterface*(this: PaymentType): PaymentTransactionInterfaceFactoryInterface {.base, discardable.}
+method getPaymentProcessorInterfaceFactoryInterface*(this: PaymentType): PaymentProcessorInterfaceFactoryInterface {.base, discardable.}
+method toVector*(this: PaymentType): BasicArrayList {.base, discardable.}
+method toHashMap*(this: PaymentType): HashMap {.base, discardable.}
+method getBasicPaymentType*(this: PaymentType): BasicPaymentType {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/business/user/commerce/money/payment/types/PaymentTypeUtil as PaymentTypeUtilModule
+export PaymentTypeUtilModule
 
 
-
-class PaymentType:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface import PaymentProcessorInterfaceFactoryInterface
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactoryInterface import PaymentTransactionInterfaceFactoryInterface
-        self.basicPaymentType: BasicPaymentType = None
-        self.paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface = None
-        self.paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsPaymentType(this: PaymentType) =
     
-
-    def _constructor1(self, basicPaymentType: BasicPaymentType) -> None:
-        from org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
-        self._init_fields()
-        self.basicPaymentType = basicPaymentType
-        self.paymentTransactionInterfaceFactoryInterface = None
-        self.paymentProcessorInterfaceFactoryInterface = None
-        PaymentTypeUtil.getInstance().add(self)
     
-
-    def _constructor3(self, basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface) -> None:
-        from org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil import PaymentTypeUtil
-        from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface import PaymentProcessorInterfaceFactoryInterface
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactoryInterface import PaymentTransactionInterfaceFactoryInterface
-        self._init_fields()
-        self.basicPaymentType = basicPaymentType
-        self.paymentTransactionInterfaceFactoryInterface = paymentTransactionInterfaceFactoryInterface
-        self.paymentProcessorInterfaceFactoryInterface = paymentProcessorInterfaceFactoryInterface
-        PaymentTypeUtil.getInstance().add(self)
     
+    discard
 
-    # throws Exception
-    def getPaymentTransactionInterfaceFactoryInterface(self) -> PaymentTransactionInterfaceFactoryInterface:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactoryInterface import PaymentTransactionInterfaceFactoryInterface
-        if self.paymentTransactionInterfaceFactoryInterface is None:
-            raise Exception("PaymentTransactionInterfaceFactoryInterface is Null")
-        return self.paymentTransactionInterfaceFactoryInterface
-    
+proc initPaymentType*(this: PaymentType, basicPaymentType: BasicPaymentType) =
+        this.initFieldsPaymentType()
+        this.basicPaymentType = basicPaymentType
+        this.paymentTransactionInterfaceFactoryInterface = nil
+        this.paymentProcessorInterfaceFactoryInterface = nil
+        PaymentTypeUtil.getInstance().add(this)
 
-    # throws Exception
-    def getPaymentProcessorInterfaceFactoryInterface(self) -> PaymentProcessorInterfaceFactoryInterface:
-        from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface import PaymentProcessorInterfaceFactoryInterface
-        if self.paymentProcessorInterfaceFactoryInterface is None:
-            raise Exception("PaymentProcessorInterfaceFactoryInterface is Null")
-        return self.paymentProcessorInterfaceFactoryInterface
-    
+proc newPaymentType*(basicPaymentType: BasicPaymentType): PaymentType =
+    result = PaymentType()
+    initPaymentType(result, basicPaymentType)
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        vector: BasicArrayList = BasicArrayListD()
-        vector.addAllList(self.getBasicPaymentType().toVector())
-        if self.paymentTransactionInterfaceFactoryInterface is not None:
-            vector.add(type(self.paymentTransactionInterfaceFactoryInterface).__module__ + "." + type(self.paymentTransactionInterfaceFactoryInterface).__qualname__)
-        if self.paymentProcessorInterfaceFactoryInterface is not None:
-            vector.add(type(self.paymentProcessorInterfaceFactoryInterface).__module__ + "." + type(self.paymentProcessorInterfaceFactoryInterface).__qualname__)
+proc initPaymentType*(this: PaymentType, basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface) =
+        this.initFieldsPaymentType()
+        this.basicPaymentType = basicPaymentType
+        this.paymentTransactionInterfaceFactoryInterface = paymentTransactionInterfaceFactoryInterface
+        this.paymentProcessorInterfaceFactoryInterface = paymentProcessorInterfaceFactoryInterface
+        PaymentTypeUtil.getInstance().add(this)
+
+proc newPaymentType*(basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface): PaymentType =
+    result = PaymentType()
+    initPaymentType(result, basicPaymentType, paymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface)
+
+method getPaymentTransactionInterfaceFactoryInterface*(this: PaymentType): PaymentTransactionInterfaceFactoryInterface {.base, discardable.} =
+        if (jIsNil(this.paymentTransactionInterfaceFactoryInterface)):
+            raise newJException("Exception", "PaymentTransactionInterfaceFactoryInterface is Null")
+        return this.paymentTransactionInterfaceFactoryInterface
+
+method getPaymentProcessorInterfaceFactoryInterface*(this: PaymentType): PaymentProcessorInterfaceFactoryInterface {.base, discardable.} =
+        if (jIsNil(this.paymentProcessorInterfaceFactoryInterface)):
+            raise newJException("Exception", "PaymentProcessorInterfaceFactoryInterface is Null")
+        return this.paymentProcessorInterfaceFactoryInterface
+
+method toVector*(this: PaymentType): BasicArrayList {.base, discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
+        vector.addAllList(this.getBasicPaymentType().toVector())
+        if (not jIsNil(this.paymentTransactionInterfaceFactoryInterface)):
+            vector.add(jClassName(this.paymentTransactionInterfaceFactoryInterface))
+        if (not jIsNil(this.paymentProcessorInterfaceFactoryInterface)):
+            vector.add(jClassName(this.paymentProcessorInterfaceFactoryInterface))
         return vector
-    
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.putAll(self.getBasicPaymentType().toHashMap())
-        if self.paymentTransactionInterfaceFactoryInterface is not None:
-            hashMap.put(str(PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE), type(self.paymentTransactionInterfaceFactoryInterface).__module__ + "." + type(self.paymentTransactionInterfaceFactoryInterface).__qualname__)
-        if self.paymentProcessorInterfaceFactoryInterface is not None:
-            hashMap.put(str(PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE), type(self.paymentProcessorInterfaceFactoryInterface).__module__ + "." + type(self.paymentProcessorInterfaceFactoryInterface).__qualname__)
+method toHashMap*(this: PaymentType): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.putAll(this.getBasicPaymentType().toHashMap())
+        if (not jIsNil(this.paymentTransactionInterfaceFactoryInterface)):
+            hashMap.put(PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE.toString(), jClassName(this.paymentTransactionInterfaceFactoryInterface))
+        if (not jIsNil(this.paymentProcessorInterfaceFactoryInterface)):
+            hashMap.put(PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE.toString(), jClassName(this.paymentProcessorInterfaceFactoryInterface))
         return hashMap
-    
 
-    def getBasicPaymentType(self) -> BasicPaymentType:
-        return self.basicPaymentType
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-# from org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface import PaymentProcessorInterfaceFactoryInterface
-# from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactoryInterface import PaymentTransactionInterfaceFactoryInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-
+method getBasicPaymentType*(this: PaymentType): BasicPaymentType {.base, discardable.} =
+        return this.basicPaymentType
 

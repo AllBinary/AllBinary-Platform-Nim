@@ -31,6 +31,7 @@ proc newPlatformBitmapBase*(): PlatformBitmapBase
 method getWidth*(this: PlatformBitmapBase): int32 {.base, discardable.}
 method getHeight*(this: PlatformBitmapBase): int32 {.base, discardable.}
 method getImage*(this: PlatformBitmapBase): Image {.base, discardable.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -43,6 +44,7 @@ proc NULL_PLATFORM_BITMAP_BASE*(t: typedesc[PlatformBitmapBase]): PlatformBitmap
         PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASESet = true
         PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASEValue = newPlatformBitmapBase()
     PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlatformBitmapBase(this: PlatformBitmapBase) =
@@ -65,4 +67,9 @@ method getHeight*(this: PlatformBitmapBase): int32 {.base, discardable.} =
 
 method getImage*(this: PlatformBitmapBase): Image {.base, discardable.} =
         return NullImage.NULL_IMAGEStatic
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformBitmapBase() {.used.} =
+        discard PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE
+
 

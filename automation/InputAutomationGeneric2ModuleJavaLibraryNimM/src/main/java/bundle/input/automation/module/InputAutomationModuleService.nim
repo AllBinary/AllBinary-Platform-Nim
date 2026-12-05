@@ -1,44 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package bundle.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import bundle/input/automation/module/InputAutomationModuleServiceInterface as InputAutomationModuleServiceInterfaceModule
+export InputAutomationModuleServiceInterfaceModule
 
-from bundle.input.automation.module.InputAutomationModuleServiceInterface import InputAutomationModuleServiceInterface
+type
+    InputAutomationModuleService* = ref object of InputAutomationModuleServiceInterface
+        inputAutomationModuleInterfaceArray*: JArray[InputAutomationModuleFactoryInterface]
+
+proc newInputAutomationModuleService*(inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]): InputAutomationModuleService
+proc initInputAutomationModuleService*(this: InputAutomationModuleService, inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface])
+method getInputAutomationModuleInterfaceArray*(this: InputAutomationModuleService): JArray[InputAutomationModuleFactoryInterface] {.discardable.}
+method setInputAutomationModuleInterfaceArray*(this: InputAutomationModuleService, inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]) {.base.}
 
 
-class InputAutomationModuleService(InputAutomationModuleServiceInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self.inputAutomationModuleInterfaceArray: list[InputAutomationModuleFactoryInterface] = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationModuleService(this: InputAutomationModuleService) =
     
+    discard
 
-    def __init__(self, inputAutomationModuleInterfaceArray: list[InputAutomationModuleFactoryInterface]) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self._init_fields()
-        self.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray)
-    
+proc initInputAutomationModuleService*(this: InputAutomationModuleService, inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]) =
+        this.initFieldsInputAutomationModuleService()
+        this.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray)
 
-    def getInputAutomationModuleInterfaceArray(self) -> list[InputAutomationModuleFactoryInterface]:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        return self.inputAutomationModuleInterfaceArray
-    
+proc newInputAutomationModuleService*(inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]): InputAutomationModuleService =
+    result = InputAutomationModuleService()
+    initInputAutomationModuleService(result, inputAutomationModuleInterfaceArray)
 
-    def setInputAutomationModuleInterfaceArray(self, inputAutomationModuleInterfaceArray: list[InputAutomationModuleFactoryInterface]) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self.inputAutomationModuleInterfaceArray = inputAutomationModuleInterfaceArray
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
+method getInputAutomationModuleInterfaceArray*(this: InputAutomationModuleService): JArray[InputAutomationModuleFactoryInterface] {.discardable.} =
+        return this.inputAutomationModuleInterfaceArray
 
+method setInputAutomationModuleInterfaceArray*(this: InputAutomationModuleService, inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]) {.base.} =
+        this.inputAutomationModuleInterfaceArray = inputAutomationModuleInterfaceArray
 

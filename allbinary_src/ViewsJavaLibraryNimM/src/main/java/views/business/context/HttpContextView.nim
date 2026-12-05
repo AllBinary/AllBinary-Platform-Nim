@@ -1,60 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import views/HttpComponentView as HttpComponentViewModule
+export HttpComponentViewModule
 
-from views.HttpComponentView import HttpComponentView
+type
+    HttpContextView* = ref object of HttpComponentView
+        logUtilOfHttpContextView*: LogUtil
+        commonStringsOfHttpContextView*: CommonStrings
+
+proc newHttpContextView*(transformInfoInterface: TransformInfoInterface): HttpContextView
+proc initHttpContextView*(this: HttpContextView, transformInfoInterface: TransformInfoInterface)
+method view*(this: HttpContextView): string {.discardable.}
+
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/visual/transform/ContextTransformer as ContextTransformerModule
+export ContextTransformerModule
+import org/allbinary/logic/visual/transform/data/TransformHttpRequestDocumentFactory as TransformHttpRequestDocumentFactoryModule
+export TransformHttpRequestDocumentFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class HttpContextView(HttpComponentView):
+# Java field initializers run after the base initializer
+proc initFieldsHttpContextView(this: HttpContextView) =
+    this.logUtilOfHttpContextView = LogUtil.getInstance()
+    this.commonStringsOfHttpContextView = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
+proc initHttpContextView*(this: HttpContextView, transformInfoInterface: TransformInfoInterface) =
+        initHttpComponentView(this, transformInfoInterface)
+        this.initFieldsHttpContextView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfHttpContextView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStringsOfHttpContextView.CONSTRUCTOR)
+        this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory import TransformHttpRequestDocumentFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
-        self.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(self.getPageContext(), self.getWeblisketSession()))
-    
+proc newHttpContextView*(transformInfoInterface: TransformInfoInterface): HttpContextView =
+    result = HttpContextView()
+    initHttpContextView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.visual.transform.ContextTransformer import ContextTransformer
+method view*(this: HttpContextView): string {.discardable.} =
         try:
-            self.toXmlDoc()
-            success: str = XmlDocumentHelper.toString(self.getDoc())
-            result: str = ContextTransformer(self.abeClientInformation, self.getTransformInfoInterface()).translate(success)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view", e)
+            this.toXmlDoc()
+            var success: string = XmlDocumentHelper.toString(this.getDoc())
+            var jresult: string = newContextTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success)
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfHttpContextView.put(this.commonStringsOfHttpContextView.EXCEPTION, this, "view", e)
             raise e
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.ContextTransformer import ContextTransformer
-# from org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory import TransformHttpRequestDocumentFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when declared(newHttpContextViewHook1):
+    newHttpContextViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpComponentView = newHttpContextView(transformInfoInterface)
 

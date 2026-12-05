@@ -51,6 +51,7 @@ method updateMeasurement*(this: PressStartMenuPaintable, graphics: Graphics)
 method paint*(this: PressStartMenuPaintable, graphics: Graphics)
 method setFlash*(this: PressStartMenuPaintable, flash: bool) {.base.}
 method isFlash*(this: PressStartMenuPaintable): bool {.base, discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/AppletUtil as AppletUtilModule
@@ -85,8 +86,10 @@ proc initPressStartMenuPaintable*(this: PressStartMenuPaintable) =
         this.initFieldsPressStartMenuPaintable()
         if TouchScreenFactory.getInstance().isTouch():
             this.startString = this.PRESS_START
+            discard
         elif AppletUtil.isAppletLoader(this):
             this.startString = this.KEY_START
+            discard
         else:
             this.startString = this.MENU_START
 
@@ -104,6 +107,7 @@ method paint*(this: PressStartMenuPaintable, graphics: Graphics) =
         if this.timeDelayHelper.isTimeTNT():
             if this.isFlash():
                 this.setFlash(false)
+                discard
             else:
                 this.setFlash(true)
         if this.isFlash():

@@ -1,51 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin.store.order.adjust
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
 
-from org.allbinary.business.user.modules.User import User
+type
+    AdjustOrderStoreAdminUser* = ref object of User
+
+proc newAdjustOrderStoreAdminUser*(): AdjustOrderStoreAdminUser
+proc newAdjustOrderStoreAdminUser*(userHashMap: HashMap): AdjustOrderStoreAdminUser
+proc initAdjustOrderStoreAdminUser*(this: AdjustOrderStoreAdminUser)
+proc initAdjustOrderStoreAdminUser*(this: AdjustOrderStoreAdminUser, userHashMap: HashMap)
+method validateSession*(this: AdjustOrderStoreAdminUser, weblisketSession: WeblisketSessionInterface)
+method updateSession*(this: AdjustOrderStoreAdminUser, weblisketSession: WeblisketSessionInterface)
 
 
-class AdjustOrderStoreAdminUser(User):
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initAdjustOrderStoreAdminUser*(this: AdjustOrderStoreAdminUser) =
+        initUser(this)
 
-    def _constructor0(self) -> None:
-        super().__init__()
-    
+proc newAdjustOrderStoreAdminUser*(): AdjustOrderStoreAdminUser =
+    result = AdjustOrderStoreAdminUser()
+    initAdjustOrderStoreAdminUser(result)
 
-    def _constructor1(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(userHashMap)
-    
+proc initAdjustOrderStoreAdminUser*(this: AdjustOrderStoreAdminUser, userHashMap: HashMap) =
+        initUser(this, userHashMap)
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        super().validateSession(weblisketSession)
-        self.updateSession(weblisketSession)
-    
+proc newAdjustOrderStoreAdminUser*(userHashMap: HashMap): AdjustOrderStoreAdminUser =
+    result = AdjustOrderStoreAdminUser()
+    initAdjustOrderStoreAdminUser(result, userHashMap)
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        weblisketSession.setStoreName(self.getPermissions())
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method validateSession*(this: AdjustOrderStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
+        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        this.updateSession(weblisketSession)
 
+method updateSession*(this: AdjustOrderStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
+        weblisketSession.setStoreName(this.getPermissions())
+
+when declared(newAdjustOrderStoreAdminUserHook0):
+    newAdjustOrderStoreAdminUserHook0 = proc (): User = newAdjustOrderStoreAdminUser()
+
+when declared(newAdjustOrderStoreAdminUserHook1):
+    newAdjustOrderStoreAdminUserHook1 = proc (userHashMap: HashMap): User = newAdjustOrderStoreAdminUser(userHashMap)
 

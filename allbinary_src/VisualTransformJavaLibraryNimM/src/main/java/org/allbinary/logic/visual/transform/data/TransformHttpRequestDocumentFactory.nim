@@ -1,36 +1,51 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+
+type
+    TransformHttpRequestDocumentFactory* = ref object of JObject
+
+proc newTransformHttpRequestDocumentFactory*(): TransformHttpRequestDocumentFactory
+proc initTransformHttpRequestDocumentFactory*(this: TransformHttpRequestDocumentFactory)
+proc getInstance*(t: typedesc[TransformHttpRequestDocumentFactory], pageContext: PageContext, weblisketSession: WeblisketSession): TransformDocumentInterface {.discardable.}
+
+import org/allbinary/logic/visual/transform/data/TransformHttpRequestDocument as TransformHttpRequestDocumentModule
+export TransformHttpRequestDocumentModule
 
 
+proc initTransformHttpRequestDocumentFactory*(this: TransformHttpRequestDocumentFactory) =
+        discard
+        discard
 
-class TransformHttpRequestDocumentFactory:
-    
+proc newTransformHttpRequestDocumentFactory*(): TransformHttpRequestDocumentFactory =
+    result = TransformHttpRequestDocumentFactory()
+    initTransformHttpRequestDocumentFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
+proc getInstance*(t: typedesc[TransformHttpRequestDocumentFactory], pageContext: PageContext, weblisketSession: WeblisketSession): TransformDocumentInterface {.discardable.} =
+        return TransformDocumentInterface(JObject(newTransformHttpRequestDocument(pageContext, weblisketSession)))
 
-    # throws Exception
-    @staticmethod
-    def getInstance(pageContext: PageContext, weblisketSession: WeblisketSession) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument import TransformHttpRequestDocument
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        return TransformHttpRequestDocument(pageContext, weblisketSession)
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
+when defined(jStaticCheck):
+    proc jStaticCheckTransformHttpRequestDocumentFactory() {.used.} =
+        discard TransformHttpRequestDocumentFactory.getInstance(default(PageContext), default(WeblisketSession))
 
 

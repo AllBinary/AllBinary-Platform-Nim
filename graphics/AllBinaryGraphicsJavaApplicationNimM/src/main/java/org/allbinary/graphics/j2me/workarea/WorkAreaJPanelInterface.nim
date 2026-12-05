@@ -1,78 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import java/awt/event/KeyListener as KeyListenerModule
+export KeyListenerModule
 
-from org.allbinary.graphics.j2me.workarea.KeyListener import KeyListener
+type
+    WorkAreaJPanelInterface* = ref object of KeyListener
+
+proc newWorkAreaJPanelInterface*(): WorkAreaJPanelInterface = WorkAreaJPanelInterface()
 
 
-# Java interface
-class WorkAreaJPanelInterface(KeyListener):
-    
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: WorkAreaJPanelInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def deselect(self) -> None:
-        raise NotImplementedError()
-    
+method deselect*(this: WorkAreaJPanelInterface) =
+        raise newJException("AbstractMethodError", "deselect")
 
-    def select(self) -> None:
-        raise NotImplementedError()
-    
+method select*(this: WorkAreaJPanelInterface) =
+        raise newJException("AbstractMethodError", "select")
 
-    def changeZoom(self, factor: int) -> None:
-        raise NotImplementedError()
-    
+method changeZoom*(this: WorkAreaJPanelInterface, factor: int32) =
+        raise newJException("AbstractMethodError", "changeZoom")
 
-    def explodeAll(self) -> None:
-        raise NotImplementedError()
-    
+method explodeAll*(this: WorkAreaJPanelInterface) =
+        raise newJException("AbstractMethodError", "explodeAll")
 
-    # throws Exception
-    def autoRotate(self, increments: int, totalAngle: int) -> None:
-        raise NotImplementedError()
-    
+method autoRotate*(this: WorkAreaJPanelInterface, increments: int32, totalAngle: int32) =
+        raise newJException("AbstractMethodError", "autoRotate")
 
-    # throws Exception
-    def autoExplode(self, numberOfFrames: int, explodeType: int) -> None:
-        raise NotImplementedError()
-    
+method autoExplode*(this: WorkAreaJPanelInterface, numberOfFrames: int32, explodeType: int32) =
+        raise newJException("AbstractMethodError", "autoExplode")
 
-    # throws Exception
-    def autoMirror(self) -> None:
-        raise NotImplementedError()
-    
+method autoMirror*(this: WorkAreaJPanelInterface) =
+        raise newJException("AbstractMethodError", "autoMirror")
 
-    def play(self) -> None:
-        raise NotImplementedError()
-    
+method play*(this: WorkAreaJPanelInterface) =
+        raise newJException("AbstractMethodError", "play")
 
-    def stop(self) -> None:
-        raise NotImplementedError()
-    
+method stop*(this: WorkAreaJPanelInterface) =
+        raise newJException("AbstractMethodError", "stop")
 
-    def isPlaying(self) -> bool:
-        raise NotImplementedError()
-    
+method isPlaying*(this: WorkAreaJPanelInterface): bool {.discardable.} =
+        raise newJException("AbstractMethodError", "isPlaying")
 
-    # throws Exception
-    def toDocument(self) -> Document:
-        from org.w3c.dom.Document import Document
-        raise NotImplementedError()
-# from org.w3c.dom.Document import Document
-
+method toDocument*(this: WorkAreaJPanelInterface): Document {.discardable.} =
+        raise newJException("AbstractMethodError", "toDocument")
 

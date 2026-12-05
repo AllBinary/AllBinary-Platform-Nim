@@ -27,6 +27,7 @@ proc newOpenGLFeature*(name: string): OpenGLFeature
 proc initOpenGLFeature*(this: OpenGLFeature, name: string)
 
 
+
 proc initOpenGLFeature*(this: OpenGLFeature, name: string) =
         initFeature(this, name)
 

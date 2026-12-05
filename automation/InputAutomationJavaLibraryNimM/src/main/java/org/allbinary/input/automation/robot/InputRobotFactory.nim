@@ -1,166 +1,184 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.robot
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/GraphicsDevice as GraphicsDeviceModule
+export GraphicsDeviceModule
+import java/awt/GraphicsEnvironment as GraphicsEnvironmentModule
+export GraphicsEnvironmentModule
+import java/util/Collection as CollectionModule
+export CollectionModule
+import java/util/Iterator as IteratorModule
+export IteratorModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InputRobotFactory* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        hashtable*: ABHashtable
+        helpSetListenerInterface*: HelpSetListener
+
+proc newInputRobotFactory*(): InputRobotFactory
+proc initInputRobotFactory*(this: InputRobotFactory)
+proc getInstance*(t: typedesc[InputRobotFactory]): InputRobotFactory {.discardable.}
+method addListener*(this: InputRobotFactory, helpSetListenerInterface: HelpSetListener) {.base.}
+method add*(this: InputRobotFactory, inputRobotInterface: InputRobotInterface) {.base.}
+method loadLibraries*(this: InputRobotFactory) {.base.}
+proc loadLibraries*(t: typedesc[InputRobotFactory], collection: Collection)
+proc loadLibrary*(t: typedesc[InputRobotFactory], inputRobotInterface: InputRobotInterface)
+method unloadLibraries*(this: InputRobotFactory) {.base.}
+method get*(this: InputRobotFactory): ABHashtable {.base, discardable.}
+method get*(this: InputRobotFactory, name: string): InputRobotInterface {.base, discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/java/help/JavaHelpSetNotifier as JavaHelpSetNotifierModule
+export JavaHelpSetNotifierModule
+import org/allbinary/logic/java/anyType/InterfaceUtil as InterfaceUtilModule
+export InterfaceUtilModule
+import org/allbinary/logic/system/loader/SecuredNativeLibraryInterface as SecuredNativeLibraryInterfaceModule
+export SecuredNativeLibraryInterfaceModule
+import org/allbinary/input/automation/robot/InputRobot as InputRobotModule
+export InputRobotModule
+
+var InputRobotFactory_inputRobotFactoryValue: InputRobotFactory
+var InputRobotFactory_inputRobotFactorySet = false
+proc inputRobotFactory*(t: typedesc[InputRobotFactory]): InputRobotFactory =
+    if not InputRobotFactory_inputRobotFactorySet:
+        InputRobotFactory_inputRobotFactorySet = true
+        InputRobotFactory_inputRobotFactoryValue = newInputRobotFactory()
+    InputRobotFactory_inputRobotFactoryValue
 
 
-class InputRobotFactory:
-    inputRobotFactory: InputRobotFactory = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-        self.helpSetListenerInterface: HelpSetListener = None
+# Java field initializers run after the base initializer
+proc initFieldsInputRobotFactory(this: InputRobotFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.hashtable = StdUtil.getInstance().createHashtable()
     
+    discard
 
-    # throws Exception
-    @staticmethod
-    def getInstance() -> InputRobotFactory:
+proc getInstance*(t: typedesc[InputRobotFactory]): InputRobotFactory {.discardable.} =
         return InputRobotFactory.inputRobotFactory
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.input.automation.robot.InputRobot import InputRobot
-        self._init_fields()
+proc initInputRobotFactory*(this: InputRobotFactory) =
+        this.initFieldsInputRobotFactory()
         try:
-            graphenv: GraphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
-            screens: list[GraphicsDevice] = graphenv.getScreenDevices()
-            inputRobotInterface: InputRobotInterface = None
-            for i in range(0, len(screens)):
-                inputRobotInterface = InputRobot(screens[i])
-                self.logUtil.putF("Adding Robot: " + inputRobotInterface.getName(), self, "getRobots")
-                self.get().put(inputRobotInterface.getName(), inputRobotInterface)
-            self.logUtil.putF("Number Of Robots: " + str(self.hashtable.size()), self, "getRobots")
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR)
-    
+            let graphenv: GraphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
+            let screens: JArray[GraphicsDevice] = graphenv.getScreenDevices()
+            var inputRobotInterface: InputRobotInterface = nil
+            block:
+                var i: int32 = 0
+                while i < screens.length:
+                    defer: i = i +% 1
+                    inputRobotInterface = InputRobotInterface(JObject(newInputRobot(screens[i])))
+                    this.logUtil.putF(jstr("Adding Robot: ") & jstr(inputRobotInterface.getName()), this, "getRobots")
+                    this.get().put(inputRobotInterface.getName(), inputRobotInterface)
+            this.logUtil.putF(jstr("Number Of Robots: ") & jstr(this.hashtable.size()), this, "getRobots")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR)
 
-    def addListener(self, helpSetListenerInterface: HelpSetListener) -> None:
-        self.helpSetListenerInterface = helpSetListenerInterface
-    
+proc newInputRobotFactory*(): InputRobotFactory =
+    result = InputRobotFactory()
+    initInputRobotFactory(result)
 
-    # throws Exception
-    def add(self, inputRobotInterface: InputRobotInterface) -> None:
-        from org.allbinary.logic.java.help.JavaHelpSetNotifier import JavaHelpSetNotifier
-        self.logUtil.putF("Adding InputRobotInterface: " + inputRobotInterface.getName(), self, "add")
-        self.get().put(inputRobotInterface.getName(), inputRobotInterface)
-        helpSet: HelpSet = inputRobotInterface.getHelpSet()
-        if self.helpSetListenerInterface is not None:
-            if helpSet is not None:
-                if not JavaHelpSetNotifier.isNotified(helpSet):
-                    helpSetEvent: HelpSetEvent = HelpSetEvent(self, helpSet, HelpSetEvent.HELPSET_ADDED)
-                    self.helpSetListenerInterface.helpSetAdded(helpSetEvent)
+method addListener*(this: InputRobotFactory, helpSetListenerInterface: HelpSetListener) {.base.} =
+        this.helpSetListenerInterface = helpSetListenerInterface
+
+method add*(this: InputRobotFactory, inputRobotInterface: InputRobotInterface) {.base.} =
+        this.logUtil.putF(jstr("Adding InputRobotInterface: ") & jstr(inputRobotInterface.getName()), this, "add")
+        this.get().put(inputRobotInterface.getName(), inputRobotInterface)
+        let helpSet: HelpSet = inputRobotInterface.getHelpSet()
+        if (not jIsNil(this.helpSetListenerInterface)):
+            if (not jIsNil(helpSet)):
+                if (not JavaHelpSetNotifier.isNotified(helpSet)):
+                    let helpSetEvent: HelpSetEvent = newHelpSetEvent(this, helpSet, HelpSetEvent.HELPSET_ADDED)
+                    this.helpSetListenerInterface.helpSetAdded(helpSetEvent)
             else:
-                self.logUtil.putF("Null HelpSet For: " + inputRobotInterface.getName(), self, "add")
+                this.logUtil.putF(jstr("Null HelpSet For: ") & jstr(inputRobotInterface.getName()), this, "add")
         else:
-            self.logUtil.putF("No HelpSet Listener", self, "add")
-    
+            this.logUtil.putF("No HelpSet Listener", this, "add")
 
-    # throws Exception
-    def loadLibraries(self) -> None:
-        from java.util.Set import Set
-        set: Set = self.get().keySet()
-        self.logUtil.putF("Loading Libraries", self, "loadLibraries")
-        nameArray: list[object] = set.toArray()
-        size: int = len(nameArray)
-        for index in range(0, size):
-            inputRobotInterface: InputRobotInterface = InputRobotFactory.getInstance().get(nameArray[index])
-            InputRobotFactory.loadLibrary(inputRobotInterface)
-    
+method loadLibraries*(this: InputRobotFactory) {.base.} =
+        let set: Set = this.get().keySet()
+        this.logUtil.putF("Loading Libraries", this, "loadLibraries")
+        let nameArray: JArray[JObject] = set.toArray()
+        let size: int32 = nameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var inputRobotInterface: InputRobotInterface = InputRobotFactory.getInstance().get(jstr(nameArray[index]))
+                InputRobotFactory.loadLibrary(inputRobotInterface)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def loadLibraries(collection: Collection) -> None:
-        from java.util.Collection import Collection
-        from java.util.Iterator import Iterator
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        logUtil: LogUtil = LogUtil.getInstance()
+proc loadLibraries*(t: typedesc[InputRobotFactory], collection: Collection) =
+        let logUtil: LogUtil = LogUtil.getInstance()
         logUtil.putF("Loading Libraries", "InputRobotFactory", "loadLibraries")
-        iterator: Iterator = collection.iterator()
-        while iterator.hasNext():
-            InputRobotFactory.loadLibrary(iterator.next())
-    
+        let `iterator`: Iterator = collection.`iterator`()
+        while `iterator`.hasNext():
+            InputRobotFactory.loadLibrary(InputRobotInterface(JObject(`iterator`.next())))
 
-    # throws Exception
-    @staticmethod
-    def loadLibrary(inputRobotInterface: InputRobotInterface) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
-        from org.allbinary.logic.system.loader.SecuredNativeLibraryInterface import SecuredNativeLibraryInterface
-        logUtil: LogUtil = LogUtil.getInstance()
-        if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface):
-            logUtil.putF("Loading Library: " + inputRobotInterface.getName(), "InputRobotFactory", "loadLibraries")
-            securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface
+proc loadLibrary*(t: typedesc[InputRobotFactory], inputRobotInterface: InputRobotInterface) =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        if InterfaceUtil.isImplemented("SecuredNativeLibraryInterface", inputRobotInterface):
+            logUtil.putF(jstr("Loading Library: ") & jstr(inputRobotInterface.getName()), "InputRobotFactory", "loadLibraries")
+            let securedNativeLibraryInterface: SecuredNativeLibraryInterface = SecuredNativeLibraryInterface(JObject(inputRobotInterface))
             securedNativeLibraryInterface.load()
-    
 
-    # throws Exception
-    def unloadLibraries(self) -> None:
-        from java.util.Set import Set
-        from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
-        from org.allbinary.logic.system.loader.SecuredNativeLibraryInterface import SecuredNativeLibraryInterface
-        self.logUtil.putF("Unloading Libraries", self, "unloadLibraries")
-        set: Set = self.get().keySet()
-        inputRobotInterface: InputRobotInterface = None
-        inputRobotArray: list[object] = set.toArray()
-        size: int = len(inputRobotArray)
-        for index in range(0, size):
-            inputRobotInterface = self.get(inputRobotArray[index])
-            if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface):
-                self.logUtil.putF("Unloading Library: " + inputRobotInterface.getName(), self, "unloadLibraries")
-                securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface
-                securedNativeLibraryInterface.unload()
-    
+method unloadLibraries*(this: InputRobotFactory) {.base.} =
+        this.logUtil.putF("Unloading Libraries", this, "unloadLibraries")
+        let set: Set = this.get().keySet()
+        var inputRobotInterface: InputRobotInterface = nil
+        let inputRobotArray: JArray[JObject] = set.toArray()
+        let size: int32 = inputRobotArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                inputRobotInterface = this.get(jstr(inputRobotArray[index]))
+                if InterfaceUtil.isImplemented("SecuredNativeLibraryInterface", inputRobotInterface):
+                    this.logUtil.putF(jstr("Unloading Library: ") & jstr(inputRobotInterface.getName()), this, "unloadLibraries")
+                    var securedNativeLibraryInterface: SecuredNativeLibraryInterface = SecuredNativeLibraryInterface(JObject(inputRobotInterface))
+                    securedNativeLibraryInterface.unload()
 
-    # throws Exception
-    def get(self) -> ABHashtable[object, object]:
-        from org.allbinary.util.ABHashtable import ABHashtable
-        return self.hashtable
-    
+method get*(this: InputRobotFactory): ABHashtable {.base, discardable.} =
+        return this.hashtable
 
-    # Java overloaded method: Python keeps the last definition
-    def get(self, name: str) -> InputRobotInterface:
-        self.logUtil.putF("Getting Robot: " + name, self, "getRobots")
-        return self.hashtable.get(name)
-# from java.awt.GraphicsDevice import GraphicsDevice
-# from java.awt.GraphicsEnvironment import GraphicsEnvironment
-# from java.util.Collection import Collection
-# from java.util.Iterator import Iterator
-# from java.util.Set import Set
-# from javax.help.HelpSet import HelpSet
-# from javax.help.event.HelpSetEvent import HelpSetEvent
-# from javax.help.event.HelpSetListener import HelpSetListener
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.help.JavaHelpSetNotifier import JavaHelpSetNotifier
-# from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil
-# from org.allbinary.logic.system.loader.SecuredNativeLibraryInterface import SecuredNativeLibraryInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
+method get*(this: InputRobotFactory, name: string): InputRobotInterface {.base, discardable.} =
+        this.logUtil.putF(jstr("Getting Robot: ") & jstr(name), this, "getRobots")
+        return InputRobotInterface(JObject(this.hashtable.get(name)))
 
+when defined(jStaticCheck):
+    proc jStaticCheckInputRobotFactory() {.used.} =
+        discard InputRobotFactory.getInstance()
+        InputRobotFactory.loadLibraries(default(Collection))
+        InputRobotFactory.loadLibrary(default(InputRobotInterface))
+        discard InputRobotFactory.inputRobotFactory
 
-def _InputRobotFactory_inputRobotFactory() -> object:
-    return InputRobotFactory()
-
-lazy_static(InputRobotFactory, "inputRobotFactory", _InputRobotFactory_inputRobotFactory)
 

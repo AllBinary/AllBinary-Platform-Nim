@@ -1,360 +1,349 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/money/payment/PaymentInterface as PaymentInterfaceModule
+export PaymentInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.business.user.commerce.money.payment.PaymentInterface import PaymentInterface
+type
+    Payment* = ref object of PaymentInterface
+        name*: string
+        expiration*: string
+        encryption*: string
+        number*: string
+        id*: string
+        `type`*: string
+        tenderType*: string
+        transactionType*: string
+        aba*: string
+        account*: string
+        accountType*: string
+        authorizationCode*: string
+        checkNumber*: string
+        checkType*: string
+        driversLicense*: string
+        magneticInkCheckReader*: string
+        isDefault*: bool
+
+converter jAsDomNodeInterface*(value: Payment): DomNodeInterface = cast[DomNodeInterface](value)
+proc newPayment*(payment: HashMap): Payment
+proc newPayment*(request: ServletRequest): Payment
+proc newPayment*(): Payment
+proc initPayment*(this: Payment, payment: HashMap)
+proc initPayment*(this: Payment, request: ServletRequest)
+proc initPayment*(this: Payment)
+method isValid*(this: Payment): bool {.base, discardable.}
+method setTenderType*(this: Payment, value: string) {.base.}
+method setTransactionType*(this: Payment, value: string) {.base.}
+method setAuthorizationCode*(this: Payment, value: string) {.base.}
+method setCheckType*(this: Payment, value: string) {.base.}
+method setCheckNumber*(this: Payment, value: string) {.base.}
+method setDriversLicense*(this: Payment, value: string) {.base.}
+method setMagneticInkCheckReader*(this: Payment, value: string) {.base.}
+method setAba*(this: Payment, value: string) {.base.}
+method setAccountType*(this: Payment, value: string) {.base.}
+method setName*(this: Payment, value: string)
+method setType*(this: Payment, value: string)
+method setExpiration*(this: Payment, value: string)
+method setNumber*(this: Payment, value: string)
+method getId*(this: Payment): string {.discardable.}
+method getName*(this: Payment): string {.discardable.}
+method getType*(this: Payment): string {.discardable.}
+method getExpiration*(this: Payment): string {.discardable.}
+method getEncryption*(this: Payment): string {.discardable.}
+method getNumber*(this: Payment): string {.discardable.}
+method getTenderType*(this: Payment): string {.base, discardable.}
+method getTransactionType*(this: Payment): string {.base, discardable.}
+method getAba*(this: Payment): string {.base, discardable.}
+method getAccount*(this: Payment): string {.base, discardable.}
+method getAccountType*(this: Payment): string {.base, discardable.}
+method getAuthorizationCode*(this: Payment): string {.base, discardable.}
+method getCheckNumber*(this: Payment): string {.base, discardable.}
+method getCheckType*(this: Payment): string {.base, discardable.}
+method getDriversLicense*(this: Payment): string {.base, discardable.}
+method getMagneticInkCheckReader*(this: Payment): string {.base, discardable.}
+method getLastFour*(this: Payment): string {.discardable.}
+method isDefault*(this: Payment): bool {.discardable.}
+method toHashMap*(this: Payment): HashMap {.base, discardable.}
+method toXmlNode*(this: Payment, document: Document): Node {.base, discardable.}
+method toXmlDoc*(this: Payment): Document {.base, discardable.}
+method view*(this: Payment): string {.base, discardable.}
+method toValidationInfoDoc*(this: Payment): Document {.base, discardable.}
+method toValidationInfoNode*(this: Payment, document: Document): Node {.base, discardable.}
+method validationInfo*(this: Payment): string {.base, discardable.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/crypt/SuperCrypt as SuperCryptModule
+export SuperCryptModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/business/user/commerce/money/payment/types/CreditCardType as CreditCardTypeModule
+export CreditCardTypeModule
+import org/allbinary/business/user/commerce/money/payment/PaymentData as PaymentDataModule
+export PaymentDataModule
 
 
-class Payment(PaymentInterface, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.expiration: str = None
-        self.encryption: str = None
-        self.number: str = None
-        self.id: str = None
-        self.type_: str = None
-        self.tenderType: str = None
-        self.transactionType: str = None
-        self.aba: str = None
-        self.account: str = None
-        self.accountType: str = None
-        self.authorizationCode: str = None
-        self.checkNumber: str = None
-        self.checkType: str = None
-        self.driversLicense: str = None
-        self.magneticInkCheckReader: str = None
-        self.isDefault: bool = False
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
+# Java field initializers run after the base initializer
+proc initFieldsPayment(this: Payment) =
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    this.isDefault = false
+    discard
 
-    def _constructor1(self, payment: HashMap) -> None:
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-        self._init_fields()
-        self.name = payment.get(PaymentData.NAME)
-        self.type_ = payment.get(PaymentData.TYPE)
-        self.expiration = payment.get(PaymentData.EXPIRATION)
-        self.encryption = payment.get(EntryData.getInstance().ENCRYPTION)
-        self.number = SuperCrypt(int(int(self.encryption))).decrypt(payment.get(PaymentData.NUMBER))
-        self.id = payment.get(PaymentData.ID)
-        def_: str = payment.get(EntryData.getInstance().DEFAULT)
-        if def_ is not None and ((def_ > EntryData.getInstance().DEFAULT) - (def_ < EntryData.getInstance().DEFAULT)) == 0:
-            self.isDefault = True
+proc initPayment*(this: Payment, payment: HashMap) =
+        this.initFieldsPayment()
+        this.name = jstr(payment.get(PaymentData.NAME))
+        this.`type` = jstr(payment.get(PaymentData.TYPE))
+        this.expiration = jstr(payment.get(PaymentData.EXPIRATION))
+        this.encryption = jstr(payment.get(EntryData.getInstance().ENCRYPTION))
+        this.number = jstr(newSuperCrypt(this.encryption.intValue()).decrypt(jstr(payment.get(PaymentData.NUMBERStatic))))
+        this.id = jstr(payment.get(PaymentData.ID))
+        var def: string = jstr(payment.get(EntryData.getInstance().DEFAULT))
+        if (not jIsNil(def)) and jCompareTo(def, EntryData.getInstance().DEFAULT) == 0:
+            this.isDefault = true
+            discard
         else:
-            self.isDefault = False
-        self.tenderType = payment.get(PaymentData.TENDERTYPE)
-        self.transactionType = payment.get(PaymentData.TRANSACTIONTYPE)
-        self.aba = payment.get(PaymentData.ABA)
-        self.account = payment.get(PaymentData.ACCOUNT)
-        self.accountType = payment.get(PaymentData.ACCOUNTTYPE)
-        self.authorizationCode = payment.get(PaymentData.AUTHORIZATIONCODE)
-        self.checkNumber = payment.get(PaymentData.CHECKNUMBER)
-        self.checkType = payment.get(PaymentData.CHECKTYPE)
-        self.driversLicense = payment.get(PaymentData.DRIVERSLICENSE)
-        self.magneticInkCheckReader = payment.get(PaymentData.MAGNETICINKCHECKREADER)
-    
+            this.isDefault = false
+        this.tenderType = jstr(payment.get(PaymentData.TENDERTYPE))
+        this.transactionType = jstr(payment.get(PaymentData.TRANSACTIONTYPE))
+        this.aba = jstr(payment.get(PaymentData.ABA))
+        this.account = jstr(payment.get(PaymentData.ACCOUNT))
+        this.accountType = jstr(payment.get(PaymentData.ACCOUNTTYPE))
+        this.authorizationCode = jstr(payment.get(PaymentData.AUTHORIZATIONCODE))
+        this.checkNumber = jstr(payment.get(PaymentData.CHECKNUMBER))
+        this.checkType = jstr(payment.get(PaymentData.CHECKTYPE))
+        this.driversLicense = jstr(payment.get(PaymentData.DRIVERSLICENSE))
+        this.magneticInkCheckReader = jstr(payment.get(PaymentData.MAGNETICINKCHECKREADER))
 
-    def _constructor1(self, request: ServletRequest) -> None:
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        self._init_fields()
-        self.name = request.getParameter(PaymentData.NAME)
-        self.type_ = request.getParameter(PaymentData.TYPE)
-        self.expiration = request.getParameter(PaymentData.EXPIRATION)
-        self.number = request.getParameter(PaymentData.NUMBER)
-        self.tenderType = request.getParameter(PaymentData.TENDERTYPE)
-        self.transactionType = request.getParameter(PaymentData.TRANSACTIONTYPE)
-        self.aba = request.getParameter(PaymentData.ABA)
-        self.account = request.getParameter(PaymentData.ACCOUNT)
-        self.accountType = request.getParameter(PaymentData.ACCOUNTTYPE)
-        self.authorizationCode = request.getParameter(PaymentData.AUTHORIZATIONCODE)
-        self.checkNumber = request.getParameter(PaymentData.CHECKNUMBER)
-        self.checkType = request.getParameter(PaymentData.CHECKTYPE)
-        self.driversLicense = request.getParameter(PaymentData.DRIVERSLICENSE)
-        self.magneticInkCheckReader = request.getParameter(PaymentData.MAGNETICINKCHECKREADER)
-    
+proc newPayment*(payment: HashMap): Payment =
+    result = Payment()
+    initPayment(result, payment)
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-    
+proc initPayment*(this: Payment, request: ServletRequest) =
+        this.initFieldsPayment()
+        this.name = request.getParameter(PaymentData.NAME)
+        this.`type` = request.getParameter(PaymentData.TYPE)
+        this.expiration = request.getParameter(PaymentData.EXPIRATION)
+        this.number = request.getParameter(PaymentData.NUMBERStatic)
+        this.tenderType = request.getParameter(PaymentData.TENDERTYPE)
+        this.transactionType = request.getParameter(PaymentData.TRANSACTIONTYPE)
+        this.aba = request.getParameter(PaymentData.ABA)
+        this.account = request.getParameter(PaymentData.ACCOUNT)
+        this.accountType = request.getParameter(PaymentData.ACCOUNTTYPE)
+        this.authorizationCode = request.getParameter(PaymentData.AUTHORIZATIONCODE)
+        this.checkNumber = request.getParameter(PaymentData.CHECKNUMBER)
+        this.checkType = request.getParameter(PaymentData.CHECKTYPE)
+        this.driversLicense = request.getParameter(PaymentData.DRIVERSLICENSE)
+        this.magneticInkCheckReader = request.getParameter(PaymentData.MAGNETICINKCHECKREADER)
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        aFalse: bool = False
-        if self.name is None or ((self.name > stringUtil.EMPTY_STRING) - (self.name < stringUtil.EMPTY_STRING)) == 0:
+proc newPayment*(request: ServletRequest): Payment =
+    result = Payment()
+    initPayment(result, request)
+
+proc initPayment*(this: Payment) =
+        this.initFieldsPayment()
+        discard
+
+proc newPayment*(): Payment =
+    result = Payment()
+    initPayment(result)
+
+method isValid*(this: Payment): bool {.base, discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var aFalse: bool = false
+        if (jIsNil(this.name)) or jCompareTo(this.name, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.type_ is None or ((self.type_ > stringUtil.EMPTY_STRING) - (self.type_ < stringUtil.EMPTY_STRING)) == 0:
+        if (jIsNil(this.`type`)) or jCompareTo(this.`type`, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.expiration is None or ((self.expiration > stringUtil.EMPTY_STRING) - (self.expiration < stringUtil.EMPTY_STRING)) == 0:
+        if (jIsNil(this.expiration)) or jCompareTo(this.expiration, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.number is None or ((self.number > stringUtil.EMPTY_STRING) - (self.number < stringUtil.EMPTY_STRING)) == 0:
+        if (jIsNil(this.number)) or jCompareTo(this.number, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if len(self.number) > org.allbinary.business.user.commerce.money.payment.types.CreditCardType.MAXLEN:
+        if jLength(this.number) > CreditCardType.MAXLEN:
             return aFalse
-        return True
-    
+        return true
 
-    def setTenderType(self, value: str) -> None:
-        self.tenderType = value
-    
+method setTenderType*(this: Payment, value: string) {.base.} =
+        this.tenderType = value
 
-    def setTransactionType(self, value: str) -> None:
-        self.transactionType = value
-    
+method setTransactionType*(this: Payment, value: string) {.base.} =
+        this.transactionType = value
 
-    def setAuthorizationCode(self, value: str) -> None:
-        self.authorizationCode = value
-    
+method setAuthorizationCode*(this: Payment, value: string) {.base.} =
+        this.authorizationCode = value
 
-    def setCheckType(self, value: str) -> None:
-        self.checkType = value
-    
+method setCheckType*(this: Payment, value: string) {.base.} =
+        this.checkType = value
 
-    def setCheckNumber(self, value: str) -> None:
-        self.checkNumber = value
-    
+method setCheckNumber*(this: Payment, value: string) {.base.} =
+        this.checkNumber = value
 
-    def setDriversLicense(self, value: str) -> None:
-        self.driversLicense = value
-    
+method setDriversLicense*(this: Payment, value: string) {.base.} =
+        this.driversLicense = value
 
-    def setMagneticInkCheckReader(self, value: str) -> None:
-        self.magneticInkCheckReader = value
-    
+method setMagneticInkCheckReader*(this: Payment, value: string) {.base.} =
+        this.magneticInkCheckReader = value
 
-    def setAba(self, value: str) -> None:
-        self.aba = value
-    
+method setAba*(this: Payment, value: string) {.base.} =
+        this.aba = value
 
-    def setAccountType(self, value: str) -> None:
-        self.accountType = value
-    
+method setAccountType*(this: Payment, value: string) {.base.} =
+        this.accountType = value
 
-    def setName(self, value: str) -> None:
-        self.name = value
-    
+method setName*(this: Payment, value: string) =
+        this.name = value
 
-    def setType(self, value: str) -> None:
-        self.type_ = value
-    
+method setType*(this: Payment, value: string) =
+        this.`type` = value
 
-    def setExpiration(self, value: str) -> None:
-        self.expiration = value
-    
+method setExpiration*(this: Payment, value: string) =
+        this.expiration = value
 
-    def setNumber(self, value: str) -> None:
-        self.number = value
-    
+method setNumber*(this: Payment, value: string) =
+        this.number = value
 
-    def getId(self) -> str:
-        return self.id
-    
+method getId*(this: Payment): string {.discardable.} =
+        return this.id
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: Payment): string {.discardable.} =
+        return this.name
 
-    def getType(self) -> str:
-        return self.type_
-    
+method getType*(this: Payment): string {.discardable.} =
+        return this.`type`
 
-    def getExpiration(self) -> str:
-        return self.expiration
-    
+method getExpiration*(this: Payment): string {.discardable.} =
+        return this.expiration
 
-    def getEncryption(self) -> str:
-        return self.encryption
-    
+method getEncryption*(this: Payment): string {.discardable.} =
+        return this.encryption
 
-    def getNumber(self) -> str:
-        return self.number
-    
+method getNumber*(this: Payment): string {.discardable.} =
+        return this.number
 
-    def getTenderType(self) -> str:
-        return self.tenderType
-    
+method getTenderType*(this: Payment): string {.base, discardable.} =
+        return this.tenderType
 
-    def getTransactionType(self) -> str:
-        return self.transactionType
-    
+method getTransactionType*(this: Payment): string {.base, discardable.} =
+        return this.transactionType
 
-    def getAba(self) -> str:
-        return self.aba
-    
+method getAba*(this: Payment): string {.base, discardable.} =
+        return this.aba
 
-    def getAccount(self) -> str:
-        return self.account
-    
+method getAccount*(this: Payment): string {.base, discardable.} =
+        return this.account
 
-    def getAccountType(self) -> str:
-        return self.accountType
-    
+method getAccountType*(this: Payment): string {.base, discardable.} =
+        return this.accountType
 
-    def getAuthorizationCode(self) -> str:
-        return self.authorizationCode
-    
+method getAuthorizationCode*(this: Payment): string {.base, discardable.} =
+        return this.authorizationCode
 
-    def getCheckNumber(self) -> str:
-        return self.checkNumber
-    
+method getCheckNumber*(this: Payment): string {.base, discardable.} =
+        return this.checkNumber
 
-    def getCheckType(self) -> str:
-        return self.checkType
-    
+method getCheckType*(this: Payment): string {.base, discardable.} =
+        return this.checkType
 
-    def getDriversLicense(self) -> str:
-        return self.driversLicense
-    
+method getDriversLicense*(this: Payment): string {.base, discardable.} =
+        return this.driversLicense
 
-    def getMagneticInkCheckReader(self) -> str:
-        return self.magneticInkCheckReader
-    
+method getMagneticInkCheckReader*(this: Payment): string {.base, discardable.} =
+        return this.magneticInkCheckReader
 
-    def getLastFour(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        if len(self.number) > PaymentData.MIN and len(self.number) <= PaymentData.MAX:
-            return self.number[len(self.number) - 4:]
+method getLastFour*(this: Payment): string {.discardable.} =
+        if jLength(this.number) > PaymentData.MIN and jLength(this.number) <= PaymentData.MAX:
+            return jSubstring(this.number, jLength(this.number) -% 4)
         else:
             return "Invalid #"
-    
 
-    def isDefault(self) -> bool:
-        return self.isDefault
-    
+method isDefault*(this: Payment): bool {.discardable.} =
+        return this.isDefault
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(PaymentData.NAME, self.name)
-        hashMap.put(PaymentData.TYPE, self.type_)
-        hashMap.put(PaymentData.EXPIRATION, self.expiration)
-        hashMap.put(PaymentData.NUMBER, self.getLastFour())
-        hashMap.put(PaymentData.TENDERTYPE, self.tenderType)
-        hashMap.put(PaymentData.TRANSACTIONTYPE, self.transactionType)
-        hashMap.put(PaymentData.ABA, self.aba)
-        hashMap.put(PaymentData.ACCOUNT, self.account)
-        hashMap.put(PaymentData.ACCOUNTTYPE, self.accountType)
-        hashMap.put(PaymentData.AUTHORIZATIONCODE, self.authorizationCode)
-        hashMap.put(PaymentData.CHECKNUMBER, self.checkNumber)
-        hashMap.put(PaymentData.DRIVERSLICENSE, self.driversLicense)
-        hashMap.put(PaymentData.MAGNETICINKCHECKREADER, self.magneticInkCheckReader)
-        if self.isDefault:
+method toHashMap*(this: Payment): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(PaymentData.NAME, this.name)
+        hashMap.put(PaymentData.TYPE, this.`type`)
+        hashMap.put(PaymentData.EXPIRATION, this.expiration)
+        hashMap.put(PaymentData.NUMBERStatic, this.getLastFour())
+        hashMap.put(PaymentData.TENDERTYPE, this.tenderType)
+        hashMap.put(PaymentData.TRANSACTIONTYPE, this.transactionType)
+        hashMap.put(PaymentData.ABA, this.aba)
+        hashMap.put(PaymentData.ACCOUNT, this.account)
+        hashMap.put(PaymentData.ACCOUNTTYPE, this.accountType)
+        hashMap.put(PaymentData.AUTHORIZATIONCODE, this.authorizationCode)
+        hashMap.put(PaymentData.CHECKNUMBER, this.checkNumber)
+        hashMap.put(PaymentData.DRIVERSLICENSE, this.driversLicense)
+        hashMap.put(PaymentData.MAGNETICINKCHECKREADER, this.magneticInkCheckReader)
+        if this.isDefault:
             hashMap.put(EntryData.getInstance().DEFAULT, EntryData.getInstance().DEFAULT)
+            discard
         else:
             hashMap.put(EntryData.getInstance().DEFAULT, StringUtil.getInstance().EMPTY_STRING)
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = self.toHashMap()
-        node: Node = ModDomHelper.createNameValueNodes(document, PaymentData.PAYMENT, hashMap)
+method toXmlNode*(this: Payment, document: Document): Node {.base, discardable.} =
+        var hashMap: HashMap = this.toHashMap()
+        var node: Node = ModDomHelper.createNameValueNodes(document, PaymentData.PAYMENT, hashMap)
         return node
-    
 
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toXmlDoc*(this: Payment): Document {.base, discardable.} =
+        return nil
 
-    def view(self) -> str:
-        return None
-    
+method view*(this: Payment): string {.base, discardable.} =
+        return ""
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: Payment): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: Payment, document: Document): Node {.base, discardable.} =
+        return nil
 
-    def validationInfo(self) -> str:
-        return None
-# from java.util.HashMap import HashMap
-# from javax.servlet.ServletRequest import ServletRequest
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method validationInfo*(this: Payment): string {.base, discardable.} =
+        return ""
 

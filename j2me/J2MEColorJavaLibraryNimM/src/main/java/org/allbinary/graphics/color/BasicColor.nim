@@ -41,6 +41,7 @@ method getRedComponent*(this: BasicColor): float32 {.base, discardable.}
 method getGreenComponent*(this: BasicColor): float32 {.base, discardable.}
 method getBlueComponent*(this: BasicColor): float32 {.base, discardable.}
 method getAlphaComponent*(this: BasicColor): float32 {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/graphics/color/BasicColorUtil as BasicColorUtilModule
@@ -69,22 +70,23 @@ proc initBasicColor*(this: BasicColor, alphaValue: int32, value: int32, name: st
         if basicColorUtil.isAlpha:
             if basicColorUtil.ffOpaque:
                 tempValue = alphaValue or value
+                discard
             else:
                 tempValue = 0x00000000 or value
         else:
             tempValue = value
         var alphaInt: int32 = ((ashr(tempValue, 24)) and 255)
         this.alpha = jToInt16(alphaInt)
-        this.alphaComponent = (float32(alphaInt)) / 255'f32
+        this.alphaComponent = (float32(alphaInt)) / float32(255'f32)
         var redInt: int32 = ((ashr(tempValue, 16)) and 255)
         this.red = jToInt16(redInt)
-        this.redComponent = (float32(redInt)) / 255'f32
+        this.redComponent = (float32(redInt)) / float32(255'f32)
         var greenInt: int32 = ((ashr(tempValue, 8)) and 255)
         this.green = jToInt16(greenInt)
-        this.greenComponent = (float32(greenInt)) / 255'f32
+        this.greenComponent = (float32(greenInt)) / float32(255'f32)
         var blueInt: int32 = ((tempValue) and 255)
         this.blue = jToInt16(blueInt)
-        this.blueComponent = (float32(blueInt)) / 255'f32
+        this.blueComponent = (float32(blueInt)) / float32(255'f32)
         this.value = tempValue
 
 proc newBasicColor*(alphaValue: int32, value: int32, name: string): BasicColor =

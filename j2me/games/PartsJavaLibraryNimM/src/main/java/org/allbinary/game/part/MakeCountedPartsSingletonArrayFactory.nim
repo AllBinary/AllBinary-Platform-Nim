@@ -32,6 +32,7 @@ type
 proc newMakeCountedPartsSingletonArrayFactory*(): MakeCountedPartsSingletonArrayFactory
 proc getInstance*(t: typedesc[MakeCountedPartsSingletonArrayFactory]): MakeCountedPartsSingletonArrayFactory {.discardable.}
 method getUpdated*(this: MakeCountedPartsSingletonArrayFactory, partInterfaceArray: JArray[PartInterface]): JArray[PartInterface] {.base, discardable.}
+
 import org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory as CountedPickedUpLayerInterfaceFactoryModule
 export CountedPickedUpLayerInterfaceFactoryModule
 import org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryPool as CountedPickedUpLayerInterfaceFactoryPoolModule
@@ -54,6 +55,7 @@ proc instance*(t: typedesc[MakeCountedPartsSingletonArrayFactory]): MakeCountedP
         MakeCountedPartsSingletonArrayFactory_instanceSet = true
         MakeCountedPartsSingletonArrayFactory_instanceValue = newMakeCountedPartsSingletonArrayFactory()
     MakeCountedPartsSingletonArrayFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMakeCountedPartsSingletonArrayFactory(this: MakeCountedPartsSingletonArrayFactory) =
@@ -102,4 +104,10 @@ method getUpdated*(this: MakeCountedPartsSingletonArrayFactory, partInterfaceArr
                 defer: index = index +% 1
                 newPartInterfaceArray[index] = PartInterface(JObject(this.list.get(index)))
         return newPartInterfaceArray
+
+when defined(jStaticCheck):
+    proc jStaticCheckMakeCountedPartsSingletonArrayFactory() {.used.} =
+        discard MakeCountedPartsSingletonArrayFactory.getInstance()
+        discard MakeCountedPartsSingletonArrayFactory.instance
+
 

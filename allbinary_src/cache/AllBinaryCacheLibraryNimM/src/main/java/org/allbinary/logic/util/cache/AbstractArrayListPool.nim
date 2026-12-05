@@ -40,6 +40,7 @@ method clear*(this: AbstractArrayListPool)
 method remove*(this: AbstractArrayListPool, key: JObject): CacheableInterface {.discardable.}
 method add*(this: AbstractArrayListPool, cacheableInterface: CacheableInterface)
 method addArray*(this: AbstractArrayListPool, cacheableInterfaces: JArray[CacheableInterface])
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 

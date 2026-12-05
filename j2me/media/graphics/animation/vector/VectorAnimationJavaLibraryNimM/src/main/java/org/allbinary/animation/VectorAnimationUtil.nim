@@ -29,6 +29,7 @@ proc getInstance*(t: typedesc[VectorAnimationUtil]): VectorAnimationUtil {.disca
 method toAnimationArrayFromListOfPointListWithPointsPerFrame*(this: VectorAnimationUtil, vector: BasicArrayList, pointsPerFrame: int32): JArray[JArray[JArray[int32]]] {.base, discardable.}
 method toAnimationArrayFromListOfPointList*(this: VectorAnimationUtil, vector: BasicArrayList): JArray[JArray[JArray[int32]]] {.base, discardable.}
 method toFrameArrayFromPointBasicArrayList*(this: VectorAnimationUtil, list: BasicArrayList): JArray[JArray[int32]] {.base, discardable.}
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[VectorAnimationUtil]): VectorAnimationUtil =
         VectorAnimationUtil_instanceSet = true
         VectorAnimationUtil_instanceValue = newVectorAnimationUtil()
     VectorAnimationUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[VectorAnimationUtil]): VectorAnimationUtil {.discardable.} =
         return VectorAnimationUtil.instance
@@ -101,4 +103,10 @@ method toFrameArrayFromPointBasicArrayList*(this: VectorAnimationUtil, list: Bas
                 points[index][0] = nextPoint.getX()
                 points[index][1] = nextPoint.getY()
         return points
+
+when defined(jStaticCheck):
+    proc jStaticCheckVectorAnimationUtil() {.used.} =
+        discard VectorAnimationUtil.getInstance()
+        discard VectorAnimationUtil.instance
+
 

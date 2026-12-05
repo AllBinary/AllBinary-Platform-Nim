@@ -1,36 +1,61 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/Point as PointModule
+export PointModule
+import org/allbinary/input/automation/Rectangle as RectangleModule
+export RectangleModule
+
+type
+    PointHelper* = ref object of JObject
+
+proc newPointHelper*(): PointHelper
+proc initPointHelper*(this: PointHelper)
+proc getCenterPoint*(t: typedesc[PointHelper], rectangle: Rectangle): Point {.discardable.}
+
+var PointHelper_twoValue: float64
+var PointHelper_twoSet = false
+proc two*(t: typedesc[PointHelper]): float64 =
+    if not PointHelper_twoSet:
+        PointHelper_twoSet = true
+        PointHelper_twoValue = 2.0
+    PointHelper_twoValue
+
+import org/allbinary/input/automation/PointFactory as PointFactoryModule
+export PointFactoryModule
 
 
+proc initPointHelper*(this: PointHelper) =
+        discard
+        discard
 
-class PointHelper:
-    two: float = 2.0
-    
+proc newPointHelper*(): PointHelper =
+    result = PointHelper()
+    initPointHelper(result)
 
-    def __init__(self) -> None:
-        pass
-    
+proc getCenterPoint*(t: typedesc[PointHelper], rectangle: Rectangle): Point {.discardable.} =
+        var x: float64 = float64(float64(rectangle.getX())) + float64(float64(rectangle.getWidth())) / PointHelper.two
+        var y: float64 = float64(float64(rectangle.getY())) + float64(float64(rectangle.getHeight())) / PointHelper.two
+        return PointFactory.getInstance(jToInt32(float64(x)), jToInt32(float64(y)))
 
-    @staticmethod
-    def getCenterPoint(rectangle: Rectangle) -> Point:
-        from org.allbinary.input.automation.PointFactory import PointFactory
-        x: float = rectangle.getX() + rectangle.getWidth() / PointHelper.two
-        y: float = rectangle.getY() + rectangle.getHeight() / PointHelper.two
-        return PointFactory.getInstance(int(x), int(y))
-# from java.awt import *
+when defined(jStaticCheck):
+    proc jStaticCheckPointHelper() {.used.} =
+        discard PointHelper.getCenterPoint(default(Rectangle))
 
 

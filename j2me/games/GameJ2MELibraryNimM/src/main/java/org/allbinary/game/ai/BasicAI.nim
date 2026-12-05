@@ -57,6 +57,7 @@ method getGameInput*(this: BasicAI): GameInput {.base, discardable.}
 method getName*(this: BasicAI): string {.base, discardable.}
 method toString*(this: BasicAI): string {.discardable.}
 method getSourceId*(this: BasicAI): int32 {.discardable.}
+
 import org/allbinary/game/displayable/canvas/CanvasUtil as CanvasUtilModule
 export CanvasUtilModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -73,6 +74,7 @@ proc AI_VISITOR*(t: typedesc[BasicAI]): int32 =
         BasicAI_AI_VISITORSet = true
         BasicAI_AI_VISITORValue = SmallIntegerSingletonFactory.getInstance().getAt(2)
     BasicAI_AI_VISITORValue
+
 var BasicAI_IDValue: int32
 var BasicAI_IDSet = false
 proc ID*(t: typedesc[BasicAI]): int32 =
@@ -80,6 +82,7 @@ proc ID*(t: typedesc[BasicAI]): int32 =
         BasicAI_IDSet = true
         BasicAI_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(1)
     BasicAI_IDValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicAI(this: BasicAI) =
@@ -133,6 +136,12 @@ method toString*(this: BasicAI): string {.discardable.} =
 
 method getSourceId*(this: BasicAI): int32 {.discardable.} =
         return 1
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicAI() {.used.} =
+        discard BasicAI.AI_VISITOR
+        discard BasicAI.ID
+
 
 when declared(newBasicAIHook2):
     newBasicAIHook2 = proc (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligence = newBasicAI(ownerLayerInterface, gameInput)

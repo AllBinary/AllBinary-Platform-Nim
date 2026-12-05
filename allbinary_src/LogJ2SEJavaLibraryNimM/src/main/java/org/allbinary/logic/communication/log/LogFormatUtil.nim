@@ -54,6 +54,7 @@ method get*(this: LogFormatUtil, className: string, functionName: string, specia
 method getS*(this: LogFormatUtil, className: string, functionName: string, specialMessage: string): string {.base, discardable.}
 method getF*(this: LogFormatUtil, className: string, functionName: string): StringMaker {.base, discardable.}
 method getO*(this: LogFormatUtil, exception: JObject): string {.base, discardable.}
+
 import org/allbinary/string/CommonLabels as CommonLabelsModule
 export CommonLabelsModule
 
@@ -64,6 +65,7 @@ proc instance*(t: typedesc[LogFormatUtil]): LogFormatUtil =
         LogFormatUtil_instanceSet = true
         LogFormatUtil_instanceValue = newLogFormatUtil()
     LogFormatUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLogFormatUtil(this: LogFormatUtil) =
@@ -127,9 +129,16 @@ method getO*(this: LogFormatUtil, exception: JObject): string {.base, discardabl
             stringBuffer.append(this.STACK_TRACE)
             if (not jSame(exception, this.nullUtil.NULL_OBJECT)):
                 stringBuffer.append(this.exceptionUtil.getStackTrace(jAsException(exception)))
+                discard
             else:
                 stringBuffer.append(this.stringUtil.NULL_STRING)
             return stringBuffer.toString()
         else:
             return StringUtil.getInstance().EMPTY_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogFormatUtil() {.used.} =
+        discard LogFormatUtil.getInstance()
+        discard LogFormatUtil.instance
+
 

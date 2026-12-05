@@ -26,8 +26,9 @@ type
 proc newABStack*(): ABStack
 
 
+
 proc initABStack*(this: ABStack) =
-    initStack(this)
+    when declared(initStack): initStack(this)
 
 proc newABStack*(): ABStack =
     result = ABStack()

@@ -37,6 +37,7 @@ method removeAllListeners*(this: UpGameKeyEventHandler)
 method removeListenerSingleThreaded*(this: UpGameKeyEventHandler, eventListenerInterface: EventListenerInterface)
 method removeListener*(this: UpGameKeyEventHandler, eventListenerInterface: EventListenerInterface)
 
+
 var UpGameKeyEventHandler_instanceValue: UpGameKeyEventHandler
 var UpGameKeyEventHandler_instanceSet = false
 proc instance*(t: typedesc[UpGameKeyEventHandler]): UpGameKeyEventHandler =
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[UpGameKeyEventHandler]): UpGameKeyEventHandler =
         UpGameKeyEventHandler_instanceSet = true
         UpGameKeyEventHandler_instanceValue = newUpGameKeyEventHandler()
     UpGameKeyEventHandler_instanceValue
+
 var UpGameKeyEventHandler_instanceArrayValue: JArray[UpGameKeyEventHandlerBase]
 var UpGameKeyEventHandler_instanceArraySet = false
 proc instanceArray*(t: typedesc[UpGameKeyEventHandler]): JArray[UpGameKeyEventHandlerBase] =
@@ -51,6 +53,7 @@ proc instanceArray*(t: typedesc[UpGameKeyEventHandler]): JArray[UpGameKeyEventHa
         UpGameKeyEventHandler_instanceArraySet = true
         UpGameKeyEventHandler_instanceArrayValue = newJArrayFromRefs[UpGameKeyEventHandlerBase](newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase())
     UpGameKeyEventHandler_instanceArrayValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsUpGameKeyEventHandler(this: UpGameKeyEventHandler) =
@@ -99,6 +102,13 @@ method removeListener*(this: UpGameKeyEventHandler, eventListenerInterface: Even
             while index >= 0:
                 defer: index = index -% 1
                 UpGameKeyEventHandler.instanceArray[index].removeListener(eventListenerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckUpGameKeyEventHandler() {.used.} =
+        discard UpGameKeyEventHandler.getInstance()
+        discard UpGameKeyEventHandler.instance
+        discard UpGameKeyEventHandler.instanceArray
+
 
 when declared(newUpGameKeyEventHandlerHook0):
     newUpGameKeyEventHandlerHook0 = proc (): UpGameKeyEventHandlerBase = newUpGameKeyEventHandler()

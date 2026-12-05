@@ -23,6 +23,9 @@ export AllBinaryEventObjectModule
 type
     EventListenerInterface* = ref object of JObject
 
+proc newEventListenerInterface*(): EventListenerInterface = EventListenerInterface()
+
+
 
 method onEvent*(this: EventListenerInterface, eventObject: AllBinaryEventObject) {.base.} =
         raise newJException("AbstractMethodError", "onEvent")

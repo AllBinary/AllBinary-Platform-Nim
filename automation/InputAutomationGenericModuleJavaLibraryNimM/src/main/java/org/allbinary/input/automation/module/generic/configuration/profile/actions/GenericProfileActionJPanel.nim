@@ -1,165 +1,168 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScriptJPanel as GenericProfileActionScriptJPanelModule
+export GenericProfileActionScriptJPanelModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionJPanel_Anon_initComponents_1 as GenericProfileActionJPanel_Anon_initComponents_1Module
+export GenericProfileActionJPanel_Anon_initComponents_1Module
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionJPanel_Anon_initComponents_2 as GenericProfileActionJPanel_Anon_initComponents_2Module
+export GenericProfileActionJPanel_Anon_initComponents_2Module
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionJPanel_Anon_initComponents_3 as GenericProfileActionJPanel_Anon_initComponents_3Module
+export GenericProfileActionJPanel_Anon_initComponents_3Module
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileAction as GenericProfileActionModule
+export GenericProfileActionModule
 
-from org.allbinary.input.automation.module.generic.configuration.profile.actions.JPanel import JPanel
+type
+    GenericProfileActionJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        genericProfileAction*: GenericProfileAction
+        genericProfileActionScriptJPanel*: GenericProfileActionScriptJPanel
+        blankProfileActionScriptJPanel*: JPanel
+        genericProfileActionScriptJScrollPane*: JScrollPane
+        ifJLabel*: JLabel
+        newAlwaysJButton*: JButton
+        newColorAtJButton*: JButton
+        newTimeIntervalJButton*: JButton
+
+proc newGenericProfileActionJPanel*(): GenericProfileActionJPanel
+proc initGenericProfileActionJPanel*(this: GenericProfileActionJPanel)
+method updateProfileActionUI*(this: GenericProfileActionJPanel)
+method getGenericProfileAction*(this: GenericProfileActionJPanel): GenericProfileAction {.discardable.}
+method setGenericProfileAction*(this: GenericProfileActionJPanel, genericProfileAction: GenericProfileAction)
+method getGenericProfileActionScriptJPanel*(this: GenericProfileActionJPanel): GenericProfileActionScriptJPanel {.discardable.}
+method setGenericProfileActionScriptJPanel*(this: GenericProfileActionJPanel, genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel)
+method initComponents*(this: GenericProfileActionJPanel)
+method newTimeIntervalJButtonActionPerformed*(this: GenericProfileActionJPanel, evt: ActionEvent)
+method newAlwaysJButtonActionPerformed*(this: GenericProfileActionJPanel, evt: ActionEvent)
+method newColorAtJButtonActionPerformed*(this: GenericProfileActionJPanel, evt: ActionEvent)
+
+import org/allbinary/input/automation/actions/script/JTreeInterfaceFactory as JTreeInterfaceFactoryModule
+export JTreeInterfaceFactoryModule
+import org/allbinary/input/automation/actions/script/condition/AlwaysActionScriptCondition as AlwaysActionScriptConditionModule
+export AlwaysActionScriptConditionModule
+import org/allbinary/input/automation/actions/script/condition/ColorAtActionScriptCondition as ColorAtActionScriptConditionModule
+export ColorAtActionScriptConditionModule
+import org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionInterface as ProfileActionScriptConditionInterfaceModule
+export ProfileActionScriptConditionInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/TimeIntervalActionScriptCondition as TimeIntervalActionScriptConditionModule
+export TimeIntervalActionScriptConditionModule
 
 
-class GenericProfileActionJPanel(JPanel):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel import GenericProfileActionScriptJPanel
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.genericProfileAction: GenericProfileAction = None
-        self.genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel = None
-        self.blankProfileActionScriptJPanel: JPanel = None
-        self.genericProfileActionScriptJScrollPane: JScrollPane = None
-        self.ifJLabel: JLabel = None
-        self.newAlwaysJButton: JButton = None
-        self.newColorAtJButton: JButton = None
-        self.newTimeIntervalJButton: JButton = None
+# Java field initializers run after the base initializer
+proc initFieldsGenericProfileActionJPanel(this: GenericProfileActionJPanel) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
     
+    
+    
+    
+    
+    
+    
+    discard
 
-    def updateProfileActionUI(self) -> None:
-        from org.allbinary.input.automation.actions.script.JTreeInterfaceFactory import JTreeInterfaceFactory
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel import GenericProfileActionScriptJPanel
-        self.blankProfileActionScriptJPanel.removeAll()
-        genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel = GenericProfileActionScriptJPanel()
+proc initGenericProfileActionJPanel*(this: GenericProfileActionJPanel) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsGenericProfileActionJPanel()
+        this.initComponents()
+
+proc newGenericProfileActionJPanel*(): GenericProfileActionJPanel =
+    result = GenericProfileActionJPanel()
+    initGenericProfileActionJPanel(result)
+
+method updateProfileActionUI*(this: GenericProfileActionJPanel) =
+        this.blankProfileActionScriptJPanel.removeAll()
+        let genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel = newGenericProfileActionScriptJPanel()
         JTreeInterfaceFactory.getInstance().set(genericProfileActionScriptJPanel)
-        self.setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel)
-        self.getGenericProfileActionScriptJPanel().setGenericProfileActionScript(self.getGenericProfileAction().getGenericProfileActionScript())
-        self.getGenericProfileActionScriptJPanel().updateJTree()
-        layout: GroupLayout = self.blankProfileActionScriptJPanel.getLayout()
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(self.getGenericProfileActionScriptJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(self.getGenericProfileActionScriptJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        self.logUtil.putF("Updated UI", self, "updateUI")
-    
+        this.setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel)
+        this.getGenericProfileActionScriptJPanel().setGenericProfileActionScript(this.getGenericProfileAction().getGenericProfileActionScript())
+        this.getGenericProfileActionScriptJPanel().updateJTree()
+        var layout: GroupLayout = GroupLayout(JObject(this.blankProfileActionScriptJPanel.getLayout()))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+        this.logUtil.putF("Updated UI", this, "updateUI")
 
-    def getGenericProfileAction(self) -> GenericProfileAction:
-        return self.genericProfileAction
-    
+method getGenericProfileAction*(this: GenericProfileActionJPanel): GenericProfileAction {.discardable.} =
+        return this.genericProfileAction
 
-    def setGenericProfileAction(self, genericProfileAction: GenericProfileAction) -> None:
-        self.genericProfileAction = genericProfileAction
-    
+method setGenericProfileAction*(this: GenericProfileActionJPanel, genericProfileAction: GenericProfileAction) =
+        this.genericProfileAction = genericProfileAction
 
-    def getGenericProfileActionScriptJPanel(self) -> GenericProfileActionScriptJPanel:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel import GenericProfileActionScriptJPanel
-        return self.genericProfileActionScriptJPanel
-    
+method getGenericProfileActionScriptJPanel*(this: GenericProfileActionJPanel): GenericProfileActionScriptJPanel {.discardable.} =
+        return this.genericProfileActionScriptJPanel
 
-    def setGenericProfileActionScriptJPanel(self, genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel import GenericProfileActionScriptJPanel
-        self.genericProfileActionScriptJPanel = genericProfileActionScriptJPanel
-    
+method setGenericProfileActionScriptJPanel*(this: GenericProfileActionJPanel, genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel) =
+        this.genericProfileActionScriptJPanel = genericProfileActionScriptJPanel
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.JScrollPane import JScrollPane
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.JPanel import JPanel
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.JLabel import JLabel
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.JButton import JButton
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.JButton import JButton
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.JButton import JButton
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.Dimension import Dimension
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.Dimension import Dimension
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.Dimension import Dimension
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.Dimension import Dimension
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GroupLayout import GroupLayout
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.ActionListener import ActionListener
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.ActionListener import ActionListener
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.ActionListener import ActionListener
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GroupLayout import GroupLayout
-        self.genericProfileActionScriptJScrollPane = JScrollPane()
-        self.blankProfileActionScriptJPanel = JPanel()
-        self.ifJLabel = JLabel()
-        self.newColorAtJButton = JButton()
-        self.newTimeIntervalJButton = JButton()
-        self.newAlwaysJButton = JButton()
-        self.setMinimumSize(Dimension(440, 275))
-        self.setPreferredSize(Dimension(440, 275))
-        self.genericProfileActionScriptJScrollPane.setPreferredSize(Dimension(474, 270))
-        self.blankProfileActionScriptJPanel.setMinimumSize(Dimension(400, 200))
-        blankProfileActionScriptJPanelLayout: GroupLayout = GroupLayout(self.blankProfileActionScriptJPanel)
-        self.blankProfileActionScriptJPanel.setLayout(blankProfileActionScriptJPanelLayout)
-        blankProfileActionScriptJPanelLayout.setHorizontalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 9996, Short.MAX_VALUE))
-        blankProfileActionScriptJPanelLayout.setVerticalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 9967, Short.MAX_VALUE))
-        self.genericProfileActionScriptJScrollPane.setViewportView(self.blankProfileActionScriptJPanel)
-        self.ifJLabel.setText("Conditions:")
-        self.newColorAtJButton.setText("Color Range At")
-        self.newColorAtJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.newColorAtJButtonActionPerformed(evt)
-))
-        self.newTimeIntervalJButton.setText("Time Interval")
-        self.newTimeIntervalJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.newTimeIntervalJButtonActionPerformed(evt)
-))
-        self.newAlwaysJButton.setText("Always On/Off")
-        self.newAlwaysJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.newAlwaysJButtonActionPerformed(evt)
-))
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.ifJLabel).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.newColorAtJButton).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.newTimeIntervalJButton).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.newAlwaysJButton).addContainerGap(61, Short.MAX_VALUE)).addComponent(self.genericProfileActionScriptJScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.ifJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(self.newColorAtJButton).addComponent(self.newTimeIntervalJButton).addComponent(self.newAlwaysJButton)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.genericProfileActionScriptJScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE)))
-    
+method initComponents*(this: GenericProfileActionJPanel) =
+        this.genericProfileActionScriptJScrollPane = newJScrollPane()
+        this.blankProfileActionScriptJPanel = newJPanel()
+        this.ifJLabel = newJLabel()
+        this.newColorAtJButton = newJButton()
+        this.newTimeIntervalJButton = newJButton()
+        this.newAlwaysJButton = newJButton()
+        this.setMinimumSize(newDimension(440, 275))
+        this.setPreferredSize(newDimension(440, 275))
+        this.genericProfileActionScriptJScrollPane.setPreferredSize(newDimension(474, 270))
+        this.blankProfileActionScriptJPanel.setMinimumSize(newDimension(400, 200))
+        var blankProfileActionScriptJPanelLayout: GroupLayout = newGroupLayout(this.blankProfileActionScriptJPanel)
+        this.blankProfileActionScriptJPanel.setLayout(blankProfileActionScriptJPanelLayout)
+        blankProfileActionScriptJPanelLayout.setHorizontalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 9996, Short.MAX_VALUE))
+        blankProfileActionScriptJPanelLayout.setVerticalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 9967, Short.MAX_VALUE))
+        this.genericProfileActionScriptJScrollPane.setViewportView(this.blankProfileActionScriptJPanel)
+        this.ifJLabel.setText("Conditions:")
+        this.newColorAtJButton.setText("Color Range At")
+        this.newColorAtJButton.addActionListener(newGenericProfileActionJPanel_Anon_initComponents_1(this))
+        this.newTimeIntervalJButton.setText("Time Interval")
+        this.newTimeIntervalJButton.addActionListener(newGenericProfileActionJPanel_Anon_initComponents_2(this))
+        this.newAlwaysJButton.setText("Always On/Off")
+        this.newAlwaysJButton.addActionListener(newGenericProfileActionJPanel_Anon_initComponents_3(this))
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.ifJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.newColorAtJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.newTimeIntervalJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.newAlwaysJButton).addContainerGap(61, Short.MAX_VALUE)).addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.ifJLabel, GroupLayout.PREFERRED_SIZE, 14, GroupLayout.PREFERRED_SIZE).addComponent(this.newColorAtJButton).addComponent(this.newTimeIntervalJButton).addComponent(this.newAlwaysJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE)))
 
-    def newTimeIntervalJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-        from org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition import TimeIntervalActionScriptCondition
-        self.logUtil.putF("New Time Interval Action Condition", self, "newTimeIntervalJButtonActionPerformed")
-        self.getGenericProfileAction().getGenericProfileActionScript().addCondition(TimeIntervalActionScriptCondition())
-        self.updateProfileActionUI()
-    
+method newTimeIntervalJButtonActionPerformed*(this: GenericProfileActionJPanel, evt: ActionEvent) =
+        this.logUtil.putF("New Time Interval Action Condition", this, "newTimeIntervalJButtonActionPerformed")
+        this.getGenericProfileAction().getGenericProfileActionScript().addCondition(ProfileActionScriptConditionInterface(JObject(newTimeIntervalActionScriptCondition())))
+        this.updateProfileActionUI()
 
-    def newAlwaysJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition import AlwaysActionScriptCondition
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-        self.logUtil.putF("New EveryTime Action Condition", self, "newEveryTimeJButtonActionPerformed")
-        self.getGenericProfileAction().getGenericProfileActionScript().addCondition(AlwaysActionScriptCondition())
-        self.updateProfileActionUI()
-    
+method newAlwaysJButtonActionPerformed*(this: GenericProfileActionJPanel, evt: ActionEvent) =
+        this.logUtil.putF("New EveryTime Action Condition", this, "newEveryTimeJButtonActionPerformed")
+        this.getGenericProfileAction().getGenericProfileActionScript().addCondition(ProfileActionScriptConditionInterface(JObject(newAlwaysActionScriptCondition())))
+        this.updateProfileActionUI()
 
-    def newColorAtJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition import ColorAtActionScriptCondition
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-        self.logUtil.putF("New Color At Action Condition", self, "newColorAtJButtonActionPerformed")
-        self.getGenericProfileAction().getGenericProfileActionScript().addCondition(ColorAtActionScriptCondition())
-        self.updateProfileActionUI()
-# from org.allbinary.input.automation.actions.script.JTreeInterfaceFactory import JTreeInterfaceFactory
-# from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition import AlwaysActionScriptCondition
-# from org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition import ColorAtActionScriptCondition
-# from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
-# from org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition import TimeIntervalActionScriptCondition
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel import GenericProfileActionScriptJPanel
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method newColorAtJButtonActionPerformed*(this: GenericProfileActionJPanel, evt: ActionEvent) =
+        this.logUtil.putF("New Color At Action Condition", this, "newColorAtJButtonActionPerformed")
+        this.getGenericProfileAction().getGenericProfileActionScript().addCondition(ProfileActionScriptConditionInterface(JObject(newColorAtActionScriptCondition())))
+        this.updateProfileActionUI()
 
+when declared(newGenericProfileActionJPanelHook0):
+    newGenericProfileActionJPanelHook0 = proc (): JPanel = newGenericProfileActionJPanel()
 

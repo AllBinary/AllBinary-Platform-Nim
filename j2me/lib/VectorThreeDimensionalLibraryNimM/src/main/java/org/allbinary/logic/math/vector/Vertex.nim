@@ -29,6 +29,7 @@ type
 proc newVertex*(): Vertex
 proc initVertex*(this: Vertex)
 method toString*(this: Vertex): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/math/PositionStrings as PositionStringsModule

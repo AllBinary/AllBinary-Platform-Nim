@@ -27,6 +27,7 @@ type
 proc newCompleteMotionGestureInputToGameMotionGestureInput*(): CompleteMotionGestureInputToGameMotionGestureInput
 proc getInstance*(t: typedesc[CompleteMotionGestureInputToGameMotionGestureInput]): CompleteMotionGestureInputToGameMotionGestureInput {.discardable.}
 method init*(this: CompleteMotionGestureInputToGameMotionGestureInput) {.base.}
+
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
 export TouchMotionGestureFactoryModule
 import org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration as MotionGestureConfigurationModule
@@ -67,6 +68,7 @@ proc instance*(t: typedesc[CompleteMotionGestureInputToGameMotionGestureInput]):
         CompleteMotionGestureInputToGameMotionGestureInput_instanceSet = true
         CompleteMotionGestureInputToGameMotionGestureInput_instanceValue = newCompleteMotionGestureInputToGameMotionGestureInput()
     CompleteMotionGestureInputToGameMotionGestureInput_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCompleteMotionGestureInputToGameMotionGestureInput(this: CompleteMotionGestureInputToGameMotionGestureInput) =
@@ -119,4 +121,10 @@ method init*(this: CompleteMotionGestureInputToGameMotionGestureInput) {.base.} 
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.INIT, e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCompleteMotionGestureInputToGameMotionGestureInput() {.used.} =
+        discard CompleteMotionGestureInputToGameMotionGestureInput.getInstance()
+        discard CompleteMotionGestureInputToGameMotionGestureInput.instance
+
 

@@ -25,6 +25,7 @@ proc newRatioProcessor*(): RatioProcessor
 method setCustom*(this: RatioProcessor, width: int32, height: int32, ratio: float32) {.base.}
 
 
+
 proc initRatioProcessor*(this: RatioProcessor) =
     discard
 

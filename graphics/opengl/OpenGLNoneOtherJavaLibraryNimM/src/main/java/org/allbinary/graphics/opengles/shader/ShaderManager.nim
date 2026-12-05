@@ -37,6 +37,7 @@ proc getInstance*(t: typedesc[ShaderManager]): ShaderManager {.discardable.}
 method load*(this: ShaderManager, gl: GL10, resource: string, shaderAsStringArray: JArray[string], shaderType: int32): int32 {.base, discardable.}
 method loadShader*(this: ShaderManager, gl: GL10, resource: string, stringList: BasicArrayList, shaderType: int32): int32 {.base, discardable.}
 
+
 var ShaderManager_instanceValue: ShaderManager
 var ShaderManager_instanceSet = false
 proc instance*(t: typedesc[ShaderManager]): ShaderManager =
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[ShaderManager]): ShaderManager =
         ShaderManager_instanceSet = true
         ShaderManager_instanceValue = newShaderManager(-1, -1)
     ShaderManager_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsShaderManager(this: ShaderManager) =
@@ -70,4 +72,10 @@ method load*(this: ShaderManager, gl: GL10, resource: string, shaderAsStringArra
 
 method loadShader*(this: ShaderManager, gl: GL10, resource: string, stringList: BasicArrayList, shaderType: int32): int32 {.base, discardable.} =
         return -1
+
+when defined(jStaticCheck):
+    proc jStaticCheckShaderManager() {.used.} =
+        discard ShaderManager.getInstance()
+        discard ShaderManager.instance
+
 

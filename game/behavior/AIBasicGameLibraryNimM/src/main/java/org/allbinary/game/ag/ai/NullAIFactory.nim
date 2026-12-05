@@ -37,6 +37,7 @@ proc newNullAIFactory*(): NullAIFactory
 method getInstance*(this: NullAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
 proc getInstance*(t: typedesc[NullAIFactory]): ArtificialIntelligenceInterface {.discardable.}
 
+
 var NullAIFactory_NULL_AIValue: NullAI
 var NullAIFactory_NULL_AISet = false
 proc NULL_AI*(t: typedesc[NullAIFactory]): NullAI =
@@ -47,6 +48,7 @@ proc NULL_AI*(t: typedesc[NullAIFactory]): NullAI =
 proc `NULL_AI=`*(t: typedesc[NullAIFactory], value: NullAI) =
     NullAIFactory_NULL_AISet = true
     NullAIFactory_NULL_AIValue = value
+
 
 proc initNullAIFactory*(this: NullAIFactory) =
     discard
@@ -60,4 +62,10 @@ method getInstance*(this: NullAIFactory, hashtable: ABHashtable, ownerLayerInter
 
 proc getInstance*(t: typedesc[NullAIFactory]): ArtificialIntelligenceInterface {.discardable.} =
         return NullAIFactory.NULL_AI
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullAIFactory() {.used.} =
+        discard NullAIFactory.getInstance()
+        discard NullAIFactory.NULL_AI
+
 

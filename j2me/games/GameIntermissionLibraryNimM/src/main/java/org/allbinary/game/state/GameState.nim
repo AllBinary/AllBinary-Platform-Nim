@@ -27,6 +27,7 @@ proc initGameState*(this: GameState, name: string, state: int32)
 method toString*(this: GameState): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameState(this: GameState) =
     

@@ -35,6 +35,7 @@ method collideInterface*(this: CollidableNeverCollideBehavior, ownerLayer: Colli
 method isCollisionInterface*(this: CollidableNeverCollideBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface): bool {.discardable.}
 
 
+
 proc initCollidableNeverCollideBehavior*(this: CollidableNeverCollideBehavior, isCollidable: bool) =
         initCollidableBaseBehavior(this, isCollidable)
 

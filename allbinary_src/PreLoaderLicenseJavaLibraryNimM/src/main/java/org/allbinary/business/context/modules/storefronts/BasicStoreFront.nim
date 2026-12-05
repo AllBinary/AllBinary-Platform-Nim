@@ -1,266 +1,312 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefronts
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefronts/BasicStoreFrontInterface as BasicStoreFrontInterfaceModule
+export BasicStoreFrontInterfaceModule
 
-from org.allbinary.business.context.modules.storefronts.BasicStoreFrontInterface import BasicStoreFrontInterface
+type
+    BasicStoreFront* = ref object of BasicStoreFrontInterface
+        name*: string
+        userName*: string
+        basketName*: string
+        homeHostName*: string
+        homeHostNamePath*: string
+        hostName*: string
+        hostNamePath*: string
+        testHomeHostName*: string
+        testHomeHostNamePath*: string
+        testHostName*: string
+        testHostNamePath*: string
+        imagePath*: string
+        staticPath*: string
+        categoryPath*: string
+        inventoryControl*: string
+        subStores*: string
+        tagLocation*: string
+        packageLocation*: string
+        ftp*: string
+        ftpPath*: string
+        ftpUserName*: string
+        ftpPassword*: string
+        testFtp*: string
+        testFtpPath*: string
+        testFtpUserName*: string
+        testFtpPassword*: string
+        timeCreated*: string
+        lastModified*: string
+
+proc newBasicStoreFront*(): BasicStoreFront
+proc newBasicStoreFront*(storeHashMap: HashMap): BasicStoreFront
+proc initBasicStoreFront*(this: BasicStoreFront)
+proc initBasicStoreFront*(this: BasicStoreFront, storeHashMap: HashMap)
+method getTestHtmlPath*(this: BasicStoreFront): string {.discardable.}
+method getCurrentHostName*(this: BasicStoreFront): string {.discardable.}
+method getCurrentHostNamePath*(this: BasicStoreFront): string {.discardable.}
+method getCurrentHomeHostName*(this: BasicStoreFront): string {.discardable.}
+method getCurrentHomeHostNamePath*(this: BasicStoreFront): string {.discardable.}
+method getName*(this: BasicStoreFront): string {.discardable.}
+method getUserName*(this: BasicStoreFront): string {.discardable.}
+method getBasketName*(this: BasicStoreFront): string {.discardable.}
+method getHomeHostName*(this: BasicStoreFront): string {.discardable.}
+method getHomeHostNamePath*(this: BasicStoreFront): string {.discardable.}
+method getHostName*(this: BasicStoreFront): string {.discardable.}
+method getHostNamePath*(this: BasicStoreFront): string {.discardable.}
+method getTestHomeHostName*(this: BasicStoreFront): string {.discardable.}
+method getTestHomeHostNamePath*(this: BasicStoreFront): string {.discardable.}
+method getTestHostName*(this: BasicStoreFront): string {.discardable.}
+method getTestHostNamePath*(this: BasicStoreFront): string {.discardable.}
+method getStaticPath*(this: BasicStoreFront): string {.discardable.}
+method getCategoryPath*(this: BasicStoreFront): string {.discardable.}
+method getInventoryControl*(this: BasicStoreFront): string {.discardable.}
+method getSubStores*(this: BasicStoreFront): BasicArrayList {.discardable.}
+method getTagLocation*(this: BasicStoreFront): string {.discardable.}
+method getPackageLocation*(this: BasicStoreFront): string {.discardable.}
+method getFtp*(this: BasicStoreFront): string {.discardable.}
+method getFtpUserName*(this: BasicStoreFront): string {.discardable.}
+method getFtpPassword*(this: BasicStoreFront): string {.discardable.}
+method getTestFtp*(this: BasicStoreFront): string {.discardable.}
+method getTestFtpUserName*(this: BasicStoreFront): string {.discardable.}
+method getTestFtpPassword*(this: BasicStoreFront): string {.discardable.}
+method getFtpPath*(this: BasicStoreFront): string {.discardable.}
+method getTestFtpPath*(this: BasicStoreFront): string {.discardable.}
+method getTimeCreated*(this: BasicStoreFront): string {.discardable.}
+method getLastModified*(this: BasicStoreFront): string {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/logic/string/tokens/Tokenizer as TokenizerModule
+export TokenizerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
 
 
-class BasicStoreFront(BasicStoreFrontInterface):
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.userName: str = None
-        self.basketName: str = None
-        self.homeHostName: str = None
-        self.homeHostNamePath: str = None
-        self.hostName: str = None
-        self.hostNamePath: str = None
-        self.testHomeHostName: str = None
-        self.testHomeHostNamePath: str = None
-        self.testHostName: str = None
-        self.testHostNamePath: str = None
-        self.imagePath: str = None
-        self.staticPath: str = None
-        self.categoryPath: str = None
-        self.inventoryControl: str = None
-        self.subStores: str = None
-        self.tagLocation: str = None
-        self.packageLocation: str = None
-        self.ftp: str = None
-        self.ftpPath: str = None
-        self.ftpUserName: str = None
-        self.ftpPassword: str = None
-        self.testFtp: str = None
-        self.testFtpPath: str = None
-        self.testFtpUserName: str = None
-        self.testFtpPassword: str = None
-        self.timeCreated: str = None
-        self.lastModified: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsBasicStoreFront(this: BasicStoreFront) =
     
-
-    def _constructor0(self) -> None:
-        self._init_fields()
     
-
-    def _constructor1(self, storeHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        self._init_fields()
-        storeFrontData: StoreFrontData = StoreFrontData.getInstance()
-        self.name = storeHashMap.get(storeFrontData.NAME)
-        self.userName = storeHashMap.get(UserData.USERNAME)
-        self.basketName = storeHashMap.get(storeFrontData.NAME)
-        self.homeHostName = storeHashMap.get(storeFrontData.HOMEHOSTNAME)
-        self.homeHostNamePath = storeHashMap.get(storeFrontData.HOMEHOSTNAMEPATH)
-        self.hostName = storeHashMap.get(storeFrontData.HOSTNAME)
-        self.hostNamePath = storeHashMap.get(storeFrontData.HOSTNAMEPATH)
-        self.testHomeHostName = storeHashMap.get(storeFrontData.TESTHOMEHOSTNAME)
-        self.testHomeHostNamePath = storeHashMap.get(storeFrontData.TESTHOMEHOSTNAMEPATH)
-        self.testHostName = storeHashMap.get(storeFrontData.TESTHOSTNAME)
-        self.testHostNamePath = storeHashMap.get(storeFrontData.TESTHOSTNAMEPATH)
-        self.imagePath = storeHashMap.get(storeFrontData.IMAGEPATH)
-        self.staticPath = storeHashMap.get(storeFrontData.STATICPATH)
-        self.categoryPath = storeHashMap.get(storeFrontData.CATEGORYPATH)
-        self.inventoryControl = storeHashMap.get(storeFrontData.INVENTORYCONTROL)
-        self.subStores = storeHashMap.get(storeFrontData.SUBSTORES)
-        self.tagLocation = storeHashMap.get(storeFrontData.TAGLOCATION)
-        self.packageLocation = storeHashMap.get(storeFrontData.PACKAGELOCATION)
-        self.ftp = storeHashMap.get(storeFrontData.FTP)
-        self.ftpPath = storeHashMap.get(storeFrontData.FTPPATH)
-        self.ftpUserName = storeHashMap.get(storeFrontData.FTPUSERNAME)
-        self.ftpPassword = storeHashMap.get(storeFrontData.FTPPASSWORD)
-        self.testFtp = storeHashMap.get(storeFrontData.TESTFTP)
-        self.testFtpPath = storeHashMap.get(storeFrontData.TESTFTPPATH)
-        self.testFtpUserName = storeHashMap.get(storeFrontData.TESTFTPUSERNAME)
-        self.testFtpPassword = storeHashMap.get(storeFrontData.TESTFTPPASSWORD)
-        self.timeCreated = storeHashMap.get(EntryData.getInstance().TIMECREATED)
-        self.lastModified = storeHashMap.get(EntryData.getInstance().LASTMODIFIED)
     
-
-    def getTestHtmlPath(self) -> str:
-        return org.allbinary.globals.URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def getCurrentHostName(self) -> str:
-        location: str = None
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHostName()
+proc initBasicStoreFront*(this: BasicStoreFront) =
+        this.initFieldsBasicStoreFront()
+        discard
+
+proc newBasicStoreFront*(): BasicStoreFront =
+    result = BasicStoreFront()
+    initBasicStoreFront(result)
+
+proc initBasicStoreFront*(this: BasicStoreFront, storeHashMap: HashMap) =
+        this.initFieldsBasicStoreFront()
+        var storeFrontData: StoreFrontData = StoreFrontData.getInstance()
+        this.name = jstr(storeHashMap.get(storeFrontData.NAME))
+        this.userName = jstr(storeHashMap.get(UserData.USERNAME))
+        this.basketName = jstr(storeHashMap.get(storeFrontData.NAME))
+        this.homeHostName = jstr(storeHashMap.get(storeFrontData.HOMEHOSTNAME))
+        this.homeHostNamePath = jstr(storeHashMap.get(storeFrontData.HOMEHOSTNAMEPATH))
+        this.hostName = jstr(storeHashMap.get(storeFrontData.HOSTNAME))
+        this.hostNamePath = jstr(storeHashMap.get(storeFrontData.HOSTNAMEPATH))
+        this.testHomeHostName = jstr(storeHashMap.get(storeFrontData.TESTHOMEHOSTNAME))
+        this.testHomeHostNamePath = jstr(storeHashMap.get(storeFrontData.TESTHOMEHOSTNAMEPATH))
+        this.testHostName = jstr(storeHashMap.get(storeFrontData.TESTHOSTNAME))
+        this.testHostNamePath = jstr(storeHashMap.get(storeFrontData.TESTHOSTNAMEPATH))
+        this.imagePath = jstr(storeHashMap.get(storeFrontData.IMAGEPATH))
+        this.staticPath = jstr(storeHashMap.get(storeFrontData.STATICPATH))
+        this.categoryPath = jstr(storeHashMap.get(storeFrontData.CATEGORYPATH))
+        this.inventoryControl = jstr(storeHashMap.get(storeFrontData.INVENTORYCONTROL))
+        this.subStores = jstr(storeHashMap.get(storeFrontData.SUBSTORES))
+        this.tagLocation = jstr(storeHashMap.get(storeFrontData.TAGLOCATION))
+        this.packageLocation = jstr(storeHashMap.get(storeFrontData.PACKAGELOCATION))
+        this.ftp = jstr(storeHashMap.get(storeFrontData.FTP))
+        this.ftpPath = jstr(storeHashMap.get(storeFrontData.FTPPATH))
+        this.ftpUserName = jstr(storeHashMap.get(storeFrontData.FTPUSERNAME))
+        this.ftpPassword = jstr(storeHashMap.get(storeFrontData.FTPPASSWORD))
+        this.testFtp = jstr(storeHashMap.get(storeFrontData.TESTFTP))
+        this.testFtpPath = jstr(storeHashMap.get(storeFrontData.TESTFTPPATH))
+        this.testFtpUserName = jstr(storeHashMap.get(storeFrontData.TESTFTPUSERNAME))
+        this.testFtpPassword = jstr(storeHashMap.get(storeFrontData.TESTFTPPASSWORD))
+        this.timeCreated = jstr(storeHashMap.get(EntryData.getInstance().TIMECREATED))
+        this.lastModified = jstr(storeHashMap.get(EntryData.getInstance().LASTMODIFIED))
+
+proc newBasicStoreFront*(storeHashMap: HashMap): BasicStoreFront =
+    result = BasicStoreFront()
+    initBasicStoreFront(result, storeHashMap)
+
+method getTestHtmlPath*(this: BasicStoreFront): string {.discardable.} =
+        return jstr(URLGLOBALS.getTestHtmlPath()) & jstr(this.getCurrentHostNamePath())
+
+method getCurrentHostName*(this: BasicStoreFront): string {.discardable.} =
+        var location: string = ""
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHostName()
+            discard
         else:
-            location = self.getHostName()
+            location = this.getHostName()
         return location
-    
 
-    def getCurrentHostNamePath(self) -> str:
-        location: str = None
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHostNamePath()
+method getCurrentHostNamePath*(this: BasicStoreFront): string {.discardable.} =
+        var location: string = ""
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHostNamePath()
+            discard
         else:
-            location = self.getHostNamePath()
+            location = this.getHostNamePath()
         return location
-    
 
-    def getCurrentHomeHostName(self) -> str:
-        location: str = None
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHomeHostName()
+method getCurrentHomeHostName*(this: BasicStoreFront): string {.discardable.} =
+        var location: string = ""
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHomeHostName()
+            discard
         else:
-            location = self.getHomeHostName()
+            location = this.getHomeHostName()
         return location
-    
 
-    def getCurrentHomeHostNamePath(self) -> str:
-        location: str = None
-        if org.allbinary.globals.URLGLOBALS.isTestingMode():
-            location = self.getTestHomeHostNamePath()
+method getCurrentHomeHostNamePath*(this: BasicStoreFront): string {.discardable.} =
+        var location: string = ""
+        if URLGLOBALS.isTestingMode():
+            location = this.getTestHomeHostNamePath()
+            discard
         else:
-            location = self.getHomeHostNamePath()
+            location = this.getHomeHostNamePath()
         return location
-    
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: BasicStoreFront): string {.discardable.} =
+        return this.name
 
-    def getUserName(self) -> str:
-        return self.userName
-    
+method getUserName*(this: BasicStoreFront): string {.discardable.} =
+        return this.userName
 
-    def getBasketName(self) -> str:
-        return self.basketName
-    
+method getBasketName*(this: BasicStoreFront): string {.discardable.} =
+        return this.basketName
 
-    def getHomeHostName(self) -> str:
-        return self.homeHostName
-    
+method getHomeHostName*(this: BasicStoreFront): string {.discardable.} =
+        return this.homeHostName
 
-    def getHomeHostNamePath(self) -> str:
-        return self.homeHostNamePath
-    
+method getHomeHostNamePath*(this: BasicStoreFront): string {.discardable.} =
+        return this.homeHostNamePath
 
-    def getHostName(self) -> str:
-        return self.hostName
-    
+method getHostName*(this: BasicStoreFront): string {.discardable.} =
+        return this.hostName
 
-    def getHostNamePath(self) -> str:
-        return self.hostNamePath
-    
+method getHostNamePath*(this: BasicStoreFront): string {.discardable.} =
+        return this.hostNamePath
 
-    def getTestHomeHostName(self) -> str:
-        return self.testHomeHostName
-    
+method getTestHomeHostName*(this: BasicStoreFront): string {.discardable.} =
+        return this.testHomeHostName
 
-    def getTestHomeHostNamePath(self) -> str:
-        return self.testHomeHostNamePath
-    
+method getTestHomeHostNamePath*(this: BasicStoreFront): string {.discardable.} =
+        return this.testHomeHostNamePath
 
-    def getTestHostName(self) -> str:
-        return self.testHostName
-    
+method getTestHostName*(this: BasicStoreFront): string {.discardable.} =
+        return this.testHostName
 
-    def getTestHostNamePath(self) -> str:
-        return self.testHostNamePath
-    
+method getTestHostNamePath*(this: BasicStoreFront): string {.discardable.} =
+        return this.testHostNamePath
 
-    def getStaticPath(self) -> str:
-        return self.staticPath
-    
+method getStaticPath*(this: BasicStoreFront): string {.discardable.} =
+        return this.staticPath
 
-    def getCategoryPath(self) -> str:
-        return self.categoryPath
-    
+method getCategoryPath*(this: BasicStoreFront): string {.discardable.} =
+        return this.categoryPath
 
-    def getInventoryControl(self) -> str:
-        return self.inventoryControl
-    
+method getInventoryControl*(this: BasicStoreFront): string {.discardable.} =
+        return this.inventoryControl
 
-    # throws Exception
-    def getSubStores(self) -> BasicArrayList:
-        from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getSubStores*(this: BasicStoreFront): BasicArrayList {.discardable.} =
         try:
-            tokenizer: Tokenizer = Tokenizer(CommonSeps.getInstance().SEMICOLON)
-            subStoreVector: BasicArrayList = tokenizer.getTokensFromString(self.subStores, BasicArrayListD())
+            var tokenizer: Tokenizer = newTokenizer(CommonSeps.getInstance().SEMICOLON)
+            var subStoreVector: BasicArrayList = tokenizer.getTokensFromString(this.subStores, newBasicArrayListD())
             return subStoreVector
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    def getTagLocation(self) -> str:
-        return self.tagLocation
-    
+method getTagLocation*(this: BasicStoreFront): string {.discardable.} =
+        return this.tagLocation
 
-    def getPackageLocation(self) -> str:
-        return self.packageLocation
-    
+method getPackageLocation*(this: BasicStoreFront): string {.discardable.} =
+        return this.packageLocation
 
-    def getFtp(self) -> str:
-        return self.ftp
-    
+method getFtp*(this: BasicStoreFront): string {.discardable.} =
+        return this.ftp
 
-    def getFtpUserName(self) -> str:
-        return self.ftpUserName
-    
+method getFtpUserName*(this: BasicStoreFront): string {.discardable.} =
+        return this.ftpUserName
 
-    def getFtpPassword(self) -> str:
-        return self.ftpPassword
-    
+method getFtpPassword*(this: BasicStoreFront): string {.discardable.} =
+        return this.ftpPassword
 
-    def getTestFtp(self) -> str:
-        return self.testFtp
-    
+method getTestFtp*(this: BasicStoreFront): string {.discardable.} =
+        return this.testFtp
 
-    def getTestFtpUserName(self) -> str:
-        return self.testFtpUserName
-    
+method getTestFtpUserName*(this: BasicStoreFront): string {.discardable.} =
+        return this.testFtpUserName
 
-    def getTestFtpPassword(self) -> str:
-        return self.testFtpPassword
-    
+method getTestFtpPassword*(this: BasicStoreFront): string {.discardable.} =
+        return this.testFtpPassword
 
-    def getFtpPath(self) -> str:
-        return self.ftpPath
-    
+method getFtpPath*(this: BasicStoreFront): string {.discardable.} =
+        return this.ftpPath
 
-    def getTestFtpPath(self) -> str:
-        return self.testFtpPath
-    
+method getTestFtpPath*(this: BasicStoreFront): string {.discardable.} =
+        return this.testFtpPath
 
-    def getTimeCreated(self) -> str:
-        return self.timeCreated
-    
+method getTimeCreated*(this: BasicStoreFront): string {.discardable.} =
+        return this.timeCreated
 
-    def getLastModified(self) -> str:
-        return self.lastModified
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+method getLastModified*(this: BasicStoreFront): string {.discardable.} =
+        return this.lastModified
 

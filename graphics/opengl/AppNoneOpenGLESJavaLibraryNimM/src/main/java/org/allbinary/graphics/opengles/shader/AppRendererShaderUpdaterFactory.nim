@@ -1,52 +1,80 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/opengles/shader/ShaderUpdater as ShaderUpdaterModule
+export ShaderUpdaterModule
+import org/allbinary/graphics/opengles/shader/ShaderComposite as ShaderCompositeModule
+export ShaderCompositeModule
+import org/allbinary/graphics/opengles/shader/ShaderOpenGLProcessor as ShaderOpenGLProcessorModule
+export ShaderOpenGLProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.opengles.shader.ShaderUpdater import ShaderUpdater
+type
+    AppRendererShaderUpdaterFactory* = ref object of ShaderUpdater
+        NULL_SHADER_COMPOSITE_ARRAY*: JArray[ShaderComposite]
+        shaderCompositeArray*: JArray[ShaderComposite]
+        shaderOpenGLProcessorArray*: JArray[ShaderOpenGLProcessor]
+
+proc newAppRendererShaderUpdaterFactory*(): AppRendererShaderUpdaterFactory
+proc getInstance*(t: typedesc[AppRendererShaderUpdaterFactory]): AppRendererShaderUpdaterFactory {.discardable.}
+method getTestShaders*(this: AppRendererShaderUpdaterFactory): JArray[ShaderOpenGLProcessor] {.base, discardable.}
+method setShaderComposite*(this: AppRendererShaderUpdaterFactory, object3d: JObject) {.base.}
 
 
-class AppRendererShaderUpdaterFactory(ShaderUpdater):
-    instanceC: AppRendererShaderUpdaterFactory = None
+var AppRendererShaderUpdaterFactory_instanceCValue: AppRendererShaderUpdaterFactory
+var AppRendererShaderUpdaterFactory_instanceCSet = false
+proc instanceC*(t: typedesc[AppRendererShaderUpdaterFactory]): AppRendererShaderUpdaterFactory =
+    if not AppRendererShaderUpdaterFactory_instanceCSet:
+        AppRendererShaderUpdaterFactory_instanceCSet = true
+        AppRendererShaderUpdaterFactory_instanceCValue = newAppRendererShaderUpdaterFactory()
+    AppRendererShaderUpdaterFactory_instanceCValue
 
-    def _init_fields(self) -> None:
-        self.NULL_SHADER_COMPOSITE_ARRAY: list[ShaderComposite] = [None] * (0)
-        self.shaderCompositeArray: list[ShaderComposite] = self.NULL_SHADER_COMPOSITE_ARRAY
-        self.shaderOpenGLProcessorArray: list[ShaderOpenGLProcessor] = [None] * (0)
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsAppRendererShaderUpdaterFactory(this: AppRendererShaderUpdaterFactory) =
+    this.NULL_SHADER_COMPOSITE_ARRAY = newJArray[ShaderComposite](0, default(ShaderComposite))
+    this.shaderCompositeArray = this.NULL_SHADER_COMPOSITE_ARRAY
+    this.shaderOpenGLProcessorArray = newJArray[ShaderOpenGLProcessor](0, default(ShaderOpenGLProcessor))
+    discard
 
-    @staticmethod
-    def getInstance() -> AppRendererShaderUpdaterFactory:
+proc initAppRendererShaderUpdaterFactory*(this: AppRendererShaderUpdaterFactory) =
+    initShaderUpdater(this)
+    this.initFieldsAppRendererShaderUpdaterFactory()
+
+proc newAppRendererShaderUpdaterFactory*(): AppRendererShaderUpdaterFactory =
+    result = AppRendererShaderUpdaterFactory()
+    initAppRendererShaderUpdaterFactory(result)
+
+proc getInstance*(t: typedesc[AppRendererShaderUpdaterFactory]): AppRendererShaderUpdaterFactory {.discardable.} =
         return AppRendererShaderUpdaterFactory.instanceC
-    
 
-    def getTestShaders(self) -> list[ShaderOpenGLProcessor]:
-        return self.shaderOpenGLProcessorArray
-    
+method getTestShaders*(this: AppRendererShaderUpdaterFactory): JArray[ShaderOpenGLProcessor] {.base, discardable.} =
+        return this.shaderOpenGLProcessorArray
 
-    def setShaderComposite(self, object3d: object) -> None:
-        pass
+method setShaderComposite*(this: AppRendererShaderUpdaterFactory, object3d: JObject) {.base.} =
+        discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAppRendererShaderUpdaterFactory() {.used.} =
+        discard AppRendererShaderUpdaterFactory.getInstance()
+        discard AppRendererShaderUpdaterFactory.instanceC
 
 
-def _AppRendererShaderUpdaterFactory_instanceC() -> object:
-    return AppRendererShaderUpdaterFactory()
-
-lazy_static(AppRendererShaderUpdaterFactory, "instanceC", _AppRendererShaderUpdaterFactory_instanceC)
+when declared(newAppRendererShaderUpdaterFactoryHook0):
+    newAppRendererShaderUpdaterFactoryHook0 = proc (): ShaderUpdater = newAppRendererShaderUpdaterFactory()
 

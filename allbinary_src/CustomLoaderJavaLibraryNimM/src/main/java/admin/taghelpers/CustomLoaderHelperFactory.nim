@@ -1,54 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    CustomLoaderHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newCustomLoaderHelperFactory*(): CustomLoaderHelperFactory
+proc initCustomLoaderHelperFactory*(this: CustomLoaderHelperFactory)
+method getInstance*(this: CustomLoaderHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+method getInstance*(this: CustomLoaderHelperFactory, abeClientInformation: AbeClientInformationInterface): JObject {.base, discardable.}
+
+var CustomLoaderHelperFactory_CLASSNAMEValue: string
+var CustomLoaderHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[CustomLoaderHelperFactory]): string =
+    if not CustomLoaderHelperFactory_CLASSNAMESet:
+        CustomLoaderHelperFactory_CLASSNAMESet = true
+        CustomLoaderHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomLoaderHelper"
+    CustomLoaderHelperFactory_CLASSNAMEValue
+
+var CustomLoaderHelperFactory_FACTORYNAMEValue: string
+var CustomLoaderHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[CustomLoaderHelperFactory]): string =
+    if not CustomLoaderHelperFactory_FACTORYNAMESet:
+        CustomLoaderHelperFactory_FACTORYNAMESet = true
+        CustomLoaderHelperFactory_FACTORYNAMEValue = "CustomLoaderHelperFactory"
+    CustomLoaderHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class CustomLoaderHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.CustomLoaderHelper"
-    FACTORYNAME: str = "CustomLoaderHelperFactory"
-    
+proc initCustomLoaderHelperFactory*(this: CustomLoaderHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newCustomLoaderHelperFactory*(): CustomLoaderHelperFactory =
+    result = CustomLoaderHelperFactory()
+    initCustomLoaderHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+method getInstance*(this: CustomLoaderHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
+        let abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
         return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME, hashMap, pageContext)
-    
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: CustomLoaderHelperFactory, abeClientInformation: AbeClientInformationInterface): JObject {.base, discardable.} =
         return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-
 

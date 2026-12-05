@@ -52,6 +52,7 @@ method processInputList*(this: CommandFormInputProcessor): int32 {.discardable.}
 method processMotionInputs*(this: CommandFormInputProcessor): int32 {.base, discardable.}
 method processMotionInput*(this: CommandFormInputProcessor, motionGestureEvent: MotionGestureEvent) {.base.}
 method toString*(this: CommandFormInputProcessor): string {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import javax/microedition/lcdui/Command as CommandModule
@@ -131,6 +132,7 @@ method processCommand*(this: CommandFormInputProcessor): int32 {.base, discardab
         let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
         if SWTUtil.isSWT and features.isFeature(openGLFeatureFactory.OPENGL) and (not jSame(command, GameCommandsFactory.getInstance().EXIT_COMMAND)):
             newCommandRunnable(this, command).run()
+            discard
         else:
             PrimaryThreadPool.getInstance().runTask(newCommandRunnable(this, command))
         if (jSame(command, GameCommandsFactory.getInstance().QUIT_COMMAND)):
@@ -195,6 +197,7 @@ method processMotionInput*(this: CommandFormInputProcessor, motionGestureEvent: 
                 this.doubleClickTimeHelper.delay = this.DOUBLE_CLICK_DELAY
                 this.doubleClickTimeHelper.setStartTimeTNT()
             this.hasPressed = false
+            discard
         elif (jSame(motionGestureInput, touchMotionGestureFactory.PRESSED)):
             this.doubleClickTimeHelper.delay = 0
             this.hasPressed = true

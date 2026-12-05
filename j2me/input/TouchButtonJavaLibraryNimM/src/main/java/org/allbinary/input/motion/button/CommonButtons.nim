@@ -29,6 +29,7 @@ type
 proc newCommonButtons*(): CommonButtons
 proc initCommonButtons*(this: CommonButtons)
 proc getInstance*(t: typedesc[CommonButtons]): CommonButtons {.discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[CommonButtons]): CommonButtons =
         CommonButtons_instanceSet = true
         CommonButtons_instanceValue = newCommonButtons()
     CommonButtons_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommonButtons(this: CommonButtons) =
@@ -72,4 +74,10 @@ proc initCommonButtons*(this: CommonButtons) =
 proc newCommonButtons*(): CommonButtons =
     result = CommonButtons()
     initCommonButtons(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommonButtons() {.used.} =
+        discard CommonButtons.getInstance()
+        discard CommonButtons.instance
+
 

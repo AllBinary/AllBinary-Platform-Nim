@@ -50,3 +50,9 @@ method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: in
 method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: int32, level: int32, generateMipMap: bool, bitmap: OpenGLBitmap, border: int32, flip: bool) {.base.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLGLUUtils() {.used.} =
+        discard OpenGLGLUUtils.getInstance()
+        discard OpenGLGLUUtils.instance
+
+

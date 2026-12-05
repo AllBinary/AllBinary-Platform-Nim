@@ -58,6 +58,7 @@ method getCellPositionP*(this: TouchButton): CellPosition {.base, discardable.}
 method getRectangleP*(this: TouchButton): Rectangle {.base, discardable.}
 method getTouchButtonInput*(this: TouchButton): TouchButtonInput {.base, discardable.}
 method toString*(this: TouchButton): string {.discardable.}
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule

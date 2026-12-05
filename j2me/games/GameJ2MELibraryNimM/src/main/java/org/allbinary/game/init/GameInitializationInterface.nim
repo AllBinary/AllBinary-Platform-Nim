@@ -25,6 +25,9 @@ export AbeClientInformationInterfaceModule
 type
     GameInitializationInterface* = ref object of JObject
 
+proc newGameInitializationInterface*(): GameInitializationInterface = GameInitializationInterface()
+
+
 
 method init*(this: GameInitializationInterface, abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, level: int32) {.base.} =
         raise newJException("AbstractMethodError", "init")

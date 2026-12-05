@@ -57,6 +57,7 @@ method toString*(this: ImageCacheBase): string {.discardable.}
 method getHashtableP*(this: ImageCacheBase): ABHashtable {.base, discardable.}
 method init*(this: ImageCacheBase, image: Image) {.base.}
 method initProgress*(this: ImageCacheBase) {.base.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/logic/StdUtil as StdUtilModule
@@ -103,7 +104,7 @@ proc newImageCacheBase*(): ImageCacheBase =
     initImageCacheBase(result)
 
 method getImage*(this: ImageCacheBase, resourceId: JObject): Image {.base, discardable.} =
-        let imageCanBeNull: JObject = this.hashtable.get(resourceId)
+        let imageCanBeNull: JObject = JObject(JObject(this.hashtable.get(resourceId)))
         if (jIsNil(imageCanBeNull)):
             return NullImage.NULL_IMAGEStatic
         return Image(JObject(imageCanBeNull))

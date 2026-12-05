@@ -33,6 +33,7 @@ method onPlatformAnimationEnd*(this: RunAtEndAnimationListener)
 method onPlatformAnimationRepeat*(this: RunAtEndAnimationListener)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRunAtEndAnimationListener(this: RunAtEndAnimationListener) =
     

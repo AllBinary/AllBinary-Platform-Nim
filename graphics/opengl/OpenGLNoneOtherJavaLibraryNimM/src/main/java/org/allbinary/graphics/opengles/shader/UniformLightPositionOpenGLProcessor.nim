@@ -32,8 +32,10 @@ proc initUniformLightPositionOpenGLProcessor*(this: UniformLightPositionOpenGLPr
 method process*(this: UniformLightPositionOpenGLProcessor, gl: GL10, unused: JObject)
 
 
+
 proc initUniformLightPositionOpenGLProcessor*(this: UniformLightPositionOpenGLProcessor, shaderComposite: ShaderComposite, handleIndex: int32) =
         initOpenGLObject3dProcessor(this)
+        discard
         discard
 
 proc newUniformLightPositionOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformLightPositionOpenGLProcessor =

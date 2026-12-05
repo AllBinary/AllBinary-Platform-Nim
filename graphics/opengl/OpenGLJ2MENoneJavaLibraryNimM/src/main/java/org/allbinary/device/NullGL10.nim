@@ -25,13 +25,15 @@ type
 
 proc newNullGL10*(): NullGL10
 
-var NullGL10_NULL_GL10Value: NullGL10
-var NullGL10_NULL_GL10Set = false
+
+var NullGL10_NULL_GL10StaticValue: NullGL10
+var NullGL10_NULL_GL10StaticSet = false
 proc NULL_GL10Static*(t: typedesc[NullGL10]): NullGL10 =
-    if not NullGL10_NULL_GL10Set:
-        NullGL10_NULL_GL10Set = true
-        NullGL10_NULL_GL10Value = newNullGL10()
-    NullGL10_NULL_GL10Value
+    if not NullGL10_NULL_GL10StaticSet:
+        NullGL10_NULL_GL10StaticSet = true
+        NullGL10_NULL_GL10StaticValue = newNullGL10()
+    NullGL10_NULL_GL10StaticValue
+
 
 proc initNullGL10*(this: NullGL10) =
     discard
@@ -39,4 +41,9 @@ proc initNullGL10*(this: NullGL10) =
 proc newNullGL10*(): NullGL10 =
     result = NullGL10()
     initNullGL10(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullGL10() {.used.} =
+        discard NullGL10.NULL_GL10Static
+
 

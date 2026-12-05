@@ -32,6 +32,7 @@ method addPoints*(this: Scoreable, points: int32)
 method removePoints*(this: Scoreable, points: int32)
 method setPoints*(this: Scoreable, points: int32) {.base.}
 method getPoints*(this: Scoreable): int32 {.discardable.}
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 
@@ -45,6 +46,7 @@ proc ID*(t: typedesc[Scoreable]): int32 =
 proc `ID=`*(t: typedesc[Scoreable], value: int32) =
     Scoreable_IDSet = true
     Scoreable_IDValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsScoreable(this: Scoreable) =
@@ -70,4 +72,9 @@ method setPoints*(this: Scoreable, points: int32) {.base.} =
 
 method getPoints*(this: Scoreable): int32 {.discardable.} =
         return this.points
+
+when defined(jStaticCheck):
+    proc jStaticCheckScoreable() {.used.} =
+        discard Scoreable.ID
+
 

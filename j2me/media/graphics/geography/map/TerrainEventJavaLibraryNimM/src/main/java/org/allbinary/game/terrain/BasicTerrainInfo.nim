@@ -28,6 +28,7 @@ proc newBasicTerrainInfo*(angle: Angle): BasicTerrainInfo
 proc initBasicTerrainInfo*(this: BasicTerrainInfo, angle: Angle)
 method getAngle*(this: BasicTerrainInfo): Angle {.base, discardable.}
 method setAngle*(this: BasicTerrainInfo, angle: Angle) {.base.}
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 
@@ -38,6 +39,7 @@ proc NULL_BASIC_TERRAIN_INFO*(t: typedesc[BasicTerrainInfo]): BasicTerrainInfo =
         BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOSet = true
         BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue = newBasicTerrainInfo(AngleFactory.getInstance().NOT_ANGLE)
     BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicTerrainInfo(this: BasicTerrainInfo) =
@@ -57,4 +59,9 @@ method getAngle*(this: BasicTerrainInfo): Angle {.base, discardable.} =
 
 method setAngle*(this: BasicTerrainInfo, angle: Angle) {.base.} =
         this.angle = angle
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicTerrainInfo() {.used.} =
+        discard BasicTerrainInfo.NULL_BASIC_TERRAIN_INFO
+
 

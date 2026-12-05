@@ -53,6 +53,7 @@ proc newHorizontalScreenPatrolAI*(hashtable: ABHashtable, ownerLayerInterface: A
 proc initHorizontalScreenPatrolAI*(this: HorizontalScreenPatrolAI, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: HorizontalScreenPatrolAI, allBinaryLayerManager: AllBinaryLayerManager)
 method nextDirection*(this: HorizontalScreenPatrolAI) {.base.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/layer/AllBinaryGameLayerManager as AllBinaryGameLayerManagerModule
@@ -71,6 +72,7 @@ proc SOUND*(t: typedesc[HorizontalScreenPatrolAI]): int32 =
         HorizontalScreenPatrolAI_SOUNDSet = true
         HorizontalScreenPatrolAI_SOUNDValue = SmallIntegerSingletonFactory.getInstance().getAt(433)
     HorizontalScreenPatrolAI_SOUNDValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHorizontalScreenPatrolAI(this: HorizontalScreenPatrolAI) =
@@ -119,6 +121,11 @@ method processAI*(this: HorizontalScreenPatrolAI, allBinaryLayerManager: AllBina
 
 method nextDirection*(this: HorizontalScreenPatrolAI) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckHorizontalScreenPatrolAI() {.used.} =
+        discard HorizontalScreenPatrolAI.SOUND
+
 
 when declared(newHorizontalScreenPatrolAIHook3):
     newHorizontalScreenPatrolAIHook3 = proc (hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): BasicAI = newHorizontalScreenPatrolAI(hashtable, ownerLayerInterface, gameInput)

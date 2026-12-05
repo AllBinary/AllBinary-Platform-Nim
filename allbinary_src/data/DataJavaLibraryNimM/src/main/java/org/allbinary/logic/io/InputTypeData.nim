@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InputTypeData* = ref object of JObject
+        NAME*: string
+
+proc newInputTypeData*(): InputTypeData
+proc initInputTypeData*(this: InputTypeData)
+proc getInstance*(t: typedesc[InputTypeData]): InputTypeData {.discardable.}
 
 
-class InputTypeData:
-    instance: InputTypeData = None
+var InputTypeData_instanceValue: InputTypeData
+var InputTypeData_instanceSet = false
+proc instance*(t: typedesc[InputTypeData]): InputTypeData =
+    if not InputTypeData_instanceSet:
+        InputTypeData_instanceSet = true
+        InputTypeData_instanceValue = newInputTypeData()
+    InputTypeData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "INPUT_TYPE_NAME"
-    
 
-    @staticmethod
-    def getInstance() -> InputTypeData:
+# Java field initializers run after the base initializer
+proc initFieldsInputTypeData(this: InputTypeData) =
+    this.NAME = "INPUT_TYPE_NAME"
+    discard
+
+proc getInstance*(t: typedesc[InputTypeData]): InputTypeData {.discardable.} =
         return InputTypeData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initInputTypeData*(this: InputTypeData) =
+        this.initFieldsInputTypeData()
+        discard
 
+proc newInputTypeData*(): InputTypeData =
+    result = InputTypeData()
+    initInputTypeData(result)
 
-def _InputTypeData_instance() -> object:
-    return InputTypeData()
+when defined(jStaticCheck):
+    proc jStaticCheckInputTypeData() {.used.} =
+        discard InputTypeData.getInstance()
+        discard InputTypeData.instance
 
-lazy_static(InputTypeData, "instance", _InputTypeData_instance)
 

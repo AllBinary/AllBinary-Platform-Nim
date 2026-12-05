@@ -28,6 +28,7 @@ type
 converter jAsCacheableInterface*(value: BasicArrayListCacheable): CacheableInterface = cast[CacheableInterface](value)
 proc newBasicArrayListCacheable*(): BasicArrayListCacheable
 method getKey*(this: BasicArrayListCacheable): JObject {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

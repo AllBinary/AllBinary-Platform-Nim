@@ -31,13 +31,15 @@ proc newNullInputMappingEventListener*(): NullInputMappingEventListener
 method onInputMappingEvent*(this: NullInputMappingEventListener, inputMappingEvent: InputMappingEvent)
 method onEvent*(this: NullInputMappingEventListener, eventObject: AllBinaryEventObject)
 
-var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERValue: NullInputMappingEventListener
-var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERSet = false
+
+var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticValue: NullInputMappingEventListener
+var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticSet = false
 proc NULL_INPUT_MAPPING_EVENT_LISTENERStatic*(t: typedesc[NullInputMappingEventListener]): NullInputMappingEventListener =
-    if not NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERSet:
-        NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERSet = true
-        NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERValue = newNullInputMappingEventListener()
-    NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERValue
+    if not NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticSet:
+        NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticSet = true
+        NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticValue = newNullInputMappingEventListener()
+    NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticValue
+
 
 proc initNullInputMappingEventListener*(this: NullInputMappingEventListener) =
     discard
@@ -51,4 +53,9 @@ method onInputMappingEvent*(this: NullInputMappingEventListener, inputMappingEve
 
 method onEvent*(this: NullInputMappingEventListener, eventObject: AllBinaryEventObject) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullInputMappingEventListener() {.used.} =
+        discard NullInputMappingEventListener.NULL_INPUT_MAPPING_EVENT_LISTENERStatic
+
 

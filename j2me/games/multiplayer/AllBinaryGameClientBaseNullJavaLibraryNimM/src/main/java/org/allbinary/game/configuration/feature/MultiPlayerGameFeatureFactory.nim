@@ -11,6 +11,7 @@ proc newMultiPlayerGameFeatureFactory*(): MultiPlayerGameFeatureFactory
 proc initMultiPlayerGameFeatureFactory*(this: MultiPlayerGameFeatureFactory)
 proc getInstance*(t: typedesc[MultiPlayerGameFeatureFactory]): MultiPlayerGameFeatureFactory {.discardable.}
 method addCommands*(this: MultiPlayerGameFeatureFactory, anyType: JObject) {.base.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
@@ -23,6 +24,7 @@ proc instance*(t: typedesc[MultiPlayerGameFeatureFactory]): MultiPlayerGameFeatu
         MultiPlayerGameFeatureFactory_instanceSet = true
         MultiPlayerGameFeatureFactory_instanceValue = newMultiPlayerGameFeatureFactory()
     MultiPlayerGameFeatureFactory_instanceValue
+
 
 proc getInstance*(t: typedesc[MultiPlayerGameFeatureFactory]): MultiPlayerGameFeatureFactory {.discardable.} =
         return MultiPlayerGameFeatureFactory.instance
@@ -39,4 +41,10 @@ method addCommands*(this: MultiPlayerGameFeatureFactory, anyType: JObject) {.bas
         let gameCommandsFactory: GameCommandsFactory = GameCommandsFactory.getInstance()
         let canvas: Canvas = Canvas(JObject(anyType))
         canvas.addCommand(gameCommandsFactory.QUIT_COMMAND)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMultiPlayerGameFeatureFactory() {.used.} =
+        discard MultiPlayerGameFeatureFactory.getInstance()
+        discard MultiPlayerGameFeatureFactory.instance
+
 

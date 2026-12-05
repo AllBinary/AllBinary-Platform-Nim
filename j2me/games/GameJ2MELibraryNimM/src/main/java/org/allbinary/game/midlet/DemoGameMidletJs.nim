@@ -23,6 +23,9 @@ export GameCanvasRunnableInterfaceModule
 type
     DemoGameMidletJs* = ref object of JObject
 
+proc newDemoGameMidletJs*(): DemoGameMidletJs = DemoGameMidletJs()
+
+
 
 method createDemoGameCanvasRunnableInterface*(this: DemoGameMidletJs): GameCanvasRunnableInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "createDemoGameCanvasRunnableInterface")

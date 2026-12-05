@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.file.upload
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileUploadData* = ref object of JObject
+        FILE*: string
+        UPLOAD_TO_FILE_PATH*: string
+        FILE_DATA*: string
+
+proc newFileUploadData*(): FileUploadData
+proc getInstance*(t: typedesc[FileUploadData]): FileUploadData {.discardable.}
 
 
-class FileUploadData:
-    instance: FileUploadData = None
+var FileUploadData_instanceValue: FileUploadData
+var FileUploadData_instanceSet = false
+proc instance*(t: typedesc[FileUploadData]): FileUploadData =
+    if not FileUploadData_instanceSet:
+        FileUploadData_instanceSet = true
+        FileUploadData_instanceValue = newFileUploadData()
+    FileUploadData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.FILE: str = "download_file_permissions.xml"
-        self.UPLOAD_TO_FILE_PATH: str = "FILE_UPLOAD_UPLOAD_TO_FILE_PATH"
-        self.FILE_DATA: str = "FILE_UPLOAD_FILE_DATA"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsFileUploadData(this: FileUploadData) =
+    this.FILE = "download_file_permissions.xml"
+    this.UPLOAD_TO_FILE_PATH = "FILE_UPLOAD_UPLOAD_TO_FILE_PATH"
+    this.FILE_DATA = "FILE_UPLOAD_FILE_DATA"
+    discard
 
-    @staticmethod
-    def getInstance() -> FileUploadData:
+proc initFileUploadData*(this: FileUploadData) =
+    this.initFieldsFileUploadData()
+
+proc newFileUploadData*(): FileUploadData =
+    result = FileUploadData()
+    initFileUploadData(result)
+
+proc getInstance*(t: typedesc[FileUploadData]): FileUploadData {.discardable.} =
         return FileUploadData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileUploadData() {.used.} =
+        discard FileUploadData.getInstance()
+        discard FileUploadData.instance
 
-def _FileUploadData_instance() -> object:
-    return FileUploadData()
-
-lazy_static(FileUploadData, "instance", _FileUploadData_instance)
 

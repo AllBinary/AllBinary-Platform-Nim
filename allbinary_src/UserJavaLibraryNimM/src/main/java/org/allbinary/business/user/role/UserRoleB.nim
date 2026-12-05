@@ -1,75 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/UserFactoryInterface as UserFactoryInterfaceModule
+export UserFactoryInterfaceModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/business/user/role/BasicUserRole as BasicUserRoleModule
+export BasicUserRoleModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.business.user.role.UserRole import UserRole
+type
+    UserRoleB* = ref object of UserRole
+
+proc newUserRoleB*(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface): UserRoleB
+proc initUserRoleB*(this: UserRoleB, aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface)
+proc getRole*(t: typedesc[UserRoleB], role: string): UserRole {.discardable.}
+proc getAll*(t: typedesc[UserRoleB]): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/business/user/role/UserRoleFactory as UserRoleFactoryModule
+export UserRoleFactoryModule
+
+var UserRoleB_roleVectorValue: BasicArrayList
+var UserRoleB_roleVectorSet = false
+proc roleVector*(t: typedesc[UserRoleB]): BasicArrayList =
+    if not UserRoleB_roleVectorSet:
+        UserRoleB_roleVectorSet = true
+        UserRoleB_roleVectorValue = newBasicArrayListD()
+    UserRoleB_roleVectorValue
+proc `roleVector=`*(t: typedesc[UserRoleB], value: BasicArrayList) =
+    UserRoleB_roleVectorSet = true
+    UserRoleB_roleVectorValue = value
 
 
-class UserRoleB(UserRole):
-    roleVector: BasicArrayList = None
-    _lock = threading.RLock()
-    
+proc initUserRoleB*(this: UserRoleB, aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface) =
+        initUserRole(this, aBasicUserRole, aUserFactoryInterface)
+        UserRoleB.roleVector.add(this)
 
-    def __init__(self, aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface) -> None:
-        from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
-        super().__init__(aBasicUserRole, aUserFactoryInterface)
-        UserRoleB.roleVector.add(self)
-    
+proc newUserRoleB*(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface): UserRoleB =
+    result = UserRoleB()
+    initUserRoleB(result, aBasicUserRole, aUserFactoryInterface)
 
-    # throws Exception
-    @staticmethod
-    def getRole(role: str) -> UserRole:
-        with UserRoleB._lock:
-            return UserRoleB._getRole_unlocked(role)
-
-    @staticmethod
-    def _getRole_unlocked(role: str) -> UserRole:
-        from org.allbinary.business.user.role.UserRoleFactory import UserRoleFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+proc getRole*(t: typedesc[UserRoleB], role: string): UserRole {.discardable.} =
         UserRoleFactory.getInstance()
-        if not StringValidationUtil.getInstance().isEmpty(role):
-            roleVector: BasicArrayList = UserRoleB.getAll()
-            size: int = roleVector.size()
-            for index in range(0, size):
-                userRole: UserRole = roleVector.get(index)
-                if ((role > str(userRole)) - (role < str(userRole))) == 0:
-                    return userRole
-        raise Exception("Unable to get role - Unknown Role = " + role)
-    
+        if (not StringValidationUtil.getInstance().isEmpty(role)):
+            let roleVector: BasicArrayList = UserRoleB.getAll()
+            let size: int32 = roleVector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var userRole: UserRole = UserRole(JObject(roleVector.get(index)))
+                    if jCompareTo(role, userRole.toString()) == 0:
+                        return userRole
+        raise newJException("Exception", jstr("Unable to get role - Unknown Role = ") & jstr(role))
 
-    @staticmethod
-    def getAll() -> BasicArrayList:
-        from org.allbinary.business.user.role.UserRoleFactory import UserRoleFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc getAll*(t: typedesc[UserRoleB]): BasicArrayList {.discardable.} =
         UserRoleFactory.getInstance()
         return UserRoleB.roleVector
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+
+when defined(jStaticCheck):
+    proc jStaticCheckUserRoleB() {.used.} =
+        discard UserRoleB.getRole(default(string))
+        discard UserRoleB.getAll()
+        discard UserRoleB.roleVector
 
 
-def _UserRoleB_roleVector() -> object:
-    from org.allbinary.util.BasicArrayList import BasicArrayList
-    from org.allbinary.util.BasicArrayListD import BasicArrayListD
-    return BasicArrayListD()
-
-lazy_static(UserRoleB, "roleVector", _UserRoleB_roleVector)
+when declared(newUserRoleBHook2):
+    newUserRoleBHook2 = proc (aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface): UserRole = newUserRoleB(aBasicUserRole, aUserFactoryInterface)
 

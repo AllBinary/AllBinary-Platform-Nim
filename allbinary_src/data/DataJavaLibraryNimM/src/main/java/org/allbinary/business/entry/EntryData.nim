@@ -1,49 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.entry
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    EntryData* = ref object of JObject
+        ID*: string
+        ENCRYPTION*: string
+        TIMECREATED*: string
+        LASTMODIFIED*: string
+        DEFAULT*: string
+        SPECIAL*: string
+        ENABLE*: string
+        YES*: string
+        NO*: string
+
+proc newEntryData*(): EntryData
+proc initEntryData*(this: EntryData)
+proc getInstance*(t: typedesc[EntryData]): EntryData {.discardable.}
 
 
-class EntryData:
-    instance: EntryData = None
+var EntryData_instanceValue: EntryData
+var EntryData_instanceSet = false
+proc instance*(t: typedesc[EntryData]): EntryData =
+    if not EntryData_instanceSet:
+        EntryData_instanceSet = true
+        EntryData_instanceValue = newEntryData()
+    EntryData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.ID: str = "ENTRY_ID"
-        self.ENCRYPTION: str = "ENTRY_ENCRYPTION"
-        self.TIMECREATED: str = "ENTRY_TIMECREATED"
-        self.LASTMODIFIED: str = "ENTRY_LASTMODIFIED"
-        self.DEFAULT: str = "ENTRY_DEFAULT"
-        self.SPECIAL: str = "ENTRY_SPECIAL"
-        self.ENABLE: str = "ENTRY_ENABLE"
-        self.YES: str = "Yes"
-        self.NO: str = "No"
-    
 
-    @staticmethod
-    def getInstance() -> EntryData:
+# Java field initializers run after the base initializer
+proc initFieldsEntryData(this: EntryData) =
+    this.ID = "ENTRY_ID"
+    this.ENCRYPTION = "ENTRY_ENCRYPTION"
+    this.TIMECREATED = "ENTRY_TIMECREATED"
+    this.LASTMODIFIED = "ENTRY_LASTMODIFIED"
+    this.DEFAULT = "ENTRY_DEFAULT"
+    this.SPECIAL = "ENTRY_SPECIAL"
+    this.ENABLE = "ENTRY_ENABLE"
+    this.YES = "Yes"
+    this.NO = "No"
+    discard
+
+proc getInstance*(t: typedesc[EntryData]): EntryData {.discardable.} =
         return EntryData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initEntryData*(this: EntryData) =
+        this.initFieldsEntryData()
+        discard
 
+proc newEntryData*(): EntryData =
+    result = EntryData()
+    initEntryData(result)
 
-def _EntryData_instance() -> object:
-    return EntryData()
+when defined(jStaticCheck):
+    proc jStaticCheckEntryData() {.used.} =
+        discard EntryData.getInstance()
+        discard EntryData.instance
 
-lazy_static(EntryData, "instance", _EntryData_instance)
 

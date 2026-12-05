@@ -40,6 +40,7 @@ method decrypt*(this: SecretComposite, array: JArray[int8]): JArray[int8] {.disc
 method mutilate*(this: SecretComposite, array: JArray[int8]): JArray[int8] {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSecretComposite(this: SecretComposite) =
     this.byteUtil = ByteUtil.getInstance()

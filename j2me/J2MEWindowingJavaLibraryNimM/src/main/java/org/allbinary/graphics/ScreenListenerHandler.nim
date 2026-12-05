@@ -29,6 +29,7 @@ proc getInstance*(t: typedesc[ScreenListenerHandler]): ScreenListenerHandler {.d
 method setListener*(this: ScreenListenerHandler, screenListenerInterface: ScreenListenerInterface) {.base.}
 method fireWithState*(this: ScreenListenerHandler, isFullScreen: bool) {.base.}
 method fire*(this: ScreenListenerHandler) {.base.}
+
 import org/allbinary/graphics/ScreenEmptyListener as ScreenEmptyListenerModule
 export ScreenEmptyListenerModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[ScreenListenerHandler]): ScreenListenerHandler =
         ScreenListenerHandler_instanceSet = true
         ScreenListenerHandler_instanceValue = newScreenListenerHandler()
     ScreenListenerHandler_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsScreenListenerHandler(this: ScreenListenerHandler) =
@@ -63,4 +65,10 @@ method fireWithState*(this: ScreenListenerHandler, isFullScreen: bool) {.base.} 
 
 method fire*(this: ScreenListenerHandler) {.base.} =
         this.screenListenerInterface.onFullScreenDisplay()
+
+when defined(jStaticCheck):
+    proc jStaticCheckScreenListenerHandler() {.used.} =
+        discard ScreenListenerHandler.getInstance()
+        discard ScreenListenerHandler.instance
+
 

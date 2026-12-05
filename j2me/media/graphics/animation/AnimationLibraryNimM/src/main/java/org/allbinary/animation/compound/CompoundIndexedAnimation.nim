@@ -58,6 +58,7 @@ method setAnimation*(this: CompoundIndexedAnimation, index: int32)
 method getAnimationInterfaceArray*(this: CompoundIndexedAnimation): JArray[Animation] {.base, discardable.}
 method setAnimationInterfaceArray*(this: CompoundIndexedAnimation, animationInterfaceArray: JArray[Animation]) {.base.}
 method set*(this: CompoundIndexedAnimation, gl: GL)
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 

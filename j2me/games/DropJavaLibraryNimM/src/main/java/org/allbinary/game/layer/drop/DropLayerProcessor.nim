@@ -29,6 +29,7 @@ proc newDropLayerProcessor*(): DropLayerProcessor
 proc initDropLayerProcessor*(this: DropLayerProcessor)
 proc getInstance*(t: typedesc[DropLayerProcessor]): BasicLayerProcessor {.discardable.}
 method process*(this: DropLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
 export AllBinaryLayerModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
@@ -38,14 +39,16 @@ export DropLayerInterfaceModule
 
 var DropLayerProcessor_LAYER_PROCESSORValue: BasicLayerProcessor
 var DropLayerProcessor_LAYER_PROCESSORSet = false
-proc LAYER_PROCESSOR*(t: typedesc[DropLayerProcessor]): BasicLayerProcessor =
+proc LAYER_PROCESSORPrivate*(t: typedesc[DropLayerProcessor]): BasicLayerProcessor =
     if not DropLayerProcessor_LAYER_PROCESSORSet:
         DropLayerProcessor_LAYER_PROCESSORSet = true
         DropLayerProcessor_LAYER_PROCESSORValue = newDropLayerProcessor()
     DropLayerProcessor_LAYER_PROCESSORValue
 
+
 proc initDropLayerProcessor*(this: DropLayerProcessor) =
         initBasicLayerProcessor(this)
+        discard
         discard
 
 proc newDropLayerProcessor*(): DropLayerProcessor =
@@ -53,7 +56,7 @@ proc newDropLayerProcessor*(): DropLayerProcessor =
     initDropLayerProcessor(result)
 
 proc getInstance*(t: typedesc[DropLayerProcessor]): BasicLayerProcessor {.discardable.} =
-        return DropLayerProcessor.LAYER_PROCESSOR
+        return DropLayerProcessor.LAYER_PROCESSORPrivate
 
 method process*(this: DropLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager) =
         let list: BasicArrayList = this.getList()
@@ -69,6 +72,12 @@ method process*(this: DropLayerProcessor, allBinaryLayerManager: AllBinaryLayerM
                 layerInterface = AllBinaryLayer(JObject(dropLayerInterface.getDroppedLayer()))
                 allBinaryLayerManager.append(layerInterface)
         list.clear()
+
+when defined(jStaticCheck):
+    proc jStaticCheckDropLayerProcessor() {.used.} =
+        discard DropLayerProcessor.getInstance()
+        discard DropLayerProcessor.LAYER_PROCESSORPrivate
+
 
 when declared(newDropLayerProcessorHook0):
     newDropLayerProcessorHook0 = proc (): BasicLayerProcessor = newDropLayerProcessor()

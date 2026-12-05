@@ -35,8 +35,10 @@ method init*(this: InitUpdatePaintable)
 method update*(this: InitUpdatePaintable)
 
 
+
 proc initInitUpdatePaintable*(this: InitUpdatePaintable) =
         initPaintable(this)
+        discard
         discard
 
 proc newInitUpdatePaintable*(): InitUpdatePaintable =

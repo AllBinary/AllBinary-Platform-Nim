@@ -68,3 +68,9 @@ proc newShapeTypeFactory*(): ShapeTypeFactory =
     result = ShapeTypeFactory()
     initShapeTypeFactory(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckShapeTypeFactory() {.used.} =
+        discard ShapeTypeFactory.getInstance()
+        discard ShapeTypeFactory.instance
+
+

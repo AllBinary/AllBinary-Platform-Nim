@@ -28,6 +28,7 @@ proc getInstance*(t: typedesc[DestroyableBaseBehavior]): DestroyableBaseBehavior
 method getName*(this: DestroyableBaseBehavior): string {.discardable.}
 method isDestroyed*(this: DestroyableBaseBehavior): bool {.discardable.}
 method setDestroyed*(this: DestroyableBaseBehavior, destroyed: bool) {.base.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[DestroyableBaseBehavior]): DestroyableBaseBehavior =
         DestroyableBaseBehavior_instanceSet = true
         DestroyableBaseBehavior_instanceValue = newDestroyableBaseBehavior()
     DestroyableBaseBehavior_instanceValue
+
 
 proc initDestroyableBaseBehavior*(this: DestroyableBaseBehavior) =
     discard
@@ -57,4 +59,10 @@ method isDestroyed*(this: DestroyableBaseBehavior): bool {.discardable.} =
 
 method setDestroyed*(this: DestroyableBaseBehavior, destroyed: bool) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckDestroyableBaseBehavior() {.used.} =
+        discard DestroyableBaseBehavior.getInstance()
+        discard DestroyableBaseBehavior.instance
+
 

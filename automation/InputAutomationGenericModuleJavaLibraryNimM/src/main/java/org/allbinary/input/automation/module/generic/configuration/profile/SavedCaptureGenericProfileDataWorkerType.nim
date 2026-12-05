@@ -1,59 +1,85 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerType as GenericProfileDataWorkerTypeModule
+export GenericProfileDataWorkerTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
+type
+    SavedCaptureGenericProfileDataWorkerType* = ref object of GenericProfileDataWorkerType
+        path*: string
+        lastFrame*: int32
 
+proc newSavedCaptureGenericProfileDataWorkerType*(name: string, path: string, lastFrame: int32): SavedCaptureGenericProfileDataWorkerType
+proc initSavedCaptureGenericProfileDataWorkerType*(this: SavedCaptureGenericProfileDataWorkerType, name: string, path: string, lastFrame: int32)
+method getPath*(this: SavedCaptureGenericProfileDataWorkerType): string {.base, discardable.}
+method setPath*(this: SavedCaptureGenericProfileDataWorkerType, path: string) {.base.}
+method getLastFrame*(this: SavedCaptureGenericProfileDataWorkerType): int32 {.base, discardable.}
+method setLastFrame*(this: SavedCaptureGenericProfileDataWorkerType, lastFrame: int32) {.base.}
 
-class SavedCaptureGenericProfileDataWorkerType(GenericProfileDataWorkerType):
-    SAVED_CAPTURE: SavedCaptureGenericProfileDataWorkerType = None
+import org/allbinary/input/media/image/InputImageType as InputImageTypeModule
+export InputImageTypeModule
 
-    def _init_fields(self) -> None:
-        self.path: str = None
-        self.lastFrame: int = 0
-    
-
-    def __init__(self, name: str, path: str, lastFrame: int) -> None:
-        super().__init__(name)
-        self._init_fields()
-        self.setPath(path)
-        self.setLastFrame(lastFrame)
-    
-
-    def getPath(self) -> str:
-        return self.path
-    
-
-    def setPath(self, path: str) -> None:
-        self.path = path
-    
-
-    def getLastFrame(self) -> int:
-        return self.lastFrame
-    
-
-    def setLastFrame(self, lastFrame: int) -> None:
-        self.lastFrame = lastFrame
-# from org.allbinary.input.media.image.InputImageType import InputImageType
+var SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue: SavedCaptureGenericProfileDataWorkerType
+var SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet = false
+proc SAVED_CAPTURE*(t: typedesc[SavedCaptureGenericProfileDataWorkerType]): SavedCaptureGenericProfileDataWorkerType =
+    if not SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet:
+        SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet = true
+        SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue = newSavedCaptureGenericProfileDataWorkerType(jstr("Saved ") & jstr(InputImageType.CAPTURE.getName()), "c:\\share\\captures\\2\\", 100)
+    SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue
+proc `SAVED_CAPTURE=`*(t: typedesc[SavedCaptureGenericProfileDataWorkerType], value: SavedCaptureGenericProfileDataWorkerType) =
+    SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet = true
+    SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue = value
 
 
-def _SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURE() -> object:
-    from org.allbinary.input.media.image.InputImageType import InputImageType
-    return SavedCaptureGenericProfileDataWorkerType("Saved " + InputImageType.CAPTURE.getName(), "c:\\share\\captures\\2\\", 100)
+# Java field initializers run after the base initializer
+proc initFieldsSavedCaptureGenericProfileDataWorkerType(this: SavedCaptureGenericProfileDataWorkerType) =
+    this.path = ""
+    this.lastFrame = 0
+    discard
 
-lazy_static(SavedCaptureGenericProfileDataWorkerType, "SAVED_CAPTURE", _SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURE)
+proc initSavedCaptureGenericProfileDataWorkerType*(this: SavedCaptureGenericProfileDataWorkerType, name: string, path: string, lastFrame: int32) =
+        initGenericProfileDataWorkerType(this, name)
+        this.initFieldsSavedCaptureGenericProfileDataWorkerType()
+        this.setPath(path)
+        this.setLastFrame(lastFrame)
+
+proc newSavedCaptureGenericProfileDataWorkerType*(name: string, path: string, lastFrame: int32): SavedCaptureGenericProfileDataWorkerType =
+    result = SavedCaptureGenericProfileDataWorkerType()
+    initSavedCaptureGenericProfileDataWorkerType(result, name, path, lastFrame)
+
+method getPath*(this: SavedCaptureGenericProfileDataWorkerType): string {.base, discardable.} =
+        return this.path
+
+method setPath*(this: SavedCaptureGenericProfileDataWorkerType, path: string) {.base.} =
+        this.path = path
+
+method getLastFrame*(this: SavedCaptureGenericProfileDataWorkerType): int32 {.base, discardable.} =
+        return this.lastFrame
+
+method setLastFrame*(this: SavedCaptureGenericProfileDataWorkerType, lastFrame: int32) {.base.} =
+        this.lastFrame = lastFrame
+
+when defined(jStaticCheck):
+    proc jStaticCheckSavedCaptureGenericProfileDataWorkerType() {.used.} =
+        discard SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE
+
+
+when declared(newSavedCaptureGenericProfileDataWorkerTypeHook3):
+    newSavedCaptureGenericProfileDataWorkerTypeHook3 = proc (name: string, path: string, lastFrame: int32): GenericProfileDataWorkerType = newSavedCaptureGenericProfileDataWorkerType(name, path, lastFrame)
 

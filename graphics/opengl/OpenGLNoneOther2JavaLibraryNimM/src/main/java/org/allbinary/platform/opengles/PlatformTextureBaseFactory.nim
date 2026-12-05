@@ -31,6 +31,7 @@ type
 proc newPlatformTextureBaseFactory*(): PlatformTextureBaseFactory
 method load*(this: PlatformTextureBaseFactory, gl: GL10, target: int32, level: int32, image: Image, border: int32, flip: bool) {.base.}
 
+
 var PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYValue: PlatformTextureBaseFactory
 var PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYSet = false
 proc NULL_PLATFORM_TEXTURE_BASE_FACTORY*(t: typedesc[PlatformTextureBaseFactory]): PlatformTextureBaseFactory =
@@ -38,6 +39,7 @@ proc NULL_PLATFORM_TEXTURE_BASE_FACTORY*(t: typedesc[PlatformTextureBaseFactory]
         PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYSet = true
         PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYValue = newPlatformTextureBaseFactory()
     PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlatformTextureBaseFactory(this: PlatformTextureBaseFactory) =
@@ -53,4 +55,9 @@ proc newPlatformTextureBaseFactory*(): PlatformTextureBaseFactory =
 
 method load*(this: PlatformTextureBaseFactory, gl: GL10, target: int32, level: int32, image: Image, border: int32, flip: bool) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformTextureBaseFactory() {.used.} =
+        discard PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY
+
 

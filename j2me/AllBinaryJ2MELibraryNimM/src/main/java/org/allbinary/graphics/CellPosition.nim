@@ -34,6 +34,7 @@ method toString*(this: CellPosition): string {.discardable.}
 proc toStringCellPosition*(t: typedesc[CellPosition], basicGeographicMapCellPosition: CellPosition): string {.discardable.}
 proc toStringColRow*(t: typedesc[CellPosition], i_column: int32, i_row: int32): string {.discardable.}
 method getId*(this: CellPosition): int32 {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonSeps as CommonSepsModule
@@ -82,6 +83,12 @@ proc toStringColRow*(t: typedesc[CellPosition], i_column: int32, i_row: int32): 
 
 method getId*(this: CellPosition): int32 {.discardable.} =
         return this.id
+
+when defined(jStaticCheck):
+    proc jStaticCheckCellPosition() {.used.} =
+        discard CellPosition.toStringCellPosition(default(CellPosition))
+        discard CellPosition.toStringColRow(default(int32), default(int32))
+
 
 when declared(newCellPositionHook4):
     newCellPositionHook4 = proc (column: int32, row: int32, columns: int32, rows: int32): V = newCellPosition(column, row, columns, rows)

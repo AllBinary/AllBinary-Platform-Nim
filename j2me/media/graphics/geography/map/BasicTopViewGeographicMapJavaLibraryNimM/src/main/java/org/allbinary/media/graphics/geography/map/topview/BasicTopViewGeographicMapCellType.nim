@@ -118,3 +118,8 @@ method toString*(this: BasicTopViewGeographicMapCellType): string {.discardable.
                 stringMaker.appendint(this.types[index]).append(CommonSeps.getInstance().COMMA)
         return stringMaker.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicTopViewGeographicMapCellType() {.used.} =
+        discard BasicTopViewGeographicMapCellType.createType(default(string), default(int32), default(int32))
+
+

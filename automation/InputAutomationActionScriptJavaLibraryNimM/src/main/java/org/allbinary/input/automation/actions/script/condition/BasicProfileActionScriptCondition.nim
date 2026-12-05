@@ -1,298 +1,327 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/automation/actions/script/ProfileActionScriptItem as ProfileActionScriptItemModule
+export ProfileActionScriptItemModule
+import org/allbinary/input/automation/actions/script/ProfileActionScriptNodeInterface as ProfileActionScriptNodeInterfaceModule
+export ProfileActionScriptNodeInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/processors/ProfileActionScriptProcessorInterface as ProfileActionScriptProcessorInterfaceModule
+export ProfileActionScriptProcessorInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionInterface as ProfileActionScriptConditionInterfaceModule
+export ProfileActionScriptConditionInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/JMenu as JMenuModule
+export JMenuModule
 
-from org.allbinary.input.automation.actions.script.ProfileActionScriptItem import ProfileActionScriptItem
-from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface import ProfileActionScriptConditionInterface
+type
+    BasicProfileActionScriptCondition* = ref object of ProfileActionScriptItem
+        logUtilOfBasicProfileActionScriptCondition*: LogUtil
+        profileActionProcessorInterfaceVector*: BasicArrayList
+        profileActionConditionInterfaceVector*: BasicArrayList
+
+converter jAsProfileActionScriptConditionInterface*(value: BasicProfileActionScriptCondition): ProfileActionScriptConditionInterface = cast[ProfileActionScriptConditionInterface](value)
+converter jAsProfileActionScriptNodeInterface*(value: BasicProfileActionScriptCondition): ProfileActionScriptNodeInterface = cast[ProfileActionScriptNodeInterface](value)
+converter jAsDomNodeInterface*(value: BasicProfileActionScriptCondition): DomNodeInterface = cast[DomNodeInterface](value)
+converter jAsMutableTreeNode*(value: BasicProfileActionScriptCondition): MutableTreeNode = cast[MutableTreeNode](value)
+converter jAsCustomTreeNodeInterface*(value: BasicProfileActionScriptCondition): CustomTreeNodeInterface = cast[CustomTreeNodeInterface](value)
+converter jAsProfileActionScriptItemInterface*(value: BasicProfileActionScriptCondition): ProfileActionScriptItemInterface = cast[ProfileActionScriptItemInterface](value)
+proc newBasicProfileActionScriptCondition*(label: string, node: Node): BasicProfileActionScriptCondition
+proc newBasicProfileActionScriptCondition*(label: string): BasicProfileActionScriptCondition
+proc initBasicProfileActionScriptCondition*(this: BasicProfileActionScriptCondition, label: string, node: Node)
+proc initBasicProfileActionScriptCondition*(this: BasicProfileActionScriptCondition, label: string)
+method addProcessorNodes*(this: BasicProfileActionScriptCondition, node: Node)
+method init*(this: BasicProfileActionScriptCondition)
+method getConditionJPopupMenu*(this: BasicProfileActionScriptCondition): JMenu {.discardable.}
+method getInputJPopupMenu*(this: BasicProfileActionScriptCondition): JMenu {.discardable.}
+method getOutputJPopupMenu*(this: BasicProfileActionScriptCondition): JMenu {.discardable.}
+method addProcessor*(this: BasicProfileActionScriptCondition, profileActionProcessorInterface: ProfileActionScriptProcessorInterface)
+method removeProcessor*(this: BasicProfileActionScriptCondition, profileActionProcessorInterface: ProfileActionScriptProcessorInterface)
+method removeCondition*(this: BasicProfileActionScriptCondition, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface)
+method addCondition*(this: BasicProfileActionScriptCondition, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface)
+method toXmlNode*(this: BasicProfileActionScriptCondition, document: Document): Node {.discardable.}
+method getProfileActionConditionInterfaceVector*(this: BasicProfileActionScriptCondition): BasicArrayList {.discardable.}
+method setProfileActionConditionInterfaceVector*(this: BasicProfileActionScriptCondition, profileActionConditionInterfaceVector: BasicArrayList)
+method actionPerformed*(this: BasicProfileActionScriptCondition, actionEvent: ActionEvent)
+method getProfileActionProcessorInterfaceVector*(this: BasicProfileActionScriptCondition): BasicArrayList {.discardable.}
+method setProfileActionProcessorInterfaceVector*(this: BasicProfileActionScriptCondition, profileActionProcessorInterfaceVector: BasicArrayList)
+method updateTree*(this: BasicProfileActionScriptCondition)
+method shouldProcess*(this: BasicProfileActionScriptCondition, frame: int64): bool {.discardable.}
+method process*(this: BasicProfileActionScriptCondition, frame: int64)
+
+var newTimeIntervalActionScriptConditionHook0*: proc (): BasicProfileActionScriptCondition
+
+var newAlwaysActionScriptConditionHook0*: proc (): BasicProfileActionScriptCondition
+
+var newColorAtActionScriptConditionHook0*: proc (): BasicProfileActionScriptCondition
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/input/automation/actions/script/JTreeInterfaceFactory as JTreeInterfaceFactoryModule
+export JTreeInterfaceFactoryModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/GenericProfileActionScriptInputData as GenericProfileActionScriptInputDataModule
+export GenericProfileActionScriptInputDataModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/KeyboardActionScriptInput as KeyboardActionScriptInputModule
+export KeyboardActionScriptInputModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/MouseActionScriptInput as MouseActionScriptInputModule
+export MouseActionScriptInputModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/ProfileActionScriptInputFactory as ProfileActionScriptInputFactoryModule
+export ProfileActionScriptInputFactoryModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/GenericProfileActionScriptOutputData as GenericProfileActionScriptOutputDataModule
+export GenericProfileActionScriptOutputDataModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutput as ImageActionScriptOutputModule
+export ImageActionScriptOutputModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ProfileActionScriptOutputFactory as ProfileActionScriptOutputFactoryModule
+export ProfileActionScriptOutputFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/input/automation/actions/script/condition/GenericProfileActionScriptConditionData as GenericProfileActionScriptConditionDataModule
+export GenericProfileActionScriptConditionDataModule
+import org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionFactory as ProfileActionScriptConditionFactoryModule
+export ProfileActionScriptConditionFactoryModule
+import org/allbinary/input/automation/actions/script/condition/JMenuItem as JMenuItemModule
+export JMenuItemModule
 
 
-class BasicProfileActionScriptCondition(ProfileActionScriptItem, ProfileActionScriptConditionInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.profileActionProcessorInterfaceVector: BasicArrayList = None
-        self.profileActionConditionInterfaceVector: BasicArrayList = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsBasicProfileActionScriptCondition(this: BasicProfileActionScriptCondition) =
+    this.logUtilOfBasicProfileActionScriptCondition = LogUtil.getInstance()
     
-
-    def _constructor2(self, label: str, node: Node) -> None:
-        from org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData import GenericProfileActionScriptConditionData
-        from org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionFactory import ProfileActionScriptConditionFactory
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory import ProfileActionScriptInputFactory
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData import GenericProfileActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputFactory import ProfileActionScriptOutputFactory
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__(label, node)
-        self._init_fields()
-        self.init()
-        nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
-            actionItemNode: Node = nodeList.item(index)
-            if actionItemNode.getNodeType() == Node.ELEMENT_NODE:
-                if actionItemNode.getNodeName().compareTo(GenericProfileActionScriptConditionData.NAME) == 0:
-                    self.addCondition(ProfileActionScriptConditionFactory.getInstance(actionItemNode))
-                elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
-                    self.addProcessor(ProfileActionScriptInputFactory.getInstance(actionItemNode))
-                elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
-                    self.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode))
     
+    discard
 
-    # throws Exception
-    def addProcessorNodes(self, node: Node) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-        from org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory import ProfileActionScriptInputFactory
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData import GenericProfileActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputFactory import ProfileActionScriptOutputFactory
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
-            processorActionItemNode: Node = nodeList.item(index)
-            if processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
-                self.addProcessor(ProfileActionScriptInputFactory.getInstance(processorActionItemNode))
-            elif processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
-                self.addProcessor(ProfileActionScriptOutputFactory.getInstance(processorActionItemNode))
-    
+proc initBasicProfileActionScriptCondition*(this: BasicProfileActionScriptCondition, label: string, node: Node) =
+        initProfileActionScriptItem(this, label, node)
+        this.initFieldsBasicProfileActionScriptCondition()
+        this.init()
+        var nodeList: NodeList = node.getChildNodes()
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var actionItemNode: Node = nodeList.item(index)
+                if actionItemNode.getNodeType() == Node.ELEMENT_NODE:
+                    if actionItemNode.getNodeName().compareTo(GenericProfileActionScriptConditionData.NAME) == 0:
+                        this.addCondition(ProfileActionScriptConditionFactory.getInstance(actionItemNode))
+                        discard
+                    elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
+                        this.addProcessor(ProfileActionScriptInputFactory.getInstance(actionItemNode))
+                        discard
+                    elif actionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
+                        this.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode))
 
-    def _constructor1(self, label: str) -> None:
-        super().__init__(label)
-        self._init_fields()
-        self.init()
-    
+proc newBasicProfileActionScriptCondition*(label: string, node: Node): BasicProfileActionScriptCondition =
+    result = BasicProfileActionScriptCondition()
+    initBasicProfileActionScriptCondition(result, label, node)
 
-    def init(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.setProfileActionProcessorInterfaceVector(BasicArrayListD())
-        self.setProfileActionConditionInterfaceVector(BasicArrayListD())
-        self.getJPopupMenu().add(self.getConditionJPopupMenu())
-        self.getJPopupMenu().add(self.getInputJPopupMenu())
-        self.getJPopupMenu().add(self.getOutputJPopupMenu())
-    
+method addProcessorNodes*(this: BasicProfileActionScriptCondition, node: Node) =
+        var nodeList: NodeList = node.getChildNodes()
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var processorActionItemNode: Node = nodeList.item(index)
+                if processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0:
+                    this.addProcessor(ProfileActionScriptInputFactory.getInstance(processorActionItemNode))
+                    discard
+                elif processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0:
+                    this.addProcessor(ProfileActionScriptOutputFactory.getInstance(processorActionItemNode))
 
-    def getConditionJPopupMenu(self) -> JMenu:
-        from org.allbinary.input.automation.actions.script.condition.JMenu import JMenu
-        from org.allbinary.input.automation.actions.script.condition.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.actions.script.condition.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.actions.script.condition.JMenuItem import JMenuItem
-        jMenu: JMenu = JMenu(self.NEW_CONDITION)
-        jMenuItemColorAt: JMenuItem = JMenuItem(self.NEW_COLOR_AT)
-        jMenuItemAlways: JMenuItem = JMenuItem(self.NEW_ALWAYS)
-        jMenuItemTimeInterval: JMenuItem = JMenuItem(self.NEW_TIME_INTERVAL)
-        jMenuItemColorAt.addActionListener(self)
-        jMenuItemAlways.addActionListener(self)
-        jMenuItemTimeInterval.addActionListener(self)
+proc initBasicProfileActionScriptCondition*(this: BasicProfileActionScriptCondition, label: string) =
+        initProfileActionScriptItem(this, label)
+        this.initFieldsBasicProfileActionScriptCondition()
+        this.init()
+
+proc newBasicProfileActionScriptCondition*(label: string): BasicProfileActionScriptCondition =
+    result = BasicProfileActionScriptCondition()
+    initBasicProfileActionScriptCondition(result, label)
+
+method init*(this: BasicProfileActionScriptCondition) =
+        this.setProfileActionProcessorInterfaceVector(newBasicArrayListD())
+        this.setProfileActionConditionInterfaceVector(newBasicArrayListD())
+        this.getJPopupMenu().add(this.getConditionJPopupMenu())
+        this.getJPopupMenu().add(this.getInputJPopupMenu())
+        this.getJPopupMenu().add(this.getOutputJPopupMenu())
+
+method getConditionJPopupMenu*(this: BasicProfileActionScriptCondition): JMenu {.discardable.} =
+        var jMenu: JMenu = newJMenu(ProfileActionScriptItem.NEW_CONDITION)
+        var jMenuItemColorAt: JMenuItem = newJMenuItem(ProfileActionScriptItem.NEW_COLOR_AT)
+        var jMenuItemAlways: JMenuItem = newJMenuItem(ProfileActionScriptItem.NEW_ALWAYS)
+        var jMenuItemTimeInterval: JMenuItem = newJMenuItem(ProfileActionScriptItem.NEW_TIME_INTERVAL)
+        jMenuItemColorAt.addActionListener(this)
+        jMenuItemAlways.addActionListener(this)
+        jMenuItemTimeInterval.addActionListener(this)
         jMenu.add(jMenuItemColorAt)
         jMenu.add(jMenuItemAlways)
         jMenu.add(jMenuItemTimeInterval)
         return jMenu
-    
 
-    def getInputJPopupMenu(self) -> JMenu:
-        from org.allbinary.input.automation.actions.script.condition.JMenu import JMenu
-        from org.allbinary.input.automation.actions.script.condition.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.actions.script.condition.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.actions.script.condition.JMenuItem import JMenuItem
-        jMenu: JMenu = JMenu(self.NEW_INPUT)
-        jMenuItemKey: JMenuItem = JMenuItem(self.NEW_KEY_INPUT)
-        jMenuItemMouse: JMenuItem = JMenuItem(self.NEW_MOUSE_INPUT)
-        jMenuItemJoystick: JMenuItem = JMenuItem(self.NEW_JOYSTICK_INPUT)
-        jMenuItemKey.addActionListener(self)
-        jMenuItemMouse.addActionListener(self)
-        jMenuItemJoystick.addActionListener(self)
+method getInputJPopupMenu*(this: BasicProfileActionScriptCondition): JMenu {.discardable.} =
+        var jMenu: JMenu = newJMenu(ProfileActionScriptItem.NEW_INPUT)
+        var jMenuItemKey: JMenuItem = newJMenuItem(ProfileActionScriptItem.NEW_KEY_INPUT)
+        var jMenuItemMouse: JMenuItem = newJMenuItem(ProfileActionScriptItem.NEW_MOUSE_INPUT)
+        var jMenuItemJoystick: JMenuItem = newJMenuItem(ProfileActionScriptItem.NEW_JOYSTICK_INPUT)
+        jMenuItemKey.addActionListener(this)
+        jMenuItemMouse.addActionListener(this)
+        jMenuItemJoystick.addActionListener(this)
         jMenu.add(jMenuItemKey)
         jMenu.add(jMenuItemMouse)
         jMenu.add(jMenuItemJoystick)
         return jMenu
-    
 
-    def getOutputJPopupMenu(self) -> JMenu:
-        from org.allbinary.input.automation.actions.script.condition.JMenu import JMenu
-        from org.allbinary.input.automation.actions.script.condition.JMenuItem import JMenuItem
-        jMenu: JMenu = JMenu(self.NEW_OUTPUT)
-        jMenuItemImage: JMenuItem = JMenuItem(self.NEW_IMAGE_OUTPUT)
-        jMenuItemImage.addActionListener(self)
+method getOutputJPopupMenu*(this: BasicProfileActionScriptCondition): JMenu {.discardable.} =
+        var jMenu: JMenu = newJMenu(ProfileActionScriptItem.NEW_OUTPUT)
+        var jMenuItemImage: JMenuItem = newJMenuItem(ProfileActionScriptItem.NEW_IMAGE_OUTPUT)
+        jMenuItemImage.addActionListener(this)
         jMenu.add(jMenuItemImage)
         return jMenu
-    
 
-    def addProcessor(self, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-        self.logUtil.putF(self.commonStrings.START, self, "addInput")
-        self.getProfileActionProcessorInterfaceVector().add(profileActionProcessorInterface)
-        self.add(profileActionProcessorInterface)
-    
+method addProcessor*(this: BasicProfileActionScriptCondition, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) =
+        this.logUtilOfBasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "addInput")
+        this.getProfileActionProcessorInterfaceVector().add(profileActionProcessorInterface)
+        this.add(profileActionProcessorInterface)
 
-    def removeProcessor(self, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-        self.logUtil.putF(self.commonStrings.START, self, "removeInput")
-        self.getProfileActionProcessorInterfaceVector().remove(profileActionProcessorInterface)
-        self.remove(profileActionProcessorInterface)
-    
+method removeProcessor*(this: BasicProfileActionScriptCondition, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) =
+        this.logUtilOfBasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "removeInput")
+        this.getProfileActionProcessorInterfaceVector().remove(profileActionProcessorInterface)
+        this.remove(profileActionProcessorInterface)
 
-    def removeCondition(self, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) -> None:
-        from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
-        self.logUtil.putF(self.commonStrings.START, self, "removeCondition")
-        self.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
-        self.remove(profileActionScriptNodeInterface)
-    
+method removeCondition*(this: BasicProfileActionScriptCondition, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) =
+        this.logUtilOfBasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "removeCondition")
+        this.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
+        this.remove(profileActionScriptNodeInterface)
 
-    def addCondition(self, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) -> None:
-        from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
-        self.logUtil.putF(self.commonStrings.START, self, "addCondition")
-        self.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
-        self.add(profileActionScriptNodeInterface)
-    
+method addCondition*(this: BasicProfileActionScriptCondition, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) =
+        this.logUtilOfBasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "addCondition")
+        this.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
+        this.add(profileActionScriptNodeInterface)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData import GenericProfileActionScriptConditionData
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(GenericProfileActionScriptConditionData.NAME)
-        profileActionConditionInterfaceVector: BasicArrayList = self.getProfileActionConditionInterfaceVector()
-        size: int = profileActionConditionInterfaceVector.size()
-        for index in range(0, size):
-            profileActionConditionInterface: ProfileActionScriptConditionInterface = profileActionConditionInterfaceVector.get(index)
-            node.appendChild(profileActionConditionInterface.toXmlNode(document))
-        profileActionProcessorInterfaceVector: BasicArrayList = self.getProfileActionProcessorInterfaceVector()
-        size2: int = profileActionProcessorInterfaceVector.size()
-        for index in range(0, size2):
-            profileActionProcessorInterface: ProfileActionScriptProcessorInterface = profileActionProcessorInterfaceVector.get(index)
-            node.appendChild(profileActionProcessorInterface.toXmlNode(document))
+method toXmlNode*(this: BasicProfileActionScriptCondition, document: Document): Node {.discardable.} =
+        var node: Node = document.createElement(GenericProfileActionScriptConditionData.NAME)
+        let profileActionConditionInterfaceVector: BasicArrayList = this.getProfileActionConditionInterfaceVector()
+        let size: int32 = profileActionConditionInterfaceVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var profileActionConditionInterface: ProfileActionScriptConditionInterface = ProfileActionScriptConditionInterface(JObject(profileActionConditionInterfaceVector.get(index)))
+                node.appendChild(profileActionConditionInterface.toXmlNode(document))
+        let profileActionProcessorInterfaceVector: BasicArrayList = this.getProfileActionProcessorInterfaceVector()
+        let size2: int32 = profileActionProcessorInterfaceVector.size()
+        block:
+            var index: int32 = 0
+            while index < size2:
+                defer: index = index +% 1
+                var profileActionProcessorInterface: ProfileActionScriptProcessorInterface = ProfileActionScriptProcessorInterface(JObject(profileActionProcessorInterfaceVector.get(index)))
+                node.appendChild(profileActionProcessorInterface.toXmlNode(document))
         return node
-    
 
-    def getProfileActionConditionInterfaceVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.profileActionConditionInterfaceVector
-    
+method getProfileActionConditionInterfaceVector*(this: BasicProfileActionScriptCondition): BasicArrayList {.discardable.} =
+        return this.profileActionConditionInterfaceVector
 
-    def setProfileActionConditionInterfaceVector(self, profileActionConditionInterfaceVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
-    
+method setProfileActionConditionInterfaceVector*(this: BasicProfileActionScriptCondition, profileActionConditionInterfaceVector: BasicArrayList) =
+        this.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
 
-    def actionPerformed(self, actionEvent: ActionEvent) -> None:
-        from org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition import TimeIntervalActionScriptCondition
-        from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition import AlwaysActionScriptCondition
-        from org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition import ColorAtActionScriptCondition
-        from org.allbinary.input.automation.actions.script.JTreeInterfaceFactory import JTreeInterfaceFactory
-        from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
-        from org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput import KeyboardActionScriptInput
-        from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput import MouseActionScriptInput
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput import ImageActionScriptOutput
+method actionPerformed*(this: BasicProfileActionScriptCondition, actionEvent: ActionEvent) =
         try:
-            super().actionPerformed(actionEvent)
-            if actionEvent.getActionCommand().compareTo(self.DELETE) == 0:
-                if isinstance(self.getParent(), ProfileActionScriptNodeInterface):
-                    profileActionScriptNodeInterface: ProfileActionScriptNodeInterface = self.getParent()
-                    profileActionScriptNodeInterface.removeCondition(self)
+            jSuperStatement(procCall ProfileActionScriptItem(this).actionPerformed(actionEvent))
+            if actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.DELETE) == 0:
+                if (this.getParent() of ProfileActionScriptNodeInterface):
+                    var profileActionScriptNodeInterface: ProfileActionScriptNodeInterface = ProfileActionScriptNodeInterface(JObject(this.getParent()))
+                    profileActionScriptNodeInterface.removeCondition(this)
                     JTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_COLOR_AT) == 0:
-                self.addCondition(ColorAtActionScriptCondition())
-                self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_ALWAYS) == 0:
-                self.addCondition(AlwaysActionScriptCondition())
-                self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_TIME_INTERVAL) == 0:
-                self.addCondition(TimeIntervalActionScriptCondition())
-                self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_KEY_INPUT) == 0:
-                self.addProcessor(KeyboardActionScriptInput())
-                self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_MOUSE_INPUT) == 0:
-                self.addProcessor(MouseActionScriptInput())
-                self.updateTree()
-            elif actionEvent.getActionCommand().compareTo(self.NEW_IMAGE_OUTPUT) == 0:
-                self.addProcessor(ImageActionScriptOutput())
-                self.updateTree()
-        except Exception as e:
-            self.logUtil.put("Error", self, "actionPerformed", e)
-    
+            elif actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.NEW_COLOR_AT) == 0:
+                this.addCondition(newColorAtActionScriptConditionHook0())
+                this.updateTree()
+                discard
+            elif actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.NEW_ALWAYS) == 0:
+                this.addCondition(newAlwaysActionScriptConditionHook0())
+                this.updateTree()
+                discard
+            elif actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.NEW_TIME_INTERVAL) == 0:
+                this.addCondition(newTimeIntervalActionScriptConditionHook0())
+                this.updateTree()
+                discard
+            elif actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.NEW_KEY_INPUT) == 0:
+                this.addProcessor(newKeyboardActionScriptInput())
+                this.updateTree()
+                discard
+            elif actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.NEW_MOUSE_INPUT) == 0:
+                this.addProcessor(newMouseActionScriptInput())
+                this.updateTree()
+                discard
+            elif actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.NEW_IMAGE_OUTPUT) == 0:
+                this.addProcessor(newImageActionScriptOutput())
+                this.updateTree()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfBasicProfileActionScriptCondition.put("Error", this, "actionPerformed", e)
 
-    def getProfileActionProcessorInterfaceVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.profileActionProcessorInterfaceVector
-    
+method getProfileActionProcessorInterfaceVector*(this: BasicProfileActionScriptCondition): BasicArrayList {.discardable.} =
+        return this.profileActionProcessorInterfaceVector
 
-    def setProfileActionProcessorInterfaceVector(self, profileActionProcessorInterfaceVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.profileActionProcessorInterfaceVector = profileActionProcessorInterfaceVector
-    
+method setProfileActionProcessorInterfaceVector*(this: BasicProfileActionScriptCondition, profileActionProcessorInterfaceVector: BasicArrayList) =
+        this.profileActionProcessorInterfaceVector = profileActionProcessorInterfaceVector
 
-    def updateTree(self) -> None:
-        from org.allbinary.input.automation.actions.script.JTreeInterfaceFactory import JTreeInterfaceFactory
+method updateTree*(this: BasicProfileActionScriptCondition) =
         JTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree()
-        treePath: TreePath = TreePath(self)
+        var treePath: TreePath = newTreePath(this)
         JTreeInterfaceFactory.getInstance().getJTreeInterface().getActionScriptJTree().expandPath(treePath)
-    
 
-    # throws Exception
-    def shouldProcess(self, frame: int) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        profileActionConditionInterfaceVector: BasicArrayList = self.getProfileActionConditionInterfaceVector()
-        size: int = profileActionConditionInterfaceVector.size()
-        for index in range(0, size):
-            profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = profileActionConditionInterfaceVector.get(index)
-            if not profileActionScriptConditionInterface.shouldProcess(frame):
-                return False
-        return True
-    
+method shouldProcess*(this: BasicProfileActionScriptCondition, frame: int64): bool {.discardable.} =
+        let profileActionConditionInterfaceVector: BasicArrayList = this.getProfileActionConditionInterfaceVector()
+        let size: int32 = profileActionConditionInterfaceVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = ProfileActionScriptConditionInterface(JObject(profileActionConditionInterfaceVector.get(index)))
+                if (not profileActionScriptConditionInterface.shouldProcess(frame)):
+                    return false
+        return true
 
-    # throws Exception
-    def process(self, frame: int) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append("Start - Processing ").appendint(self.getProfileActionProcessorInterfaceVector().size()).append(" inputs")), self, self.commonStrings.PROCESS)
-        profileActionProcessorInterfaceVector: BasicArrayList = self.getProfileActionProcessorInterfaceVector()
-        size: int = profileActionProcessorInterfaceVector.size()
-        for index in range(0, size):
-            profileActionScriptProcessorInterface: ProfileActionScriptProcessorInterface = profileActionProcessorInterfaceVector.get(index)
-            profileActionScriptProcessorInterface.process(frame)
-# from java.awt.event.ActionEvent import ActionEvent
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.swing import *
-# from javax.swing.tree.TreePath import TreePath
-# from org.allbinary.input.automation.actions.script.JTreeInterfaceFactory import JTreeInterfaceFactory
-# from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
-# from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-# from org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData import GenericProfileActionScriptInputData
-# from org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput import KeyboardActionScriptInput
-# from org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput import MouseActionScriptInput
-# from org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory import ProfileActionScriptInputFactory
-# from org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData import GenericProfileActionScriptOutputData
-# from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput import ImageActionScriptOutput
-# from org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputFactory import ProfileActionScriptOutputFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+method process*(this: BasicProfileActionScriptCondition, frame: int64) =
+        this.logUtilOfBasicProfileActionScriptCondition.putF(newStringMaker().append("Start - Processing ").appendint(this.getProfileActionProcessorInterfaceVector().size()).append(" inputs").toString(), this, this.commonStrings.PROCESS)
+        let profileActionProcessorInterfaceVector: BasicArrayList = this.getProfileActionProcessorInterfaceVector()
+        let size: int32 = profileActionProcessorInterfaceVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var profileActionScriptProcessorInterface: ProfileActionScriptProcessorInterface = ProfileActionScriptProcessorInterface(JObject(profileActionProcessorInterfaceVector.get(index)))
+                profileActionScriptProcessorInterface.process(frame)
 
+when declared(newBasicProfileActionScriptConditionHook2):
+    newBasicProfileActionScriptConditionHook2 = proc (label: string, node: Node): ProfileActionScriptItem = newBasicProfileActionScriptCondition(label, node)
+
+when declared(newBasicProfileActionScriptConditionHook1):
+    newBasicProfileActionScriptConditionHook1 = proc (label: string): ProfileActionScriptItem = newBasicProfileActionScriptCondition(label)
 

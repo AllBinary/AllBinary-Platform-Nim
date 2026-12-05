@@ -31,6 +31,7 @@ type
 proc newLockableFormPaintableFactory*(lockedIndex: int32): LockableFormPaintableFactory
 proc initLockableFormPaintableFactory*(this: LockableFormPaintableFactory, lockedIndex: int32)
 method getInstanceItemPaintable*(this: LockableFormPaintableFactory, paintableForm: PaintableForm): ItemPaintable {.discardable.}
+
 import org/allbinary/graphics/form/LockablePaintable as LockablePaintableModule
 export LockablePaintableModule
 

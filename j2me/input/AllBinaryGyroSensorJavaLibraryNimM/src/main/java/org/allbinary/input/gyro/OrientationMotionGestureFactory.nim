@@ -32,6 +32,7 @@ type
 proc newOrientationMotionGestureFactory*(): OrientationMotionGestureFactory
 proc initOrientationMotionGestureFactory*(this: OrientationMotionGestureFactory)
 proc getInstance*(t: typedesc[OrientationMotionGestureFactory]): OrientationMotionGestureFactory {.discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -47,6 +48,7 @@ proc instance*(t: typedesc[OrientationMotionGestureFactory]): JObject =
 proc `instance=`*(t: typedesc[OrientationMotionGestureFactory], value: JObject) =
     OrientationMotionGestureFactory_instanceSet = true
     OrientationMotionGestureFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOrientationMotionGestureFactory(this: OrientationMotionGestureFactory) =
@@ -76,4 +78,10 @@ proc initOrientationMotionGestureFactory*(this: OrientationMotionGestureFactory)
 proc newOrientationMotionGestureFactory*(): OrientationMotionGestureFactory =
     result = OrientationMotionGestureFactory()
     initOrientationMotionGestureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckOrientationMotionGestureFactory() {.used.} =
+        discard OrientationMotionGestureFactory.getInstance()
+        discard OrientationMotionGestureFactory.instance
+
 

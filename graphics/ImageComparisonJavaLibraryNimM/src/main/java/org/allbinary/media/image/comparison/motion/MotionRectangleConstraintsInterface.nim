@@ -1,58 +1,59 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/media/image/comparison/motion/Dimension as DimensionModule
+export DimensionModule
+import org/allbinary/media/image/comparison/motion/Rectangle as RectangleModule
+export RectangleModule
+
+type
+    MotionRectangleConstraintsInterface* = ref object of JObject
+
+proc newMotionRectangleConstraintsInterface*(): MotionRectangleConstraintsInterface = MotionRectangleConstraintsInterface()
 
 
 
-# Java interface
-class MotionRectangleConstraintsInterface:
-    
+method getMaxMotionRectangles*(this: MotionRectangleConstraintsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMaxMotionRectangles")
 
-    def getMaxMotionRectangles(self) -> int:
-        raise NotImplementedError()
-    
+method getMinDimension*(this: MotionRectangleConstraintsInterface): Dimension {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMinDimension")
 
-    def getMinDimension(self) -> Dimension:
-        raise NotImplementedError()
-    
+method getMinArea*(this: MotionRectangleConstraintsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMinArea")
 
-    def getMinArea(self) -> int:
-        raise NotImplementedError()
-    
+method getMaxDimension*(this: MotionRectangleConstraintsInterface): Dimension {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMaxDimension")
 
-    def getMaxDimension(self) -> Dimension:
-        raise NotImplementedError()
-    
+method isTooSmall*(this: MotionRectangleConstraintsInterface, rectangle: Rectangle): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isTooSmall")
 
-    def isTooSmall(self, rectangle: Rectangle) -> bool:
-        raise NotImplementedError()
-    
+method isAreaTooSmall*(this: MotionRectangleConstraintsInterface, rectangle: Rectangle): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isAreaTooSmall")
 
-    def isAreaTooSmall(self, rectangle: Rectangle) -> bool:
-        raise NotImplementedError()
-    
+method isTooBig*(this: MotionRectangleConstraintsInterface, rectangle: Rectangle): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isTooBig")
 
-    def isTooBig(self, rectangle: Rectangle) -> bool:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def isValid(self, frame: int, bufferedImage: BufferedImage, rectangle: Rectangle) -> bool:
-        raise NotImplementedError()
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-
+method isValid*(this: MotionRectangleConstraintsInterface, frame: int64, bufferedImage: BufferedImage, rectangle: Rectangle): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isValid")
 

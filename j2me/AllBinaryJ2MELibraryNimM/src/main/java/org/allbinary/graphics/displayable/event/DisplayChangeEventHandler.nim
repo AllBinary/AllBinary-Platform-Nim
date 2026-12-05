@@ -31,6 +31,7 @@ proc newDisplayChangeEventHandler*(): DisplayChangeEventHandler
 proc initDisplayChangeEventHandler*(this: DisplayChangeEventHandler)
 proc getInstance*(t: typedesc[DisplayChangeEventHandler]): DisplayChangeEventHandler {.discardable.}
 method process*(this: DisplayChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/graphics/displayable/event/DisplayChangeEventListener as DisplayChangeEventListenerModule
 export DisplayChangeEventListenerModule
 import org/allbinary/graphics/displayable/event/DisplayChangeEvent as DisplayChangeEventModule
@@ -44,11 +45,13 @@ proc SINGLETON*(t: typedesc[DisplayChangeEventHandler]): DisplayChangeEventHandl
         DisplayChangeEventHandler_SINGLETONValue = newDisplayChangeEventHandler()
     DisplayChangeEventHandler_SINGLETONValue
 
+
 proc getInstance*(t: typedesc[DisplayChangeEventHandler]): DisplayChangeEventHandler {.discardable.} =
         return DisplayChangeEventHandler.SINGLETON
 
 proc initDisplayChangeEventHandler*(this: DisplayChangeEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newDisplayChangeEventHandler*(): DisplayChangeEventHandler =
@@ -58,6 +61,12 @@ proc newDisplayChangeEventHandler*(): DisplayChangeEventHandler =
 method process*(this: DisplayChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let displayChangeEventListener: DisplayChangeEventListener = (DisplayChangeEventListener(JObject(eventListenerInterface)))
         displayChangeEventListener.onDisplayChangeEvent(DisplayChangeEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckDisplayChangeEventHandler() {.used.} =
+        discard DisplayChangeEventHandler.getInstance()
+        discard DisplayChangeEventHandler.SINGLETON
+
 
 when declared(newDisplayChangeEventHandlerHook0):
     newDisplayChangeEventHandlerHook0 = proc (): BasicEventHandler = newDisplayChangeEventHandler()

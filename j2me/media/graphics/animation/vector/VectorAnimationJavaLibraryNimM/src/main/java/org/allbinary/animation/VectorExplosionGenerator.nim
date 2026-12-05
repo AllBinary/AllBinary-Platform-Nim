@@ -41,6 +41,7 @@ method getInstance*(this: VectorExplosionGenerator, points: JArray[JArray[int32]
 method getInstanceStartFrame*(this: VectorExplosionGenerator, points: JArray[JArray[int32]], howMuch: int32, `type`: VectorExplosionType, startFrame: bool): BasicArrayList {.base, discardable.}
 method createListFromPoints*(this: VectorExplosionGenerator, tempBasicArrayList: BasicArrayList, points: JArray[JArray[int32]], howMuch: int32, `type`: VectorExplosionType): BasicArrayList {.base, discardable.}
 method createPointsBasicArrayList*(this: VectorExplosionGenerator, points: JArray[JArray[int32]]): BasicArrayList {.base, discardable.}
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule
@@ -59,6 +60,7 @@ proc instance*(t: typedesc[VectorExplosionGenerator]): VectorExplosionGenerator 
         VectorExplosionGenerator_instanceSet = true
         VectorExplosionGenerator_instanceValue = newVectorExplosionGenerator()
     VectorExplosionGenerator_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsVectorExplosionGenerator(this: VectorExplosionGenerator) =
@@ -155,4 +157,10 @@ method createPointsBasicArrayList*(this: VectorExplosionGenerator, points: JArra
                 defer: index = index +% 1
                 firstPointBasicArrayList.add(pointFactory.createXY(points[index][0], points[index][1]))
         return firstPointBasicArrayList
+
+when defined(jStaticCheck):
+    proc jStaticCheckVectorExplosionGenerator() {.used.} =
+        discard VectorExplosionGenerator.getInstance()
+        discard VectorExplosionGenerator.instance
+
 

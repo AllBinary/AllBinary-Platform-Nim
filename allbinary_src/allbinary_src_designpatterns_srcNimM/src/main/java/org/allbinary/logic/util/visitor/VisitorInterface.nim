@@ -21,6 +21,9 @@ import allbinary_java
 type
     VisitorInterface* = ref object of JObject
 
+proc newVisitorInterface*(): VisitorInterface = VisitorInterface()
+
+
 
 method visit*(this: VisitorInterface, anyType: JObject): JObject {.base, discardable.} =
         raise newJException("AbstractMethodError", "visit")

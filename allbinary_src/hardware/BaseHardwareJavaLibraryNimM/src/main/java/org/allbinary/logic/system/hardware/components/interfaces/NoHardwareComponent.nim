@@ -27,6 +27,7 @@ proc newNoHardwareComponent*(): NoHardwareComponent
 proc getInstance*(t: typedesc[NoHardwareComponent]): NoHardwareComponent {.discardable.}
 method compareTo*(this: NoHardwareComponent, componentInterface: HardwareComponentInterface): bool {.discardable.}
 method toString*(this: NoHardwareComponent): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[NoHardwareComponent]): NoHardwareComponent =
         NoHardwareComponent_instanceSet = true
         NoHardwareComponent_instanceValue = newNoHardwareComponent()
     NoHardwareComponent_instanceValue
+
 
 proc initNoHardwareComponent*(this: NoHardwareComponent) =
     discard
@@ -55,4 +57,10 @@ method compareTo*(this: NoHardwareComponent, componentInterface: HardwareCompone
 
 method toString*(this: NoHardwareComponent): string {.discardable.} =
         return StringUtil.getInstance().NULL_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoHardwareComponent() {.used.} =
+        discard NoHardwareComponent.getInstance()
+        discard NoHardwareComponent.instance
+
 

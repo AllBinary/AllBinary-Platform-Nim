@@ -1,112 +1,127 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
+type
+    CustomUriTransformView* = ref object of TransformInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        abeClientInformation*: AbeClientInformationInterface
+        transformInfoInterface*: TransformInfoInterface
+        transformDocumentInterface*: TransformDocumentInterface
+        NO_TYPE*: int32
+
+proc newCustomUriTransformView*(transformInfoInterface: TransformInfoInterface): CustomUriTransformView
+proc initCustomUriTransformView*(this: CustomUriTransformView, transformInfoInterface: TransformInfoInterface)
+method getTypeId*(this: CustomUriTransformView): int32 {.discardable.}
+method getTransformInfoInterface*(this: CustomUriTransformView): TransformInfoInterface {.base, discardable.}
+method setTransformInfoInterface*(this: CustomUriTransformView, transformInfoInterface: TransformInfoInterface) {.base.}
+method getTransformDocumentInterface*(this: CustomUriTransformView): TransformDocumentInterface {.discardable.}
+method setTransformDocumentInterface*(this: CustomUriTransformView, transformDocumentInterface: TransformDocumentInterface)
+method toXmlDoc*(this: CustomUriTransformView): Document {.discardable.}
+method getDoc*(this: CustomUriTransformView): Document {.base, discardable.}
+method view*(this: CustomUriTransformView): string {.discardable.}
+
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/visual/transform/TransformInfoCustomUriTransformer as TransformInfoCustomUriTransformerModule
+export TransformInfoCustomUriTransformerModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentFactory as TransformDocumentFactoryModule
+export TransformDocumentFactoryModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CustomUriTransformView(TransformInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.transformInfoInterface: TransformInfoInterface = None
-        self.transformDocumentInterface: TransformDocumentInterface = None
-        self.NO_TYPE: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsCustomUriTransformView(this: CustomUriTransformView) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
-
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentFactory import TransformDocumentFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
-        self.setTransformInfoInterface(transformInfoInterface)
-        self.setTransformDocumentInterface(TransformDocumentFactory.getInstance())
     
+    this.NO_TYPE = 0
+    discard
 
-    def getTypeId(self) -> int:
-        return self.NO_TYPE
-    
+proc initCustomUriTransformView*(this: CustomUriTransformView, transformInfoInterface: TransformInfoInterface) =
+        this.initFieldsCustomUriTransformView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStrings.CONSTRUCTOR)
+        this.setTransformInfoInterface(transformInfoInterface)
+        this.setTransformDocumentInterface(TransformDocumentFactory.getInstance())
 
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return self.transformInfoInterface
-    
+proc newCustomUriTransformView*(transformInfoInterface: TransformInfoInterface): CustomUriTransformView =
+    result = CustomUriTransformView()
+    initCustomUriTransformView(result, transformInfoInterface)
 
-    def setTransformInfoInterface(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self.transformInfoInterface = transformInfoInterface
-    
+method getTypeId*(this: CustomUriTransformView): int32 {.discardable.} =
+        return this.NO_TYPE
 
-    def getTransformDocumentInterface(self) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        return self.transformDocumentInterface
-    
+method getTransformInfoInterface*(this: CustomUriTransformView): TransformInfoInterface {.base, discardable.} =
+        return this.transformInfoInterface
 
-    def setTransformDocumentInterface(self, transformDocumentInterface: TransformDocumentInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        self.transformDocumentInterface = transformDocumentInterface
-    
+method setTransformInfoInterface*(this: CustomUriTransformView, transformInfoInterface: TransformInfoInterface) {.base.} =
+        this.transformInfoInterface = transformInfoInterface
 
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return self.transformDocumentInterface.getDoc()
-    
+method getTransformDocumentInterface*(this: CustomUriTransformView): TransformDocumentInterface {.discardable.} =
+        return this.transformDocumentInterface
 
-    # throws Exception
-    def getDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        document: Document = self.getTransformInfoInterface().getDataDocument()
-        dataNode: Node = self.getTransformDocumentInterface().getDoc().importNode(document.getFirstChild(), True)
-        if dataNode is not None:
-            self.getTransformDocumentInterface().getBaseNode().appendChild(dataNode)
-        return self.getTransformDocumentInterface().getDoc()
-    
+method setTransformDocumentInterface*(this: CustomUriTransformView, transformDocumentInterface: TransformDocumentInterface) =
+        this.transformDocumentInterface = transformDocumentInterface
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.visual.transform.TransformInfoCustomUriTransformer import TransformInfoCustomUriTransformer
+method toXmlDoc*(this: CustomUriTransformView): Document {.discardable.} =
+        return this.transformDocumentInterface.getDoc()
+
+method getDoc*(this: CustomUriTransformView): Document {.base, discardable.} =
+        var document: Document = this.getTransformInfoInterface().getDataDocument()
+        var dataNode: Node = this.getTransformDocumentInterface().getDoc().importNode(document.getFirstChild(), true)
+        if (not jIsNil(dataNode)):
+            this.getTransformDocumentInterface().getBaseNode().appendChild(dataNode)
+        return this.getTransformDocumentInterface().getDoc()
+
+method view*(this: CustomUriTransformView): string {.discardable.} =
         try:
-            success: str = XmlDocumentHelper.toString(self.getDoc())
-            result: str = TransformInfoCustomUriTransformer(self.abeClientInformation, self.getTransformInfoInterface()).translate(success)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            var success: string = XmlDocumentHelper.toString(this.getDoc())
+            var jresult: string = newTransformInfoCustomUriTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success)
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.logic.visual.transform.TransformInfoCustomUriTransformer import TransformInfoCustomUriTransformer
-# from org.allbinary.logic.visual.transform.data.TransformDocumentFactory import TransformDocumentFactory
-# from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

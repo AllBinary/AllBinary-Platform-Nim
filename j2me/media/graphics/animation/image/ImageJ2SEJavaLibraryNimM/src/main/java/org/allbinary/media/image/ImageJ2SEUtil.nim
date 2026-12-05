@@ -1,41 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/Color as ColorModule
+export ColorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageJ2SEUtil* = ref object of JObject
+        TRANSPARENT_COLOR*: Color
+
+proc newImageJ2SEUtil*(): ImageJ2SEUtil
+proc getInstance*(t: typedesc[ImageJ2SEUtil]): ImageJ2SEUtil {.discardable.}
 
 
-class ImageJ2SEUtil:
-    instance: ImageJ2SEUtil = None
+var ImageJ2SEUtil_instanceValue: ImageJ2SEUtil
+var ImageJ2SEUtil_instanceSet = false
+proc instance*(t: typedesc[ImageJ2SEUtil]): ImageJ2SEUtil =
+    if not ImageJ2SEUtil_instanceSet:
+        ImageJ2SEUtil_instanceSet = true
+        ImageJ2SEUtil_instanceValue = newImageJ2SEUtil()
+    ImageJ2SEUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        self.TRANSPARENT_COLOR: Color = Color(0, 0, 0, 0)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsImageJ2SEUtil(this: ImageJ2SEUtil) =
+    this.TRANSPARENT_COLOR = newColor(0, 0, 0, 0)
+    discard
 
-    @staticmethod
-    def getInstance() -> ImageJ2SEUtil:
+proc initImageJ2SEUtil*(this: ImageJ2SEUtil) =
+    this.initFieldsImageJ2SEUtil()
+
+proc newImageJ2SEUtil*(): ImageJ2SEUtil =
+    result = ImageJ2SEUtil()
+    initImageJ2SEUtil(result)
+
+proc getInstance*(t: typedesc[ImageJ2SEUtil]): ImageJ2SEUtil {.discardable.} =
         return ImageJ2SEUtil.instance
-# from java.awt.Color import Color
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageJ2SEUtil() {.used.} =
+        discard ImageJ2SEUtil.getInstance()
+        discard ImageJ2SEUtil.instance
 
-def _ImageJ2SEUtil_instance() -> object:
-    return ImageJ2SEUtil()
-
-lazy_static(ImageJ2SEUtil, "instance", _ImageJ2SEUtil_instance)
 

@@ -1,63 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.properties
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/hierarchy/CategoryHierarchyInterface as CategoryHierarchyInterfaceModule
+export CategoryHierarchyInterfaceModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
+type
+    CategoryPropertiesInterface* = ref object of TableMappingInterface
+
+converter jAsValidationInterface*(value: CategoryPropertiesInterface): ValidationInterface = cast[ValidationInterface](value)
+proc newCategoryPropertiesInterface*(): CategoryPropertiesInterface = CategoryPropertiesInterface()
 
 
-# Java interface
-class CategoryPropertiesInterface(TableMappingInterface, ValidationInterface):
-    
 
-    def setValue(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setValue*(this: CategoryPropertiesInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setValue")
 
-    def getValue(self) -> str:
-        raise NotImplementedError()
-    
+method getValue*(this: CategoryPropertiesInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getValue")
 
-    # throws Exception
-    def getWebAppPath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getWebAppPath*(this: CategoryPropertiesInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWebAppPath")
 
-    # throws Exception
-    def getPath(self, categoryHierarchyInterface: CategoryHierarchyInterface) -> AbPath:
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getPath*(this: CategoryPropertiesInterface, categoryHierarchyInterface: CategoryHierarchyInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPath")
 
-    # throws Exception
-    def getFileName(self) -> str:
-        raise NotImplementedError()
-    
+method getFileName*(this: CategoryPropertiesInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFileName")
 
-    # throws Exception
-    def isRoot(self) -> bool:
-        raise NotImplementedError()
-    
+method isRoot*(this: CategoryPropertiesInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isRoot")
 
-    # throws Exception
-    def isRealRoot(self) -> bool:
-        raise NotImplementedError()
-# from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-# from org.allbinary.logic.io.path.AbPath import AbPath
-
+method isRealRoot*(this: CategoryPropertiesInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isRealRoot")
 

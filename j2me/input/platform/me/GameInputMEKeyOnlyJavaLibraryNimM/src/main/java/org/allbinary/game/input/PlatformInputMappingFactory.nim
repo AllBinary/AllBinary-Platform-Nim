@@ -30,6 +30,7 @@ type
 proc newPlatformInputMappingFactory*(): PlatformInputMappingFactory
 proc getInstance*(t: typedesc[PlatformInputMappingFactory]): PlatformInputMappingFactory {.discardable.}
 method getPersistentInputMappingInstance*(this: PlatformInputMappingFactory): PersistentInputMapping {.base, discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/game/input/NormalJ2MEGameInputMapping as NormalJ2MEGameInputMappingModule
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[PlatformInputMappingFactory]): PlatformInputMappingFa
         PlatformInputMappingFactory_instanceSet = true
         PlatformInputMappingFactory_instanceValue = newPlatformInputMappingFactory()
     PlatformInputMappingFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlatformInputMappingFactory(this: PlatformInputMappingFactory) =
@@ -68,4 +70,10 @@ method getPersistentInputMappingInstance*(this: PlatformInputMappingFactory): Pe
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
         return this.inputToGameKeyMapping
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformInputMappingFactory() {.used.} =
+        discard PlatformInputMappingFactory.getInstance()
+        discard PlatformInputMappingFactory.instance
+
 

@@ -33,6 +33,7 @@ proc newImageArrayRotationAnimationPool*(cacheableInterfaceFactoryInterface: Cac
 proc initImageArrayRotationAnimationPool*(this: ImageArrayRotationAnimationPool, cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface)
 proc getInstance*(t: typedesc[ImageArrayRotationAnimationPool]): PoolInterface {.discardable.}
 method remove*(this: ImageArrayRotationAnimationPool, key: JObject): CacheableInterface {.discardable.}
+
 import org/allbinary/animation/image/ImageArrayRotationAnimationCacheableInterfaceFactory as ImageArrayRotationAnimationCacheableInterfaceFactoryModule
 export ImageArrayRotationAnimationCacheableInterfaceFactoryModule
 import org/allbinary/animation/image/ImageArrayRotationAnimationInfo as ImageArrayRotationAnimationInfoModule
@@ -51,6 +52,7 @@ proc `IMAGE_ROTATION_ANIMATION_POOL=`*(t: typedesc[ImageArrayRotationAnimationPo
     ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLSet = true
     ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLValue = value
 
+
 proc initImageArrayRotationAnimationPool*(this: ImageArrayRotationAnimationPool, cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface) =
         initBasicArrayListResetablePool(this, cacheableInterfaceFactoryInterface)
 
@@ -67,6 +69,12 @@ method remove*(this: ImageArrayRotationAnimationPool, key: JObject): CacheableIn
         let imageArrayRotationAnimationCacheable: ImageArrayRotationAnimationCacheable = (ImageArrayRotationAnimationCacheable(JObject(cacheableInterface)))
         imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())
         return cacheableInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageArrayRotationAnimationPool() {.used.} =
+        discard ImageArrayRotationAnimationPool.getInstance()
+        discard ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL
+
 
 when declared(newImageArrayRotationAnimationPoolHook1):
     newImageArrayRotationAnimationPoolHook1 = proc (cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface): BasicArrayListResetablePool = newImageArrayRotationAnimationPool(cacheableInterfaceFactoryInterface)

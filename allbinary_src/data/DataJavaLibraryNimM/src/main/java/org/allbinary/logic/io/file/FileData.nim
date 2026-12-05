@@ -1,56 +1,90 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileData* = ref object of JObject
+        NAME*: string
+        ISFILE*: string
+        ISDIRECTORY*: string
+        ISHIDDEN*: string
+        ISABSOLUTE*: string
+        ROOT_NAME*: string
+        PATH*: string
+        ABSOLUTE_PATH*: string
+        CANONICAL_PATH*: string
+        PARENT*: string
+        MINLEN*: int32
+        MAXLEN*: int32
+        MAXIMAGEFILESIZE*: int32
+        MINIMAGEFILESIZE*: int32
+        MAXDOWNLOADABLEFILESIZE*: int32
+        MINDOWNLOADABLEFILESIZE*: int32
+
+proc newFileData*(): FileData
+proc initFileData*(this: FileData)
+proc getInstance*(t: typedesc[FileData]): FileData {.discardable.}
 
 
-class FileData:
-    instance: FileData = None
+var FileData_instanceValue: FileData
+var FileData_instanceSet = false
+proc instance*(t: typedesc[FileData]): FileData =
+    if not FileData_instanceSet:
+        FileData_instanceSet = true
+        FileData_instanceValue = newFileData()
+    FileData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "FILE_NAME"
-        self.ISFILE: str = "FILE_ISFILE"
-        self.ISDIRECTORY: str = "FILE_ISDIRECTORY"
-        self.ISHIDDEN: str = "FILE_ISHIDDEN"
-        self.ISABSOLUTE: str = "FILE_ISABSOLUTE"
-        self.ROOT_NAME: str = "FILE_ROOT_NAME"
-        self.PATH: str = "FILE_PATH"
-        self.ABSOLUTE_PATH: str = "FILE_ABSOLUTE_PATH"
-        self.CANONICAL_PATH: str = "FILE_CANONICAL_PATH"
-        self.PARENT: str = "FILE_PARENT"
-        self.MINLEN: int = 1
-        self.MAXLEN: int = 120
-        self.MAXIMAGEFILESIZE: int = 1048576
-        self.MINIMAGEFILESIZE: int = 32
-        self.MAXDOWNLOADABLEFILESIZE: int = 1048576 * 20
-        self.MINDOWNLOADABLEFILESIZE: int = 1
-    
 
-    @staticmethod
-    def getInstance() -> FileData:
+# Java field initializers run after the base initializer
+proc initFieldsFileData(this: FileData) =
+    this.NAME = "FILE_NAME"
+    this.ISFILE = "FILE_ISFILE"
+    this.ISDIRECTORY = "FILE_ISDIRECTORY"
+    this.ISHIDDEN = "FILE_ISHIDDEN"
+    this.ISABSOLUTE = "FILE_ISABSOLUTE"
+    this.ROOT_NAME = "FILE_ROOT_NAME"
+    this.PATH = "FILE_PATH"
+    this.ABSOLUTE_PATH = "FILE_ABSOLUTE_PATH"
+    this.CANONICAL_PATH = "FILE_CANONICAL_PATH"
+    this.PARENT = "FILE_PARENT"
+    this.MINLEN = 1
+    this.MAXLEN = 120
+    this.MAXIMAGEFILESIZE = 1048576
+    this.MINIMAGEFILESIZE = 32
+    this.MAXDOWNLOADABLEFILESIZE = 1048576 * 20
+    this.MINDOWNLOADABLEFILESIZE = 1
+    discard
+
+proc getInstance*(t: typedesc[FileData]): FileData {.discardable.} =
         return FileData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initFileData*(this: FileData) =
+        this.initFieldsFileData()
+        discard
 
+proc newFileData*(): FileData =
+    result = FileData()
+    initFileData(result)
 
-def _FileData_instance() -> object:
-    return FileData()
+when defined(jStaticCheck):
+    proc jStaticCheckFileData() {.used.} =
+        discard FileData.getInstance()
+        discard FileData.instance
 
-lazy_static(FileData, "instance", _FileData_instance)
 

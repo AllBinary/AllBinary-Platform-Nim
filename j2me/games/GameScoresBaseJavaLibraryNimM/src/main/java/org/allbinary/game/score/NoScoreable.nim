@@ -29,6 +29,7 @@ proc getInstance*(t: typedesc[NoScoreable]): NoScoreable {.discardable.}
 method addPoints*(this: NoScoreable, points: int32)
 method removePoints*(this: NoScoreable, points: int32)
 
+
 var NoScoreable_SINGLETONValue: NoScoreable
 var NoScoreable_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NoScoreable]): NoScoreable =
@@ -36,6 +37,7 @@ proc SINGLETON*(t: typedesc[NoScoreable]): NoScoreable =
         NoScoreable_SINGLETONSet = true
         NoScoreable_SINGLETONValue = newNoScoreable()
     NoScoreable_SINGLETONValue
+
 
 proc getInstance*(t: typedesc[NoScoreable]): NoScoreable {.discardable.} =
         return NoScoreable.SINGLETON
@@ -52,6 +54,12 @@ method addPoints*(this: NoScoreable, points: int32) =
 
 method removePoints*(this: NoScoreable, points: int32) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoScoreable() {.used.} =
+        discard NoScoreable.getInstance()
+        discard NoScoreable.SINGLETON
+
 
 when declared(newNoScoreableHook0):
     newNoScoreableHook0 = proc (): Scoreable = newNoScoreable()

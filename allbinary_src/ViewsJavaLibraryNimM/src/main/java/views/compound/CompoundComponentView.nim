@@ -1,50 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.compound
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    CompoundComponentView* = ref object of HttpStoreComponentView
+        logUtilOfCompoundComponentView*: LogUtil
+
+proc newCompoundComponentView*(transformInfoInterface: TransformInfoInterface): CompoundComponentView
+proc initCompoundComponentView*(this: CompoundComponentView, transformInfoInterface: TransformInfoInterface)
+method view*(this: CompoundComponentView): string {.discardable.}
+
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/compound/CompoundTransform as CompoundTransformModule
+export CompoundTransformModule
 
 
-class CompoundComponentView(HttpStoreComponentView):
+# Java field initializers run after the base initializer
+proc initFieldsCompoundComponentView(this: CompoundComponentView) =
+    this.logUtilOfCompoundComponentView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initCompoundComponentView*(this: CompoundComponentView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsCompoundComponentView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newCompoundComponentView*(transformInfoInterface: TransformInfoInterface): CompoundComponentView =
+    result = CompoundComponentView()
+    initCompoundComponentView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
-        from views.compound.CompoundTransform import CompoundTransform
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
+method view*(this: CompoundComponentView): string {.discardable.} =
         try:
-            success: str = XmlDocumentHelper.toString(self.getDoc())
-            result: str = CompoundTransform(self.getTransformInfoInterface()).translate(success)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            var success: string = XmlDocumentHelper.toString(this.getDoc())
+            var jresult: string = newCompoundTransform(this.getTransformInfoInterface()).translate(success)
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfCompoundComponentView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
+when declared(newCompoundComponentViewHook1):
+    newCompoundComponentViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newCompoundComponentView(transformInfoInterface)
 

@@ -51,6 +51,12 @@ proc newOpenGLTextureFactory*(): OpenGLTextureFactory =
 method load*(this: OpenGLTextureFactory, gl: GL10, target: int32, level: int32, image: Image, border: int32, flip: bool) =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLTextureFactory() {.used.} =
+        discard OpenGLTextureFactory.getInstance()
+        discard OpenGLTextureFactory.instance
+
+
 when declared(newOpenGLTextureFactoryHook0):
     newOpenGLTextureFactoryHook0 = proc (): PlatformTextureBaseFactory = newOpenGLTextureFactory()
 

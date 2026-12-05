@@ -27,6 +27,7 @@ proc newJ2MEGameKey*(key: int32, keyName: string): J2MEGameKey
 proc initJ2MEGameKey*(this: J2MEGameKey, key: int32, keyName: string)
 method toString*(this: J2MEGameKey): string {.discardable.}
 proc getString*(t: typedesc[J2MEGameKey], keyCode: int32): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -55,6 +56,11 @@ proc getString*(t: typedesc[J2MEGameKey], keyCode: int32): string {.discardable.
             return input.getName()
         else:
             return StringUtil.getInstance().EMPTY_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckJ2MEGameKey() {.used.} =
+        discard J2MEGameKey.getString(default(int32))
+
 
 when declared(newJ2MEGameKeyHook2):
     newJ2MEGameKeyHook2 = proc (key: int32, keyName: string): Input = newJ2MEGameKey(key, keyName)

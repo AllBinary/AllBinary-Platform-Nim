@@ -38,16 +38,7 @@ proc getMax*(t: typedesc[AllBinarySensor]): int32 {.discardable.}
 method getId*(this: AllBinarySensor): int32 {.base, discardable.}
 method shutdown*(this: AllBinarySensor) {.base.}
 method onSensorChange*(this: AllBinarySensor)
-import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
-export ForcedLogUtilModule
 
-var AllBinarySensor_NULL_ALLBINARY_SENSORValue: AllBinarySensor
-var AllBinarySensor_NULL_ALLBINARY_SENSORSet = false
-proc NULL_ALLBINARY_SENSOR*(t: typedesc[AllBinarySensor]): AllBinarySensor =
-    if not AllBinarySensor_NULL_ALLBINARY_SENSORSet:
-        AllBinarySensor_NULL_ALLBINARY_SENSORSet = true
-        AllBinarySensor_NULL_ALLBINARY_SENSORValue = newAllBinarySensor()
-    AllBinarySensor_NULL_ALLBINARY_SENSORValue
 var AllBinarySensor_maxValue: int32
 var AllBinarySensor_maxSet = false
 proc max*(t: typedesc[AllBinarySensor]): int32 =
@@ -58,6 +49,18 @@ proc max*(t: typedesc[AllBinarySensor]): int32 =
 proc `max=`*(t: typedesc[AllBinarySensor], value: int32) =
     AllBinarySensor_maxSet = true
     AllBinarySensor_maxValue = value
+
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+
+var AllBinarySensor_NULL_ALLBINARY_SENSORValue: AllBinarySensor
+var AllBinarySensor_NULL_ALLBINARY_SENSORSet = false
+proc NULL_ALLBINARY_SENSOR*(t: typedesc[AllBinarySensor]): AllBinarySensor =
+    if not AllBinarySensor_NULL_ALLBINARY_SENSORSet:
+        AllBinarySensor_NULL_ALLBINARY_SENSORSet = true
+        AllBinarySensor_NULL_ALLBINARY_SENSORValue = newAllBinarySensor()
+    AllBinarySensor_NULL_ALLBINARY_SENSORValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinarySensor(this: AllBinarySensor) =
@@ -93,4 +96,11 @@ method shutdown*(this: AllBinarySensor) {.base.} =
 
 method onSensorChange*(this: AllBinarySensor) =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinarySensor() {.used.} =
+        AllBinarySensor.setMax(default(int32))
+        discard AllBinarySensor.getMax()
+        discard AllBinarySensor.NULL_ALLBINARY_SENSOR
+
 

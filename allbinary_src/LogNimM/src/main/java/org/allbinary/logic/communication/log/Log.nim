@@ -35,6 +35,7 @@ method getObject*(this: Log): JObject {.base, discardable.}
 method getFunctionName*(this: Log): string {.base, discardable.}
 method getThrowable*(this: Log): JObject {.base, discardable.}
 method toString*(this: Log): string {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 

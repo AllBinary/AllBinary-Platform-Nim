@@ -34,6 +34,7 @@ method hashCode*(this: TsUtil, anyType: JObject): int32 {.base, discardable.}
 method waitFor*(this: TsUtil, any: JObject, timeoutMillis: int64) {.base.}
 method compareTo*(this: TsUtil, a: string, b: string): int32 {.base, discardable.}
 
+
 var TsUtil_instanceValue: TsUtil
 var TsUtil_instanceSet = false
 proc instance*(t: typedesc[TsUtil]): TsUtil =
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[TsUtil]): TsUtil =
         TsUtil_instanceSet = true
         TsUtil_instanceValue = newTsUtil()
     TsUtil_instanceValue
+
 
 proc initTsUtil*(this: TsUtil) =
     discard
@@ -67,4 +69,10 @@ method waitFor*(this: TsUtil, any: JObject, timeoutMillis: int64) {.base.} =
 
 method compareTo*(this: TsUtil, a: string, b: string): int32 {.base, discardable.} =
         return jCompareTo(a, b)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTsUtil() {.used.} =
+        discard TsUtil.getInstance()
+        discard TsUtil.instance
+
 

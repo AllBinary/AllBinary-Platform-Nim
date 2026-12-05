@@ -80,3 +80,9 @@ method getEmptyType*(this: GeographicMapCellTypeFactory): int32 {.base, discarda
 method isPath*(this: GeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapCellTypeFactory() {.used.} =
+        discard GeographicMapCellTypeFactory.getInstance()
+        discard GeographicMapCellTypeFactory.instance
+
+

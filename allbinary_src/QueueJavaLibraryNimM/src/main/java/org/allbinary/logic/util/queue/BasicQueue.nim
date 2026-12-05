@@ -1,63 +1,61 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.queue
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-import threading
+type
+    BasicQueue* = ref object of JObject
+        queueVector*: BasicArrayList
+
+proc newBasicQueue*(): BasicQueue
+proc initBasicQueue*(this: BasicQueue)
+method offer*(this: BasicQueue, anyType: JObject): bool {.base, discardable.}
+method remove*(this: BasicQueue, anyType: JObject) {.base.}
+method removeLast*(this: BasicQueue): JObject {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class BasicQueue:
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsBasicQueue(this: BasicQueue) =
+    this.queueVector = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.queueVector: BasicArrayList = BasicArrayListD()
-    
+proc initBasicQueue*(this: BasicQueue) =
+        this.initFieldsBasicQueue()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newBasicQueue*(): BasicQueue =
+    result = BasicQueue()
+    initBasicQueue(result)
 
-    # throws Exception
-    def offer(self, anyType: object) -> bool:
-        with self._lock:
-            return self._offer_unlocked(anyType)
+method offer*(this: BasicQueue, anyType: JObject): bool {.base, discardable.} =
+        this.queueVector.add(anyType)
+        return true
 
-    def _offer_unlocked(self, anyType: object) -> bool:
-        self.queueVector.add(anyType)
-        return True
-    
+method remove*(this: BasicQueue, anyType: JObject) {.base.} =
+        this.queueVector.remove(anyType)
 
-    def remove(self, anyType: object) -> None:
-        with self._lock:
-            return self._remove_unlocked(anyType)
-
-    def _remove_unlocked(self, anyType: object) -> None:
-        self.queueVector.remove(anyType)
-    
-
-    def removeLast(self) -> object:
-        with self._lock:
-            return self._removeLast_unlocked()
-
-    def _removeLast_unlocked(self) -> object:
-        anyType: object = self.queueVector.get(self.queueVector.size() - 1)
-        self.queueVector.remove(anyType)
+method removeLast*(this: BasicQueue): JObject {.base, discardable.} =
+        var anyType: JObject = this.queueVector.get(this.queueVector.size() -% 1)
+        this.queueVector.remove(anyType)
         return anyType
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
 

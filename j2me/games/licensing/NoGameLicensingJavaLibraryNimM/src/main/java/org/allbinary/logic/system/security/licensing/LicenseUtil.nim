@@ -30,6 +30,7 @@ method isRunning*(this: LicenseUtil): bool {.base, discardable.}
 method setRunning*(this: LicenseUtil, running: bool) {.base.}
 method shouldWait*(this: LicenseUtil, commandListener: CommandListener): bool {.base, discardable.}
 
+
 var LicenseUtil_instanceValue: LicenseUtil
 var LicenseUtil_instanceSet = false
 proc instance*(t: typedesc[LicenseUtil]): LicenseUtil =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[LicenseUtil]): LicenseUtil =
         LicenseUtil_instanceSet = true
         LicenseUtil_instanceValue = newLicenseUtil()
     LicenseUtil_instanceValue
+
 
 proc initLicenseUtil*(this: LicenseUtil) =
     discard
@@ -59,4 +61,10 @@ method setRunning*(this: LicenseUtil, running: bool) {.base.} =
 
 method shouldWait*(this: LicenseUtil, commandListener: CommandListener): bool {.base, discardable.} =
         return this.isRunning()
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseUtil() {.used.} =
+        discard LicenseUtil.getInstance()
+        discard LicenseUtil.instance
+
 

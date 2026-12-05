@@ -1,38 +1,48 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.search.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/advertisement/search/category/AdvertisementCategoryInterface as AdvertisementCategoryInterfaceModule
+export AdvertisementCategoryInterfaceModule
 
-from org.allbinary.business.advertisement.search.category.AdvertisementCategoryInterface import AdvertisementCategoryInterface
+type
+    BasicAdvertisementCategory* = ref object of AdvertisementCategoryInterface
+        categoryId*: string
+
+proc newBasicAdvertisementCategory*(categoryId: string): BasicAdvertisementCategory
+proc initBasicAdvertisementCategory*(this: BasicAdvertisementCategory, categoryId: string)
+method toString*(this: BasicAdvertisementCategory): string {.discardable.}
 
 
-class BasicAdvertisementCategory(AdvertisementCategoryInterface):
 
-    def _init_fields(self) -> None:
-        self.categoryId: str = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicAdvertisementCategory(this: BasicAdvertisementCategory) =
     
+    discard
 
-    def __init__(self, categoryId: str) -> None:
-        self._init_fields()
-        self.categoryId = categoryId
-    
+proc initBasicAdvertisementCategory*(this: BasicAdvertisementCategory, categoryId: string) =
+        this.initFieldsBasicAdvertisementCategory()
+        this.categoryId = categoryId
 
-    def toString(self) -> str:
-        return self.categoryId
+proc newBasicAdvertisementCategory*(categoryId: string): BasicAdvertisementCategory =
+    result = BasicAdvertisementCategory()
+    initBasicAdvertisementCategory(result, categoryId)
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: BasicAdvertisementCategory): string {.discardable.} =
+        return this.categoryId
 

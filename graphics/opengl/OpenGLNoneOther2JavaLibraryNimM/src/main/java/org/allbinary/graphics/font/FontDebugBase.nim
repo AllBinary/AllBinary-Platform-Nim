@@ -19,6 +19,7 @@ method debugMetrics*(this: FontDebugBase, currentFont: Font, convertedTextSize: 
 method debugDpi*(this: FontDebugBase, densityDpi: int32, stringBuffer: StringMaker) {.base.}
 method debugDimension*(this: FontDebugBase, currentFont: Font, convertedTextSize: float32, longestDimensionTotalPixels: int32, stringBuffer: StringMaker) {.base.}
 
+
 var FontDebugBase_instanceBaseValue: FontDebugBase
 var FontDebugBase_instanceBaseSet = false
 proc instanceBase*(t: typedesc[FontDebugBase]): FontDebugBase =
@@ -26,6 +27,7 @@ proc instanceBase*(t: typedesc[FontDebugBase]): FontDebugBase =
         FontDebugBase_instanceBaseSet = true
         FontDebugBase_instanceBaseValue = newFontDebugBase()
     FontDebugBase_instanceBaseValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFontDebugBase(this: FontDebugBase) =
@@ -50,4 +52,10 @@ method debugDpi*(this: FontDebugBase, densityDpi: int32, stringBuffer: StringMak
 
 method debugDimension*(this: FontDebugBase, currentFont: Font, convertedTextSize: float32, longestDimensionTotalPixels: int32, stringBuffer: StringMaker) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckFontDebugBase() {.used.} =
+        discard FontDebugBase.getInstance()
+        discard FontDebugBase.instanceBase
+
 

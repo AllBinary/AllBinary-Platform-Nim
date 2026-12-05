@@ -30,6 +30,7 @@ proc newGameBeginSound*(): GameBeginSound
 proc initGameBeginSound*(this: GameBeginSound)
 proc getInstance*(t: typedesc[GameBeginSound]): Sound {.discardable.}
 
+
 var GameBeginSound_soundInterfaceValue: Sound
 var GameBeginSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[GameBeginSound]): Sound =
@@ -41,6 +42,7 @@ proc `soundInterface=`*(t: typedesc[GameBeginSound], value: Sound) =
     GameBeginSound_soundInterfaceSet = true
     GameBeginSound_soundInterfaceValue = value
 
+
 proc initGameBeginSound*(this: GameBeginSound) =
         initCompositeSound(this, "resource:/wav/begin.wav")
 
@@ -50,6 +52,12 @@ proc newGameBeginSound*(): GameBeginSound =
 
 proc getInstance*(t: typedesc[GameBeginSound]): Sound {.discardable.} =
         return GameBeginSound.soundInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameBeginSound() {.used.} =
+        discard GameBeginSound.getInstance()
+        discard GameBeginSound.soundInterface
+
 
 when declared(newGameBeginSoundHook0):
     newGameBeginSoundHook0 = proc (): CompositeSound = newGameBeginSound()

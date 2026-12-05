@@ -1,82 +1,101 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import tags/CustomTagSupport as CustomTagSupportModule
+export CustomTagSupportModule
 
-from tags.CustomTagSupport import CustomTagSupport
+type
+    MultipartRequestParamForwardTag* = ref object of CustomTagSupport
+        page*: string
+        command*: string
+        paramVector*: BasicArrayList
+
+proc newMultipartRequestParamForwardTag*(): MultipartRequestParamForwardTag
+method setPage*(this: MultipartRequestParamForwardTag, page: string)
+method setCommand*(this: MultipartRequestParamForwardTag, command: string)
+method setParamVector*(this: MultipartRequestParamForwardTag, paramVector: BasicArrayList)
+method doStartTag*(this: MultipartRequestParamForwardTag): int32 {.discardable.}
+
+import admin/taghelpers/MultipartRequestParamForwardHelper as MultipartRequestParamForwardHelperModule
+export MultipartRequestParamForwardHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import tags/HelperTag as HelperTagModule
+export HelperTagModule
+import admin/tags/ParentInventoryTagHelper as ParentInventoryTagHelperModule
+export ParentInventoryTagHelperModule
+import admin/tags/AbTagData as AbTagDataModule
+export AbTagDataModule
 
 
-class MultipartRequestParamForwardTag(CustomTagSupport):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.page: str = None
-        self.command: str = None
-        self.paramVector: BasicArrayList = None
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
+# Java field initializers run after the base initializer
+proc initFieldsMultipartRequestParamForwardTag(this: MultipartRequestParamForwardTag) =
+    this.page = ""
+    this.command = ""
     
+    discard
 
-    def setPage(self, page: str) -> None:
-        self.page = page
-    
+proc initMultipartRequestParamForwardTag*(this: MultipartRequestParamForwardTag) =
+    initCustomTagSupport(this)
+    this.initFieldsMultipartRequestParamForwardTag()
 
-    def setCommand(self, command: str) -> None:
-        self.command = command
-    
+proc newMultipartRequestParamForwardTag*(): MultipartRequestParamForwardTag =
+    result = MultipartRequestParamForwardTag()
+    initMultipartRequestParamForwardTag(result)
 
-    def setParamVector(self, paramVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.paramVector = paramVector
-    
+method setPage*(this: MultipartRequestParamForwardTag, page: string) =
+        this.page = page
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from admin.tags.ParentInventoryTagHelper import ParentInventoryTagHelper
-        from admin.tags.AbTagData import AbTagData
-        from java.util.HashMap import HashMap
-        from admin.taghelpers.MultipartRequestParamForwardHelper import MultipartRequestParamForwardHelper
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from tags.HelperTag import HelperTag
+method setCommand*(this: MultipartRequestParamForwardTag, command: string) =
+        this.command = command
+
+method setParamVector*(this: MultipartRequestParamForwardTag, paramVector: BasicArrayList) =
+        this.paramVector = paramVector
+
+method doStartTag*(this: MultipartRequestParamForwardTag): int32 {.discardable.} =
         try:
-            parentTag: HelperTag = self.getParent()
-            ParentInventoryTagHelper.getInstance().isValid(self, parentTag)
-            hashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var parentTag: HelperTag = HelperTag(JObject(this.getParent()))
+            ParentInventoryTagHelper.getInstance().isValid(this, parentTag)
+            var hashMap: HashMap = StdUtil.getInstance().createHashMap()
             hashMap.put(AbTagData.PARENT, parentTag)
-            multipartRequestParamForwardHelper: MultipartRequestParamForwardHelper = MultipartRequestParamForwardHelper(parentTag, self.page, self.command, self.paramVector, self.pageContext)
+            var multipartRequestParamForwardHelper: MultipartRequestParamForwardHelper = newMultipartRequestParamForwardHelper(parentTag, this.page, this.command, this.paramVector, this.pageContext)
             multipartRequestParamForwardHelper.forward()
             return Tag.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return Tag.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return Tag.SKIP_BODY
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from javax.servlet.jsp.tagext.Tag import Tag
-# from admin.taghelpers.MultipartRequestParamForwardHelper import MultipartRequestParamForwardHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from tags.HelperTag import HelperTag
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return Tag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return Tag.SKIP_BODY
 
+when declared(newMultipartRequestParamForwardTagHook0):
+    newMultipartRequestParamForwardTagHook0 = proc (): CustomTagSupport = newMultipartRequestParamForwardTag()
 

@@ -134,6 +134,12 @@ method process*(this: GeographicMapCellPositionEventHandler, eventObject: AllBin
         var geographicMapCellPositionEventListenerInterface: GeographicMapCellPositionEventListenerInterface = (GeographicMapCellPositionEventListenerInterface(JObject(eventListenerInterface)))
         geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(JObject(eventObject)))
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapCellPositionEventHandler() {.used.} =
+        discard GeographicMapCellPositionEventHandler.getInstance()
+        discard GeographicMapCellPositionEventHandler.instance
+
+
 when declared(newGeographicMapCellPositionEventHandlerHook0):
     newGeographicMapCellPositionEventHandlerHook0 = proc (): BasicEventHandler = newGeographicMapCellPositionEventHandler()
 

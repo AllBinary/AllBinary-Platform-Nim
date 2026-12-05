@@ -25,6 +25,9 @@ export GameNotificationEventModule
 type
     GameNotificationListenerInterface* = ref object of EventListenerInterface
 
+proc newGameNotificationListenerInterface*(): GameNotificationListenerInterface = GameNotificationListenerInterface()
+
+
 
 method onGameNotificationEvent*(this: GameNotificationListenerInterface, gameNotificationEvent: GameNotificationEvent) {.base.} =
         raise newJException("AbstractMethodError", "onGameNotificationEvent")

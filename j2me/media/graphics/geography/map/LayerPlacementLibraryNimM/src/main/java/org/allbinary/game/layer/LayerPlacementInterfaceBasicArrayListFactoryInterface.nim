@@ -23,6 +23,9 @@ export BasicArrayListModule
 type
     LayerPlacementInterfaceBasicArrayListFactoryInterface* = ref object of JObject
 
+proc newLayerPlacementInterfaceBasicArrayListFactoryInterface*(): LayerPlacementInterfaceBasicArrayListFactoryInterface = LayerPlacementInterfaceBasicArrayListFactoryInterface()
+
+
 
 method getInstance*(this: LayerPlacementInterfaceBasicArrayListFactoryInterface): BasicArrayList {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

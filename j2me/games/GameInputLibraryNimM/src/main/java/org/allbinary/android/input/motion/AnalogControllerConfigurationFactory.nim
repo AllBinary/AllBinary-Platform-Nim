@@ -32,6 +32,7 @@ proc initAnalogControllerConfigurationFactory*(this: AnalogControllerConfigurati
 proc getInstance*(t: typedesc[AnalogControllerConfigurationFactory]): AnalogControllerConfigurationFactory {.discardable.}
 method isAvailable*(this: AnalogControllerConfigurationFactory): bool {.base, discardable.}
 method setAvailable*(this: AnalogControllerConfigurationFactory, available: bool) {.base.}
+
 import org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventHandler as AnalogControllerConfigurationEventHandlerModule
 export AnalogControllerConfigurationEventHandlerModule
 import org/allbinary/logic/math/ScaleFactorFactory as ScaleFactorFactoryModule
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[AnalogControllerConfigurationFactory]): AnalogControl
         AnalogControllerConfigurationFactory_instanceSet = true
         AnalogControllerConfigurationFactory_instanceValue = newAnalogControllerConfigurationFactory()
     AnalogControllerConfigurationFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAnalogControllerConfigurationFactory(this: AnalogControllerConfigurationFactory) =
@@ -70,4 +72,10 @@ method isAvailable*(this: AnalogControllerConfigurationFactory): bool {.base, di
 method setAvailable*(this: AnalogControllerConfigurationFactory, available: bool) {.base.} =
         this.available = available
         AnalogControllerConfigurationEventHandler.getInstance().fireEvent(this.analogControllerConfigurationEvent)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnalogControllerConfigurationFactory() {.used.} =
+        discard AnalogControllerConfigurationFactory.getInstance()
+        discard AnalogControllerConfigurationFactory.instance
+
 

@@ -23,6 +23,9 @@ export AllBinaryLayerModule
 type
     LayerInterfaceVisitor* = ref object of JObject
 
+proc newLayerInterfaceVisitor*(): LayerInterfaceVisitor = LayerInterfaceVisitor()
+
+
 
 method visit*(this: LayerInterfaceVisitor, layerInterface: AllBinaryLayer) {.base.} =
         raise newJException("AbstractMethodError", "visit")

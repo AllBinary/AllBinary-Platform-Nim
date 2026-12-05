@@ -30,6 +30,7 @@ method getCacheType*(this: PoolType): CacheType {.base, discardable.}
 method toString*(this: PoolType): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPoolType(this: PoolType) =
     

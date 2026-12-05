@@ -29,6 +29,7 @@ proc getInstance*(t: typedesc[EnumerationUtil]): EnumerationUtil {.discardable.}
 method hasMoreElements*(this: EnumerationUtil, enumeration: Enumeration): bool {.base, discardable.}
 method nextElement*(this: EnumerationUtil, enumeration: Enumeration): JObject {.base, discardable.}
 method getAsArray*(this: EnumerationUtil, enumeration: Enumeration): JArray[JObject] {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[EnumerationUtil]): EnumerationUtil =
         EnumerationUtil_instanceSet = true
         EnumerationUtil_instanceValue = newEnumerationUtil()
     EnumerationUtil_instanceValue
+
 
 proc initEnumerationUtil*(this: EnumerationUtil) =
     discard
@@ -63,4 +65,10 @@ method getAsArray*(this: EnumerationUtil, enumeration: Enumeration): JArray[JObj
         while this.hasMoreElements(enumeration):
             basicArrayList.add(this.nextElement(enumeration))
         return basicArrayList.toArray()
+
+when defined(jStaticCheck):
+    proc jStaticCheckEnumerationUtil() {.used.} =
+        discard EnumerationUtil.getInstance()
+        discard EnumerationUtil.instance
+
 

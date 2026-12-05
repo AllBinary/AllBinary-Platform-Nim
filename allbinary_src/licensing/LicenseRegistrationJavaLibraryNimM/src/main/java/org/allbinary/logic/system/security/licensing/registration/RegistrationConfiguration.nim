@@ -1,118 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing.registration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/DataInputStream as DataInputStreamModule
+export DataInputStreamModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import java/io/OutputStream as OutputStreamModule
+export OutputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    RegistrationConfiguration* = ref object of JObject
+        logUtil*: LogUtil
+        registrationCode*: string
+        NAME*: string
+        FILE*: string
+
+proc newRegistrationConfiguration*(): RegistrationConfiguration
+proc initRegistrationConfiguration*(this: RegistrationConfiguration)
+proc getInstance*(t: typedesc[RegistrationConfiguration]): RegistrationConfiguration {.discardable.}
+method read*(this: RegistrationConfiguration) {.base.}
+method write*(this: RegistrationConfiguration) {.base.}
+method toString*(this: RegistrationConfiguration): string {.discardable.}
+method setRegistrationCode*(this: RegistrationConfiguration, registrationCode: string) {.base.}
+method getRegistrationCode*(this: RegistrationConfiguration): string {.base, discardable.}
+
+import org/allbinary/logic/io/AbDataOutputStream as AbDataOutputStreamModule
+export AbDataOutputStreamModule
+import org/allbinary/logic/io/FileStreamFactory as FileStreamFactoryModule
+export FileStreamFactoryModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/FileFactory as FileFactoryModule
+export FileFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+
+var RegistrationConfiguration_SINGLETONValue: RegistrationConfiguration
+var RegistrationConfiguration_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[RegistrationConfiguration]): RegistrationConfiguration =
+    if not RegistrationConfiguration_SINGLETONSet:
+        RegistrationConfiguration_SINGLETONSet = true
+        RegistrationConfiguration_SINGLETONValue = newRegistrationConfiguration()
+    RegistrationConfiguration_SINGLETONValue
 
 
-class RegistrationConfiguration:
-    SINGLETON: RegistrationConfiguration = None
+# Java field initializers run after the base initializer
+proc initFieldsRegistrationConfiguration(this: RegistrationConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.registrationCode = "No Registration Code"
+    this.NAME = "registrationid"
+    this.FILE = "Registration.dat"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.registrationCode: str = "No Registration Code"
-        self.NAME: str = "registrationid"
-        self.FILE: str = "Registration.dat"
-    
-
-    def __init__(self) -> None:
-        from org.allbinary.logic.io.file.FileFactory import FileFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
+proc initRegistrationConfiguration*(this: RegistrationConfiguration) =
+        this.initFieldsRegistrationConfiguration()
         try:
-            if FileFactory.getInstance().isFile(self.FILE):
-                self.read()
+            if FileFactory.getInstance().isFile(this.FILE):
+                this.read()
+                discard
             else:
-                self.write()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-    
+                this.write()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
 
-    @staticmethod
-    def getInstance() -> RegistrationConfiguration:
+proc newRegistrationConfiguration*(): RegistrationConfiguration =
+    result = RegistrationConfiguration()
+    initRegistrationConfiguration(result)
+
+proc getInstance*(t: typedesc[RegistrationConfiguration]): RegistrationConfiguration {.discardable.} =
         return RegistrationConfiguration.SINGLETON
-    
 
-    # throws Exception
-    def read(self) -> None:
-        from java.io.DataInputStream import DataInputStream
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        fileInputStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
-        fileInputStream: InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
-        dataInputStream: DataInputStream = DataInputStream(fileInputStream)
-        self.setRegistrationCode(dataInputStream.readUTF())
-        PreLogUtil.put(str(StringMaker().append("Read Configuration: ").append(str(self))), self, "read")
-    
+method read*(this: RegistrationConfiguration) {.base.} =
+        var fileInputStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
+        var fileInputStream: InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE)
+        var dataInputStream: DataInputStream = newDataInputStream(fileInputStream)
+        this.setRegistrationCode(dataInputStream.readUTF())
+        PreLogUtil.put(newStringMaker().append("Read Configuration: ").append(this.toString()).toString(), this, "read")
 
-    # throws Exception
-    def write(self) -> None:
-        from java.io.OutputStream import OutputStream
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        dataOutputStream: AbDataOutputStream = None
+method write*(this: RegistrationConfiguration) {.base.} =
+        var dataOutputStream: AbDataOutputStream = nil
         try:
-            self.logUtil.putF(str(StringMaker().append("Write Configuration: ").append(str(self))), self, "write")
-            fileInputStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
-            fileOutputStream: OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
-            dataOutputStream = AbDataOutputStream(fileOutputStream)
-            dataOutputStream.writeUTF(self.getRegistrationCode())
+            this.logUtil.putF(newStringMaker().append("Write Configuration: ").append(this.toString()).toString(), this, "write")
+            var fileInputStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
+            var fileOutputStream: OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE)
+            dataOutputStream = newAbDataOutputStream(fileOutputStream)
+            dataOutputStream.writeUTF(this.getRegistrationCode())
             dataOutputStream.flush()
         finally:
             StreamUtil.getInstance().close(dataOutputStream)
-    
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        return str(StringMaker().append("Registration Code: ").append(self.getRegistrationCode()))
+method toString*(this: RegistrationConfiguration): string {.discardable.} =
+        return newStringMaker().append("Registration Code: ").append(this.getRegistrationCode()).toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method setRegistrationCode*(this: RegistrationConfiguration, registrationCode: string) {.base.} =
+        this.registrationCode = registrationCode
 
-    def setRegistrationCode(self, registrationCode: str) -> None:
-        self.registrationCode = registrationCode
-    
+method getRegistrationCode*(this: RegistrationConfiguration): string {.base, discardable.} =
+        return this.registrationCode
 
-    def getRegistrationCode(self) -> str:
-        return self.registrationCode
-# from java.io.DataInputStream import DataInputStream
-# from java.io.InputStream import InputStream
-# from java.io.OutputStream import OutputStream
-# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-# from org.allbinary.logic.io.FileStreamFactory import FileStreamFactory
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.FileFactory import FileFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+when defined(jStaticCheck):
+    proc jStaticCheckRegistrationConfiguration() {.used.} =
+        discard RegistrationConfiguration.getInstance()
+        discard RegistrationConfiguration.SINGLETON
 
-
-def _RegistrationConfiguration_SINGLETON() -> object:
-    return RegistrationConfiguration()
-
-lazy_static(RegistrationConfiguration, "SINGLETON", _RegistrationConfiguration_SINGLETON)
 

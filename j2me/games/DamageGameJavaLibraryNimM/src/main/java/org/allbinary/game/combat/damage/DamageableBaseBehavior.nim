@@ -29,6 +29,7 @@ method getName*(this: DamageableBaseBehavior): string {.discardable.}
 method damage*(this: DamageableBaseBehavior, damage: int32, damageType: int32)
 method getDamage*(this: DamageableBaseBehavior, damageType: int32): int32 {.discardable.}
 
+
 var DamageableBaseBehavior_instanceValue: DamageableBaseBehavior
 var DamageableBaseBehavior_instanceSet = false
 proc instance*(t: typedesc[DamageableBaseBehavior]): DamageableBaseBehavior =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[DamageableBaseBehavior]): DamageableBaseBehavior =
         DamageableBaseBehavior_instanceSet = true
         DamageableBaseBehavior_instanceValue = newDamageableBaseBehavior()
     DamageableBaseBehavior_instanceValue
+
 
 proc initDamageableBaseBehavior*(this: DamageableBaseBehavior) =
     discard
@@ -55,4 +57,10 @@ method damage*(this: DamageableBaseBehavior, damage: int32, damageType: int32) =
 
 method getDamage*(this: DamageableBaseBehavior, damageType: int32): int32 {.discardable.} =
         return 6000
+
+when defined(jStaticCheck):
+    proc jStaticCheckDamageableBaseBehavior() {.used.} =
+        discard DamageableBaseBehavior.getInstance()
+        discard DamageableBaseBehavior.instance
+
 

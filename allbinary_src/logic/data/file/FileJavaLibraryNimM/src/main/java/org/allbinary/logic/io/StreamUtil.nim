@@ -38,6 +38,7 @@ proc getInstance*(t: typedesc[StreamUtil]): StreamUtil {.discardable.}
 method get*(this: StreamUtil, inputStream: InputStream, outputStream: OutputStream, buffer: JArray[int8]): OutputStream {.base, discardable.}
 method getByteArray*(this: StreamUtil, inputStream: InputStream, outputStream2: ByteArrayOutputStream, byteArray: JArray[int8]): JArray[int8] {.base, discardable.}
 method close*(this: StreamUtil, closeable: Closeable): bool {.base, discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
@@ -48,6 +49,7 @@ proc instance*(t: typedesc[StreamUtil]): StreamUtil =
         StreamUtil_instanceSet = true
         StreamUtil_instanceValue = newStreamUtil()
     StreamUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsStreamUtil(this: StreamUtil) =
@@ -97,4 +99,10 @@ method close*(this: StreamUtil, closeable: Closeable): bool {.base, discardable.
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CLOSE, e)
             return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckStreamUtil() {.used.} =
+        discard StreamUtil.getInstance()
+        discard StreamUtil.instance
+
 

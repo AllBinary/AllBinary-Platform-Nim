@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.media
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MediaTypeData* = ref object of JObject
+        RESIZABLE_MEDIA*: string
+        NOT_RESIZABLE_MEDIA*: string
+
+proc newMediaTypeData*(): MediaTypeData
+proc initMediaTypeData*(this: MediaTypeData)
+proc getInstance*(t: typedesc[MediaTypeData]): MediaTypeData {.discardable.}
 
 
-class MediaTypeData:
-    instance: MediaTypeData = None
+var MediaTypeData_instanceValue: MediaTypeData
+var MediaTypeData_instanceSet = false
+proc instance*(t: typedesc[MediaTypeData]): MediaTypeData =
+    if not MediaTypeData_instanceSet:
+        MediaTypeData_instanceSet = true
+        MediaTypeData_instanceValue = newMediaTypeData()
+    MediaTypeData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.RESIZABLE_MEDIA: str = "RESIZABLE_MEDIA"
-        self.NOT_RESIZABLE_MEDIA: str = "NOT_RESIZABLE_MEDIA"
-    
 
-    @staticmethod
-    def getInstance() -> MediaTypeData:
+# Java field initializers run after the base initializer
+proc initFieldsMediaTypeData(this: MediaTypeData) =
+    this.RESIZABLE_MEDIA = "RESIZABLE_MEDIA"
+    this.NOT_RESIZABLE_MEDIA = "NOT_RESIZABLE_MEDIA"
+    discard
+
+proc getInstance*(t: typedesc[MediaTypeData]): MediaTypeData {.discardable.} =
         return MediaTypeData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initMediaTypeData*(this: MediaTypeData) =
+        this.initFieldsMediaTypeData()
+        discard
 
+proc newMediaTypeData*(): MediaTypeData =
+    result = MediaTypeData()
+    initMediaTypeData(result)
 
-def _MediaTypeData_instance() -> object:
-    return MediaTypeData()
+when defined(jStaticCheck):
+    proc jStaticCheckMediaTypeData() {.used.} =
+        discard MediaTypeData.getInstance()
+        discard MediaTypeData.instance
 
-lazy_static(MediaTypeData, "instance", _MediaTypeData_instance)
 

@@ -29,6 +29,7 @@ type
 proc newPlayerTypesFactory*(): PlayerTypesFactory
 proc getInstance*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory {.discardable.}
 
+
 var PlayerTypesFactory_SINGLETONValue: PlayerTypesFactory
 var PlayerTypesFactory_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory =
@@ -36,6 +37,7 @@ proc SINGLETON*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory =
         PlayerTypesFactory_SINGLETONSet = true
         PlayerTypesFactory_SINGLETONValue = newPlayerTypesFactory()
     PlayerTypesFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlayerTypesFactory(this: PlayerTypesFactory) =
@@ -53,4 +55,10 @@ proc newPlayerTypesFactory*(): PlayerTypesFactory =
 
 proc getInstance*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory {.discardable.} =
         return PlayerTypesFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlayerTypesFactory() {.used.} =
+        discard PlayerTypesFactory.getInstance()
+        discard PlayerTypesFactory.SINGLETON
+
 

@@ -36,6 +36,7 @@ method fireError*(this: TextNotificationUtil, message: string) {.base.}
 method fireNew*(this: TextNotificationUtil, message: string) {.base.}
 method fireSuccess*(this: TextNotificationUtil, message: string) {.base.}
 method fire*(this: TextNotificationUtil, message: string) {.base.}
+
 import org/allbinary/game/layer/hud/event/GameNotificationEvent as GameNotificationEventModule
 export GameNotificationEventModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -58,6 +59,7 @@ proc instance*(t: typedesc[TextNotificationUtil]): TextNotificationUtil =
         TextNotificationUtil_instanceSet = true
         TextNotificationUtil_instanceValue = newTextNotificationUtil()
     TextNotificationUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTextNotificationUtil(this: TextNotificationUtil) =
@@ -91,4 +93,10 @@ method fireSuccess*(this: TextNotificationUtil, message: string) {.base.} =
 method fire*(this: TextNotificationUtil, message: string) {.base.} =
         var gameNotificationEvent: GameNotificationEvent = newGameNotificationEvent(this, message, this.TWO, BasicColorFactory.getInstance().RED, this.FALSE)
         this.gameNotificationEventHandler.fireEvent(gameNotificationEvent)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTextNotificationUtil() {.used.} =
+        discard TextNotificationUtil.getInstance()
+        discard TextNotificationUtil.instance
+
 

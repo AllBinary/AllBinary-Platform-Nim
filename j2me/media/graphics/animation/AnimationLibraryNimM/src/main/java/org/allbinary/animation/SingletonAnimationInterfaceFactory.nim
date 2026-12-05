@@ -38,6 +38,7 @@ method getInstanceAnimation*(this: SingletonAnimationInterfaceFactory, animation
 method setInitialScale*(this: SingletonAnimationInterfaceFactory, scaleProperties: ScaleProperties)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSingletonAnimationInterfaceFactory(this: SingletonAnimationInterfaceFactory) =
     

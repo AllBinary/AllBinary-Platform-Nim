@@ -26,6 +26,7 @@ type
 proc newGyroSensorFactory*(): GyroSensorFactory
 proc init*(t: typedesc[GyroSensorFactory])
 proc getInstance*(t: typedesc[GyroSensorFactory]): AllBinaryOrientationSensor {.discardable.}
+
 import org/allbinary/input/gyro/NoGyroSensor as NoGyroSensorModule
 export NoGyroSensorModule
 
@@ -40,6 +41,7 @@ proc `allBinaryGyroSensor=`*(t: typedesc[GyroSensorFactory], value: AllBinaryOri
     GyroSensorFactory_allBinaryGyroSensorSet = true
     GyroSensorFactory_allBinaryGyroSensorValue = value
 
+
 proc initGyroSensorFactory*(this: GyroSensorFactory) =
     discard
 
@@ -52,4 +54,11 @@ proc init*(t: typedesc[GyroSensorFactory]) =
 
 proc getInstance*(t: typedesc[GyroSensorFactory]): AllBinaryOrientationSensor {.discardable.} =
         return GyroSensorFactory.allBinaryGyroSensor
+
+when defined(jStaticCheck):
+    proc jStaticCheckGyroSensorFactory() {.used.} =
+        GyroSensorFactory.init()
+        discard GyroSensorFactory.getInstance()
+        discard GyroSensorFactory.allBinaryGyroSensor
+
 

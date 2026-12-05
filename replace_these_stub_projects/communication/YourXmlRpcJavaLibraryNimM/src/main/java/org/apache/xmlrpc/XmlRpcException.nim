@@ -11,6 +11,7 @@ proc newXmlRpcException*(code: int32, message: string): XmlRpcException
 proc initXmlRpcException*(this: XmlRpcException, code: int32, message: string)
 
 
+
 proc initXmlRpcException*(this: XmlRpcException, code: int32, message: string) =
         initJException(this, message)
 

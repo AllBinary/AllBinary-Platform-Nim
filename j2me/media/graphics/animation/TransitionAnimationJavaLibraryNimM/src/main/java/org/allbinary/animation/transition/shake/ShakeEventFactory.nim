@@ -31,6 +31,7 @@ proc newShakeEventFactory*(): ShakeEventFactory
 proc getInstance*(t: typedesc[ShakeEventFactory]): ShakeEventFactory {.discardable.}
 method init*(this: ShakeEventFactory) {.base.}
 
+
 var ShakeEventFactory_instanceValue: ShakeEventFactory
 var ShakeEventFactory_instanceSet = false
 proc instance*(t: typedesc[ShakeEventFactory]): ShakeEventFactory =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[ShakeEventFactory]): ShakeEventFactory =
         ShakeEventFactory_instanceSet = true
         ShakeEventFactory_instanceValue = newShakeEventFactory()
     ShakeEventFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsShakeEventFactory(this: ShakeEventFactory) =
@@ -59,4 +61,10 @@ proc getInstance*(t: typedesc[ShakeEventFactory]): ShakeEventFactory {.discardab
 
 method init*(this: ShakeEventFactory) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckShakeEventFactory() {.used.} =
+        discard ShakeEventFactory.getInstance()
+        discard ShakeEventFactory.instance
+
 

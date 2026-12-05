@@ -1,126 +1,142 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.analysis
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/image/analysis/ColorRangeInterface as ColorRangeInterfaceModule
+export ColorRangeInterfaceModule
+import org/allbinary/media/image/analysis/Color as ColorModule
+export ColorModule
 
-from org.allbinary.media.image.analysis.ColorRangeInterface import ColorRangeInterface
+type
+    ColorRange* = ref object of ColorRangeInterface
+        minRed*: int32
+        maxRed*: int32
+        minGreen*: int32
+        maxGreen*: int32
+        minBlue*: int32
+        maxBlue*: int32
+
+proc newColorRange*(): ColorRange
+proc initColorRange*(this: ColorRange)
+method getMinRed*(this: ColorRange): int32 {.discardable.}
+method setMinRed*(this: ColorRange, minRed: int32)
+method getMaxRed*(this: ColorRange): int32 {.discardable.}
+method setMaxRed*(this: ColorRange, maxRed: int32)
+method getMinGreen*(this: ColorRange): int32 {.discardable.}
+method setMinGreen*(this: ColorRange, minGreen: int32)
+method getMaxGreen*(this: ColorRange): int32 {.discardable.}
+method setMaxGreen*(this: ColorRange, maxGreen: int32)
+method getMinBlue*(this: ColorRange): int32 {.discardable.}
+method setMinBlue*(this: ColorRange, minBlue: int32)
+method getMaxBlue*(this: ColorRange): int32 {.discardable.}
+method setMaxBlue*(this: ColorRange, maxBlue: int32)
+method isInRange*(this: ColorRange, color: Color): bool {.discardable.}
+method toString*(this: ColorRange): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
 
 
-class ColorRange(ColorRangeInterface):
-
-    def _init_fields(self) -> None:
-        self.minRed: int = None
-        self.maxRed: int = None
-        self.minGreen: int = None
-        self.maxGreen: int = None
-        self.minBlue: int = None
-        self.maxBlue: int = None
+# Java field initializers run after the base initializer
+proc initFieldsColorRange(this: ColorRange) =
     
-
-    def __init__(self) -> None:
-        self._init_fields()
-        self.minRed = 0
-        self.maxRed = 0
-        self.minGreen = 0
-        self.maxGreen = 0
-        self.minBlue = 0
-        self.maxBlue = 0
     
-
-    def getMinRed(self) -> int:
-        return self.minRed
     
-
-    def setMinRed(self, minRed: int) -> None:
-        self.minRed = minRed
     
-
-    def getMaxRed(self) -> int:
-        return self.maxRed
     
-
-    def setMaxRed(self, maxRed: int) -> None:
-        self.maxRed = maxRed
     
+    discard
 
-    def getMinGreen(self) -> int:
-        return self.minGreen
-    
+proc initColorRange*(this: ColorRange) =
+        this.initFieldsColorRange()
+        this.minRed = 0
+        this.maxRed = 0
+        this.minGreen = 0
+        this.maxGreen = 0
+        this.minBlue = 0
+        this.maxBlue = 0
 
-    def setMinGreen(self, minGreen: int) -> None:
-        self.minGreen = minGreen
-    
+proc newColorRange*(): ColorRange =
+    result = ColorRange()
+    initColorRange(result)
 
-    def getMaxGreen(self) -> int:
-        return self.maxGreen
-    
+method getMinRed*(this: ColorRange): int32 {.discardable.} =
+        return this.minRed
 
-    def setMaxGreen(self, maxGreen: int) -> None:
-        self.maxGreen = maxGreen
-    
+method setMinRed*(this: ColorRange, minRed: int32) =
+        this.minRed = minRed
 
-    def getMinBlue(self) -> int:
-        return self.minBlue
-    
+method getMaxRed*(this: ColorRange): int32 {.discardable.} =
+        return this.maxRed
 
-    def setMinBlue(self, minBlue: int) -> None:
-        self.minBlue = minBlue
-    
+method setMaxRed*(this: ColorRange, maxRed: int32) =
+        this.maxRed = maxRed
 
-    def getMaxBlue(self) -> int:
-        return self.maxBlue
-    
+method getMinGreen*(this: ColorRange): int32 {.discardable.} =
+        return this.minGreen
 
-    def setMaxBlue(self, maxBlue: int) -> None:
-        self.maxBlue = maxBlue
-    
+method setMinGreen*(this: ColorRange, minGreen: int32) =
+        this.minGreen = minGreen
 
-    def isInRange(self, color: Color) -> bool:
-        if color.getRed() >= self.getMinRed() and color.getRed() <= self.getMaxRed() and color.getGreen() >= self.getMinGreen() and color.getGreen() <= self.getMaxGreen() and color.getBlue() >= self.getMinBlue() and color.getBlue() <= self.getMaxBlue():
-            return True
+method getMaxGreen*(this: ColorRange): int32 {.discardable.} =
+        return this.maxGreen
+
+method setMaxGreen*(this: ColorRange, maxGreen: int32) =
+        this.maxGreen = maxGreen
+
+method getMinBlue*(this: ColorRange): int32 {.discardable.} =
+        return this.minBlue
+
+method setMinBlue*(this: ColorRange, minBlue: int32) =
+        this.minBlue = minBlue
+
+method getMaxBlue*(this: ColorRange): int32 {.discardable.} =
+        return this.maxBlue
+
+method setMaxBlue*(this: ColorRange, maxBlue: int32) =
+        this.maxBlue = maxBlue
+
+method isInRange*(this: ColorRange, color: Color): bool {.discardable.} =
+        if color.getRed() >= this.getMinRed() and color.getRed() <= this.getMaxRed() and color.getGreen() >= this.getMinGreen() and color.getGreen() <= this.getMaxGreen() and color.getBlue() >= this.getMinBlue() and color.getBlue() <= this.getMaxBlue():
+            return true
         else:
-            return False
-    
+            return false
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuffer: StringMaker = StringMaker()
+method toString*(this: ColorRange): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("getMinRed(): ")
-        stringBuffer.appendint(self.getMinRed())
+        stringBuffer.appendint(this.getMinRed())
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         stringBuffer.append("getMaxRed(): ")
-        stringBuffer.appendint(self.getMaxRed())
+        stringBuffer.appendint(this.getMaxRed())
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         stringBuffer.append("getMinGreen(): ")
-        stringBuffer.appendint(self.getMinGreen())
+        stringBuffer.appendint(this.getMinGreen())
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         stringBuffer.append("getMaxGreen(): ")
-        stringBuffer.appendint(self.getMaxGreen())
+        stringBuffer.appendint(this.getMaxGreen())
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         stringBuffer.append("getMinBlue(): ")
-        stringBuffer.appendint(self.getMinGreen())
+        stringBuffer.appendint(this.getMinGreen())
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         stringBuffer.append("getMaxBlue(): ")
-        stringBuffer.appendint(self.getMaxBlue())
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from java.awt import *
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-
+        stringBuffer.appendint(this.getMaxBlue())
+        return stringBuffer.toString()
 

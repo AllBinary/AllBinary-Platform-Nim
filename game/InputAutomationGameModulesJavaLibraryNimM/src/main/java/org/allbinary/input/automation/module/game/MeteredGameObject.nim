@@ -1,138 +1,171 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.game
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Double as DoubleModule
+export DoubleModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/input/automation/module/game/MeteredGameObjectInterface as MeteredGameObjectInterfaceModule
+export MeteredGameObjectInterfaceModule
 
-from org.allbinary.input.automation.module.game.MeteredGameObjectInterface import MeteredGameObjectInterface
+type
+    MeteredGameObject* = ref object of MeteredGameObjectInterface
+        ratios*: JArray[float64]
+        good*: bool
+        dropping*: bool
+        minX*: int32
+        maxX*: int32
+        y*: int32
+        size*: int32
+        RATIOS_LABEL*: string
+        IS_GOOD_LABEL*: string
+        IS_DROPPPING_LABEL*: string
+
+proc newMeteredGameObject*(bufferedImage: JArray[BufferedImage], minX: int32, maxX: int32, y: int32): MeteredGameObject
+proc initMeteredGameObject*(this: MeteredGameObject, bufferedImage: JArray[BufferedImage], minX: int32, maxX: int32, y: int32)
+method isGood*(this: MeteredGameObject): bool {.discardable.}
+method setGood*(this: MeteredGameObject, good: bool) {.base.}
+method isDropping*(this: MeteredGameObject): bool {.discardable.}
+method setDropping*(this: MeteredGameObject, dropping: bool) {.base.}
+method getRatios*(this: MeteredGameObject): JArray[float64] {.discardable.}
+method toString*(this: MeteredGameObject): string {.discardable.}
+method setRatios*(this: MeteredGameObject, ratios: JArray[float64]) {.base.}
+method getMinX*(this: MeteredGameObject): int32 {.base, discardable.}
+method setMinX*(this: MeteredGameObject, minX: int32) {.base.}
+method getMaxX*(this: MeteredGameObject): int32 {.base, discardable.}
+method setMaxX*(this: MeteredGameObject, maxX: int32) {.base.}
+method getY*(this: MeteredGameObject): int32 {.base, discardable.}
+method setY*(this: MeteredGameObject, y: int32) {.base.}
+method getSize*(this: MeteredGameObject): int32 {.base, discardable.}
+method setSize*(this: MeteredGameObject, size: int32) {.base.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/input/automation/module/game/GraphicsAnalysisUtil as GraphicsAnalysisUtilModule
+export GraphicsAnalysisUtilModule
 
 
-class MeteredGameObject(MeteredGameObjectInterface):
-
-    def _init_fields(self) -> None:
-        self.ratios: list[float] = None
-        self.good: bool = False
-        self.dropping: bool = False
-        self.minX: int = None
-        self.maxX: int = None
-        self.y: int = None
-        self.size: int = None
-        self.RATIOS_LABEL: str = "Ratios: "
-        self.IS_GOOD_LABEL: str = "isGood: "
-        self.IS_DROPPPING_LABEL: str = "isDropping: "
+# Java field initializers run after the base initializer
+proc initFieldsMeteredGameObject(this: MeteredGameObject) =
     
+    this.good = false
+    this.dropping = false
+    this.minX = 0
+    this.maxX = 0
+    this.y = 0
+    this.size = 0
+    this.RATIOS_LABEL = "Ratios: "
+    this.IS_GOOD_LABEL = "isGood: "
+    this.IS_DROPPPING_LABEL = "isDropping: "
+    discard
 
-    def __init__(self, bufferedImage: list[BufferedImage], minX: int, maxX: int, y: int) -> None:
-        from org.allbinary.input.automation.module.game.GraphicsAnalysisUtil import GraphicsAnalysisUtil
-        self._init_fields()
-        self.setRatios([None] * (len(bufferedImage)))
-        self.setMinX(minX)
-        self.setMaxX(maxX)
-        self.setY(y)
-        self.setSize(maxX - minX)
-        for index in range(0, len(bufferedImage)):
-            nominator: float = GraphicsAnalysisUtil.getNominator(bufferedImage[index], self.getMinX(), self.getMaxX(), self.getY())
-            self.getRatios()[index] = float(nominator / self.getSize())
-        if float(self.getRatios()[len(bufferedImage) - 1]) > 0.93:
-            self.setGood(True)
+proc initMeteredGameObject*(this: MeteredGameObject, bufferedImage: JArray[BufferedImage], minX: int32, maxX: int32, y: int32) =
+        this.initFieldsMeteredGameObject()
+        this.setRatios(newJArray[float64](bufferedImage.length, default(float64)))
+        this.setMinX(minX)
+        this.setMaxX(maxX)
+        this.setY(y)
+        this.setSize(maxX - minX)
+        block:
+            var index: int32 = 0
+            while index < bufferedImage.length:
+                defer: index = index +% 1
+                var nominator: float64 = GraphicsAnalysisUtil.getNominator(bufferedImage[index], this.getMinX(), this.getMaxX(), this.getY())
+                this.getRatios()[index] = nominator / this.getSize()
+        if float32(this.getRatios()[bufferedImage.length -% 1].doubleValue()) > 0.93'f32:
+            this.setGood(true)
+            discard
         else:
-            self.setGood(False)
-        if float(self.getRatios()[len(bufferedImage) - 1]) < float(self.getRatios()[0]):
-            self.setDropping(True)
+            this.setGood(false)
+        if this.getRatios()[bufferedImage.length -% 1].doubleValue() < this.getRatios()[0].doubleValue():
+            this.setDropping(true)
+            discard
         else:
-            self.setDropping(False)
-    
+            this.setDropping(false)
 
-    def isGood(self) -> bool:
-        return self.good
-    
+proc newMeteredGameObject*(bufferedImage: JArray[BufferedImage], minX: int32, maxX: int32, y: int32): MeteredGameObject =
+    result = MeteredGameObject()
+    initMeteredGameObject(result, bufferedImage, minX, maxX, y)
 
-    def setGood(self, good: bool) -> None:
-        self.good = good
-    
+method isGood*(this: MeteredGameObject): bool {.discardable.} =
+        return this.good
 
-    def isDropping(self) -> bool:
-        return self.dropping
-    
+method setGood*(this: MeteredGameObject, good: bool) {.base.} =
+        this.good = good
 
-    def setDropping(self, dropping: bool) -> None:
-        self.dropping = dropping
-    
+method isDropping*(this: MeteredGameObject): bool {.discardable.} =
+        return this.dropping
 
-    def getRatios(self) -> list[float]:
-        return self.ratios
-    
+method setDropping*(this: MeteredGameObject, dropping: bool) {.base.} =
+        this.dropping = dropping
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringBuffer: StringMaker = StringMaker()
-        commonSeps: CommonSeps = CommonSeps.getInstance()
+method getRatios*(this: MeteredGameObject): JArray[float64] {.discardable.} =
+        return this.ratios
+
+method toString*(this: MeteredGameObject): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
         stringBuffer.append(commonSeps.NEW_LINE)
-        stringBuffer.append(self.RATIOS_LABEL)
-        for index in range(0, len(self.getRatios())):
-            stringBuffer.append(str(self.getRatios()[index]))
-            if index < len(self.getRatios()) - 1:
-                stringBuffer.append(commonSeps.COMMA_SEP)
+        stringBuffer.append(this.RATIOS_LABEL)
+        block:
+            var index: int32 = 0
+            while index < this.getRatios().length:
+                defer: index = index +% 1
+                stringBuffer.append(this.getRatios()[index].toString())
+                if index < this.getRatios().length -% 1:
+                    stringBuffer.append(commonSeps.COMMA_SEP)
         stringBuffer.append(commonSeps.NEW_LINE)
-        stringBuffer.append(self.IS_GOOD_LABEL)
-        stringBuffer.appendboolean(self.isGood())
+        stringBuffer.append(this.IS_GOOD_LABEL)
+        stringBuffer.appendboolean(this.isGood())
         stringBuffer.append(commonSeps.NEW_LINE)
-        stringBuffer.append(self.IS_DROPPPING_LABEL)
-        stringBuffer.appendboolean(self.isDropping())
-        return str(stringBuffer)
+        stringBuffer.append(this.IS_DROPPPING_LABEL)
+        stringBuffer.appendboolean(this.isDropping())
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method setRatios*(this: MeteredGameObject, ratios: JArray[float64]) {.base.} =
+        this.ratios = ratios
 
-    def setRatios(self, ratios: list[float]) -> None:
-        self.ratios = ratios
-    
+method getMinX*(this: MeteredGameObject): int32 {.base, discardable.} =
+        return this.minX
 
-    def getMinX(self) -> int:
-        return self.minX
-    
+method setMinX*(this: MeteredGameObject, minX: int32) {.base.} =
+        this.minX = minX
 
-    def setMinX(self, minX: int) -> None:
-        self.minX = minX
-    
+method getMaxX*(this: MeteredGameObject): int32 {.base, discardable.} =
+        return this.maxX
 
-    def getMaxX(self) -> int:
-        return self.maxX
-    
+method setMaxX*(this: MeteredGameObject, maxX: int32) {.base.} =
+        this.maxX = maxX
 
-    def setMaxX(self, maxX: int) -> None:
-        self.maxX = maxX
-    
+method getY*(this: MeteredGameObject): int32 {.base, discardable.} =
+        return this.y
 
-    def getY(self) -> int:
-        return self.y
-    
+method setY*(this: MeteredGameObject, y: int32) {.base.} =
+        this.y = y
 
-    def setY(self, y: int) -> None:
-        self.y = y
-    
+method getSize*(this: MeteredGameObject): int32 {.base, discardable.} =
+        return this.size
 
-    def getSize(self) -> int:
-        return self.size
-    
-
-    def setSize(self, size: int) -> None:
-        self.size = size
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-
+method setSize*(this: MeteredGameObject, size: int32) {.base.} =
+        this.size = size
 

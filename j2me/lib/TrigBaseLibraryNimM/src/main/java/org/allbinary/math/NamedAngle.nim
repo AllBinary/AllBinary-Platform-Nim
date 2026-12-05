@@ -28,6 +28,7 @@ proc newNamedAngle*(angle: int16, name: string): NamedAngle
 proc initNamedAngle*(this: NamedAngle, angle: int16, name: string)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsNamedAngle(this: NamedAngle) =
     

@@ -1,91 +1,111 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/ModifyTable as ModifyTableModule
+export ModifyTableModule
 
-from admin.taghelpers.ModifyTable import ModifyTable
+type
+    AdminConfigurationRequestHelper* = ref object of ModifyTable
+        logUtil*: LogUtil
+        request*: HttpServletRequest
+
+proc newAdminConfigurationRequestHelper*(hashMap: HashMap, pageContext: PageContext): AdminConfigurationRequestHelper
+proc initAdminConfigurationRequestHelper*(this: AdminConfigurationRequestHelper, hashMap: HashMap, pageContext: PageContext)
+method insert*(this: AdminConfigurationRequestHelper): string {.discardable.}
+method delete*(this: AdminConfigurationRequestHelper): string {.discardable.}
+method update*(this: AdminConfigurationRequestHelper): string {.discardable.}
+
+import org/allbinary/business/user/modules/admin/configuration/AdminConfiguration as AdminConfigurationModule
+export AdminConfigurationModule
+import org/allbinary/business/user/modules/admin/configuration/AdminConfigurationInterface as AdminConfigurationInterfaceModule
+export AdminConfigurationInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AdminConfigurationRequestHelper(ModifyTable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.request: HttpServletRequest = None
+# Java field initializers run after the base initializer
+proc initFieldsAdminConfigurationRequestHelper(this: AdminConfigurationRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
-        self.request = pageContext.getRequest()
-    
+proc initAdminConfigurationRequestHelper*(this: AdminConfigurationRequestHelper, hashMap: HashMap, pageContext: PageContext) =
+        initModifyTable(this)
+        this.initFieldsAdminConfigurationRequestHelper()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
 
-    def insert(self) -> str:
-        from org.allbinary.business.user.modules.admin.configuration.AdminConfiguration import AdminConfiguration
-        from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface import AdminConfigurationInterface
+proc newAdminConfigurationRequestHelper*(hashMap: HashMap, pageContext: PageContext): AdminConfigurationRequestHelper =
+    result = AdminConfigurationRequestHelper()
+    initAdminConfigurationRequestHelper(result, hashMap, pageContext)
+
+method insert*(this: AdminConfigurationRequestHelper): string {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(self.commonStrings.START, self, "insert()")
-            success: str = "Successfully inserted AdminConfiguration"
-            adminConfigurationInterface: AdminConfigurationInterface = AdminConfiguration(self.request)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(this.commonStrings.START, this, "insert()")
+            var success: string = "Successfully inserted AdminConfiguration"
+            var adminConfigurationInterface: AdminConfigurationInterface = AdminConfigurationInterface(JObject(newAdminConfiguration(this.request)))
             adminConfigurationInterface.write()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "insert()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "insert()")
             return success
-        except Exception as e:
-            error: str = "Failed to created AdminConfiguration"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to created AdminConfiguration"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
             return error
-    
 
-    def delete(self) -> str:
+method delete*(this: AdminConfigurationRequestHelper): string {.discardable.} =
         try:
-            success: str = "Successfully deleted AdminConfiguration"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "delete()")
+            var success: string = "Successfully deleted AdminConfiguration"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "delete()")
             return success
-        except Exception as e:
-            error: str = "Failed to delete"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to delete"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-    
 
-    def update(self) -> str:
-        from org.allbinary.business.user.modules.admin.configuration.AdminConfiguration import AdminConfiguration
-        from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface import AdminConfigurationInterface
+method update*(this: AdminConfigurationRequestHelper): string {.discardable.} =
         try:
-            success: str = "Updated AdminConfiguration Successful"
-            adminConfigurationInterface: AdminConfigurationInterface = AdminConfiguration(self.request)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "update()")
+            var success: string = "Updated AdminConfiguration Successful"
+            var adminConfigurationInterface: AdminConfigurationInterface = AdminConfigurationInterface(JObject(newAdminConfiguration(this.request)))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to update"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to update"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.user.modules.admin.configuration.AdminConfiguration import AdminConfiguration
-# from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface import AdminConfigurationInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when declared(newAdminConfigurationRequestHelperHook2):
+    newAdminConfigurationRequestHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): ModifyTable = newAdminConfigurationRequestHelper(hashMap, pageContext)
 

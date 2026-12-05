@@ -1,50 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface as PaymentGatewayInterfaceModule
+export PaymentGatewayInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    PaymentGatewayEncryptedMapping* = ref object of TableMappingInterface
+        paymentGatewayInterface*: PaymentGatewayInterface
+
+proc newPaymentGatewayEncryptedMapping*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayEncryptedMapping
+proc initPaymentGatewayEncryptedMapping*(this: PaymentGatewayEncryptedMapping, paymentGatewayInterface: PaymentGatewayInterface)
+method toHashMap*(this: PaymentGatewayEncryptedMapping): HashMap {.discardable.}
+method toVector*(this: PaymentGatewayEncryptedMapping): BasicArrayList {.discardable.}
+method getKey*(this: PaymentGatewayEncryptedMapping): JObject {.discardable.}
 
 
-class PaymentGatewayEncryptedMapping(TableMappingInterface):
 
-    def _init_fields(self) -> None:
-        self.paymentGatewayInterface: PaymentGatewayInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentGatewayEncryptedMapping(this: PaymentGatewayEncryptedMapping) =
     
+    discard
 
-    def __init__(self, paymentGatewayInterface: PaymentGatewayInterface) -> None:
-        self._init_fields()
-        self.paymentGatewayInterface = paymentGatewayInterface
-    
+proc initPaymentGatewayEncryptedMapping*(this: PaymentGatewayEncryptedMapping, paymentGatewayInterface: PaymentGatewayInterface) =
+        this.initFieldsPaymentGatewayEncryptedMapping()
+        this.paymentGatewayInterface = paymentGatewayInterface
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.paymentGatewayInterface.toHashMap(True)
-    
+proc newPaymentGatewayEncryptedMapping*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayEncryptedMapping =
+    result = PaymentGatewayEncryptedMapping()
+    initPaymentGatewayEncryptedMapping(result, paymentGatewayInterface)
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.paymentGatewayInterface.toVector(True)
-    
+method toHashMap*(this: PaymentGatewayEncryptedMapping): HashMap {.discardable.} =
+        return this.paymentGatewayInterface.toHashMap(true)
 
-    # throws Exception
-    def getKey(self) -> object:
-        return self.paymentGatewayInterface.getKey()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method toVector*(this: PaymentGatewayEncryptedMapping): BasicArrayList {.discardable.} =
+        return this.paymentGatewayInterface.toVector(true)
 
+method getKey*(this: PaymentGatewayEncryptedMapping): JObject {.discardable.} =
+        return JObject(JObject(this.paymentGatewayInterface.getKey()))
 

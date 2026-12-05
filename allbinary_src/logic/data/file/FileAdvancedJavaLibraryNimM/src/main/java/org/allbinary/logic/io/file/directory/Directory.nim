@@ -1,212 +1,206 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.directory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/FileFilter as FileFilterModule
+export FileFilterModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    Directory* = ref object of JObject
+
+proc newDirectory*(): Directory
+proc initDirectory*(this: Directory)
+proc getInstance*(t: typedesc[Directory]): Directory {.discardable.}
+method create*(this: Directory, directoryAbPath: AbPath): bool {.base, discardable.}
+method remove*(this: Directory, existingDirectoryAbPath: AbPath) {.base.}
+method create*(this: Directory, directory: string): bool {.base, discardable.}
+method remove*(this: Directory, existingDirectory: string) {.base.}
+method search*(this: Directory, fileFilter: FileFilter, file: AbFile): BasicArrayList {.base, discardable.}
+method search*(this: Directory, fileFilter: FileFilter, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.}
+method search*(this: Directory, file: AbFile): BasicArrayList {.base, discardable.}
+method search*(this: Directory, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.}
+method search*(this: Directory, searchValue: string, file: AbFile): BasicArrayList {.base, discardable.}
+method search*(this: Directory, searchValue: string, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.}
+method search*(this: Directory, level: int32, file: AbFile): BasicArrayList {.base, discardable.}
+method search*(this: Directory, level: int32, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.}
+
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/io/file/FileFactory as FileFactoryModule
+export FileFactoryModule
+import org/allbinary/logic/io/file/FileWrapperUtil as FileWrapperUtilModule
+export FileWrapperUtilModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var Directory_instanceValue: Directory
+var Directory_instanceSet = false
+proc instance*(t: typedesc[Directory]): Directory =
+    if not Directory_instanceSet:
+        Directory_instanceSet = true
+        Directory_instanceValue = newDirectory()
+    Directory_instanceValue
 
 
-class Directory:
-    instance: Directory = None
-    
-
-    @staticmethod
-    def getInstance() -> Directory:
+proc getInstance*(t: typedesc[Directory]): Directory {.discardable.} =
         return Directory.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initDirectory*(this: Directory) =
+        discard
+        discard
 
-    def create(self, directoryAbPath: AbPath) -> bool:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return self.create(directoryAbPath.toFileSystemString())
-    
+proc newDirectory*(): Directory =
+    result = Directory()
+    initDirectory(result)
 
-    # throws Exception
-    def remove(self, existingDirectoryAbPath: AbPath) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self.remove(existingDirectoryAbPath.toFileSystemString())
-    
+method create*(this: Directory, directoryAbPath: AbPath): bool {.base, discardable.} =
+        return this.create(directoryAbPath.toFileSystemString())
 
-    # Java overloaded method: Python keeps the last definition
-    def create(self, directory: str) -> bool:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileFactory import FileFactory
+method remove*(this: Directory, existingDirectoryAbPath: AbPath) {.base.} =
+        this.remove(existingDirectoryAbPath.toFileSystemString())
+
+method create*(this: Directory, directory: string): bool {.base, discardable.} =
         try:
-            directoryFile: AbFile = FileFactory.getInstance().getInstance(directory)
-            if not directoryFile.isDirectory():
-                PreLogUtil.put("Creating Directories: " + directory, self, "create")
-                if not directoryFile.mkdirs():
-                    return False
-            return True
-        except Exception as e:
-            PreLogUtil.putOE("Error Creating Directories: " + directory, self, "create", e)
-            return False
-    
+            let directoryFile: AbFile = FileFactory.getInstance().getInstance(directory)
+            if (not directoryFile.isDirectory()):
+                PreLogUtil.put(jstr("Creating Directories: ") & jstr(directory), this, "create")
+                if (not directoryFile.mkdirs()):
+                    return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            PreLogUtil.putOE(jstr("Error Creating Directories: ") & jstr(directory), this, "create", e)
+            return false
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def remove(self, existingDirectory: str) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileFactory import FileFactory
-        existingDirectoryFile: AbFile = FileFactory.getInstance().getInstance(existingDirectory)
+method remove*(this: Directory, existingDirectory: string) {.base.} =
+        let existingDirectoryFile: AbFile = FileFactory.getInstance().getInstance(existingDirectory)
         if existingDirectoryFile.isDirectory():
-            if len(existingDirectoryFile.list_()) > 0:
-                raise Exception("Did not remove category: " + existingDirectory + " because files exist")
+            if existingDirectoryFile.list().length > 0:
+                raise newJException("Exception", jstr(jstr("Did not remove category: ") & jstr(existingDirectory)) & jstr(" because files exist"))
             elif existingDirectoryFile.delete():
-                PreLogUtil.put("Successfully Removed: " + existingDirectory, "Directory", "remove")
+                PreLogUtil.put(jstr("Successfully Removed: ") & jstr(existingDirectory), "Directory", "remove")
         else:
-            raise Exception("Category Directory Is Missing:" + existingDirectory)
-    
+            raise newJException("Exception", jstr("Category Directory Is Missing:") & jstr(existingDirectory))
 
-    def search(self, fileFilter: FileFilter, file: AbFile) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(fileFilter, file, False)
-    
+method search*(this: Directory, fileFilter: FileFilter, file: AbFile): BasicArrayList {.base, discardable.} =
+        return this.search(fileFilter, file, false)
 
-    # Java overloaded method: Python keeps the last definition
-    def search(self, fileFilter: FileFilter, file: AbFile, isRecursiveSearch: bool) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        fileList: BasicArrayList = BasicArrayListD()
-        recursiveFileList: BasicArrayList = None
+method search*(this: Directory, fileFilter: FileFilter, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.} =
+        let fileList: BasicArrayList = newBasicArrayListD()
+        var recursiveFileList: BasicArrayList = nil
         if file.isDirectory():
-            fileArray: list[object] = file.listFilesFileFilter(fileFilter)
-            if fileArray is None:
+            let fileArray: JArray[JObject] = file.listFilesFileFilter(fileFilter)
+            if (jIsNil(fileArray)):
                 return fileList
-            files: list[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
-            if files is None:
+            let files: JArray[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
+            if (jIsNil(files)):
                 return fileList
-            size: int = len(files)
-            for index in range(0, size):
-                fileList.add(files[index])
-                if isRecursiveSearch:
-                    recursiveFileList = self.search(fileFilter, files[index], isRecursiveSearch)
-                    fileList.addAllList(recursiveFileList)
-        return fileList
-    
-
-    # Java overloaded method: Python keeps the last definition
-    def search(self, file: AbFile) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(file, False)
-    
-
-    # Java overloaded method: Python keeps the last definition
-    def search(self, file: AbFile, isRecursiveSearch: bool) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        fileList: BasicArrayList = BasicArrayListD()
-        recursiveFileList: BasicArrayList = None
-        if file.isDirectory():
-            fileArray: list[object] = file.listFiles()
-            if fileArray is None:
-                return fileList
-            files: list[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
-            if files is None:
-                return fileList
-            for index in range(0, len(files)):
-                fileList.add(files[index])
-                if isRecursiveSearch:
-                    recursiveFileList = self.search(files[index], isRecursiveSearch)
-                    fileList.addAllList(recursiveFileList)
-        return fileList
-    
-
-    # Java overloaded method: Python keeps the last definition
-    def search(self, searchValue: str, file: AbFile) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(searchValue, file, False)
-    
-
-    # Java overloaded method: Python keeps the last definition
-    def search(self, searchValue: str, file: AbFile, isRecursiveSearch: bool) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        fileList: BasicArrayList = BasicArrayListD()
-        recursiveFileList: BasicArrayList = None
-        if file.isDirectory():
-            fileArray: list[object] = file.listFiles()
-            if fileArray is None:
-                return fileList
-            files: list[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
-            if files is None:
-                return fileList
-            for index in range(0, len(files)):
-                if files[index].getPath().indexOf(searchValue) >= 0:
+            let size: int32 = files.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
                     fileList.add(files[index])
-                if isRecursiveSearch:
-                    recursiveFileList = self.search(searchValue, files[index], isRecursiveSearch)
+                    if isRecursiveSearch:
+                        recursiveFileList = this.search(fileFilter, files[index], isRecursiveSearch)
+                        fileList.addAllList(recursiveFileList)
+        return fileList
+
+method search*(this: Directory, file: AbFile): BasicArrayList {.base, discardable.} =
+        return this.search(file, false)
+
+method search*(this: Directory, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.} =
+        let fileList: BasicArrayList = newBasicArrayListD()
+        var recursiveFileList: BasicArrayList = nil
+        if file.isDirectory():
+            let fileArray: JArray[JObject] = file.listFiles()
+            if (jIsNil(fileArray)):
+                return fileList
+            let files: JArray[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
+            if (jIsNil(files)):
+                return fileList
+            block:
+                var index: int32 = 0
+                while index < files.length:
+                    defer: index = index +% 1
+                    fileList.add(files[index])
+                    if isRecursiveSearch:
+                        recursiveFileList = this.search(files[index], isRecursiveSearch)
+                        fileList.addAllList(recursiveFileList)
+        return fileList
+
+method search*(this: Directory, searchValue: string, file: AbFile): BasicArrayList {.base, discardable.} =
+        return this.search(searchValue, file, false)
+
+method search*(this: Directory, searchValue: string, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.} =
+        let fileList: BasicArrayList = newBasicArrayListD()
+        var recursiveFileList: BasicArrayList = nil
+        if file.isDirectory():
+            let fileArray: JArray[JObject] = file.listFiles()
+            if (jIsNil(fileArray)):
+                return fileList
+            let files: JArray[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
+            if (jIsNil(files)):
+                return fileList
+            block:
+                var index: int32 = 0
+                while index < files.length:
+                    defer: index = index +% 1
+                    if files[index].getPath().indexOf(searchValue) >= 0:
+                        fileList.add(files[index])
+                    if isRecursiveSearch:
+                        recursiveFileList = this.search(searchValue, files[index], isRecursiveSearch)
+                        fileList.addAllList(recursiveFileList)
+        return fileList
+
+method search*(this: Directory, level: int32, file: AbFile): BasicArrayList {.base, discardable.} =
+        return this.search(level, file, false)
+
+method search*(this: Directory, level: int32, file: AbFile, isRecursiveSearch: bool): BasicArrayList {.base, discardable.} =
+        let fileList: BasicArrayList = newBasicArrayListD()
+        var recursiveFileList: BasicArrayList = nil
+        if file.isDirectory():
+            let fileArray: JArray[JObject] = file.listFiles()
+            if (jIsNil(fileArray)):
+                return fileList
+            let files: JArray[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
+            if (jIsNil(files)):
+                return fileList
+            block:
+                var index: int32 = 0
+                while index < files.length:
+                    defer: index = index +% 1
+                    fileList.add(files[index])
+                    if level <= 0:
+                        return fileList
+                    recursiveFileList = this.search(level -% 1, files[index], isRecursiveSearch)
                     fileList.addAllList(recursiveFileList)
         return fileList
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def search(self, level: int, file: AbFile) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.search(level, file, False)
-    
+when defined(jStaticCheck):
+    proc jStaticCheckDirectory() {.used.} =
+        discard Directory.getInstance()
+        discard Directory.instance
 
-    # Java overloaded method: Python keeps the last definition
-    def search(self, level: int, file: AbFile, isRecursiveSearch: bool) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        fileList: BasicArrayList = BasicArrayListD()
-        recursiveFileList: BasicArrayList = None
-        if file.isDirectory():
-            fileArray: list[object] = file.listFiles()
-            if fileArray is None:
-                return fileList
-            files: list[AbFile] = FileWrapperUtil.wrapFiles(fileArray)
-            if files is None:
-                return fileList
-            for index in range(0, len(files)):
-                fileList.add(files[index])
-                if level <= 0:
-                    return fileList
-                recursiveFileList = self.search(level - 1, files[index], isRecursiveSearch)
-                fileList.addAllList(recursiveFileList)
-        return fileList
-# from java.io.FileFilter import FileFilter
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileFactory import FileFactory
-# from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
-
-def _Directory_instance() -> object:
-    return Directory()
-
-lazy_static(Directory, "instance", _Directory_instance)
 

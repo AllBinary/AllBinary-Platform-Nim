@@ -39,6 +39,7 @@ method init*(this: AdjustedImageBaseRotationAnimation, dx: int32, dy: int32) {.b
 method paintXY*(this: AdjustedImageBaseRotationAnimation, graphics: Graphics, x: int32, y: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAdjustedImageBaseRotationAnimation(this: AdjustedImageBaseRotationAnimation) =
     this.dx = 0

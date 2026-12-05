@@ -30,6 +30,7 @@ type
 proc newAnimationFactoryInitializationVisitor*(): AnimationFactoryInitializationVisitor
 method visit*(this: AnimationFactoryInitializationVisitor) {.base.}
 method toString*(this: AnimationFactoryInitializationVisitor): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/math/PositionStrings as PositionStringsModule

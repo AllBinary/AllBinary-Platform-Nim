@@ -33,6 +33,7 @@ proc newAbFileInputStream*(name: string): AbFileInputStream
 proc initAbFileInputStream*(this: AbFileInputStream, name: string)
 proc createFromAbFile*(t: typedesc[AbFileInputStream], file: AbFile): AbFileInputStream {.discardable.}
 proc createFromFile*(t: typedesc[AbFileInputStream], file: JFile): AbFileInputStream {.discardable.}
+
 import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
 export AbFileNativeUtilModule
 
@@ -49,6 +50,12 @@ proc createFromAbFile*(t: typedesc[AbFileInputStream], file: AbFile): AbFileInpu
 
 proc createFromFile*(t: typedesc[AbFileInputStream], file: JFile): AbFileInputStream {.discardable.} =
         return newAbFileInputStream(file.getPath())
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbFileInputStream() {.used.} =
+        discard AbFileInputStream.createFromAbFile(default(AbFile))
+        discard AbFileInputStream.createFromFile(default(JFile))
+
 
 when declared(newAbFileInputStreamHook1):
     newAbFileInputStreamHook1 = proc (name: string): FileInputStream = newAbFileInputStream(name)

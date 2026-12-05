@@ -11,6 +11,7 @@ type
 proc newDeprecated*(): Deprecated
 
 
+
 proc initDeprecated*(this: Deprecated) =
     discard
 

@@ -38,6 +38,7 @@ proc initAllBinaryAdjustedSpriteRotationAnimation*(this: AllBinaryAdjustedSprite
 method paintXY*(this: AllBinaryAdjustedSpriteRotationAnimation, g: Graphics, x: int32, y: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAllBinaryAdjustedSpriteRotationAnimation(this: AllBinaryAdjustedSpriteRotationAnimation) =
     

@@ -71,7 +71,7 @@ type
         q*: PCGameKey
         r*: PCGameKey
         s*: PCGameKey
-        t*: PCGameKey
+        jt*: PCGameKey
         u*: PCGameKey
         v*: PCGameKey
         w*: PCGameKey
@@ -115,6 +115,7 @@ method isDown*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
 method isLeft*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
 method isRight*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
 method isEnter*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
+
 import org/allbinary/math/PositionStrings as PositionStringsModule
 export PositionStringsModule
 import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
@@ -129,6 +130,7 @@ proc SINGLETON*(t: typedesc[PCKeyFactory]): PCKeyFactory =
         PCKeyFactory_SINGLETONSet = true
         PCKeyFactory_SINGLETONValue = newPCKeyFactory()
     PCKeyFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPCKeyFactory(this: PCKeyFactory) =
@@ -179,7 +181,7 @@ proc initFieldsPCKeyFactory(this: PCKeyFactory) =
     this.q = newPCGameKey(113, "q")
     this.r = newPCGameKey(114, "r")
     this.s = newPCGameKey(115, "s")
-    this.t = newPCGameKey(116, "t")
+    this.jt = newPCGameKey(116, "t")
     this.u = newPCGameKey(117, "u")
     this.v = newPCGameKey(118, "v")
     this.w = newPCGameKey(119, "w")
@@ -263,4 +265,10 @@ method isEnter*(this: PCKeyFactory, input: Input): bool {.base, discardable.} =
         if (jSame(input, this.ENTER)):
             return true
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckPCKeyFactory() {.used.} =
+        discard PCKeyFactory.getInstance()
+        discard PCKeyFactory.SINGLETON
+
 

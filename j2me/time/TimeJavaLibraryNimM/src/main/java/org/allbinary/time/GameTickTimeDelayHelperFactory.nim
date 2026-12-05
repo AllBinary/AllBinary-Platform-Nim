@@ -27,6 +27,7 @@ proc newGameTickTimeDelayHelperFactory*(): GameTickTimeDelayHelperFactory
 proc initGameTickTimeDelayHelperFactory*(this: GameTickTimeDelayHelperFactory)
 proc getInstance*(t: typedesc[GameTickTimeDelayHelperFactory]): GameTickTimeDelayHelper {.discardable.}
 
+
 var GameTickTimeDelayHelperFactory_instanceValue: GameTickTimeDelayHelper
 var GameTickTimeDelayHelperFactory_instanceSet = false
 proc instance*(t: typedesc[GameTickTimeDelayHelperFactory]): GameTickTimeDelayHelper =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[GameTickTimeDelayHelperFactory]): GameTickTimeDelayHe
         GameTickTimeDelayHelperFactory_instanceSet = true
         GameTickTimeDelayHelperFactory_instanceValue = newGameTickTimeDelayHelper(-1)
     GameTickTimeDelayHelperFactory_instanceValue
+
 
 proc getInstance*(t: typedesc[GameTickTimeDelayHelperFactory]): GameTickTimeDelayHelper {.discardable.} =
         return GameTickTimeDelayHelperFactory.instance
@@ -45,4 +47,10 @@ proc initGameTickTimeDelayHelperFactory*(this: GameTickTimeDelayHelperFactory) =
 proc newGameTickTimeDelayHelperFactory*(): GameTickTimeDelayHelperFactory =
     result = GameTickTimeDelayHelperFactory()
     initGameTickTimeDelayHelperFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameTickTimeDelayHelperFactory() {.used.} =
+        discard GameTickTimeDelayHelperFactory.getInstance()
+        discard GameTickTimeDelayHelperFactory.instance
+
 

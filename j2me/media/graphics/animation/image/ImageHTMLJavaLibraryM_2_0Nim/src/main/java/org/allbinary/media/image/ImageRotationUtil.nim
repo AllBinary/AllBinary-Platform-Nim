@@ -1,119 +1,130 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import playn/core/Canvas as CanvasModule
+export CanvasModule
+import playn/html/HTMLPlaynUtil as HTMLPlaynUtilModule
+export HTMLPlaynUtilModule
 
-import math
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageRotationUtil* = ref object of JObject
+        playnUtil*: HTMLPlaynUtil
+
+proc newImageRotationUtil*(): ImageRotationUtil
+proc initImageRotationUtil*(this: ImageRotationUtil)
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
+method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32): Image {.base, discardable.}
+method rotateImageCanvasSurfaceClear*(this: ImageRotationUtil, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int32): Image {.base, discardable.}
+method rotateImageCanvasSurface*(this: ImageRotationUtil, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int32): Image {.base, discardable.}
+method drawImage*(this: ImageRotationUtil, originalImage: Image, image: Image, canvasSurface: Canvas) {.base.}
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+
+import org/microemu/device/playn/PlaynImmutableImage as PlaynImmutableImageModule
+export PlaynImmutableImageModule
+import org/microemu/device/playn/PlaynMutableImage as PlaynMutableImageModule
+export PlaynMutableImageModule
+import playn/core/CoreImage as CoreImageModule
+export CoreImageModule
+import playn/core/ImageImpl as ImageImplModule
+export ImageImplModule
+import org/allbinary/media/image/ImageCreationUtil as ImageCreationUtilModule
+export ImageCreationUtilModule
+
+var ImageRotationUtil_instanceValue: ImageRotationUtil
+var ImageRotationUtil_instanceSet = false
+proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
+    if not ImageRotationUtil_instanceSet:
+        ImageRotationUtil_instanceSet = true
+        ImageRotationUtil_instanceValue = newImageRotationUtil()
+    ImageRotationUtil_instanceValue
 
 
-class ImageRotationUtil:
-    instance: ImageRotationUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageRotationUtil(this: ImageRotationUtil) =
+    this.playnUtil = HTMLPlaynUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from playn.html.HTMLPlaynUtil import HTMLPlaynUtil
-        self.playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> ImageRotationUtil:
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.} =
         return ImageRotationUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageRotationUtil*(this: ImageRotationUtil) =
+        this.initFieldsImageRotationUtil()
+        discard
 
-    def rotateImage(self, originalImage: Image, image: Image, totalAngle: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        from playn.core.Canvas import Canvas
-        from playn.core.ImageImpl import ImageImpl
+proc newImageRotationUtil*(): ImageRotationUtil =
+    result = ImageRotationUtil()
+    initImageRotationUtil(result)
+
+method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32): Image {.base, discardable.} =
         if image.isMutable():
-            htmlImage: PlaynMutableImage = image
-            canvasImage: ImageImpl = htmlImage.getImage()
-            canvas: Canvas = self.playnUtil.getCanvas(canvasImage)
+            let htmlImage: PlaynMutableImage = PlaynMutableImage(JObject(image))
+            let canvasImage: ImageImpl = ImageImpl(JObject(htmlImage.getImage()))
+            let canvas: Canvas = this.playnUtil.getCanvas(canvasImage)
             canvas.save()
             canvas.clear()
-            canvas.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
-            image2: Image = self.rotateImageCanvasSurface(originalImage, image, canvas, totalAngle)
-            self.drawImage(originalImage, image, canvas)
+            canvas.translate(originalImage.getWidth() div 2, originalImage.getHeight() div 2)
+            let image2: Image = this.rotateImageCanvasSurface(originalImage, image, canvas, totalAngle)
+            this.drawImage(originalImage, image, canvas)
             canvas.restore()
             return image2
         else:
-            return None
-    
+            return nil
 
-    def rotateImageCanvasSurfaceClear(self, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from playn.core.Canvas import Canvas
+method rotateImageCanvasSurfaceClear*(this: ImageRotationUtil, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int32): Image {.base, discardable.} =
         if image.isMutable():
-            canvasSurface.translate(-originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
+            canvasSurface.translate(-originalImage.getWidth() div 2, -originalImage.getHeight() div 2)
             canvasSurface.clear()
-            canvasSurface.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
-            return self.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
+            canvasSurface.translate(originalImage.getWidth() div 2, originalImage.getHeight() div 2)
+            return this.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
         else:
-            return None
-    
+            return nil
 
-    def rotateImageCanvasSurface(self, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from playn.core.Canvas import Canvas
+method rotateImageCanvasSurface*(this: ImageRotationUtil, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int32): Image {.base, discardable.} =
         if image.isMutable():
-            canvasSurface.rotate(float(math.radians(totalAngle)))
+            canvasSurface.rotate(float32(jtoRadians(totalAngle)))
             return image
         else:
-            return None
-    
+            return nil
 
-    def drawImage(self, originalImage: Image, image: Image, canvasSurface: Canvas) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
-        from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        from playn.core.Canvas import Canvas
-        from playn.core.CoreImage import CoreImage
-        originalPlayNImage: CoreImage = None
+method drawImage*(this: ImageRotationUtil, originalImage: Image, image: Image, canvasSurface: Canvas) {.base.} =
+        var originalPlayNImage: CoreImage = nil
         if originalImage.isMutable():
-            originalHTMLImage: PlaynMutableImage = originalImage
-            originalPlayNImage = originalHTMLImage.getImage()
+            let originalHTMLImage: PlaynMutableImage = PlaynMutableImage(JObject(originalImage))
+            originalPlayNImage = CoreImage(JObject(originalHTMLImage.getImage()))
+            discard
         else:
-            originalHTMLImage: PlaynImmutableImage = originalImage
-            originalPlayNImage = originalHTMLImage.getImage()
-        canvasSurface.draw(originalPlayNImage, -originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
-    
+            let originalHTMLImage: PlaynImmutableImage = PlaynImmutableImage(JObject(originalImage))
+            originalPlayNImage = CoreImage(JObject(originalHTMLImage.getImage()))
+        canvasSurface.draw(originalPlayNImage, -originalImage.getWidth() div 2, -originalImage.getHeight() div 2)
 
-    # throws Exception
-    def createRotatedImage(self, originalImage: Image, rotationInDegrees: int) -> Image:
-        from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
-        from javax.microedition.lcdui.Image import Image
-        image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
-        rotatedImage: Image = self.rotateImage(originalImage, image, rotationInDegrees)
-        if rotatedImage is None:
-            raise Exception("Not Mutable")
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.} =
+        let image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        let rotatedImage: Image = this.rotateImage(originalImage, image, rotationInDegrees)
+        if (jIsNil(rotatedImage)):
+            raise newJException("Exception", "Not Mutable")
         return rotatedImage
-# from javax.microedition.lcdui.Image import Image
-# from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
-# from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-# from playn.core.Canvas import Canvas
-# from playn.core.CoreImage import CoreImage
-# from playn.core.ImageImpl import ImageImpl
-# from playn.html.HTMLPlaynUtil import HTMLPlaynUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageRotationUtil() {.used.} =
+        discard ImageRotationUtil.getInstance()
+        discard ImageRotationUtil.instance
 
-def _ImageRotationUtil_instance() -> object:
-    return ImageRotationUtil()
-
-lazy_static(ImageRotationUtil, "instance", _ImageRotationUtil_instance)
 

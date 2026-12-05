@@ -34,6 +34,7 @@ proc initSpecial5GameInputProcessor*(this: Special5GameInputProcessor, collidabl
 method processEvent*(this: Special5GameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initSpecial5GameInputProcessor*(this: Special5GameInputProcessor, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer) =
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 

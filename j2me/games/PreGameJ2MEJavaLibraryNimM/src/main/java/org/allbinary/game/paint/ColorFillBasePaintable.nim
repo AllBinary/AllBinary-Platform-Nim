@@ -40,6 +40,7 @@ method getBasicColorP*(this: ColorFillBasePaintable): BasicColor {.discardable.}
 method getColor*(this: ColorFillBasePaintable): int32 {.base, discardable.}
 method setColor*(this: ColorFillBasePaintable, color: int32) {.base.}
 method paint*(this: ColorFillBasePaintable, graphics: Graphics)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

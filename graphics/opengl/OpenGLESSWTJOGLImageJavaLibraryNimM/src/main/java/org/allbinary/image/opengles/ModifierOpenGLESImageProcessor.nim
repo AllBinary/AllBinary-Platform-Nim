@@ -1,44 +1,63 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import org/allbinary/image/opengles/OpenGLESImageProcessor as OpenGLESImageProcessorModule
+export OpenGLESImageProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.image.opengles.OpenGLESImageProcessor import OpenGLESImageProcessor
+type
+    ModifierOpenGLESImageProcessor* = ref object of OpenGLESImageProcessor
+
+proc newModifierOpenGLESImageProcessor*(): ModifierOpenGLESImageProcessor
+proc getInstance*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESImageProcessor {.discardable.}
+method colorMask*(this: ModifierOpenGLESImageProcessor, gl: GL10, red: float32, green: float32, blue: float32, alpha: float32)
 
 
-class ModifierOpenGLESImageProcessor(OpenGLESImageProcessor):
-    instanceC: ModifierOpenGLESImageProcessor = None
+var ModifierOpenGLESImageProcessor_instanceCValue: ModifierOpenGLESImageProcessor
+var ModifierOpenGLESImageProcessor_instanceCSet = false
+proc instanceC*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESImageProcessor =
+    if not ModifierOpenGLESImageProcessor_instanceCSet:
+        ModifierOpenGLESImageProcessor_instanceCSet = true
+        ModifierOpenGLESImageProcessor_instanceCValue = newModifierOpenGLESImageProcessor()
+    ModifierOpenGLESImageProcessor_instanceCValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
 
-    @staticmethod
-    def getInstance() -> ModifierOpenGLESImageProcessor:
+proc initModifierOpenGLESImageProcessor*(this: ModifierOpenGLESImageProcessor) =
+    initOpenGLESImageProcessor(this)
+
+proc newModifierOpenGLESImageProcessor*(): ModifierOpenGLESImageProcessor =
+    result = ModifierOpenGLESImageProcessor()
+    initModifierOpenGLESImageProcessor(result)
+
+proc getInstance*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESImageProcessor {.discardable.} =
         return ModifierOpenGLESImageProcessor.instanceC
-    
 
-    def colorMask(self, gl: GL10, red: float, green: float, blue: float, alpha: float) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
+method colorMask*(this: ModifierOpenGLESImageProcessor, gl: GL10, red: float32, green: float32, blue: float32, alpha: float32) =
         gl.glColor4f(red, green, blue, alpha)
-# from javax.microedition.khronos.opengles.GL10 import GL10
+
+when defined(jStaticCheck):
+    proc jStaticCheckModifierOpenGLESImageProcessor() {.used.} =
+        discard ModifierOpenGLESImageProcessor.getInstance()
+        discard ModifierOpenGLESImageProcessor.instanceC
 
 
-def _ModifierOpenGLESImageProcessor_instanceC() -> object:
-    return ModifierOpenGLESImageProcessor()
-
-lazy_static(ModifierOpenGLESImageProcessor, "instanceC", _ModifierOpenGLESImageProcessor_instanceC)
+when declared(newModifierOpenGLESImageProcessorHook0):
+    newModifierOpenGLESImageProcessorHook0 = proc (): OpenGLESImageProcessor = newModifierOpenGLESImageProcessor()
 

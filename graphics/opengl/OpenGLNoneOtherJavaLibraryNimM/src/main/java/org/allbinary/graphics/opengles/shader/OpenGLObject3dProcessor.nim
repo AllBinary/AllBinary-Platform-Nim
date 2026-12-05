@@ -17,6 +17,7 @@ method process*(this: OpenGLObject3dProcessor, gl: GL10, object3d: JObject) {.ba
 method process*(this: OpenGLObject3dProcessor, gl: GL10, object3d: JObject, index: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLObject3dProcessor(this: OpenGLObject3dProcessor) =
     this.commonStrings = CommonStrings.getInstance()

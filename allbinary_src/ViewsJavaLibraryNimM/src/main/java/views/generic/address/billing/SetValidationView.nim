@@ -1,59 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.address.billing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/generic/address/billing/BillingAddressView as BillingAddressViewModule
+export BillingAddressViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.generic.address.billing.BillingAddressView import BillingAddressView
+type
+    SetValidationView* = ref object of BillingAddressView
+
+converter jAsValidationComponentInterface*(value: SetValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: SetValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: SetValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: SetValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: SetValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newSetValidationView*(transformInfoInterface: TransformInfoInterface): SetValidationView
+proc initSetValidationView*(this: SetValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: SetValidationView): bool {.base, discardable.}
+method validationInfo*(this: SetValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: SetValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: SetValidationView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: SetValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/globals/MESSAGES as MESSAGESModule
+export MESSAGESModule
 
 
-class SetValidationView(BillingAddressView, ValidationComponentInterface):
-    
+proc initSetValidationView*(this: SetValidationView, transformInfoInterface: TransformInfoInterface) =
+        initBillingAddressView(this, transformInfoInterface)
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-    
+proc newSetValidationView*(transformInfoInterface: TransformInfoInterface): SetValidationView =
+    result = SetValidationView()
+    initSetValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        return True
-    
+method isValid*(this: SetValidationView): bool {.base, discardable.} =
+        return true
 
-    def validationInfo(self) -> str:
-        from org.allbinary.globals.MESSAGES import MESSAGES
-        return self.MESSAGES.CONTACTADMIN
-    
+method validationInfo*(this: SetValidationView): string {.base, discardable.} =
+        return MESSAGES.CONTACTADMIN
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: SetValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: SetValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.globals.MESSAGES import MESSAGES
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: SetValidationView): TransformInfoInterface {.discardable.} =
+        return procCall BillingAddressView(this).getTransformInfoInterface()
 
+when declared(newSetValidationViewHook1):
+    newSetValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): BillingAddressView = newSetValidationView(transformInfoInterface)
 

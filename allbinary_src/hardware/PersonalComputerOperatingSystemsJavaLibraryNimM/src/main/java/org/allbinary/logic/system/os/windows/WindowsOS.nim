@@ -28,6 +28,7 @@ proc initWindowsOS*(this: WindowsOS)
 method isAutoHide*(this: WindowsOS): bool {.discardable.}
 
 
+
 proc initWindowsOS*(this: WindowsOS) =
         initGenericOperatingSystem(this)
         this.scalable = true

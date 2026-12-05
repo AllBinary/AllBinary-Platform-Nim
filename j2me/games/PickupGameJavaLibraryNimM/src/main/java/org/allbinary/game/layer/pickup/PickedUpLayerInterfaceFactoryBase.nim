@@ -34,6 +34,7 @@ method getIconLayer*(this: PickedUpLayerInterfaceFactoryBase): AllBinaryLayer {.
 method getAnimationInterface*(this: PickedUpLayerInterfaceFactoryBase): Animation {.discardable.}
 method getPickedUpLayerType*(this: PickedUpLayerInterfaceFactoryBase): PickedUpLayerType {.discardable.}
 
+
 var PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue: PickedUpLayerInterfaceFactoryBase
 var PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet = false
 proc NULL_PICKED_UP_LAYER_FACTORY_BASE*(t: typedesc[PickedUpLayerInterfaceFactoryBase]): PickedUpLayerInterfaceFactoryBase =
@@ -41,6 +42,7 @@ proc NULL_PICKED_UP_LAYER_FACTORY_BASE*(t: typedesc[PickedUpLayerInterfaceFactor
         PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet = true
         PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue = newPickedUpLayerInterfaceFactoryBase()
     PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue
+
 
 proc initPickedUpLayerInterfaceFactoryBase*(this: PickedUpLayerInterfaceFactoryBase) =
     discard
@@ -57,4 +59,9 @@ method getAnimationInterface*(this: PickedUpLayerInterfaceFactoryBase): Animatio
 
 method getPickedUpLayerType*(this: PickedUpLayerInterfaceFactoryBase): PickedUpLayerType {.discardable.} =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckPickedUpLayerInterfaceFactoryBase() {.used.} =
+        discard PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE
+
 

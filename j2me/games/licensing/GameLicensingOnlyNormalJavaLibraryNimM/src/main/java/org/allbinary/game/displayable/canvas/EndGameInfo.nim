@@ -36,6 +36,7 @@ method getGameOverStr*(this: EndGameInfo): string {.base, discardable.}
 method setGameOverStr*(this: EndGameInfo, gameOverStr: string) {.base.}
 method getWinStr*(this: EndGameInfo): string {.base, discardable.}
 method setWinStr*(this: EndGameInfo, winStr: string) {.base.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

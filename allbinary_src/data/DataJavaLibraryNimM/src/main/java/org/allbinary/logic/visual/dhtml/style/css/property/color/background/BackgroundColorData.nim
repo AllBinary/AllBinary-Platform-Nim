@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property.color.background
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BackgroundColorData* = ref object of JObject
+        VALUE*: string
+
+proc newBackgroundColorData*(): BackgroundColorData
+proc initBackgroundColorData*(this: BackgroundColorData)
+proc getInstance*(t: typedesc[BackgroundColorData]): BackgroundColorData {.discardable.}
 
 
-class BackgroundColorData:
-    instance: BackgroundColorData = None
+var BackgroundColorData_instanceValue: BackgroundColorData
+var BackgroundColorData_instanceSet = false
+proc instance*(t: typedesc[BackgroundColorData]): BackgroundColorData =
+    if not BackgroundColorData_instanceSet:
+        BackgroundColorData_instanceSet = true
+        BackgroundColorData_instanceValue = newBackgroundColorData()
+    BackgroundColorData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.VALUE: str = "background-color"
-    
 
-    @staticmethod
-    def getInstance() -> BackgroundColorData:
+# Java field initializers run after the base initializer
+proc initFieldsBackgroundColorData(this: BackgroundColorData) =
+    this.VALUE = "background-color"
+    discard
+
+proc getInstance*(t: typedesc[BackgroundColorData]): BackgroundColorData {.discardable.} =
         return BackgroundColorData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initBackgroundColorData*(this: BackgroundColorData) =
+        this.initFieldsBackgroundColorData()
+        discard
 
+proc newBackgroundColorData*(): BackgroundColorData =
+    result = BackgroundColorData()
+    initBackgroundColorData(result)
 
-def _BackgroundColorData_instance() -> object:
-    return BackgroundColorData()
+when defined(jStaticCheck):
+    proc jStaticCheckBackgroundColorData() {.used.} =
+        discard BackgroundColorData.getInstance()
+        discard BackgroundColorData.instance
 
-lazy_static(BackgroundColorData, "instance", _BackgroundColorData_instance)
 

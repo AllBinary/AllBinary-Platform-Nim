@@ -1,50 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.order
 
-from __future__ import annotations
-
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistory as OrderHistoryModule
+export OrderHistoryModule
 
 #Retrieves a single order for a user
-class OrderHistoryFactory:
+type
+    OrderHistoryFactory* = ref object of JObject
+        logUtil*: LogUtil
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc newOrderHistoryFactory*(): OrderHistoryFactory
+proc initOrderHistoryFactory*(this: OrderHistoryFactory)
+proc getInstance*(t: typedesc[OrderHistoryFactory], id: string): OrderHistory {.discardable.}
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntity as OrderHistoryEntityModule
+export OrderHistoryEntityModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
-    @staticmethod
-    def getInstance(id: str) -> OrderHistory:
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity import OrderHistoryEntity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+
+# Java field initializers run after the base initializer
+proc initFieldsOrderHistoryFactory(this: OrderHistoryFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
+
+proc initOrderHistoryFactory*(this: OrderHistoryFactory) =
+        this.initFieldsOrderHistoryFactory()
+        discard
+
+proc newOrderHistoryFactory*(): OrderHistoryFactory =
+    result = OrderHistoryFactory()
+    initOrderHistoryFactory(result)
+
+proc getInstance*(t: typedesc[OrderHistoryFactory], id: string): OrderHistory {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            orderHistoryEntityInterface: OrderHistoryEntity = OrderHistoryEntity()
-            return orderHistoryEntityInterface.getOrder(id)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().FACTORYERROR):
+            var orderHistoryEntityInterface: OrderHistoryEntity = newOrderHistoryEntity()
+            return OrderHistory(JObject(orderHistoryEntityInterface.getOrder(id)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
                 logUtil.put(commonStrings.EXCEPTION, "OrderHistoryFactory", commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity import OrderHistoryEntity
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckOrderHistoryFactory() {.used.} =
+        discard OrderHistoryFactory.getInstance(default(string))
 
 

@@ -178,6 +178,11 @@ method attemptBuild*(this: UnitRTSFormInput, associatedRtsLayer: RTSLayer, rtsPl
             if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
                 GameNotificationEventHandler.getInstance().fireEvent(this.noMoneyGameNotificationEvent)
 
+when defined(jStaticCheck):
+    proc jStaticCheckUnitRTSFormInput() {.used.} =
+        discard UnitRTSFormInput.DECAL_ID
+
+
 when declared(newUnitRTSFormInputHook1):
     newUnitRTSFormInputHook1 = proc (groupInterface: JArray[Group]): RTSFormInput = newUnitRTSFormInput(groupInterface)
 

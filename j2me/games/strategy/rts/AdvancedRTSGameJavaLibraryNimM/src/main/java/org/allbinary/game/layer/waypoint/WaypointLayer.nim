@@ -116,6 +116,11 @@ proc getStaticType*(t: typedesc[WaypointLayer]): int32 {.discardable.} =
 method isSelfUpgradeable*(this: WaypointLayer): bool {.discardable.} =
         return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointLayer() {.used.} =
+        discard WaypointLayer.getStaticType()
+
+
 when declared(newWaypointLayerHook10):
     newWaypointLayerHook10 = proc (remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, groupInterface: JArray[Group], rootName: string, name: string, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): AdvancedRTSGameLayer = newWaypointLayer(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
 

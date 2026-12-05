@@ -60,14 +60,6 @@ method setMediaTime*(this: BasicPlayer, now: int64): int64 {.discardable.}
 method start*(this: BasicPlayer)
 method stop*(this: BasicPlayer)
 method setVolume*(this: BasicPlayer, leftVolume: int32, rightVolume: int32)
-import javax/microedition/media/MediaException as MediaExceptionModule
-export MediaExceptionModule
-import org/allbinary/logic/string/StringUtil as StringUtilModule
-export StringUtilModule
-import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
-export BasicArrayListDModule
-import org/allbinary/media/audio/NullControl as NullControlModule
-export NullControlModule
 
 var BasicPlayer_CONTROL_TYPEValue: string
 var BasicPlayer_CONTROL_TYPESet = false
@@ -79,6 +71,16 @@ proc CONTROL_TYPE*(t: typedesc[BasicPlayer]): string =
 proc `CONTROL_TYPE=`*(t: typedesc[BasicPlayer], value: string) =
     BasicPlayer_CONTROL_TYPESet = true
     BasicPlayer_CONTROL_TYPEValue = value
+
+import javax/microedition/media/MediaException as MediaExceptionModule
+export MediaExceptionModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/media/audio/NullControl as NullControlModule
+export NullControlModule
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicPlayer(this: BasicPlayer) =

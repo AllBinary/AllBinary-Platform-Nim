@@ -21,6 +21,9 @@ import allbinary_java
 type
     DebugInterface* = ref object of JObject
 
+proc newDebugInterface*(): DebugInterface = DebugInterface()
+
+
 
 method start*(this: DebugInterface) {.base.} =
         raise newJException("AbstractMethodError", "start")

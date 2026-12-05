@@ -1,54 +1,76 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BufferedImageUtil2* = ref object of JObject
+        imageUtil*: ImageUtil
+
+proc newBufferedImageUtil2*(): BufferedImageUtil2
+proc getInstance*(t: typedesc[BufferedImageUtil2]): BufferedImageUtil2 {.discardable.}
+method createSpriteImage*(this: BufferedImageUtil2, bufferedImageArray: JArray[BufferedImage]): BufferedImage {.base, discardable.}
+
+import org/allbinary/media/image/Graphics2D as Graphics2DModule
+export Graphics2DModule
+
+var BufferedImageUtil2_instanceValue: BufferedImageUtil2
+var BufferedImageUtil2_instanceSet = false
+proc instance*(t: typedesc[BufferedImageUtil2]): BufferedImageUtil2 =
+    if not BufferedImageUtil2_instanceSet:
+        BufferedImageUtil2_instanceSet = true
+        BufferedImageUtil2_instanceValue = newBufferedImageUtil2()
+    BufferedImageUtil2_instanceValue
 
 
-class BufferedImageUtil2:
-    instance: BufferedImageUtil2 = None
+# Java field initializers run after the base initializer
+proc initFieldsBufferedImageUtil2(this: BufferedImageUtil2) =
+    this.imageUtil = ImageUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        self.imageUtil: ImageUtil = ImageUtil.getInstance()
+proc initBufferedImageUtil2*(this: BufferedImageUtil2) =
+    this.initFieldsBufferedImageUtil2()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newBufferedImageUtil2*(): BufferedImageUtil2 =
+    result = BufferedImageUtil2()
+    initBufferedImageUtil2(result)
 
-    @staticmethod
-    def getInstance() -> BufferedImageUtil2:
+proc getInstance*(t: typedesc[BufferedImageUtil2]): BufferedImageUtil2 {.discardable.} =
         return BufferedImageUtil2.instance
-    
 
-    def createSpriteImage(self, bufferedImageArray: list[BufferedImage]) -> BufferedImage:
-        columns: int = len(bufferedImageArray)
-        max: int = columns
-        rows: int = 0
-        if len(bufferedImageArray) < columns:
-            columns = len(bufferedImageArray)
-        rows = (int(len(bufferedImageArray) / columns))
-        if len(bufferedImageArray) % columns != 0:
-            rows += 1
-        bufferedImage: BufferedImage = self.imageUtil.create(bufferedImageArray[0].getWidth(None) * columns, bufferedImageArray[0].getHeight(None) * rows)
-        g: Graphics2D = bufferedImage.createGraphics()
-        columnIndex: int = 0
-        rowIndex: int = 0
-        for index in range(0, len(bufferedImageArray)):
-            if int(index / max) != 0 and index % max == 0:
-                rowIndex += 1
-                columnIndex = 0
-            g.drawImage(bufferedImageArray[index], bufferedImageArray[index].getWidth(None) * columnIndex, bufferedImageArray[index].getHeight(None) * rowIndex, bufferedImageArray[index].getWidth(None), bufferedImageArray[index].getHeight(None), None)
-            columnIndex += 1
+method createSpriteImage*(this: BufferedImageUtil2, bufferedImageArray: JArray[BufferedImage]): BufferedImage {.base, discardable.} =
+        var columns: int32 = bufferedImageArray.length
+        var max: int32 = columns
+        var rows: int32 = 0
+        if bufferedImageArray.length < columns:
+            columns = bufferedImageArray.length
+        rows = (bufferedImageArray.length div columns)
+        if bufferedImageArray.length mod columns != 0:
+            rows = rows +% 1
+        var bufferedImage: BufferedImage = this.imageUtil.create(bufferedImageArray[0].getWidth(nil) *% columns, bufferedImageArray[0].getHeight(nil) *% rows)
+        var g: Graphics2D = bufferedImage.createGraphics()
+        var columnIndex: int32 = 0
+        var rowIndex: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < bufferedImageArray.length:
+                defer: index = index +% 1
+                if index div max != 0 and index mod max == 0:
+                    rowIndex = rowIndex +% 1
+                    columnIndex = 0
+                g.drawImage(bufferedImageArray[index], bufferedImageArray[index].getWidth(nil) *% columnIndex, bufferedImageArray[index].getHeight(nil) *% rowIndex, bufferedImageArray[index].getWidth(nil), bufferedImageArray[index].getHeight(nil), nil)
+                columnIndex = columnIndex +% 1
         g.dispose()
         return bufferedImage
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-from org.allbinary.media.image.ImageUtil import ImageUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckBufferedImageUtil2() {.used.} =
+        discard BufferedImageUtil2.getInstance()
+        discard BufferedImageUtil2.instance
 
-def _BufferedImageUtil2_instance() -> object:
-    return BufferedImageUtil2()
-
-lazy_static(BufferedImageUtil2, "instance", _BufferedImageUtil2_instance)
 

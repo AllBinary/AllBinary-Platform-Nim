@@ -30,6 +30,7 @@ proc newVisitor*(): Visitor
 method visit*(this: Visitor, anyType: JObject): JObject {.discardable.}
 proc getInstance*(t: typedesc[Visitor]): Visitor {.discardable.}
 
+
 var Visitor_instanceValue: Visitor
 var Visitor_instanceSet = false
 proc instance*(t: typedesc[Visitor]): Visitor =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[Visitor]): Visitor =
         Visitor_instanceSet = true
         Visitor_instanceValue = newVisitor()
     Visitor_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsVisitor(this: Visitor) =
@@ -55,4 +57,10 @@ method visit*(this: Visitor, anyType: JObject): JObject {.discardable.} =
 
 proc getInstance*(t: typedesc[Visitor]): Visitor {.discardable.} =
         return Visitor.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckVisitor() {.used.} =
+        discard Visitor.getInstance()
+        discard Visitor.instance
+
 

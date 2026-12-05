@@ -337,3 +337,9 @@ method toString*(this: OpenGLConfiguration): string {.discardable.} =
         stringBuffer.append(stringUtil.toString(this.getColor()))
         return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLConfiguration() {.used.} =
+        discard OpenGLConfiguration.getInstance()
+        discard OpenGLConfiguration.instance
+
+

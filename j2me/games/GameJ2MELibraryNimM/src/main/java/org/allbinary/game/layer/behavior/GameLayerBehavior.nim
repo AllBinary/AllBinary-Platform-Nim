@@ -24,6 +24,7 @@ type
 proc newGameLayerBehavior*(): GameLayerBehavior
 
 
+
 proc initGameLayerBehavior*(this: GameLayerBehavior) =
     discard
 

@@ -48,6 +48,7 @@ method init*(this: AllBinarySpriteRotationAnimationFactory, dx: int32, dy: int32
 method initWH*(this: AllBinarySpriteRotationAnimationFactory, dx: int32, dy: int32) {.base.}
 method getInstance*(this: AllBinarySpriteRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: AllBinarySpriteRotationAnimationFactory, animationInterface: Animation): Animation {.discardable.}
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
@@ -105,8 +106,8 @@ method init*(this: AllBinarySpriteRotationAnimationFactory, dx: int32, dy: int32
 
 method initWH*(this: AllBinarySpriteRotationAnimationFactory, dx: int32, dy: int32) {.base.} =
         this.init(dx, dy)
-        this.animationFactoryInitializationVisitor.dx = this.animationFactoryInitializationVisitor.dx +% -this.animationFactoryInitializationVisitor.width div 5
-        this.animationFactoryInitializationVisitor.dy = this.animationFactoryInitializationVisitor.dy +% -this.animationFactoryInitializationVisitor.height div 5
+        this.animationFactoryInitializationVisitor.dx = this.animationFactoryInitializationVisitor.dx +% (-this.animationFactoryInitializationVisitor.width div 5)
+        this.animationFactoryInitializationVisitor.dy = this.animationFactoryInitializationVisitor.dy +% (-this.animationFactoryInitializationVisitor.height div 5)
 
 method getInstance*(this: AllBinarySpriteRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =
         let sprite: Sprite = this.animationFactorySpriteScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
@@ -117,6 +118,16 @@ method getInstance*(this: AllBinarySpriteRotationAnimationFactory, instanceId: i
 
 method getInstanceAnimation*(this: AllBinarySpriteRotationAnimationFactory, animationInterface: Animation): Animation {.discardable.} =
         return this.getInstance(0)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinarySpriteRotationAnimationFactory() {.used.} =
+        discard AllBinarySpriteRotationAnimationFactory.createWHDY(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createWH(default(Image), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createDXY(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createDXYQ(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createQ(default(Image), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createWHF(default(Image), default(AnimationBehaviorFactory))
+
 
 when declared(newAllBinarySpriteRotationAnimationFactoryHook7):
     newAllBinarySpriteRotationAnimationFactoryHook7 = proc (image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)

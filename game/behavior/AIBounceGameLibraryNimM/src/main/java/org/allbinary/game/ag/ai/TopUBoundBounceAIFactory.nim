@@ -33,6 +33,7 @@ type
 
 proc newTopUBoundBounceAIFactory*(): TopUBoundBounceAIFactory
 method getInstance*(this: TopUBoundBounceAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/bounds/TopULayerBounds as TopULayerBoundsModule
 export TopULayerBoundsModule
 import org/allbinary/game/physics/velocity/VelocityInterface as VelocityInterfaceModule

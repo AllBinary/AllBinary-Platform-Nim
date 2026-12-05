@@ -28,6 +28,7 @@ method onFullScreen*(this: ScreenEmptyListener, isFullScreen: bool)
 method onFullScreenDisplay*(this: ScreenEmptyListener)
 
 
+
 proc initScreenEmptyListener*(this: ScreenEmptyListener) =
     discard
 

@@ -1,120 +1,146 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.includes.style.theme
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/customizer/includes/style/theme/ThemeCustomizerView as ThemeCustomizerViewModule
+export ThemeCustomizerViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.modules.storefront.customizer.includes.style.theme.ThemeCustomizerView import ThemeCustomizerView
+type
+    InsertThemeValidationView* = ref object of ThemeCustomizerView
+        logUtilOfInsertThemeValidationView*: LogUtil
+        requestHashMap*: HashMap
+
+converter jAsValidationComponentInterface*(value: InsertThemeValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: InsertThemeValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: InsertThemeValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: InsertThemeValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: InsertThemeValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newInsertThemeValidationView*(transformInfoInterface: TransformInfoInterface): InsertThemeValidationView
+proc initInsertThemeValidationView*(this: InsertThemeValidationView, transformInfoInterface: TransformInfoInterface)
+method toXmlDoc*(this: InsertThemeValidationView): Document {.discardable.}
+method isValid*(this: InsertThemeValidationView): bool {.base, discardable.}
+method validationInfo*(this: InsertThemeValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: InsertThemeValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: InsertThemeValidationView, document: Document): Node {.base, discardable.}
+method view*(this: InsertThemeValidationView): string {.discardable.}
+method getTransformInfoInterface*(this: InsertThemeValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/http/request/NameSpaceRequestParams as NameSpaceRequestParamsModule
+export NameSpaceRequestParamsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/theme/ThemeValidation as ThemeValidationModule
+export ThemeValidationModule
+import views/business/context/modules/storefront/customizer/CustomizerUtil as CustomizerUtilModule
+export CustomizerUtilModule
+import views/business/context/modules/storefront/customizer/StoreCustomizerComponentUtil as StoreCustomizerComponentUtilModule
+export StoreCustomizerComponentUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InsertThemeValidationView(ThemeCustomizerView, ValidationComponentInterface):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.requestHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsInsertThemeValidationView(this: InsertThemeValidationView) =
+    this.logUtilOfInsertThemeValidationView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.communication.http.request.NameSpaceRequestParams import NameSpaceRequestParams
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, "started")
-        self.requestHashMap = NameSpaceRequestParams(self.getPageContext()).toHashMap()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, "begin loading theme")
-    
+proc initInsertThemeValidationView*(this: InsertThemeValidationView, transformInfoInterface: TransformInfoInterface) =
+        initThemeCustomizerView(this, transformInfoInterface)
+        this.initFieldsInsertThemeValidationView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfInsertThemeValidationView.putF(this.commonStrings.CONSTRUCTOR, this, "started")
+        this.requestHashMap = newNameSpaceRequestParams(this.getPageContext()).toHashMap()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfInsertThemeValidationView.putF(this.commonStrings.CONSTRUCTOR, this, "begin loading theme")
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+proc newInsertThemeValidationView*(transformInfoInterface: TransformInfoInterface): InsertThemeValidationView =
+    result = InsertThemeValidationView()
+    initInsertThemeValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        from org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
-        from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
+method toXmlDoc*(this: InsertThemeValidationView): Document {.discardable.} =
+        return nil
+
+method isValid*(this: InsertThemeValidationView): bool {.base, discardable.} =
         try:
-            isValid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Started Validation", self, self.commonStrings.IS_VALID)
-            themeValidation: ThemeValidation = ThemeValidation(self.getTransformInfoInterface(), self.requestHashMap)
-            if themeValidation.isValid() == False:
-                isValid = False
-            self.validationInterface = themeValidation.getCssStyleValidation()
-            isValid = self.validationInterface.isValid()
-            if isValid == True:
-                CustomizerUtil.getInstance().insert(self.getTransformInfoInterface(), self.validationInterface)
+            var isValid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfInsertThemeValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID)
+            var themeValidation: ThemeValidation = newThemeValidation(this.getTransformInfoInterface(), this.requestHashMap)
+            if themeValidation.isValid() == false:
+                isValid = false
+            this.validationInterface = themeValidation.getCssStyleValidation()
+            isValid = this.validationInterface.isValid()
+            if isValid == true:
+                CustomizerUtil.getInstance().insert(this.getTransformInfoInterface(), DomNodeInterface(JObject(this.validationInterface)))
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertThemeValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: InsertThemeValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfInsertThemeValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: InsertThemeValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: InsertThemeValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def view(self) -> str:
-        from views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil import StoreCustomizerComponentUtil
+method view*(this: InsertThemeValidationView): string {.discardable.} =
         try:
-            return StoreCustomizerComponentUtil.getInstance().generate(self.abeClientInformation, self.getTransformInfoInterface())
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            return StoreCustomizerComponentUtil.getInstance().generate(this.abeClientInformation, this.getTransformInfoInterface())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfInsertThemeValidationView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-# from org.allbinary.logic.communication.http.request.NameSpaceRequestParams import NameSpaceRequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from views.business.context.modules.storefront.customizer.CustomizerUtil import CustomizerUtil
-# from views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil import StoreCustomizerComponentUtil
+method getTransformInfoInterface*(this: InsertThemeValidationView): TransformInfoInterface {.discardable.} =
+        return procCall ThemeCustomizerView(this).getTransformInfoInterface()
 
+when declared(newInsertThemeValidationViewHook1):
+    newInsertThemeValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): ThemeCustomizerView = newInsertThemeValidationView(transformInfoInterface)
 

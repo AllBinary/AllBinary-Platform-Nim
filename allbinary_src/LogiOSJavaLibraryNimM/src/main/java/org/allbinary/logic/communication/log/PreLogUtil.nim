@@ -1,56 +1,79 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
 
 #ActualPlatform
-class PreLogUtil:
-    LOG_SUCCESS: str = "org.allbinary: "
-    
+type
+    PreLogUtil* = ref object of JObject
 
-    def __init__(self) -> None:
-        pass
-    
+proc newPreLogUtil*(): PreLogUtil
+proc initPreLogUtil*(this: PreLogUtil)
+proc put*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string)
+proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string, exception: JObject)
+proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject)
 
-    @staticmethod
-    def put(specialMessage: str, anyType: object, functionName: str) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
+var PreLogUtil_LOG_SUCCESSValue: string
+var PreLogUtil_LOG_SUCCESSSet = false
+proc LOG_SUCCESSPrivate*(t: typedesc[PreLogUtil]): string =
+    if not PreLogUtil_LOG_SUCCESSSet:
+        PreLogUtil_LOG_SUCCESSSet = true
+        PreLogUtil_LOG_SUCCESSValue = "org.allbinary: "
+    PreLogUtil_LOG_SUCCESSValue
+
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/LogFormatUtil as LogFormatUtilModule
+export LogFormatUtilModule
+
+
+proc initPreLogUtil*(this: PreLogUtil) =
+        discard
+        discard
+
+proc newPreLogUtil*(): PreLogUtil =
+    result = PreLogUtil()
+    initPreLogUtil(result)
+
+proc put*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string) =
         PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT)
-    
 
-    @staticmethod
-    def putOE(specialMessage: str, anyType: object, functionName: str, exception: object) -> None:
-        from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        className: str = CommonStrings.getInstance().EMPTY
-        if type(anyType).__module__ + "." + type(anyType).__qualname__ is not None:
-            className = str(type(anyType).__module__ + "." + type(anyType).__qualname__)
-        message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        print(PreLogUtil.LOG_SUCCESS, end="")
-        print(message)
-    
+proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string, exception: JObject) =
+        var className: string = CommonStrings.getInstance().EMPTY
+        if (not jIsNil(jClassName(anyType))):
+            className = jNewString(jClassName(anyType))
+        var message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+        echo jstr(PreLogUtil.LOG_SUCCESSPrivate)
+        echo jstr(message)
 
-    @staticmethod
-    def putSE(specialMessage: str, className: str, functionName: str, exception: object) -> None:
-        from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
-        message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        print(PreLogUtil.LOG_SUCCESS, end="")
-        print(message)
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject) =
+        var message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+        echo jstr(PreLogUtil.LOG_SUCCESSPrivate)
+        echo jstr(message)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPreLogUtil() {.used.} =
+        PreLogUtil.put(default(string), default(JObject), default(string))
+        PreLogUtil.putOE(default(string), default(JObject), default(string), default(JObject))
+        PreLogUtil.putSE(default(string), default(string), default(string), default(JObject))
 
 

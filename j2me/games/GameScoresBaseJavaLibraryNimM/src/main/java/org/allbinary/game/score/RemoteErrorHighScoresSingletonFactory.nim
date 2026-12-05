@@ -25,6 +25,7 @@ type
 
 proc newRemoteErrorHighScoresSingletonFactory*(): RemoteErrorHighScoresSingletonFactory
 proc getInstance*(t: typedesc[RemoteErrorHighScoresSingletonFactory]): HighScores {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
@@ -36,6 +37,7 @@ proc SINGLETON*(t: typedesc[RemoteErrorHighScoresSingletonFactory]): HighScores 
         RemoteErrorHighScoresSingletonFactory_SINGLETONValue = newHighScores(CommonStrings.getInstance().LOADING, "Remote High Scores Did Not Load", CommonStrings.getInstance().PERIODS)
     RemoteErrorHighScoresSingletonFactory_SINGLETONValue
 
+
 proc initRemoteErrorHighScoresSingletonFactory*(this: RemoteErrorHighScoresSingletonFactory) =
     discard
 
@@ -45,4 +47,10 @@ proc newRemoteErrorHighScoresSingletonFactory*(): RemoteErrorHighScoresSingleton
 
 proc getInstance*(t: typedesc[RemoteErrorHighScoresSingletonFactory]): HighScores {.discardable.} =
         return RemoteErrorHighScoresSingletonFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckRemoteErrorHighScoresSingletonFactory() {.used.} =
+        discard RemoteErrorHighScoresSingletonFactory.getInstance()
+        discard RemoteErrorHighScoresSingletonFactory.SINGLETON
+
 

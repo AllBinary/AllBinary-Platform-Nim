@@ -1,117 +1,100 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.robot
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/input/automation/robot/Rectangle as RectangleModule
+export RectangleModule
+import org/allbinary/input/automation/robot/Color as ColorModule
+export ColorModule
+import org/allbinary/input/automation/robot/Point as PointModule
+export PointModule
+
+type
+    InputRobotInterface* = ref object of JObject
+
+proc newInputRobotInterface*(): InputRobotInterface = InputRobotInterface()
 
 
 
-# Java interface
-class InputRobotInterface:
-    
+method getName*(this: InputRobotInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getHelpSet*(this: InputRobotInterface): HelpSet {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHelpSet")
 
-    def getHelpSet(self) -> HelpSet:
-        raise NotImplementedError()
-    
+method createScreenCapture*(this: InputRobotInterface, screenRect: Rectangle): BufferedImage {.base, discardable.} =
+        raise newJException("AbstractMethodError", "createScreenCapture")
 
-    def createScreenCapture(self, screenRect: Rectangle) -> BufferedImage:
-        raise NotImplementedError()
-    
+method delay*(this: InputRobotInterface, ms: int32) {.base.} =
+        raise newJException("AbstractMethodError", "delay")
 
-    def delay(self, ms: int) -> None:
-        raise NotImplementedError()
-    
+method getAutoDelay*(this: InputRobotInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAutoDelay")
 
-    def getAutoDelay(self) -> int:
-        raise NotImplementedError()
-    
+method getPixelColor*(this: InputRobotInterface, x: int32, y: int32): Color {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPixelColor")
 
-    def getPixelColor(self, x: int, y: int) -> Color:
-        raise NotImplementedError()
-    
+method isAutoWaitForIdle*(this: InputRobotInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isAutoWaitForIdle")
 
-    def isAutoWaitForIdle(self) -> bool:
-        raise NotImplementedError()
-    
+method keyPress*(this: InputRobotInterface, keycode: int32) {.base.} =
+        raise newJException("AbstractMethodError", "keyPress")
 
-    def keyPress(self, keycode: int) -> None:
-        raise NotImplementedError()
-    
+method keyRelease*(this: InputRobotInterface, keycode: int32) {.base.} =
+        raise newJException("AbstractMethodError", "keyRelease")
 
-    def keyRelease(self, keycode: int) -> None:
-        raise NotImplementedError()
-    
+method getMousePoint*(this: InputRobotInterface): Point {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMousePoint")
 
-    def getMousePoint(self) -> Point:
-        raise NotImplementedError()
-    
+method mouseMove*(this: InputRobotInterface, x: int32, y: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseMove")
 
-    def mouseMove(self, x: int, y: int) -> None:
-        raise NotImplementedError()
-    
+method mousePress*(this: InputRobotInterface, buttons: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mousePress")
 
-    def mousePress(self, buttons: int) -> None:
-        raise NotImplementedError()
-    
+method mouseRelease*(this: InputRobotInterface, buttons: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseRelease")
 
-    def mouseRelease(self, buttons: int) -> None:
-        raise NotImplementedError()
-    
+method mouseWheel*(this: InputRobotInterface, wheelAmt: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseWheel")
 
-    def mouseWheel(self, wheelAmt: int) -> None:
-        raise NotImplementedError()
-    
+method setAutoDelay*(this: InputRobotInterface, ms: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setAutoDelay")
 
-    def setAutoDelay(self, ms: int) -> None:
-        raise NotImplementedError()
-    
+method setAutoWaitForIdle*(this: InputRobotInterface, isOn: bool) {.base.} =
+        raise newJException("AbstractMethodError", "setAutoWaitForIdle")
 
-    def setAutoWaitForIdle(self, isOn: bool) -> None:
-        raise NotImplementedError()
-    
+method toString*(this: InputRobotInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "toString")
 
-    def toString(self) -> str:
-        raise NotImplementedError()
+method waitForIdle*(this: InputRobotInterface) {.base.} =
+        raise newJException("AbstractMethodError", "waitForIdle")
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method mouseMove*(this: InputRobotInterface, point: Point) {.base.} =
+        raise newJException("AbstractMethodError", "mouseMove")
 
-    def waitForIdle(self) -> None:
-        raise NotImplementedError()
-    
+method mouseMoveToTarget*(this: InputRobotInterface, rectangle: Rectangle) {.base.} =
+        raise newJException("AbstractMethodError", "mouseMoveToTarget")
 
-    # Java overloaded method: Python keeps the last definition
-    def mouseMove(self, point: Point) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def mouseMoveToTarget(self, rectangle: Rectangle) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def mouseMoveToTarget(self, rectangle: Rectangle, x: int, y: int) -> None:
-        raise NotImplementedError()
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from javax.help.HelpSet import HelpSet
-
+method mouseMoveToTarget*(this: InputRobotInterface, rectangle: Rectangle, x: int32, y: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseMoveToTarget")
 

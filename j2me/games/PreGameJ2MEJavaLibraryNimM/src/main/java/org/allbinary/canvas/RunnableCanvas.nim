@@ -92,6 +92,7 @@ method isSingleThread*(this: RunnableCanvas): bool {.base, discardable.}
 method run*(this: RunnableCanvas)
 method end2*(this: RunnableCanvas) {.base.}
 method getType*(this: RunnableCanvas): int32 {.base, discardable.}
+
 import org/allbinary/game/displayable/canvas/NullWaitGameRunnable as NullWaitGameRunnableModule
 export NullWaitGameRunnableModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -138,6 +139,7 @@ proc initRunnableCanvas*(this: RunnableCanvas, commandListener: CommandListener,
         this.runnableCanvasRefreshHelper = newRunnableCanvasRefreshHelper(this)
         if (not jIsNil(commandListener)):
             this.initCommands(commandListener)
+            discard
         elif hasParam:
             this.logUtil.putF("commandListener was null", this, "initCommands")
 
@@ -213,6 +215,7 @@ method waitOnNotify*(this: RunnableCanvas, wait: int64) {.base.} =
         if (not this.notified):
             if wait > 0'i64:
                 this.threadObjectUtil.waitObjectFor(this, wait)
+                discard
             else:
                 this.threadObjectUtil.waitObject(this)
 
@@ -243,6 +246,7 @@ method processLoopSleep*(this: RunnableCanvas) {.base.} =
         let wait: int64 = int64(this.loopTimeHelper.delay)
         if elapsedTime > wait:
             elapsedTime = wait
+            discard
         else:
             this.processGameSleep(wait -% elapsedTime)
 

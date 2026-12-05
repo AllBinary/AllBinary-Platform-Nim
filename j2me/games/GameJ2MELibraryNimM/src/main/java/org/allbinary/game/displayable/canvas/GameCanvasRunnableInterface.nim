@@ -36,46 +36,49 @@ type
 converter jAsPaintableInterface*(value: GameCanvasRunnableInterface): PaintableInterface = cast[PaintableInterface](value)
 converter jAsItemStateListener*(value: GameCanvasRunnableInterface): ItemStateListener = cast[ItemStateListener](value)
 converter jAsGameStateCompositeInterface*(value: GameCanvasRunnableInterface): GameStateCompositeInterface = cast[GameStateCompositeInterface](value)
+proc newGameCanvasRunnableInterface*(): GameCanvasRunnableInterface = GameCanvasRunnableInterface()
 
-method getTitle*(this: GameCanvasRunnableInterface): string {.base, discardable.} =
+
+
+method getTitle*(this: GameCanvasRunnableInterface): string {.discardable.} =
         raise newJException("AbstractMethodError", "getTitle")
 
-method isInitialized*(this: GameCanvasRunnableInterface): bool {.base, discardable.} =
+method isInitialized*(this: GameCanvasRunnableInterface): bool {.discardable.} =
         raise newJException("AbstractMethodError", "isInitialized")
 
-method isPaused*(this: GameCanvasRunnableInterface): bool {.base, discardable.} =
+method isPaused*(this: GameCanvasRunnableInterface): bool {.discardable.} =
         raise newJException("AbstractMethodError", "isPaused")
 
-method unPause*(this: GameCanvasRunnableInterface) {.base.} =
+method unPause*(this: GameCanvasRunnableInterface) =
         raise newJException("AbstractMethodError", "unPause")
 
-method pause*(this: GameCanvasRunnableInterface) {.base.} =
+method pause*(this: GameCanvasRunnableInterface) =
         raise newJException("AbstractMethodError", "pause")
 
-method isHighScoreSubmitted*(this: GameCanvasRunnableInterface): bool {.base, discardable.} =
+method isHighScoreSubmitted*(this: GameCanvasRunnableInterface): bool {.discardable.} =
         raise newJException("AbstractMethodError", "isHighScoreSubmitted")
 
-method setHighScoreSubmitted*(this: GameCanvasRunnableInterface, highScoreSubmitted: bool) {.base.} =
+method setHighScoreSubmitted*(this: GameCanvasRunnableInterface, highScoreSubmitted: bool) =
         raise newJException("AbstractMethodError", "setHighScoreSubmitted")
 
-method processGameOver*(this: GameCanvasRunnableInterface) {.base.} =
+method processGameOver*(this: GameCanvasRunnableInterface) =
         raise newJException("AbstractMethodError", "processGameOver")
 
-method isGameOver*(this: GameCanvasRunnableInterface): bool {.base, discardable.} =
+method isGameOver*(this: GameCanvasRunnableInterface): bool {.discardable.} =
         raise newJException("AbstractMethodError", "isGameOver")
 
-method initCommands*(this: GameCanvasRunnableInterface, cmdListener: CommandListener) {.base.} =
+method initCommands*(this: GameCanvasRunnableInterface, cmdListener: CommandListener) =
         raise newJException("AbstractMethodError", "initCommands")
 
-method getCurrentStateHashtable*(this: GameCanvasRunnableInterface): ABHashtable {.base, discardable.} =
+method getCurrentStateHashtable*(this: GameCanvasRunnableInterface): ABHashtable {.discardable.} =
         raise newJException("AbstractMethodError", "getCurrentStateHashtable")
 
-method getLoadStateHashtable*(this: GameCanvasRunnableInterface): ABHashtable {.base, discardable.} =
+method getLoadStateHashtable*(this: GameCanvasRunnableInterface): ABHashtable {.discardable.} =
         raise newJException("AbstractMethodError", "getLoadStateHashtable")
 
-method setLoadStateHashtable*(this: GameCanvasRunnableInterface, hashtable: ABHashtable) {.base.} =
+method setLoadStateHashtable*(this: GameCanvasRunnableInterface, hashtable: ABHashtable) =
         raise newJException("AbstractMethodError", "setLoadStateHashtable")
 
-method getType*(this: GameCanvasRunnableInterface): int32 {.base, discardable.} =
+method getType*(this: GameCanvasRunnableInterface): int32 {.discardable.} =
         raise newJException("AbstractMethodError", "getType")
 

@@ -31,6 +31,7 @@ type
 proc newSingleAnalogControllerVisitor*(playerInputId: int32): SingleAnalogControllerVisitor
 proc initSingleAnalogControllerVisitor*(this: SingleAnalogControllerVisitor, playerInputId: int32)
 method process*(this: SingleAnalogControllerVisitor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInputProcessor: AnalogLocationInputProcessor)
+
 import org/allbinary/game/input/analog/AnalogLocationInput as AnalogLocationInputModule
 export AnalogLocationInputModule
 import org/allbinary/game/input/analog/AnalogLocationInputFactory as AnalogLocationInputFactoryModule

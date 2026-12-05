@@ -1,82 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags.admin
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import tags/StoreValidationTransformTag as StoreValidationTransformTagModule
+export StoreValidationTransformTagModule
 
-from tags.StoreValidationTransformTag import StoreValidationTransformTag
+type
+    UserTag* = ref object of StoreValidationTransformTag
+        role*: string
+
+proc newUserTag*(): UserTag
+proc initUserTag*(this: UserTag)
+method setRole*(this: UserTag, value: string)
+method doStartTag*(this: UserTag): int32 {.discardable.}
+
+import org/allbinary/business/user/role/UserRoleData as UserRoleDataModule
+export UserRoleDataModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/communication/sql/SqlStrings as SqlStringsModule
+export SqlStringsModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
 
 
-class UserTag(StoreValidationTransformTag):
+# Java field initializers run after the base initializer
+proc initFieldsUserTag(this: UserTag) =
+    this.role = ""
+    discard
 
-    def _init_fields(self) -> None:
-        self.role: str = None
-    
+proc initUserTag*(this: UserTag) =
+        initStoreValidationTransformTag(this)
+        this.initFieldsUserTag()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newUserTag*(): UserTag =
+    result = UserTag()
+    initUserTag(result)
 
-    def setRole(self, value: str) -> None:
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        self.role = value
-        self.getPropertiesHashMap().put(UserRoleData.NAME, self.role)
-    
+method setRole*(this: UserTag, value: string) =
+        this.role = value
+        this.getPropertiesHashMap().put(UserRoleData.NAME, this.role)
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
+method doStartTag*(this: UserTag): int32 {.discardable.} =
         try:
-            if self.getCommand() is not None:
-                if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.NEW) == 0:
-                    self.setName("New User View")
-                    self.setObjectFile("views.admin.user.NewUserView")
-                elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0:
-                    self.setName("Add Validation User View")
-                    self.setObjectFile("views.admin.user.AddValidationUserView")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0:
-                    self.setName("Validation User View")
-                    self.setObjectFile("views.admin.user.ViewValidationUserView")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.EDIT) == 0:
-                    self.setName("Validation User View")
-                    self.setObjectFile("views.admin.user.EditValidationUserView")
-                elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
-                    self.setName("Update Validation User View")
-                    self.setObjectFile("views.admin.user.UpdateValidationUserView")
-                elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
-                    self.setName("Delete Validation User View")
-                    self.setObjectFile("views.admin.user.DeleteValidationUserView")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0:
-                    raise Exception("View not implemented")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0:
-                    raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.DROP) == 0:
-                    raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.CREATE) == 0:
-                    raise Exception("View not implemented")
+            if (not jIsNil(this.getCommand())):
+                if this.getCommand().compareTo(GLOBALS2.NEW) == 0:
+                    this.setName("New User View")
+                    this.setObjectFile("views.admin.user.NewUserView")
+                    discard
+                elif this.getCommand().compareTo(this.commonStrings.INSERT) == 0 or this.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0:
+                    this.setName("Add Validation User View")
+                    this.setObjectFile("views.admin.user.AddValidationUserView")
+                    discard
+                elif this.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                    this.setName("Validation User View")
+                    this.setObjectFile("views.admin.user.ViewValidationUserView")
+                    discard
+                elif this.getCommand().compareTo(GLOBALS2.EDIT) == 0:
+                    this.setName("Validation User View")
+                    this.setObjectFile("views.admin.user.EditValidationUserView")
+                    discard
+                elif this.getCommand().compareTo(this.commonStrings.UPDATE) == 0 or this.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
+                    this.setName("Update Validation User View")
+                    this.setObjectFile("views.admin.user.UpdateValidationUserView")
+                    discard
+                elif this.getCommand().compareTo(this.commonStrings.DELETE) == 0:
+                    this.setName("Delete Validation User View")
+                    this.setObjectFile("views.admin.user.DeleteValidationUserView")
+                    discard
+                elif this.getCommand().compareTo(GLOBALS2.BACKUP) == 0:
+                    raise newJException("Exception", "View not implemented")
+                elif this.getCommand().compareTo(GLOBALS2.RESTORE) == 0:
+                    raise newJException("Exception", "View not implemented")
+                elif this.getCommand().compareTo(this.commonStrings.DROP) == 0:
+                    raise newJException("Exception", "View not implemented")
+                elif this.getCommand().compareTo(this.commonStrings.CREATE) == 0:
+                    raise newJException("Exception", "View not implemented")
                 else:
-                    raise Exception("No Such View Command: " + str(self.getCommand()))
-                return super().doStartTag()
-            raise Exception("Command Null")
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from org.allbinary.business.user.role.UserRoleData import UserRoleData
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
+                    raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
+                return procCall StoreValidationTransformTag(this).doStartTag()
+            raise newJException("Exception", "Command Null")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+            return StoreValidationTransformTag.SKIP_BODY
 
+when declared(newUserTagHook0):
+    newUserTagHook0 = proc (): StoreValidationTransformTag = newUserTag()
 

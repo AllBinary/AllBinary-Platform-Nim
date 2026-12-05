@@ -55,6 +55,15 @@ proc initBasicPopupMenuPaintable*(this: BasicPopupMenuPaintable, rectangle: Rect
 method updateMeasurement*(this: BasicPopupMenuPaintable, graphics: Graphics)
 method init*(this: BasicPopupMenuPaintable, rectangle: Rectangle) {.base.}
 method paint*(this: BasicPopupMenuPaintable, graphics: Graphics)
+
+var BasicPopupMenuPaintable_NAMEValue: string
+var BasicPopupMenuPaintable_NAMESet = false
+proc NAME*(t: typedesc[BasicPopupMenuPaintable]): string =
+    if not BasicPopupMenuPaintable_NAMESet:
+        BasicPopupMenuPaintable_NAMESet = true
+        BasicPopupMenuPaintable_NAMEValue = "MENU"
+    BasicPopupMenuPaintable_NAMEValue
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/AndroidUtil as AndroidUtilModule
@@ -82,13 +91,6 @@ export OpenGLFeatureUtilModule
 import org/allbinary/graphics/threed/SWTJOGLProcessor as SWTJOGLProcessorModule
 export SWTJOGLProcessorModule
 
-var BasicPopupMenuPaintable_NAMEValue: string
-var BasicPopupMenuPaintable_NAMESet = false
-proc NAME*(t: typedesc[BasicPopupMenuPaintable]): string =
-    if not BasicPopupMenuPaintable_NAMESet:
-        BasicPopupMenuPaintable_NAMESet = true
-        BasicPopupMenuPaintable_NAMEValue = "MENU"
-    BasicPopupMenuPaintable_NAMEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicPopupMenuPaintable(this: BasicPopupMenuPaintable) =
@@ -112,6 +114,7 @@ proc initBasicPopupMenuPaintable*(this: BasicPopupMenuPaintable, rectangle: Rect
         this.rectangle = rectangle
         if J2MEUtil.isJ2ME() or J2MEUtil.isHTML():
             this.animationInterface = NullAnimationFactory.getFactoryInstance().getInstance(0)
+            discard
         else:
             this.animationInterface = newRectangleFilledAnimation(this.rectangle.getWidth(), this.rectangle.getHeight(), BasicColorFactory.getInstance().TRANSPARENT_GREY)
         this.init(rectangle)
@@ -128,19 +131,22 @@ method updateMeasurement*(this: BasicPopupMenuPaintable, graphics: Graphics) =
         var BORDER: int32 = 0
         if J2MEUtil.isHTML() or isOpenGL:
             BORDER = MyFontProcessor.defaultCharWidth(font) div 2
+            discard
         elif AndroidUtil.isAndroid() or J2MEUtil.isJ2SE() or SWTUtil.isSWT:
             BORDER = MyFontProcessor.defaultCharWidth(font)
+            discard
         else:
             BORDER = MyFontProcessor.defaultCharWidth(font) *% 2
         this.BORDER = BORDER
         this.heightOffset = this.rectangle.getHeight() -% (font.getHeight() *% BasicPopupMenuPaintable.NAME.length())
         if OpenGLFeatureUtil.getInstance().isAnyThreed():
-            this.heightOffset = this.heightOffset -% font.getHeight() +% 2
+            this.heightOffset = this.heightOffset -% (font.getHeight() +% 2)
             if AndroidUtil.isAndroid():
                 this.heightOffset = font.getHeight()
+                discard
             else:
-                this.heightOffset = this.heightOffset -% font.getHeight() +% 2
-        this.offset = (ashr(this.heightOffset, 1)) +% ((if SWTJOGLProcessor.getInstance().isJOGL(): 4 else: 0))
+                this.heightOffset = this.heightOffset -% (font.getHeight() +% 2)
+        this.offset = (ashr(this.heightOffset, 1)) +% ((if SWTJOGLProcessor.getInstance().isJOGL(): int32(4) else: 0))
         this.myFontProcessor = MyFontProcessor.getInstance()
 
 method init*(this: BasicPopupMenuPaintable, rectangle: Rectangle) {.base.} =

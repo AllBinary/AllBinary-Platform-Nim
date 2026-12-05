@@ -30,6 +30,7 @@ proc newLinuxOperatingSystemFactory*(): LinuxOperatingSystemFactory
 proc initLinuxOperatingSystemFactory*(this: LinuxOperatingSystemFactory)
 proc getInstance*(t: typedesc[LinuxOperatingSystemFactory]): LinuxOperatingSystemFactory {.discardable.}
 method getOperatingSystemInstance*(this: LinuxOperatingSystemFactory): GenericOperatingSystem {.base, discardable.}
+
 import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
 export LogConfigTypeFactoryModule
 import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[LinuxOperatingSystemFactory]): LinuxOperatingSystemFa
         LinuxOperatingSystemFactory_instanceSet = true
         LinuxOperatingSystemFactory_instanceValue = newLinuxOperatingSystemFactory()
     LinuxOperatingSystemFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLinuxOperatingSystemFactory(this: LinuxOperatingSystemFactory) =
@@ -76,9 +78,11 @@ method getOperatingSystemInstance*(this: LinuxOperatingSystemFactory): GenericOp
             var operatingSystemInterface: GenericOperatingSystem = nil
             if jCompareTo(osName, operatingSystems.LINUX) == 0:
                 operatingSystemInterface = newLinuxOS()
+                discard
             else:
                 if operatingSystems.isUnknownSpecificOSAllowed():
                     operatingSystemInterface = newLinuxOS()
+                    discard
                 else:
                     raise newJException("Exception", jstr("Specific Linux OS Not Supported: ") & jstr(osName))
             return operatingSystemInterface
@@ -88,4 +92,10 @@ method getOperatingSystemInstance*(this: LinuxOperatingSystemFactory): GenericOp
                 let commonStrings: CommonStrings = CommonStrings.getInstance()
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             return NoOperatingSystem.NO_OPERATING_SYSTEMStatic
+
+when defined(jStaticCheck):
+    proc jStaticCheckLinuxOperatingSystemFactory() {.used.} =
+        discard LinuxOperatingSystemFactory.getInstance()
+        discard LinuxOperatingSystemFactory.instance
+
 

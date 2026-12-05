@@ -1,181 +1,188 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/media/PlayerListener as PlayerListenerModule
+export PlayerListenerModule
+import android/media/MediaPlayer as MediaPlayerModule
+export MediaPlayerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/audio/BasicPlayer as BasicPlayerModule
+export BasicPlayerModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.BasicPlayer import BasicPlayer
+type
+    AndroidMediaPlayerWrapper* = ref object of BasicPlayer
+        logUtil*: LogUtil
+        mediaPlayer*: MediaPlayer
+
+proc newAndroidMediaPlayerWrapper*(resource: string): AndroidMediaPlayerWrapper
+proc initAndroidMediaPlayerWrapper*(this: AndroidMediaPlayerWrapper, resource: string)
+proc createPlayerWrapper*(t: typedesc[AndroidMediaPlayerWrapper]): AndroidMediaPlayerWrapper {.discardable.}
+method setLoopCount*(this: AndroidMediaPlayerWrapper, count: int32)
+method addPlayerListener*(this: AndroidMediaPlayerWrapper, playerListener: PlayerListener)
+method removePlayerListener*(this: AndroidMediaPlayerWrapper, playerListener: PlayerListener)
+method getState*(this: AndroidMediaPlayerWrapper): int32 {.discardable.}
+method close*(this: AndroidMediaPlayerWrapper)
+method start*(this: AndroidMediaPlayerWrapper)
+method stop*(this: AndroidMediaPlayerWrapper)
+method update*(this: AndroidMediaPlayerWrapper, event: string) {.base.}
+method setVolume*(this: AndroidMediaPlayerWrapper, leftVolume: int32, rightVolume: int32)
+method getDuration*(this: AndroidMediaPlayerWrapper): int64 {.discardable.}
+method setMediaPlayer*(this: AndroidMediaPlayerWrapper, mediaPlayer: MediaPlayer) {.base.}
+method getMediaPlayer*(this: AndroidMediaPlayerWrapper): MediaPlayer {.base, discardable.}
+
+import javax/microedition/media/MediaException as MediaExceptionModule
+export MediaExceptionModule
+import javax/microedition/media/Player as PlayerModule
+export PlayerModule
+import org/allbinary/android/NullAndroidCanvas as NullAndroidCanvasModule
+export NullAndroidCanvasModule
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+
+var AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERValue: AndroidMediaPlayerWrapper
+var AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERSet = false
+proc NULL_ANDROID_MEDIA_PLAYER_WRAPPER*(t: typedesc[AndroidMediaPlayerWrapper]): AndroidMediaPlayerWrapper =
+    if not AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERSet:
+        AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERSet = true
+        AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERValue = AndroidMediaPlayerWrapper.createPlayerWrapper()
+    AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERValue
 
 
-class AndroidMediaPlayerWrapper(BasicPlayer):
-    NULL_ANDROID_MEDIA_PLAYER_WRAPPER: AndroidMediaPlayerWrapper = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsAndroidMediaPlayerWrapper(this: AndroidMediaPlayerWrapper) =
+    this.logUtil = LogUtil.getInstance()
+    this.mediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER
+    discard
 
-    def _init_fields(self) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.mediaPlayer: MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER
-    
-
-    @staticmethod
-    def createPlayerWrapper() -> AndroidMediaPlayerWrapper:
-        from org.allbinary.logic.string.StringUtil import StringUtil
+proc createPlayerWrapper*(t: typedesc[AndroidMediaPlayerWrapper]): AndroidMediaPlayerWrapper {.discardable.} =
         try:
-            return AndroidMediaPlayerWrapper(StringUtil.getInstance().EMPTY_STRING)
-        except Exception as e:
-            raise RuntimeError()
-    
+            return newAndroidMediaPlayerWrapper(StringUtil.getInstance().EMPTY_STRING)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            raise newJException("RuntimeException", "")
 
-    def __init__(self, resource: str) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        super().__init__()
-        self._init_fields()
+proc initAndroidMediaPlayerWrapper*(this: AndroidMediaPlayerWrapper, resource: string) =
+        initBasicPlayer(this)
+        this.initFieldsAndroidMediaPlayerWrapper()
         try:
             if resource == StringUtil.getInstance().EMPTY_STRING:
-                pass
+                discard
             else:
-                resourceUtil: ResourceUtil = ResourceUtil.getInstance()
-                mediaPlayer: MediaPlayer = MediaPlayer.create(resourceUtil.getContext(), int(resourceUtil.getResourceId(resource)))
-                if mediaPlayer is None:
-                    raise Exception(str(StringMaker().append("Failed to create media player for: ").append(resource).append(" with id: ").append(str(resourceUtil.getResourceId(resource)))))
-                self.setMediaPlayer(mediaPlayer)
-                self.mediaPlayer.setLooping(False)
-        except Exception as e:
-            self.logUtil.put(str(self.commonStrings.EXCEPTION_LABEL) + resource, self, self.commonStrings.CONSTRUCTOR, e)
+                let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
+                let mediaPlayer: MediaPlayer = MediaPlayer.create(resourceUtil.getContext(), resourceUtil.getResourceId(resource).intValue())
+                if (jIsNil(mediaPlayer)):
+                    raise newJException("Exception", newStringMaker().append("Failed to create media player for: ").append(resource).append(" with id: ").append(resourceUtil.getResourceId(resource).toString()).toString())
+                this.setMediaPlayer(mediaPlayer)
+                this.mediaPlayer.setLooping(false)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(jstr(this.commonStrings.EXCEPTION_LABEL) & jstr(resource), this, this.commonStrings.CONSTRUCTOR, e)
             raise e
-    
 
-    def setLoopCount(self, count: int) -> None:
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-        super().setLoopCount(count)
-        if self.mediaPlayer != NullAndroidCanvas.NULL_MEDIA_PLAYER and self.mediaPlayer is not None:
+proc newAndroidMediaPlayerWrapper*(resource: string): AndroidMediaPlayerWrapper =
+    result = AndroidMediaPlayerWrapper()
+    initAndroidMediaPlayerWrapper(result, resource)
+
+method setLoopCount*(this: AndroidMediaPlayerWrapper, count: int32) =
+        jSuperStatement(procCall BasicPlayer(this).setLoopCount(count))
+        if (not jSame(this.mediaPlayer, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and (not jIsNil(this.mediaPlayer)):
             if count == 0:
-                self.mediaPlayer.setLooping(False)
+                this.mediaPlayer.setLooping(false)
+                discard
             else:
-                pass
-    
+                discard
 
-    def addPlayerListener(self, playerListener: PlayerListener) -> None:
-        with self._lock:
-            return self._addPlayerListener_unlocked(playerListener)
+method addPlayerListener*(this: AndroidMediaPlayerWrapper, playerListener: PlayerListener) =
+        jSuperStatement(procCall BasicPlayer(this).addPlayerListener(playerListener))
 
-    def _addPlayerListener_unlocked(self, playerListener: PlayerListener) -> None:
-        from javax.microedition.media.PlayerListener import PlayerListener
-        super().addPlayerListener(playerListener)
-    
+method removePlayerListener*(this: AndroidMediaPlayerWrapper, playerListener: PlayerListener) =
+        jSuperStatement(procCall BasicPlayer(this).removePlayerListener(playerListener))
 
-    def removePlayerListener(self, playerListener: PlayerListener) -> None:
-        from javax.microedition.media.PlayerListener import PlayerListener
-        super().removePlayerListener(playerListener)
-    
-
-    def getState(self) -> int:
-        from javax.microedition.media.Player import Player
-        if self.mediaPlayer.isPlaying():
+method getState*(this: AndroidMediaPlayerWrapper): int32 {.discardable.} =
+        if this.mediaPlayer.isPlaying():
             return Player.STARTED
         else:
             return Player.PREFETCHED
-    
 
-    def close(self) -> None:
-        from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
+method close*(this: AndroidMediaPlayerWrapper) =
         try:
-            self.mediaPlayer.release()
-            self.mediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CLOSE, e)
-    
+            this.mediaPlayer.release()
+            this.mediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CLOSE, e)
 
-    # throws MediaException
-    def start(self) -> None:
-        with self._lock:
-            return self._start_unlocked()
-
-    def _start_unlocked(self) -> None:
-        from javax.microedition.media.MediaException import MediaException
+method start*(this: AndroidMediaPlayerWrapper) =
         try:
-            if self.mediaPlayer.isPlaying():
-                self.mediaPlayer.pause()
-                self.mediaPlayer.seekTo(0)
-            self.mediaPlayer.start()
-            super().start()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
-    
+            if this.mediaPlayer.isPlaying():
+                this.mediaPlayer.pause()
+                this.mediaPlayer.seekTo(0)
+            this.mediaPlayer.start()
+            jSuperStatement(procCall BasicPlayer(this).start())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.START_METHOD_NAME, e)
 
-    # throws MediaException
-    def stop(self) -> None:
-        with self._lock:
-            return self._stop_unlocked()
-
-    def _stop_unlocked(self) -> None:
-        from javax.microedition.media.MediaException import MediaException
+method stop*(this: AndroidMediaPlayerWrapper) =
         try:
-            self.mediaPlayer.stop()
-            self.mediaPlayer.prepare()
-            super().stop()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "stop", e)
-    
+            this.mediaPlayer.stop()
+            this.mediaPlayer.prepare()
+            jSuperStatement(procCall BasicPlayer(this).stop())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "stop", e)
 
-    def update(self, event: str) -> None:
-        from javax.microedition.media.PlayerListener import PlayerListener
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.logUtil.putF("LineEvent: " + event, self, self.commonStrings.UPDATE)
-        size: int = self.listenersList.size()
-        for index in range(0, size):
-            listener: PlayerListener = self.listenersList.objectArray[index]
-            listener.playerUpdate(self, event, NullUtil.getInstance().NULL_OBJECT)
-    
+method update*(this: AndroidMediaPlayerWrapper, event: string) {.base.} =
+        this.logUtil.putF(jstr("LineEvent: ") & jstr(event), this, this.commonStrings.UPDATE)
+        var size: int32 = this.listenersList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var listener: PlayerListener = PlayerListener(JObject(this.listenersList.objectArray[index]))
+                listener.playerUpdate(this, event, NullUtil.getInstance().NULL_OBJECT)
 
-    def setVolume(self, leftVolume: int, rightVolume: int) -> None:
-        self.mediaPlayer.setVolume((float(leftVolume)) / 100.0, (float(rightVolume)) / 100.0)
-    
+method setVolume*(this: AndroidMediaPlayerWrapper, leftVolume: int32, rightVolume: int32) =
+        this.mediaPlayer.setVolume((float32(leftVolume)) / 100.0'f32, (float32(rightVolume)) / 100.0'f32)
 
-    def getDuration(self) -> int:
-        return int(self.mediaPlayer.getDuration())
-    
+method getDuration*(this: AndroidMediaPlayerWrapper): int64 {.discardable.} =
+        return int64(this.mediaPlayer.getDuration())
 
-    def setMediaPlayer(self, mediaPlayer: MediaPlayer) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        self.mediaPlayer = mediaPlayer
-    
+method setMediaPlayer*(this: AndroidMediaPlayerWrapper, mediaPlayer: MediaPlayer) {.base.} =
+        this.mediaPlayer = mediaPlayer
 
-    def getMediaPlayer(self) -> MediaPlayer:
-        from android.media.MediaPlayer import MediaPlayer
-        return self.mediaPlayer
-# from javax.microedition.media.MediaException import MediaException
-# from javax.microedition.media.Player import Player
-# from javax.microedition.media.PlayerListener import PlayerListener
-# from android.media.MediaPlayer import MediaPlayer
-# from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method getMediaPlayer*(this: AndroidMediaPlayerWrapper): MediaPlayer {.base, discardable.} =
+        return this.mediaPlayer
+
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidMediaPlayerWrapper() {.used.} =
+        discard AndroidMediaPlayerWrapper.createPlayerWrapper()
+        discard AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
 
 
-def _AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPER() -> object:
-    return AndroidMediaPlayerWrapper.createPlayerWrapper()
-
-lazy_static(AndroidMediaPlayerWrapper, "NULL_ANDROID_MEDIA_PLAYER_WRAPPER", _AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPER)
+when declared(newAndroidMediaPlayerWrapperHook1):
+    newAndroidMediaPlayerWrapperHook1 = proc (resource: string): BasicPlayer = newAndroidMediaPlayerWrapper(resource)
 

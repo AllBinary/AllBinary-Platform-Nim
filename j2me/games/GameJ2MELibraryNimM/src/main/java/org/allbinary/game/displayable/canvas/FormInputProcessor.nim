@@ -53,6 +53,7 @@ proc newFormInputProcessor*(allBinaryGameCanvas: AllBinaryGameCanvas): FormInput
 proc initFormInputProcessor*(this: FormInputProcessor, allBinaryGameCanvas: AllBinaryGameCanvas)
 method keyPressedByDevice*(this: FormInputProcessor, keyCode: int32, deviceId: int32)
 method keyReleasedByDevice*(this: FormInputProcessor, canvas: Canvas, keyCode: int32, deviceId: int32)
+
 import org/allbinary/game/input/GameKey as GameKeyModule
 export GameKeyModule
 import org/allbinary/game/input/GameKeyEventSourceInterface as GameKeyEventSourceInterfaceModule

@@ -1,41 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package taghelpers.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    TransformInfoRequestHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newTransformInfoRequestHelperFactory*(): TransformInfoRequestHelperFactory
+proc initTransformInfoRequestHelperFactory*(this: TransformInfoRequestHelperFactory)
+method getInstance*(this: TransformInfoRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var TransformInfoRequestHelperFactory_CLASSNAMEValue: string
+var TransformInfoRequestHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[TransformInfoRequestHelperFactory]): string =
+    if not TransformInfoRequestHelperFactory_CLASSNAMESet:
+        TransformInfoRequestHelperFactory_CLASSNAMESet = true
+        TransformInfoRequestHelperFactory_CLASSNAMEValue = "taghelpers.transform.info.TransformInfoRequestHelper"
+    TransformInfoRequestHelperFactory_CLASSNAMEValue
+
+var TransformInfoRequestHelperFactory_FACTORYNAMEValue: string
+var TransformInfoRequestHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[TransformInfoRequestHelperFactory]): string =
+    if not TransformInfoRequestHelperFactory_FACTORYNAMESet:
+        TransformInfoRequestHelperFactory_FACTORYNAMESet = true
+        TransformInfoRequestHelperFactory_FACTORYNAMEValue = "TransformInfoRequestHelperFactory"
+    TransformInfoRequestHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class TransformInfoRequestHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "taghelpers.transform.info.TransformInfoRequestHelper"
-    FACTORYNAME: str = "TransformInfoRequestHelperFactory"
-    
+proc initTransformInfoRequestHelperFactory*(this: TransformInfoRequestHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newTransformInfoRequestHelperFactory*(): TransformInfoRequestHelperFactory =
+    result = TransformInfoRequestHelperFactory()
+    initTransformInfoRequestHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from admin.taghelpers.HelperFactory import HelperFactory
+method getInstance*(this: TransformInfoRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(TransformInfoRequestHelperFactory.FACTORYNAME, TransformInfoRequestHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from admin.taghelpers.HelperFactory import HelperFactory
-
 

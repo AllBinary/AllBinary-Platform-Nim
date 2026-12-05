@@ -40,6 +40,7 @@ method startAll*(this: Advertisements) {.base.}
 method stopAllBanner*(this: Advertisements) {.base.}
 method getBanner*(this: Advertisements, index: int32): AdvertisementProcessorInterface {.base, discardable.}
 method stopAll*(this: Advertisements) {.base.}
+
 import org/allbinary/logic/system/security/licensing/LockedUtil as LockedUtilModule
 export LockedUtilModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

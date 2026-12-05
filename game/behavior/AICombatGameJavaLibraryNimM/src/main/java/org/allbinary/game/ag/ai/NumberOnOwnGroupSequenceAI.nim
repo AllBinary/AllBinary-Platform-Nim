@@ -37,6 +37,7 @@ type
 proc newNumberOnOwnGroupSequenceAI*(numberOnSameTeam: JArray[int32], artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): NumberOnOwnGroupSequenceAI
 proc initNumberOnOwnGroupSequenceAI*(this: NumberOnOwnGroupSequenceAI, numberOnSameTeam: JArray[int32], artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: NumberOnOwnGroupSequenceAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/game/layer/identification/GroupLayerManagerListener as GroupLayerManagerListenerModule
 export GroupLayerManagerListenerModule
 

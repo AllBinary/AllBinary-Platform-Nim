@@ -25,6 +25,7 @@ type
 
 proc newBasicArrayListS*(size: int32): BasicArrayListS
 proc initBasicArrayListS*(this: BasicArrayListS, size: int32)
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

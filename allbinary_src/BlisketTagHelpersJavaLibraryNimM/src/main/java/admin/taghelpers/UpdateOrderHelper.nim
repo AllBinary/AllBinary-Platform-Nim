@@ -1,201 +1,248 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    UpdateOrderHelper* = ref object of TagHelper
+        logUtil*: LogUtil
+        request*: HttpServletRequest
+        entryId*: string
+        orderId*: string
+        userName*: string
+        storeName*: string
+        shipDate*: string
+        orderDate*: string
+        transDate*: string
+        cancelDate*: string
+        status*: string
+        paymentMethod*: string
+        name*: string
+        `type`*: string
+        expiration*: string
+        number*: string
+        encryption*: string
+        billingName*: string
+        billingStreet*: string
+        billingCity*: string
+        billingState*: string
+        billingCode*: string
+        billingCountry*: string
+        shippingName*: string
+        shippingStreet*: string
+        shippingCity*: string
+        shippingState*: string
+        shippingCode*: string
+        shippingCountry*: string
+        shippingMethodName*: string
+        subTotal*: string
+        shippingCost*: string
+        tax*: string
+        total*: string
+        special*: string
+        userComment*: string
+        userCancelComment*: string
+        storeComment*: string
+        storeCancelComment*: string
+
+proc newUpdateOrderHelper*(hashMap: HashMap, pageContext: PageContext): UpdateOrderHelper
+proc initUpdateOrderHelper*(this: UpdateOrderHelper, hashMap: HashMap, pageContext: PageContext)
+method getFormData*(this: UpdateOrderHelper) {.base.}
+method update*(this: UpdateOrderHelper): string {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/address/BillingAddressData as BillingAddressDataModule
+export BillingAddressDataModule
+import org/allbinary/business/user/address/ShippingAddressData as ShippingAddressDataModule
+export ShippingAddressDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderData as OrderDataModule
+export OrderDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
+import org/allbinary/business/user/commerce/money/payment/PaymentData as PaymentDataModule
+export PaymentDataModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodData as ShippingMethodDataModule
+export ShippingMethodDataModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory as OrderHistoryEntityFactoryModule
+export OrderHistoryEntityFactoryModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class UpdateOrderHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.request: HttpServletRequest = None
-        self.entryId: str = None
-        self.orderId: str = None
-        self.userName: str = None
-        self.storeName: str = None
-        self.shipDate: str = None
-        self.orderDate: str = None
-        self.transDate: str = None
-        self.cancelDate: str = None
-        self.status: str = None
-        self.paymentMethod: str = None
-        self.name: str = None
-        self.type_: str = None
-        self.expiration: str = None
-        self.number: str = None
-        self.encryption: str = None
-        self.billingName: str = None
-        self.billingStreet: str = None
-        self.billingCity: str = None
-        self.billingState: str = None
-        self.billingCode: str = None
-        self.billingCountry: str = None
-        self.shippingName: str = None
-        self.shippingStreet: str = None
-        self.shippingCity: str = None
-        self.shippingState: str = None
-        self.shippingCode: str = None
-        self.shippingCountry: str = None
-        self.shippingMethodName: str = None
-        self.subTotal: str = None
-        self.shippingCost: str = None
-        self.tax: str = None
-        self.total: str = None
-        self.special: str = None
-        self.userComment: str = None
-        self.userCancelComment: str = None
-        self.storeComment: str = None
-        self.storeCancelComment: str = None
+# Java field initializers run after the base initializer
+proc initFieldsUpdateOrderHelper(this: UpdateOrderHelper) =
+    this.logUtil = LogUtil.getInstance()
     
+    this.entryId = ""
+    this.orderId = ""
+    this.userName = ""
+    this.storeName = ""
+    this.shipDate = ""
+    this.orderDate = ""
+    this.transDate = ""
+    this.cancelDate = ""
+    this.status = ""
+    this.paymentMethod = ""
+    this.name = ""
+    this.`type` = ""
+    this.expiration = ""
+    this.number = ""
+    this.encryption = ""
+    this.billingName = ""
+    this.billingStreet = ""
+    this.billingCity = ""
+    this.billingState = ""
+    this.billingCode = ""
+    this.billingCountry = ""
+    this.shippingName = ""
+    this.shippingStreet = ""
+    this.shippingCity = ""
+    this.shippingState = ""
+    this.shippingCode = ""
+    this.shippingCountry = ""
+    this.shippingMethodName = ""
+    this.subTotal = ""
+    this.shippingCost = ""
+    this.tax = ""
+    this.total = ""
+    this.special = ""
+    this.userComment = ""
+    this.userCancelComment = ""
+    this.storeComment = ""
+    this.storeCancelComment = ""
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        self.request = pageContext.getRequest()
-        self.getFormData()
-    
+proc initUpdateOrderHelper*(this: UpdateOrderHelper, hashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsUpdateOrderHelper()
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.getFormData()
 
-    def getFormData(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-        from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        self.entryId = self.request.getParameter(EntryData.getInstance().ID)
-        self.orderId = self.request.getParameter(OrderData.ID)
-        self.userName = self.request.getParameter(UserData.USERNAME)
-        self.storeName = self.request.getParameter(StoreFrontData.getInstance().NAME)
-        self.shipDate = self.request.getParameter(OrderHistoryData.SHIPPEDDATE)
-        self.orderDate = self.request.getParameter(OrderHistoryData.ORDERDATE)
-        self.transDate = self.request.getParameter(OrderHistoryData.TRANSDATE)
-        self.cancelDate = self.request.getParameter(OrderHistoryData.CANCELDATE)
-        self.status = self.request.getParameter(OrderHistoryData.STATUS)
-        self.paymentMethod = self.request.getParameter(PaymentData.METHOD)
-        self.name = self.request.getParameter(PaymentData.NAME)
-        self.type_ = self.request.getParameter(PaymentData.TYPE)
-        self.expiration = self.request.getParameter(PaymentData.EXPIRATION)
-        self.number = self.request.getParameter(PaymentData.NUMBER)
-        self.encryption = self.request.getParameter(EntryData.getInstance().ENCRYPTION)
-        self.billingName = self.request.getParameter(BillingAddressData.NAME)
-        self.billingStreet = self.request.getParameter(BillingAddressData.STREET)
-        self.billingCity = self.request.getParameter(BillingAddressData.CITY)
-        self.billingState = self.request.getParameter(BillingAddressData.STATE)
-        self.billingCode = self.request.getParameter(BillingAddressData.CODE)
-        self.billingCountry = self.request.getParameter(BillingAddressData.COUNTRY)
-        self.shippingName = self.request.getParameter(ShippingAddressData.NAME)
-        self.shippingStreet = self.request.getParameter(ShippingAddressData.STREET)
-        self.shippingCity = self.request.getParameter(ShippingAddressData.CITY)
-        self.shippingState = self.request.getParameter(ShippingAddressData.STATE)
-        self.shippingCode = self.request.getParameter(ShippingAddressData.CODE)
-        self.shippingCountry = self.request.getParameter(ShippingAddressData.COUNTRY)
-        self.shippingMethodName = self.request.getParameter(ShippingMethodData.NAME)
-        self.subTotal = self.request.getParameter(OrderHistoryData.SUBTOTAL)
-        self.shippingCost = self.request.getParameter(OrderHistoryData.SHIPPINGCOST)
-        self.tax = self.request.getParameter(OrderHistoryData.TAX)
-        self.total = self.request.getParameter(OrderHistoryData.TOTAL)
-        self.special = self.request.getParameter(EntryData.getInstance().SPECIAL)
-        self.userComment = self.request.getParameter(OrderData.CUSTOMERCOMMENT)
-        self.userCancelComment = self.request.getParameter(OrderData.CUSTOMERCANCELCOMMENT)
-        self.storeComment = self.request.getParameter(OrderData.STORECOMMENT)
-        self.storeCancelComment = self.request.getParameter(OrderData.STORECANCELCOMMENT)
-    
+proc newUpdateOrderHelper*(hashMap: HashMap, pageContext: PageContext): UpdateOrderHelper =
+    result = UpdateOrderHelper()
+    initUpdateOrderHelper(result, hashMap, pageContext)
 
-    def update(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-        from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-        from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-        from org.allbinary.logic.StdUtil import StdUtil
+method getFormData*(this: UpdateOrderHelper) {.base.} =
+        this.entryId = this.request.getParameter(EntryData.getInstance().ID)
+        this.orderId = this.request.getParameter(OrderData.ID)
+        this.userName = this.request.getParameter(UserData.USERNAME)
+        this.storeName = this.request.getParameter(StoreFrontData.getInstance().NAME)
+        this.shipDate = this.request.getParameter(OrderHistoryData.SHIPPEDDATE)
+        this.orderDate = this.request.getParameter(OrderHistoryData.ORDERDATE)
+        this.transDate = this.request.getParameter(OrderHistoryData.TRANSDATE)
+        this.cancelDate = this.request.getParameter(OrderHistoryData.CANCELDATE)
+        this.status = this.request.getParameter(OrderHistoryData.STATUS)
+        this.paymentMethod = this.request.getParameter(PaymentData.METHOD)
+        this.name = this.request.getParameter(PaymentData.NAME)
+        this.`type` = this.request.getParameter(PaymentData.TYPE)
+        this.expiration = this.request.getParameter(PaymentData.EXPIRATION)
+        this.number = this.request.getParameter(PaymentData.NUMBERStatic)
+        this.encryption = this.request.getParameter(EntryData.getInstance().ENCRYPTION)
+        this.billingName = this.request.getParameter(BillingAddressData.NAME)
+        this.billingStreet = this.request.getParameter(BillingAddressData.STREET)
+        this.billingCity = this.request.getParameter(BillingAddressData.CITY)
+        this.billingState = this.request.getParameter(BillingAddressData.STATE)
+        this.billingCode = this.request.getParameter(BillingAddressData.CODE)
+        this.billingCountry = this.request.getParameter(BillingAddressData.COUNTRY)
+        this.shippingName = this.request.getParameter(ShippingAddressData.NAME)
+        this.shippingStreet = this.request.getParameter(ShippingAddressData.STREET)
+        this.shippingCity = this.request.getParameter(ShippingAddressData.CITY)
+        this.shippingState = this.request.getParameter(ShippingAddressData.STATE)
+        this.shippingCode = this.request.getParameter(ShippingAddressData.CODE)
+        this.shippingCountry = this.request.getParameter(ShippingAddressData.COUNTRY)
+        this.shippingMethodName = this.request.getParameter(ShippingMethodData.NAME)
+        this.subTotal = this.request.getParameter(OrderHistoryData.SUBTOTAL)
+        this.shippingCost = this.request.getParameter(OrderHistoryData.SHIPPINGCOST)
+        this.tax = this.request.getParameter(OrderHistoryData.TAX)
+        this.total = this.request.getParameter(OrderHistoryData.TOTAL)
+        this.special = this.request.getParameter(EntryData.getInstance().SPECIAL)
+        this.userComment = this.request.getParameter(OrderData.CUSTOMERCOMMENT)
+        this.userCancelComment = this.request.getParameter(OrderData.CUSTOMERCANCELCOMMENT)
+        this.storeComment = this.request.getParameter(OrderData.STORECOMMENT)
+        this.storeCancelComment = this.request.getParameter(OrderData.STORECANCELCOMMENT)
+
+method update*(this: UpdateOrderHelper): string {.base, discardable.} =
         try:
-            success: str = "Successful update"
-            orderHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            orderHashMap.put(EntryData.getInstance().ID, self.entryId)
-            orderHashMap.put(OrderData.ID, self.orderId)
-            orderHashMap.put(UserData.USERNAME, self.userName)
-            orderHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
-            orderHashMap.put(OrderHistoryData.SHIPPEDDATE, self.shipDate)
-            orderHashMap.put(OrderHistoryData.ORDERDATE, self.orderDate)
-            orderHashMap.put(OrderHistoryData.TRANSDATE, self.transDate)
-            orderHashMap.put(OrderHistoryData.CANCELDATE, self.cancelDate)
-            orderHashMap.put(OrderHistoryData.STATUS, self.status)
-            orderHashMap.put(PaymentData.METHOD, self.paymentMethod)
-            orderHashMap.put(PaymentData.NAME, self.name)
-            orderHashMap.put(PaymentData.TYPE, self.type_)
-            orderHashMap.put(PaymentData.EXPIRATION, self.expiration)
-            orderHashMap.put(BillingAddressData.NAME, self.billingName)
-            orderHashMap.put(BillingAddressData.STREET, self.billingStreet)
-            orderHashMap.put(BillingAddressData.CITY, self.billingCity)
-            orderHashMap.put(BillingAddressData.STATE, self.billingState)
-            orderHashMap.put(BillingAddressData.CODE, self.billingCode)
-            orderHashMap.put(BillingAddressData.COUNTRY, self.billingCountry)
-            orderHashMap.put(ShippingAddressData.NAME, self.shippingName)
-            orderHashMap.put(ShippingAddressData.STREET, self.shippingStreet)
-            orderHashMap.put(ShippingAddressData.CITY, self.shippingCity)
-            orderHashMap.put(ShippingAddressData.STATE, self.shippingState)
-            orderHashMap.put(ShippingAddressData.CODE, self.shippingCode)
-            orderHashMap.put(ShippingAddressData.COUNTRY, self.shippingCountry)
-            orderHashMap.put(ShippingMethodData.NAME, self.shippingMethodName)
-            orderHashMap.put(OrderHistoryData.SUBTOTAL, self.subTotal)
-            orderHashMap.put(OrderHistoryData.SHIPPINGCOST, self.shippingCost)
-            orderHashMap.put(OrderHistoryData.TAX, self.tax)
-            orderHashMap.put(OrderHistoryData.TOTAL, self.total)
-            orderHashMap.put(EntryData.getInstance().SPECIAL, self.special)
-            orderHashMap.put(OrderData.CUSTOMERCOMMENT, self.userComment)
-            orderHashMap.put(OrderData.CUSTOMERCANCELCOMMENT, self.userCancelComment)
-            orderHashMap.put(OrderData.STORECOMMENT, self.storeComment)
-            orderHashMap.put(OrderData.STORECANCELCOMMENT, self.storeCancelComment)
-            whereHashMap.put(OrderData.ID, self.orderId)
+            var success: string = "Successful update"
+            var orderHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
+            orderHashMap.put(EntryData.getInstance().ID, this.entryId)
+            orderHashMap.put(OrderData.ID, this.orderId)
+            orderHashMap.put(UserData.USERNAME, this.userName)
+            orderHashMap.put(StoreFrontData.getInstance().NAME, this.storeName)
+            orderHashMap.put(OrderHistoryData.SHIPPEDDATE, this.shipDate)
+            orderHashMap.put(OrderHistoryData.ORDERDATE, this.orderDate)
+            orderHashMap.put(OrderHistoryData.TRANSDATE, this.transDate)
+            orderHashMap.put(OrderHistoryData.CANCELDATE, this.cancelDate)
+            orderHashMap.put(OrderHistoryData.STATUS, this.status)
+            orderHashMap.put(PaymentData.METHOD, this.paymentMethod)
+            orderHashMap.put(PaymentData.NAME, this.name)
+            orderHashMap.put(PaymentData.TYPE, this.`type`)
+            orderHashMap.put(PaymentData.EXPIRATION, this.expiration)
+            orderHashMap.put(BillingAddressData.NAME, this.billingName)
+            orderHashMap.put(BillingAddressData.STREET, this.billingStreet)
+            orderHashMap.put(BillingAddressData.CITY, this.billingCity)
+            orderHashMap.put(BillingAddressData.STATE, this.billingState)
+            orderHashMap.put(BillingAddressData.CODE, this.billingCode)
+            orderHashMap.put(BillingAddressData.COUNTRY, this.billingCountry)
+            orderHashMap.put(ShippingAddressData.NAME, this.shippingName)
+            orderHashMap.put(ShippingAddressData.STREET, this.shippingStreet)
+            orderHashMap.put(ShippingAddressData.CITY, this.shippingCity)
+            orderHashMap.put(ShippingAddressData.STATE, this.shippingState)
+            orderHashMap.put(ShippingAddressData.CODE, this.shippingCode)
+            orderHashMap.put(ShippingAddressData.COUNTRY, this.shippingCountry)
+            orderHashMap.put(ShippingMethodData.NAME, this.shippingMethodName)
+            orderHashMap.put(OrderHistoryData.SUBTOTAL, this.subTotal)
+            orderHashMap.put(OrderHistoryData.SHIPPINGCOST, this.shippingCost)
+            orderHashMap.put(OrderHistoryData.TAX, this.tax)
+            orderHashMap.put(OrderHistoryData.TOTAL, this.total)
+            orderHashMap.put(EntryData.getInstance().SPECIAL, this.special)
+            orderHashMap.put(OrderData.CUSTOMERCOMMENT, this.userComment)
+            orderHashMap.put(OrderData.CUSTOMERCANCELCOMMENT, this.userCancelComment)
+            orderHashMap.put(OrderData.STORECOMMENT, this.storeComment)
+            orderHashMap.put(OrderData.STORECANCELCOMMENT, this.storeCancelComment)
+            whereHashMap.put(OrderData.ID, this.orderId)
             OrderHistoryEntityFactory.getInstance().update(whereHashMap, orderHashMap)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "update()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to update order table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to update order table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.address.BillingAddressData import BillingAddressData
-# from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-# from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-# from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-# from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when declared(newUpdateOrderHelperHook2):
+    newUpdateOrderHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): TagHelper = newUpdateOrderHelper(hashMap, pageContext)
 

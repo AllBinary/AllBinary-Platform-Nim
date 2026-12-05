@@ -1,150 +1,151 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Vector as VectorModule
+export VectorModule
 
-from java.util.Vector import Vector
+type
+    ABVector* = ref object of Vector
+
+proc newABVector*(): ABVector
+method ensureCapacity*(this: ABVector, minCapacity: int32)
+method capacity*(this: ABVector): int32 {.discardable.}
+method size*(this: ABVector): int32 {.discardable.}
+method isEmpty*(this: ABVector): bool {.discardable.}
+method contains*(this: ABVector, obj: JObject): bool {.discardable.}
+method indexOf*(this: ABVector, obj: JObject): int32 {.discardable.}
+method lastIndexOf*(this: ABVector, obj: JObject): int32 {.discardable.}
+method elementAt*(this: ABVector, index: int32): JObject {.discardable.}
+method firstElement*(this: ABVector): JObject {.discardable.}
+method lastElement*(this: ABVector): JObject {.discardable.}
+method setElementAt*(this: ABVector, obj: JObject, index: int32)
+method removeElementAt*(this: ABVector, index: int32)
+method addElement*(this: ABVector, obj: JObject)
+method insertElementAt*(this: ABVector, obj: JObject, index: int32)
+method removeElement*(this: ABVector, obj: JObject): bool {.discardable.}
+method removeAllElements*(this: ABVector)
+method clone*(this: ABVector): JObject {.discardable.}
+method toArray*(this: ABVector): JArray[JObject] {.discardable.}
+method set*(this: ABVector, index: int32, element: JObject): JObject {.discardable.}
+method add*(this: ABVector, element: JObject): bool {.discardable.}
+method remove*(this: ABVector, obj: JObject): bool {.discardable.}
+method add*(this: ABVector, index: int32, element: JObject)
+method remove*(this: ABVector, index: int32): JObject {.discardable.}
+method clear*(this: ABVector)
+method equals*(this: ABVector, obj: JObject): bool {.discardable.}
+method hashCode*(this: ABVector): int32 {.discardable.}
+method toString*(this: ABVector): string {.discardable.}
+method removeRange*(this: ABVector, fromIndex: int32, toIndex: int32)
 
 
-class ABVector(Vector):
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initABVector*(this: ABVector) =
+    when declared(initVector): initVector(this)
 
-    def ensureCapacity(self, minCapacity: int) -> None:
-        super().ensureCapacity(minCapacity)
-    
+proc newABVector*(): ABVector =
+    result = ABVector()
+    initABVector(result)
 
-    def capacity(self) -> int:
-        return super().capacity()
-    
+method ensureCapacity*(this: ABVector, minCapacity: int32) =
+        jSuperStatement(procCall Vector(this).ensureCapacity(minCapacity))
 
-    def size(self) -> int:
-        return super().size()
-    
+method capacity*(this: ABVector): int32 {.discardable.} =
+        return procCall Vector(this).capacity()
 
-    def isEmpty(self) -> bool:
-        return super().isEmpty()
-    
+method size*(this: ABVector): int32 {.discardable.} =
+        return procCall Vector(this).size()
 
-    def contains(self, obj: object) -> bool:
-        return super().contains(obj)
-    
+method isEmpty*(this: ABVector): bool {.discardable.} =
+        return procCall Vector(this).isEmpty()
 
-    def indexOf(self, obj: object) -> int:
-        return super().indexOf(obj)
-    
+method contains*(this: ABVector, obj: JObject): bool {.discardable.} =
+        return procCall Vector(this).contains(obj)
 
-    def lastIndexOf(self, obj: object) -> int:
-        return super().lastIndexOf(obj)
-    
+method indexOf*(this: ABVector, obj: JObject): int32 {.discardable.} =
+        return procCall Vector(this).indexOf(obj)
 
-    def elementAt(self, index: int) -> E:
-        return super().elementAt(index)
-    
+method lastIndexOf*(this: ABVector, obj: JObject): int32 {.discardable.} =
+        return procCall Vector(this).lastIndexOf(obj)
 
-    def firstElement(self) -> E:
-        return super().firstElement()
-    
+method elementAt*(this: ABVector, index: int32): JObject {.discardable.} =
+        return procCall Vector(this).elementAt(index)
 
-    def lastElement(self) -> E:
-        return super().lastElement()
-    
+method firstElement*(this: ABVector): JObject {.discardable.} =
+        return procCall Vector(this).firstElement()
 
-    def setElementAt(self, obj: E, index: int) -> None:
-        super().setElementAt(obj, index)
-    
+method lastElement*(this: ABVector): JObject {.discardable.} =
+        return procCall Vector(this).lastElement()
 
-    def removeElementAt(self, index: int) -> None:
-        super().removeElementAt(index)
-    
+method setElementAt*(this: ABVector, obj: JObject, index: int32) =
+        jSuperStatement(procCall Vector(this).setElementAt(obj, index))
 
-    def addElement(self, obj: E) -> None:
-        super().addElement(obj)
-    
+method removeElementAt*(this: ABVector, index: int32) =
+        jSuperStatement(procCall Vector(this).removeElementAt(index))
 
-    def insertElementAt(self, obj: E, index: int) -> None:
-        super().insertElementAt(obj, index)
-    
+method addElement*(this: ABVector, obj: JObject) =
+        jSuperStatement(procCall Vector(this).addElement(obj))
 
-    def removeElement(self, obj: object) -> bool:
-        return super().removeElement(obj)
-    
+method insertElementAt*(this: ABVector, obj: JObject, index: int32) =
+        jSuperStatement(procCall Vector(this).insertElementAt(obj, index))
 
-    def removeAllElements(self) -> None:
-        super().removeAllElements()
-    
+method removeElement*(this: ABVector, obj: JObject): bool {.discardable.} =
+        return procCall Vector(this).removeElement(obj)
 
-    def clone(self) -> object:
-        return super().clone()
-    
+method removeAllElements*(this: ABVector) =
+        jSuperStatement(procCall Vector(this).removeAllElements())
 
-    def toArray(self) -> list[object]:
-        return super().toArray()
-    
+method clone*(this: ABVector): JObject {.discardable.} =
+        return procCall Vector(this).clone()
 
-    def set(self, index: int, element: E) -> E:
-        return super().set(index, element)
-    
+method toArray*(this: ABVector): JArray[JObject] {.discardable.} =
+        return procCall Vector(this).toArray()
 
-    def add(self, element: E) -> bool:
-        return super().add(element)
-    
+method set*(this: ABVector, index: int32, element: JObject): JObject {.discardable.} =
+        return procCall Vector(this).set(index, element)
 
-    def remove(self, obj: object) -> bool:
-        return super().remove(obj)
-    
+method add*(this: ABVector, element: JObject): bool {.discardable.} =
+        return procCall Vector(this).add(element)
 
-    # Java overloaded method: Python keeps the last definition
-    def add(self, index: int, element: E) -> None:
-        super().add(index, element)
-    
+method remove*(this: ABVector, obj: JObject): bool {.discardable.} =
+        return procCall Vector(this).remove(obj)
 
-    # Java overloaded method: Python keeps the last definition
-    def remove(self, index: int) -> E:
-        return super().remove(index)
-    
+method add*(this: ABVector, index: int32, element: JObject) =
+        jSuperStatement(procCall Vector(this).add(index, element))
 
-    def clear(self) -> None:
-        super().clear()
-    
+method remove*(this: ABVector, index: int32): JObject {.discardable.} =
+        return procCall Vector(this).remove(index)
 
-    def equals(self, obj: object) -> bool:
-        return super().equals(obj)
+method clear*(this: ABVector) =
+        jSuperStatement(procCall Vector(this).clear())
 
-    def __eq__(self, other: object) -> bool:
-        return self.equals(other)
-    
+method equals*(this: ABVector, obj: JObject): bool {.discardable.} =
+        return procCall Vector(this).equals(obj)
 
-    def hashCode(self) -> int:
-        return super().hashCode()
+method hashCode*(this: ABVector): int32 {.discardable.} =
+        return procCall Vector(this).hashCode()
 
-    def __hash__(self) -> int:
-        return self.hashCode()
-    
+method toString*(this: ABVector): string {.discardable.} =
+        return procCall Vector(this).toString()
 
-    def toString(self) -> str:
-        return str(super())
+method removeRange*(this: ABVector, fromIndex: int32, toIndex: int32) =
+        jSuperStatement(procCall Vector(this).removeRange(fromIndex, toIndex))
 
-    def __str__(self) -> str:
-        return self.toString()
-    
-
-    def removeRange(self, fromIndex: int, toIndex: int) -> None:
-        super().removeRange(fromIndex, toIndex)
-# from jsinterop.annotations.JsType import JsType
-
+when declared(newABVectorHook0):
+    newABVectorHook0 = proc (): Vector = newABVector()
 

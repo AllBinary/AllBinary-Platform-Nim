@@ -1,129 +1,154 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.basket
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    BasketView* = ref object of HttpStoreComponentView
+        logUtilOfBasketView*: LogUtil
+        request*: HttpServletRequest
+
+converter jAsDomNodeInterface*(value: BasketView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newBasketView*(transformInfoInterface: TransformInfoInterface): BasketView
+proc initBasketView*(this: BasketView, transformInfoInterface: TransformInfoInterface)
+method toXmlNode*(this: BasketView, document: Document): Node {.base, discardable.}
+method addDomNodeInterfaces*(this: BasketView) {.base.}
+method view*(this: BasketView): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketData as BasketDataModule
+export BasketDataModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketInterface as BasketInterfaceModule
+export BasketInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemView as BasicItemViewModule
+export BasicItemViewModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasketView(HttpStoreComponentView, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.request: HttpServletRequest = None
+# Java field initializers run after the base initializer
+proc initFieldsBasketView(this: BasketView) =
+    this.logUtilOfBasketView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.request = self.getPageContext().getRequest()
-    
+proc initBasketView*(this: BasketView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsBasketView()
+        this.request = HttpServletRequest(JObject(this.getPageContext().getRequest()))
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc newBasketView*(transformInfoInterface: TransformInfoInterface): BasketView =
+    result = BasketView()
+    initBasketView(result, transformInfoInterface)
+
+method toXmlNode*(this: BasketView, document: Document): Node {.base, discardable.} =
         try:
-            inventoryEntity: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            basketInterface: BasketInterface = self.getWeblisketSession().getOrder().getBasket()
-            basketNode: Node = document.createElement(BasketData.BASKET)
-            itemsAndNumberInBasket: HashMap = basketInterface.getItems()
-            numberOfResults: int = 1
-            items: Set = itemsAndNumberInBasket.keySet()
-            productArray: list[object] = items.toArray()
-            size: int = len(productArray)
-            for index in range(0, size):
-                product: str = str(productArray[index])
-                itemInterface: ItemInterface = inventoryEntity.getItem(product)
-                if itemInterface is not None:
-                    basicItemView: BasicItemView = BasicItemView(itemInterface, BasicArrayListD())
-                    node: Node = basicItemView.toXmlNode(document)
-                    numberInBasket: str = str(basketInterface.getNumberOf(product))
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTALINBASKET, numberInBasket))
-                    itemPrice: Money = itemInterface.getPrice()
-                    itemTotal: Money = Money(itemPrice)
-                    itemTotal.multiply(int(basketInterface.getNumberOf(product)))
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTAL, str(itemTotal)))
-                    basketNode.appendChild(node)
-                else:
-                    self.logUtil.putF("Product Failed: " + product, self, "toXmlNode")
-                numberOfResults += 1
-            totalNumberNode: Node = document.createElement(SearchData.TOTAL_NUMBER_ITEMS)
-            totalNumberTextNode: Node = document.createTextNode(str(basketInterface.getNumberOfItems()))
+            var inventoryEntity: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            var basketInterface: BasketInterface = this.getWeblisketSession().getOrder().getBasket()
+            var basketNode: Node = document.createElement(BasketData.BASKET)
+            var itemsAndNumberInBasket: HashMap = basketInterface.getItems()
+            var numberOfResults: int32 = 1
+            var items: Set = itemsAndNumberInBasket.keySet()
+            let productArray: JArray[JObject] = items.toArray()
+            let size: int32 = productArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var product: string = jNewString(jstr(productArray[index]))
+                    var itemInterface: ItemInterface = inventoryEntity.getItem(product)
+                    if (not jIsNil(itemInterface)):
+                        var basicItemView: BasicItemView = newBasicItemView(itemInterface, newBasicArrayListD())
+                        var node: Node = basicItemView.toXmlNode(document)
+                        var numberInBasket: string = basketInterface.getNumberOf(product).toString()
+                        node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTALINBASKET, numberInBasket))
+                        var itemPrice: Money = itemInterface.getPrice()
+                        var itemTotal: Money = newMoney(itemPrice)
+                        itemTotal.multiply(basketInterface.getNumberOf(product).intValue())
+                        node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTAL, itemTotal.toString()))
+                        basketNode.appendChild(node)
+                        discard
+                    else:
+                        this.logUtilOfBasketView.putF(jstr("Product Failed: ") & jstr(product), this, "toXmlNode")
+                    numberOfResults = numberOfResults +% 1
+            var totalNumberNode: Node = document.createElement(SearchData.TOTAL_NUMBER_ITEMS)
+            var totalNumberTextNode: Node = document.createTextNode(basketInterface.getNumberOfItems().toString())
             totalNumberNode.appendChild(totalNumberTextNode)
-            totalWeightNode: Node = document.createElement(BasketData.TOTALWEIGHT)
-            totalWeightTextNode: Node = document.createTextNode(str(basketInterface.getTotalWeight()))
+            var totalWeightNode: Node = document.createElement(BasketData.TOTALWEIGHT)
+            var totalWeightTextNode: Node = document.createTextNode(basketInterface.getTotalWeight().toString())
             totalWeightNode.appendChild(totalWeightTextNode)
-            subTotalNode: Node = document.createElement(BasketData.SUBTOTAL)
-            subTotalTextNode: Node = document.createTextNode(str(basketInterface.getSubTotal()))
+            var subTotalNode: Node = document.createElement(BasketData.SUBTOTAL)
+            var subTotalTextNode: Node = document.createTextNode(basketInterface.getSubTotal().toString())
             subTotalNode.appendChild(subTotalTextNode)
             basketNode.appendChild(totalNumberNode)
             basketNode.appendChild(totalWeightNode)
             basketNode.appendChild(subTotalNode)
             return basketNode
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtilOfBasketView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
             raise e
-    
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method addDomNodeInterfaces*(this: BasketView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: BasketView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfBasketView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-# from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchData import SearchData
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newBasketViewHook1):
+    newBasketViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newBasketView(transformInfoInterface)
 

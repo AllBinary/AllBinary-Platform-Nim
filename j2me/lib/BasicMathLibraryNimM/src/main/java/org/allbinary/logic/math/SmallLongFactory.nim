@@ -38,6 +38,7 @@ method init*(this: SmallLongFactory) {.base.}
 method getInstanceNoThrow*(this: SmallLongFactory, index: int64): int64 {.base, discardable.}
 method getString*(this: SmallLongFactory, index: int32): string {.base, discardable.}
 
+
 var SmallLongFactory_instanceValue: SmallLongFactory
 var SmallLongFactory_instanceSet = false
 proc instance*(t: typedesc[SmallLongFactory]): SmallLongFactory =
@@ -46,12 +47,13 @@ proc instance*(t: typedesc[SmallLongFactory]): SmallLongFactory =
         SmallLongFactory_instanceValue = newSmallLongFactory()
     SmallLongFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSmallLongFactory(this: SmallLongFactory) =
     this.NEGATIVE_MAX = 500
     this.POSITIVE_MAX = 0x2D1
     this.INTEGER_ARRAY = newJArray[int64](this.NEGATIVE_MAX +% this.POSITIVE_MAX, default(int64))
-    this.STRING_ARRAY = newJArray[string](this.NEGATIVE_MAX +% this.POSITIVE_MAX, default(string))
+    this.STRING_ARRAY = newJArray[system.string](this.NEGATIVE_MAX +% this.POSITIVE_MAX, "")
     this.MIN = 0
     this.lastMin = 0
     this.lastNegativeMin = 0
@@ -111,4 +113,10 @@ method getString*(this: SmallLongFactory, index: int32): string {.base, discarda
         if (jIsNil(this.STRING_ARRAY[i])):
             this.STRING_ARRAY[i] = this.INTEGER_ARRAY[i].toString()
         return this.STRING_ARRAY[i]
+
+when defined(jStaticCheck):
+    proc jStaticCheckSmallLongFactory() {.used.} =
+        discard SmallLongFactory.getInstance()
+        discard SmallLongFactory.instance
+
 

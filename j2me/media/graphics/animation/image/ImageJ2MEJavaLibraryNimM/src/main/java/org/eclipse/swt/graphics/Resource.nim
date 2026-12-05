@@ -12,6 +12,7 @@ method dispose*(this: Resource) {.base.}
 method isDisposed*(this: Resource): bool {.base, discardable.}
 
 
+
 proc initResource*(this: Resource) =
     discard
 

@@ -1,45 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ContextConfigurationData* = ref object of JObject
+        NAME*: string
+        UNCRYPTED_EXTENSION*: string
+        ENCRYPTED_EXTENSION*: string
+
+proc newContextConfigurationData*(): ContextConfigurationData
+proc initContextConfigurationData*(this: ContextConfigurationData)
+proc getInstance*(t: typedesc[ContextConfigurationData]): ContextConfigurationData {.discardable.}
+
+import org/allbinary/logic/io/file/CommonDataFileStrings as CommonDataFileStringsModule
+export CommonDataFileStringsModule
+
+var ContextConfigurationData_instanceValue: ContextConfigurationData
+var ContextConfigurationData_instanceSet = false
+proc instance*(t: typedesc[ContextConfigurationData]): ContextConfigurationData =
+    if not ContextConfigurationData_instanceSet:
+        ContextConfigurationData_instanceSet = true
+        ContextConfigurationData_instanceValue = newContextConfigurationData()
+    ContextConfigurationData_instanceValue
 
 
-class ContextConfigurationData:
-    instance: ContextConfigurationData = None
+# Java field initializers run after the base initializer
+proc initFieldsContextConfigurationData(this: ContextConfigurationData) =
+    this.NAME = "CONTEXT_CONFIGURATION_NAME"
+    this.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
+    this.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-        self.NAME: str = "CONTEXT_CONFIGURATION_NAME"
-        self.UNCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
-        self.ENCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
-    
-
-    @staticmethod
-    def getInstance() -> ContextConfigurationData:
+proc getInstance*(t: typedesc[ContextConfigurationData]): ContextConfigurationData {.discardable.} =
         return ContextConfigurationData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-# from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
+proc initContextConfigurationData*(this: ContextConfigurationData) =
+        this.initFieldsContextConfigurationData()
+        discard
 
+proc newContextConfigurationData*(): ContextConfigurationData =
+    result = ContextConfigurationData()
+    initContextConfigurationData(result)
 
-def _ContextConfigurationData_instance() -> object:
-    return ContextConfigurationData()
+when defined(jStaticCheck):
+    proc jStaticCheckContextConfigurationData() {.used.} =
+        discard ContextConfigurationData.getInstance()
+        discard ContextConfigurationData.instance
 
-lazy_static(ContextConfigurationData, "instance", _ContextConfigurationData_instance)
 

@@ -1,151 +1,166 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.loader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+export ClassLoaderModule
+import java/lang/reflect/Constructor as ConstructorModule
+export ConstructorModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbeFactory* = ref object of JObject
+        logUtil*: LogUtil
+        useCustomLoader*: bool
+
+proc newAbeFactory*(): AbeFactory
+proc initAbeFactory*(this: AbeFactory)
+proc getInstance*(t: typedesc[AbeFactory]): AbeFactory {.discardable.}
+method getInstance*(this: AbeFactory, abeClientInformation: AbeClientInformationInterface, className: string): JObject {.base, discardable.}
+method getInstance*(this: AbeFactory, abeClientInformation: AbeClientInformationInterface, className: string, classes: JArray[string], params: JArray[JObject]): JObject {.base, discardable.}
+method getClass*(this: AbeFactory, abeClientInformation: AbeClientInformationInterface, className: string): string {.base, discardable.}
+
+import org/allbinary/logic/java/anyType/ConstructorUtil as ConstructorUtilModule
+export ConstructorUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/AbKeys as AbKeysModule
+export AbKeysModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/system/loader/WebappClassLoaderInfo as WebappClassLoaderInfoModule
+export WebappClassLoaderInfoModule
+import org/allbinary/logic/system/loader/AbeClassLoader as AbeClassLoaderModule
+export AbeClassLoaderModule
+
+var AbeFactory_instanceValue: AbeFactory
+var AbeFactory_instanceSet = false
+proc instance*(t: typedesc[AbeFactory]): AbeFactory =
+    if not AbeFactory_instanceSet:
+        AbeFactory_instanceSet = true
+        AbeFactory_instanceValue = newAbeFactory()
+    AbeFactory_instanceValue
 
 
-class AbeFactory:
-    instance: AbeFactory = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsAbeFactory(this: AbeFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.useCustomLoader = false
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.useCustomLoader: bool = False
-    
-
-    @staticmethod
-    def getInstance() -> AbeFactory:
+proc getInstance*(t: typedesc[AbeFactory]): AbeFactory {.discardable.} =
         return AbeFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAbeFactory*(this: AbeFactory) =
+        this.initFieldsAbeFactory()
+        discard
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, className: str) -> object:
-        with self._lock:
-            return self._getInstance_unlocked(abeClientInformation, className)
+proc newAbeFactory*(): AbeFactory =
+    result = AbeFactory()
+    initAbeFactory(result)
 
-    def _getInstance_unlocked(self, abeClientInformation: AbeClientInformationInterface, className: str) -> object:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: AbeFactory, abeClientInformation: AbeClientInformationInterface, className: string): JObject {.base, discardable.} =
         try:
-            return self.getClass(abeClientInformation, className).newInstance()
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
-            return None
-    
+            return this.getClass(abeClientInformation, className).newInstance()
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    this.logUtil.put(jstr("Failure for: ") & jstr(className), this, "getInstance(classname)", e)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    this.logUtil.put(jstr("Failure for: ") & jstr(className), this, "getInstance(classname)", e)
+                return nil
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, className: str, classes: list[type], params: list[object]) -> object:
-        with self._lock:
-            return self._getInstance_unlocked(abeClientInformation, className, classes, params)
-
-    def _getInstance_unlocked(self, abeClientInformation: AbeClientInformationInterface, className: str, classes: list[type], params: list[object]) -> object:
-        from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
-        from org.allbinary.logic.system.loader.AbeClassLoader import AbeClassLoader
-        from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.AbKeys import AbKeys
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.string.CommonSeps import CommonSeps
-        constructor: Constructor = None
+method getInstance*(this: AbeFactory, abeClientInformation: AbeClientInformationInterface, className: string, classes: JArray[string], params: JArray[JObject]): JObject {.base, discardable.} =
+        var constructor: Constructor = nil
         try:
-            parent: ClassLoader = WebappClassLoaderInfo.getLoader()
-            if self.useCustomLoader:
-                loader: ClassLoader = AbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
-                myClass: type = loader.loadClass(className)
+            var parent: ClassLoader = WebappClassLoaderInfo.getLoader()
+            if this.useCustomLoader:
+                var loader: ClassLoader = newAbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
+                var myClass: string = loader.loadClass(className)
                 constructor = myClass.getConstructor(classes)
                 return constructor.newInstance(params)
             else:
-                myClass: type = parent.loadClass(className)
+                var myClass: string = parent.loadClass(className)
                 constructor = myClass.getConstructor(classes)
                 return constructor.newInstance(params)
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append("Failure for: ")
-                stringBuffer.append(className)
-                stringBuffer.append(CommonSeps.getInstance().SPACE)
-                stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
-                self.logUtil.put(str(stringBuffer), self, "getInstance(className,params)", e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append("Failure for: ")
-                stringBuffer.append(className)
-                stringBuffer.append(CommonSeps.getInstance().SPACE)
-                stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
-                self.logUtil.put(str(stringBuffer), self, "getInstance(className,params)", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    var stringBuffer: StringMaker = newStringMaker()
+                    stringBuffer.append("Failure for: ")
+                    stringBuffer.append(className)
+                    stringBuffer.append(CommonSeps.getInstance().SPACE)
+                    stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
+                    this.logUtil.put(stringBuffer.toString(), this, "getInstance(className,params)", e)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    var stringBuffer: StringMaker = newStringMaker()
+                    stringBuffer.append("Failure for: ")
+                    stringBuffer.append(className)
+                    stringBuffer.append(CommonSeps.getInstance().SPACE)
+                    stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
+                    this.logUtil.put(stringBuffer.toString(), this, "getInstance(className,params)", e)
+                return nil
 
-    # throws LicensingException
-    def getClass(self, abeClientInformation: AbeClientInformationInterface, className: str) -> type:
-        with self._lock:
-            return self._getClass_unlocked(abeClientInformation, className)
-
-    def _getClass_unlocked(self, abeClientInformation: AbeClientInformationInterface, className: str) -> type:
-        from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
-        from org.allbinary.logic.system.loader.AbeClassLoader import AbeClassLoader
-        from org.allbinary.logic.system.security.AbKeys import AbKeys
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getClass*(this: AbeFactory, abeClientInformation: AbeClientInformationInterface, className: string): string {.base, discardable.} =
         try:
-            parent: ClassLoader = WebappClassLoaderInfo.getLoader()
-            if self.useCustomLoader:
-                loader: ClassLoader = AbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
-                c: type = loader.loadClass(className)
+            var parent: ClassLoader = WebappClassLoaderInfo.getLoader()
+            if this.useCustomLoader:
+                var loader: ClassLoader = newAbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
+                var c: string = loader.loadClass(className)
                 return c
             else:
-                c: type = parent.loadClass(className)
+                var c: string = parent.loadClass(className)
                 return c
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getClass(className)", e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getClass(className)", e)
-            return None
-# from java.lang.reflect.Constructor import Constructor
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.AbKeys import AbKeys
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.string.CommonSeps import CommonSeps
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    this.logUtil.put(jstr("Failure for: ") & jstr(className), this, "getClass(className)", e)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                    this.logUtil.put(jstr("Failure for: ") & jstr(className), this, "getClass(className)", e)
+                return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbeFactory() {.used.} =
+        discard AbeFactory.getInstance()
+        discard AbeFactory.instance
 
-def _AbeFactory_instance() -> object:
-    return AbeFactory()
-
-lazy_static(AbeFactory, "instance", _AbeFactory_instance)
 

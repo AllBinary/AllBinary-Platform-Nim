@@ -1,36 +1,35 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom.document
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface as DomDocumentMappingInterfaceModule
+export DomDocumentMappingInterfaceModule
+
+type
+    DomDocumentQueueInterface* = ref object of JObject
+
+proc newDomDocumentQueueInterface*(): DomDocumentQueueInterface = DomDocumentQueueInterface()
 
 
 
-# Java interface
-class DomDocumentQueueInterface:
-    
+method offer*(this: DomDocumentQueueInterface, domDocumentMappingInterface: DomDocumentMappingInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "offer")
 
-    # throws Exception
-    def offer(self, domDocumentMappingInterface: DomDocumentMappingInterface) -> bool:
-        from org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def remove(self) -> DomDocumentMappingInterface:
-        from org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
-        raise NotImplementedError()
-# from org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
-
+method remove*(this: DomDocumentQueueInterface): DomDocumentMappingInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "remove")
 

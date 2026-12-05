@@ -1,561 +1,532 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/lang/ClassLoader as ClassLoaderModule
+import java/net/URI as URIModule
+export URIModule
+import java/net/URL as URLModule
+export URLModule
+import java/awt/Desktop as DesktopModule
+export DesktopModule
+import java/util/List as ListModule
+export ListModule
+import bundle/input/automation/InputAutomationBundleActivatorListenerInterface as InputAutomationBundleActivatorListenerInterfaceModule
+export InputAutomationBundleActivatorListenerInterfaceModule
+import bundle/input/automation/module/configuration/InputAutomationConfigurationModuleChangeListener as InputAutomationConfigurationModuleChangeListenerModule
+export InputAutomationConfigurationModuleChangeListenerModule
+import bundle/input/automation/robot/InputAutomationRobotChangeListener as InputAutomationRobotChangeListenerModule
+export InputAutomationRobotChangeListenerModule
+import org/allbinary/input/automation/configuration/InputAutomationConfigurationModuleChangeEvent as InputAutomationConfigurationModuleChangeEventModule
+export InputAutomationConfigurationModuleChangeEventModule
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryFactory as InputAutomationModuleFactoryFactoryModule
+export InputAutomationModuleFactoryFactoryModule
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import org/allbinary/input/automation/module/configuration/InputAutomationModuleConfigurations as InputAutomationModuleConfigurationsModule
+export InputAutomationModuleConfigurationsModule
+import org/allbinary/input/automation/robot/osgi/InputAutomationRobotChangeEvent as InputAutomationRobotChangeEventModule
+export InputAutomationRobotChangeEventModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/thread/RunnableInterface as RunnableInterfaceModule
+export RunnableInterfaceModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/EventQueue as EventQueueModule
+export EventQueueModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import java/awt/event/FocusAdapter as FocusAdapterModule
+export FocusAdapterModule
+import java/awt/event/FocusEvent as FocusEventModule
+export FocusEventModule
+import java/awt/event/WindowEvent as WindowEventModule
+export WindowEventModule
+import java/awt/event/WindowFocusListener as WindowFocusListenerModule
+export WindowFocusListenerModule
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_1 as InputAutomationJFrame_Anon_initComponents_1Module
+export InputAutomationJFrame_Anon_initComponents_1Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_2 as InputAutomationJFrame_Anon_initComponents_2Module
+export InputAutomationJFrame_Anon_initComponents_2Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_3 as InputAutomationJFrame_Anon_initComponents_3Module
+export InputAutomationJFrame_Anon_initComponents_3Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_4 as InputAutomationJFrame_Anon_initComponents_4Module
+export InputAutomationJFrame_Anon_initComponents_4Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_5 as InputAutomationJFrame_Anon_initComponents_5Module
+export InputAutomationJFrame_Anon_initComponents_5Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_6 as InputAutomationJFrame_Anon_initComponents_6Module
+export InputAutomationJFrame_Anon_initComponents_6Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_7 as InputAutomationJFrame_Anon_initComponents_7Module
+export InputAutomationJFrame_Anon_initComponents_7Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_8 as InputAutomationJFrame_Anon_initComponents_8Module
+export InputAutomationJFrame_Anon_initComponents_8Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_9 as InputAutomationJFrame_Anon_initComponents_9Module
+export InputAutomationJFrame_Anon_initComponents_9Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_10 as InputAutomationJFrame_Anon_initComponents_10Module
+export InputAutomationJFrame_Anon_initComponents_10Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_11 as InputAutomationJFrame_Anon_initComponents_11Module
+export InputAutomationJFrame_Anon_initComponents_11Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_initComponents_12 as InputAutomationJFrame_Anon_initComponents_12Module
+export InputAutomationJFrame_Anon_initComponents_12Module
+import org/allbinary/input/automation/InputAutomationJFrame_Anon_create_1 as InputAutomationJFrame_Anon_create_1Module
+export InputAutomationJFrame_Anon_create_1Module
 
-import threading
-# from javax.help.event.HelpSetListener import HelpSetListener
-from bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
-from bundle.input.automation.robot.InputAutomationRobotChangeListener import InputAutomationRobotChangeListener
-from org.allbinary.input.automation.JFrame import JFrame
+type
+    InputAutomationJFrame* = ref object of JFrame
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        inputAutomationModuleConfigurations*: InputAutomationModuleConfigurations
+        inputAutomationModuleFactory*: InputAutomationModuleFactoryFactory
+        inputAutomationModuleInterface*: InputAutomationModuleFactoryInterface
+        runnableInterface*: RunnableInterface
+        thread*: JThread
+        helpSet*: HelpSet
+        uri*: URI
+        aboutJMenuItem*: JMenuItem
+        automationModuleConfigurationJPanel*: JPanel
+        gameRobotJTabbedPane*: JTabbedPane
+        helpJMenuItem*: JMenuItem
+        inputAutomationModuleJList*: JList
+        inputAutomationModuleJPanel*: JPanel
+        jScrollPane1*: JScrollPane
+        mainJMenuBar*: JMenuBar
+        modulesJMenuItem*: JMenuItem
+        noModuleSelectedJDialog*: JDialog
+        noModuleSelectedJLabel*: JLabel
+        optionsJMenu*: JMenu
+        processingJMenu*: JMenu
+        startJMenuItem*: JMenuItem
+        stopJMenuItem*: JMenuItem
+        stopOnFocusJCheckBoxMenuItem*: JCheckBoxMenuItem
+        subscriptionJMenuItem*: JMenuItem
+        toolsJMenu*: JMenu
+        updatesJMenuItem*: JMenuItem
+
+converter jAsInputAutomationConfigurationModuleChangeListener*(value: InputAutomationJFrame): InputAutomationConfigurationModuleChangeListener = cast[InputAutomationConfigurationModuleChangeListener](value)
+converter jAsInputAutomationRobotChangeListener*(value: InputAutomationJFrame): InputAutomationRobotChangeListener = cast[InputAutomationRobotChangeListener](value)
+converter jAsHelpSetListener*(value: InputAutomationJFrame): HelpSetListener = cast[HelpSetListener](value)
+proc newInputAutomationJFrame*(): InputAutomationJFrame
+proc initInputAutomationJFrame*(this: InputAutomationJFrame)
+method helpSetAdded*(this: InputAutomationJFrame, helpSetEvent: HelpSetEvent)
+method helpSetRemoved*(this: InputAutomationJFrame, helpSetEvent: HelpSetEvent)
+method init*(this: InputAutomationJFrame)
+method initComponents*(this: InputAutomationJFrame)
+method subscriptionJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method updatesJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method aboutJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method modulesJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method helpJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method stopOnFocusJCheckBoxMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method optionsJMenuActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method formWindowLostFocus*(this: InputAutomationJFrame, evt: WindowEvent)
+method formWindowGainedFocus*(this: InputAutomationJFrame, evt: WindowEvent)
+method formFocusLost*(this: InputAutomationJFrame, evt: FocusEvent)
+method formFocusGained*(this: InputAutomationJFrame, evt: FocusEvent)
+method inputAutomationModuleJListValueChanged*(this: InputAutomationJFrame, evt: ListSelectionEvent)
+method stopJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+method startJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent)
+proc getInstance*(t: typedesc[InputAutomationJFrame]): InputAutomationJFrame {.discardable.}
+proc destroy*(t: typedesc[InputAutomationJFrame])
+proc create*(t: typedesc[InputAutomationJFrame], inputAutomationBundleActivatorListenerInterface: InputAutomationBundleActivatorListenerInterface)
+proc main*(t: typedesc[InputAutomationJFrame], args: JArray[string])
+method getAutomationModuleConfigurationJPanel*(this: InputAutomationJFrame): JPanel {.discardable.}
+method setAutomationModuleConfigurationJPanel*(this: InputAutomationJFrame, automationModuleConfigurationJPanel: JPanel)
+method onAdd*(this: InputAutomationJFrame, inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent)
+method onRemove*(this: InputAutomationJFrame, inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent)
+method onAdd*(this: InputAutomationJFrame, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent)
+method onRemove*(this: InputAutomationJFrame, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent)
+
+import org/allbinary/thread/ARunnable as ARunnableModule
+export ARunnableModule
+import org/allbinary/globals/AppUrlGlobals as AppUrlGlobalsModule
+export AppUrlGlobalsModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/gui/dialog/BasicTextJDialog as BasicTextJDialogModule
+export BasicTextJDialogModule
+import org/allbinary/gui/swing/workers/JListSwingWorker as JListSwingWorkerModule
+export JListSwingWorkerModule
+import org/allbinary/input/automation/configuration/InputAutomationConfiguration as InputAutomationConfigurationModule
+export InputAutomationConfigurationModule
+import org/allbinary/input/automation/configuration/InputAutomationConfigurationFactory as InputAutomationConfigurationFactoryModule
+export InputAutomationConfigurationFactoryModule
+import org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration as InputAutomationModuleConfigurationModule
+export InputAutomationModuleConfigurationModule
+import org/allbinary/input/automation/osgi/DesktopBundle as DesktopBundleModule
+export DesktopBundleModule
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/java/help/JavaHelpUtil as JavaHelpUtilModule
+export JavaHelpUtilModule
+import org/allbinary/logic/system/loader/WebappClassLoaderInfo as WebappClassLoaderInfoModule
+export WebappClassLoaderInfoModule
+import org/allbinary/logic/system/security/licensing/InputAutomationClientInformationFactory as InputAutomationClientInformationFactoryModule
+export InputAutomationClientInformationFactoryModule
+
+var InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue: InputAutomationJFrame
+var InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet = false
+proc INPUTAUTOMATION_JFRAMEStatic*(t: typedesc[InputAutomationJFrame]): InputAutomationJFrame =
+    if not InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet:
+        InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet = true
+        InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue = nil
+    InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue
+proc `INPUTAUTOMATION_JFRAMEStatic=`*(t: typedesc[InputAutomationJFrame], value: InputAutomationJFrame) =
+    InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet = true
+    InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue = value
 
 
-class InputAutomationJFrame(JFrame, InputAutomationConfigurationModuleChangeListener, InputAutomationRobotChangeListener, HelpSetListener):
-    INPUTAUTOMATION_JFRAME: InputAutomationJFrame = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryFactory import InputAutomationModuleFactoryFactory
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations import InputAutomationModuleConfigurations
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.thread.RunnableInterface import RunnableInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.inputAutomationModuleConfigurations: InputAutomationModuleConfigurations = InputAutomationModuleConfigurations()
-        self.inputAutomationModuleFactory: InputAutomationModuleFactoryFactory = None
-        self.inputAutomationModuleInterface: InputAutomationModuleFactoryInterface = None
-        self.runnableInterface: RunnableInterface = None
-        self.thread: threading.Thread = None
-        self.helpSet: HelpSet = None
-        self.uri: URI = URI("http://geocities.com/allbinary/")
-        self.aboutJMenuItem: JMenuItem = None
-        self.automationModuleConfigurationJPanel: JPanel = None
-        self.gameRobotJTabbedPane: JTabbedPane = None
-        self.helpJMenuItem: JMenuItem = None
-        self.inputAutomationModuleJList: JList = None
-        self.inputAutomationModuleJPanel: JPanel = None
-        self.jScrollPane1: JScrollPane = None
-        self.mainJMenuBar: JMenuBar = None
-        self.modulesJMenuItem: JMenuItem = None
-        self.noModuleSelectedJDialog: JDialog = None
-        self.noModuleSelectedJLabel: JLabel = None
-        self.optionsJMenu: JMenu = None
-        self.processingJMenu: JMenu = None
-        self.startJMenuItem: JMenuItem = None
-        self.stopJMenuItem: JMenuItem = None
-        self.stopOnFocusJCheckBoxMenuItem: JCheckBoxMenuItem = None
-        self.subscriptionJMenuItem: JMenuItem = None
-        self.toolsJMenu: JMenu = None
-        self.updatesJMenuItem: JMenuItem = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationJFrame(this: InputAutomationJFrame) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.inputAutomationModuleConfigurations = newInputAutomationModuleConfigurations()
     
-
-    def __init__(self) -> None:
-        from org.allbinary.logic.java.help.JavaHelpUtil import JavaHelpUtil
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        url: URL = type(self).getResource("/help/Help.hs")
-        self.logUtil.putF("URL: " + str(url), self, self.commonStrings.CONSTRUCTOR)
-        self.helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
-        url = type(self).getResource("/resources/allbinaryicon8bit.jpg")
-        imageIcon: ImageIcon = ImageIcon(url)
-        self.setIconImage(imageIcon.getImage())
-        self.init()
     
-
-    def helpSetAdded(self, helpSetEvent: HelpSetEvent) -> None:
-        self.helpSet.add(helpSetEvent.getHelpSet())
     
-
-    def helpSetRemoved(self, helpSetEvent: HelpSetEvent) -> None:
-        self.helpSet.remove(helpSetEvent.getHelpSet())
     
+    
+    this.uri = newURI("http://geocities.com/allbinary/")
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    # throws Exception
-    def init(self) -> None:
-        from java.util.List import List
-        from org.allbinary.gui.swing.workers.JListSwingWorker import JListSwingWorker
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationFactory import InputAutomationConfigurationFactory
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryFactory import InputAutomationModuleFactoryFactory
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations import InputAutomationModuleConfigurations
-        from org.allbinary.logic.system.security.licensing.InputAutomationClientInformationFactory import InputAutomationClientInformationFactory
-        inputAutomationConfigurationFactory: InputAutomationConfigurationFactory = InputAutomationConfigurationFactory.getInstance()
+proc initInputAutomationJFrame*(this: InputAutomationJFrame) =
+        when declared(initJFrame): initJFrame(this)
+        this.initFieldsInputAutomationJFrame()
+        this.initComponents()
+        var url: URL = jClassName(this).getResource("/help/Help.hs")
+        this.logUtil.putF(jstr("URL: ") & jstr(url), this, this.commonStrings.CONSTRUCTOR)
+        this.helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
+        url = jClassName(this).getResource("/resources/allbinaryicon8bit.jpg")
+        let imageIcon: ImageIcon = newImageIcon(url)
+        this.setIconImage(imageIcon.getImage())
+        this.init()
+
+proc newInputAutomationJFrame*(): InputAutomationJFrame =
+    result = InputAutomationJFrame()
+    initInputAutomationJFrame(result)
+
+method helpSetAdded*(this: InputAutomationJFrame, helpSetEvent: HelpSetEvent) =
+        this.helpSet.add(helpSetEvent.getHelpSet())
+
+method helpSetRemoved*(this: InputAutomationJFrame, helpSetEvent: HelpSetEvent) =
+        this.helpSet.remove(helpSetEvent.getHelpSet())
+
+method init*(this: InputAutomationJFrame) =
+        let inputAutomationConfigurationFactory: InputAutomationConfigurationFactory = InputAutomationConfigurationFactory.getInstance()
         inputAutomationConfigurationFactory.init(InputAutomationClientInformationFactory.getInstance())
-        inputAutomationModuleConfigurationList: List[InputAutomationModuleConfiguration] = inputAutomationConfigurationFactory.inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
-        if inputAutomationModuleConfigurationList is None:
-            pass
+        let inputAutomationModuleConfigurationList: List = inputAutomationConfigurationFactory.inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
+        if (jIsNil(inputAutomationModuleConfigurationList)):
+            discard
         else:
-            self.inputAutomationModuleConfigurations = InputAutomationModuleConfigurations(inputAutomationModuleConfigurationList)
-        self.inputAutomationModuleFactory = InputAutomationModuleFactoryFactory(self.inputAutomationModuleConfigurations, self)
-        (JListSwingWorker(self.inputAutomationModuleJList, self.inputAutomationModuleFactory.getListModel())).execute()
-        self.gameRobotJTabbedPane.setEnabledAt(1, False)
-        self.gameRobotJTabbedPane.setSelectedIndex(0)
-    
+            this.inputAutomationModuleConfigurations = newInputAutomationModuleConfigurations(inputAutomationModuleConfigurationList)
+        this.inputAutomationModuleFactory = newInputAutomationModuleFactoryFactory(this.inputAutomationModuleConfigurations, this)
+        (newJListSwingWorker(this.inputAutomationModuleJList, this.inputAutomationModuleFactory.getListModel())).execute()
+        this.gameRobotJTabbedPane.setEnabledAt(1, false)
+        this.gameRobotJTabbedPane.setSelectedIndex(0)
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.JLabel import JLabel
-        from org.allbinary.input.automation.JTabbedPane import JTabbedPane
-        from org.allbinary.input.automation.JPanel import JPanel
-        from org.allbinary.input.automation.JScrollPane import JScrollPane
-        from org.allbinary.input.automation.JList import JList
-        from org.allbinary.input.automation.JPanel import JPanel
-        from org.allbinary.input.automation.JMenuBar import JMenuBar
-        from org.allbinary.input.automation.JMenu import JMenu
-        from org.allbinary.input.automation.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.JMenu import JMenu
-        from org.allbinary.input.automation.JCheckBoxMenuItem import JCheckBoxMenuItem
-        from org.allbinary.input.automation.JMenu import JMenu
-        from org.allbinary.input.automation.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.Dimension import Dimension
-        from org.allbinary.input.automation.GroupLayout import GroupLayout
-        from org.allbinary.input.automation.Dimension import Dimension
-        from org.allbinary.input.automation.WindowFocusListener import WindowFocusListener
-        from org.allbinary.input.automation.FocusAdapter import FocusAdapter
-        from org.allbinary.input.automation.Dimension import Dimension
-        from org.allbinary.input.automation.Dimension import Dimension
-        from org.allbinary.input.automation.ListSelectionListener import ListSelectionListener
-        from org.allbinary.input.automation.GroupLayout import GroupLayout
-        from org.allbinary.input.automation.GroupLayout import GroupLayout
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.ActionListener import ActionListener
-        from org.allbinary.input.automation.GroupLayout import GroupLayout
-        self.noModuleSelectedJDialog = JDialog()
-        self.noModuleSelectedJLabel = JLabel()
-        self.gameRobotJTabbedPane = JTabbedPane()
-        self.inputAutomationModuleJPanel = JPanel()
-        self.jScrollPane1 = JScrollPane()
-        self.inputAutomationModuleJList = JList()
-        self.automationModuleConfigurationJPanel = JPanel()
-        self.mainJMenuBar = JMenuBar()
-        self.processingJMenu = JMenu()
-        self.startJMenuItem = JMenuItem()
-        self.stopJMenuItem = JMenuItem()
-        self.optionsJMenu = JMenu()
-        self.stopOnFocusJCheckBoxMenuItem = JCheckBoxMenuItem()
-        self.toolsJMenu = JMenu()
-        self.helpJMenuItem = JMenuItem()
-        self.updatesJMenuItem = JMenuItem()
-        self.subscriptionJMenuItem = JMenuItem()
-        self.modulesJMenuItem = JMenuItem()
-        self.aboutJMenuItem = JMenuItem()
-        self.noModuleSelectedJDialog.setMinimumSize(Dimension(200, 100))
-        self.noModuleSelectedJLabel.setText("Please Select A Module")
-        noModuleSelectedJDialogLayout: GroupLayout = GroupLayout(self.noModuleSelectedJDialog.getContentPane())
-        self.noModuleSelectedJDialog.getContentPane().setLayout(noModuleSelectedJDialogLayout)
-        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.noModuleSelectedJLabel).addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.noModuleSelectedJLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
-        self.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE)
-        self.setMinimumSize(Dimension(325, 215))
-        self.setResizable(False)
-        self.addWindowFocusListener((WindowFocusListener()  # Java anonymous class body:
-#             
-# 
-#             def windowGainedFocus(self, evt: WindowEvent) -> None:
-#                 self.formWindowGainedFocus(evt)
-#             
-# 
-#             def windowLostFocus(self, evt: WindowEvent) -> None:
-#                 self.formWindowLostFocus(evt)
-))
-        self.addFocusListener((FocusAdapter()  # Java anonymous class body:
-#             
-# 
-#             def focusGained(self, evt: FocusEvent) -> None:
-#                 self.formFocusGained(evt)
-#             
-# 
-#             def focusLost(self, evt: FocusEvent) -> None:
-#                 self.formFocusLost(evt)
-))
-        self.gameRobotJTabbedPane.setMinimumSize(Dimension(320, 200))
-        self.inputAutomationModuleJList.setMinimumSize(Dimension(200, 0))
-        self.inputAutomationModuleJList.addListSelectionListener((ListSelectionListener()  # Java anonymous class body:
-#             
-# 
-#             def valueChanged(self, evt: ListSelectionEvent) -> None:
-#                 self.inputAutomationModuleJListValueChanged(evt)
-))
-        self.jScrollPane1.setViewportView(self.inputAutomationModuleJList)
-        inputAutomationModuleJPanelLayout: GroupLayout = GroupLayout(self.inputAutomationModuleJPanel)
-        self.inputAutomationModuleJPanel.setLayout(inputAutomationModuleJPanelLayout)
-        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap(367, Short.MAX_VALUE)))
-        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        self.gameRobotJTabbedPane.addTab("Modules", self.inputAutomationModuleJPanel)
-        automationModuleConfigurationJPanelLayout: GroupLayout = GroupLayout(self.automationModuleConfigurationJPanel)
-        self.automationModuleConfigurationJPanel.setLayout(automationModuleConfigurationJPanelLayout)
-        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 566, Short.MAX_VALUE))
-        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 334, Short.MAX_VALUE))
-        self.gameRobotJTabbedPane.addTab("Configuration", self.automationModuleConfigurationJPanel)
-        self.processingJMenu.setText("Processing")
-        self.processingJMenu.setToolTipText("Set module processing state")
-        self.startJMenuItem.setText(self.commonStrings.START)
-        self.startJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.startJMenuItemActionPerformed(evt)
-))
-        self.processingJMenu.add(self.startJMenuItem)
-        self.stopJMenuItem.setText("Stop")
-        self.stopJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.stopJMenuItemActionPerformed(evt)
-))
-        self.processingJMenu.add(self.stopJMenuItem)
-        self.mainJMenuBar.add(self.processingJMenu)
-        self.optionsJMenu.setText("Options")
-        self.optionsJMenu.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.optionsJMenuActionPerformed(evt)
-))
-        self.stopOnFocusJCheckBoxMenuItem.setSelected(True)
-        self.stopOnFocusJCheckBoxMenuItem.setEnabled(False)
-        self.stopOnFocusJCheckBoxMenuItem.setLabel("Stop Module On Focus")
-        self.stopOnFocusJCheckBoxMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
-))
-        self.optionsJMenu.add(self.stopOnFocusJCheckBoxMenuItem)
-        self.mainJMenuBar.add(self.optionsJMenu)
-        self.toolsJMenu.setText("Help")
-        self.helpJMenuItem.setText("Help")
-        self.helpJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.helpJMenuItemActionPerformed(evt)
-))
-        self.toolsJMenu.add(self.helpJMenuItem)
-        self.updatesJMenuItem.setText("Updates")
-        self.updatesJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.updatesJMenuItemActionPerformed(evt)
-))
-        self.toolsJMenu.add(self.updatesJMenuItem)
-        self.subscriptionJMenuItem.setText("Subscription")
-        self.subscriptionJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.subscriptionJMenuItemActionPerformed(evt)
-))
-        self.toolsJMenu.add(self.subscriptionJMenuItem)
-        self.modulesJMenuItem.setText("Module Manager")
-        self.modulesJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.modulesJMenuItemActionPerformed(evt)
-))
-        self.toolsJMenu.add(self.modulesJMenuItem)
-        self.aboutJMenuItem.setText("About")
-        self.aboutJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.aboutJMenuItemActionPerformed(evt)
-))
-        self.toolsJMenu.add(self.aboutJMenuItem)
-        self.mainJMenuBar.add(self.toolsJMenu)
-        self.setJMenuBar(self.mainJMenuBar)
-        layout: GroupLayout = GroupLayout(self.getContentPane())
-        self.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE))
-        self.pack()
-    
+method initComponents*(this: InputAutomationJFrame) =
+        this.noModuleSelectedJDialog = newJDialog()
+        this.noModuleSelectedJLabel = newJLabel()
+        this.gameRobotJTabbedPane = newJTabbedPane()
+        this.inputAutomationModuleJPanel = newJPanel()
+        this.jScrollPane1 = newJScrollPane()
+        this.inputAutomationModuleJList = newJList()
+        this.automationModuleConfigurationJPanel = newJPanel()
+        this.mainJMenuBar = newJMenuBar()
+        this.processingJMenu = newJMenu()
+        this.startJMenuItem = newJMenuItem()
+        this.stopJMenuItem = newJMenuItem()
+        this.optionsJMenu = newJMenu()
+        this.stopOnFocusJCheckBoxMenuItem = newJCheckBoxMenuItem()
+        this.toolsJMenu = newJMenu()
+        this.helpJMenuItem = newJMenuItem()
+        this.updatesJMenuItem = newJMenuItem()
+        this.subscriptionJMenuItem = newJMenuItem()
+        this.modulesJMenuItem = newJMenuItem()
+        this.aboutJMenuItem = newJMenuItem()
+        this.noModuleSelectedJDialog.setMinimumSize(newDimension(200, 100))
+        this.noModuleSelectedJLabel.setText("Please Select A Module")
+        var noModuleSelectedJDialogLayout: GroupLayout = newGroupLayout(this.noModuleSelectedJDialog.getContentPane())
+        this.noModuleSelectedJDialog.getContentPane().setLayout(noModuleSelectedJDialogLayout)
+        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(this.noModuleSelectedJLabel).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
+        this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
+        this.setMinimumSize(newDimension(325, 215))
+        this.setResizable(false)
+        this.addWindowFocusListener(newInputAutomationJFrame_Anon_initComponents_1(this))
+        this.addFocusListener(newInputAutomationJFrame_Anon_initComponents_2(this))
+        this.gameRobotJTabbedPane.setMinimumSize(newDimension(320, 200))
+        this.inputAutomationModuleJList.setMinimumSize(newDimension(200, 0))
+        this.inputAutomationModuleJList.addListSelectionListener(newInputAutomationJFrame_Anon_initComponents_3(this))
+        this.jScrollPane1.setViewportView(this.inputAutomationModuleJList)
+        var inputAutomationModuleJPanelLayout: GroupLayout = newGroupLayout(this.inputAutomationModuleJPanel)
+        this.inputAutomationModuleJPanel.setLayout(inputAutomationModuleJPanelLayout)
+        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE).addContainerGap(367, Short.MAX_VALUE)))
+        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        this.gameRobotJTabbedPane.addTab("Modules", this.inputAutomationModuleJPanel)
+        var automationModuleConfigurationJPanelLayout: GroupLayout = newGroupLayout(this.automationModuleConfigurationJPanel)
+        this.automationModuleConfigurationJPanel.setLayout(automationModuleConfigurationJPanelLayout)
+        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 566, Short.MAX_VALUE))
+        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 334, Short.MAX_VALUE))
+        this.gameRobotJTabbedPane.addTab("Configuration", this.automationModuleConfigurationJPanel)
+        this.processingJMenu.setText("Processing")
+        this.processingJMenu.setToolTipText("Set module processing state")
+        this.startJMenuItem.setText(this.commonStrings.START)
+        this.startJMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_4(this))
+        this.processingJMenu.add(this.startJMenuItem)
+        this.stopJMenuItem.setText("Stop")
+        this.stopJMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_5(this))
+        this.processingJMenu.add(this.stopJMenuItem)
+        this.mainJMenuBar.add(this.processingJMenu)
+        this.optionsJMenu.setText("Options")
+        this.optionsJMenu.addActionListener(newInputAutomationJFrame_Anon_initComponents_6(this))
+        this.stopOnFocusJCheckBoxMenuItem.setSelected(true)
+        this.stopOnFocusJCheckBoxMenuItem.setEnabled(false)
+        this.stopOnFocusJCheckBoxMenuItem.setLabel("Stop Module On Focus")
+        this.stopOnFocusJCheckBoxMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_7(this))
+        this.optionsJMenu.add(this.stopOnFocusJCheckBoxMenuItem)
+        this.mainJMenuBar.add(this.optionsJMenu)
+        this.toolsJMenu.setText("Help")
+        this.helpJMenuItem.setText("Help")
+        this.helpJMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_8(this))
+        this.toolsJMenu.add(this.helpJMenuItem)
+        this.updatesJMenuItem.setText("Updates")
+        this.updatesJMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_9(this))
+        this.toolsJMenu.add(this.updatesJMenuItem)
+        this.subscriptionJMenuItem.setText("Subscription")
+        this.subscriptionJMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_10(this))
+        this.toolsJMenu.add(this.subscriptionJMenuItem)
+        this.modulesJMenuItem.setText("Module Manager")
+        this.modulesJMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_11(this))
+        this.toolsJMenu.add(this.modulesJMenuItem)
+        this.aboutJMenuItem.setText("About")
+        this.aboutJMenuItem.addActionListener(newInputAutomationJFrame_Anon_initComponents_12(this))
+        this.toolsJMenu.add(this.aboutJMenuItem)
+        this.mainJMenuBar.add(this.toolsJMenu)
+        this.setJMenuBar(this.mainJMenuBar)
+        var layout: GroupLayout = newGroupLayout(this.getContentPane())
+        this.getContentPane().setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE))
+        this.pack()
 
-    def subscriptionJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
+method subscriptionJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
         try:
-            Desktop.getDesktop().browse(self.uri)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "subscriptionJMenuItemActionPerformed", e)
-    
+            Desktop.getDesktop().browse(this.uri)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "subscriptionJMenuItemActionPerformed", e)
 
-    def updatesJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
+method updatesJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
         try:
-            Desktop.getDesktop().browse(self.uri)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "updatesJMenuItemActionPerformed", e)
-    
+            Desktop.getDesktop().browse(this.uri)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "updatesJMenuItemActionPerformed", e)
 
-    def aboutJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
-        textJDialog: JDialog = BasicTextJDialog("Copyright (c) 2002-2007 AllBinary")
-        textJDialog.setVisible(True)
-        textJDialog.setLocationRelativeTo(self)
-    
+method aboutJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
+        var textJDialog: JDialog = newBasicTextJDialog("Copyright (c) 2002-2007 AllBinary")
+        textJDialog.setVisible(true)
+        textJDialog.setLocationRelativeTo(this)
 
-    def modulesJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.input.automation.osgi.DesktopBundle import DesktopBundle
+method modulesJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
         try:
-            DesktopBundle().start()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "modulesJMenuItemActionPerformed", e)
-    
+            newDesktopBundle().start()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "modulesJMenuItemActionPerformed", e)
 
-    def helpJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.logic.java.help.JavaHelpUtil import JavaHelpUtil
-        JavaHelpUtil.getInstance().show(self.helpSet)
-    
+method helpJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
+        JavaHelpUtil.getInstance().show(this.helpSet)
 
-    def stopOnFocusJCheckBoxMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        pass
-    
+method stopOnFocusJCheckBoxMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
+        discard
 
-    def optionsJMenuActionPerformed(self, evt: ActionEvent) -> None:
-        pass
-    
+method optionsJMenuActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
+        discard
 
-    def formWindowLostFocus(self, evt: WindowEvent) -> None:
-        self.logUtil.putF("Nothing", self, "focusLost")
-    
+method formWindowLostFocus*(this: InputAutomationJFrame, evt: WindowEvent) =
+        this.logUtil.putF("Nothing", this, "focusLost")
 
-    def formWindowGainedFocus(self, evt: WindowEvent) -> None:
-        if self.stopOnFocusJCheckBoxMenuItem.isSelected():
-            self.logUtil.putF("Stopping", self, "focusGained")
-            if self.runnableInterface is not None:
-                self.runnableInterface.setRunning(False)
-    
+method formWindowGainedFocus*(this: InputAutomationJFrame, evt: WindowEvent) =
+        if this.stopOnFocusJCheckBoxMenuItem.isSelected():
+            this.logUtil.putF("Stopping", this, "focusGained")
+            if (not jIsNil(this.runnableInterface)):
+                this.runnableInterface.setRunning(false)
 
-    def formFocusLost(self, evt: FocusEvent) -> None:
-        pass
-    
+method formFocusLost*(this: InputAutomationJFrame, evt: FocusEvent) =
+        discard
 
-    def formFocusGained(self, evt: FocusEvent) -> None:
-        pass
-    
+method formFocusGained*(this: InputAutomationJFrame, evt: FocusEvent) =
+        discard
 
-    def inputAutomationModuleJListValueChanged(self, evt: ListSelectionEvent) -> None:
+method inputAutomationModuleJListValueChanged*(this: InputAutomationJFrame, evt: ListSelectionEvent) =
         try:
-            gameAutomationRobotModuleNameString: str = self.inputAutomationModuleJList.getSelectedValue()
-            if gameAutomationRobotModuleNameString is not None:
-                self.inputAutomationModuleInterface = self.inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString)
-                self.getAutomationModuleConfigurationJPanel().removeAll()
-                layout: GroupLayout = self.getAutomationModuleConfigurationJPanel().getLayout()
-                layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                self.gameRobotJTabbedPane.setEnabledAt(1, True)
-                self.logUtil.putF("Setting Module: " + gameAutomationRobotModuleNameString + " and Configuration JPanel", self, "gameAutomationRobotModuleJListValueChanged")
+            var gameAutomationRobotModuleNameString: string = jstr(this.inputAutomationModuleJList.getSelectedValue())
+            if (not jIsNil(gameAutomationRobotModuleNameString)):
+                this.inputAutomationModuleInterface = this.inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString)
+                this.getAutomationModuleConfigurationJPanel().removeAll()
+                var layout: GroupLayout = GroupLayout(JObject(this.getAutomationModuleConfigurationJPanel().getLayout()))
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                this.gameRobotJTabbedPane.setEnabledAt(1, true)
+                this.logUtil.putF(jstr(jstr("Setting Module: ") & jstr(gameAutomationRobotModuleNameString)) & jstr(" and Configuration JPanel"), this, "gameAutomationRobotModuleJListValueChanged")
+                discard
             else:
-                self.logUtil.putF("Module name was null", self, "gameAutomationRobotModuleJListValueChanged")
-                self.gameRobotJTabbedPane.setEnabledAt(1, False)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "gameAutomationRobotModuleJListValueChanged", e)
-    
+                this.logUtil.putF("Module name was null", this, "gameAutomationRobotModuleJListValueChanged")
+                this.gameRobotJTabbedPane.setEnabledAt(1, false)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "gameAutomationRobotModuleJListValueChanged", e)
 
-    def stopJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        if self.runnableInterface is not None:
-            self.runnableInterface.setRunning(False)
+method stopJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
+        if (not jIsNil(this.runnableInterface)):
+            this.runnableInterface.setRunning(false)
+            discard
         else:
-            self.noModuleSelectedJDialog.setVisible(True)
-            self.noModuleSelectedJDialog.setLocationRelativeTo(self)
-    
+            this.noModuleSelectedJDialog.setVisible(true)
+            this.noModuleSelectedJDialog.setLocationRelativeTo(this)
 
-    def startJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
+method startJMenuItemActionPerformed*(this: InputAutomationJFrame, evt: ActionEvent) =
         try:
-            self.logUtil.putF("Starting", self, "startJMenuItemActionPerformed")
-            if self.inputAutomationModuleInterface is not None:
-                self.runnableInterface = self.inputAutomationModuleInterface.getInstance()
-                if self.runnableInterface is not None:
-                    self.thread = threading.Thread(target=self.runnableInterface.run)
-                    self.thread.setPriority(1 + 1)
-                    self.thread.start()
+            this.logUtil.putF("Starting", this, "startJMenuItemActionPerformed")
+            if (not jIsNil(this.inputAutomationModuleInterface)):
+                this.runnableInterface = this.inputAutomationModuleInterface.getInstance()
+                if (not jIsNil(this.runnableInterface)):
+                    this.thread = newJThread(this.runnableInterface)
+                    this.thread.setPriority(JThread.MIN_PRIORITY +% 1)
+                    this.thread.start()
+                    discard
                 else:
-                    self.logUtil.putF("Runnnable was null", self, "startJMenuItemActionPerformed")
-                    self.noModuleSelectedJDialog.setVisible(True)
-                    self.noModuleSelectedJDialog.setLocationRelativeTo(self)
+                    this.logUtil.putF("Runnnable was null", this, "startJMenuItemActionPerformed")
+                    this.noModuleSelectedJDialog.setVisible(true)
+                    this.noModuleSelectedJDialog.setLocationRelativeTo(this)
             else:
-                self.logUtil.putF("InputAutomationModuleInterface was null", self, "startJMenuItemActionPerformed")
-                self.noModuleSelectedJDialog.setVisible(True)
-                self.noModuleSelectedJDialog.setLocationRelativeTo(self)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "startJMenuItemActionPerformed", e)
-    
+                this.logUtil.putF("InputAutomationModuleInterface was null", this, "startJMenuItemActionPerformed")
+                this.noModuleSelectedJDialog.setVisible(true)
+                this.noModuleSelectedJDialog.setLocationRelativeTo(this)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "startJMenuItemActionPerformed", e)
 
-    @staticmethod
-    def getInstance() -> InputAutomationJFrame:
-        return InputAutomationJFrame.INPUTAUTOMATION_JFRAME
-    
+proc getInstance*(t: typedesc[InputAutomationJFrame]): InputAutomationJFrame {.discardable.} =
+        return InputAutomationJFrame.INPUTAUTOMATION_JFRAMEStatic
 
-    @staticmethod
-    def destroy() -> None:
-        InputAutomationJFrame.INPUTAUTOMATION_JFRAME.setVisible(False)
-    
+proc destroy*(t: typedesc[InputAutomationJFrame]) =
+        InputAutomationJFrame.INPUTAUTOMATION_JFRAMEStatic.setVisible(false)
 
-    @staticmethod
-    def create(inputAutomationBundleActivatorListenerInterface: InputAutomationBundleActivatorListenerInterface) -> None:
-        from org.allbinary.input.automation.INPUTAUTOMATION_JFRAME import INPUTAUTOMATION_JFRAME
-        from org.allbinary.thread.ARunnable import ARunnable
-        from bundle.input.automation.InputAutomationBundleActivatorListenerInterface import InputAutomationBundleActivatorListenerInterface
-        from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc create*(t: typedesc[InputAutomationJFrame], inputAutomationBundleActivatorListenerInterface: InputAutomationBundleActivatorListenerInterface) =
         LogConfigTypeFactory.getInstance()
-        appUrlGlobals: AppUrlGlobals = AppUrlGlobals()
+        let appUrlGlobals: AppUrlGlobals = newAppUrlGlobals()
         appUrlGlobals.setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/")
-        self.URLGLOBALS.init(appUrlGlobals)
-        WebappClassLoaderInfo.setLoader(type(appUrlGlobals).getClassLoader())
-        java.awt.EventQueue.invokeLater((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.input.automation.INPUTAUTOMATION_JFRAME import INPUTAUTOMATION_JFRAME
-#                 from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-#                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
-#                 from org.allbinary.string.CommonStrings import CommonStrings
-#                 logUtil: LogUtil = LogUtil.getInstance()
-#                 commonStrings: CommonStrings = CommonStrings.getInstance()
-#                 try:
-#                     logUtil.putF("Running", self, commonStrings.RUN)
-#                     InputAutomationJFrame.INPUTAUTOMATION_JFRAME = InputAutomationJFrame()
-#                     InputRobotFactory.getInstance().addListener(InputAutomationJFrame.getInstance())
-#                     if inputAutomationBundleActivatorListenerInterface is not None:
-#                         inputAutomationBundleActivatorListenerInterface.registerAsService()
-#                         inputAutomationBundleActivatorListenerInterface.useServices()
-#                     InputAutomationJFrame.INPUTAUTOMATION_JFRAME.setVisible(True)
-#                 except Exception as e:
-#                     logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-))
-    
+        URLGLOBALS.init(appUrlGlobals)
+        WebappClassLoaderInfo.setLoader(jClassName(appUrlGlobals).getClassLoader())
+        EventQueue.invokeLater(newInputAutomationJFrame_Anon_create_1(inputAutomationBundleActivatorListenerInterface))
 
-    # throws Exception
-    @staticmethod
-    def main(args: list[str]) -> None:
-        InputAutomationJFrame.create(None)
-    
+proc main*(t: typedesc[InputAutomationJFrame], args: JArray[string]) =
+        InputAutomationJFrame.create(nil)
 
-    def getAutomationModuleConfigurationJPanel(self) -> JPanel:
-        return self.automationModuleConfigurationJPanel
-    
+method getAutomationModuleConfigurationJPanel*(this: InputAutomationJFrame): JPanel {.discardable.} =
+        return this.automationModuleConfigurationJPanel
 
-    def setAutomationModuleConfigurationJPanel(self, automationModuleConfigurationJPanel: JPanel) -> None:
-        self.automationModuleConfigurationJPanel = automationModuleConfigurationJPanel
-    
+method setAutomationModuleConfigurationJPanel*(this: InputAutomationJFrame, automationModuleConfigurationJPanel: JPanel) =
+        this.automationModuleConfigurationJPanel = automationModuleConfigurationJPanel
 
-    def onAdd(self, inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent) -> None:
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent import InputAutomationRobotChangeEvent
+method onAdd*(this: InputAutomationJFrame, inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "onAdd")
+            this.logUtil.putF(this.commonStrings.START, this, "onAdd")
             InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface())
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onAdd", e)
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onAdd", e)
 
-    def onRemove(self, inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent) -> None:
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent import InputAutomationRobotChangeEvent
+method onRemove*(this: InputAutomationJFrame, inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "onRemove")
+            this.logUtil.putF(this.commonStrings.START, this, "onRemove")
             InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface())
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onRemove", e)
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onRemove", e)
 
-    # Java overloaded method: Python keeps the last definition
-    def onAdd(self, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent) -> None:
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
+method onAdd*(this: InputAutomationJFrame, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "onAdd")
-            self.inputAutomationModuleConfigurations.add(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration())
-            self.init()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onAdd", e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, "onAdd")
+            this.inputAutomationModuleConfigurations.add(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration())
+            this.init()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onAdd", e)
 
-    # Java overloaded method: Python keeps the last definition
-    def onRemove(self, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent) -> None:
-        from java.util.List import List
-        from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationFactory import InputAutomationConfigurationFactory
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations import InputAutomationModuleConfigurations
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+method onRemove*(this: InputAutomationJFrame, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "onRemove")
-            inputAutomationConfiguration: InputAutomationConfiguration = InputAutomationConfigurationFactory.getInstance().inputAutomationConfiguration
-            inputAutomationModuleConfigurationList: List[InputAutomationModuleConfiguration] = inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
-            if inputAutomationModuleConfigurationList is None:
-                logUtil: LogUtil = LogUtil.getInstance()
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.putF("inputAutomationModuleConfigurationList: " + str(inputAutomationModuleConfigurationList), self, commonStrings.INIT)
-                raise Exception()
-            inputAutomationModuleConfigurations: InputAutomationModuleConfigurations = InputAutomationModuleConfigurations(inputAutomationConfiguration.getInputAutomationModuleConfigurationList())
+            this.logUtil.putF(this.commonStrings.START, this, "onRemove")
+            let inputAutomationConfiguration: InputAutomationConfiguration = InputAutomationConfigurationFactory.getInstance().inputAutomationConfiguration
+            let inputAutomationModuleConfigurationList: List = inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
+            if (jIsNil(inputAutomationModuleConfigurationList)):
+                let logUtil: LogUtil = LogUtil.getInstance()
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                logUtil.putF(jstr("inputAutomationModuleConfigurationList: ") & jstr(inputAutomationModuleConfigurationList), this, commonStrings.INIT)
+                raise newJException("Exception", "")
+            let inputAutomationModuleConfigurations: InputAutomationModuleConfigurations = newInputAutomationModuleConfigurations(inputAutomationConfiguration.getInputAutomationModuleConfigurationList())
             inputAutomationModuleConfigurations.remove(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration())
-            self.init()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onRemove", e)
-# from org.allbinary.thread.ARunnable import ARunnable
-# from java.net.URI import URI
-# from java.net.URL import URL
-# from java.awt.Desktop import Desktop
-# from java.util.List import List
-# from javax.swing.ImageIcon import ImageIcon
-# from javax.swing.JDialog import JDialog
-# from javax.help.HelpSet import HelpSet
-# from javax.help.event.HelpSetEvent import HelpSetEvent
-# from bundle.input.automation.InputAutomationBundleActivatorListenerInterface import InputAutomationBundleActivatorListenerInterface
-# from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.gui.dialog.BasicTextJDialog import BasicTextJDialog
-# from org.allbinary.gui.swing.workers.JListSwingWorker import JListSwingWorker
-# from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
-# from org.allbinary.input.automation.configuration.InputAutomationConfigurationFactory import InputAutomationConfigurationFactory
-# from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryFactory import InputAutomationModuleFactoryFactory
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-# from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-# from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations import InputAutomationModuleConfigurations
-# from org.allbinary.input.automation.osgi.DesktopBundle import DesktopBundle
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-# from org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent import InputAutomationRobotChangeEvent
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.java.help.JavaHelpUtil import JavaHelpUtil
-# from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
-# from org.allbinary.logic.system.security.licensing.InputAutomationClientInformationFactory import InputAutomationClientInformationFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.thread.RunnableInterface import RunnableInterface
+            this.init()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onRemove", e)
 
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationJFrame() {.used.} =
+        discard InputAutomationJFrame.getInstance()
+        InputAutomationJFrame.destroy()
+        InputAutomationJFrame.create(default(InputAutomationBundleActivatorListenerInterface))
+        InputAutomationJFrame.main(default(JArray[string]))
+        discard InputAutomationJFrame.INPUTAUTOMATION_JFRAMEStatic
+
+
+when declared(newInputAutomationJFrameHook0):
+    newInputAutomationJFrameHook0 = proc (): JFrame = newInputAutomationJFrame()
 

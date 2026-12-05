@@ -54,6 +54,7 @@ method onEvent*(this: GroupLayerManagerListener, eventObject: AllBinaryEventObje
 method onCreateLayerManagerEvent*(this: GroupLayerManagerListener, layerManagerEvent: LayerManagerEvent)
 method onDeleteLayerManagerEvent*(this: GroupLayerManagerListener, layerManagerEvent: LayerManagerEvent)
 method log*(this: GroupLayerManagerListener) {.base.}
+
 import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
 export AllBinaryLayerModule
 import org/allbinary/layer/event/LayerManagerEventHandler as LayerManagerEventHandlerModule
@@ -81,6 +82,7 @@ proc SINGLETON*(t: typedesc[GroupLayerManagerListener]): GroupLayerManagerListen
 proc `SINGLETON=`*(t: typedesc[GroupLayerManagerListener], value: GroupLayerManagerListener) =
     GroupLayerManagerListener_SINGLETONSet = true
     GroupLayerManagerListener_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGroupLayerManagerListener(this: GroupLayerManagerListener) =
@@ -201,6 +203,7 @@ method onCreateLayerManagerEvent*(this: GroupLayerManagerListener, layerManagerE
                     this.logUtil.putF(newStringMaker().append("id: ").appendint(id).toString(), this, "onCreateLayerManagerEvent")
                 if (not groupList.contains(layerInterface)):
                     groupList.add(layerInterface)
+                    discard
                 else:
                     discard
 
@@ -236,6 +239,12 @@ method log*(this: GroupLayerManagerListener) {.base.} =
                 stringBuffer.appendint(groupList.size())
                 stringBuffer.append(SPACE)
         this.logUtil.putF(stringBuffer.toString(), this, "log")
+
+when defined(jStaticCheck):
+    proc jStaticCheckGroupLayerManagerListener() {.used.} =
+        discard GroupLayerManagerListener.getInstance()
+        discard GroupLayerManagerListener.SINGLETON
+
 
 when declared(newGroupLayerManagerListenerHook0):
     newGroupLayerManagerListenerHook0 = proc (): LayerManagerEventListener = newGroupLayerManagerListener()

@@ -1,156 +1,176 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItem as BasicItemModule
+export BasicItemModule
+import org/allbinary/business/user/commerce/inventory/item/OrderItemInterface as OrderItemInterfaceModule
+export OrderItemInterfaceModule
 
-from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-from org.allbinary.business.user.commerce.inventory.item.OrderItemInterface import OrderItemInterface
+type
+    Item* = ref object of BasicItem
+        group*: string
+        tax*: string
+        shippingType*: string
+        shippingCost*: string
+        shippedDate*: string
+        shippingAddress*: StreetAddress
+        special*: string
+
+converter jAsOrderItemInterface*(value: Item): OrderItemInterface = cast[OrderItemInterface](value)
+converter jAsItemInterface*(value: Item): ItemInterface = cast[ItemInterface](value)
+converter jAsTableMappingInterface*(value: Item): TableMappingInterface = cast[TableMappingInterface](value)
+proc newItem*(itemHashMap: HashMap): Item
+proc newItem*(): Item
+proc initItem*(this: Item, itemHashMap: HashMap)
+proc initItem*(this: Item)
+method setData*(this: Item, itemHashMap: HashMap) {.base.}
+method setGroup*(this: Item, value: string) {.base.}
+method setTax*(this: Item, value: string) {.base.}
+method setShippingType*(this: Item, value: string) {.base.}
+method setShippingCost*(this: Item, value: string) {.base.}
+method setShippingAddress*(this: Item, value: StreetAddress) {.base.}
+method setSpecial*(this: Item, value: string) {.base.}
+method getGroup*(this: Item): string {.base, discardable.}
+method getTax*(this: Item): string {.base, discardable.}
+method getShippingType*(this: Item): string {.base, discardable.}
+method getShippingCost*(this: Item): string {.base, discardable.}
+method getShippingAddress*(this: Item): StreetAddress {.base, discardable.}
+method getSpecial*(this: Item): string {.base, discardable.}
+method toHashMap*(this: Item): HashMap {.discardable.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/address/ShippingAddressData as ShippingAddressDataModule
+export ShippingAddressDataModule
+import org/allbinary/business/user/address/StreetAddressData as StreetAddressDataModule
+export StreetAddressDataModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryData as OrderHistoryDataModule
+export OrderHistoryDataModule
+import org/allbinary/business/user/commerce/money/MoneyException as MoneyExceptionModule
+export MoneyExceptionModule
+import org/allbinary/business/user/commerce/shipping/ShippingMethodData as ShippingMethodDataModule
+export ShippingMethodDataModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class Item(BasicItem, OrderItemInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        self.group: str = None
-        self.tax: str = None
-        self.shippingType: str = None
-        self.shippingCost: str = None
-        self.shippedDate: str = None
-        self.shippingAddress: StreetAddress = None
-        self.special: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
+# Java field initializers run after the base initializer
+proc initFieldsItem(this: Item) =
     
-
-    def _constructor1(self, itemHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        super().__init__(itemHashMap)
-        self._init_fields()
-        self.setData(itemHashMap)
     
-
-    def _constructor0(self) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        super().__init__()
-        self._init_fields()
-        EMPTY: str = StringUtil.getInstance().EMPTY_STRING
-        self.group = EMPTY
-        self.tax = EMPTY
-        self.shippingType = EMPTY
-        self.shippingCost = EMPTY
-        self.shippingAddress = StreetAddress()
     
+    
+    this.shippedDate = ""
+    
+    this.special = ""
+    discard
 
-    def setData(self, itemHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        self.group = itemHashMap.get(ShippingMethodData.GROUP)
-        self.tax = itemHashMap.get(OrderHistoryData.TAX)
-        self.shippingType = itemHashMap.get(ShippingMethodData.NAME)
-        self.shippingCost = itemHashMap.get(ShippingMethodData.COST)
-        self.shippedDate = itemHashMap.get(OrderHistoryData.SHIPPEDDATE)
+proc initItem*(this: Item, itemHashMap: HashMap) =
+        initBasicItem(this, itemHashMap)
+        this.initFieldsItem()
+        this.setData(itemHashMap)
+
+proc newItem*(itemHashMap: HashMap): Item =
+    result = Item()
+    initItem(result, itemHashMap)
+
+proc initItem*(this: Item) =
+        initBasicItem(this)
+        this.initFieldsItem()
+        let EMPTY: string = StringUtil.getInstance().EMPTY_STRING
+        this.group = EMPTY
+        this.tax = EMPTY
+        this.shippingType = EMPTY
+        this.shippingCost = EMPTY
+        this.shippingAddress = newStreetAddress()
+
+proc newItem*(): Item =
+    result = Item()
+    initItem(result)
+
+method setData*(this: Item, itemHashMap: HashMap) {.base.} =
+        this.group = jstr(itemHashMap.get(ShippingMethodData.GROUP))
+        this.tax = jstr(itemHashMap.get(OrderHistoryData.TAX))
+        this.shippingType = jstr(itemHashMap.get(ShippingMethodData.NAME))
+        this.shippingCost = jstr(itemHashMap.get(ShippingMethodData.COST))
+        this.shippedDate = jstr(itemHashMap.get(OrderHistoryData.SHIPPEDDATE))
         itemHashMap.put(StreetAddressData.NAME, itemHashMap.get(ShippingAddressData.NAME))
         itemHashMap.put(StreetAddressData.STREET, itemHashMap.get(ShippingAddressData.STREET))
         itemHashMap.put(StreetAddressData.CITY, itemHashMap.get(ShippingAddressData.CITY))
         itemHashMap.put(StreetAddressData.STATE, itemHashMap.get(ShippingAddressData.STATE))
         itemHashMap.put(StreetAddressData.CODE, itemHashMap.get(ShippingAddressData.CODE))
         itemHashMap.put(StreetAddressData.COUNTRY, itemHashMap.get(ShippingAddressData.COUNTRY))
-        self.shippingAddress = StreetAddress(itemHashMap)
-    
+        this.shippingAddress = newStreetAddress(itemHashMap)
 
-    def setGroup(self, value: str) -> None:
-        self.group = value
-    
+method setGroup*(this: Item, value: string) {.base.} =
+        this.group = value
 
-    def setTax(self, value: str) -> None:
-        self.tax = value
-    
+method setTax*(this: Item, value: string) {.base.} =
+        this.tax = value
 
-    def setShippingType(self, value: str) -> None:
-        self.shippingType = value
-    
+method setShippingType*(this: Item, value: string) {.base.} =
+        this.shippingType = value
 
-    def setShippingCost(self, value: str) -> None:
-        self.shippingCost = value
-    
+method setShippingCost*(this: Item, value: string) {.base.} =
+        this.shippingCost = value
 
-    def setShippingAddress(self, value: StreetAddress) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        self.shippingAddress = value
-    
+method setShippingAddress*(this: Item, value: StreetAddress) {.base.} =
+        this.shippingAddress = value
 
-    def setSpecial(self, value: str) -> None:
-        self.special = value
-    
+method setSpecial*(this: Item, value: string) {.base.} =
+        this.special = value
 
-    def getGroup(self) -> str:
-        return self.group
-    
+method getGroup*(this: Item): string {.base, discardable.} =
+        return this.group
 
-    def getTax(self) -> str:
-        return self.tax
-    
+method getTax*(this: Item): string {.base, discardable.} =
+        return this.tax
 
-    def getShippingType(self) -> str:
-        return self.shippingType
-    
+method getShippingType*(this: Item): string {.base, discardable.} =
+        return this.shippingType
 
-    def getShippingCost(self) -> str:
-        return self.shippingCost
-    
+method getShippingCost*(this: Item): string {.base, discardable.} =
+        return this.shippingCost
 
-    def getShippingAddress(self) -> StreetAddress:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        return self.shippingAddress
-    
+method getShippingAddress*(this: Item): StreetAddress {.base, discardable.} =
+        return this.shippingAddress
 
-    def getSpecial(self) -> str:
-        return self.special
-    
+method getSpecial*(this: Item): string {.base, discardable.} =
+        return this.special
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-        from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-        hashMap: HashMap = super().toHashMap()
-        hashMap.put(ShippingMethodData.GROUP, self.group)
-        hashMap.put(OrderHistoryData.TAX, self.tax)
-        hashMap.put(ShippingMethodData.NAME, self.shippingType)
-        hashMap.put(ShippingMethodData.COST, self.shippingCost)
-        hashMap.put(OrderHistoryData.SHIPPEDDATE, self.shippedDate)
-        hashMap.put(EntryData.getInstance().SPECIAL, self.special)
+method toHashMap*(this: Item): HashMap {.discardable.} =
+        var hashMap: HashMap = procCall BasicItem(this).toHashMap()
+        hashMap.put(ShippingMethodData.GROUP, this.group)
+        hashMap.put(OrderHistoryData.TAX, this.tax)
+        hashMap.put(ShippingMethodData.NAME, this.shippingType)
+        hashMap.put(ShippingMethodData.COST, this.shippingCost)
+        hashMap.put(OrderHistoryData.SHIPPEDDATE, this.shippedDate)
+        hashMap.put(EntryData.getInstance().SPECIAL, this.special)
         return hashMap
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.address.ShippingAddressData import ShippingAddressData
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-# from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
-# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-# from org.allbinary.business.user.commerce.shipping.ShippingMethodData import ShippingMethodData
-# from org.allbinary.logic.string.StringUtil import StringUtil
 
+when declared(newItemHook1):
+    newItemHook1 = proc (itemHashMap: HashMap): BasicItem = newItem(itemHashMap)
+
+when declared(newItemHook0):
+    newItemHook0 = proc (): BasicItem = newItem()
 

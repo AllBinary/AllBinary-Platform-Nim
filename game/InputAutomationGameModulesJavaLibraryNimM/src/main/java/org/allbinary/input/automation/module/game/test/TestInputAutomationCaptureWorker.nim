@@ -1,101 +1,120 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.game.test
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/input/automation/module/AbstractInputAutomationWorker as AbstractInputAutomationWorkerModule
+export AbstractInputAutomationWorkerModule
+import org/allbinary/input/automation/module/InputAutomationActionInterface as InputAutomationActionInterfaceModule
+export InputAutomationActionInterfaceModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActions as GenericProfileActionsModule
+export GenericProfileActionsModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/comparison/ImageComparatorConstraintsInterface as ImageComparatorConstraintsInterfaceModule
+export ImageComparatorConstraintsInterfaceModule
+import org/allbinary/media/image/comparison/motion/MotionRectangleConstraintsInterface as MotionRectangleConstraintsInterfaceModule
+export MotionRectangleConstraintsInterfaceModule
 
-from org.allbinary.input.automation.module.AbstractInputAutomationWorker import AbstractInputAutomationWorker
+type
+    TestInputAutomationCaptureWorker* = ref object of AbstractInputAutomationWorker
+        logUtilOfTestInputAutomationCaptureWorker*: LogUtil
+        genericProfileActions*: GenericProfileActions
+        MESSAGE*: string
+        PROCESS_DATA_WORKER_RESULTS*: string
+        IMAGE_AVAILABLE_SO_PROCESSING*: string
+        IMAGE_NOT_AVAILABLE*: string
+
+proc newTestInputAutomationCaptureWorker*(inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): TestInputAutomationCaptureWorker
+proc initTestInputAutomationCaptureWorker*(this: TestInputAutomationCaptureWorker, inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface)
+method processDataWorkerResults*(this: TestInputAutomationCaptureWorker)
+method process*(this: TestInputAutomationCaptureWorker)
+method getGenericProfileActions*(this: TestInputAutomationCaptureWorker): GenericProfileActions {.discardable.}
+method setGenericProfileActions*(this: TestInputAutomationCaptureWorker, genericProfileActions: GenericProfileActions)
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileAction as GenericProfileActionModule
+export GenericProfileActionModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScript as GenericProfileActionScriptModule
+export GenericProfileActionScriptModule
+import org/allbinary/input/media/image/capture/CapturedBufferedImagesCacheSingleton as CapturedBufferedImagesCacheSingletonModule
+export CapturedBufferedImagesCacheSingletonModule
+import org/allbinary/logic/util/cache/J2SECacheInterface as J2SECacheInterfaceModule
+export J2SECacheInterfaceModule
 
 
-class TestInputAutomationCaptureWorker(AbstractInputAutomationWorker):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.genericProfileActions: GenericProfileActions = None
-        self.MESSAGE: str = "GenericInputAutomationCaptureWorker"
-        self.PROCESS_DATA_WORKER_RESULTS: str = "processDataWorkerResults"
-        self.IMAGE_AVAILABLE_SO_PROCESSING: str = "Image Available so processing"
-        self.IMAGE_NOT_AVAILABLE: str = "Image Not Available"
+# Java field initializers run after the base initializer
+proc initFieldsTestInputAutomationCaptureWorker(this: TestInputAutomationCaptureWorker) =
+    this.logUtilOfTestInputAutomationCaptureWorker = LogUtil.getInstance()
     
+    this.MESSAGE = "GenericInputAutomationCaptureWorker"
+    this.PROCESS_DATA_WORKER_RESULTS = "processDataWorkerResults"
+    this.IMAGE_AVAILABLE_SO_PROCESSING = "Image Available so processing"
+    this.IMAGE_NOT_AVAILABLE = "Image Not Available"
+    discard
 
-    def __init__(self, inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) -> None:
-        from org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
-        from org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface import ImageComparatorConstraintsInterface
-        from org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface import MotionRectangleConstraintsInterface
-        super().__init__(inputAutomationActionInterface)
-        self._init_fields()
-        self.logUtil.putF(self.MESSAGE, self, self.commonStrings.CONSTRUCTOR)
-        self.setGenericProfileActions(genericProfileActions)
-    
+proc initTestInputAutomationCaptureWorker*(this: TestInputAutomationCaptureWorker, inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) =
+        initAbstractInputAutomationWorker(this, inputAutomationActionInterface)
+        this.initFieldsTestInputAutomationCaptureWorker()
+        this.logUtilOfTestInputAutomationCaptureWorker.putF(this.MESSAGE, this, this.commonStrings.CONSTRUCTOR)
+        this.setGenericProfileActions(genericProfileActions)
 
-    # throws Exception
-    def processDataWorkerResults(self) -> None:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-        from org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton import CapturedBufferedImagesCacheSingleton
-        from org.allbinary.logic.util.cache.J2SECacheInterface import J2SECacheInterface
-        cacheInterface: J2SECacheInterface = CapturedBufferedImagesCacheSingleton.getInstance()
+proc newTestInputAutomationCaptureWorker*(inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): TestInputAutomationCaptureWorker =
+    result = TestInputAutomationCaptureWorker()
+    initTestInputAutomationCaptureWorker(result, inputAutomationActionInterface, genericProfileActions, imageComparatorConstraintsInterface, motionRectangleConstraintsInterface)
+
+method processDataWorkerResults*(this: TestInputAutomationCaptureWorker) =
+        let cacheInterface: J2SECacheInterface = J2SECacheInterface(JObject(CapturedBufferedImagesCacheSingleton.getInstance()))
         if cacheInterface.keySet().size() > 0:
-            self.logUtil.putF(self.IMAGE_AVAILABLE_SO_PROCESSING, self, self.PROCESS_DATA_WORKER_RESULTS)
-            anyType: object = cacheInterface.keySet().toArray()[0]
-            hashMap: HashMap = self.getGenericProfileActions().getHashMap()
-            set: Set = hashMap.keySet()
-            actionNameArray: list[object] = set.toArray()
-            size: int = len(actionNameArray)
-            for index in range(0, size):
-                actionNameString: str = actionNameArray[index]
-                genericProfileAction: GenericProfileAction = hashMap.get(actionNameString)
-                genericProfileActionScript: GenericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
-                vector: BasicArrayList = genericProfileActionScript.getProfileActionConditionInterfaceVector()
+            this.logUtilOfTestInputAutomationCaptureWorker.putF(this.IMAGE_AVAILABLE_SO_PROCESSING, this, this.PROCESS_DATA_WORKER_RESULTS)
+            var anyType: JObject = cacheInterface.keySet().toArray()[0]
+            var hashMap: HashMap = this.getGenericProfileActions().getHashMap()
+            var set: Set = hashMap.keySet()
+            let actionNameArray: JArray[JObject] = set.toArray()
+            let size: int32 = actionNameArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var actionNameString: string = jstr(actionNameArray[index])
+                    var genericProfileAction: GenericProfileAction = GenericProfileAction(JObject(hashMap.get(actionNameString)))
+                    var genericProfileActionScript: GenericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
+                    var vector: BasicArrayList = genericProfileActionScript.getProfileActionConditionInterfaceVector()
             cacheInterface.get(anyType)
+            discard
         else:
-            self.logUtil.putF(self.IMAGE_NOT_AVAILABLE, self, self.PROCESS_DATA_WORKER_RESULTS)
-    
+            this.logUtilOfTestInputAutomationCaptureWorker.putF(this.IMAGE_NOT_AVAILABLE, this, this.PROCESS_DATA_WORKER_RESULTS)
 
-    # throws Exception
-    def process(self) -> None:
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.PROCESS)
-        self.startDataWorkers()
-        self.processDataWorkerResults()
-    
+method process*(this: TestInputAutomationCaptureWorker) =
+        this.logUtilOfTestInputAutomationCaptureWorker.putF(this.commonStrings.START, this, this.commonStrings.PROCESS)
+        this.startDataWorkers()
+        this.processDataWorkerResults()
 
-    def getGenericProfileActions(self) -> GenericProfileActions:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
-        return self.genericProfileActions
-    
+method getGenericProfileActions*(this: TestInputAutomationCaptureWorker): GenericProfileActions {.discardable.} =
+        return this.genericProfileActions
 
-    def setGenericProfileActions(self, genericProfileActions: GenericProfileActions) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
-        self.genericProfileActions = genericProfileActions
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions import GenericProfileActions
-# from org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript import GenericProfileActionScript
-# from org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton import CapturedBufferedImagesCacheSingleton
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.cache.J2SECacheInterface import J2SECacheInterface
-# from org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface import ImageComparatorConstraintsInterface
-# from org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface import MotionRectangleConstraintsInterface
+method setGenericProfileActions*(this: TestInputAutomationCaptureWorker, genericProfileActions: GenericProfileActions) =
+        this.genericProfileActions = genericProfileActions
 
+when declared(newTestInputAutomationCaptureWorkerHook4):
+    newTestInputAutomationCaptureWorkerHook4 = proc (inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): AbstractInputAutomationWorker = newTestInputAutomationCaptureWorker(inputAutomationActionInterface, genericProfileActions, imageComparatorConstraintsInterface, motionRectangleConstraintsInterface)
 

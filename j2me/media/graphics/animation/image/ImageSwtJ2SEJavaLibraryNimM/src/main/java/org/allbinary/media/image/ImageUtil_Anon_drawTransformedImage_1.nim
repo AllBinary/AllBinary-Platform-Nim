@@ -17,24 +17,24 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import org/eclipse/swt/events/PaintEvent as PaintEventModule
-export PaintEventModule
+import org/eclipse/swt/events/PaintEvent as JQ_org_eclipse_swt_events_PaintEventModule
+export JQ_org_eclipse_swt_events_PaintEventModule
 import org/eclipse/swt/events/PaintListener as PaintListenerModule
 export PaintListenerModule
-import org/eclipse/swt/graphics/Image as ImageModule
-export ImageModule
+import org/eclipse/swt/graphics/Image as JQ_org_eclipse_swt_graphics_ImageModule
+export JQ_org_eclipse_swt_graphics_ImageModule
 
 type
     ImageUtil_Anon_drawTransformedImage_1* = ref object of PaintListener
         dx*: int32
         dy*: int32
-        image*: Image
+        image*: JQ_org_eclipse_swt_graphics_ImageModule.Image
         width*: int32
         height*: int32
 
-proc newImageUtil_Anon_drawTransformedImage_1*(dx: int32, dy: int32, image: Image, width: int32, height: int32): ImageUtil_Anon_drawTransformedImage_1
-proc initImageUtil_Anon_drawTransformedImage_1*(this: ImageUtil_Anon_drawTransformedImage_1, dx: int32, dy: int32, image: Image, width: int32, height: int32)
-method paintControl*(this: ImageUtil_Anon_drawTransformedImage_1, event: PaintEvent)
+proc newImageUtil_Anon_drawTransformedImage_1*(dx: int32, dy: int32, image: JQ_org_eclipse_swt_graphics_ImageModule.Image, width: int32, height: int32): ImageUtil_Anon_drawTransformedImage_1
+proc initImageUtil_Anon_drawTransformedImage_1*(this: ImageUtil_Anon_drawTransformedImage_1, dx: int32, dy: int32, image: JQ_org_eclipse_swt_graphics_ImageModule.Image, width: int32, height: int32)
+method paintControl*(this: ImageUtil_Anon_drawTransformedImage_1, event: JQ_org_eclipse_swt_events_PaintEventModule.PaintEvent)
 
 import org/eclipse/swt/SWT as SWTModule
 export SWTModule
@@ -53,7 +53,7 @@ proc initFieldsImageUtil_Anon_drawTransformedImage_1(this: ImageUtil_Anon_drawTr
     
     discard
 
-proc initImageUtil_Anon_drawTransformedImage_1*(this: ImageUtil_Anon_drawTransformedImage_1, dx: int32, dy: int32, image: Image, width: int32, height: int32) =
+proc initImageUtil_Anon_drawTransformedImage_1*(this: ImageUtil_Anon_drawTransformedImage_1, dx: int32, dy: int32, image: JQ_org_eclipse_swt_graphics_ImageModule.Image, width: int32, height: int32) =
         when declared(initPaintListener): initPaintListener(this)
         this.initFieldsImageUtil_Anon_drawTransformedImage_1()
         this.dx = dx
@@ -62,11 +62,11 @@ proc initImageUtil_Anon_drawTransformedImage_1*(this: ImageUtil_Anon_drawTransfo
         this.width = width
         this.height = height
 
-proc newImageUtil_Anon_drawTransformedImage_1*(dx: int32, dy: int32, image: Image, width: int32, height: int32): ImageUtil_Anon_drawTransformedImage_1 =
+proc newImageUtil_Anon_drawTransformedImage_1*(dx: int32, dy: int32, image: JQ_org_eclipse_swt_graphics_ImageModule.Image, width: int32, height: int32): ImageUtil_Anon_drawTransformedImage_1 =
     result = ImageUtil_Anon_drawTransformedImage_1()
     initImageUtil_Anon_drawTransformedImage_1(result, dx, dy, image, width, height)
 
-method paintControl*(this: ImageUtil_Anon_drawTransformedImage_1, event: PaintEvent) =
+method paintControl*(this: ImageUtil_Anon_drawTransformedImage_1, event: JQ_org_eclipse_swt_events_PaintEventModule.PaintEvent) =
         let gc: GC = event.gc
         let affineTransform: Transform = newTransform(gc.getDevice())
         affineTransform.translate(this.dx, this.dy)
@@ -75,5 +75,5 @@ method paintControl*(this: ImageUtil_Anon_drawTransformedImage_1, event: PaintEv
         gc.drawImage(this.image, 0, 0, this.image.getBounds().width, this.image.getBounds().height, 0, 0, this.width, this.height)
 
 when declared(newImageUtil_Anon_drawTransformedImage_1Hook5):
-    newImageUtil_Anon_drawTransformedImage_1Hook5 = proc (dx: int32, dy: int32, image: Image, width: int32, height: int32): PaintListener = newImageUtil_Anon_drawTransformedImage_1(dx, dy, image, width, height)
+    newImageUtil_Anon_drawTransformedImage_1Hook5 = proc (dx: int32, dy: int32, image: JQ_org_eclipse_swt_graphics_ImageModule.Image, width: int32, height: int32): PaintListener = newImageUtil_Anon_drawTransformedImage_1(dx, dy, image, width, height)
 

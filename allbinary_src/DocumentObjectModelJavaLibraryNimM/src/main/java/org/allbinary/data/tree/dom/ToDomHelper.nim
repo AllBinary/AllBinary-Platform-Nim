@@ -1,35 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    ToDomHelper* = ref object of JObject
+
+proc newToDomHelper*(): ToDomHelper
+proc initToDomHelper*(this: ToDomHelper)
+proc convertNull*(t: typedesc[ToDomHelper], value: string): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
+proc initToDomHelper*(this: ToDomHelper) =
+        discard
+        discard
 
-class ToDomHelper:
-    
+proc newToDomHelper*(): ToDomHelper =
+    result = ToDomHelper()
+    initToDomHelper(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def convertNull(value: str) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        if value is None:
+proc convertNull*(t: typedesc[ToDomHelper], value: string): string {.discardable.} =
+        var value = value
+        if (jIsNil(value)):
             value = StringUtil.getInstance().NULL_STRING
         return value
-# from org.allbinary.logic.string.StringUtil import StringUtil
+
+when defined(jStaticCheck):
+    proc jStaticCheckToDomHelper() {.used.} =
+        discard ToDomHelper.convertNull(default(string))
 
 

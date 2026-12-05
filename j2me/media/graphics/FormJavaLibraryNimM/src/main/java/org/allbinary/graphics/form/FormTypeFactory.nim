@@ -31,6 +31,7 @@ type
 proc newFormTypeFactory*(): FormTypeFactory
 proc getInstance*(t: typedesc[FormTypeFactory]): FormTypeFactory {.discardable.}
 method getFormType*(this: FormTypeFactory): FormType {.base, discardable.}
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[FormTypeFactory]): FormTypeFactory =
         FormTypeFactory_instanceSet = true
         FormTypeFactory_instanceValue = newFormTypeFactory()
     FormTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFormTypeFactory(this: FormTypeFactory) =
@@ -68,7 +70,14 @@ method getFormType*(this: FormTypeFactory): FormType {.base, discardable.} =
         var formType: FormType = nil
         if displayInfo.isPortrait():
             formType = this.VERTICAL_CENTER_FORM
+            discard
         else:
             formType = this.HORIZONTAL_FORM
         return formType
+
+when defined(jStaticCheck):
+    proc jStaticCheckFormTypeFactory() {.used.} =
+        discard FormTypeFactory.getInstance()
+        discard FormTypeFactory.instance
+
 

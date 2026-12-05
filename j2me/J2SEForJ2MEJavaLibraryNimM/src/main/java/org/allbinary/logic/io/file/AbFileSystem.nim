@@ -45,6 +45,7 @@ method readAsString*(this: AbFileSystem, fileName: string): string {.base, disca
 method readAsString*(this: AbFileSystem, fileName: string, bytes: JArray[int8]): string {.base, discardable.}
 method close*(this: AbFileSystem, closeable: JObject): bool {.base, discardable.}
 proc main*(t: typedesc[AbFileSystem], args: JArray[string])
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -57,6 +58,7 @@ proc instance*(t: typedesc[AbFileSystem]): AbFileSystem =
         AbFileSystem_instanceSet = true
         AbFileSystem_instanceValue = newAbFileSystem()
     AbFileSystem_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAbFileSystem(this: AbFileSystem) =
@@ -121,4 +123,11 @@ method close*(this: AbFileSystem, closeable: JObject): bool {.base, discardable.
 proc main*(t: typedesc[AbFileSystem], args: JArray[string]) =
         let isDirectory: bool = AbFileSystem.getInstance().isDirectory("c:")
         echo jstr(jstr("isDirectory: ") & jstr(isDirectory))
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbFileSystem() {.used.} =
+        discard AbFileSystem.getInstance()
+        AbFileSystem.main(default(JArray[string]))
+        discard AbFileSystem.instance
+
 

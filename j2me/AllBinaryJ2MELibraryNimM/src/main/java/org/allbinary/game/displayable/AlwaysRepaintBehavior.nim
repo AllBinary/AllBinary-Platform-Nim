@@ -32,6 +32,7 @@ proc newAlwaysRepaintBehavior*(): AlwaysRepaintBehavior
 proc getInstance*(t: typedesc[AlwaysRepaintBehavior]): AlwaysRepaintBehavior {.discardable.}
 method repaint*(this: AlwaysRepaintBehavior, canvas: Canvas)
 method onChangeRepaint*(this: AlwaysRepaintBehavior, canvas: Canvas)
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
@@ -48,6 +49,7 @@ proc instanceC*(t: typedesc[AlwaysRepaintBehavior]): AlwaysRepaintBehavior =
         AlwaysRepaintBehavior_instanceCSet = true
         AlwaysRepaintBehavior_instanceCValue = newAlwaysRepaintBehavior()
     AlwaysRepaintBehavior_instanceCValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAlwaysRepaintBehavior(this: AlwaysRepaintBehavior) =
@@ -70,12 +72,19 @@ method repaint*(this: AlwaysRepaintBehavior, canvas: Canvas) =
         let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
         if features.isFeature(openGLFeatureFactory.OPENGL):
             DisplayInfoSingleton.getInstance().process()
+            discard
         else:
             let thread: JThread = newJThread(newRepaintRunnable(canvas), this.NAMEOfAlwaysRepaintBehavior)
             thread.start()
 
 method onChangeRepaint*(this: AlwaysRepaintBehavior, canvas: Canvas) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAlwaysRepaintBehavior() {.used.} =
+        discard AlwaysRepaintBehavior.getInstance()
+        discard AlwaysRepaintBehavior.instanceC
+
 
 when declared(newAlwaysRepaintBehaviorHook0):
     newAlwaysRepaintBehaviorHook0 = proc (): RepaintBehavior = newAlwaysRepaintBehavior()

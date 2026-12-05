@@ -38,6 +38,7 @@ method setFrameToAngle*(this: VectorRotationAnimation, angle: Angle)
 method setFrame*(this: VectorRotationAnimation, index: int32)
 method adjustFrame*(this: VectorRotationAnimation, newAngle: int16)
 method adjustFrameToAngle*(this: VectorRotationAnimation, newAngle: Angle)
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 import org/allbinary/math/AngleInfo as AngleInfoModule

@@ -1,42 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.vector
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule
+export BasicDecimalModule
+import org/allbinary/logic/math/vector/MathVector as MathVectorModule
+export MathVectorModule
 
-from org.allbinary.logic.math.vector.MathVector import MathVector
+type
+    YAxisMathVector* = ref object of MathVector
+
+proc newYAxisMathVector*(magnitudeBasicDecimal: BasicDecimal, direction: int32): YAxisMathVector
+proc initYAxisMathVector*(this: YAxisMathVector, magnitudeBasicDecimal: BasicDecimal, direction: int32)
+method getResult*(this: YAxisMathVector): BasicDecimal {.discardable.}
+method calculate*(this: YAxisMathVector) {.base.}
+
+import org/allbinary/logic/math/vector/YAxisMathVectorUtil as YAxisMathVectorUtilModule
+export YAxisMathVectorUtilModule
 
 
-class YAxisMathVector(MathVector):
-    
+proc initYAxisMathVector*(this: YAxisMathVector, magnitudeBasicDecimal: BasicDecimal, direction: int32) =
+        initMathVector(this, magnitudeBasicDecimal, direction)
+        this.calculate()
 
-    def __init__(self, magnitudeBasicDecimal: BasicDecimal, direction: int) -> None:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        super().__init__(magnitudeBasicDecimal, direction)
-        self.calculate()
-    
+proc newYAxisMathVector*(magnitudeBasicDecimal: BasicDecimal, direction: int32): YAxisMathVector =
+    result = YAxisMathVector()
+    initYAxisMathVector(result, magnitudeBasicDecimal, direction)
 
-    def getResult(self) -> BasicDecimal:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        return self.resultBasicDecimal
-    
+method getResult*(this: YAxisMathVector): BasicDecimal {.discardable.} =
+        return this.resultBasicDecimal
 
-    def calculate(self) -> None:
-        from org.allbinary.logic.math.vector.YAxisMathVectorUtil import YAxisMathVectorUtil
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        result: int = YAxisMathVectorUtil.calculate(self.getMagnitude().getUnscaled(), self.getDirection())
-        self.resultBasicDecimal = BasicDecimal(result)
-# from org.allbinary.logic.math.BasicDecimal import BasicDecimal
+method calculate*(this: YAxisMathVector) {.base.} =
+        var jresult: int64 = YAxisMathVectorUtil.calculate(this.getMagnitude().getUnscaled(), this.getDirection())
+        this.resultBasicDecimal = newBasicDecimal(jresult)
 
+when declared(newYAxisMathVectorHook2):
+    newYAxisMathVectorHook2 = proc (magnitudeBasicDecimal: BasicDecimal, direction: int32): MathVector = newYAxisMathVector(magnitudeBasicDecimal, direction)
 

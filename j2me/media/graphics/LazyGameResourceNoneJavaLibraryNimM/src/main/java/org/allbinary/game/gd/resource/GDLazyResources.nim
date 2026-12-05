@@ -41,7 +41,7 @@ proc instance*(t: typedesc[GDLazyResources]): GDLazyResources =
 proc initFieldsGDLazyResources(this: GDLazyResources) =
     this.imageResourceWidthArray = newJArray[int32](0, default(int32))
     this.imageResourceHeightArray = newJArray[int32](0, default(int32))
-    this.requiredResourcesBeforeLoadingArray = newJArray[string](0, default(string))
+    this.requiredResourcesBeforeLoadingArray = newJArray[system.string](0, "")
     discard
 
 proc initGDLazyResources*(this: GDLazyResources) =
@@ -53,4 +53,10 @@ proc newGDLazyResources*(): GDLazyResources =
 
 proc getInstance*(t: typedesc[GDLazyResources]): GDLazyResources {.discardable.} =
         return GDLazyResources.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGDLazyResources() {.used.} =
+        discard GDLazyResources.getInstance()
+        discard GDLazyResources.instance
+
 

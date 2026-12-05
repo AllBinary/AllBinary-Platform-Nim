@@ -1,36 +1,48 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGeneratorInterface as TransformInfoObjectConfigGeneratorInterfaceModule
+export TransformInfoObjectConfigGeneratorInterfaceModule
 
-from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorInterface import TransformInfoObjectConfigGeneratorInterface
+type
+    TransformInfoObjectConfigGenerator* = ref object of TransformInfoObjectConfigGeneratorInterface
+        commonStrings*: CommonStrings
+
+proc newTransformInfoObjectConfigGenerator*(): TransformInfoObjectConfigGenerator
+method process*(this: TransformInfoObjectConfigGenerator, input: string): string {.discardable.}
 
 
-class TransformInfoObjectConfigGenerator(TransformInfoObjectConfigGeneratorInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoObjectConfigGenerator(this: TransformInfoObjectConfigGenerator) =
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTransformInfoObjectConfigGenerator*(this: TransformInfoObjectConfigGenerator) =
+    this.initFieldsTransformInfoObjectConfigGenerator()
 
-    # throws Exception
-    def process(self, input: str) -> str:
-        raise RuntimeError()
-# from org.allbinary.string.CommonStrings import CommonStrings
+proc newTransformInfoObjectConfigGenerator*(): TransformInfoObjectConfigGenerator =
+    result = TransformInfoObjectConfigGenerator()
+    initTransformInfoObjectConfigGenerator(result)
 
+method process*(this: TransformInfoObjectConfigGenerator, input: string): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 

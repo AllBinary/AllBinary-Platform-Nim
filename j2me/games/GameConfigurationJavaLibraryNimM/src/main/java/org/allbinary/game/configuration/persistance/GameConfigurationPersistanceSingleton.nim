@@ -26,6 +26,7 @@ type
 proc newGameConfigurationPersistanceSingleton*(): GameConfigurationPersistanceSingleton
 proc initGameConfigurationPersistanceSingleton*(this: GameConfigurationPersistanceSingleton)
 proc getInstance*(t: typedesc[GameConfigurationPersistanceSingleton]): GameConfigurationPersistanceSingleton {.discardable.}
+
 import org/allbinary/game/configuration/persistance/GamePersistanceStrings as GamePersistanceStringsModule
 export GamePersistanceStringsModule
 
@@ -40,6 +41,7 @@ proc `GAME_PERSISTANCE=`*(t: typedesc[GameConfigurationPersistanceSingleton], va
     GameConfigurationPersistanceSingleton_GAME_PERSISTANCESet = true
     GameConfigurationPersistanceSingleton_GAME_PERSISTANCEValue = value
 
+
 proc getInstance*(t: typedesc[GameConfigurationPersistanceSingleton]): GameConfigurationPersistanceSingleton {.discardable.} =
         return GameConfigurationPersistanceSingleton.GAME_PERSISTANCE
 
@@ -49,6 +51,12 @@ proc initGameConfigurationPersistanceSingleton*(this: GameConfigurationPersistan
 proc newGameConfigurationPersistanceSingleton*(): GameConfigurationPersistanceSingleton =
     result = GameConfigurationPersistanceSingleton()
     initGameConfigurationPersistanceSingleton(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameConfigurationPersistanceSingleton() {.used.} =
+        discard GameConfigurationPersistanceSingleton.getInstance()
+        discard GameConfigurationPersistanceSingleton.GAME_PERSISTANCE
+
 
 when declared(newGameConfigurationPersistanceSingletonHook0):
     newGameConfigurationPersistanceSingletonHook0 = proc (): KeyValuePersistance = newGameConfigurationPersistanceSingleton()

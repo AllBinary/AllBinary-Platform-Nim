@@ -27,6 +27,7 @@ proc newNullInitUpdatePaintable*(): NullInitUpdatePaintable
 proc initNullInitUpdatePaintable*(this: NullInitUpdatePaintable)
 proc getInstance*(t: typedesc[NullInitUpdatePaintable]): InitUpdatePaintable {.discardable.}
 
+
 var NullInitUpdatePaintable_SINGLETONValue: NullInitUpdatePaintable
 var NullInitUpdatePaintable_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NullInitUpdatePaintable]): NullInitUpdatePaintable =
@@ -35,8 +36,10 @@ proc SINGLETON*(t: typedesc[NullInitUpdatePaintable]): NullInitUpdatePaintable =
         NullInitUpdatePaintable_SINGLETONValue = newNullInitUpdatePaintable()
     NullInitUpdatePaintable_SINGLETONValue
 
+
 proc initNullInitUpdatePaintable*(this: NullInitUpdatePaintable) =
         initInitUpdatePaintable(this)
+        discard
         discard
 
 proc newNullInitUpdatePaintable*(): NullInitUpdatePaintable =
@@ -45,6 +48,12 @@ proc newNullInitUpdatePaintable*(): NullInitUpdatePaintable =
 
 proc getInstance*(t: typedesc[NullInitUpdatePaintable]): InitUpdatePaintable {.discardable.} =
         return NullInitUpdatePaintable.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullInitUpdatePaintable() {.used.} =
+        discard NullInitUpdatePaintable.getInstance()
+        discard NullInitUpdatePaintable.SINGLETON
+
 
 when declared(newNullInitUpdatePaintableHook0):
     newNullInitUpdatePaintableHook0 = proc (): InitUpdatePaintable = newNullInitUpdatePaintable()

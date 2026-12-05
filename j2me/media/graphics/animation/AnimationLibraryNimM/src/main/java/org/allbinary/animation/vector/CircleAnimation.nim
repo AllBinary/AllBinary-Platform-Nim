@@ -40,6 +40,7 @@ method nextFrame*(this: CircleAnimation)
 method paintXY*(this: CircleAnimation, graphics: Graphics, x: int32, y: int32)
 method getBasicColorP*(this: CircleAnimation): BasicColor {.discardable.}
 method setBasicColorP*(this: CircleAnimation, basicColor: BasicColor)
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 

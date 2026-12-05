@@ -15,6 +15,7 @@ type
 
 proc newCacheTypeFactory*(): CacheTypeFactory
 proc getInstance*(t: typedesc[CacheTypeFactory]): CacheTypeFactory {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -25,6 +26,7 @@ proc instance*(t: typedesc[CacheTypeFactory]): CacheTypeFactory =
         CacheTypeFactory_instanceSet = true
         CacheTypeFactory_instanceValue = newCacheTypeFactory()
     CacheTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCacheTypeFactory(this: CacheTypeFactory) =
@@ -43,4 +45,10 @@ proc newCacheTypeFactory*(): CacheTypeFactory =
 
 proc getInstance*(t: typedesc[CacheTypeFactory]): CacheTypeFactory {.discardable.} =
         return CacheTypeFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCacheTypeFactory() {.used.} =
+        discard CacheTypeFactory.getInstance()
+        discard CacheTypeFactory.instance
+
 

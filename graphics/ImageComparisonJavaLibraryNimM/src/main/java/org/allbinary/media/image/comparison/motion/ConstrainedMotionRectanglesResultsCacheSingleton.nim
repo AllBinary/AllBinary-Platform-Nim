@@ -1,65 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/cache/CacheInterface as CacheInterfaceModule
+export CacheInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static_block
+type
+    ConstrainedMotionRectanglesResultsCacheSingleton* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newConstrainedMotionRectanglesResultsCacheSingleton*(): ConstrainedMotionRectanglesResultsCacheSingleton
+proc initConstrainedMotionRectanglesResultsCacheSingleton*(this: ConstrainedMotionRectanglesResultsCacheSingleton)
+proc getInstance*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton]): CacheInterface {.discardable.}
+
+import org/allbinary/logic/util/cache/CacheInterfaceFactory as CacheInterfaceFactoryModule
+export CacheInterfaceFactoryModule
+import org/allbinary/logic/util/cache/CachePolicyFactory as CachePolicyFactoryModule
+export CachePolicyFactoryModule
+import org/allbinary/logic/util/cache/CacheTypeFactory as CacheTypeFactoryModule
+export CacheTypeFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue: CacheInterface
+var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = false
+proc cacheInterface*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton]): CacheInterface =
+    if not ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet:
+        ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = true
+        ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue = nil
+    ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue
+proc `cacheInterface=`*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton], value: CacheInterface) =
+    ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = true
+    ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue = value
 
 
-class ConstrainedMotionRectanglesResultsCacheSingleton:
-    cacheInterface: CacheInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsConstrainedMotionRectanglesResultsCacheSingleton(this: ConstrainedMotionRectanglesResultsCacheSingleton) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def _static_init() -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
-        from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-        from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        STATIC_BLOCK: str = "Static Block"
-        instance: str = "MotionRectanglesResultsCacheSingleton"
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerConstrainedMotionRectanglesResultsCacheSingleton() =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let STATIC_BLOCK: string = "Static Block"
+        let instance: string = "MotionRectanglesResultsCacheSingleton"
         try:
             logUtil.putF(commonStrings.START, instance, STATIC_BLOCK)
             ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface = CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().ONE_MINUTE_FIVE_MAX)
             logUtil.putF(commonStrings.END, instance, STATIC_BLOCK)
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-    
+staticInitializerConstrainedMotionRectanglesResultsCacheSingleton()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
 
-    @staticmethod
-    def getInstance() -> CacheInterface:
-        from org.allbinary.logic.util.cache.CacheInterface import CacheInterface
+proc initConstrainedMotionRectanglesResultsCacheSingleton*(this: ConstrainedMotionRectanglesResultsCacheSingleton) =
+        this.initFieldsConstrainedMotionRectanglesResultsCacheSingleton()
+        discard
+
+proc newConstrainedMotionRectanglesResultsCacheSingleton*(): ConstrainedMotionRectanglesResultsCacheSingleton =
+    result = ConstrainedMotionRectanglesResultsCacheSingleton()
+    initConstrainedMotionRectanglesResultsCacheSingleton(result)
+
+proc getInstance*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton]): CacheInterface {.discardable.} =
         return ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.cache.CacheInterface import CacheInterface
-# from org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
-# from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-# from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckConstrainedMotionRectanglesResultsCacheSingleton() {.used.} =
+        discard ConstrainedMotionRectanglesResultsCacheSingleton.getInstance()
+        discard ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface
 
-lazy_static_block(ConstrainedMotionRectanglesResultsCacheSingleton, ("cacheInterface", ), ConstrainedMotionRectanglesResultsCacheSingleton._static_init)
 

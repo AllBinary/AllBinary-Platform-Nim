@@ -1,45 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformInfosData* = ref object of JObject
+        NAME*: string
+        GROUP*: string
+        ALL*: string
+        PREVIEW*: string
+        SMALL_PREVIEW*: string
+
+proc newTransformInfosData*(): TransformInfosData
+proc initTransformInfosData*(this: TransformInfosData)
+proc getInstance*(t: typedesc[TransformInfosData]): TransformInfosData {.discardable.}
 
 
-class TransformInfosData:
-    instance: TransformInfosData = None
+var TransformInfosData_instanceValue: TransformInfosData
+var TransformInfosData_instanceSet = false
+proc instance*(t: typedesc[TransformInfosData]): TransformInfosData =
+    if not TransformInfosData_instanceSet:
+        TransformInfosData_instanceSet = true
+        TransformInfosData_instanceValue = newTransformInfosData()
+    TransformInfosData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "TRANSFORM_INFOS_NAME"
-        self.GROUP: str = "TRANSFORM_INFOS_GROUP"
-        self.ALL: str = "TRANSFORM_INFOS_ALL"
-        self.PREVIEW: str = "TRANSFORM_INFOS_PREVIEW"
-        self.SMALL_PREVIEW: str = "TRANSFORM_INFOS_SMALL_PREVIEW"
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfosData(this: TransformInfosData) =
+    this.NAME = "TRANSFORM_INFOS_NAME"
+    this.GROUP = "TRANSFORM_INFOS_GROUP"
+    this.ALL = "TRANSFORM_INFOS_ALL"
+    this.PREVIEW = "TRANSFORM_INFOS_PREVIEW"
+    this.SMALL_PREVIEW = "TRANSFORM_INFOS_SMALL_PREVIEW"
+    discard
 
-    @staticmethod
-    def getInstance() -> TransformInfosData:
+proc initTransformInfosData*(this: TransformInfosData) =
+        this.initFieldsTransformInfosData()
+        discard
+
+proc newTransformInfosData*(): TransformInfosData =
+    result = TransformInfosData()
+    initTransformInfosData(result)
+
+proc getInstance*(t: typedesc[TransformInfosData]): TransformInfosData {.discardable.} =
         return TransformInfosData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfosData() {.used.} =
+        discard TransformInfosData.getInstance()
+        discard TransformInfosData.instance
 
-def _TransformInfosData_instance() -> object:
-    return TransformInfosData()
-
-lazy_static(TransformInfosData, "instance", _TransformInfosData_instance)
 

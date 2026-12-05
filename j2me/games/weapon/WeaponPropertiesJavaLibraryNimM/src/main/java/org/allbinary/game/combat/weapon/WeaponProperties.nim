@@ -41,6 +41,42 @@ method setSpeed*(this: WeaponProperties, speed: BasicDecimal) {.base.}
 method getDamageI*(this: WeaponProperties, range: int32): int32 {.base, discardable.}
 method toStringArray*(this: WeaponProperties): JArray[string] {.base, discardable.}
 method toString*(this: WeaponProperties): string {.discardable.}
+
+var WeaponProperties_messageSentValue: bool
+var WeaponProperties_messageSentSet = false
+proc messageSent*(t: typedesc[WeaponProperties]): bool =
+    if not WeaponProperties_messageSentSet:
+        WeaponProperties_messageSentSet = true
+        WeaponProperties_messageSentValue = false
+    WeaponProperties_messageSentValue
+proc `messageSent=`*(t: typedesc[WeaponProperties], value: bool) =
+    WeaponProperties_messageSentSet = true
+    WeaponProperties_messageSentValue = value
+
+var WeaponProperties_DAMAGEValue: string
+var WeaponProperties_DAMAGESet = false
+proc DAMAGE*(t: typedesc[WeaponProperties]): string =
+    if not WeaponProperties_DAMAGESet:
+        WeaponProperties_DAMAGESet = true
+        WeaponProperties_DAMAGEValue = "Damage: "
+    WeaponProperties_DAMAGEValue
+
+var WeaponProperties_RANGEValue: string
+var WeaponProperties_RANGESet = false
+proc RANGE*(t: typedesc[WeaponProperties]): string =
+    if not WeaponProperties_RANGESet:
+        WeaponProperties_RANGESet = true
+        WeaponProperties_RANGEValue = "Range: "
+    WeaponProperties_RANGEValue
+
+var WeaponProperties_RELOADValue: string
+var WeaponProperties_RELOADSet = false
+proc RELOAD*(t: typedesc[WeaponProperties]): string =
+    if not WeaponProperties_RELOADSet:
+        WeaponProperties_RELOADSet = true
+        WeaponProperties_RELOADValue = "Reload: "
+    WeaponProperties_RELOADValue
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -57,37 +93,7 @@ proc NULL_WEAPON_PROPERTIES*(t: typedesc[WeaponProperties]): WeaponProperties =
         WeaponProperties_NULL_WEAPON_PROPERTIESSet = true
         WeaponProperties_NULL_WEAPON_PROPERTIESValue = newWeaponProperties(0'i64, 0'i64, 0'i64, 0, jToInt16(0))
     WeaponProperties_NULL_WEAPON_PROPERTIESValue
-var WeaponProperties_messageSentValue: bool
-var WeaponProperties_messageSentSet = false
-proc messageSent*(t: typedesc[WeaponProperties]): bool =
-    if not WeaponProperties_messageSentSet:
-        WeaponProperties_messageSentSet = true
-        WeaponProperties_messageSentValue = false
-    WeaponProperties_messageSentValue
-proc `messageSent=`*(t: typedesc[WeaponProperties], value: bool) =
-    WeaponProperties_messageSentSet = true
-    WeaponProperties_messageSentValue = value
-var WeaponProperties_DAMAGEValue: string
-var WeaponProperties_DAMAGESet = false
-proc DAMAGE*(t: typedesc[WeaponProperties]): string =
-    if not WeaponProperties_DAMAGESet:
-        WeaponProperties_DAMAGESet = true
-        WeaponProperties_DAMAGEValue = "Damage: "
-    WeaponProperties_DAMAGEValue
-var WeaponProperties_RANGEValue: string
-var WeaponProperties_RANGESet = false
-proc RANGE*(t: typedesc[WeaponProperties]): string =
-    if not WeaponProperties_RANGESet:
-        WeaponProperties_RANGESet = true
-        WeaponProperties_RANGEValue = "Range: "
-    WeaponProperties_RANGEValue
-var WeaponProperties_RELOADValue: string
-var WeaponProperties_RELOADSet = false
-proc RELOAD*(t: typedesc[WeaponProperties]): string =
-    if not WeaponProperties_RELOADSet:
-        WeaponProperties_RELOADSet = true
-        WeaponProperties_RELOADValue = "Reload: "
-    WeaponProperties_RELOADValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsWeaponProperties(this: WeaponProperties) =
@@ -144,7 +150,7 @@ method getDamageI*(this: WeaponProperties, range: int32): int32 {.base, discarda
 
 method toStringArray*(this: WeaponProperties): JArray[string] {.base, discardable.} =
         var index: int32 = 0
-        let stringArray: JArray[string] = newJArray[string](3, default(string))
+        let stringArray: JArray[string] = newJArray[system.string](3, "")
         let stringBuffer: StringMaker = newStringMaker()
         stringArray[jPostIncrement(index)] = stringBuffer.append(WeaponProperties.DAMAGE).appendint(this.getDamage()).toString()
         stringBuffer.delete(0, stringBuffer.length())
@@ -161,6 +167,11 @@ method toString*(this: WeaponProperties): string {.discardable.} =
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime())
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckWeaponProperties() {.used.} =
+        discard WeaponProperties.NULL_WEAPON_PROPERTIES
+
 
 when declared(newWeaponPropertiesHook5):
     newWeaponPropertiesHook5 = proc (reloadTime: int64, targetingTime: int64, speed: int64, damage: int32, dissipation: int16): SimpleWeaponProperties = newWeaponProperties(reloadTime, targetingTime, speed, damage, dissipation)

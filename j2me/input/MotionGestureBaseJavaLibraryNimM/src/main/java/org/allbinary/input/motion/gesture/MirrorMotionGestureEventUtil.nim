@@ -33,6 +33,7 @@ proc initMirrorMotionGestureEventUtil*(this: MirrorMotionGestureEventUtil)
 method mirrorVerticle*(this: MirrorMotionGestureEventUtil, motionGestureEvent: MotionGestureEvent, halfWidth: int32): MotionGestureEvent {.base, discardable.}
 method getNewX*(this: MirrorMotionGestureEventUtil, x: int32, halfWidth: int32): int32 {.base, discardable.}
 proc getInstance*(t: typedesc[MirrorMotionGestureEventUtil]): MirrorMotionGestureEventUtil {.discardable.}
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[MirrorMotionGestureEventUtil]): MirrorMotionGestureEv
         MirrorMotionGestureEventUtil_instanceSet = true
         MirrorMotionGestureEventUtil_instanceValue = newMirrorMotionGestureEventUtil()
     MirrorMotionGestureEventUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMirrorMotionGestureEventUtil(this: MirrorMotionGestureEventUtil) =
@@ -74,10 +76,17 @@ method getNewX*(this: MirrorMotionGestureEventUtil, x: int32, halfWidth: int32):
         var newX: int32 = 0
         if x > halfWidth:
             newX = halfWidth -% (x -% halfWidth)
+            discard
         else:
             newX = halfWidth +% (halfWidth -% x)
         return newX
 
 proc getInstance*(t: typedesc[MirrorMotionGestureEventUtil]): MirrorMotionGestureEventUtil {.discardable.} =
         return MirrorMotionGestureEventUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckMirrorMotionGestureEventUtil() {.used.} =
+        discard MirrorMotionGestureEventUtil.getInstance()
+        discard MirrorMotionGestureEventUtil.instance
+
 

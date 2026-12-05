@@ -51,6 +51,12 @@ proc newRaceTrackGameFeature*(name: string): RaceTrackGameFeature =
     result = RaceTrackGameFeature()
     initRaceTrackGameFeature(result, name)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackGameFeature() {.used.} =
+        discard RaceTrackGameFeature.MINI_MAP
+        discard RaceTrackGameFeature.AUTO_FINISH_AI
+
+
 when declared(newRaceTrackGameFeatureHook1):
     newRaceTrackGameFeatureHook1 = proc (name: string): GameFeature = newRaceTrackGameFeature(name)
 

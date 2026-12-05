@@ -25,6 +25,9 @@ export ViewPositionEventModule
 type
     ViewPositionEventListenerInterface* = ref object of EventListenerInterface
 
+proc newViewPositionEventListenerInterface*(): ViewPositionEventListenerInterface = ViewPositionEventListenerInterface()
+
+
 
 method onChangeEvent*(this: ViewPositionEventListenerInterface, layerManagerEvent: ViewPositionEvent) {.base.} =
         raise newJException("AbstractMethodError", "onChangeEvent")

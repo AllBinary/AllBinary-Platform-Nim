@@ -33,6 +33,7 @@ proc initProgressPaintable*(this: ProgressPaintable, progressCanvas: ProgressCan
 method paint*(this: ProgressPaintable, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsProgressPaintable(this: ProgressPaintable) =
     

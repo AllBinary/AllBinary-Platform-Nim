@@ -27,6 +27,7 @@ proc newDamageFloaters*(): DamageFloaters
 proc getInstance*(t: typedesc[DamageFloaters]): DamageFloaters {.discardable.}
 method add*(this: DamageFloaters, damage: int32) {.base.}
 
+
 var DamageFloaters_SINGLETONValue: DamageFloaters
 var DamageFloaters_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[DamageFloaters]): DamageFloaters =
@@ -34,6 +35,7 @@ proc SINGLETON*(t: typedesc[DamageFloaters]): DamageFloaters =
         DamageFloaters_SINGLETONSet = true
         DamageFloaters_SINGLETONValue = newDamageFloaters()
     DamageFloaters_SINGLETONValue
+
 
 proc initDamageFloaters*(this: DamageFloaters) =
     initPaintable(this)
@@ -47,6 +49,12 @@ proc getInstance*(t: typedesc[DamageFloaters]): DamageFloaters {.discardable.} =
 
 method add*(this: DamageFloaters, damage: int32) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckDamageFloaters() {.used.} =
+        discard DamageFloaters.getInstance()
+        discard DamageFloaters.SINGLETON
+
 
 when declared(newDamageFloatersHook0):
     newDamageFloatersHook0 = proc (): Paintable = newDamageFloaters()

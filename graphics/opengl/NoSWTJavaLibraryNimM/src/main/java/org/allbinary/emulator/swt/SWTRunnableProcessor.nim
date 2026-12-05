@@ -29,6 +29,7 @@ proc newSWTRunnableProcessor*(): SWTRunnableProcessor
 proc getInstance*(t: typedesc[SWTRunnableProcessor]): SWTRunnableProcessor {.discardable.}
 method process*(this: SWTRunnableProcessor, display: Display)
 
+
 var SWTRunnableProcessor_instanceRValue: SWTRunnableProcessor
 var SWTRunnableProcessor_instanceRSet = false
 proc instanceR*(t: typedesc[SWTRunnableProcessor]): SWTRunnableProcessor =
@@ -36,6 +37,7 @@ proc instanceR*(t: typedesc[SWTRunnableProcessor]): SWTRunnableProcessor =
         SWTRunnableProcessor_instanceRSet = true
         SWTRunnableProcessor_instanceRValue = newSWTRunnableProcessor()
     SWTRunnableProcessor_instanceRValue
+
 
 proc initSWTRunnableProcessor*(this: SWTRunnableProcessor) =
     initSWTProcessor(this)
@@ -49,6 +51,12 @@ proc getInstance*(t: typedesc[SWTRunnableProcessor]): SWTRunnableProcessor {.dis
 
 method process*(this: SWTRunnableProcessor, display: Display) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckSWTRunnableProcessor() {.used.} =
+        discard SWTRunnableProcessor.getInstance()
+        discard SWTRunnableProcessor.instanceR
+
 
 when declared(newSWTRunnableProcessorHook0):
     newSWTRunnableProcessorHook0 = proc (): SWTProcessor = newSWTRunnableProcessor()

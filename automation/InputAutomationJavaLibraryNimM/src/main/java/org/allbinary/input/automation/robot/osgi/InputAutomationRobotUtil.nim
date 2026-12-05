@@ -1,38 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.robot.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/input/automation/robot/osgi/InputAutomationRobotChangeEvent as InputAutomationRobotChangeEventModule
+export InputAutomationRobotChangeEventModule
+
+type
+    InputAutomationRobotUtil* = ref object of JObject
+
+proc newInputAutomationRobotUtil*(): InputAutomationRobotUtil
+proc initInputAutomationRobotUtil*(this: InputAutomationRobotUtil)
+proc getChangeEvent*(t: typedesc[InputAutomationRobotUtil], inputRobotInterface: InputRobotInterface): InputAutomationRobotChangeEvent {.discardable.}
+
+import org/allbinary/input/automation/robot/osgi/InputAutomationRobotInterfaceWrapper as InputAutomationRobotInterfaceWrapperModule
+export InputAutomationRobotInterfaceWrapperModule
 
 
+proc initInputAutomationRobotUtil*(this: InputAutomationRobotUtil) =
+        discard
+        discard
 
-class InputAutomationRobotUtil:
-    
+proc newInputAutomationRobotUtil*(): InputAutomationRobotUtil =
+    result = InputAutomationRobotUtil()
+    initInputAutomationRobotUtil(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getChangeEvent(inputRobotInterface: InputRobotInterface) -> InputAutomationRobotChangeEvent:
-        from org.allbinary.input.automation.robot.osgi.InputAutomationRobotInterfaceWrapper import InputAutomationRobotInterfaceWrapper
-        from org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent import InputAutomationRobotChangeEvent
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper = InputAutomationRobotInterfaceWrapper(inputRobotInterface)
-        inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent = InputAutomationRobotChangeEvent(inputAutomationRobotInterfaceWrapper)
+proc getChangeEvent*(t: typedesc[InputAutomationRobotUtil], inputRobotInterface: InputRobotInterface): InputAutomationRobotChangeEvent {.discardable.} =
+        var inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper = newInputAutomationRobotInterfaceWrapper(inputRobotInterface)
+        var inputAutomationRobotChangeEvent: InputAutomationRobotChangeEvent = newInputAutomationRobotChangeEvent(inputAutomationRobotInterfaceWrapper)
         return inputAutomationRobotChangeEvent
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationRobotUtil() {.used.} =
+        discard InputAutomationRobotUtil.getChangeEvent(default(InputRobotInterface))
 
 

@@ -1,33 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    AdminConfigurationTag* = ref object of TableTag
+
+proc newAdminConfigurationTag*(): AdminConfigurationTag
+proc initAdminConfigurationTag*(this: AdminConfigurationTag)
+
+import admin/taghelpers/AdminConfigurationHelperFactory as AdminConfigurationHelperFactoryModule
+export AdminConfigurationHelperFactoryModule
+import admin/taghelpers/AdminConfigurationRequestHelperFactory as AdminConfigurationRequestHelperFactoryModule
+export AdminConfigurationRequestHelperFactoryModule
 
 
-class AdminConfigurationTag(TableTag):
-    
+proc initAdminConfigurationTag*(this: AdminConfigurationTag) =
+        initTableTag(this)
+        this.setTagHelperFactory(newAdminConfigurationHelperFactory())
+        this.setTagRequestHelperFactory(newAdminConfigurationRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.AdminConfigurationHelperFactory import AdminConfigurationHelperFactory
-        from admin.taghelpers.AdminConfigurationRequestHelperFactory import AdminConfigurationRequestHelperFactory
-        super().__init__()
-        self.setTagHelperFactory(AdminConfigurationHelperFactory())
-        self.setTagRequestHelperFactory(AdminConfigurationRequestHelperFactory())
-# from admin.taghelpers.AdminConfigurationHelperFactory import AdminConfigurationHelperFactory
-# from admin.taghelpers.AdminConfigurationRequestHelperFactory import AdminConfigurationRequestHelperFactory
+proc newAdminConfigurationTag*(): AdminConfigurationTag =
+    result = AdminConfigurationTag()
+    initAdminConfigurationTag(result)
 
+when declared(newAdminConfigurationTagHook0):
+    newAdminConfigurationTagHook0 = proc (): TableTag = newAdminConfigurationTag()
 

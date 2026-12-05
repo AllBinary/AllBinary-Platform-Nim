@@ -25,6 +25,9 @@ export LayerInterfaceModule
 type
     DropLayerInterface* = ref object of LayerInterface
 
+proc newDropLayerInterface*(): DropLayerInterface = DropLayerInterface()
+
+
 
 method getDroppedLayer*(this: DropLayerInterface): PickedUpLayerInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getDroppedLayer")

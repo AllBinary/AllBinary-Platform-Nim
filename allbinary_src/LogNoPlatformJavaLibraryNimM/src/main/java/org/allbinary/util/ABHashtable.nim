@@ -29,6 +29,7 @@ proc initABHashtable*(this: ABHashtable, initialCapacity: int32)
 proc initABHashtable*(this: ABHashtable)
 
 
+
 proc initABHashtable*(this: ABHashtable, initialCapacity: int32) =
         initHashtable(this, initialCapacity)
 
@@ -37,7 +38,7 @@ proc newABHashtable*(initialCapacity: int32): ABHashtable =
     initABHashtable(result, initialCapacity)
 
 proc initABHashtable*(this: ABHashtable) =
-        initHashtable(this)
+        when declared(initHashtable): initHashtable(this)
 
 proc newABHashtable*(): ABHashtable =
     result = ABHashtable()

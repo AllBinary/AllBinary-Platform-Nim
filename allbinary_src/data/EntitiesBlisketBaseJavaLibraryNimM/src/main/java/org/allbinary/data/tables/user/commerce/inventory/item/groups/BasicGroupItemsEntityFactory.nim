@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.item.groups
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/user/commerce/inventory/item/groups/BasicGroupItemsEntity as BasicGroupItemsEntityModule
+export BasicGroupItemsEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BasicGroupItemsEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newBasicGroupItemsEntityFactory*(): BasicGroupItemsEntityFactory
+proc initBasicGroupItemsEntityFactory*(this: BasicGroupItemsEntityFactory)
+proc getInstance*(t: typedesc[BasicGroupItemsEntityFactory]): BasicGroupItemsEntityFactory {.discardable.}
+method getBasicGroupItemsEntityInstance*(this: BasicGroupItemsEntityFactory): BasicGroupItemsEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var BasicGroupItemsEntityFactory_instanceValue: BasicGroupItemsEntityFactory
+var BasicGroupItemsEntityFactory_instanceSet = false
+proc instance*(t: typedesc[BasicGroupItemsEntityFactory]): BasicGroupItemsEntityFactory =
+    if not BasicGroupItemsEntityFactory_instanceSet:
+        BasicGroupItemsEntityFactory_instanceSet = true
+        BasicGroupItemsEntityFactory_instanceValue = newBasicGroupItemsEntityFactory()
+    BasicGroupItemsEntityFactory_instanceValue
 
 
-class BasicGroupItemsEntityFactory:
-    instance: BasicGroupItemsEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicGroupItemsEntityFactory(this: BasicGroupItemsEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> BasicGroupItemsEntityFactory:
+proc getInstance*(t: typedesc[BasicGroupItemsEntityFactory]): BasicGroupItemsEntityFactory {.discardable.} =
         return BasicGroupItemsEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initBasicGroupItemsEntityFactory*(this: BasicGroupItemsEntityFactory) =
+        this.initFieldsBasicGroupItemsEntityFactory()
+        discard
 
-    def getBasicGroupItemsEntityInstance(self) -> BasicGroupItemsEntity:
-        from org.allbinary.data.tables.user.commerce.inventory.item.groups.BasicGroupItemsEntity import BasicGroupItemsEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newBasicGroupItemsEntityFactory*(): BasicGroupItemsEntityFactory =
+    result = BasicGroupItemsEntityFactory()
+    initBasicGroupItemsEntityFactory(result)
+
+method getBasicGroupItemsEntityInstance*(this: BasicGroupItemsEntityFactory): BasicGroupItemsEntity {.base, discardable.} =
         try:
-            return BasicGroupItemsEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newBasicGroupItemsEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicGroupItemsEntityFactory() {.used.} =
+        discard BasicGroupItemsEntityFactory.getInstance()
+        discard BasicGroupItemsEntityFactory.instance
 
-def _BasicGroupItemsEntityFactory_instance() -> object:
-    return BasicGroupItemsEntityFactory()
-
-lazy_static(BasicGroupItemsEntityFactory, "instance", _BasicGroupItemsEntityFactory_instance)
 

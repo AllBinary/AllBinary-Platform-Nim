@@ -28,6 +28,7 @@ type
 
 proc newScaleProperties*(): ScaleProperties
 method toString*(this: ScaleProperties): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[ScaleProperties]): ScaleProperties =
         ScaleProperties_instanceSet = true
         ScaleProperties_instanceValue = newScaleProperties()
     ScaleProperties_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsScaleProperties(this: ScaleProperties) =
@@ -59,4 +61,9 @@ proc newScaleProperties*(): ScaleProperties =
 
 method toString*(this: ScaleProperties): string {.discardable.} =
         return newStringMaker().append(CommonLabels.getInstance().COLON_SEP).appendboolean(this.shouldScale).append("scaleX: ").appendfloat(this.scaleX).append("scaleY: ").appendfloat(this.scaleY).append("scaleWidth: ").appendint(this.scaleWidth).append("scaleHeight: ").appendint(this.scaleHeight).toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckScaleProperties() {.used.} =
+        discard ScaleProperties.instance
+
 

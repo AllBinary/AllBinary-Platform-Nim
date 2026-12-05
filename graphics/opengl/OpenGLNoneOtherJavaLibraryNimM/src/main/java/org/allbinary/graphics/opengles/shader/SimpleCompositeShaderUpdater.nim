@@ -27,6 +27,7 @@ proc newSimpleCompositeShaderUpdater*(uniformBlockArray: JArray[string], uniform
 proc initSimpleCompositeShaderUpdater*(this: SimpleCompositeShaderUpdater, uniformBlockArray: JArray[string], uniformArray: JArray[string], attributeArray: JArray[string], attributeHandleArray: JArray[int32])
 
 
+
 proc initSimpleCompositeShaderUpdater*(this: SimpleCompositeShaderUpdater, uniformBlockArray: JArray[string], uniformArray: JArray[string], attributeArray: JArray[string], attributeHandleArray: JArray[int32]) =
         initCompositeShaderUpdater(this, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
 

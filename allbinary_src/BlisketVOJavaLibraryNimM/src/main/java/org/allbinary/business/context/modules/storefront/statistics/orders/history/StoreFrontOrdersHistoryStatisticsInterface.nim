@@ -1,49 +1,48 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    StoreFrontOrdersHistoryStatisticsInterface* = ref object of TableMappingInterface
+
+proc newStoreFrontOrdersHistoryStatisticsInterface*(): StoreFrontOrdersHistoryStatisticsInterface = StoreFrontOrdersHistoryStatisticsInterface()
 
 
-# Java interface
-class StoreFrontOrdersHistoryStatisticsInterface(TableMappingInterface):
-    
 
-    def getNumberOfOrders(self) -> int:
-        raise NotImplementedError()
-    
+method getNumberOfOrders*(this: StoreFrontOrdersHistoryStatisticsInterface): int64 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNumberOfOrders")
 
-    def getSubTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getSubTotal*(this: StoreFrontOrdersHistoryStatisticsInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSubTotal")
 
-    def getShippingCost(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getShippingCost*(this: StoreFrontOrdersHistoryStatisticsInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingCost")
 
-    def getTaxes(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getTaxes*(this: StoreFrontOrdersHistoryStatisticsInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTaxes")
 
-    def getTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-# from org.allbinary.business.user.commerce.money.Money import Money
-
+method getTotal*(this: StoreFrontOrdersHistoryStatisticsInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTotal")
 

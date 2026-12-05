@@ -36,6 +36,7 @@ method getY*(this: RelativeRelationship): int32 {.base, discardable.}
 method getZ*(this: RelativeRelationship): int32 {.base, discardable.}
 method getTypesAllowedList*(this: RelativeRelationship): BasicArrayList {.base, discardable.}
 method setTypesAllowedList*(this: RelativeRelationship, typesAllowedList: BasicArrayList) {.base.}
+
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
 export BasicArrayListUtilModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule
@@ -48,6 +49,7 @@ proc NULL_RELATIVE_RELATIONSHIP*(t: typedesc[RelativeRelationship]): RelativeRel
         RelativeRelationship_NULL_RELATIVE_RELATIONSHIPSet = true
         RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue = newRelativeRelationship(PointFactory.getInstance().ZERO_ZERO, BasicArrayListUtil.getInstance().getImmutableInstance())
     RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRelativeRelationship(this: RelativeRelationship) =
@@ -82,4 +84,9 @@ method getTypesAllowedList*(this: RelativeRelationship): BasicArrayList {.base, 
 
 method setTypesAllowedList*(this: RelativeRelationship, typesAllowedList: BasicArrayList) {.base.} =
         this.typesAllowedList = typesAllowedList
+
+when defined(jStaticCheck):
+    proc jStaticCheckRelativeRelationship() {.used.} =
+        discard RelativeRelationship.NULL_RELATIVE_RELATIONSHIP
+
 

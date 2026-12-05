@@ -25,6 +25,9 @@ export DestroyedEventModule
 type
     DestroyedEventListenerInterface* = ref object of EventListenerInterface
 
+proc newDestroyedEventListenerInterface*(): DestroyedEventListenerInterface = DestroyedEventListenerInterface()
+
+
 
 method onDestroyed*(this: DestroyedEventListenerInterface, destroyedEvent: DestroyedEvent) {.base.} =
         raise newJException("AbstractMethodError", "onDestroyed")

@@ -36,6 +36,7 @@ method getArch*(this: SystemProperties): string {.base, discardable.}
 method getVersion*(this: SystemProperties): string {.base, discardable.}
 method getUserHomePath*(this: SystemProperties): string {.base, discardable.}
 
+
 var SystemProperties_instanceValue: SystemProperties
 var SystemProperties_instanceSet = false
 proc instance*(t: typedesc[SystemProperties]): SystemProperties =
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[SystemProperties]): SystemProperties =
         SystemProperties_instanceSet = true
         SystemProperties_instanceValue = newSystemProperties()
     SystemProperties_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSystemProperties(this: SystemProperties) =
@@ -74,4 +76,10 @@ method getVersion*(this: SystemProperties): string {.base, discardable.} =
 
 method getUserHomePath*(this: SystemProperties): string {.base, discardable.} =
         return System.getProperty(this.USER_HOME)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSystemProperties() {.used.} =
+        discard SystemProperties.getInstance()
+        discard SystemProperties.instance
+
 

@@ -1,40 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LogConfigsData* = ref object of JObject
+        NAME*: string
+
+proc newLogConfigsData*(): LogConfigsData
+proc getInstance*(t: typedesc[LogConfigsData]): LogConfigsData {.discardable.}
 
 
-class LogConfigsData:
-    instance: LogConfigsData = None
+var LogConfigsData_instanceValue: LogConfigsData
+var LogConfigsData_instanceSet = false
+proc instance*(t: typedesc[LogConfigsData]): LogConfigsData =
+    if not LogConfigsData_instanceSet:
+        LogConfigsData_instanceSet = true
+        LogConfigsData_instanceValue = newLogConfigsData()
+    LogConfigsData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "LOG_CONFIGS_NAME"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsLogConfigsData(this: LogConfigsData) =
+    this.NAME = "LOG_CONFIGS_NAME"
+    discard
 
-    @staticmethod
-    def getInstance() -> LogConfigsData:
+proc initLogConfigsData*(this: LogConfigsData) =
+    this.initFieldsLogConfigsData()
+
+proc newLogConfigsData*(): LogConfigsData =
+    result = LogConfigsData()
+    initLogConfigsData(result)
+
+proc getInstance*(t: typedesc[LogConfigsData]): LogConfigsData {.discardable.} =
         return LogConfigsData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckLogConfigsData() {.used.} =
+        discard LogConfigsData.getInstance()
+        discard LogConfigsData.instance
 
-def _LogConfigsData_instance() -> object:
-    return LogConfigsData()
-
-lazy_static(LogConfigsData, "instance", _LogConfigsData_instance)
 

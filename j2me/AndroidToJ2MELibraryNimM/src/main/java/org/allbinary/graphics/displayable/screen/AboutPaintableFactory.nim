@@ -1,44 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2022 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-# 
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2022 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/paint/Paintable as PaintableModule
+export PaintableModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AboutPaintableFactory* = ref object of JObject
+        paintableArray*: JArray[Paintable]
+
+proc newAboutPaintableFactory*(): AboutPaintableFactory
+proc getInstance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory {.discardable.}
+
+import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
+export NullPaintableModule
+
+var AboutPaintableFactory_instanceValue: AboutPaintableFactory
+var AboutPaintableFactory_instanceSet = false
+proc instance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory =
+    if not AboutPaintableFactory_instanceSet:
+        AboutPaintableFactory_instanceSet = true
+        AboutPaintableFactory_instanceValue = newAboutPaintableFactory()
+    AboutPaintableFactory_instanceValue
 
 
-class AboutPaintableFactory:
-    instance: AboutPaintableFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsAboutPaintableFactory(this: AboutPaintableFactory) =
+    this.paintableArray = newJArrayFromRefs[Paintable](NullPaintable.getInstance())
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-        from org.allbinary.graphics.paint.Paintable import Paintable
-        self.paintableArray: list[Paintable] = [NullPaintable.getInstance()]
+proc initAboutPaintableFactory*(this: AboutPaintableFactory) =
+    this.initFieldsAboutPaintableFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAboutPaintableFactory*(): AboutPaintableFactory =
+    result = AboutPaintableFactory()
+    initAboutPaintableFactory(result)
 
-    @staticmethod
-    def getInstance() -> AboutPaintableFactory:
+proc getInstance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory {.discardable.} =
         return AboutPaintableFactory.instance
-# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-# from org.allbinary.graphics.paint.Paintable import Paintable
 
+when defined(jStaticCheck):
+    proc jStaticCheckAboutPaintableFactory() {.used.} =
+        discard AboutPaintableFactory.getInstance()
+        discard AboutPaintableFactory.instance
 
-def _AboutPaintableFactory_instance() -> object:
-    return AboutPaintableFactory()
-
-lazy_static(AboutPaintableFactory, "instance", _AboutPaintableFactory_instance)
 

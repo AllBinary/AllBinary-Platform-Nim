@@ -1,38 +1,48 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/InputAutomationActionInterface as InputAutomationActionInterfaceModule
+export InputAutomationActionInterfaceModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
 
-from org.allbinary.input.automation.module.InputAutomationActionInterface import InputAutomationActionInterface
+type
+    GenericInputAutomationAction* = ref object of InputAutomationActionInterface
+
+proc newGenericInputAutomationAction*(): GenericInputAutomationAction
+proc initGenericInputAutomationAction*(this: GenericInputAutomationAction)
+method test*(this: GenericInputAutomationAction) {.base.}
+method getInputRobotInterfaceArray*(this: GenericInputAutomationAction): JArray[InputRobotInterface] {.base, discardable.}
 
 
-class GenericInputAutomationAction(InputAutomationActionInterface):
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initGenericInputAutomationAction*(this: GenericInputAutomationAction) =
+        discard
+        discard
 
-    # throws Exception
-    def test(self) -> None:
-        pass
-    
+proc newGenericInputAutomationAction*(): GenericInputAutomationAction =
+    result = GenericInputAutomationAction()
+    initGenericInputAutomationAction(result)
 
-    def getInputRobotInterfaceArray(self) -> list[InputRobotInterface]:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        return None
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+method test*(this: GenericInputAutomationAction) {.base.} =
+        discard
 
+method getInputRobotInterfaceArray*(this: GenericInputAutomationAction): JArray[InputRobotInterface] {.base, discardable.} =
+        return nil
 

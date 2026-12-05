@@ -1,114 +1,130 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatisticsInterface as StoreFrontOrdersHistoryStatisticsInterfaceModule
+export StoreFrontOrdersHistoryStatisticsInterfaceModule
 
-from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
+type
+    StoreFrontOrdersHistoryStatistics* = ref object of StoreFrontOrdersHistoryStatisticsInterface
+        numberOfOrdersLong*: int64
+        subTotalMoney*: Money
+        shippingCostMoney*: Money
+        taxesMoney*: Money
+        totalMoney*: Money
+
+proc newStoreFrontOrdersHistoryStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontOrdersHistoryStatistics
+proc initStoreFrontOrdersHistoryStatistics*(this: StoreFrontOrdersHistoryStatistics, storeFrontInterface: StoreFrontInterface)
+method getNumberOfOrders*(this: StoreFrontOrdersHistoryStatistics): int64 {.discardable.}
+method getSubTotal*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.}
+method getShippingCost*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.}
+method getTaxes*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.}
+method getTotal*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.}
+method toHashMap*(this: StoreFrontOrdersHistoryStatistics): HashMap {.discardable.}
+method toVector*(this: StoreFrontOrdersHistoryStatistics): BasicArrayList {.discardable.}
+method getKey*(this: StoreFrontOrdersHistoryStatistics): JObject {.discardable.}
+
+import org/allbinary/business/user/commerce/inventory/order/OrderHistoryInterface as OrderHistoryInterfaceModule
+export OrderHistoryInterfaceModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory as OrderHistoryEntityFactoryModule
+export OrderHistoryEntityFactoryModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityInterface as OrderHistoryEntityInterfaceModule
+export OrderHistoryEntityInterfaceModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatisticsData as StoreFrontOrdersHistoryStatisticsDataModule
+export StoreFrontOrdersHistoryStatisticsDataModule
 
 
-class StoreFrontOrdersHistoryStatistics(StoreFrontOrdersHistoryStatisticsInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.numberOfOrdersLong: int = None
-        self.subTotalMoney: Money = None
-        self.shippingCostMoney: Money = None
-        self.taxesMoney: Money = None
-        self.totalMoney: Money = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontOrdersHistoryStatistics(this: StoreFrontOrdersHistoryStatistics) =
     
-
-    def __init__(self, storeFrontInterface: StoreFrontInterface) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistoryInterface import OrderHistoryInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface import OrderHistoryEntityInterface
-        self._init_fields()
-        self.subTotalMoney = Money()
-        self.shippingCostMoney = Money()
-        self.taxesMoney = Money()
-        self.totalMoney = Money()
-        orderHistoryEntityInterface: OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
-        orderHistoryInterfaceVector: BasicArrayList = orderHistoryEntityInterface.getStoreOrders(storeFrontInterface)
-        numberOfOrders: int = 0
-        orderHistoryInterface: OrderHistoryInterface = None
-        size: int = orderHistoryInterfaceVector.size()
-        for index in range(0, size):
-            orderHistoryInterface = orderHistoryInterfaceVector.get(index)
-            numberOfOrders = numberOfOrders + 1
-            self.subTotalMoney.add(orderHistoryInterface.getSubTotal())
-            self.shippingCostMoney.add(orderHistoryInterface.getShippingCost())
-            self.taxesMoney.add(orderHistoryInterface.getTaxes())
-            self.totalMoney.add(orderHistoryInterface.getTotal())
-        self.numberOfOrdersLong = int(numberOfOrders)
     
-
-    def getNumberOfOrders(self) -> int:
-        return self.numberOfOrdersLong
     
-
-    def getSubTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.subTotalMoney
     
-
-    def getShippingCost(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.shippingCostMoney
     
+    discard
 
-    def getTaxes(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.taxesMoney
-    
+proc initStoreFrontOrdersHistoryStatistics*(this: StoreFrontOrdersHistoryStatistics, storeFrontInterface: StoreFrontInterface) =
+        this.initFieldsStoreFrontOrdersHistoryStatistics()
+        this.subTotalMoney = newMoney()
+        this.shippingCostMoney = newMoney()
+        this.taxesMoney = newMoney()
+        this.totalMoney = newMoney()
+        let orderHistoryEntityInterface: OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
+        let orderHistoryInterfaceVector: BasicArrayList = orderHistoryEntityInterface.getStoreOrders(storeFrontInterface)
+        var numberOfOrders: int64 = 0'i64
+        var orderHistoryInterface: OrderHistoryInterface = nil
+        let size: int32 = orderHistoryInterfaceVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                orderHistoryInterface = OrderHistoryInterface(JObject(orderHistoryInterfaceVector.get(index)))
+                numberOfOrders = numberOfOrders +% 1'i64
+                this.subTotalMoney.add(orderHistoryInterface.getSubTotal())
+                this.shippingCostMoney.add(orderHistoryInterface.getShippingCost())
+                this.taxesMoney.add(orderHistoryInterface.getTaxes())
+                this.totalMoney.add(orderHistoryInterface.getTotal())
+        this.numberOfOrdersLong = numberOfOrders
 
-    def getTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.totalMoney
-    
+proc newStoreFrontOrdersHistoryStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontOrdersHistoryStatistics =
+    result = StoreFrontOrdersHistoryStatistics()
+    initStoreFrontOrdersHistoryStatistics(result, storeFrontInterface)
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsData import StoreFrontOrdersHistoryStatisticsData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        storeFrontOrdersHistoryStatisticsData: StoreFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.getInstance()
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.NUMBEROFORDERS, str(self.getNumberOfOrders()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.SUBTOTAL, str(self.getSubTotal()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.SHIPPINGCOST, str(self.getShippingCost()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.TAXES, str(self.getTaxes()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.TOTAL, str(self.getTotal()))
+method getNumberOfOrders*(this: StoreFrontOrdersHistoryStatistics): int64 {.discardable.} =
+        return this.numberOfOrdersLong
+
+method getSubTotal*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.} =
+        return this.subTotalMoney
+
+method getShippingCost*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.} =
+        return this.shippingCostMoney
+
+method getTaxes*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.} =
+        return this.taxesMoney
+
+method getTotal*(this: StoreFrontOrdersHistoryStatistics): Money {.discardable.} =
+        return this.totalMoney
+
+method toHashMap*(this: StoreFrontOrdersHistoryStatistics): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        var storeFrontOrdersHistoryStatisticsData: StoreFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.getInstance()
+        hashMap.put(storeFrontOrdersHistoryStatisticsData.NUMBEROFORDERS, this.getNumberOfOrders().toString())
+        hashMap.put(storeFrontOrdersHistoryStatisticsData.SUBTOTAL, this.getSubTotal().toString())
+        hashMap.put(storeFrontOrdersHistoryStatisticsData.SHIPPINGCOST, this.getShippingCost().toString())
+        hashMap.put(storeFrontOrdersHistoryStatisticsData.TAXES, this.getTaxes().toString())
+        hashMap.put(storeFrontOrdersHistoryStatisticsData.TOTAL, this.getTotal().toString())
         return hashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return None
-    
+method toVector*(this: StoreFrontOrdersHistoryStatistics): BasicArrayList {.discardable.} =
+        return nil
 
-    def getKey(self) -> object:
-        return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistoryInterface import OrderHistoryInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface import OrderHistoryEntityInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-
+method getKey*(this: StoreFrontOrdersHistoryStatistics): JObject {.discardable.} =
+        return nil
 

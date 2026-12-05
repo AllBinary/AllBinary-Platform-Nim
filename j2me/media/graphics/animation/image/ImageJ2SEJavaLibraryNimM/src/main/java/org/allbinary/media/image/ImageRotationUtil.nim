@@ -1,90 +1,111 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/media/image/ImageJ2SERotationUtil as ImageJ2SERotationUtilModule
+export ImageJ2SERotationUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageRotationUtil* = ref object of JObject
+        imageJ2SERotationUtil*: ImageJ2SERotationUtil
+
+proc newImageRotationUtil*(): ImageRotationUtil
+proc initImageRotationUtil*(this: ImageRotationUtil)
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
+method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32) {.base.}
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/microemu/device/j2se/J2SEImmutableImage as J2SEImmutableImageModule
+export J2SEImmutableImageModule
+import org/microemu/device/j2se/J2SEMutableImage as J2SEMutableImageModule
+export J2SEMutableImageModule
+import org/allbinary/media/image/ImageCreationUtil as ImageCreationUtilModule
+export ImageCreationUtilModule
+
+var ImageRotationUtil_instanceValue: ImageRotationUtil
+var ImageRotationUtil_instanceSet = false
+proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
+    if not ImageRotationUtil_instanceSet:
+        ImageRotationUtil_instanceSet = true
+        ImageRotationUtil_instanceValue = newImageRotationUtil()
+    ImageRotationUtil_instanceValue
 
 
-class ImageRotationUtil:
-    instance: ImageRotationUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageRotationUtil(this: ImageRotationUtil) =
+    this.imageJ2SERotationUtil = ImageJ2SERotationUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        self.imageJ2SERotationUtil: ImageJ2SERotationUtil = ImageJ2SERotationUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> ImageRotationUtil:
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.} =
         return ImageRotationUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageRotationUtil*(this: ImageRotationUtil) =
+        this.initFieldsImageRotationUtil()
+        discard
 
-    def rotateImage(self, originalImage: Image, image: Image, totalAngle: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.microemu.device.j2se.J2SEImmutableImage import J2SEImmutableImage
-        from org.microemu.device.j2se.J2SEMutableImage import J2SEMutableImage
+proc newImageRotationUtil*(): ImageRotationUtil =
+    result = ImageRotationUtil()
+    initImageRotationUtil(result)
+
+method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32) {.base.} =
         if image.isMutable():
-            j2seImage: J2SEMutableImage = image
-            newBufferedImage: BufferedImage = j2seImage.getImage()
-            originalAwtImage: Image = None
+            let j2seImage: J2SEMutableImage = J2SEMutableImage(JObject(image))
+            let newBufferedImage: BufferedImage = BufferedImage(JObject(j2seImage.getImage()))
+            var originalAwtImage: Image = nil
             if originalImage.isMutable():
-                originalJ2SEImage: J2SEMutableImage = originalImage
-                originalAwtImage = originalJ2SEImage.getImage()
+                var originalJ2SEImage: J2SEMutableImage = J2SEMutableImage(JObject(originalImage))
+                originalAwtImage = Image(JObject(originalJ2SEImage.getImage()))
+                discard
             else:
-                originalJ2SEImage: J2SEImmutableImage = originalImage
-                originalAwtImage = originalJ2SEImage.getImage()
-            self.imageJ2SERotationUtil.rotateImage(originalAwtImage, newBufferedImage, totalAngle)
+                let originalJ2SEImage: J2SEImmutableImage = J2SEImmutableImage(JObject(originalImage))
+                originalAwtImage = Image(JObject(originalJ2SEImage.getImage()))
+            this.imageJ2SERotationUtil.rotateImage(originalAwtImage, newBufferedImage, totalAngle)
+            discard
         else:
-            PreLogUtil.putOE("Not Mutable", self, "getRotatedImage", Exception())
-    
+            PreLogUtil.putOE("Not Mutable", this, "getRotatedImage", newJException("Exception", ""))
 
-    # throws Exception
-    def createRotatedImage(self, originalImage: Image, rotationInDegrees: int) -> Image:
-        from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.j2se.J2SEImmutableImage import J2SEImmutableImage
-        from org.microemu.device.j2se.J2SEMutableImage import J2SEMutableImage
-        image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.} =
+        let image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
         if image.isMutable():
-            originalAwtImage: Image = None
+            var originalAwtImage: Image = nil
             if originalImage.isMutable():
-                originalJ2SEImage: J2SEMutableImage = originalImage
-                originalAwtImage = originalJ2SEImage.getImage()
+                var originalJ2SEImage: J2SEMutableImage = J2SEMutableImage(JObject(originalImage))
+                originalAwtImage = Image(JObject(originalJ2SEImage.getImage()))
+                discard
             else:
-                originalJ2SEImage: J2SEImmutableImage = originalImage
-                originalAwtImage = originalJ2SEImage.getImage()
-            j2seImage: J2SEMutableImage = image
-            newBufferedImage: BufferedImage = j2seImage.getImage()
-            bufferedImage: BufferedImage = self.imageJ2SERotationUtil.createRotatedImage(originalAwtImage, newBufferedImage, rotationInDegrees)
+                var originalJ2SEImage: J2SEImmutableImage = J2SEImmutableImage(JObject(originalImage))
+                originalAwtImage = Image(JObject(originalJ2SEImage.getImage()))
+            var j2seImage: J2SEMutableImage = J2SEMutableImage(JObject(image))
+            var newBufferedImage: BufferedImage = BufferedImage(JObject(j2seImage.getImage()))
+            var bufferedImage: BufferedImage = this.imageJ2SERotationUtil.createRotatedImage(originalAwtImage, newBufferedImage, rotationInDegrees)
             return image
         else:
-            raise Exception("Not Mutable")
-# from java.awt.image.BufferedImage import BufferedImage
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.microemu.device.j2se.J2SEImmutableImage import J2SEImmutableImage
-# from org.microemu.device.j2se.J2SEMutableImage import J2SEMutableImage
-from org.allbinary.media.image.ImageJ2SERotationUtil import ImageJ2SERotationUtil
+            raise newJException("Exception", "Not Mutable")
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageRotationUtil() {.used.} =
+        discard ImageRotationUtil.getInstance()
+        discard ImageRotationUtil.instance
 
-def _ImageRotationUtil_instance() -> object:
-    return ImageRotationUtil()
-
-lazy_static(ImageRotationUtil, "instance", _ImageRotationUtil_instance)
 

@@ -1,131 +1,137 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom.document
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/StringReader as StringReaderModule
+export StringReaderModule
+import java/io/StringWriter as StringWriterModule
+export StringWriterModule
+import java/io/Writer as WriterModule
+export WriterModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    XmlDocumentHelper* = ref object of JObject
+        logUtil*: LogUtil
+        INDENT_NUMBER*: string
+        indent*: int32
+        ignoreDeclaration*: bool
+
+proc newXmlDocumentHelper*(): XmlDocumentHelper
+proc initXmlDocumentHelper*(this: XmlDocumentHelper)
+proc getInstance*(t: typedesc[XmlDocumentHelper]): XmlDocumentHelper {.discardable.}
+method init*(this: XmlDocumentHelper, indent: int32, ignoreDeclaration: bool) {.base.}
+method createTransformer*(this: XmlDocumentHelper, indent: int32, ignoreDeclaration: bool): Transformer {.base, discardable.}
+method createTransformer*(this: XmlDocumentHelper): Transformer {.base, discardable.}
+method format*(this: XmlDocumentHelper, xmlString: string): string {.base, discardable.}
+method formatWithTransformer*(this: XmlDocumentHelper, xmlString: string, transformer: Transformer): string {.base, discardable.}
+proc toString*(t: typedesc[XmlDocumentHelper], document: Document): string {.discardable.}
+
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/logic/java/characters/CharacterSetData as CharacterSetDataModule
+export CharacterSetDataModule
+import org/xml/sax/InputSource as InputSourceModule
+export InputSourceModule
+
+var XmlDocumentHelper_instanceValue: XmlDocumentHelper
+var XmlDocumentHelper_instanceSet = false
+proc instance*(t: typedesc[XmlDocumentHelper]): XmlDocumentHelper =
+    if not XmlDocumentHelper_instanceSet:
+        XmlDocumentHelper_instanceSet = true
+        XmlDocumentHelper_instanceValue = newXmlDocumentHelper()
+    XmlDocumentHelper_instanceValue
 
 
-class XmlDocumentHelper:
-    instance: XmlDocumentHelper = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsXmlDocumentHelper(this: XmlDocumentHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.INDENT_NUMBER = "indent-number"
+    this.indent = 0
+    this.ignoreDeclaration = false
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.INDENT_NUMBER: str = "indent-number"
-        self.indent: int = 0
-        self.ignoreDeclaration: bool = False
-    
-
-    @staticmethod
-    def getInstance() -> XmlDocumentHelper:
+proc getInstance*(t: typedesc[XmlDocumentHelper]): XmlDocumentHelper {.discardable.} =
         return XmlDocumentHelper.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-        self.init(4, True)
-    
+proc initXmlDocumentHelper*(this: XmlDocumentHelper) =
+        this.initFieldsXmlDocumentHelper()
+        this.init(4, true)
 
-    def init(self, indent: int, ignoreDeclaration: bool) -> None:
-        with self._lock:
-            return self._init_unlocked(indent, ignoreDeclaration)
+proc newXmlDocumentHelper*(): XmlDocumentHelper =
+    result = XmlDocumentHelper()
+    initXmlDocumentHelper(result)
 
-    def _init_unlocked(self, indent: int, ignoreDeclaration: bool) -> None:
-        self.indent = indent
-        self.ignoreDeclaration = ignoreDeclaration
-    
+method init*(this: XmlDocumentHelper, indent: int32, ignoreDeclaration: bool) {.base.} =
+        this.indent = indent
+        this.ignoreDeclaration = ignoreDeclaration
 
-    # throws TransformerConfigurationException
-    def createTransformer(self, indent: int, ignoreDeclaration: bool) -> Transformer:
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
-        booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-        transformerFactory: TransformerFactory = TransformerFactory.newInstance()
-        transformerFactory.setAttribute(self.INDENT_NUMBER, indent)
-        transformer: Transformer = transformerFactory.newTransformer()
+method createTransformer*(this: XmlDocumentHelper, indent: int32, ignoreDeclaration: bool): Transformer {.base, discardable.} =
+        let booleanFactory: BooleanFactory = BooleanFactory.getInstance()
+        let transformerFactory: TransformerFactory = TransformerFactory.newInstance()
+        transformerFactory.setAttribute(this.INDENT_NUMBER, indent)
+        let transformer: Transformer = transformerFactory.newTransformer()
         transformer.setOutputProperty(OutputKeys.ENCODING, CharacterSetData.getInstance().UTF_8)
-        transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, (booleanFactory.YES if ignoreDeclaration else booleanFactory.NO))
+        transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, (if ignoreDeclaration: booleanFactory.YES else: booleanFactory.NO))
         transformer.setOutputProperty(OutputKeys.INDENT, booleanFactory.YES)
         return transformer
-    
 
-    # throws TransformerConfigurationException
-    # Java overloaded method: Python keeps the last definition
-    def createTransformer(self) -> Transformer:
-        currentIndent: int = 0
-        currentIgnoreDeclaration: bool = False
-        with self._lock:  # synchronized (self)
-            currentIndent = self.indent
-            currentIgnoreDeclaration = self.ignoreDeclaration
-        return self.createTransformer(currentIndent, currentIgnoreDeclaration)
-    
+method createTransformer*(this: XmlDocumentHelper): Transformer {.base, discardable.} =
+        var currentIndent: int32 = 0
+        var currentIgnoreDeclaration: bool = false
+        block:
+            currentIndent = this.indent
+            currentIgnoreDeclaration = this.ignoreDeclaration
+        return this.createTransformer(currentIndent, currentIgnoreDeclaration)
 
-    # throws Exception
-    def format(self, xmlString: str) -> str:
-        return self.formatWithTransformer(xmlString, self.createTransformer())
-    
+method format*(this: XmlDocumentHelper, xmlString: string): string {.base, discardable.} =
+        return this.formatWithTransformer(xmlString, this.createTransformer())
 
-    # throws Exception
-    def formatWithTransformer(self, xmlString: str, transformer: Transformer) -> str:
-        from java.io.Writer import Writer
-        from org.w3c.dom.Document import Document
-        from org.xml.sax.InputSource import InputSource
-        src: InputSource = InputSource(StringReader(xmlString))
-        document: Document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(src)
-        out: Writer = StringWriter()
-        transformer.transform(DOMSource(document), StreamResult(out))
-        return str(out)
-    
+method formatWithTransformer*(this: XmlDocumentHelper, xmlString: string, transformer: Transformer): string {.base, discardable.} =
+        let src: InputSource = newInputSource(newStringReader(xmlString))
+        let document: Document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(src)
+        let `out`: Writer = newStringWriter()
+        transformer.transform(newDOMSource(document), newStreamResult(`out`))
+        return `out`.toString()
 
-    # throws Exception
-    @staticmethod
-    def toString(document: Document) -> str:
-        from org.w3c.dom.Document import Document
+proc toString*(t: typedesc[XmlDocumentHelper], document: Document): string {.discardable.} =
         try:
-            domSource: DOMSource = DOMSource(document)
-            byteArrayOutputStream: ByteArrayOutputStream = ByteArrayOutputStream()
-            streamResult: StreamResult = StreamResult(byteArrayOutputStream)
-            copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
-            copyTransformer: Transformer = copyTransformerFactory.newTransformer()
+            let domSource: DOMSource = newDOMSource(document)
+            let byteArrayOutputStream: ByteArrayOutputStream = newByteArrayOutputStream()
+            let streamResult: StreamResult = newStreamResult(byteArrayOutputStream)
+            let copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            let copyTransformer: Transformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
-            return str(byteArrayOutputStream)
-        except Exception as e:
+            return byteArrayOutputStream.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.StringReader import StringReader
-# from java.io.StringWriter import StringWriter
-# from java.io.Writer import Writer
-# from javax.xml.parsers.DocumentBuilderFactory import DocumentBuilderFactory
-# from javax.xml.transform.OutputKeys import OutputKeys
-# from javax.xml.transform.Transformer import Transformer
-# from javax.xml.transform.TransformerConfigurationException import TransformerConfigurationException
-# from javax.xml.transform.TransformerFactory import TransformerFactory
-# from javax.xml.transform.dom.DOMSource import DOMSource
-# from javax.xml.transform.stream.StreamResult import StreamResult
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
-# from org.w3c.dom.Document import Document
-# from org.xml.sax.InputSource import InputSource
 
+when defined(jStaticCheck):
+    proc jStaticCheckXmlDocumentHelper() {.used.} =
+        discard XmlDocumentHelper.getInstance()
+        discard XmlDocumentHelper.toString(default(Document))
+        discard XmlDocumentHelper.instance
 
-def _XmlDocumentHelper_instance() -> object:
-    return XmlDocumentHelper()
-
-lazy_static(XmlDocumentHelper, "instance", _XmlDocumentHelper_instance)
 

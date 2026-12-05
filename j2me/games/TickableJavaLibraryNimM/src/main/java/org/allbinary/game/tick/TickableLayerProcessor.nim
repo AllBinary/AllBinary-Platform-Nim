@@ -31,6 +31,7 @@ proc newTickableLayerProcessor*(): TickableLayerProcessor
 proc initTickableLayerProcessor*(this: TickableLayerProcessor)
 method processAt*(this: TickableLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32)
 method isProcessorLayer*(this: TickableLayerProcessor, layerInterface: AllBinaryLayer): bool {.discardable.}
+
 import org/allbinary/game/tick/TickableLayerManager as TickableLayerManagerModule
 export TickableLayerManagerModule
 import org/allbinary/game/tick/TickableInterface as TickableInterfaceModule

@@ -28,13 +28,15 @@ type
 proc newNullEventListener*(): NullEventListener
 method onEvent*(this: NullEventListener, eventObject: AllBinaryEventObject)
 
-var NullEventListener_NULL_EVENT_LISTENERValue: NullEventListener
-var NullEventListener_NULL_EVENT_LISTENERSet = false
+
+var NullEventListener_NULL_EVENT_LISTENERStaticValue: NullEventListener
+var NullEventListener_NULL_EVENT_LISTENERStaticSet = false
 proc NULL_EVENT_LISTENERStatic*(t: typedesc[NullEventListener]): NullEventListener =
-    if not NullEventListener_NULL_EVENT_LISTENERSet:
-        NullEventListener_NULL_EVENT_LISTENERSet = true
-        NullEventListener_NULL_EVENT_LISTENERValue = newNullEventListener()
-    NullEventListener_NULL_EVENT_LISTENERValue
+    if not NullEventListener_NULL_EVENT_LISTENERStaticSet:
+        NullEventListener_NULL_EVENT_LISTENERStaticSet = true
+        NullEventListener_NULL_EVENT_LISTENERStaticValue = newNullEventListener()
+    NullEventListener_NULL_EVENT_LISTENERStaticValue
+
 
 proc initNullEventListener*(this: NullEventListener) =
     discard
@@ -45,4 +47,9 @@ proc newNullEventListener*(): NullEventListener =
 
 method onEvent*(this: NullEventListener, eventObject: AllBinaryEventObject) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullEventListener() {.used.} =
+        discard NullEventListener.NULL_EVENT_LISTENERStatic
+
 

@@ -25,6 +25,9 @@ export SpriteModule
 type
     SpriteFactoryInterface* = ref object of JObject
 
+proc newSpriteFactoryInterface*(): SpriteFactoryInterface = SpriteFactoryInterface()
+
+
 
 method createSprite*(this: SpriteFactoryInterface, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.base, discardable.} =
         raise newJException("AbstractMethodError", "createSprite")

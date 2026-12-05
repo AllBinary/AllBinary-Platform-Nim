@@ -33,6 +33,7 @@ proc initGameNotificationEventHandler*(this: GameNotificationEventHandler)
 method removeAllListeners*(this: GameNotificationEventHandler)
 proc getInstance*(t: typedesc[GameNotificationEventHandler]): GameNotificationEventHandler {.discardable.}
 method process*(this: GameNotificationEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/util/event/NullEventListener as NullEventListenerModule
 export NullEventListenerModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
@@ -49,6 +50,7 @@ proc instance*(t: typedesc[GameNotificationEventHandler]): GameNotificationEvent
         GameNotificationEventHandler_instanceSet = true
         GameNotificationEventHandler_instanceValue = newGameNotificationEventHandler()
     GameNotificationEventHandler_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameNotificationEventHandler(this: GameNotificationEventHandler) =
@@ -81,6 +83,12 @@ method process*(this: GameNotificationEventHandler, eventObject: AllBinaryEventO
             return
         let gameNotificationListenerInterface: GameNotificationListenerInterface = GameNotificationListenerInterface(JObject(eventListenerInterface))
         gameNotificationListenerInterface.onGameNotificationEvent(GameNotificationEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameNotificationEventHandler() {.used.} =
+        discard GameNotificationEventHandler.getInstance()
+        discard GameNotificationEventHandler.instance
+
 
 when declared(newGameNotificationEventHandlerHook0):
     newGameNotificationEventHandlerHook0 = proc (): BasicEventHandler = newGameNotificationEventHandler()

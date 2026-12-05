@@ -57,6 +57,7 @@ method getPoints*(this: VectorBaseRotationAnimation, frame: int32): JArray[JArra
 method setPoints*(this: VectorBaseRotationAnimation, currentPoints: JArray[JArray[JArray[int32]]]) {.base.}
 method getBasicColorP*(this: VectorBaseRotationAnimation): BasicColor {.discardable.}
 method setBasicColorP*(this: VectorBaseRotationAnimation, basicColor: BasicColor)
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
@@ -121,6 +122,7 @@ method paintXY*(this: VectorBaseRotationAnimation, graphics: Graphics, x: int32,
                 nextPointY = nextPoint[1]
                 if nextPointX != 1000:
                     graphics.drawLine(point[0] +% x, point[1] +% y, nextPointX +% x, nextPointY +% y)
+                    discard
                 else:
                     index = index -% 1
         except CatchableError as jcaught:

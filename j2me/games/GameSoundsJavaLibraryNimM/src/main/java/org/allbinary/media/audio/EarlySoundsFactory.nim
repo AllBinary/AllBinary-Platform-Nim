@@ -28,6 +28,7 @@ type
 proc newEarlySoundsFactory*(): EarlySoundsFactory
 method getSoundInterfaceArray*(this: EarlySoundsFactory): JArray[Sound] {.discardable.}
 proc getInstance*(t: typedesc[EarlySoundsFactory]): EarlySoundsFactory {.discardable.}
+
 import org/allbinary/media/audio/SelectSound as SelectSoundModule
 export SelectSoundModule
 import org/allbinary/media/audio/ErrorSound as ErrorSoundModule
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[EarlySoundsFactory]): EarlySoundsFactory =
         EarlySoundsFactory_instanceSet = true
         EarlySoundsFactory_instanceValue = newEarlySoundsFactory()
     EarlySoundsFactory_instanceValue
+
 
 proc initEarlySoundsFactory*(this: EarlySoundsFactory) =
     initBaseSoundsFactory(this)
@@ -57,6 +59,12 @@ method getSoundInterfaceArray*(this: EarlySoundsFactory): JArray[Sound] {.discar
 
 proc getInstance*(t: typedesc[EarlySoundsFactory]): EarlySoundsFactory {.discardable.} =
         return EarlySoundsFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckEarlySoundsFactory() {.used.} =
+        discard EarlySoundsFactory.getInstance()
+        discard EarlySoundsFactory.instance
+
 
 when declared(newEarlySoundsFactoryHook0):
     newEarlySoundsFactoryHook0 = proc (): BaseSoundsFactory = newEarlySoundsFactory()

@@ -27,6 +27,7 @@ proc newInGameFeatures*(): InGameFeatures
 method init*(this: InGameFeatures)
 method addToInGameMenu*(this: InGameFeatures) {.base.}
 method isAny*(this: InGameFeatures): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GameFeatureChoiceGroups as GameFeatureChoiceGroupsModule
@@ -61,6 +62,7 @@ method init*(this: InGameFeatures) =
             let inGameExclusiveOrientationSensorVectorCanBeNull: JObject = inGameFeatureChoiceGroups.get().get(JObject(JObject(orientationData.ORIENTATION_SENSOR_INPUT)))
             if (jIsNil(inGameExclusiveOrientationSensorVectorCanBeNull)):
                 this.addToInGameMenu()
+                discard
             else:
                 let inGameExclusiveOrientationSensorVector: BasicArrayList = BasicArrayList(JObject(inGameExclusiveOrientationSensorVectorCanBeNull))
                 if inGameExclusiveOrientationSensorVector.size() == 0:

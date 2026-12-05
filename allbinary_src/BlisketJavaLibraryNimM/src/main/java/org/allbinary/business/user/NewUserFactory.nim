@@ -1,75 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+
+type
+    NewUserFactory* = ref object of JObject
+
+proc newNewUserFactory*(): NewUserFactory
+proc initNewUserFactory*(this: NewUserFactory)
+proc getInstance*(t: typedesc[NewUserFactory]): UserInterface {.discardable.}
+proc getInstance*(t: typedesc[NewUserFactory], transformInfoInterface: TransformInfoInterface): UserInterface {.discardable.}
+proc getInstance*(t: typedesc[NewUserFactory], httpServletRequest: HttpServletRequest, propertiesHashMap: HashMap): UserInterface {.discardable.}
+
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/business/user/role/UserRoleData as UserRoleDataModule
+export UserRoleDataModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/business/user/CreateUserFactory as CreateUserFactoryModule
+export CreateUserFactoryModule
 
 
+proc initNewUserFactory*(this: NewUserFactory) =
+        discard
+        discard
 
-class NewUserFactory:
-    
+proc newNewUserFactory*(): NewUserFactory =
+    result = NewUserFactory()
+    initNewUserFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
+proc getInstance*(t: typedesc[NewUserFactory]): UserInterface {.discardable.} =
+        return newUser()
 
-    # throws Exception
-    @staticmethod
-    def getInstance() -> UserInterface:
-        from org.allbinary.business.user.modules.User import User
-        return User()
-    
-
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(transformInfoInterface: TransformInfoInterface) -> UserInterface:
-        from org.allbinary.business.user.CreateUserFactory import CreateUserFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface
-        httpServletRequest: HttpServletRequest = httpTransformInfoInterface.getPageContext().getRequest()
-        hashMap: HashMap = RequestParams(httpServletRequest).toHashMap()
-        role: str = httpTransformInfoInterface.getPropertiesHashMap().get(str(UserRoleData.NAME))
-        hashMap.put(str(UserRoleData.NAME), role)
+proc getInstance*(t: typedesc[NewUserFactory], transformInfoInterface: TransformInfoInterface): UserInterface {.discardable.} =
+        var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
+        var httpServletRequest: HttpServletRequest = HttpServletRequest(JObject(httpTransformInfoInterface.getPageContext().getRequest()))
+        var hashMap: HashMap = newRequestParams(httpServletRequest).toHashMap()
+        var role: string = jstr(httpTransformInfoInterface.getPropertiesHashMap().get(UserRoleData.NAME.toString()))
+        hashMap.put(UserRoleData.NAME.toString(), role)
         return CreateUserFactory.getInstance(hashMap)
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(httpServletRequest: HttpServletRequest, propertiesHashMap: HashMap) -> UserInterface:
-        from org.allbinary.business.user.CreateUserFactory import CreateUserFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        if propertiesHashMap is not None:
-            requestHashMap: HashMap = RequestParams(httpServletRequest).toHashMap()
-            roleString: str = propertiesHashMap.get(str(UserRoleData.NAME))
-            requestHashMap.put(str(UserRoleData.NAME), roleString)
+proc getInstance*(t: typedesc[NewUserFactory], httpServletRequest: HttpServletRequest, propertiesHashMap: HashMap): UserInterface {.discardable.} =
+        if (not jIsNil(propertiesHashMap)):
+            var requestHashMap: HashMap = newRequestParams(httpServletRequest).toHashMap()
+            var roleString: string = jstr(propertiesHashMap.get(UserRoleData.NAME.toString()))
+            requestHashMap.put(UserRoleData.NAME.toString(), roleString)
             return CreateUserFactory.getInstance(requestHashMap)
         else:
-            raise Exception("Null HashMap")
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.user.modules.User import User
-# from org.allbinary.business.user.role.UserRoleData import UserRoleData
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+            raise newJException("Exception", "Null HashMap")
+
+when defined(jStaticCheck):
+    proc jStaticCheckNewUserFactory() {.used.} =
+        discard NewUserFactory.getInstance()
+        discard NewUserFactory.getInstance(default(TransformInfoInterface))
+        discard NewUserFactory.getInstance(default(HttpServletRequest), default(HashMap))
 
 

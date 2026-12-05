@@ -25,6 +25,9 @@ export EventListenerInterfaceModule
 type
     BasicEventHandlerInterface* = ref object of JObject
 
+proc newBasicEventHandlerInterface*(): BasicEventHandlerInterface = BasicEventHandlerInterface()
+
+
 
 method addListenerInterface*(this: BasicEventHandlerInterface, eventListenerInterface: EventListenerInterface) {.base.} =
         raise newJException("AbstractMethodError", "addListenerInterface")

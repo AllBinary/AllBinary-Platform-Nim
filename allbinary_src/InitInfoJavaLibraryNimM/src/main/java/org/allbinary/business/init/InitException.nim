@@ -1,36 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    InitException* = ref object of JException
+
+proc newInitException*(): InitException
+proc newInitException*(msg: string): InitException
+proc initInitException*(this: InitException)
+proc initInitException*(this: InitException, msg: string)
 
 
 
-class InitException(Exception):
+proc initInitException*(this: InitException) =
+        when declared(initException): initException(this)
+        discard
+        discard
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc newInitException*(): InitException =
+    result = InitException()
+    initInitException(result)
 
-    def _constructor0(self) -> None:
-        super().__init__()
-    
+proc initInitException*(this: InitException, msg: string) =
+        initJException(this, msg)
 
-    def _constructor1(self, msg: str) -> None:
-        super().__init__(msg)
+proc newInitException*(msg: string): InitException =
+    result = InitException()
+    initInitException(result, msg)
 
+when declared(newInitExceptionHook0):
+    newInitExceptionHook0 = proc (): JException = newInitException()
+
+when declared(newInitExceptionHook1):
+    newInitExceptionHook1 = proc (msg: string): JException = newInitException(msg)
 

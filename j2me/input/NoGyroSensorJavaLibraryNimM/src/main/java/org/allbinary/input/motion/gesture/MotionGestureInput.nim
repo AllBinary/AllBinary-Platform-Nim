@@ -25,6 +25,7 @@ type
 
 proc newMotionGestureInput*(id: int32, name: string): MotionGestureInput
 proc initMotionGestureInput*(this: MotionGestureInput, id: int32, name: string)
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 

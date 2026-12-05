@@ -1,38 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    CreditCardType* = ref object of JObject
+        name*: string
+
+proc newCreditCardType*(cardType: string): CreditCardType
+proc initCreditCardType*(this: CreditCardType, cardType: string)
+method toString*(this: CreditCardType): string {.discardable.}
+
+var CreditCardType_MAXLENValue: int32
+var CreditCardType_MAXLENSet = false
+proc MAXLEN*(t: typedesc[CreditCardType]): int32 =
+    if not CreditCardType_MAXLENSet:
+        CreditCardType_MAXLENSet = true
+        CreditCardType_MAXLENValue = 19
+    CreditCardType_MAXLENValue
 
 
 
-class CreditCardType:
-    MAXLEN: int = 19
-
-    def _init_fields(self) -> None:
-        self.name: str = None
+# Java field initializers run after the base initializer
+proc initFieldsCreditCardType(this: CreditCardType) =
     
+    discard
 
-    def __init__(self, cardType: str) -> None:
-        self._init_fields()
-        self.name = cardType
-    
+proc initCreditCardType*(this: CreditCardType, cardType: string) =
+        this.initFieldsCreditCardType()
+        this.name = cardType
 
-    def toString(self) -> str:
-        return self.name
+proc newCreditCardType*(cardType: string): CreditCardType =
+    result = CreditCardType()
+    initCreditCardType(result, cardType)
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: CreditCardType): string {.discardable.} =
+        return this.name
 

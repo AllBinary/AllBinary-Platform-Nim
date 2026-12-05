@@ -37,6 +37,7 @@ method removeAllListeners*(this: UpKeyEventHandler)
 method removeListenerSingleThreaded*(this: UpKeyEventHandler, eventListenerInterface: EventListenerInterface)
 method removeListener*(this: UpKeyEventHandler, eventListenerInterface: EventListenerInterface)
 
+
 var UpKeyEventHandler_instanceValue: UpKeyEventHandler
 var UpKeyEventHandler_instanceSet = false
 proc instance*(t: typedesc[UpKeyEventHandler]): UpKeyEventHandler =
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[UpKeyEventHandler]): UpKeyEventHandler =
         UpKeyEventHandler_instanceSet = true
         UpKeyEventHandler_instanceValue = newUpKeyEventHandler()
     UpKeyEventHandler_instanceValue
+
 var UpKeyEventHandler_instanceArrayValue: JArray[UpKeyEventHandlerBase]
 var UpKeyEventHandler_instanceArraySet = false
 proc instanceArray*(t: typedesc[UpKeyEventHandler]): JArray[UpKeyEventHandlerBase] =
@@ -51,6 +53,7 @@ proc instanceArray*(t: typedesc[UpKeyEventHandler]): JArray[UpKeyEventHandlerBas
         UpKeyEventHandler_instanceArraySet = true
         UpKeyEventHandler_instanceArrayValue = newJArrayFromRefs[UpKeyEventHandlerBase](newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase())
     UpKeyEventHandler_instanceArrayValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsUpKeyEventHandler(this: UpKeyEventHandler) =
@@ -99,6 +102,13 @@ method removeListener*(this: UpKeyEventHandler, eventListenerInterface: EventLis
             while index >= 0:
                 defer: index = index -% 1
                 UpKeyEventHandler.instanceArray[index].removeListener(eventListenerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckUpKeyEventHandler() {.used.} =
+        discard UpKeyEventHandler.getInstance()
+        discard UpKeyEventHandler.instance
+        discard UpKeyEventHandler.instanceArray
+
 
 when declared(newUpKeyEventHandlerHook0):
     newUpKeyEventHandlerHook0 = proc (): UpKeyEventHandlerBase = newUpKeyEventHandler()

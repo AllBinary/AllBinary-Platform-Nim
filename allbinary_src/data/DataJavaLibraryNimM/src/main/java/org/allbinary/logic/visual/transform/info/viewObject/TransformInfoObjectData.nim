@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.viewObject
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformInfoObjectData* = ref object of JObject
+        UNCRYPTED_EXTENSION*: string
+        ENCRYPTED_EXTENSION*: string
+
+proc newTransformInfoObjectData*(): TransformInfoObjectData
+proc initTransformInfoObjectData*(this: TransformInfoObjectData)
+proc getInstance*(t: typedesc[TransformInfoObjectData]): TransformInfoObjectData {.discardable.}
 
 
-class TransformInfoObjectData:
-    instance: TransformInfoObjectData = None
+var TransformInfoObjectData_instanceValue: TransformInfoObjectData
+var TransformInfoObjectData_instanceSet = false
+proc instance*(t: typedesc[TransformInfoObjectData]): TransformInfoObjectData =
+    if not TransformInfoObjectData_instanceSet:
+        TransformInfoObjectData_instanceSet = true
+        TransformInfoObjectData_instanceValue = newTransformInfoObjectData()
+    TransformInfoObjectData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.UNCRYPTED_EXTENSION: str = "class"
-        self.ENCRYPTED_EXTENSION: str = "abw"
-    
 
-    @staticmethod
-    def getInstance() -> TransformInfoObjectData:
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoObjectData(this: TransformInfoObjectData) =
+    this.UNCRYPTED_EXTENSION = "class"
+    this.ENCRYPTED_EXTENSION = "abw"
+    discard
+
+proc getInstance*(t: typedesc[TransformInfoObjectData]): TransformInfoObjectData {.discardable.} =
         return TransformInfoObjectData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initTransformInfoObjectData*(this: TransformInfoObjectData) =
+        this.initFieldsTransformInfoObjectData()
+        discard
 
+proc newTransformInfoObjectData*(): TransformInfoObjectData =
+    result = TransformInfoObjectData()
+    initTransformInfoObjectData(result)
 
-def _TransformInfoObjectData_instance() -> object:
-    return TransformInfoObjectData()
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoObjectData() {.used.} =
+        discard TransformInfoObjectData.getInstance()
+        discard TransformInfoObjectData.instance
 
-lazy_static(TransformInfoObjectData, "instance", _TransformInfoObjectData_instance)
 

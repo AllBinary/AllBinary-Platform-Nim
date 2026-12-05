@@ -25,6 +25,9 @@ export PlayerGameInputModule
 type
     PlayerGameInputCompositeInterface* = ref object of GameInputInterface
 
+proc newPlayerGameInputCompositeInterface*(): PlayerGameInputCompositeInterface = PlayerGameInputCompositeInterface()
+
+
 
 method getPlayerGameInput*(this: PlayerGameInputCompositeInterface): PlayerGameInput {.base, discardable.} =
         raise newJException("AbstractMethodError", "getPlayerGameInput")

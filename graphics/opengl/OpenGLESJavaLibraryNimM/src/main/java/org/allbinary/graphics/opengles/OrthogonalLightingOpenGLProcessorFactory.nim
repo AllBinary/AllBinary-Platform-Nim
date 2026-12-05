@@ -56,3 +56,9 @@ proc newOrthogonalLightingOpenGLProcessorFactory*(): OrthogonalLightingOpenGLPro
 proc getInstance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): OrthogonalLightingOpenGLProcessorFactory {.discardable.} =
         return OrthogonalLightingOpenGLProcessorFactory.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckOrthogonalLightingOpenGLProcessorFactory() {.used.} =
+        discard OrthogonalLightingOpenGLProcessorFactory.getInstance()
+        discard OrthogonalLightingOpenGLProcessorFactory.instance
+
+

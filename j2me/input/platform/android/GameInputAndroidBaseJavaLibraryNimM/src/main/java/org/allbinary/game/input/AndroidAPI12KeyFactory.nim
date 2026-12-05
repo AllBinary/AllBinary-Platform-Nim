@@ -1,66 +1,71 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/AndroidAPI9KeyFactory as AndroidAPI9KeyFactoryModule
+export AndroidAPI9KeyFactoryModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.AndroidAPI9KeyFactory import AndroidAPI9KeyFactory
+type
+    AndroidAPI12KeyFactory* = ref object of AndroidAPI9KeyFactory
+
+proc newAndroidAPI12KeyFactory*(): AndroidAPI12KeyFactory
+proc initAndroidAPI12KeyFactory*(this: AndroidAPI12KeyFactory)
+proc getAPI12Instance*(t: typedesc[AndroidAPI12KeyFactory]): AndroidAPI12KeyFactory {.discardable.}
+
+import android/view/KeyEvent as KeyEventModule
+export KeyEventModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/game/input/AndroidGameKey as AndroidGameKeyModule
+export AndroidGameKeyModule
+
+var AndroidAPI12KeyFactory_instance12Value: JObject
+var AndroidAPI12KeyFactory_instance12Set = false
+proc instance12*(t: typedesc[AndroidAPI12KeyFactory]): JObject =
+    if not AndroidAPI12KeyFactory_instance12Set:
+        AndroidAPI12KeyFactory_instance12Set = true
+        AndroidAPI12KeyFactory_instance12Value = NullUtil.getInstance().NULL_OBJECT
+    AndroidAPI12KeyFactory_instance12Value
+proc `instance12=`*(t: typedesc[AndroidAPI12KeyFactory], value: JObject) =
+    AndroidAPI12KeyFactory_instance12Set = true
+    AndroidAPI12KeyFactory_instance12Value = value
 
 
-class AndroidAPI12KeyFactory(AndroidAPI9KeyFactory):
-    instance12: object = None
-    
-
-    @staticmethod
-    def getAPI12Instance() -> AndroidAPI12KeyFactory:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getAPI12Instance*(t: typedesc[AndroidAPI12KeyFactory]): AndroidAPI12KeyFactory {.discardable.} =
         if AndroidAPI12KeyFactory.instance12 == NullUtil.getInstance().NULL_OBJECT:
-            AndroidAPI12KeyFactory.instance12 = AndroidAPI12KeyFactory()
-        return AndroidAPI12KeyFactory.instance12
-    
+            AndroidAPI12KeyFactory.instance12 = newAndroidAPI12KeyFactory()
+        return AndroidAPI12KeyFactory(JObject(AndroidAPI12KeyFactory.instance12))
 
-    def __init__(self) -> None:
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
-        from android.view.KeyEvent import KeyEvent
-        super().__init__()
-        self.KEYCODE_BUTTON_1 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_1, "BUTTON 1")
-        self.KEYCODE_BUTTON_10 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_10, "BUTTON 10")
-        self.KEYCODE_BUTTON_11 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_11, "BUTTON 11")
-        self.KEYCODE_BUTTON_12 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_12, "BUTTON 12")
-        self.KEYCODE_BUTTON_13 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_13, "BUTTON 13")
-        self.KEYCODE_BUTTON_14 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_14, "BUTTON 14")
-        self.KEYCODE_BUTTON_15 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_15, "BUTTON 15")
-        self.KEYCODE_BUTTON_16 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_16, "BUTTON 16")
-        self.KEYCODE_BUTTON_2 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_2, "BUTTON 2")
-        self.KEYCODE_BUTTON_3 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_3, "BUTTON 3")
-        self.KEYCODE_BUTTON_4 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_4, "BUTTON 4")
-        self.KEYCODE_BUTTON_5 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_5, "BUTTON 5")
-        self.KEYCODE_BUTTON_6 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_6, "BUTTON 6")
-        self.KEYCODE_BUTTON_7 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_7, "BUTTON 7")
-        self.KEYCODE_BUTTON_8 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_8, "BUTTON 8")
-        self.KEYCODE_BUTTON_9 = AndroidGameKey(KeyEvent.KEYCODE_BUTTON_9, "BUTTON 9")
-# from android.view.KeyEvent import KeyEvent
-# from org.allbinary.logic.NullUtil import NullUtil
+proc initAndroidAPI12KeyFactory*(this: AndroidAPI12KeyFactory) =
+        initAndroidAPI9KeyFactory(this)
+        this.KEYCODE_BUTTON_1 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_1, "BUTTON 1")
+        this.KEYCODE_BUTTON_10 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_10, "BUTTON 10")
+        this.KEYCODE_BUTTON_11 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_11, "BUTTON 11")
+        this.KEYCODE_BUTTON_12 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_12, "BUTTON 12")
+        this.KEYCODE_BUTTON_13 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_13, "BUTTON 13")
+        this.KEYCODE_BUTTON_14 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_14, "BUTTON 14")
+        this.KEYCODE_BUTTON_15 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_15, "BUTTON 15")
+        this.KEYCODE_BUTTON_16 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_16, "BUTTON 16")
+        this.KEYCODE_BUTTON_2 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_2, "BUTTON 2")
+        this.KEYCODE_BUTTON_3 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_3, "BUTTON 3")
+        this.KEYCODE_BUTTON_4 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_4, "BUTTON 4")
+        this.KEYCODE_BUTTON_5 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_5, "BUTTON 5")
+        this.KEYCODE_BUTTON_6 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_6, "BUTTON 6")
+        this.KEYCODE_BUTTON_7 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_7, "BUTTON 7")
+        this.KEYCODE_BUTTON_8 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_8, "BUTTON 8")
+        this.KEYCODE_BUTTON_9 = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_9, "BUTTON 9")
+
+proc newAndroidAPI12KeyFactory*(): AndroidAPI12KeyFactory =
+    result = AndroidAPI12KeyFactory()
+    initAndroidAPI12KeyFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidAPI12KeyFactory() {.used.} =
+        discard AndroidAPI12KeyFactory.getAPI12Instance()
+        discard AndroidAPI12KeyFactory.instance12
 
 
-def _AndroidAPI12KeyFactory_instance12() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(AndroidAPI12KeyFactory, "instance12", _AndroidAPI12KeyFactory_instance12)
+when declared(newAndroidAPI12KeyFactoryHook0):
+    newAndroidAPI12KeyFactoryHook0 = proc (): AndroidAPI9KeyFactory = newAndroidAPI12KeyFactory()
 

@@ -1,52 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags.generic.shipping
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import tags/StoreValidationTransformTag as StoreValidationTransformTagModule
+export StoreValidationTransformTagModule
 
-from tags.StoreValidationTransformTag import StoreValidationTransformTag
+type
+    ShippingMethodsTag* = ref object of StoreValidationTransformTag
+
+proc newShippingMethodsTag*(): ShippingMethodsTag
+proc initShippingMethodsTag*(this: ShippingMethodsTag)
+method doStartTag*(this: ShippingMethodsTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
 
 
-class ShippingMethodsTag(StoreValidationTransformTag):
-    
+proc initShippingMethodsTag*(this: ShippingMethodsTag) =
+        initStoreValidationTransformTag(this)
+        discard
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newShippingMethodsTag*(): ShippingMethodsTag =
+    result = ShippingMethodsTag()
+    initShippingMethodsTag(result)
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: ShippingMethodsTag): int32 {.discardable.} =
         try:
-            if self.getCommand() is not None:
-                self.setName("Basic Shipping View")
-                self.setObjectFile("views.generic.shipping.ValidationView")
-                if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0:
-                    pass
+            if (not jIsNil(this.getCommand())):
+                this.setName("Basic Shipping View")
+                this.setObjectFile("views.generic.shipping.ValidationView")
+                if this.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                    discard
                 else:
-                    raise Exception("No Such View Command: " + str(self.getCommand()))
-                return super().doStartTag()
-            raise Exception("Command Null")
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                    raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
+                return procCall StoreValidationTransformTag(this).doStartTag()
+            raise newJException("Exception", "Command Null")
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return StoreValidationTransformTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return StoreValidationTransformTag.SKIP_BODY
 
+when declared(newShippingMethodsTagHook0):
+    newShippingMethodsTagHook0 = proc (): StoreValidationTransformTag = newShippingMethodsTag()
 

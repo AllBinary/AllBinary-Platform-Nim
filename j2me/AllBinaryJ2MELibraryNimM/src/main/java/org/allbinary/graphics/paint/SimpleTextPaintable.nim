@@ -50,6 +50,7 @@ method setBasicColorP*(this: SimpleTextPaintable, basicColor: BasicColor)
 method getBasicColorP*(this: SimpleTextPaintable): BasicColor {.base, discardable.}
 method setText*(this: SimpleTextPaintable, text: string) {.base.}
 method getText*(this: SimpleTextPaintable): string {.base, discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule

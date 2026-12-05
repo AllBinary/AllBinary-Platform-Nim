@@ -1,40 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.store.theme
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/allbinary/logic/visual/theme/ThemeValidation as ThemeValidationModule
+export ThemeValidationModule
+import org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface as CompositeTransformInfoInterfaceModule
+export CompositeTransformInfoInterfaceModule
 
-from org.allbinary.business.category.CategoryInterface import CategoryInterface
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-from org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface import CompositeTransformInfoInterface
+type
+    StoreThemeCategoryInterface* = ref object of CategoryInterface
+
+converter jAsValidationInterface*(value: StoreThemeCategoryInterface): ValidationInterface = cast[ValidationInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: StoreThemeCategoryInterface): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+proc newStoreThemeCategoryInterface*(): StoreThemeCategoryInterface = StoreThemeCategoryInterface()
 
 
-# Java interface
-class StoreThemeCategoryInterface(CategoryInterface, TableMappingInterface, ValidationInterface, CompositeTransformInfoInterface):
-    
 
-    def addTheme(self, themeValidation: ThemeValidation) -> None:
-        from org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
-        raise NotImplementedError()
-    
+method addTheme*(this: StoreThemeCategoryInterface, themeValidation: ThemeValidation) {.base.} =
+        raise newJException("AbstractMethodError", "addTheme")
 
-    def getThemes(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
-
+method getThemes*(this: StoreThemeCategoryInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getThemes")
 

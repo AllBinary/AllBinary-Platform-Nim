@@ -101,6 +101,7 @@ method setLastDirection*(this: DiveAndDirectionalTrackingAI, lastDirection: Dire
 method setLastKey*(this: DiveAndDirectionalTrackingAI, lastKey: int32)
 method getLastDirection*(this: DiveAndDirectionalTrackingAI): Direction {.base, discardable.}
 method toString*(this: DiveAndDirectionalTrackingAI): string {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/direction/DirectionalCompositeInterface as DirectionalCompositeInterfaceModule
@@ -136,7 +137,7 @@ proc initFieldsDiveAndDirectionalTrackingAI(this: DiveAndDirectionalTrackingAI) 
     this.list = newBasicArrayListD()
     
     
-    this.directionToKeyMap = newJArrayFrom[int32]([Canvas.LEFT, Canvas.DOWN, Canvas.UP, Canvas.RIGHT])
+    this.directionToKeyMap = newJArrayFrom[int32]([int32(Canvas.LEFT), int32(Canvas.DOWN), int32(Canvas.UP), int32(Canvas.RIGHT)])
     this.initialDropped = false
     this.diveP = false
     this.directionOfTarget = Direction.getInstance(0)
@@ -169,6 +170,7 @@ method processAI*(this: DiveAndDirectionalTrackingAI, allBinaryLayerManager: All
             this.velocityInterface.zero()
         if (not this.diveP):
             this.target(allBinaryLayerManager)
+            discard
         else:
             this.dive()
             this.attack()
@@ -198,11 +200,13 @@ method target*(this: DiveAndDirectionalTrackingAI, allBinaryLayerManager: AllBin
         if this.mathUtil.abs(yDistance) > this.mathUtil.abs(xDistance):
             if yDistance > this.MIN_DISTANCE:
                 this.directionOfTarget = directionFactory.UP
+                discard
             elif yDistance < -this.MIN_DISTANCE:
                 this.directionOfTarget = directionFactory.DOWN
         else:
             if xDistance > this.MIN_DISTANCE:
                 this.directionOfTarget = directionFactory.LEFT
+                discard
             elif xDistance < -this.MIN_DISTANCE:
                 this.directionOfTarget = directionFactory.RIGHT
         if (not this.initialDropped) and (not jSame(this.directionOfTarget, directionFactory.NOT_BORDERED_WITH)):
@@ -210,8 +214,10 @@ method target*(this: DiveAndDirectionalTrackingAI, allBinaryLayerManager: AllBin
         if this.initialDropped:
             if (jSame(this.directionOfTarget, directionFactory.UP)) or (jSame(this.directionOfTarget, directionFactory.DOWN)):
                 this.verticalTargeting(x)
+                discard
             elif (jSame(this.directionOfTarget, directionFactory.LEFT)) or (jSame(this.directionOfTarget, directionFactory.RIGHT)):
                 this.horizontalTargeting(y)
+                discard
             else:
                 this.artificialIntelligenceInterface.processAI(allBinaryLayerManager)
 
@@ -315,10 +321,13 @@ method setLastKey*(this: DiveAndDirectionalTrackingAI, lastKey: int32) =
         jSuperStatement(procCall BasicAI(this).setLastKey(lastKey))
         if this.getLastKey() == Canvas.LEFT:
             this.lastDirection = DirectionFactory.getInstance().LEFT
+            discard
         elif this.getLastKey() == Canvas.DOWN:
             this.lastDirection = DirectionFactory.getInstance().DOWN
+            discard
         elif this.getLastKey() == Canvas.UP:
             this.lastDirection = DirectionFactory.getInstance().UP
+            discard
         elif this.getLastKey() == Canvas.RIGHT:
             this.lastDirection = DirectionFactory.getInstance().RIGHT
 

@@ -25,6 +25,7 @@ type
 
 proc newSpecialGameInputFactory*(): SpecialGameInputFactory
 
+
 var SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue: SpecialGameInput
 var SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTSet = false
 proc NO_SPECIAL_GAME_INPUT*(t: typedesc[SpecialGameInputFactory]): SpecialGameInput =
@@ -33,10 +34,16 @@ proc NO_SPECIAL_GAME_INPUT*(t: typedesc[SpecialGameInputFactory]): SpecialGameIn
         SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue = newSpecialGameInput()
     SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue
 
+
 proc initSpecialGameInputFactory*(this: SpecialGameInputFactory) =
     discard
 
 proc newSpecialGameInputFactory*(): SpecialGameInputFactory =
     result = SpecialGameInputFactory()
     initSpecialGameInputFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSpecialGameInputFactory() {.used.} =
+        discard SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT
+
 

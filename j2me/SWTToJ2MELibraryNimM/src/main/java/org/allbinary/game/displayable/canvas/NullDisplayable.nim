@@ -3,8 +3,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Canvas as CanvasModule
-export CanvasModule
+import javax/microedition/lcdui/Canvas as JQ_javax_microedition_lcdui_CanvasModule
+export JQ_javax_microedition_lcdui_CanvasModule
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 import org/allbinary/canvas/BaseGameStatistics as BaseGameStatisticsModule
@@ -12,7 +12,7 @@ export BaseGameStatisticsModule
 
 #SWTToJ2ME
 type
-    NullDisplayable* = ref object of Canvas
+    NullDisplayable* = ref object of JQ_javax_microedition_lcdui_CanvasModule.Canvas
         baseGameStatistics*: BaseGameStatistics
 
 proc newNullDisplayable*(): NullDisplayable
@@ -51,6 +51,12 @@ proc newNullDisplayable*(): NullDisplayable =
 
 method paint*(this: NullDisplayable, graphics: Graphics) =
         this.baseGameStatistics.nextRefresh()
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullDisplayable() {.used.} =
+        discard NullDisplayable.getInstance()
+        discard NullDisplayable.SINGLETON
+
 
 when declared(newNullDisplayableHook0):
     newNullDisplayableHook0 = proc (): Canvas = newNullDisplayable()

@@ -23,6 +23,9 @@ export GameKeyEventSourceInterfaceModule
 type
     MenuListener* = ref object of GameKeyEventSourceInterface
 
+proc newMenuListener*(): MenuListener = MenuListener()
+
+
 
 method open*(this: MenuListener) {.base.} =
         raise newJException("AbstractMethodError", "open")

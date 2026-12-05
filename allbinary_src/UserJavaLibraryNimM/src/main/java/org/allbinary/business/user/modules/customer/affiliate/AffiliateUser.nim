@@ -1,66 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.customer.affiliate
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/advertisement/affiliate/sales/AffiliateSales as AffiliateSalesModule
+export AffiliateSalesModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
 
-from org.allbinary.business.user.modules.User import User
+type
+    AffiliateUser* = ref object of User
+        affiliateSales*: AffiliateSales
+
+proc newAffiliateUser*(): AffiliateUser
+proc newAffiliateUser*(userHashMap: HashMap): AffiliateUser
+proc initAffiliateUser*(this: AffiliateUser)
+proc initAffiliateUser*(this: AffiliateUser, userHashMap: HashMap)
+method validateSession*(this: AffiliateUser, weblisketSession: WeblisketSessionInterface)
+method updateSession*(this: AffiliateUser, weblisketSession: WeblisketSessionInterface)
+method isSessionValid*(this: AffiliateUser): bool {.discardable.}
 
 
-class AffiliateUser(User):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.advertisement.affiliate.sales.AffiliateSales import AffiliateSales
-        self.affiliateSales: AffiliateSales = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsAffiliateUser(this: AffiliateUser) =
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.business.advertisement.affiliate.sales.AffiliateSales import AffiliateSales
-        super().__init__()
-        self._init_fields()
-        self.affiliateSales = AffiliateSales()
-    
+proc initAffiliateUser*(this: AffiliateUser) =
+        initUser(this)
+        this.initFieldsAffiliateUser()
+        this.affiliateSales = newAffiliateSales()
 
-    def _constructor1(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.advertisement.affiliate.sales.AffiliateSales import AffiliateSales
-        super().__init__(userHashMap)
-        self._init_fields()
-        self.affiliateSales = AffiliateSales()
-    
+proc newAffiliateUser*(): AffiliateUser =
+    result = AffiliateUser()
+    initAffiliateUser(result)
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        super().validateSession(weblisketSession)
-        self.updateSession(weblisketSession)
-    
+proc initAffiliateUser*(this: AffiliateUser, userHashMap: HashMap) =
+        initUser(this, userHashMap)
+        this.initFieldsAffiliateUser()
+        this.affiliateSales = newAffiliateSales()
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        weblisketSession.setStoreName(self.getPermissions())
-    
+proc newAffiliateUser*(userHashMap: HashMap): AffiliateUser =
+    result = AffiliateUser()
+    initAffiliateUser(result, userHashMap)
 
-    def isSessionValid(self) -> bool:
-        return self.affiliateSales.isValid()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.advertisement.affiliate.sales.AffiliateSales import AffiliateSales
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method validateSession*(this: AffiliateUser, weblisketSession: WeblisketSessionInterface) =
+        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        this.updateSession(weblisketSession)
 
+method updateSession*(this: AffiliateUser, weblisketSession: WeblisketSessionInterface) =
+        weblisketSession.setStoreName(this.getPermissions())
+
+method isSessionValid*(this: AffiliateUser): bool {.discardable.} =
+        return this.affiliateSales.isValid()
+
+when declared(newAffiliateUserHook0):
+    newAffiliateUserHook0 = proc (): User = newAffiliateUser()
+
+when declared(newAffiliateUserHook1):
+    newAffiliateUserHook1 = proc (userHashMap: HashMap): User = newAffiliateUser(userHashMap)
 

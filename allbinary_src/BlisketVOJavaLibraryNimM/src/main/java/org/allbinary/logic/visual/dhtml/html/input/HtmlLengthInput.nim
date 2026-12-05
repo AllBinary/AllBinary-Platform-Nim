@@ -1,44 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/logic/visual/dhtml/html/input/HtmlValueInput as HtmlValueInputModule
+export HtmlValueInputModule
 
-from org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput import HtmlValueInput
+type
+    HtmlLengthInput* = ref object of HtmlValueInput
+        MAXLENGTH*: string
+        SIZE*: string
+        length*: string
+        size*: string
+
+proc newHtmlLengthInput*(before: string, `type`: string, name: string, value: string, after: string): HtmlLengthInput
+proc initHtmlLengthInput*(this: HtmlLengthInput, before: string, `type`: string, name: string, value: string, after: string)
+method setMaxLength*(this: HtmlLengthInput, length: int32) {.base.}
+method setSize*(this: HtmlLengthInput, size: int32) {.base.}
 
 
-class HtmlLengthInput(HtmlValueInput):
 
-    def _init_fields(self) -> None:
-        self.MAXLENGTH: str = "MAXLENGTH"
-        self.SIZE: str = "SIZE"
-        self.length: str = None
-        self.size: str = None
-    
+# Java field initializers run after the base initializer
+proc initFieldsHtmlLengthInput(this: HtmlLengthInput) =
+    this.MAXLENGTH = "MAXLENGTH"
+    this.SIZE = "SIZE"
+    this.length = ""
+    this.size = ""
+    discard
 
-    def __init__(self, before: str, type_: str, name: str, value: str, after: str) -> None:
-        super().__init__(before, type_, name, value, after)
-        self._init_fields()
-    
+proc initHtmlLengthInput*(this: HtmlLengthInput, before: string, `type`: string, name: string, value: string, after: string) =
+        initHtmlValueInput(this, before, `type`, name, value, after)
+        this.initFieldsHtmlLengthInput()
 
-    def setMaxLength(self, length: int) -> None:
-        len(self) = str(length)
-        self.addAttribute(self.MAXLENGTH, len(self))
-    
+proc newHtmlLengthInput*(before: string, `type`: string, name: string, value: string, after: string): HtmlLengthInput =
+    result = HtmlLengthInput()
+    initHtmlLengthInput(result, before, `type`, name, value, after)
 
-    def setSize(self, size: int) -> None:
-        self.size = str(size)
-        self.addAttribute(self.MAXLENGTH, self.size)
+method setMaxLength*(this: HtmlLengthInput, length: int32) {.base.} =
+        this.length = jNewString(length.toString())
+        this.addAttribute(this.MAXLENGTH, this.length)
 
+method setSize*(this: HtmlLengthInput, size: int32) {.base.} =
+        this.size = jNewString(size.toString())
+        this.addAttribute(this.MAXLENGTH, this.size)
+
+when declared(newHtmlLengthInputHook5):
+    newHtmlLengthInputHook5 = proc (before: string, `type`: string, name: string, value: string, after: string): HtmlValueInput = newHtmlLengthInput(before, `type`, name, value, after)
 

@@ -44,3 +44,9 @@ proc newImageSwtUtil*(): ImageSwtUtil =
 proc getInstance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil {.discardable.} =
         return ImageSwtUtil.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageSwtUtil() {.used.} =
+        discard ImageSwtUtil.getInstance()
+        discard ImageSwtUtil.instance
+
+

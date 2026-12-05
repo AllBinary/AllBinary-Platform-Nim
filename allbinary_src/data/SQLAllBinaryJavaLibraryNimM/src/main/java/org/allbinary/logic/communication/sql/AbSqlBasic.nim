@@ -1,154 +1,213 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/lang/ClassLoader as ClassLoaderModule
+export ClassLoaderModule
+import java/sql/Connection as ConnectionModule
+export ConnectionModule
+import java/sql/ResultSet as ResultSetModule
+export ResultSetModule
+import java/sql/SQLException as SQLExceptionModule
+export SQLExceptionModule
+import java/sql/Statement as StatementModule
+export StatementModule
+import org/allbinary/business/init/db/DatabaseConnectionInfoInterface as DatabaseConnectionInfoInterfaceModule
+export DatabaseConnectionInfoInterfaceModule
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/connection/pool/SqlConnectionPool as SqlConnectionPoolModule
+export SqlConnectionPoolModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/sql/SqlTypeStrings as SqlTypeStringsModule
+export SqlTypeStringsModule
+import org/allbinary/logic/communication/sql/SqlStrings as SqlStringsModule
+export SqlStringsModule
 
-import time
-import threading
+type
+    AbSqlBasic* = ref object of JObject
+        logUtil*: LogUtil
+        sqlConnectionPool*: SqlConnectionPool
+        databaseConnectionInfoInterface*: DbConnectionInfo
+        connectAttemptCounter*: int32
+        conn*: Connection
+        stringUtil*: StringUtil
+        commonStrings*: CommonStrings
+        commonSeps*: CommonSeps
+        stdUtil*: StdUtil
+        sqlTypeStrings*: SqlTypeStrings
+        sqlStrings*: SqlStrings
+        INSERT*: string
+        UPDATE*: string
+        FAILED_SQL_STATEMENT*: string
+        SUCCESS_SQL_STATEMENT*: string
+        METHOD_EXECUTED_SQL_STATEMENT*: string
+        METHOD_CREATE*: string
+        DATABASE_CREATED_LABEL*: string
+        DATABASE_CREATION_FAILED_LABEL*: string
+        SQL_CONNECTION_FAILED*: string
+        SQL_CONNECTION_RETRYING*: string
+        SQL_CONNECTION_RETRY*: string
+        METHOD_CREATE_CONNECTION*: string
+        METHOD_INITIALIZE*: string
+        LOAD_JDBC_DRIVER_FAILED_LABEL*: string
+
+proc newAbSqlBasic*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBasic
+proc initAbSqlBasic*(this: AbSqlBasic, databaseConnectionInfoInterface: DbConnectionInfo)
+method executeSQLStatement*(this: AbSqlBasic, statement: string): ResultSet {.base, discardable.}
+method create*(this: AbSqlBasic, databaseName: string): string {.base, discardable.}
+method createConnection*(this: AbSqlBasic) {.base.}
+method initialize*(this: AbSqlBasic) {.base.}
+method getDatabaseConnectionInfoInterface*(this: AbSqlBasic): DatabaseConnectionInfoInterface {.base, discardable.}
+method setDatabaseConnectionInfoInterface*(this: AbSqlBasic, databaseConnectionInfoInterface: DbConnectionInfo) {.base.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AbSqlBasic:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.communication.sql.connection.pool.SqlConnectionPool import SqlConnectionPool
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.sqlConnectionPool: SqlConnectionPool = SqlConnectionPool.getInstance()
-        self.databaseConnectionInfoInterface: DbConnectionInfo = None
-        self.connectAttemptCounter: int = None
-        self.conn: Connection = None
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.stdUtil: StdUtil = StdUtil.getInstance()
-        self.sqlTypeStrings: SqlTypeStrings = SqlTypeStrings.getInstance()
-        self.sqlStrings: SqlStrings = SqlStrings.getInstance()
-        self.INSERT: str = "insert"
-        self.UPDATE: str = "update"
-        self.FAILED_SQL_STATEMENT: str = "Failed\nSQL Statement: "
-        self.SUCCESS_SQL_STATEMENT: str = "Success\nSQL Statement: "
-        self.METHOD_EXECUTED_SQL_STATEMENT: str = "executedSQLStatement"
-        self.METHOD_CREATE: str = "create"
-        self.DATABASE_CREATED_LABEL: str = "Database Created: "
-        self.DATABASE_CREATION_FAILED_LABEL: str = "Database Creation Failed: "
-        self.SQL_CONNECTION_FAILED: str = "SQL Connection Failed"
-        self.SQL_CONNECTION_RETRYING: str = "SQL Connection Retrying"
-        self.SQL_CONNECTION_RETRY: str = "SQL Connection Retry"
-        self.METHOD_CREATE_CONNECTION: str = "createConnection()"
-        self.METHOD_INITIALIZE: str = "initialize"
-        self.LOAD_JDBC_DRIVER_FAILED_LABEL: str = "Load JDBC Driver Failed: "
+# Java field initializers run after the base initializer
+proc initFieldsAbSqlBasic(this: AbSqlBasic) =
+    this.logUtil = LogUtil.getInstance()
+    this.sqlConnectionPool = SqlConnectionPool.getInstance()
     
-
-    def __init__(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        self._init_fields()
-        self.databaseConnectionInfoInterface = databaseConnectionInfoInterface
-        self.connectAttemptCounter = 0
-        self.conn = None
     
+    
+    this.stringUtil = StringUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.stdUtil = StdUtil.getInstance()
+    this.sqlTypeStrings = SqlTypeStrings.getInstance()
+    this.sqlStrings = SqlStrings.getInstance()
+    this.INSERT = "insert"
+    this.UPDATE = "update"
+    this.FAILED_SQL_STATEMENT = "Failed\nSQL Statement: "
+    this.SUCCESS_SQL_STATEMENT = "Success\nSQL Statement: "
+    this.METHOD_EXECUTED_SQL_STATEMENT = "executedSQLStatement"
+    this.METHOD_CREATE = "create"
+    this.DATABASE_CREATED_LABEL = "Database Created: "
+    this.DATABASE_CREATION_FAILED_LABEL = "Database Creation Failed: "
+    this.SQL_CONNECTION_FAILED = "SQL Connection Failed"
+    this.SQL_CONNECTION_RETRYING = "SQL Connection Retrying"
+    this.SQL_CONNECTION_RETRY = "SQL Connection Retry"
+    this.METHOD_CREATE_CONNECTION = "createConnection()"
+    this.METHOD_INITIALIZE = "initialize"
+    this.LOAD_JDBC_DRIVER_FAILED_LABEL = "Load JDBC Driver Failed: "
+    discard
 
-    # throws SQLException
-    def executeSQLStatement(self, statement: str) -> ResultSet:
+proc initAbSqlBasic*(this: AbSqlBasic, databaseConnectionInfoInterface: DbConnectionInfo) =
+        this.initFieldsAbSqlBasic()
+        this.databaseConnectionInfoInterface = databaseConnectionInfoInterface
+        this.connectAttemptCounter = 0
+        this.conn = nil
+
+proc newAbSqlBasic*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBasic =
+    result = AbSqlBasic()
+    initAbSqlBasic(result, databaseConnectionInfoInterface)
+
+method executeSQLStatement*(this: AbSqlBasic, statement: string): ResultSet {.base, discardable.} =
         try:
-            self.initialize()
-            stmt: Statement = self.conn.createStatement()
+            this.initialize()
+            var stmt: Statement = this.conn.createStatement()
             stmt.execute(statement)
-            rset: ResultSet = stmt.getResultSet()
+            var rset: ResultSet = stmt.getResultSet()
             stmt.close()
-            tempConnection: Connection = self.conn
-            self.conn = None
-            self.sqlConnectionPool.add(self.getDatabaseConnectionInfoInterface().getUrl(), tempConnection)
+            var tempConnection: Connection = this.conn
+            this.conn = nil
+            this.sqlConnectionPool.add(this.getDatabaseConnectionInfoInterface().getUrl(), tempConnection)
             return rset
-        except SQLException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + statement, self, self.METHOD_EXECUTED_SQL_STATEMENT, e)
-            self.conn.close()
-            self.conn = None
-            raise e
-    
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "SQLException"):
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    this.logUtil.put(jstr(this.FAILED_SQL_STATEMENT) & jstr(statement), this, this.METHOD_EXECUTED_SQL_STATEMENT, e)
+                this.conn.close()
+                this.conn = nil
+                raise e
+            else:
+                raise jcaught
 
-    def create(self, databaseName: str) -> str:
+method create*(this: AbSqlBasic, databaseName: string): string {.base, discardable.} =
         try:
-            self.executeSQLStatement(str(self.sqlStrings.CREATE_DATABASE) + databaseName)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.DATABASE_CREATED_LABEL + databaseName, self, self.METHOD_CREATE)
-            return databaseName + str(self.sqlStrings.CREATE_RETURN)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.DATABASE_CREATION_FAILED_LABEL + databaseName, self, self.METHOD_CREATE, e)
-            return self.DATABASE_CREATION_FAILED_LABEL + databaseName
-    
+            this.executeSQLStatement(jstr(this.sqlStrings.CREATE_DATABASE) & jstr(databaseName))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtil.putF(jstr(this.DATABASE_CREATED_LABEL) & jstr(databaseName), this, this.METHOD_CREATE)
+            return jstr(databaseName) & jstr(this.sqlStrings.CREATE_RETURN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtil.put(jstr(this.DATABASE_CREATION_FAILED_LABEL) & jstr(databaseName), this, this.METHOD_CREATE, e)
+            return jstr(this.DATABASE_CREATION_FAILED_LABEL) & jstr(databaseName)
 
-    def createConnection(self) -> None:
+method createConnection*(this: AbSqlBasic) {.base.} =
         try:
-            self.conn = self.sqlConnectionPool.get(self.getDatabaseConnectionInfoInterface().getUrl())
-        except SQLException as se:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.SQL_CONNECTION_RETRYING, self, self.METHOD_CREATE_CONNECTION, se)
-            try:
-                threading.current_thread().sleep(2000)
-                if self.connectAttemptCounter < 10:
-                    self.connectAttemptCounter += 1
-                    self.initialize()
-            except Exception as e:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                    self.logUtil.put(self.SQL_CONNECTION_RETRY + str(se), self, self.METHOD_CREATE_CONNECTION, e)
-    
-
-    def initialize(self) -> None:
-        try:
-            if True:
+            this.conn = this.sqlConnectionPool.get(this.getDatabaseConnectionInfoInterface().getUrl())
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "SQLException"):
+                let se = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                    this.logUtil.put(this.SQL_CONNECTION_RETRYING, this, this.METHOD_CREATE_CONNECTION, se)
                 try:
-                    loader: ClassLoader = threading.current_thread().getContextClassLoader()
-                    jdbcDriverClass: type = loader.loadClass(self.getDatabaseConnectionInfoInterface().getJdbcDriver())
+                    JThread.currentThread().sleep(2000)
+                    if this.connectAttemptCounter < 10:
+                        this.connectAttemptCounter = this.connectAttemptCounter +% 1
+                        this.initialize()
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                        this.logUtil.put(jstr(this.SQL_CONNECTION_RETRY) & jstr(se.getMessage()), this, this.METHOD_CREATE_CONNECTION, e)
+            else:
+                raise jcaught
+
+method initialize*(this: AbSqlBasic) {.base.} =
+        try:
+            block:
+                try:
+                    var loader: ClassLoader = JThread.currentThread().getContextClassLoader()
+                    var jdbcDriverClass: string = loader.loadClass(this.getDatabaseConnectionInfoInterface().getJdbcDriver())
                     jdbcDriverClass.newInstance()
-                except Exception as e:
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                        self.logUtil.put(self.LOAD_JDBC_DRIVER_FAILED_LABEL + str(self.getDatabaseConnectionInfoInterface().getJdbcDriver()), self, self.METHOD_INITIALIZE, e)
-            self.createConnection()
-        except Exception as se:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.SQL_CONNECTION_FAILED, self, self.METHOD_INITIALIZE, se)
-    
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                        this.logUtil.put(jstr(this.LOAD_JDBC_DRIVER_FAILED_LABEL) & jstr(this.getDatabaseConnectionInfoInterface().getJdbcDriver()), this, this.METHOD_INITIALIZE, e)
+            this.createConnection()
+        except CatchableError as jcaught:
+            let se = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtil.put(this.SQL_CONNECTION_FAILED, this, this.METHOD_INITIALIZE, se)
 
-    def getDatabaseConnectionInfoInterface(self) -> DatabaseConnectionInfoInterface:
-        from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-        return self.databaseConnectionInfoInterface
-    
+method getDatabaseConnectionInfoInterface*(this: AbSqlBasic): DatabaseConnectionInfoInterface {.base, discardable.} =
+        return this.databaseConnectionInfoInterface
 
-    def setDatabaseConnectionInfoInterface(self, databaseConnectionInfoInterface: DbConnectionInfo) -> None:
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        self.databaseConnectionInfoInterface = databaseConnectionInfoInterface
-# from java.sql.Connection import Connection
-# from java.sql.ResultSet import ResultSet
-# from java.sql.SQLException import SQLException
-# from java.sql.Statement import Statement
-# from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.connection.pool.SqlConnectionPool import SqlConnectionPool
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.logic.communication.sql.SqlTypeStrings import SqlTypeStrings
-from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
-
+method setDatabaseConnectionInfoInterface*(this: AbSqlBasic, databaseConnectionInfoInterface: DbConnectionInfo) {.base.} =
+        this.databaseConnectionInfoInterface = databaseConnectionInfoInterface
 

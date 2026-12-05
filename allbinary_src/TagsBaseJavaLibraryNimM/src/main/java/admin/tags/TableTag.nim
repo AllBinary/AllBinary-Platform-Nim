@@ -1,287 +1,309 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/PropertiesTag as PropertiesTagModule
+export PropertiesTagModule
 
-from tags.PropertiesTag import PropertiesTag
+type
+    TableTag* = ref object of PropertiesTag
+        logUtilOfTableTag*: LogUtil
+        enabled*: string
+        tagHelperFactoryInterface*: TagHelperFactoryInterface
+        tagRequestHelperFactoryInterface*: TagHelperFactoryInterface
+        requestObject*: JObject
+        current*: int32
+        total*: int32
+
+proc newTableTag*(): TableTag
+proc initTableTag*(this: TableTag)
+method setIsSelected*(this: TableTag, enabled: string)
+method isEnabled*(this: TableTag): bool {.discardable.}
+method setTagHelperFactory*(this: TableTag, tagHelperFactoryInterface: TagHelperFactoryInterface)
+method getTagHelperFactoryInterface*(this: TableTag): TagHelperFactoryInterface {.discardable.}
+method setTagRequestHelperFactory*(this: TableTag, tagHelperFactoryInterface: TagHelperFactoryInterface)
+method getTagRequestHelperFactoryInterface*(this: TableTag): TagHelperFactoryInterface {.discardable.}
+method setCurrent*(this: TableTag, current: int32)
+method getCurrent*(this: TableTag): int32 {.discardable.}
+method setTotal*(this: TableTag, total: int32)
+method getTotal*(this: TableTag): int32 {.discardable.}
+method drop*(this: TableTag): string {.discardable.}
+method create*(this: TableTag): string {.discardable.}
+method restore*(this: TableTag): string {.discardable.}
+method backup*(this: TableTag): string {.discardable.}
+method insert*(this: TableTag): string {.discardable.}
+method delete*(this: TableTag): string {.discardable.}
+method update*(this: TableTag): string {.discardable.}
+method doStartTag*(this: TableTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/communication/sql/SqlStrings as SqlStringsModule
+export SqlStringsModule
+import org/allbinary/logic/java/bool/BooleanUtil as BooleanUtilModule
+export BooleanUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TableTag(PropertiesTag):
-
-    def _init_fields(self) -> None:
-        from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.enabled: str = None
-        self.tagHelperFactoryInterface: TagHelperFactoryInterface = None
-        self.tagRequestHelperFactoryInterface: TagHelperFactoryInterface = None
-        self.requestObject: object = None
-        self.current: int = None
-        self.total: int = None
+# Java field initializers run after the base initializer
+proc initFieldsTableTag(this: TableTag) =
+    this.logUtilOfTableTag = LogUtil.getInstance()
+    this.enabled = ""
     
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
     
-
-    def setIsSelected(self, enabled: str) -> None:
-        self.enabled = enabled
     
+    this.current = 0
+    this.total = 0
+    discard
 
-    # throws Exception
-    def isEnabled(self) -> bool:
-        from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if not StringValidationUtil.getInstance().isEmpty(self.enabled):
-            if BooleanUtil.getInstance().getFromString(self.enabled) or ((self.enabled > "on") - (self.enabled < "on")) == 0:
-                return True
-        return False
-    
+proc initTableTag*(this: TableTag) =
+        initPropertiesTag(this)
+        this.initFieldsTableTag()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtilOfTableTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
-    def setTagHelperFactory(self, tagHelperFactoryInterface: TagHelperFactoryInterface) -> None:
-        from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-        self.tagHelperFactoryInterface = tagHelperFactoryInterface
-    
+proc newTableTag*(): TableTag =
+    result = TableTag()
+    initTableTag(result)
 
-    def getTagHelperFactoryInterface(self) -> TagHelperFactoryInterface:
-        from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-        return self.tagHelperFactoryInterface
-    
+method setIsSelected*(this: TableTag, enabled: string) =
+        this.enabled = enabled
 
-    def setTagRequestHelperFactory(self, tagHelperFactoryInterface: TagHelperFactoryInterface) -> None:
-        from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-        self.tagRequestHelperFactoryInterface = tagHelperFactoryInterface
-    
+method isEnabled*(this: TableTag): bool {.discardable.} =
+        if (not StringValidationUtil.getInstance().isEmpty(this.enabled)):
+            if BooleanUtil.getInstance().getFromString(this.enabled) or jCompareTo(this.enabled, "on") == 0:
+                return true
+        return false
 
-    def getTagRequestHelperFactoryInterface(self) -> TagHelperFactoryInterface:
-        from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-        return self.tagRequestHelperFactoryInterface
-    
+method setTagHelperFactory*(this: TableTag, tagHelperFactoryInterface: TagHelperFactoryInterface) =
+        this.tagHelperFactoryInterface = tagHelperFactoryInterface
 
-    def setCurrent(self, current: int) -> None:
-        self.current = current
-    
+method getTagHelperFactoryInterface*(this: TableTag): TagHelperFactoryInterface {.discardable.} =
+        return this.tagHelperFactoryInterface
 
-    def getCurrent(self) -> int:
-        return self.current
-    
+method setTagRequestHelperFactory*(this: TableTag, tagHelperFactoryInterface: TagHelperFactoryInterface) =
+        this.tagRequestHelperFactoryInterface = tagHelperFactoryInterface
 
-    def setTotal(self, total: int) -> None:
-        self.total = total
-    
+method getTagRequestHelperFactoryInterface*(this: TableTag): TagHelperFactoryInterface {.discardable.} =
+        return this.tagRequestHelperFactoryInterface
 
-    def getTotal(self) -> int:
-        return self.total
-    
+method setCurrent*(this: TableTag, current: int32) =
+        this.current = current
 
-    # throws LicensingException
-    def drop(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getCurrent*(this: TableTag): int32 {.discardable.} =
+        return this.current
+
+method setTotal*(this: TableTag, total: int32) =
+        this.total = total
+
+method getTotal*(this: TableTag): int32 {.discardable.} =
+        return this.total
+
+method drop*(this: TableTag): string {.discardable.} =
         try:
-            anyType: object = self.getTagHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("drop", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except Exception as e:
-            error: str = "Failed to drop table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
+            let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("drop", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to drop table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfTableTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
             return error
-    
 
-    # throws LicensingException
-    def create(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method create*(this: TableTag): string {.discardable.} =
         try:
-            anyType: object = self.getTagHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("create", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except Exception as e:
-            error: str = "Failed to create table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "create()", e)
+            let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("create", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to create table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfTableTag.put(this.commonStrings.EXCEPTION, this, "create()", e)
             return error
-    
 
-    # throws LicensingException
-    def restore(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method restore*(this: TableTag): string {.discardable.} =
         try:
-            anyType: object = self.getTagHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("restore", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except Exception as e:
-            error: str = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "restore()", e)
+            let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("restore", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to restore backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfTableTag.put(this.commonStrings.EXCEPTION, this, "restore()", e)
             return error
-    
 
-    # throws LicensingException
-    def backup(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method backup*(this: TableTag): string {.discardable.} =
         try:
-            anyType: object = self.getTagHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("backup", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except Exception as e:
-            error: str = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
+            let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("backup", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to make backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfTableTag.put(this.commonStrings.EXCEPTION, this, "backup()", e)
             return error
-    
 
-    # throws LicensingException
-    def insert(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method insert*(this: TableTag): string {.discardable.} =
         try:
-            helperClass: type = type(self.requestObject)
-            method: Method = helperClass.getMethod("insert", None)
-            result: str = method.invoke(self.requestObject, None)
-            return result
-        except Exception as e:
-            error: str = "Failed to insert"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
+            var helperClass: string = jClassName(this.requestObject)
+            var `method`: Method = helperClass.getMethod("insert", nil)
+            var jresult: string = jstr(`method`.invoke(this.requestObject, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to insert"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfTableTag.put(this.commonStrings.EXCEPTION, this, "insert()", e)
             return error
-    
 
-    # throws LicensingException
-    def delete(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method delete*(this: TableTag): string {.discardable.} =
         try:
-            helperClass: type = type(self.requestObject)
-            method: Method = helperClass.getMethod(self.commonStrings.delete, None)
-            result: str = method.invoke(self.requestObject, None)
-            return result
-        except Exception as e:
-            error: str = "Failed to delete"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+            var helperClass: string = jClassName(this.requestObject)
+            var `method`: Method = helperClass.getMethod(this.commonStrings.delete, nil)
+            var jresult: string = jstr(`method`.invoke(this.requestObject, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to delete"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfTableTag.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-    
 
-    # throws LicensingException
-    def update(self) -> str:
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method update*(this: TableTag): string {.discardable.} =
         try:
-            helperClass: type = type(self.requestObject)
-            method: Method = helperClass.getMethod("update", None)
-            result: str = method.invoke(self.requestObject, None)
-            return result
-        except Exception as e:
-            error: str = "Failed to update"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+            var helperClass: string = jClassName(this.requestObject)
+            var `method`: Method = helperClass.getMethod("update", nil)
+            var jresult: string = jstr(`method`.invoke(this.requestObject, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to update"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtilOfTableTag.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-    
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: TableTag): int32 {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                request: HttpServletRequest = self.pageContext.getRequest()
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                var request: HttpServletRequest = HttpServletRequest(JObject(this.pageContext.getRequest()))
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("TableTag Helper: ")
-                stringBuffer.append(type(self.getTagHelperFactoryInterface()).__module__ + "." + type(self.getTagHelperFactoryInterface()).__qualname__)
+                stringBuffer.append(jClassName(this.getTagHelperFactoryInterface()))
                 stringBuffer.append(" Request URI: ")
                 stringBuffer.append(request.getRequestURI())
-                self.logUtil.putF(str(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            if self.getTagRequestHelperFactoryInterface() is not None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                    self.logUtil.putF("TableTag RequestHelper: " + type(self.getTagRequestHelperFactoryInterface()).__module__ + "." + type(self.getTagRequestHelperFactoryInterface()).__qualname__, self, self.tagStrings.DO_START_TAG)
+                this.logUtilOfTableTag.putF(stringBuffer.toString(), this, this.tagStrings.DO_START_TAG)
+            if (not jIsNil(this.getTagRequestHelperFactoryInterface())):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                    this.logUtilOfTableTag.putF(jstr("TableTag RequestHelper: ") & jstr(jClassName(this.getTagRequestHelperFactoryInterface())), this, this.tagStrings.DO_START_TAG)
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                    self.logUtil.putF("TableTag RequestHelper: null", self, self.tagStrings.DO_START_TAG)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                self.logUtil.putF("TableTag this.getCommand(): " + str(self.getCommand()), self, self.tagStrings.DO_START_TAG)
-            if self.isEnabled():
-                if self.getCommand() is not None:
-                    if self.getCommand().compareTo(self.commonStrings.INSERT) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0 or self.getCommand().compareTo(self.commonStrings.DELETE) == 0 or self.getCommand().compareTo(self.commonStrings.UPDATE) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
-                        self.requestObject = self.getTagRequestHelperFactoryInterface().getInstance(self.getPropertiesHashMap(), self.pageContext)
-                    if self.getCommand().compareTo(self.commonStrings.INSERT) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0:
-                        self.insert()
-                    elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
-                        self.delete()
-                    elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0 or self.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
-                        self.update()
-                    if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0:
-                        output: str = self.backup()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                        return self.SKIP_BODY
-                    elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0:
-                        self.getPropertiesHashMap().put("current", self.getCurrent())
-                        self.getPropertiesHashMap().put("total", self.getTotal())
-                        output: str = self.restore()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                        return self.SKIP_BODY
-                    elif self.getCommand().compareTo(self.commonStrings.DROP) == 0:
-                        output: str = self.drop()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                        return self.SKIP_BODY
-                    elif self.getCommand().compareTo(self.commonStrings.CREATE) == 0:
-                        output: str = self.create()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                        return self.SKIP_BODY
-                    elif self.getCommand().compareTo(self.commonStrings.INSERT) == 0:
-                        output: str = self.insert()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                    elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
-                        output: str = self.delete()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                    elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0:
-                        output: str = self.update()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-            return self.EVAL_BODY_INCLUDE
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
-# from org.allbinary.logic.java.bool.BooleanUtil import BooleanUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                    this.logUtilOfTableTag.putF("TableTag RequestHelper: null", this, this.tagStrings.DO_START_TAG)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                this.logUtilOfTableTag.putF(jstr("TableTag this.getCommand(): ") & jstr(this.getCommand()), this, this.tagStrings.DO_START_TAG)
+            if this.isEnabled():
+                if (not jIsNil(this.getCommand())):
+                    if this.getCommand().compareTo(this.commonStrings.INSERT) == 0 or this.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0 or this.getCommand().compareTo(this.commonStrings.DELETE) == 0 or this.getCommand().compareTo(this.commonStrings.UPDATE) == 0 or this.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
+                        this.requestObject = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
+                    if this.getCommand().compareTo(this.commonStrings.INSERT) == 0 or this.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0:
+                        this.insert()
+                        discard
+                    elif this.getCommand().compareTo(this.commonStrings.DELETE) == 0:
+                        this.delete()
+                        discard
+                    elif this.getCommand().compareTo(this.commonStrings.UPDATE) == 0 or this.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0:
+                        this.update()
+                    if this.getCommand().compareTo(GLOBALS2.BACKUP) == 0:
+                        var output: string = this.backup()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                        return PropertiesTag.SKIP_BODY
+                    elif this.getCommand().compareTo(GLOBALS2.RESTORE) == 0:
+                        this.getPropertiesHashMap().put("current", this.getCurrent())
+                        this.getPropertiesHashMap().put("total", this.getTotal())
+                        var output: string = this.restore()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                        return PropertiesTag.SKIP_BODY
+                    elif this.getCommand().compareTo(this.commonStrings.DROP) == 0:
+                        var output: string = this.drop()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                        return PropertiesTag.SKIP_BODY
+                    elif this.getCommand().compareTo(this.commonStrings.CREATE) == 0:
+                        var output: string = this.create()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                        return PropertiesTag.SKIP_BODY
+                    elif this.getCommand().compareTo(this.commonStrings.INSERT) == 0:
+                        var output: string = this.insert()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                    elif this.getCommand().compareTo(this.commonStrings.DELETE) == 0:
+                        var output: string = this.delete()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                    elif this.getCommand().compareTo(this.commonStrings.UPDATE) == 0:
+                        var output: string = this.update()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+            return PropertiesTag.EVAL_BODY_INCLUDE
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return PropertiesTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return PropertiesTag.SKIP_BODY
 
+when declared(newTableTagHook0):
+    newTableTagHook0 = proc (): PropertiesTag = newTableTag()
 

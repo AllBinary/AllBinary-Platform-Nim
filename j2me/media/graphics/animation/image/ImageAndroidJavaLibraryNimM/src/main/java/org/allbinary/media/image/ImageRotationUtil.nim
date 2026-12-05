@@ -1,71 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import android/graphics/Matrix as MatrixModule
+export MatrixModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageRotationUtil* = ref object of JObject
+        matrix*: Matrix
+        anchor*: int32
+
+proc newImageRotationUtil*(): ImageRotationUtil
+proc initImageRotationUtil*(this: ImageRotationUtil)
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+
+import org/allbinary/graphics/Anchor as AnchorModule
+export AnchorModule
+import android/graphics/Bitmap as BitmapModule
+export BitmapModule
+import android/graphics/Canvas as CanvasModule
+export CanvasModule
+import org/microemu/android/device/AndroidImageInterface as AndroidImageInterfaceModule
+export AndroidImageInterfaceModule
+import org/allbinary/media/image/ImageCreationUtil as ImageCreationUtilModule
+export ImageCreationUtilModule
+
+var ImageRotationUtil_instanceValue: ImageRotationUtil
+var ImageRotationUtil_instanceSet = false
+proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
+    if not ImageRotationUtil_instanceSet:
+        ImageRotationUtil_instanceSet = true
+        ImageRotationUtil_instanceValue = newImageRotationUtil()
+    ImageRotationUtil_instanceValue
 
 
-class ImageRotationUtil:
-    instance: ImageRotationUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageRotationUtil(this: ImageRotationUtil) =
+    this.matrix = newMatrix()
+    this.anchor = Anchor.TOP_LEFT
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.Anchor import Anchor
-        from android.graphics.Matrix import Matrix
-        self.matrix: Matrix = Matrix()
-        self.anchor: int = Anchor.TOP_LEFT
-    
-
-    @staticmethod
-    def getInstance() -> ImageRotationUtil:
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.} =
         return ImageRotationUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageRotationUtil*(this: ImageRotationUtil) =
+        this.initFieldsImageRotationUtil()
+        discard
 
-    # throws Exception
-    def createRotatedImage(self, originalImage: Image, rotationInDegrees: int) -> Image:
-        from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
-        from javax.microedition.lcdui.Image import Image
-        from android.graphics.Bitmap import Bitmap
-        from android.graphics.Canvas import Canvas
-        from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
-        image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+proc newImageRotationUtil*(): ImageRotationUtil =
+    result = ImageRotationUtil()
+    initImageRotationUtil(result)
+
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.} =
+        let image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
         if image.isMutable():
-            bitmap: Bitmap = (image).getBitmap()
-            width: int = bitmap.getWidth()
-            height: int = bitmap.getHeight()
-            self.matrix.setRotate(float(rotationInDegrees), float((width >> 1)), float((height >> 1)))
-            canvas: Canvas = (image).getCanvas()
-            canvas.concat(self.matrix)
-            image.getGraphics().drawImage(originalImage, 0, 0, self.anchor)
+            let bitmap: Bitmap = (AndroidImageInterface(JObject(image))).getBitmap()
+            let width: int32 = bitmap.getWidth()
+            let height: int32 = bitmap.getHeight()
+            this.matrix.setRotate(float32(rotationInDegrees), float32((ashr(width, 1))), float32((ashr(height, 1))))
+            let canvas: Canvas = (AndroidImageInterface(JObject(image))).getCanvas()
+            canvas.concat(this.matrix)
+            image.getGraphics().drawImage(originalImage, 0, 0, this.anchor)
             return image
         else:
-            raise Exception("Not Mutable")
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.Anchor import Anchor
-# from android.graphics.Bitmap import Bitmap
-# from android.graphics.Canvas import Canvas
-# from android.graphics.Matrix import Matrix
-# from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
+            raise newJException("Exception", "Not Mutable")
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageRotationUtil() {.used.} =
+        discard ImageRotationUtil.getInstance()
+        discard ImageRotationUtil.instance
 
-def _ImageRotationUtil_instance() -> object:
-    return ImageRotationUtil()
-
-lazy_static(ImageRotationUtil, "instance", _ImageRotationUtil_instance)
 

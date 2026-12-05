@@ -1,47 +1,72 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/payment/types/AuthorizationType as AuthorizationTypeModule
+export AuthorizationTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AuthorizationTypeFactory* = ref object of JObject
+        NONE*: AuthorizationType
+        VOICE*: AuthorizationType
+        RETINAL*: AuthorizationType
+        IMAGE*: AuthorizationType
+        DNA*: AuthorizationType
+        PRINT*: AuthorizationType
+        CHIP*: AuthorizationType
+
+proc newAuthorizationTypeFactory*(): AuthorizationTypeFactory
+proc getInstance*(t: typedesc[AuthorizationTypeFactory]): AuthorizationTypeFactory {.discardable.}
 
 
-class AuthorizationTypeFactory:
-    instance: AuthorizationTypeFactory = None
+var AuthorizationTypeFactory_instanceValue: AuthorizationTypeFactory
+var AuthorizationTypeFactory_instanceSet = false
+proc instance*(t: typedesc[AuthorizationTypeFactory]): AuthorizationTypeFactory =
+    if not AuthorizationTypeFactory_instanceSet:
+        AuthorizationTypeFactory_instanceSet = true
+        AuthorizationTypeFactory_instanceValue = newAuthorizationTypeFactory()
+    AuthorizationTypeFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NONE: AuthorizationType = AuthorizationType("None")
-        self.VOICE: AuthorizationType = AuthorizationType("Voice")
-        self.RETINAL: AuthorizationType = AuthorizationType("Retinal")
-        self.IMAGE: AuthorizationType = AuthorizationType("Image")
-        self.DNA: AuthorizationType = AuthorizationType("DNA")
-        self.PRINT: AuthorizationType = AuthorizationType("Print")
-        self.CHIP: AuthorizationType = AuthorizationType("Chip")
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsAuthorizationTypeFactory(this: AuthorizationTypeFactory) =
+    this.NONE = newAuthorizationType("None")
+    this.VOICE = newAuthorizationType("Voice")
+    this.RETINAL = newAuthorizationType("Retinal")
+    this.IMAGE = newAuthorizationType("Image")
+    this.DNA = newAuthorizationType("DNA")
+    this.PRINT = newAuthorizationType("Print")
+    this.CHIP = newAuthorizationType("Chip")
+    discard
 
-    @staticmethod
-    def getInstance() -> AuthorizationTypeFactory:
+proc initAuthorizationTypeFactory*(this: AuthorizationTypeFactory) =
+    this.initFieldsAuthorizationTypeFactory()
+
+proc newAuthorizationTypeFactory*(): AuthorizationTypeFactory =
+    result = AuthorizationTypeFactory()
+    initAuthorizationTypeFactory(result)
+
+proc getInstance*(t: typedesc[AuthorizationTypeFactory]): AuthorizationTypeFactory {.discardable.} =
         return AuthorizationTypeFactory.instance
-from org.allbinary.business.user.commerce.money.payment.types.AuthorizationType import AuthorizationType
 
+when defined(jStaticCheck):
+    proc jStaticCheckAuthorizationTypeFactory() {.used.} =
+        discard AuthorizationTypeFactory.getInstance()
+        discard AuthorizationTypeFactory.instance
 
-def _AuthorizationTypeFactory_instance() -> object:
-    return AuthorizationTypeFactory()
-
-lazy_static(AuthorizationTypeFactory, "instance", _AuthorizationTypeFactory_instance)
 

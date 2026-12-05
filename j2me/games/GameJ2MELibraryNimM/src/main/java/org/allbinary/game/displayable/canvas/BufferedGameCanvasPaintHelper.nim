@@ -43,6 +43,15 @@ proc newBufferedGameCanvasPaintHelper*(gameCanvas: AllBinaryGameCanvas): Buffere
 proc initBufferedGameCanvasPaintHelper*(this: BufferedGameCanvasPaintHelper, gameCanvas: AllBinaryGameCanvas)
 method process*(this: BufferedGameCanvasPaintHelper)
 method paint*(this: BufferedGameCanvasPaintHelper, graphics: Graphics)
+
+var BufferedGameCanvasPaintHelper_MAX_IMAGESValue: int32
+var BufferedGameCanvasPaintHelper_MAX_IMAGESSet = false
+proc MAX_IMAGESPrivate*(t: typedesc[BufferedGameCanvasPaintHelper]): int32 =
+    if not BufferedGameCanvasPaintHelper_MAX_IMAGESSet:
+        BufferedGameCanvasPaintHelper_MAX_IMAGESSet = true
+        BufferedGameCanvasPaintHelper_MAX_IMAGESValue = 4
+    BufferedGameCanvasPaintHelper_MAX_IMAGESValue
+
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
 export NullCanvasModule
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -52,21 +61,14 @@ export AnchorModule
 import org/allbinary/graphics/displayable/MyCanvas as MyCanvasModule
 export MyCanvasModule
 
-var BufferedGameCanvasPaintHelper_MAX_IMAGESValue: int32
-var BufferedGameCanvasPaintHelper_MAX_IMAGESSet = false
-proc MAX_IMAGES*(t: typedesc[BufferedGameCanvasPaintHelper]): int32 =
-    if not BufferedGameCanvasPaintHelper_MAX_IMAGESSet:
-        BufferedGameCanvasPaintHelper_MAX_IMAGESSet = true
-        BufferedGameCanvasPaintHelper_MAX_IMAGESValue = 4
-    BufferedGameCanvasPaintHelper_MAX_IMAGESValue
 
 # Java field initializers run after the base initializer
 proc initFieldsBufferedGameCanvasPaintHelper(this: BufferedGameCanvasPaintHelper) =
     this.gameCanvas = NullCanvas.NULL_CANVASStatic
-    this.offScreenImage = newJArray[Image](BufferedGameCanvasPaintHelper.MAX_IMAGES, default(Image))
+    this.offScreenImage = newJArray[Image](BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate, default(Image))
     this.previousImage = NullImage.NULL_IMAGEStatic
-    this.circularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGES)
-    this.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES -% 1, BufferedGameCanvasPaintHelper.MAX_IMAGES)
+    this.circularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate)
+    this.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate -% 1, BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate)
     this.anchor = Anchor.TOP_LEFT
     discard
 

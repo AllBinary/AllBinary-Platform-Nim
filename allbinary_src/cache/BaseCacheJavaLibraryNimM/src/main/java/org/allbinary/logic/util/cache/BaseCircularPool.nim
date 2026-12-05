@@ -31,6 +31,7 @@ proc newBaseCircularPool*(): BaseCircularPool
 method getNextInstance*(this: BaseCircularPool): JObject {.base, discardable.}
 method init*(this: BaseCircularPool, allBinaryObjectFactoryInterface: AllBinaryObjectFactoryInterface) {.base.}
 method getInstance*(this: BaseCircularPool, index: int32): JObject {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 

@@ -42,6 +42,7 @@ method isGlExtensionDrawTexture*(this: OpenGLCapabilities): bool {.base, discard
 method getGlVersion*(this: OpenGLCapabilities): string {.base, discardable.}
 method isVertexBufferObjectSupport*(this: OpenGLCapabilities): bool {.base, discardable.}
 method isTextureSizeValid*(this: OpenGLCapabilities, widthAndHeight: int32): bool {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[OpenGLCapabilities]): OpenGLCapabilities =
         OpenGLCapabilities_instanceSet = true
         OpenGLCapabilities_instanceValue = newOpenGLCapabilities()
     OpenGLCapabilities_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLCapabilities(this: OpenGLCapabilities) =
@@ -97,4 +99,10 @@ method isVertexBufferObjectSupport*(this: OpenGLCapabilities): bool {.base, disc
 
 method isTextureSizeValid*(this: OpenGLCapabilities, widthAndHeight: int32): bool {.base, discardable.} =
         return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLCapabilities() {.used.} =
+        discard OpenGLCapabilities.getInstance()
+        discard OpenGLCapabilities.instance
+
 

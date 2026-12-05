@@ -1,104 +1,121 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.users
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatisticsInterface as StoreFrontUsersStatisticsInterfaceModule
+export StoreFrontUsersStatisticsInterfaceModule
 
-from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
+type
+    StoreFrontUsersStatistics* = ref object of StoreFrontUsersStatisticsInterface
+        totalNumberOfUsers*: int64
+        totalUsersByRoleHashMap*: HashMap
+
+proc newStoreFrontUsersStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontUsersStatistics
+proc initStoreFrontUsersStatistics*(this: StoreFrontUsersStatistics, storeFrontInterface: StoreFrontInterface)
+method getNewTotal*(this: StoreFrontUsersStatistics, userRole: UserRole): int64 {.base, discardable.}
+method getNumberOfUsers*(this: StoreFrontUsersStatistics): int64 {.discardable.}
+method getNumberOfUsersByRole*(this: StoreFrontUsersStatistics, role: string): int64 {.discardable.}
+method toHashMap*(this: StoreFrontUsersStatistics): HashMap {.discardable.}
+method toVector*(this: StoreFrontUsersStatistics): BasicArrayList {.discardable.}
+method getKey*(this: StoreFrontUsersStatistics): JObject {.discardable.}
+
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/data/tables/user/UserEntityFactory as UserEntityFactoryModule
+export UserEntityFactoryModule
+import org/allbinary/data/tables/user/UserEntityInterface as UserEntityInterfaceModule
+export UserEntityInterfaceModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatisticsData as StoreFrontUsersStatisticsDataModule
+export StoreFrontUsersStatisticsDataModule
 
 
-class StoreFrontUsersStatistics(StoreFrontUsersStatisticsInterface):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        self.totalNumberOfUsers: int = None
-        self.totalUsersByRoleHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontUsersStatistics(this: StoreFrontUsersStatistics) =
     
-
-    def __init__(self, storeFrontInterface: StoreFrontInterface) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.business.user.role.UserRole import UserRole
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
-        from org.allbinary.logic.StdUtil import StdUtil
-        self._init_fields()
-        self.totalUsersByRoleHashMap = StdUtil.getInstance().createHashMap()
-        userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
-        userVector: BasicArrayList = userEntityInterface.getCustomers()
-        self.totalNumberOfUsers = int(userVector.size())
-        size: int = userVector.size()
-        for index in range(0, size):
-            userInterface: UserInterface = userVector.get(index)
-            nextUserRole: UserRole = userInterface.getRole()
-            currentNumberOfUsersForRole: int = self.getNewTotal(nextUserRole)
-            self.totalUsersByRoleHashMap.put(nextUserRole, currentNumberOfUsersForRole)
     
+    discard
 
-    def getNewTotal(self, userRole: UserRole) -> int:
-        from org.allbinary.business.user.role.UserRole import UserRole
-        numberOfUsersForRoleLong: int = self.totalUsersByRoleHashMap.get(userRole)
-        if numberOfUsersForRoleLong is None:
-            numberOfUsersForRoleLong = int(0)
-        return int(int(numberOfUsersForRoleLong) + 1)
-    
+proc initStoreFrontUsersStatistics*(this: StoreFrontUsersStatistics, storeFrontInterface: StoreFrontInterface) =
+        this.initFieldsStoreFrontUsersStatistics()
+        this.totalUsersByRoleHashMap = StdUtil.getInstance().createHashMap()
+        let userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
+        let userVector: BasicArrayList = userEntityInterface.getCustomers()
+        this.totalNumberOfUsers = userVector.size()
+        let size: int32 = userVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var userInterface: UserInterface = UserInterface(JObject(userVector.get(index)))
+                var nextUserRole: UserRole = userInterface.getRole()
+                var currentNumberOfUsersForRole: int64 = jUnboxLong(this.getNewTotal(nextUserRole))
+                this.totalUsersByRoleHashMap.put(nextUserRole, currentNumberOfUsersForRole)
 
-    def getNumberOfUsers(self) -> int:
-        return self.totalNumberOfUsers
-    
+proc newStoreFrontUsersStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontUsersStatistics =
+    result = StoreFrontUsersStatistics()
+    initStoreFrontUsersStatistics(result, storeFrontInterface)
 
-    def getNumberOfUsersByRole(self, role: str) -> int:
-        totalForRole: int = self.totalUsersByRoleHashMap.get(role)
+method getNewTotal*(this: StoreFrontUsersStatistics, userRole: UserRole): int64 {.base, discardable.} =
+        var numberOfUsersForRoleLong: int64 = jUnboxLong(this.totalUsersByRoleHashMap.get(userRole))
+        if (jIsNil(numberOfUsersForRoleLong)):
+            numberOfUsersForRoleLong = 0
+        return numberOfUsersForRoleLong.longValue() +% 1
+
+method getNumberOfUsers*(this: StoreFrontUsersStatistics): int64 {.discardable.} =
+        return this.totalNumberOfUsers
+
+method getNumberOfUsersByRole*(this: StoreFrontUsersStatistics, role: string): int64 {.discardable.} =
+        var totalForRole: int64 = jUnboxLong(this.totalUsersByRoleHashMap.get(role))
         return totalForRole
-    
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsData import StoreFrontUsersStatisticsData
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.business.user.role.UserRole import UserRole
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(StoreFrontUsersStatisticsData.getInstance().NUMBEROFUSERS, str(self.getNumberOfUsers()))
-        setOfUserRoles: Set = self.totalUsersByRoleHashMap.keySet()
-        nextUserRole: UserRole = None
-        userRoleArray: list[object] = setOfUserRoles.toArray()
-        size: int = len(userRoleArray)
-        for index in range(0, size):
-            nextUserRole = userRoleArray[index]
-            totalForRole: int = self.totalUsersByRoleHashMap.get(nextUserRole)
-            hashMap.put(str(nextUserRole), str(totalForRole))
+method toHashMap*(this: StoreFrontUsersStatistics): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(StoreFrontUsersStatisticsData.getInstance().NUMBEROFUSERS, this.getNumberOfUsers().toString())
+        var setOfUserRoles: Set = this.totalUsersByRoleHashMap.keySet()
+        var nextUserRole: UserRole = nil
+        let userRoleArray: JArray[JObject] = setOfUserRoles.toArray()
+        let size: int32 = userRoleArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                nextUserRole = UserRole(JObject(userRoleArray[index]))
+                var totalForRole: int64 = jUnboxLong(this.totalUsersByRoleHashMap.get(nextUserRole))
+                hashMap.put(nextUserRole.toString(), totalForRole.toString())
         return hashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return None
-    
+method toVector*(this: StoreFrontUsersStatistics): BasicArrayList {.discardable.} =
+        return nil
 
-    def getKey(self) -> object:
-        return None
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.business.user.role.UserRole import UserRole
-# from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-# from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-
+method getKey*(this: StoreFrontUsersStatistics): JObject {.discardable.} =
+        return nil
 

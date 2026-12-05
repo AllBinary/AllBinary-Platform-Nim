@@ -1,648 +1,621 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
-from __future__ import annotations
-
-from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-
-
-class PaymentGateway(PaymentGatewayInterface):
-
-    def _init_fields(self) -> None:
-        self.storeName: str = None
-        self.name: str = None
-        self.enable: str = None
-        self.paymentMethod: str = None
-        self.mode: str = None
-        self.testProtocol: str = None
-        self.testServer: str = None
-        self.testPort: str = None
-        self.testPath: str = None
-        self.serverProtocol: str = None
-        self.server: str = None
-        self.serverPort: str = None
-        self.serverPath: str = None
-        self.timeout: str = None
-        self.userName: str = None
-        self.password: str = None
-        self.proxyProtocol: str = None
-        self.proxyServer: str = None
-        self.proxyPort: str = None
-        self.proxyPath: str = None
-        self.proxyUserName: str = None
-        self.proxyPassword: str = None
-        self.proxyTimeout: str = None
-        self.special1: str = None
-        self.special2: str = None
-        self.special3: str = None
-        self.special4: str = None
-        self.special5: str = None
-        self.special6: str = None
-        self.special7: str = None
-        self.special8: str = None
-        self.special9: str = None
-        self.lastModified: str = None
-        self.timeEntered: str = None
-    
-
-    def __init__(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.getFormData(hashMap)
-    
-
-    def getFormData(self, hashMap: HashMap) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        empty: str = stringUtil.EMPTY_STRING
-        self.storeName = hashMap.get(str(StoreFrontData.getInstance().NAME))
-        self.name = hashMap.get(str(PaymentGatewayData.NAME))
-        self.enable = stringUtil.getNonNull(hashMap.get(str(EntryData.getInstance().ENABLE)))
-        self.paymentMethod = stringUtil.getNonNull(hashMap.get(str(PaymentData.METHOD)))
-        self.mode = stringUtil.getNonNull(hashMap.get(str(PaymentGatewayData.MODE)))
-        self.testProtocol = stringUtil.getNonNull(hashMap.get(str(PaymentGatewayData.TESTPROTOCOL)))
-        self.testServer = stringUtil.getNonNull(hashMap.get(str(PaymentGatewayData.TESTSERVER)))
-        self.testPort = stringUtil.getNonNull(hashMap.get(str(PaymentGatewayData.TESTPORT)))
-        self.testPath = hashMap.get(str(PaymentGatewayData.TESTPATH))
-        if self.testPath is None:
-            self.testPath = empty
-        self.serverProtocol = hashMap.get(str(PaymentGatewayData.SERVERPROTOCOL))
-        if self.serverProtocol is None:
-            self.serverProtocol = empty
-        self.server = hashMap.get(str(PaymentGatewayData.SERVER))
-        if self.server is None:
-            self.server = empty
-        self.serverPort = hashMap.get(str(PaymentGatewayData.SERVERPORT))
-        if self.serverPort is None:
-            self.serverPort = empty
-        self.serverPath = hashMap.get(str(PaymentGatewayData.SERVERPATH))
-        if self.serverPath is None:
-            self.serverPath = empty
-        self.userName = hashMap.get(str(UserData.USERNAME))
-        if self.userName is None:
-            self.userName = empty
-        self.password = hashMap.get(str(UserData.PASSWORD))
-        if self.password is None:
-            self.password = empty
-        self.timeout = hashMap.get(str(PaymentGatewayData.TIMEOUT))
-        if self.timeout is None:
-            self.timeout = empty
-        self.proxyProtocol = hashMap.get(str(PaymentGatewayData.PROXYPROTOCOL))
-        if self.proxyProtocol is None:
-            self.proxyProtocol = empty
-        self.proxyServer = hashMap.get(str(PaymentGatewayData.PROXYSERVER))
-        if self.proxyServer is None:
-            self.proxyServer = empty
-        self.proxyPort = hashMap.get(str(PaymentGatewayData.PROXYPORT))
-        if self.proxyPort is None:
-            self.proxyPort = empty
-        self.proxyPath = hashMap.get(str(PaymentGatewayData.PROXYPATH))
-        if self.proxyPath is None:
-            self.proxyPath = empty
-        self.proxyUserName = hashMap.get(str(PaymentGatewayData.PROXYUSERNAME))
-        if self.proxyUserName is None:
-            self.proxyUserName = empty
-        self.proxyPassword = hashMap.get(str(PaymentGatewayData.PROXYPASSWORD))
-        if self.proxyPassword is None:
-            self.proxyPassword = empty
-        self.proxyTimeout = hashMap.get(str(PaymentGatewayData.PROXYTIMEOUT))
-        if self.proxyTimeout is None:
-            self.proxyTimeout = empty
-        self.special1 = hashMap.get(str(PaymentGatewayData.SPECIAL1))
-        if self.special1 is None:
-            self.special1 = empty
-        self.special2 = hashMap.get(str(PaymentGatewayData.SPECIAL2))
-        if self.special2 is None:
-            self.special2 = empty
-        self.special3 = hashMap.get(str(PaymentGatewayData.SPECIAL3))
-        if self.special3 is None:
-            self.special3 = empty
-        self.special4 = hashMap.get(str(PaymentGatewayData.SPECIAL4))
-        if self.special4 is None:
-            self.special4 = empty
-        self.special5 = hashMap.get(str(PaymentGatewayData.SPECIAL5))
-        if self.special5 is None:
-            self.special5 = empty
-        self.special6 = hashMap.get(str(PaymentGatewayData.SPECIAL6))
-        if self.special6 is None:
-            self.special6 = empty
-        self.special7 = hashMap.get(str(PaymentGatewayData.SPECIAL7))
-        if self.special7 is None:
-            self.special7 = empty
-        self.special8 = hashMap.get(str(PaymentGatewayData.SPECIAL8))
-        if self.special8 is None:
-            self.special8 = empty
-        self.special9 = hashMap.get(str(PaymentGatewayData.SPECIAL9))
-        if self.special9 is None:
-            self.special9 = empty
-        self.lastModified = hashMap.get(str(EntryData.getInstance().LASTMODIFIED))
-        if self.lastModified is None:
-            self.lastModified = empty
-        self.timeEntered = hashMap.get(str(EntryData.getInstance().TIMECREATED))
-        if self.timeEntered is None:
-            self.timeEntered = empty
-    
-
-    def getStoreName(self) -> str:
-        return self.storeName
-    
-
-    def getName(self) -> str:
-        return self.name
-    
-
-    def getEnable(self) -> str:
-        return self.enable
-    
-
-    def getPaymentMethod(self) -> str:
-        return self.paymentMethod
-    
-
-    def getMode(self) -> str:
-        return self.mode
-    
-
-    def getTestProtocol(self) -> str:
-        return self.testProtocol
-    
-
-    def getTestServer(self) -> str:
-        return self.testServer
-    
-
-    def getTestPort(self) -> str:
-        return self.testPort
-    
-
-    def getTestPath(self) -> str:
-        return self.testPath
-    
-
-    def getServerProtocol(self) -> str:
-        return self.serverProtocol
-    
-
-    def getServer(self) -> str:
-        return self.server
-    
-
-    def getServerPort(self) -> str:
-        return self.serverPort
-    
-
-    def getServerPath(self) -> str:
-        return self.serverPath
-    
-
-    def getUserName(self) -> str:
-        return self.userName
-    
-
-    def getPassword(self) -> str:
-        return self.password
-    
-
-    def getProxyProtocol(self) -> str:
-        return self.proxyProtocol
-    
-
-    def getProxyServer(self) -> str:
-        return self.proxyServer
-    
-
-    def getProxyPath(self) -> str:
-        return self.proxyPath
-    
-
-    def getProxyPort(self) -> str:
-        return self.proxyPort
-    
-
-    def getProxyUserName(self) -> str:
-        return self.proxyUserName
-    
-
-    def getProxyPassword(self) -> str:
-        return self.proxyPassword
-    
-
-    def getTimeout(self) -> str:
-        return self.timeout
-    
-
-    def getProxyTimeout(self) -> str:
-        return self.proxyTimeout
-    
-
-    def getSpecial1(self) -> str:
-        return self.special1
-    
-
-    def getSpecial2(self) -> str:
-        return self.special2
-    
-
-    def getSpecial3(self) -> str:
-        return self.special3
-    
-
-    def getSpecial4(self) -> str:
-        return self.special4
-    
-
-    def getSpecial5(self) -> str:
-        return self.special5
-    
-
-    def getSpecial6(self) -> str:
-        return self.special6
-    
-
-    def getSpecial7(self) -> str:
-        return self.special7
-    
-
-    def getSpecial8(self) -> str:
-        return self.special8
-    
-
-    def getSpecial9(self) -> str:
-        return self.special9
-    
-
-    def getLastModified(self) -> str:
-        return self.lastModified
-    
-
-    def getTimeEntered(self) -> str:
-        return self.timeEntered
-    
-
-    def setEnable(self, value: str) -> None:
-        self.enable = value
-    
-
-    def setStoreName(self, value: str) -> None:
-        self.storeName = value
-    
-
-    def setName(self, value: str) -> None:
-        self.name = value
-    
-
-    def setPaymentMethod(self, value: str) -> None:
-        self.paymentMethod = value
-    
-
-    def setMode(self, value: str) -> None:
-        self.mode = value
-    
-
-    def setTestProtocol(self, value: str) -> None:
-        self.testProtocol = value
-    
-
-    def setTestServer(self, value: str) -> None:
-        self.testServer = value
-    
-
-    def setTestPort(self, value: str) -> None:
-        self.testPort = value
-    
-
-    def setTestPath(self, value: str) -> None:
-        self.testPath = value
-    
-
-    def setServerProtocol(self, value: str) -> None:
-        self.serverProtocol = value
-    
-
-    def setServer(self, value: str) -> None:
-        self.server = value
-    
-
-    def setServerPort(self, value: str) -> None:
-        self.serverPort = value
-    
-
-    def setServerPath(self, value: str) -> None:
-        self.serverPath = value
-    
-
-    def setTimeout(self, value: str) -> None:
-        self.timeout = value
-    
-
-    def setUserName(self, value: str) -> None:
-        self.userName = value
-    
-
-    def setPassword(self, value: str) -> None:
-        self.password = value
-    
-
-    def setProxyProtocol(self, value: str) -> None:
-        self.proxyProtocol = value
-    
-
-    def setProxyServer(self, value: str) -> None:
-        self.proxyServer = value
-    
-
-    def setProxyPort(self, value: str) -> None:
-        self.proxyPort = value
-    
-
-    def setProxyPath(self, value: str) -> None:
-        self.proxyPath = value
-    
-
-    def setProxyUserName(self, value: str) -> None:
-        self.proxyUserName = value
-    
-
-    def setProxyPassword(self, value: str) -> None:
-        self.proxyPassword = value
-    
-
-    def setProxyTimeout(self, value: str) -> None:
-        self.proxyTimeout = value
-    
-
-    def setSpecial1(self, value: str) -> None:
-        self.special1 = value
-    
-
-    def setSpecial2(self, value: str) -> None:
-        self.special2 = value
-    
-
-    def setSpecial3(self, value: str) -> None:
-        self.special3 = value
-    
-
-    def setSpecial4(self, value: str) -> None:
-        self.special4 = value
-    
-
-    def setSpecial5(self, value: str) -> None:
-        self.special5 = value
-    
-
-    def setSpecial6(self, value: str) -> None:
-        self.special6 = value
-    
-
-    def setSpecial7(self, value: str) -> None:
-        self.special7 = value
-    
-
-    def setSpecial8(self, value: str) -> None:
-        self.special8 = value
-    
-
-    def setSpecial9(self, value: str) -> None:
-        self.special9 = value
-    
-
-    def setLastModified(self, value: str) -> None:
-        self.lastModified = value
-    
-
-    def setTimeEntered(self, value: str) -> None:
-        self.timeEntered = value
-    
-
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.toHashMap(True)
-    
-
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def toHashMap(self, isEncrypted: bool) -> HashMap:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-        paymentGatewayHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        paymentGatewayHashMap.put(EntryData.getInstance().ENABLE, self.enable)
-        paymentGatewayHashMap.put(str(StoreFrontData.getInstance().NAME), self.storeName)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.NAME), self.getName())
-        paymentGatewayHashMap.put(str(PaymentData.METHOD), self.paymentMethod)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.MODE), self.mode)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.TESTPROTOCOL), self.testProtocol)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.TESTSERVER), self.testServer)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.TESTPORT), self.testPort)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.TESTPATH), self.testPath)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.SERVERPROTOCOL), self.serverProtocol)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.SERVER), self.server)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.SERVERPORT), self.serverPort)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.SERVERPATH), self.serverPath)
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface as PaymentGatewayInterfaceModule
+export PaymentGatewayInterfaceModule
+
+type
+    PaymentGateway* = ref object of PaymentGatewayInterface
+        storeName*: string
+        name*: string
+        enable*: string
+        paymentMethod*: string
+        mode*: string
+        testProtocol*: string
+        testServer*: string
+        testPort*: string
+        testPath*: string
+        serverProtocol*: string
+        server*: string
+        serverPort*: string
+        serverPath*: string
+        timeout*: string
+        userName*: string
+        password*: string
+        proxyProtocol*: string
+        proxyServer*: string
+        proxyPort*: string
+        proxyPath*: string
+        proxyUserName*: string
+        proxyPassword*: string
+        proxyTimeout*: string
+        special1*: string
+        special2*: string
+        special3*: string
+        special4*: string
+        special5*: string
+        special6*: string
+        special7*: string
+        special8*: string
+        special9*: string
+        lastModified*: string
+        timeEntered*: string
+
+proc newPaymentGateway*(hashMap: HashMap): PaymentGateway
+proc initPaymentGateway*(this: PaymentGateway, hashMap: HashMap)
+method getFormData*(this: PaymentGateway, hashMap: HashMap) {.base.}
+method getStoreName*(this: PaymentGateway): string {.discardable.}
+method getName*(this: PaymentGateway): string {.discardable.}
+method getEnable*(this: PaymentGateway): string {.discardable.}
+method getPaymentMethod*(this: PaymentGateway): string {.discardable.}
+method getMode*(this: PaymentGateway): string {.discardable.}
+method getTestProtocol*(this: PaymentGateway): string {.discardable.}
+method getTestServer*(this: PaymentGateway): string {.discardable.}
+method getTestPort*(this: PaymentGateway): string {.discardable.}
+method getTestPath*(this: PaymentGateway): string {.discardable.}
+method getServerProtocol*(this: PaymentGateway): string {.discardable.}
+method getServer*(this: PaymentGateway): string {.discardable.}
+method getServerPort*(this: PaymentGateway): string {.discardable.}
+method getServerPath*(this: PaymentGateway): string {.discardable.}
+method getUserName*(this: PaymentGateway): string {.discardable.}
+method getPassword*(this: PaymentGateway): string {.discardable.}
+method getProxyProtocol*(this: PaymentGateway): string {.discardable.}
+method getProxyServer*(this: PaymentGateway): string {.discardable.}
+method getProxyPath*(this: PaymentGateway): string {.discardable.}
+method getProxyPort*(this: PaymentGateway): string {.discardable.}
+method getProxyUserName*(this: PaymentGateway): string {.discardable.}
+method getProxyPassword*(this: PaymentGateway): string {.discardable.}
+method getTimeout*(this: PaymentGateway): string {.discardable.}
+method getProxyTimeout*(this: PaymentGateway): string {.discardable.}
+method getSpecial1*(this: PaymentGateway): string {.discardable.}
+method getSpecial2*(this: PaymentGateway): string {.discardable.}
+method getSpecial3*(this: PaymentGateway): string {.discardable.}
+method getSpecial4*(this: PaymentGateway): string {.discardable.}
+method getSpecial5*(this: PaymentGateway): string {.discardable.}
+method getSpecial6*(this: PaymentGateway): string {.discardable.}
+method getSpecial7*(this: PaymentGateway): string {.discardable.}
+method getSpecial8*(this: PaymentGateway): string {.discardable.}
+method getSpecial9*(this: PaymentGateway): string {.discardable.}
+method getLastModified*(this: PaymentGateway): string {.discardable.}
+method getTimeEntered*(this: PaymentGateway): string {.discardable.}
+method setEnable*(this: PaymentGateway, value: string)
+method setStoreName*(this: PaymentGateway, value: string)
+method setName*(this: PaymentGateway, value: string)
+method setPaymentMethod*(this: PaymentGateway, value: string)
+method setMode*(this: PaymentGateway, value: string)
+method setTestProtocol*(this: PaymentGateway, value: string)
+method setTestServer*(this: PaymentGateway, value: string)
+method setTestPort*(this: PaymentGateway, value: string)
+method setTestPath*(this: PaymentGateway, value: string)
+method setServerProtocol*(this: PaymentGateway, value: string)
+method setServer*(this: PaymentGateway, value: string)
+method setServerPort*(this: PaymentGateway, value: string)
+method setServerPath*(this: PaymentGateway, value: string)
+method setTimeout*(this: PaymentGateway, value: string)
+method setUserName*(this: PaymentGateway, value: string)
+method setPassword*(this: PaymentGateway, value: string)
+method setProxyProtocol*(this: PaymentGateway, value: string)
+method setProxyServer*(this: PaymentGateway, value: string)
+method setProxyPort*(this: PaymentGateway, value: string)
+method setProxyPath*(this: PaymentGateway, value: string)
+method setProxyUserName*(this: PaymentGateway, value: string)
+method setProxyPassword*(this: PaymentGateway, value: string)
+method setProxyTimeout*(this: PaymentGateway, value: string)
+method setSpecial1*(this: PaymentGateway, value: string)
+method setSpecial2*(this: PaymentGateway, value: string)
+method setSpecial3*(this: PaymentGateway, value: string)
+method setSpecial4*(this: PaymentGateway, value: string)
+method setSpecial5*(this: PaymentGateway, value: string)
+method setSpecial6*(this: PaymentGateway, value: string)
+method setSpecial7*(this: PaymentGateway, value: string)
+method setSpecial8*(this: PaymentGateway, value: string)
+method setSpecial9*(this: PaymentGateway, value: string)
+method setLastModified*(this: PaymentGateway, value: string)
+method setTimeEntered*(this: PaymentGateway, value: string)
+method toHashMap*(this: PaymentGateway): HashMap {.discardable.}
+method toHashMap*(this: PaymentGateway, isEncrypted: bool): HashMap {.discardable.}
+method toVector*(this: PaymentGateway): BasicArrayList {.discardable.}
+method toVector*(this: PaymentGateway, isEncrypted: bool): BasicArrayList {.discardable.}
+method getKey*(this: PaymentGateway): JObject {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/commerce/money/payment/PaymentData as PaymentDataModule
+export PaymentDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/crypt/SuperCrypt as SuperCryptModule
+export SuperCryptModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayPrimaryKey as PaymentGatewayPrimaryKeyModule
+export PaymentGatewayPrimaryKeyModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsPaymentGateway(this: PaymentGateway) =
+    this.storeName = ""
+    this.name = ""
+    this.enable = ""
+    this.paymentMethod = ""
+    this.mode = ""
+    this.testProtocol = ""
+    this.testServer = ""
+    this.testPort = ""
+    this.testPath = ""
+    this.serverProtocol = ""
+    this.server = ""
+    this.serverPort = ""
+    this.serverPath = ""
+    this.timeout = ""
+    this.userName = ""
+    this.password = ""
+    this.proxyProtocol = ""
+    this.proxyServer = ""
+    this.proxyPort = ""
+    this.proxyPath = ""
+    this.proxyUserName = ""
+    this.proxyPassword = ""
+    this.proxyTimeout = ""
+    this.special1 = ""
+    this.special2 = ""
+    this.special3 = ""
+    this.special4 = ""
+    this.special5 = ""
+    this.special6 = ""
+    this.special7 = ""
+    this.special8 = ""
+    this.special9 = ""
+    this.lastModified = ""
+    this.timeEntered = ""
+    discard
+
+proc initPaymentGateway*(this: PaymentGateway, hashMap: HashMap) =
+        this.initFieldsPaymentGateway()
+        this.getFormData(hashMap)
+
+proc newPaymentGateway*(hashMap: HashMap): PaymentGateway =
+    result = PaymentGateway()
+    initPaymentGateway(result, hashMap)
+
+method getFormData*(this: PaymentGateway, hashMap: HashMap) {.base.} =
+        var stringUtil: StringUtil = StringUtil.getInstance()
+        let empty: string = stringUtil.EMPTY_STRING
+        this.storeName = jstr(hashMap.get(StoreFrontData.getInstance().NAME.toString()))
+        this.name = jstr(hashMap.get(PaymentGatewayData.NAME.toString()))
+        this.enable = stringUtil.getNonNull(jstr(hashMap.get(EntryData.getInstance().ENABLE.toString())))
+        this.paymentMethod = stringUtil.getNonNull(jstr(hashMap.get(PaymentData.METHOD.toString())))
+        this.mode = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.MODE.toString())))
+        this.testProtocol = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.TESTPROTOCOL.toString())))
+        this.testServer = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.TESTSERVER.toString())))
+        this.testPort = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.TESTPORT.toString())))
+        this.testPath = jstr(hashMap.get(PaymentGatewayData.TESTPATH.toString()))
+        if (jIsNil(this.testPath)):
+            this.testPath = empty
+        this.serverProtocol = jstr(hashMap.get(PaymentGatewayData.SERVERPROTOCOL.toString()))
+        if (jIsNil(this.serverProtocol)):
+            this.serverProtocol = empty
+        this.server = jstr(hashMap.get(PaymentGatewayData.SERVER.toString()))
+        if (jIsNil(this.server)):
+            this.server = empty
+        this.serverPort = jstr(hashMap.get(PaymentGatewayData.SERVERPORT.toString()))
+        if (jIsNil(this.serverPort)):
+            this.serverPort = empty
+        this.serverPath = jstr(hashMap.get(PaymentGatewayData.SERVERPATH.toString()))
+        if (jIsNil(this.serverPath)):
+            this.serverPath = empty
+        this.userName = jstr(hashMap.get(UserData.USERNAME.toString()))
+        if (jIsNil(this.userName)):
+            this.userName = empty
+        this.password = jstr(hashMap.get(UserData.PASSWORD.toString()))
+        if (jIsNil(this.password)):
+            this.password = empty
+        this.timeout = jstr(hashMap.get(PaymentGatewayData.TIMEOUT.toString()))
+        if (jIsNil(this.timeout)):
+            this.timeout = empty
+        this.proxyProtocol = jstr(hashMap.get(PaymentGatewayData.PROXYPROTOCOL.toString()))
+        if (jIsNil(this.proxyProtocol)):
+            this.proxyProtocol = empty
+        this.proxyServer = jstr(hashMap.get(PaymentGatewayData.PROXYSERVER.toString()))
+        if (jIsNil(this.proxyServer)):
+            this.proxyServer = empty
+        this.proxyPort = jstr(hashMap.get(PaymentGatewayData.PROXYPORT.toString()))
+        if (jIsNil(this.proxyPort)):
+            this.proxyPort = empty
+        this.proxyPath = jstr(hashMap.get(PaymentGatewayData.PROXYPATH.toString()))
+        if (jIsNil(this.proxyPath)):
+            this.proxyPath = empty
+        this.proxyUserName = jstr(hashMap.get(PaymentGatewayData.PROXYUSERNAME.toString()))
+        if (jIsNil(this.proxyUserName)):
+            this.proxyUserName = empty
+        this.proxyPassword = jstr(hashMap.get(PaymentGatewayData.PROXYPASSWORD.toString()))
+        if (jIsNil(this.proxyPassword)):
+            this.proxyPassword = empty
+        this.proxyTimeout = jstr(hashMap.get(PaymentGatewayData.PROXYTIMEOUT.toString()))
+        if (jIsNil(this.proxyTimeout)):
+            this.proxyTimeout = empty
+        this.special1 = jstr(hashMap.get(PaymentGatewayData.SPECIAL1.toString()))
+        if (jIsNil(this.special1)):
+            this.special1 = empty
+        this.special2 = jstr(hashMap.get(PaymentGatewayData.SPECIAL2.toString()))
+        if (jIsNil(this.special2)):
+            this.special2 = empty
+        this.special3 = jstr(hashMap.get(PaymentGatewayData.SPECIAL3.toString()))
+        if (jIsNil(this.special3)):
+            this.special3 = empty
+        this.special4 = jstr(hashMap.get(PaymentGatewayData.SPECIAL4.toString()))
+        if (jIsNil(this.special4)):
+            this.special4 = empty
+        this.special5 = jstr(hashMap.get(PaymentGatewayData.SPECIAL5.toString()))
+        if (jIsNil(this.special5)):
+            this.special5 = empty
+        this.special6 = jstr(hashMap.get(PaymentGatewayData.SPECIAL6.toString()))
+        if (jIsNil(this.special6)):
+            this.special6 = empty
+        this.special7 = jstr(hashMap.get(PaymentGatewayData.SPECIAL7.toString()))
+        if (jIsNil(this.special7)):
+            this.special7 = empty
+        this.special8 = jstr(hashMap.get(PaymentGatewayData.SPECIAL8.toString()))
+        if (jIsNil(this.special8)):
+            this.special8 = empty
+        this.special9 = jstr(hashMap.get(PaymentGatewayData.SPECIAL9.toString()))
+        if (jIsNil(this.special9)):
+            this.special9 = empty
+        this.lastModified = jstr(hashMap.get(EntryData.getInstance().LASTMODIFIED.toString()))
+        if (jIsNil(this.lastModified)):
+            this.lastModified = empty
+        this.timeEntered = jstr(hashMap.get(EntryData.getInstance().TIMECREATED.toString()))
+        if (jIsNil(this.timeEntered)):
+            this.timeEntered = empty
+
+method getStoreName*(this: PaymentGateway): string {.discardable.} =
+        return this.storeName
+
+method getName*(this: PaymentGateway): string {.discardable.} =
+        return this.name
+
+method getEnable*(this: PaymentGateway): string {.discardable.} =
+        return this.enable
+
+method getPaymentMethod*(this: PaymentGateway): string {.discardable.} =
+        return this.paymentMethod
+
+method getMode*(this: PaymentGateway): string {.discardable.} =
+        return this.mode
+
+method getTestProtocol*(this: PaymentGateway): string {.discardable.} =
+        return this.testProtocol
+
+method getTestServer*(this: PaymentGateway): string {.discardable.} =
+        return this.testServer
+
+method getTestPort*(this: PaymentGateway): string {.discardable.} =
+        return this.testPort
+
+method getTestPath*(this: PaymentGateway): string {.discardable.} =
+        return this.testPath
+
+method getServerProtocol*(this: PaymentGateway): string {.discardable.} =
+        return this.serverProtocol
+
+method getServer*(this: PaymentGateway): string {.discardable.} =
+        return this.server
+
+method getServerPort*(this: PaymentGateway): string {.discardable.} =
+        return this.serverPort
+
+method getServerPath*(this: PaymentGateway): string {.discardable.} =
+        return this.serverPath
+
+method getUserName*(this: PaymentGateway): string {.discardable.} =
+        return this.userName
+
+method getPassword*(this: PaymentGateway): string {.discardable.} =
+        return this.password
+
+method getProxyProtocol*(this: PaymentGateway): string {.discardable.} =
+        return this.proxyProtocol
+
+method getProxyServer*(this: PaymentGateway): string {.discardable.} =
+        return this.proxyServer
+
+method getProxyPath*(this: PaymentGateway): string {.discardable.} =
+        return this.proxyPath
+
+method getProxyPort*(this: PaymentGateway): string {.discardable.} =
+        return this.proxyPort
+
+method getProxyUserName*(this: PaymentGateway): string {.discardable.} =
+        return this.proxyUserName
+
+method getProxyPassword*(this: PaymentGateway): string {.discardable.} =
+        return this.proxyPassword
+
+method getTimeout*(this: PaymentGateway): string {.discardable.} =
+        return this.timeout
+
+method getProxyTimeout*(this: PaymentGateway): string {.discardable.} =
+        return this.proxyTimeout
+
+method getSpecial1*(this: PaymentGateway): string {.discardable.} =
+        return this.special1
+
+method getSpecial2*(this: PaymentGateway): string {.discardable.} =
+        return this.special2
+
+method getSpecial3*(this: PaymentGateway): string {.discardable.} =
+        return this.special3
+
+method getSpecial4*(this: PaymentGateway): string {.discardable.} =
+        return this.special4
+
+method getSpecial5*(this: PaymentGateway): string {.discardable.} =
+        return this.special5
+
+method getSpecial6*(this: PaymentGateway): string {.discardable.} =
+        return this.special6
+
+method getSpecial7*(this: PaymentGateway): string {.discardable.} =
+        return this.special7
+
+method getSpecial8*(this: PaymentGateway): string {.discardable.} =
+        return this.special8
+
+method getSpecial9*(this: PaymentGateway): string {.discardable.} =
+        return this.special9
+
+method getLastModified*(this: PaymentGateway): string {.discardable.} =
+        return this.lastModified
+
+method getTimeEntered*(this: PaymentGateway): string {.discardable.} =
+        return this.timeEntered
+
+method setEnable*(this: PaymentGateway, value: string) =
+        this.enable = value
+
+method setStoreName*(this: PaymentGateway, value: string) =
+        this.storeName = value
+
+method setName*(this: PaymentGateway, value: string) =
+        this.name = value
+
+method setPaymentMethod*(this: PaymentGateway, value: string) =
+        this.paymentMethod = value
+
+method setMode*(this: PaymentGateway, value: string) =
+        this.mode = value
+
+method setTestProtocol*(this: PaymentGateway, value: string) =
+        this.testProtocol = value
+
+method setTestServer*(this: PaymentGateway, value: string) =
+        this.testServer = value
+
+method setTestPort*(this: PaymentGateway, value: string) =
+        this.testPort = value
+
+method setTestPath*(this: PaymentGateway, value: string) =
+        this.testPath = value
+
+method setServerProtocol*(this: PaymentGateway, value: string) =
+        this.serverProtocol = value
+
+method setServer*(this: PaymentGateway, value: string) =
+        this.server = value
+
+method setServerPort*(this: PaymentGateway, value: string) =
+        this.serverPort = value
+
+method setServerPath*(this: PaymentGateway, value: string) =
+        this.serverPath = value
+
+method setTimeout*(this: PaymentGateway, value: string) =
+        this.timeout = value
+
+method setUserName*(this: PaymentGateway, value: string) =
+        this.userName = value
+
+method setPassword*(this: PaymentGateway, value: string) =
+        this.password = value
+
+method setProxyProtocol*(this: PaymentGateway, value: string) =
+        this.proxyProtocol = value
+
+method setProxyServer*(this: PaymentGateway, value: string) =
+        this.proxyServer = value
+
+method setProxyPort*(this: PaymentGateway, value: string) =
+        this.proxyPort = value
+
+method setProxyPath*(this: PaymentGateway, value: string) =
+        this.proxyPath = value
+
+method setProxyUserName*(this: PaymentGateway, value: string) =
+        this.proxyUserName = value
+
+method setProxyPassword*(this: PaymentGateway, value: string) =
+        this.proxyPassword = value
+
+method setProxyTimeout*(this: PaymentGateway, value: string) =
+        this.proxyTimeout = value
+
+method setSpecial1*(this: PaymentGateway, value: string) =
+        this.special1 = value
+
+method setSpecial2*(this: PaymentGateway, value: string) =
+        this.special2 = value
+
+method setSpecial3*(this: PaymentGateway, value: string) =
+        this.special3 = value
+
+method setSpecial4*(this: PaymentGateway, value: string) =
+        this.special4 = value
+
+method setSpecial5*(this: PaymentGateway, value: string) =
+        this.special5 = value
+
+method setSpecial6*(this: PaymentGateway, value: string) =
+        this.special6 = value
+
+method setSpecial7*(this: PaymentGateway, value: string) =
+        this.special7 = value
+
+method setSpecial8*(this: PaymentGateway, value: string) =
+        this.special8 = value
+
+method setSpecial9*(this: PaymentGateway, value: string) =
+        this.special9 = value
+
+method setLastModified*(this: PaymentGateway, value: string) =
+        this.lastModified = value
+
+method setTimeEntered*(this: PaymentGateway, value: string) =
+        this.timeEntered = value
+
+method toHashMap*(this: PaymentGateway): HashMap {.discardable.} =
+        return this.toHashMap(true)
+
+method toHashMap*(this: PaymentGateway, isEncrypted: bool): HashMap {.discardable.} =
+        var paymentGatewayHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        paymentGatewayHashMap.put(EntryData.getInstance().ENABLE, this.enable)
+        paymentGatewayHashMap.put(StoreFrontData.getInstance().NAME.toString(), this.storeName)
+        paymentGatewayHashMap.put(PaymentGatewayData.NAME.toString(), this.getName())
+        paymentGatewayHashMap.put(PaymentData.METHOD.toString(), this.paymentMethod)
+        paymentGatewayHashMap.put(PaymentGatewayData.MODE.toString(), this.mode)
+        paymentGatewayHashMap.put(PaymentGatewayData.TESTPROTOCOL.toString(), this.testProtocol)
+        paymentGatewayHashMap.put(PaymentGatewayData.TESTSERVER.toString(), this.testServer)
+        paymentGatewayHashMap.put(PaymentGatewayData.TESTPORT.toString(), this.testPort)
+        paymentGatewayHashMap.put(PaymentGatewayData.TESTPATH.toString(), this.testPath)
+        paymentGatewayHashMap.put(PaymentGatewayData.SERVERPROTOCOL.toString(), this.serverProtocol)
+        paymentGatewayHashMap.put(PaymentGatewayData.SERVER.toString(), this.server)
+        paymentGatewayHashMap.put(PaymentGatewayData.SERVERPORT.toString(), this.serverPort)
+        paymentGatewayHashMap.put(PaymentGatewayData.SERVERPATH.toString(), this.serverPath)
         if isEncrypted:
-            superCrypt: SuperCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-            paymentGatewayHashMap.put(str(UserData.USERNAME), superCrypt.encrypt(self.userName))
-            paymentGatewayHashMap.put(str(UserData.PASSWORD), superCrypt.encrypt(self.password))
+            var superCrypt: SuperCrypt = newSuperCrypt(PaymentGatewayData.CRYPTNUM)
+            paymentGatewayHashMap.put(UserData.USERNAME.toString(), superCrypt.encrypt(this.userName))
+            paymentGatewayHashMap.put(UserData.PASSWORD.toString(), superCrypt.encrypt(this.password))
+            discard
         else:
-            paymentGatewayHashMap.put(str(UserData.USERNAME), self.userName)
-            paymentGatewayHashMap.put(str(UserData.PASSWORD), self.password)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.TIMEOUT), self.timeout)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYPROTOCOL), self.proxyProtocol)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYSERVER), self.proxyServer)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYPORT), self.proxyPort)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYPATH), self.proxyPath)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYUSERNAME), self.proxyUserName)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYPASSWORD), self.proxyPassword)
-        paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYTIMEOUT), self.proxyTimeout)
+            paymentGatewayHashMap.put(UserData.USERNAME.toString(), this.userName)
+            paymentGatewayHashMap.put(UserData.PASSWORD.toString(), this.password)
+        paymentGatewayHashMap.put(PaymentGatewayData.TIMEOUT.toString(), this.timeout)
+        paymentGatewayHashMap.put(PaymentGatewayData.PROXYPROTOCOL.toString(), this.proxyProtocol)
+        paymentGatewayHashMap.put(PaymentGatewayData.PROXYSERVER.toString(), this.proxyServer)
+        paymentGatewayHashMap.put(PaymentGatewayData.PROXYPORT.toString(), this.proxyPort)
+        paymentGatewayHashMap.put(PaymentGatewayData.PROXYPATH.toString(), this.proxyPath)
+        paymentGatewayHashMap.put(PaymentGatewayData.PROXYUSERNAME.toString(), this.proxyUserName)
+        paymentGatewayHashMap.put(PaymentGatewayData.PROXYPASSWORD.toString(), this.proxyPassword)
+        paymentGatewayHashMap.put(PaymentGatewayData.PROXYTIMEOUT.toString(), this.proxyTimeout)
         if isEncrypted:
-            superCrypt: SuperCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL1), superCrypt.encrypt(self.special1))
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL2), superCrypt.encrypt(self.special2))
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL3), superCrypt.encrypt(self.special3))
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL4), superCrypt.encrypt(self.special4))
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL5), superCrypt.encrypt(self.special5))
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL6), superCrypt.encrypt(self.special6))
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL7), superCrypt.encrypt(self.special7))
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL8), superCrypt.encrypt(self.special8))
+            var superCrypt: SuperCrypt = newSuperCrypt(PaymentGatewayData.CRYPTNUM)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL1.toString(), superCrypt.encrypt(this.special1))
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL2.toString(), superCrypt.encrypt(this.special2))
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL3.toString(), superCrypt.encrypt(this.special3))
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL4.toString(), superCrypt.encrypt(this.special4))
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL5.toString(), superCrypt.encrypt(this.special5))
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL6.toString(), superCrypt.encrypt(this.special6))
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL7.toString(), superCrypt.encrypt(this.special7))
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL8.toString(), superCrypt.encrypt(this.special8))
+            discard
         else:
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL1), self.special1)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL2), self.special2)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL3), self.special3)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL4), self.special4)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL5), self.special5)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL6), self.special6)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL7), self.special7)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL8), self.special8)
-            paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL9), self.special9)
-        paymentGatewayHashMap.put(str(EntryData.getInstance().LASTMODIFIED), self.lastModified)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL1.toString(), this.special1)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL2.toString(), this.special2)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL3.toString(), this.special3)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL4.toString(), this.special4)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL5.toString(), this.special5)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL6.toString(), this.special6)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL7.toString(), this.special7)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL8.toString(), this.special8)
+            paymentGatewayHashMap.put(PaymentGatewayData.SPECIAL9.toString(), this.special9)
+        paymentGatewayHashMap.put(EntryData.getInstance().LASTMODIFIED.toString(), this.lastModified)
         return paymentGatewayHashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.toVector(True)
-    
+method toVector*(this: PaymentGateway): BasicArrayList {.discardable.} =
+        return this.toVector(true)
 
-    # Java overloaded method: Python keeps the last definition
-    def toVector(self, isEncrypted: bool) -> BasicArrayList:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-        updateVector: BasicArrayList = BasicArrayListD()
-        updateVector.add(self.enable)
-        updateVector.add(self.storeName)
-        updateVector.add(self.getName())
-        updateVector.add(self.paymentMethod)
-        updateVector.add(self.mode)
-        updateVector.add(self.testProtocol)
-        updateVector.add(self.testServer)
-        updateVector.add(self.testPort)
-        updateVector.add(self.testPath)
-        updateVector.add(self.serverProtocol)
-        updateVector.add(self.server)
-        updateVector.add(self.serverPort)
-        updateVector.add(self.serverPath)
+method toVector*(this: PaymentGateway, isEncrypted: bool): BasicArrayList {.discardable.} =
+        var updateVector: BasicArrayList = newBasicArrayListD()
+        updateVector.add(this.enable)
+        updateVector.add(this.storeName)
+        updateVector.add(this.getName())
+        updateVector.add(this.paymentMethod)
+        updateVector.add(this.mode)
+        updateVector.add(this.testProtocol)
+        updateVector.add(this.testServer)
+        updateVector.add(this.testPort)
+        updateVector.add(this.testPath)
+        updateVector.add(this.serverProtocol)
+        updateVector.add(this.server)
+        updateVector.add(this.serverPort)
+        updateVector.add(this.serverPath)
         if isEncrypted:
-            superCrypt: SuperCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-            updateVector.add(superCrypt.encrypt(self.userName))
-            updateVector.add(superCrypt.encrypt(self.password))
+            var superCrypt: SuperCrypt = newSuperCrypt(PaymentGatewayData.CRYPTNUM)
+            updateVector.add(superCrypt.encrypt(this.userName))
+            updateVector.add(superCrypt.encrypt(this.password))
+            discard
         else:
-            updateVector.add(self.userName)
-            updateVector.add(self.password)
-        updateVector.add(self.timeout)
-        updateVector.add(self.proxyProtocol)
-        updateVector.add(self.proxyServer)
-        updateVector.add(self.proxyPort)
-        updateVector.add(self.proxyPath)
-        updateVector.add(self.proxyUserName)
-        updateVector.add(self.proxyPassword)
-        updateVector.add(self.proxyTimeout)
+            updateVector.add(this.userName)
+            updateVector.add(this.password)
+        updateVector.add(this.timeout)
+        updateVector.add(this.proxyProtocol)
+        updateVector.add(this.proxyServer)
+        updateVector.add(this.proxyPort)
+        updateVector.add(this.proxyPath)
+        updateVector.add(this.proxyUserName)
+        updateVector.add(this.proxyPassword)
+        updateVector.add(this.proxyTimeout)
         if isEncrypted:
-            superCrypt: SuperCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-            updateVector.add(superCrypt.encrypt(self.special1))
-            updateVector.add(superCrypt.encrypt(self.special2))
-            updateVector.add(superCrypt.encrypt(self.special3))
-            updateVector.add(superCrypt.encrypt(self.special4))
-            updateVector.add(superCrypt.encrypt(self.special5))
-            updateVector.add(superCrypt.encrypt(self.special6))
-            updateVector.add(superCrypt.encrypt(self.special7))
-            updateVector.add(superCrypt.encrypt(self.special8))
-            updateVector.add(superCrypt.encrypt(self.special9))
+            var superCrypt: SuperCrypt = newSuperCrypt(PaymentGatewayData.CRYPTNUM)
+            updateVector.add(superCrypt.encrypt(this.special1))
+            updateVector.add(superCrypt.encrypt(this.special2))
+            updateVector.add(superCrypt.encrypt(this.special3))
+            updateVector.add(superCrypt.encrypt(this.special4))
+            updateVector.add(superCrypt.encrypt(this.special5))
+            updateVector.add(superCrypt.encrypt(this.special6))
+            updateVector.add(superCrypt.encrypt(this.special7))
+            updateVector.add(superCrypt.encrypt(this.special8))
+            updateVector.add(superCrypt.encrypt(this.special9))
+            discard
         else:
-            updateVector.add(self.special1)
-            updateVector.add(self.special2)
-            updateVector.add(self.special3)
-            updateVector.add(self.special4)
-            updateVector.add(self.special5)
-            updateVector.add(self.special6)
-            updateVector.add(self.special7)
-            updateVector.add(self.special8)
-            updateVector.add(self.special9)
+            updateVector.add(this.special1)
+            updateVector.add(this.special2)
+            updateVector.add(this.special3)
+            updateVector.add(this.special4)
+            updateVector.add(this.special5)
+            updateVector.add(this.special6)
+            updateVector.add(this.special7)
+            updateVector.add(this.special8)
+            updateVector.add(this.special9)
         return updateVector
-    
 
-    # throws Exception
-    def getKey(self) -> object:
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey import PaymentGatewayPrimaryKey
-        return PaymentGatewayPrimaryKey(self.getStoreName(), self.getName())
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-# from org.allbinary.logic.string.StringUtil import StringUtil
-
+method getKey*(this: PaymentGateway): JObject {.discardable.} =
+        return JObject(JObject(newPaymentGatewayPrimaryKey(this.getStoreName(), this.getName())))
 

@@ -1,105 +1,127 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.java.runtime.process.git
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/File as FileModule
+export FileModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/nio/charset/StandardCharsets as StandardCharsetsModule
+export StandardCharsetsModule
+import java/util/ArrayList as ArrayListModule
+export ArrayListModule
+import java/util/List as ListModule
+export ListModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/directory/TrackedStrings as TrackedStringsModule
+export TrackedStringsModule
 
 #Do not use this instead just skip target, build, Application paths.
-class GitProcessHelper:
-    instance: GitProcessHelper = None
+type
+    GitProcessHelper* = ref object of JObject
+        trackedStrings*: TrackedStrings
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.file.directory.TrackedStrings import TrackedStrings
-        self.trackedStrings: TrackedStrings = TrackedStrings.getInstance()
-    
+proc newGitProcessHelper*(): GitProcessHelper
+proc initGitProcessHelper*(this: GitProcessHelper)
+proc getInstance*(t: typedesc[GitProcessHelper]): GitProcessHelper {.discardable.}
+method trackedFiles*(this: GitProcessHelper, rootAsString: string, pathspec: string): List {.base, discardable.}
+method trackedFiles*(this: GitProcessHelper, rootAsString: string, pathspec: string, suffix: string): List {.base, discardable.}
+method isTracked*(this: GitProcessHelper, file: AbFile): bool {.base, discardable.}
 
-    @staticmethod
-    def getInstance() -> GitProcessHelper:
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
+export AbFileNativeUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/java/runtime/process/git/ProcessBuilder as ProcessBuilderModule
+export ProcessBuilderModule
+import org/allbinary/java/runtime/process/git/Process as ProcessModule
+export ProcessModule
+
+var GitProcessHelper_instanceValue: GitProcessHelper
+var GitProcessHelper_instanceSet = false
+proc instance*(t: typedesc[GitProcessHelper]): GitProcessHelper =
+    if not GitProcessHelper_instanceSet:
+        GitProcessHelper_instanceSet = true
+        GitProcessHelper_instanceValue = newGitProcessHelper()
+    GitProcessHelper_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsGitProcessHelper(this: GitProcessHelper) =
+    this.trackedStrings = TrackedStrings.getInstance()
+    discard
+
+proc getInstance*(t: typedesc[GitProcessHelper]): GitProcessHelper {.discardable.} =
         return GitProcessHelper.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        THIS_IS_SLOW: str = "This is slow consider path exclusion instead"
-        logUtil.putF(THIS_IS_SLOW, self, commonStrings.CONSTRUCTOR)
-    
+proc initGitProcessHelper*(this: GitProcessHelper) =
+        this.initFieldsGitProcessHelper()
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let THIS_IS_SLOW: string = "This is slow consider path exclusion instead"
+        logUtil.putF(THIS_IS_SLOW, this, commonStrings.CONSTRUCTOR)
 
-    # throws IOException, InterruptedException
-    def trackedFiles(self, rootAsString: str, pathspec: str) -> List[str]:
-        from java.util.List import List
-        return self.trackedFiles(rootAsString, pathspec, ".java")
-    
+proc newGitProcessHelper*(): GitProcessHelper =
+    result = GitProcessHelper()
+    initGitProcessHelper(result)
 
-    # throws IOException, InterruptedException
-    # Java overloaded method: Python keeps the last definition
-    def trackedFiles(self, rootAsString: str, pathspec: str, suffix: str) -> List[str]:
-        from org.allbinary.java.runtime.process.git.ProcessBuilder import ProcessBuilder
-        from org.allbinary.java.runtime.process.git.ProcessBuilder import ProcessBuilder
-        from java.util.ArrayList import ArrayList
-        from java.util.List import List
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        process: Process = ProcessBuilder(self.trackedStrings.GIT_COMMAND, self.trackedStrings.CHANGE_DIRECTORY_OPTION, rootAsString, self.trackedStrings.LIST_FILES_COMMAND, self.trackedStrings.SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE, self.trackedStrings.PATHSPEC_SEPARATOR, pathspec).redirectError(ProcessBuilder.Redirect.INHERIT).start()
-        output: list[int] = process.getInputStream().readAllBytes()
-        exitCode: int = process.waitFor()
+method trackedFiles*(this: GitProcessHelper, rootAsString: string, pathspec: string): List {.base, discardable.} =
+        return this.trackedFiles(rootAsString, pathspec, ".java")
+
+method trackedFiles*(this: GitProcessHelper, rootAsString: string, pathspec: string, suffix: string): List {.base, discardable.} =
+        let process: Process = newProcessBuilder(this.trackedStrings.GIT_COMMAND, this.trackedStrings.CHANGE_DIRECTORY_OPTION, rootAsString, this.trackedStrings.LIST_FILES_COMMAND, this.trackedStrings.SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE, this.trackedStrings.PATHSPEC_SEPARATOR, pathspec).redirectError(ProcessBuilder.Redirect.INHERIT).start()
+        let output: JArray[int8] = process.getInputStream().readAllBytes()
+        let exitCode: int32 = process.waitFor()
         if exitCode != 0:
-            raise RuntimeError(str(StringMaker().append("git ls-files failed for ").append(rootAsString).append(" with exit code ").appendint(exitCode)))
-        files: List[str] = ArrayList()
-        start: int = 0
-        relativePath: str = None
-        for index in range(0, len(output)):
-            if output[index] == 0:
-                relativePath = bytes(output, start, index - start, StandardCharsets.UTF_8).decode()
-                if relativePath.endswith(suffix):
-                    files.add(relativePath)
-                start = index + 1
+            raise newJException("IllegalStateException", newStringMaker().append("git ls-files failed for ").append(rootAsString).append(" with exit code ").appendint(exitCode).toString())
+        let files: List = newArrayList()
+        var start: int32 = 0
+        var relativePath: string = ""
+        block:
+            var index: int32 = 0
+            while index < output.length:
+                defer: index = index +% 1
+                if int32(output[index]) == 0:
+                    relativePath = jFromChars(output, start, index -% start, StandardCharsets.UTF_8)
+                    if jEndsWith(relativePath, suffix):
+                        files.add(relativePath)
+                    start = index +% 1
         return files
-    
 
-    def isTracked(self, file: AbFile) -> bool:
-        from org.allbinary.java.runtime.process.git.ProcessBuilder import ProcessBuilder
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
+method isTracked*(this: GitProcessHelper, file: AbFile): bool {.base, discardable.} =
         try:
-            nativeFile: File = AbFileNativeUtil.get(file)
-            parentFile: File = nativeFile.getParentFile()
-            process: Process = ProcessBuilder(self.trackedStrings.GIT_COMMAND, self.trackedStrings.CHANGE_DIRECTORY_OPTION, parentFile.getPath(), self.trackedStrings.LIST_FILES_COMMAND, self.trackedStrings.ERROR_UNMATCH_OPTION, self.trackedStrings.PATHSPEC_SEPARATOR, nativeFile.getName()).redirectErrorStream(True).start()
+            let nativeFile: JFile = AbFileNativeUtil.get(file)
+            let parentFile: JFile = nativeFile.getParentFile()
+            let process: Process = newProcessBuilder(this.trackedStrings.GIT_COMMAND, this.trackedStrings.CHANGE_DIRECTORY_OPTION, parentFile.getPath(), this.trackedStrings.LIST_FILES_COMMAND, this.trackedStrings.ERROR_UNMATCH_OPTION, this.trackedStrings.PATHSPEC_SEPARATOR, nativeFile.getName()).redirectErrorStream(true).start()
             process.getInputStream().readAllBytes()
             return process.waitFor() == 0
-        except Exception as e:
-            return False
-# from java.io.File import File
-# from java.io.IOException import IOException
-# from java.nio.charset.StandardCharsets import StandardCharsets
-# from java.util.ArrayList import ArrayList
-# from java.util.List import List
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
-# from org.allbinary.logic.io.file.directory.TrackedStrings import TrackedStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonStrings import CommonStrings
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckGitProcessHelper() {.used.} =
+        discard GitProcessHelper.getInstance()
+        discard GitProcessHelper.instance
 
-def _GitProcessHelper_instance() -> object:
-    return GitProcessHelper()
-
-lazy_static(GitProcessHelper, "instance", _GitProcessHelper_instance)
 

@@ -36,6 +36,7 @@ proc initComboSequenceAI*(this: ComboSequenceAI, artificialIntelligenceInterface
 method processAI*(this: ComboSequenceAI, allBinaryLayerManager: AllBinaryLayerManager)
 
 
+
 proc initComboSequenceAI*(this: ComboSequenceAI, artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput) =
         initSequenceAI(this, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 

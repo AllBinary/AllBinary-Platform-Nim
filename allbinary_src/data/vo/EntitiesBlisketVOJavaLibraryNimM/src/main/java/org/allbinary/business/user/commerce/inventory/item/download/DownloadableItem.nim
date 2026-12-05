@@ -1,234 +1,231 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item.download
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-import datetime
+type
+    DownloadableItem* = ref object of JObject
+        id*: string
+        basicItemId*: string
+        enabled*: string
+        system*: string
+        platform*: string
+        specialName*: string
+        version*: string
+        changes*: string
+        licenseFile*: string
+        file*: string
+        size*: int64
+        validTime*: int64
+        retries*: string
+
+proc newDownloadableItem*(id: string): DownloadableItem
+proc newDownloadableItem*(hashMap: HashMap): DownloadableItem
+proc initDownloadableItem*(this: DownloadableItem, id: string)
+proc initDownloadableItem*(this: DownloadableItem, hashMap: HashMap)
+method toVector*(this: DownloadableItem): BasicArrayList {.base, discardable.}
+method toHashMap*(this: DownloadableItem): HashMap {.base, discardable.}
+method getId*(this: DownloadableItem): string {.base, discardable.}
+method getSystem*(this: DownloadableItem): string {.base, discardable.}
+method getPlatform*(this: DownloadableItem): string {.base, discardable.}
+method getSpecialName*(this: DownloadableItem): string {.base, discardable.}
+method getVersion*(this: DownloadableItem): string {.base, discardable.}
+method getChanges*(this: DownloadableItem): string {.base, discardable.}
+method getLicenseFile*(this: DownloadableItem): string {.base, discardable.}
+method getFile*(this: DownloadableItem): string {.base, discardable.}
+method getSize*(this: DownloadableItem): int64 {.base, discardable.}
+method getValidTime*(this: DownloadableItem): int64 {.base, discardable.}
+method getRetries*(this: DownloadableItem): string {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/data/generator/ProductIdGenerator as ProductIdGeneratorModule
+export ProductIdGeneratorModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/time/TimeUtil as TimeUtilModule
+export TimeUtilModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadItemData as DownloadItemDataModule
+export DownloadItemDataModule
 
 
-class DownloadableItem:
-
-    def _init_fields(self) -> None:
-        self.id: str = None
-        self.basicItemId: str = None
-        self.enabled: str = None
-        self.system: str = None
-        self.platform: str = None
-        self.specialName: str = None
-        self.version: str = None
-        self.changes: str = None
-        self.licenseFile: str = None
-        self.file: str = None
-        self.size: int = None
-        self.validTime: int = None
-        self.retries: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsDownloadableItem(this: DownloadableItem) =
     
-
-    def _constructor1(self, id: str) -> None:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.data.generator.ProductIdGenerator import ProductIdGenerator
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self._init_fields()
-        EMPTY_STRING: str = StringUtil.getInstance().EMPTY_STRING
-        self.id = ProductIdGenerator().getNext()
-        self.basicItemId = id
-        self.enabled = EntryData.getInstance().YES
-        self.system = "Java"
-        self.platform = "Android"
-        self.specialName = EMPTY_STRING
-        self.version = EMPTY_STRING
-        self.changes = EMPTY_STRING
-        self.licenseFile = EMPTY_STRING
-        self.file = EMPTY_STRING
-        self.size = str(0)
-        self.validTime = str(0)
-        self.retries = EMPTY_STRING
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.time.TimeUtil import TimeUtil
-        self._init_fields()
-        self.id = hashMap.get(DownloadItemData.ID)
-        self.basicItemId = hashMap.get(BasicItemData.getInstance().ID)
-        self.enabled = hashMap.get(EntryData.getInstance().ENABLE)
-        self.system = hashMap.get(DownloadItemData.SYSTEM)
-        self.platform = hashMap.get(DownloadItemData.PLATFORM)
-        self.specialName = hashMap.get(DownloadItemData.SPECIAL_NAME)
-        self.version = hashMap.get(DownloadItemData.VERSION)
-        self.changes = hashMap.get(DownloadItemData.CHANGES)
-        self.licenseFile = hashMap.get(DownloadItemData.LICENSE_FILE)
-        self.file = hashMap.get(DownloadItemData.FILE)
-        value: str = hashMap.get(DownloadItemData.SIZE)
-        if not StringValidationUtil.getInstance().isEmpty(value):
-            self.size = str(value)
+proc initDownloadableItem*(this: DownloadableItem, id: string) =
+        this.initFieldsDownloadableItem()
+        let EMPTY_STRING: string = StringUtil.getInstance().EMPTY_STRING
+        this.id = newProductIdGenerator().getNext()
+        this.basicItemId = id
+        this.enabled = EntryData.getInstance().YES
+        this.system = "Java"
+        this.platform = "Android"
+        this.specialName = EMPTY_STRING
+        this.version = EMPTY_STRING
+        this.changes = EMPTY_STRING
+        this.licenseFile = EMPTY_STRING
+        this.file = EMPTY_STRING
+        this.size = jValueOfLong(0)
+        this.validTime = jValueOfLong(0)
+        this.retries = EMPTY_STRING
+
+proc newDownloadableItem*(id: string): DownloadableItem =
+    result = DownloadableItem()
+    initDownloadableItem(result, id)
+
+proc initDownloadableItem*(this: DownloadableItem, hashMap: HashMap) =
+        this.initFieldsDownloadableItem()
+        this.id = jstr(hashMap.get(DownloadItemData.ID))
+        this.basicItemId = jstr(hashMap.get(BasicItemData.getInstance().ID))
+        this.enabled = jstr(hashMap.get(EntryData.getInstance().ENABLE))
+        this.system = jstr(hashMap.get(DownloadItemData.SYSTEM))
+        this.platform = jstr(hashMap.get(DownloadItemData.PLATFORM))
+        this.specialName = jstr(hashMap.get(DownloadItemData.SPECIAL_NAME))
+        this.version = jstr(hashMap.get(DownloadItemData.VERSION))
+        this.changes = jstr(hashMap.get(DownloadItemData.CHANGES))
+        this.licenseFile = jstr(hashMap.get(DownloadItemData.LICENSE_FILE))
+        this.file = jstr(hashMap.get(DownloadItemData.FILE))
+        var value: string = jstr(hashMap.get(DownloadItemData.SIZE))
+        if (not StringValidationUtil.getInstance().isEmpty(value)):
+            this.size = jValueOfLong(value)
+            discard
         else:
-            self.size = int(0)
-        validTime: str = hashMap.get(DownloadItemData.VALID_TIME)
-        if not StringValidationUtil.getInstance().isEmpty(validTime):
-            self.validTime = str(validTime)
+            this.size = 0
+        var validTime: string = jstr(hashMap.get(DownloadItemData.VALID_TIME))
+        if (not StringValidationUtil.getInstance().isEmpty(validTime)):
+            this.validTime = jValueOfLong(validTime)
+            discard
         else:
-            totalYears: str = hashMap.get(DownloadItemData.VALID_TIME_YEARS)
-            totalMonths: str = hashMap.get(DownloadItemData.VALID_TIME_MONTHS)
-            totalDays: str = hashMap.get(DownloadItemData.VALID_TIME_DAYS)
-            totalHours: str = hashMap.get(DownloadItemData.VALID_TIME_HOURS)
-            totalMinutes: str = hashMap.get(DownloadItemData.VALID_TIME_MINUTES)
-            totalSeconds: str = hashMap.get(DownloadItemData.VALID_TIME_SECONDS)
-            totalTime: int = TimeUtil.getInstance().getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds)
-            self.validTime = int(totalTime)
-        self.retries = hashMap.get(DownloadItemData.RETRIES)
-    
+            var totalYears: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_YEARS))
+            var totalMonths: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_MONTHS))
+            var totalDays: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_DAYS))
+            var totalHours: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_HOURS))
+            var totalMinutes: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_MINUTES))
+            var totalSeconds: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_SECONDS))
+            var totalTime: int64 = TimeUtil.getInstance().getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds)
+            this.validTime = totalTime
+        this.retries = jstr(hashMap.get(DownloadItemData.RETRIES))
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(int(calendar.getTimeInMillis()))
-        values: BasicArrayList = BasicArrayListD()
-        values.add(self.getId())
-        values.add(self.basicItemId)
-        values.add(self.enabled)
-        values.add(self.getSpecialName())
-        values.add(self.getVersion())
-        values.add(self.getChanges())
-        values.add(self.getSystem())
-        values.add(self.getPlatform())
-        values.add(self.getLicenseFile())
-        values.add(self.getFile())
-        values.add(str(self.getSize()))
-        values.add(str(self.getValidTime()))
-        values.add(self.getRetries())
+proc newDownloadableItem*(hashMap: HashMap): DownloadableItem =
+    result = DownloadableItem()
+    initDownloadableItem(result, hashMap)
+
+method toVector*(this: DownloadableItem): BasicArrayList {.base, discardable.} =
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = calendar.getTimeInMillis().toString()
+        var values: BasicArrayList = newBasicArrayListD()
+        values.add(this.getId())
+        values.add(this.basicItemId)
+        values.add(this.enabled)
+        values.add(this.getSpecialName())
+        values.add(this.getVersion())
+        values.add(this.getChanges())
+        values.add(this.getSystem())
+        values.add(this.getPlatform())
+        values.add(this.getLicenseFile())
+        values.add(this.getFile())
+        values.add(this.getSize().toString())
+        values.add(this.getValidTime().toString())
+        values.add(this.getRetries())
         values.add(time)
         values.add(time)
         return values
-    
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.StdUtil import StdUtil
-        values: HashMap = StdUtil.getInstance().createHashMap()
-        values.put(DownloadItemData.ID, self.getId())
-        values.put(BasicItemData.getInstance().ID, self.basicItemId)
-        values.put(EntryData.getInstance().ENABLE, self.enabled)
-        values.put(DownloadItemData.SYSTEM, self.getSystem())
-        values.put(DownloadItemData.PLATFORM, self.getPlatform())
-        values.put(DownloadItemData.SPECIAL_NAME, self.getSpecialName())
-        values.put(DownloadItemData.VERSION, self.getVersion())
-        values.put(DownloadItemData.CHANGES, self.getChanges())
-        values.put(DownloadItemData.LICENSE_FILE, self.getLicenseFile())
-        values.put(DownloadItemData.FILE, self.getFile())
-        values.put(DownloadItemData.SIZE, str(self.getSize()))
-        values.put(DownloadItemData.VALID_TIME, str(self.getValidTime()))
-        values.put(DownloadItemData.RETRIES, self.getRetries())
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+method toHashMap*(this: DownloadableItem): HashMap {.base, discardable.} =
+        var values: HashMap = StdUtil.getInstance().createHashMap()
+        values.put(DownloadItemData.ID, this.getId())
+        values.put(BasicItemData.getInstance().ID, this.basicItemId)
+        values.put(EntryData.getInstance().ENABLE, this.enabled)
+        values.put(DownloadItemData.SYSTEM, this.getSystem())
+        values.put(DownloadItemData.PLATFORM, this.getPlatform())
+        values.put(DownloadItemData.SPECIAL_NAME, this.getSpecialName())
+        values.put(DownloadItemData.VERSION, this.getVersion())
+        values.put(DownloadItemData.CHANGES, this.getChanges())
+        values.put(DownloadItemData.LICENSE_FILE, this.getLicenseFile())
+        values.put(DownloadItemData.FILE, this.getFile())
+        values.put(DownloadItemData.SIZE, this.getSize().toString())
+        values.put(DownloadItemData.VALID_TIME, this.getValidTime().toString())
+        values.put(DownloadItemData.RETRIES, this.getRetries())
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
-    
 
-    def getId(self) -> str:
-        return self.id
-    
+method getId*(this: DownloadableItem): string {.base, discardable.} =
+        return this.id
 
-    def getSystem(self) -> str:
-        return self.system
-    
+method getSystem*(this: DownloadableItem): string {.base, discardable.} =
+        return this.system
 
-    def getPlatform(self) -> str:
-        return self.platform
-    
+method getPlatform*(this: DownloadableItem): string {.base, discardable.} =
+        return this.platform
 
-    def getSpecialName(self) -> str:
-        return self.specialName
-    
+method getSpecialName*(this: DownloadableItem): string {.base, discardable.} =
+        return this.specialName
 
-    def getVersion(self) -> str:
-        return self.version
-    
+method getVersion*(this: DownloadableItem): string {.base, discardable.} =
+        return this.version
 
-    def getChanges(self) -> str:
-        return self.changes
-    
+method getChanges*(this: DownloadableItem): string {.base, discardable.} =
+        return this.changes
 
-    def getLicenseFile(self) -> str:
-        return self.licenseFile
-    
+method getLicenseFile*(this: DownloadableItem): string {.base, discardable.} =
+        return this.licenseFile
 
-    def getFile(self) -> str:
-        return self.file
-    
+method getFile*(this: DownloadableItem): string {.base, discardable.} =
+        return this.file
 
-    def getSize(self) -> int:
-        return self.size
-    
+method getSize*(this: DownloadableItem): int64 {.base, discardable.} =
+        return this.size
 
-    def getValidTime(self) -> int:
-        return self.validTime
-    
+method getValidTime*(this: DownloadableItem): int64 {.base, discardable.} =
+        return this.validTime
 
-    def getRetries(self) -> str:
-        return self.retries
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.data.generator.ProductIdGenerator import ProductIdGenerator
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.time.TimeUtil import TimeUtil
-
+method getRetries*(this: DownloadableItem): string {.base, discardable.} =
+        return this.retries
 

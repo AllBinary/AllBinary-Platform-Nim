@@ -1,34 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/cache/CacheableInterface as CacheableInterfaceModule
+export CacheableInterfaceModule
+import org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface as CacheableInterfaceFactoryInterfaceModule
+export CacheableInterfaceFactoryInterfaceModule
 
-from org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface import CacheableInterfaceFactoryInterface
+type
+    IIOImageCacheableFactory* = ref object of CacheableInterfaceFactoryInterface
+
+proc newIIOImageCacheableFactory*(): IIOImageCacheableFactory
+proc initIIOImageCacheableFactory*(this: IIOImageCacheableFactory)
+method getInstance*(this: IIOImageCacheableFactory, key: JObject): CacheableInterface {.discardable.}
+
+import org/allbinary/media/image/io/IIOImageCacheable as IIOImageCacheableModule
+export IIOImageCacheableModule
 
 
-class IIOImageCacheableFactory(CacheableInterfaceFactoryInterface):
-    
+proc initIIOImageCacheableFactory*(this: IIOImageCacheableFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newIIOImageCacheableFactory*(): IIOImageCacheableFactory =
+    result = IIOImageCacheableFactory()
+    initIIOImageCacheableFactory(result)
 
-    def getInstance(self, key: object) -> CacheableInterface:
-        from org.allbinary.media.image.io.IIOImageCacheable import IIOImageCacheable
-        from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
-        return IIOImageCacheable(key)
-# from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
-
+method getInstance*(this: IIOImageCacheableFactory, key: JObject): CacheableInterface {.discardable.} =
+        return newIIOImageCacheable(jstr(key))
 

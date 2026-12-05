@@ -31,6 +31,7 @@ proc newLastDisplayChangeEventHandler*(): LastDisplayChangeEventHandler
 proc initLastDisplayChangeEventHandler*(this: LastDisplayChangeEventHandler)
 proc getInstance*(t: typedesc[LastDisplayChangeEventHandler]): LastDisplayChangeEventHandler {.discardable.}
 method process*(this: LastDisplayChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/graphics/displayable/event/DisplayChangeEventListener as DisplayChangeEventListenerModule
 export DisplayChangeEventListenerModule
 import org/allbinary/graphics/displayable/event/DisplayChangeEvent as DisplayChangeEventModule
@@ -44,11 +45,13 @@ proc SINGLETON*(t: typedesc[LastDisplayChangeEventHandler]): LastDisplayChangeEv
         LastDisplayChangeEventHandler_SINGLETONValue = newLastDisplayChangeEventHandler()
     LastDisplayChangeEventHandler_SINGLETONValue
 
+
 proc getInstance*(t: typedesc[LastDisplayChangeEventHandler]): LastDisplayChangeEventHandler {.discardable.} =
         return LastDisplayChangeEventHandler.SINGLETON
 
 proc initLastDisplayChangeEventHandler*(this: LastDisplayChangeEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newLastDisplayChangeEventHandler*(): LastDisplayChangeEventHandler =
@@ -58,6 +61,12 @@ proc newLastDisplayChangeEventHandler*(): LastDisplayChangeEventHandler =
 method process*(this: LastDisplayChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let displayChangeEventListener: DisplayChangeEventListener = (DisplayChangeEventListener(JObject(eventListenerInterface)))
         displayChangeEventListener.onDisplayChangeEvent(DisplayChangeEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckLastDisplayChangeEventHandler() {.used.} =
+        discard LastDisplayChangeEventHandler.getInstance()
+        discard LastDisplayChangeEventHandler.SINGLETON
+
 
 when declared(newLastDisplayChangeEventHandlerHook0):
     newLastDisplayChangeEventHandlerHook0 = proc (): BasicEventHandler = newLastDisplayChangeEventHandler()

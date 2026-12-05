@@ -1,52 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+
+type
+    ItemFactoryUnused* = ref object of JObject
+
+proc newItemFactoryUnused*(): ItemFactoryUnused
+proc initItemFactoryUnused*(this: ItemFactoryUnused)
+proc getInstance*(t: typedesc[ItemFactoryUnused], hashMap: HashMap): TableMappingInterface {.discardable.}
+proc getInstance*(t: typedesc[ItemFactoryUnused], request: HttpServletRequest): TableMappingInterface {.discardable.}
+
+import org/allbinary/business/user/commerce/money/MoneyException as MoneyExceptionModule
+export MoneyExceptionModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/business/user/commerce/inventory/item/Item as ItemModule
+export ItemModule
 
 
+proc initItemFactoryUnused*(this: ItemFactoryUnused) =
+        discard
+        discard
 
-class ItemFactoryUnused:
-    
+proc newItemFactoryUnused*(): ItemFactoryUnused =
+    result = ItemFactoryUnused()
+    initItemFactoryUnused(result)
 
-    def __init__(self) -> None:
-        pass
-    
+proc getInstance*(t: typedesc[ItemFactoryUnused], hashMap: HashMap): TableMappingInterface {.discardable.} =
+        return TableMappingInterface(JObject(newItem(hashMap)))
 
-    # throws MoneyException
-    @staticmethod
-    def getInstance(hashMap: HashMap) -> TableMappingInterface:
-        from org.allbinary.business.user.commerce.inventory.item.Item import Item
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-        return Item(hashMap)
-    
+proc getInstance*(t: typedesc[ItemFactoryUnused], request: HttpServletRequest): TableMappingInterface {.discardable.} =
+        return TableMappingInterface(JObject(newItem(newRequestParams(request).toHashMap())))
 
-    # throws Exception, MoneyException
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(request: HttpServletRequest) -> TableMappingInterface:
-        from org.allbinary.business.user.commerce.inventory.item.Item import Item
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        return Item(RequestParams(request).toHashMap())
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-# from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
+when defined(jStaticCheck):
+    proc jStaticCheckItemFactoryUnused() {.used.} =
+        discard ItemFactoryUnused.getInstance(default(HashMap))
+        discard ItemFactoryUnused.getInstance(default(HttpServletRequest))
 
 

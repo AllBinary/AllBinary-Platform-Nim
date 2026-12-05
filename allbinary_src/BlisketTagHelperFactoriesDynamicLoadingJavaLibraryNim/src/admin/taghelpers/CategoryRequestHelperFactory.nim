@@ -1,41 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    CategoryRequestHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newCategoryRequestHelperFactory*(): CategoryRequestHelperFactory
+proc initCategoryRequestHelperFactory*(this: CategoryRequestHelperFactory)
+method getInstance*(this: CategoryRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var CategoryRequestHelperFactory_CLASSNAMEValue: string
+var CategoryRequestHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[CategoryRequestHelperFactory]): string =
+    if not CategoryRequestHelperFactory_CLASSNAMESet:
+        CategoryRequestHelperFactory_CLASSNAMESet = true
+        CategoryRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.CategoryRequestHelper"
+    CategoryRequestHelperFactory_CLASSNAMEValue
+
+var CategoryRequestHelperFactory_FACTORYNAMEValue: string
+var CategoryRequestHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[CategoryRequestHelperFactory]): string =
+    if not CategoryRequestHelperFactory_FACTORYNAMESet:
+        CategoryRequestHelperFactory_FACTORYNAMESet = true
+        CategoryRequestHelperFactory_FACTORYNAMEValue = "CategoryRequestHelperFactory"
+    CategoryRequestHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class CategoryRequestHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.CategoryRequestHelper"
-    FACTORYNAME: str = "CategoryRequestHelperFactory"
-    
+proc initCategoryRequestHelperFactory*(this: CategoryRequestHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newCategoryRequestHelperFactory*(): CategoryRequestHelperFactory =
+    result = CategoryRequestHelperFactory()
+    initCategoryRequestHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: CategoryRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(CategoryRequestHelperFactory.FACTORYNAME, CategoryRequestHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

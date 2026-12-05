@@ -1,97 +1,121 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.directory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/java/runtime/process/git/GitProcessHelper as GitProcessHelperModule
+export GitProcessHelperModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/visitor/IncludeFileExtensionsBooleanFileVisitor as IncludeFileExtensionsBooleanFileVisitorModule
+export IncludeFileExtensionsBooleanFileVisitorModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/io/file/directory/TrackedStrings as TrackedStringsModule
+export TrackedStringsModule
 
-from org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor import IncludeFileExtensionsBooleanFileVisitor
+type
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor* = ref object of IncludeFileExtensionsBooleanFileVisitor
+        trackedStrings*: TrackedStrings
+        gitProcessHelper*: GitProcessHelper
+        includesString*: string
+
+proc newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
+proc newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList, includesString: string): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
+proc initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList)
+proc initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList, includesString: string)
+method visit*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, file: AbFile): bool {.discardable.}
+method visit*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, file: AbFile, fileNameString: string): bool {.discardable.}
+proc main*(t: typedesc[DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor], args: JArray[string])
+
+import org/allbinary/logic/io/file/CommonDataFileStrings as CommonDataFileStringsModule
+export CommonDataFileStringsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(IncludeFileExtensionsBooleanFileVisitor):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.java.runtime.process.git.GitProcessHelper import GitProcessHelper
-        self.trackedStrings: TrackedStrings = TrackedStrings.getInstance()
-        self.gitProcessHelper: GitProcessHelper = GitProcessHelper.getInstance()
-        self.includesString: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor) =
+    this.trackedStrings = TrackedStrings.getInstance()
+    this.gitProcessHelper = GitProcessHelper.getInstance()
     
+    discard
 
-    def _constructor1(self, filterStringBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().__init__(filterStringBasicArrayList)
-        self._init_fields()
-        self.includesString = None
-    
+proc initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList) =
+        initIncludeFileExtensionsBooleanFileVisitor(this, filterStringBasicArrayList)
+        this.initFieldsDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor()
+        this.includesString = nil
 
-    def _constructor2(self, filterStringBasicArrayList: BasicArrayList, includesString: str) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().__init__(filterStringBasicArrayList)
-        self._init_fields()
-        self.includesString = includesString
-    
+proc newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor =
+    result = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor()
+    initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(result, filterStringBasicArrayList)
 
-    def visit(self, file: AbFile) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
+proc initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList, includesString: string) =
+        initIncludeFileExtensionsBooleanFileVisitor(this, filterStringBasicArrayList)
+        this.initFieldsDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor()
+        this.includesString = includesString
+
+proc newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList, includesString: string): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor =
+    result = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor()
+    initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(result, filterStringBasicArrayList, includesString)
+
+method visit*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, file: AbFile): bool {.discardable.} =
         if file.isDirectory():
-            return True
-        if self.includesString is None or file.getAbsolutePath().indexOf(self.includesString) >= 0:
-            return super().visit(file)
+            return true
+        if (jIsNil(this.includesString)) or file.getAbsolutePath().indexOf(this.includesString) >= 0:
+            return procCall IncludeFileExtensionsBooleanFileVisitor(this).visit(file)
         else:
-            return False
-    
+            return false
 
-    # Java overloaded method: Python keeps the last definition
-    def visit(self, file: AbFile, fileNameString: str) -> bool:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        filePath: str = file.getPath()
-        if super().visit(file, fileNameString):
-            if not ((self.trackedStrings.APPLICATION in filePath) or (self.trackedStrings.APP in filePath) or (self.trackedStrings.HTML_TEMP in filePath)):
-                if not ((self.trackedStrings.TARGET_PATH_WINDOWS in filePath) or (self.trackedStrings.TARGET_PATH_UNIX in filePath)):
-                    if self.gitProcessHelper.isTracked(file):
-                        return True
+method visit*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, file: AbFile, fileNameString: string): bool {.discardable.} =
+        let filePath: string = file.getPath()
+        if procCall IncludeFileExtensionsBooleanFileVisitor(this).visit(file, fileNameString):
+            if (not (jContains(filePath, this.trackedStrings.APPLICATION) or jContains(filePath, this.trackedStrings.APP) or jContains(filePath, this.trackedStrings.HTML_TEMP))):
+                if (not (jContains(filePath, this.trackedStrings.TARGET_PATH_WINDOWS) or jContains(filePath, this.trackedStrings.TARGET_PATH_UNIX))):
+                    if this.gitProcessHelper.isTracked(file):
+                        return true
                     else:
-                        pass
+                        discard
                 else:
-                    pass
+                    discard
             else:
-                pass
-        return False
-    
+                discard
+        return false
 
-    @staticmethod
-    def main(args: list[str]) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        commonFileStrings: CommonDataFileStrings = CommonDataFileStrings.getInstance()
-        list_: BasicArrayList = BasicArrayListD()
-        list_.add(commonFileStrings.JAVA)
-        filePath: str = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java"
-        result: bool = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list_).visit(AbFile.createAbFileFromRawPath(filePath))
-        print(filePath + " is Tracked: " + str(result))
-# from org.allbinary.java.runtime.process.git.GitProcessHelper import GitProcessHelper
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-from org.allbinary.logic.io.file.directory.TrackedStrings import TrackedStrings
+proc main*(t: typedesc[DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor], args: JArray[string]) =
+        let commonFileStrings: CommonDataFileStrings = CommonDataFileStrings.getInstance()
+        let list: BasicArrayList = newBasicArrayListD()
+        list.add(commonFileStrings.JAVA)
+        let filePath: string = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java"
+        let jresult: bool = newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list).visit(AbFile.createAbFileFromRawPath(filePath))
+        echo jstr(jstr(jstr(filePath) & jstr(" is Tracked: ")) & jstr(jresult))
 
+when defined(jStaticCheck):
+    proc jStaticCheckDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor() {.used.} =
+        DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.main(default(JArray[string]))
+
+
+when declared(newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitorHook1):
+    newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitorHook1 = proc (filterStringBasicArrayList: BasicArrayList): IncludeFileExtensionsBooleanFileVisitor = newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(filterStringBasicArrayList)
+
+when declared(newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitorHook2):
+    newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitorHook2 = proc (filterStringBasicArrayList: BasicArrayList, includesString: string): IncludeFileExtensionsBooleanFileVisitor = newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(filterStringBasicArrayList, includesString)
 

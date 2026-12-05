@@ -27,6 +27,7 @@ method adjustXY*(this: PointsUtil, points: JArray[JArray[JArray[int32]]], x: int
 method adjust*(this: PointsUtil, points: JArray[JArray[int32]], both: int32): JArray[JArray[int32]] {.base, discardable.}
 method adjust*(this: PointsUtil, points: JArray[JArray[int32]], x: int32, y: int32): JArray[JArray[int32]] {.base, discardable.}
 
+
 var PointsUtil_instanceValue: PointsUtil
 var PointsUtil_instanceSet = false
 proc instance*(t: typedesc[PointsUtil]): PointsUtil =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[PointsUtil]): PointsUtil =
         PointsUtil_instanceSet = true
         PointsUtil_instanceValue = newPointsUtil()
     PointsUtil_instanceValue
+
 
 proc initPointsUtil*(this: PointsUtil) =
     discard
@@ -61,6 +63,7 @@ method adjustXY*(this: PointsUtil, points: JArray[JArray[JArray[int32]]], x: int
                         if points[index][index2][0] != 1000:
                             newPoints[index][index2][0] = points[index][index2][0] +% x
                             newPoints[index][index2][1] = points[index][index2][1] +% y
+                            discard
                         else:
                             newPoints[index][index2][0] = 1000
                             newPoints[index][index2][1] = 1000
@@ -78,8 +81,15 @@ method adjust*(this: PointsUtil, points: JArray[JArray[int32]], x: int32, y: int
                 if points[index2][0] != 1000:
                     newPoints[index2][0] = points[index2][0] +% x
                     newPoints[index2][1] = points[index2][1] +% y
+                    discard
                 else:
                     newPoints[index2][0] = 1000
                     newPoints[index2][1] = 1000
         return newPoints
+
+when defined(jStaticCheck):
+    proc jStaticCheckPointsUtil() {.used.} =
+        discard PointsUtil.getInstance()
+        discard PointsUtil.instance
+
 

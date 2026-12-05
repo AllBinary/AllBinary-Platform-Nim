@@ -27,6 +27,7 @@ proc newTouchButtonAndroidResources*(): TouchButtonAndroidResources
 method init*(this: TouchButtonAndroidResources)
 
 
+
 proc initTouchButtonAndroidResources*(this: TouchButtonAndroidResources) =
     initInit(this)
 

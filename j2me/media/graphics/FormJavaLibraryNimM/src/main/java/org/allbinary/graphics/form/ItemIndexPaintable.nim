@@ -29,6 +29,7 @@ proc newItemIndexPaintable*(): ItemIndexPaintable
 proc getInstance*(t: typedesc[ItemIndexPaintable]): ItemIndexPaintable {.discardable.}
 method paint*(this: ItemIndexPaintable, graphics: Graphics, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.base, discardable.}
 
+
 var ItemIndexPaintable_instanceValue: ItemIndexPaintable
 var ItemIndexPaintable_instanceSet = false
 proc instance*(t: typedesc[ItemIndexPaintable]): ItemIndexPaintable =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[ItemIndexPaintable]): ItemIndexPaintable =
         ItemIndexPaintable_instanceSet = true
         ItemIndexPaintable_instanceValue = newItemIndexPaintable()
     ItemIndexPaintable_instanceValue
+
 
 proc initItemIndexPaintable*(this: ItemIndexPaintable) =
     discard
@@ -49,4 +51,10 @@ proc getInstance*(t: typedesc[ItemIndexPaintable]): ItemIndexPaintable {.discard
 
 method paint*(this: ItemIndexPaintable, graphics: Graphics, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.base, discardable.} =
         return 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckItemIndexPaintable() {.used.} =
+        discard ItemIndexPaintable.getInstance()
+        discard ItemIndexPaintable.instance
+
 

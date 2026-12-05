@@ -1,238 +1,230 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/TransactionResultInterface as TransactionResultInterfaceModule
+export TransactionResultInterfaceModule
 
-from org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResultInterface import TransactionResultInterface
+type
+    TransactionResult* = ref object of TransactionResultInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        keyValuePairs*: HashMap
+        jresult*: string
+
+proc newTransactionResult*(jresult: string): TransactionResult
+proc newTransactionResult*(keyValuePairs: HashMap): TransactionResult
+proc initTransactionResult*(this: TransactionResult, jresult: string)
+proc initTransactionResult*(this: TransactionResult, keyValuePairs: HashMap)
+method toString*(this: TransactionResult): string {.discardable.}
+method toHashMap*(this: TransactionResult): HashMap {.base, discardable.}
+method getAllPossibleKeys*(this: TransactionResult): BasicArrayList {.base, discardable.}
+method getValues*(this: TransactionResult): BasicArrayList {.discardable.}
+method getPnRef*(this: TransactionResult): string {.discardable.}
+method getRespMsg*(this: TransactionResult): string {.discardable.}
+method getResult*(this: TransactionResult): string {.discardable.}
+method getScore*(this: TransactionResult): string {.discardable.}
+method getStatus*(this: TransactionResult): string {.discardable.}
+method getFraudCode*(this: TransactionResult): string {.discardable.}
+method getFraudMsg*(this: TransactionResult): string {.discardable.}
+method getOrigResult*(this: TransactionResult): string {.discardable.}
+method getAvsAddr*(this: TransactionResult): string {.discardable.}
+method getAvsZip*(this: TransactionResult): string {.discardable.}
+method getErrCode*(this: TransactionResult): string {.discardable.}
+method getException1*(this: TransactionResult): string {.discardable.}
+method getException2*(this: TransactionResult): string {.discardable.}
+method getException3*(this: TransactionResult): string {.discardable.}
+method getException4*(this: TransactionResult): string {.discardable.}
+method getException5*(this: TransactionResult): string {.discardable.}
+method getException6*(this: TransactionResult): string {.discardable.}
+method getException7*(this: TransactionResult): string {.discardable.}
+method getReason1*(this: TransactionResult): string {.discardable.}
+method getReason2*(this: TransactionResult): string {.discardable.}
+method getReason3*(this: TransactionResult): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/tokens/Tokenizer as TokenizerModule
+export TokenizerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionKeysFactory as PaymentTransactionKeysFactoryModule
+export PaymentTransactionKeysFactoryModule
 
 
-class TransactionResult(TransactionResultInterface):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.keyValuePairs: HashMap = None
-        self.result: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTransactionResult(this: TransactionResult) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    
+    discard
 
-    def _constructor1(self, result: str) -> None:
-        from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
+proc initTransactionResult*(this: TransactionResult, jresult: string) =
+        this.initFieldsTransactionResult()
         try:
-            self.result = result
-            tokenizer: Tokenizer = Tokenizer(CommonSeps.getInstance().AMPERSAND)
-            tokens: BasicArrayList = tokenizer.getTokensFromString(result, BasicArrayListD())
-            tokenizer2: Tokenizer = Tokenizer(CommonSeps.getInstance().EQUALS)
-            hashtable: ABHashtable[object, object] = tokenizer2.getTokens(tokens)
-            self.keyValuePairs.putAll(hashtable)
-        except Exception as e:
-            exceptionMessage: str = "TransactionResult Constructor Failed"
-            self.logUtil.putF(exceptionMessage, self, self.commonStrings.CONSTRUCTOR)
-    
+            this.jresult = jresult
+            var tokenizer: Tokenizer = newTokenizer(CommonSeps.getInstance().AMPERSAND)
+            var tokens: BasicArrayList = tokenizer.getTokensFromString(jresult, newBasicArrayListD())
+            var tokenizer2: Tokenizer = newTokenizer(CommonSeps.getInstance().EQUALS)
+            var hashtable: ABHashtable = tokenizer2.getTokens(tokens)
+            this.keyValuePairs.putAll(hashtable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var exceptionMessage: string = "TransactionResult Constructor Failed"
+            this.logUtil.putF(exceptionMessage, this, this.commonStrings.CONSTRUCTOR)
 
-    def _constructor1(self, keyValuePairs: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
+proc newTransactionResult*(jresult: string): TransactionResult =
+    result = TransactionResult()
+    initTransactionResult(result, jresult)
+
+proc initTransactionResult*(this: TransactionResult, keyValuePairs: HashMap) =
+        var keyValuePairs = keyValuePairs
+        this.initFieldsTransactionResult()
         keyValuePairs = keyValuePairs
-        self.result = "Needs to have the hashmap converted to string for other constructor"
-    
+        this.jresult = "Needs to have the hashmap converted to string for other constructor"
 
-    def toString(self) -> str:
-        return self.result
+proc newTransactionResult*(keyValuePairs: HashMap): TransactionResult =
+    result = TransactionResult()
+    initTransactionResult(result, keyValuePairs)
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method toString*(this: TransactionResult): string {.discardable.} =
+        return this.jresult
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.keyValuePairs
-    
+method toHashMap*(this: TransactionResult): HashMap {.base, discardable.} =
+        return this.keyValuePairs
 
-    def getAllPossibleKeys(self) -> BasicArrayList:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        paymentTransactionKeysFactory: PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
-        verisignResponseKeys: BasicArrayList = BasicArrayListD()
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.RESULT))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.PNREF))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.RESPMSG))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.AUTHCODE))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.AVSADDR))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.AVSZIP))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.ORIGRESULT))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.STATUS))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.FRAUDCODE))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.FRAUDMSG))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.ERRCODE))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.SCORE))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.REASON1))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.REASON2))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.REASON3))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.EXCEPTION1))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.EXCEPTION2))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.EXCEPTION3))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.EXCEPTION4))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.EXCEPTION5))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.EXCEPTION6))
-        verisignResponseKeys.add(str(paymentTransactionKeysFactory.EXCEPTION7))
+method getAllPossibleKeys*(this: TransactionResult): BasicArrayList {.base, discardable.} =
+        var paymentTransactionKeysFactory: PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
+        var verisignResponseKeys: BasicArrayList = newBasicArrayListD()
+        verisignResponseKeys.add(paymentTransactionKeysFactory.RESULT.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.PNREF.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.RESPMSG.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.AUTHCODE.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.AVSADDR.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.AVSZIP.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.ORIGRESULT.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.STATUS.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.FRAUDCODE.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.FRAUDMSG.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.ERRCODE.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.SCORE.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.REASON1.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.REASON2.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.REASON3.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.EXCEPTION1.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.EXCEPTION2.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.EXCEPTION3.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.EXCEPTION4.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.EXCEPTION5.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.EXCEPTION6.toString())
+        verisignResponseKeys.add(paymentTransactionKeysFactory.EXCEPTION7.toString())
         return verisignResponseKeys
-    
 
-    def getValues(self) -> BasicArrayList:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        keyVector: BasicArrayList = self.getAllPossibleKeys()
-        valueVector: BasicArrayList = BasicArrayListD()
-        size: int = keyVector.size()
-        for i in range(0, size):
-            key: str = keyVector.get(i)
-            if self.keyValuePairs.containsKey(key):
-                valueVector.add(self.keyValuePairs.get(key))
-            else:
-                stringUtil: StringUtil = StringUtil.getInstance()
-                valueVector.add(stringUtil.EMPTY_STRING)
+method getValues*(this: TransactionResult): BasicArrayList {.discardable.} =
+        var keyVector: BasicArrayList = this.getAllPossibleKeys()
+        var valueVector: BasicArrayList = newBasicArrayListD()
+        var size: int32 = keyVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var key: string = jstr(keyVector.get(i))
+                if this.keyValuePairs.containsKey(key):
+                    valueVector.add(this.keyValuePairs.get(key))
+                    discard
+                else:
+                    let stringUtil: StringUtil = StringUtil.getInstance()
+                    valueVector.add(stringUtil.EMPTY_STRING)
         return valueVector
-    
 
-    def getPnRef(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().PNREF))
-    
+method getPnRef*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().PNREF.toString()))
 
-    def getRespMsg(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().RESPMSG))
-    
+method getRespMsg*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().RESPMSG.toString()))
 
-    def getResult(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().RESULT))
-    
+method getResult*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().RESULT.toString()))
 
-    def getScore(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().SCORE))
-    
+method getScore*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().SCORE.toString()))
 
-    def getStatus(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().STATUS))
-    
+method getStatus*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().STATUS.toString()))
 
-    def getFraudCode(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().FRAUDCODE))
-    
+method getFraudCode*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().FRAUDCODE.toString()))
 
-    def getFraudMsg(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().FRAUDMSG))
-    
+method getFraudMsg*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().FRAUDMSG.toString()))
 
-    def getOrigResult(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().ORIGRESULT))
-    
+method getOrigResult*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().ORIGRESULT.toString()))
 
-    def getAvsAddr(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().AVSADDR))
-    
+method getAvsAddr*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().AVSADDR.toString()))
 
-    def getAvsZip(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().AVSZIP))
-    
+method getAvsZip*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().AVSZIP.toString()))
 
-    def getErrCode(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().ERRCODE))
-    
+method getErrCode*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().ERRCODE.toString()))
 
-    def getException1(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().EXCEPTION1))
-    
+method getException1*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION1.toString()))
 
-    def getException2(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().EXCEPTION2))
-    
+method getException2*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION2.toString()))
 
-    def getException3(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().EXCEPTION3))
-    
+method getException3*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION3.toString()))
 
-    def getException4(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().EXCEPTION4))
-    
+method getException4*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION4.toString()))
 
-    def getException5(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().EXCEPTION5))
-    
+method getException5*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION5.toString()))
 
-    def getException6(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().EXCEPTION6))
-    
+method getException6*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION6.toString()))
 
-    def getException7(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().EXCEPTION7))
-    
+method getException7*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION7.toString()))
 
-    def getReason1(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().REASON1))
-    
+method getReason1*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON1.toString()))
 
-    def getReason2(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().REASON2))
-    
+method getReason2*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON2.toString()))
 
-    def getReason3(self) -> str:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory import PaymentTransactionKeysFactory
-        return self.keyValuePairs.get(str(PaymentTransactionKeysFactory.getInstance().REASON3))
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+method getReason3*(this: TransactionResult): string {.discardable.} =
+        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON3.toString()))
 

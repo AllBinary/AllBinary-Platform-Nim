@@ -51,6 +51,12 @@ proc newAttackSound*(): AttackSound =
 proc getInstance*(t: typedesc[AttackSound]): Sound {.discardable.} =
         return AttackSound.soundInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckAttackSound() {.used.} =
+        discard AttackSound.getInstance()
+        discard AttackSound.soundInterface
+
+
 when declared(newAttackSoundHook0):
     newAttackSoundHook0 = proc (): CompositeSound = newAttackSound()
 

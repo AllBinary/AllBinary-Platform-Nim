@@ -1,56 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationInterface as UserEmailConfigurationInterfaceModule
+export UserEmailConfigurationInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    UserEmailConfigurationMapping* = ref object of TableMappingInterface
+        userEmailConfigurationInterface*: UserEmailConfigurationInterface
+
+proc newUserEmailConfigurationMapping*(userEmailConfigurationInterface: UserEmailConfigurationInterface): UserEmailConfigurationMapping
+proc initUserEmailConfigurationMapping*(this: UserEmailConfigurationMapping, userEmailConfigurationInterface: UserEmailConfigurationInterface)
+method toHashMap*(this: UserEmailConfigurationMapping): HashMap {.discardable.}
+method getKey*(this: UserEmailConfigurationMapping): JObject {.discardable.}
+method toVector*(this: UserEmailConfigurationMapping): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationData as UserEmailConfigurationDataModule
+export UserEmailConfigurationDataModule
 
 
-class UserEmailConfigurationMapping(TableMappingInterface):
-
-    def _init_fields(self) -> None:
-        self.userEmailConfigurationInterface: UserEmailConfigurationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailConfigurationMapping(this: UserEmailConfigurationMapping) =
     
+    discard
 
-    def __init__(self, userEmailConfigurationInterface: UserEmailConfigurationInterface) -> None:
-        self._init_fields()
-        self.userEmailConfigurationInterface = userEmailConfigurationInterface
-    
+proc initUserEmailConfigurationMapping*(this: UserEmailConfigurationMapping, userEmailConfigurationInterface: UserEmailConfigurationInterface) =
+        this.initFieldsUserEmailConfigurationMapping()
+        this.userEmailConfigurationInterface = userEmailConfigurationInterface
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
+proc newUserEmailConfigurationMapping*(userEmailConfigurationInterface: UserEmailConfigurationInterface): UserEmailConfigurationMapping =
+    result = UserEmailConfigurationMapping()
+    initUserEmailConfigurationMapping(result, userEmailConfigurationInterface)
+
+method toHashMap*(this: UserEmailConfigurationMapping): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
         return hashMap
-    
 
-    # throws Exception
-    def getKey(self) -> object:
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationData import UserEmailConfigurationData
+method getKey*(this: UserEmailConfigurationMapping): JObject {.discardable.} =
         return UserEmailConfigurationData.NAME
-    
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        vector: BasicArrayList = BasicArrayListD()
+method toVector*(this: UserEmailConfigurationMapping): BasicArrayList {.discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
         return vector
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-
 

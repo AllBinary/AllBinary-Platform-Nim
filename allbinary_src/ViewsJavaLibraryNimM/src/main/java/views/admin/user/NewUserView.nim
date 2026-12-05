@@ -1,80 +1,107 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/admin/user/UserView as UserViewModule
+export UserViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.admin.user.UserView import UserView
+type
+    NewUserView* = ref object of UserView
+        logUtilOfNewUserView*: LogUtil
+
+converter jAsValidationComponentInterface*(value: NewUserView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: NewUserView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: NewUserView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: NewUserView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: NewUserView): ValidationInterface = cast[ValidationInterface](value)
+proc newNewUserView*(transformInfoInterface: TransformInfoInterface): NewUserView
+proc initNewUserView*(this: NewUserView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: NewUserView): bool {.base, discardable.}
+method validationInfo*(this: NewUserView): string {.base, discardable.}
+method toValidationInfoDoc*(this: NewUserView): Document {.base, discardable.}
+method toValidationInfoNode*(this: NewUserView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: NewUserView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/user/NewUserFactory as NewUserFactoryModule
+export NewUserFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class NewUserView(UserView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsNewUserView(this: NewUserView) =
+    this.logUtilOfNewUserView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initNewUserView*(this: NewUserView, transformInfoInterface: TransformInfoInterface) =
+        initUserView(this, transformInfoInterface)
+        this.initFieldsNewUserView()
+        this.user = NewUserFactory.getInstance()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.business.user.NewUserFactory import NewUserFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.user = NewUserFactory.getInstance()
-    
+proc newNewUserView*(transformInfoInterface: TransformInfoInterface): NewUserView =
+    result = NewUserView()
+    initNewUserView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
+method isValid*(this: NewUserView): bool {.base, discardable.} =
         try:
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfNewUserView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: NewUserView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Please Contact Administrator")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfNewUserView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: NewUserView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: NewUserView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.business.user.NewUserFactory import NewUserFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: NewUserView): TransformInfoInterface {.discardable.} =
+        return procCall UserView(this).getTransformInfoInterface()
 
+when declared(newNewUserViewHook1):
+    newNewUserViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UserView = newNewUserView(transformInfoInterface)
 

@@ -26,6 +26,7 @@ type
 proc newScaleFactorFactory*(): ScaleFactorFactory
 proc getInstance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory {.discardable.}
 
+
 var ScaleFactorFactory_instanceValue: ScaleFactorFactory
 var ScaleFactorFactory_instanceSet = false
 proc instance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory =
         ScaleFactorFactory_instanceSet = true
         ScaleFactorFactory_instanceValue = newScaleFactorFactory()
     ScaleFactorFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsScaleFactorFactory(this: ScaleFactorFactory) =
@@ -49,4 +51,10 @@ proc newScaleFactorFactory*(): ScaleFactorFactory =
 
 proc getInstance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory {.discardable.} =
         return ScaleFactorFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckScaleFactorFactory() {.used.} =
+        discard ScaleFactorFactory.getInstance()
+        discard ScaleFactorFactory.instance
+
 

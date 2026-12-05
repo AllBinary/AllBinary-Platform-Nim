@@ -305,3 +305,8 @@ method init*(this: GeographicMapCellHistory) {.base.} =
         this.visitedList.clear()
         this.totalVisited = 0
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapCellHistory() {.used.} =
+        discard GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
+
+

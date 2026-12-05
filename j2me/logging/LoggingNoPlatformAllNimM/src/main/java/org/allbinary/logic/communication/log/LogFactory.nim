@@ -1,38 +1,56 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/Log as LogModule
+export LogModule
 
 #NoPlatform
-class LogFactory:
-    
+type
+    LogFactory* = ref object of JObject
 
-    @staticmethod
-    def getInstanceNoF(specialMessage: str, anyType: object, exception: object) -> Log:
-        raise RuntimeError()
-    
+proc newLogFactory*(): LogFactory
+proc getInstanceNoF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, exception: JObject): Log {.discardable.}
+proc getInstance*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string, exception: JObject): Log {.discardable.}
+proc getInstanceF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string): Log {.discardable.}
 
-    @staticmethod
-    def getInstance(specialMessage: str, anyType: object, functionName: str, exception: object) -> Log:
-        raise RuntimeError()
-    
 
-    @staticmethod
-    def getInstanceF(specialMessage: str, anyType: object, functionName: str) -> Log:
-        raise RuntimeError()
+
+proc initLogFactory*(this: LogFactory) =
+    discard
+
+proc newLogFactory*(): LogFactory =
+    result = LogFactory()
+    initLogFactory(result)
+
+proc getInstanceNoF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, exception: JObject): Log {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+proc getInstance*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string, exception: JObject): Log {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+proc getInstanceF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string): Log {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogFactory() {.used.} =
+        discard LogFactory.getInstanceNoF(default(string), default(JObject), default(JObject))
+        discard LogFactory.getInstance(default(string), default(JObject), default(string), default(JObject))
+        discard LogFactory.getInstanceF(default(string), default(JObject), default(string))
 
 

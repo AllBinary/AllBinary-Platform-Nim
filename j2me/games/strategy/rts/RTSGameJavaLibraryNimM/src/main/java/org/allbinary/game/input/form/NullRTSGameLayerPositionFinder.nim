@@ -59,3 +59,9 @@ method getLayerInterface*(this: NullRTSGameLayerPositionFinder, geographicMapCel
         var layerInterface: AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
         return layerInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullRTSGameLayerPositionFinder() {.used.} =
+        discard NullRTSGameLayerPositionFinder.getInstance()
+        discard NullRTSGameLayerPositionFinder.instance
+
+

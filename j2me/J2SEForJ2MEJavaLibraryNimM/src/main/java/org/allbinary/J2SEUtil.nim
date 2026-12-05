@@ -34,6 +34,7 @@ method getHashMapAsArray*(this: J2SEUtil, hashMap: HashMap): JArray[JObject] {.b
 method getMapAsArray*(this: J2SEUtil, map: Map): JArray[JObject] {.base, discardable.}
 method getSetAsArray*(this: J2SEUtil, set: Set): JArray[JObject] {.base, discardable.}
 
+
 var J2SEUtil_instanceValue: J2SEUtil
 var J2SEUtil_instanceSet = false
 proc instance*(t: typedesc[J2SEUtil]): J2SEUtil =
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[J2SEUtil]): J2SEUtil =
         J2SEUtil_instanceSet = true
         J2SEUtil_instanceValue = newJ2SEUtil()
     J2SEUtil_instanceValue
+
 
 proc initJ2SEUtil*(this: J2SEUtil) =
     discard
@@ -63,4 +65,10 @@ method getMapAsArray*(this: J2SEUtil, map: Map): JArray[JObject] {.base, discard
 method getSetAsArray*(this: J2SEUtil, set: Set): JArray[JObject] {.base, discardable.} =
         let objectArray: JArray[JObject] = set.toArray()
         return objectArray
+
+when defined(jStaticCheck):
+    proc jStaticCheckJ2SEUtil() {.used.} =
+        discard J2SEUtil.getInstance()
+        discard J2SEUtil.instance
+
 

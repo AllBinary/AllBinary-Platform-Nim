@@ -23,6 +23,9 @@ export LockableFeatureModule
 type
     LockedUtilInterface* = ref object of JObject
 
+proc newLockedUtilInterface*(): LockedUtilInterface = LockedUtilInterface()
+
+
 
 method isLocked*(this: LockedUtilInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isLocked")

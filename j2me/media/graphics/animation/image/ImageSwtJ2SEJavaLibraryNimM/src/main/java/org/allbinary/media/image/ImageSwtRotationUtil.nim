@@ -27,8 +27,8 @@ import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/eclipse/swt/graphics/GC as GCModule
 export GCModule
-import org/eclipse/swt/graphics/Image as ImageModule
-export ImageModule
+import org/eclipse/swt/graphics/Image as JQ_org_eclipse_swt_graphics_ImageModule
+export JQ_org_eclipse_swt_graphics_ImageModule
 import org/allbinary/media/image/ImageUtil as ImageUtilModule
 export ImageUtilModule
 
@@ -44,12 +44,12 @@ type
 proc newImageSwtRotationUtil*(): ImageSwtRotationUtil
 proc initImageSwtRotationUtil*(this: ImageSwtRotationUtil)
 proc getInstance*(t: typedesc[ImageSwtRotationUtil]): ImageSwtRotationUtil {.discardable.}
-method getRotatedImage*(this: ImageSwtRotationUtil, bufferedImage: Image, totalAngle: int32): Image {.base, discardable.}
-method getRotatedImage2*(this: ImageSwtRotationUtil, bufferedImage: Image, newBufferedImage: Image, gc: GC, angle: float32): Image {.base, discardable.}
-method rotateImage*(this: ImageSwtRotationUtil, originalSwtImage: Image, newSwtImage: Image, gc: GC, totalAngle: int32): Image {.base, discardable.}
-method getRotatedImageSWT*(this: ImageSwtRotationUtil, bufferedImage: Image, newSwtImage: Image, gc: GC, totalAngle: int32): Image {.base, discardable.}
-method getRotatedImages*(this: ImageSwtRotationUtil, bufferedImage: Image, numberOfFrames: int32, totalAngle: int32): JArray[Image] {.base, discardable.}
-method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray[Image]): Image {.base, discardable.}
+method getRotatedImage*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, totalAngle: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.}
+method getRotatedImage2*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, newBufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, gc: GC, angle: float32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.}
+method rotateImage*(this: ImageSwtRotationUtil, originalSwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, newSwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, gc: GC, totalAngle: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.}
+method getRotatedImageSWT*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, newSwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, gc: GC, totalAngle: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.}
+method getRotatedImages*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, numberOfFrames: int32, totalAngle: int32): JArray[JQ_org_eclipse_swt_graphics_ImageModule.Image] {.base, discardable.}
+method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray[JQ_org_eclipse_swt_graphics_ImageModule.Image]): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.}
 
 import org/eclipse/swt/SWT as SWTModule
 export SWTModule
@@ -86,26 +86,26 @@ proc newImageSwtRotationUtil*(): ImageSwtRotationUtil =
     result = ImageSwtRotationUtil()
     initImageSwtRotationUtil(result)
 
-method getRotatedImage*(this: ImageSwtRotationUtil, bufferedImage: Image, totalAngle: int32): Image {.base, discardable.} =
+method getRotatedImage*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, totalAngle: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.} =
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return bufferedImage
         return bufferedImage
 
-method getRotatedImage2*(this: ImageSwtRotationUtil, bufferedImage: Image, newBufferedImage: Image, gc: GC, angle: float32): Image {.base, discardable.} =
+method getRotatedImage2*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, newBufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, gc: GC, angle: float32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.} =
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return bufferedImage
         return bufferedImage
 
-method rotateImage*(this: ImageSwtRotationUtil, originalSwtImage: Image, newSwtImage: Image, gc: GC, totalAngle: int32): Image {.base, discardable.} =
+method rotateImage*(this: ImageSwtRotationUtil, originalSwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, newSwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, gc: GC, totalAngle: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.} =
         return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
 
-method getRotatedImageSWT*(this: ImageSwtRotationUtil, bufferedImage: Image, newSwtImage: Image, gc: GC, totalAngle: int32): Image {.base, discardable.} =
+method getRotatedImageSWT*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, newSwtImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, gc: GC, totalAngle: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.} =
         return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
 
-method getRotatedImages*(this: ImageSwtRotationUtil, bufferedImage: Image, numberOfFrames: int32, totalAngle: int32): JArray[Image] {.base, discardable.} =
-        let bufferedImageArray: JArray[Image] = newJArray[Image](numberOfFrames, default(Image))
+method getRotatedImages*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, numberOfFrames: int32, totalAngle: int32): JArray[JQ_org_eclipse_swt_graphics_ImageModule.Image] {.base, discardable.} =
+        let bufferedImageArray: JArray[JQ_org_eclipse_swt_graphics_ImageModule.Image] = newJArray[JQ_org_eclipse_swt_graphics_ImageModule.Image](numberOfFrames, default(JQ_org_eclipse_swt_graphics_ImageModule.Image))
         var angle: int32 = 0
         let size: int32 = bufferedImageArray.length
         block:
@@ -116,7 +116,7 @@ method getRotatedImages*(this: ImageSwtRotationUtil, bufferedImage: Image, numbe
                 bufferedImageArray[index] = this.getRotatedImage(bufferedImage, angle)
         return bufferedImageArray
 
-method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray[Image]): Image {.base, discardable.} =
+method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray[JQ_org_eclipse_swt_graphics_ImageModule.Image]): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.} =
         var columns: int32 = 9
         var rows: int32 = 0
         let size: int32 = bufferedImageArray.length
@@ -125,15 +125,15 @@ method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray
         rows = (size div columns)
         if size mod columns != 0:
             rows = rows +% 1
-        let firstBufferedImage: Image = bufferedImageArray[0]
+        let firstBufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = bufferedImageArray[0]
         var imageData: ImageData = firstBufferedImage.getImageData()
-        let bufferedImage: Image = this.imageUtil.create(imageData.width *% columns, imageData.height *% rows)
+        let bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = this.imageUtil.create(imageData.width *% columns, imageData.height *% rows)
         let gc: GC = newGC(bufferedImage)
         gc.setAntialias(SWT.ON)
         gc.setInterpolation(SWT.HIGH)
         var columnIndex: int32 = 0
         var rowIndex: int32 = 0
-        var nextBufferedImage: Image = nil
+        var nextBufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = nil
         block:
             var index: int32 = 0
             while index < size:
@@ -147,4 +147,10 @@ method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray
                 columnIndex = columnIndex +% 1
         gc.dispose()
         return bufferedImage
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageSwtRotationUtil() {.used.} =
+        discard ImageSwtRotationUtil.getInstance()
+        discard ImageSwtRotationUtil.instance
+
 

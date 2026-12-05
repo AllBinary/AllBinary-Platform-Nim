@@ -31,6 +31,7 @@ method getMaxTime*(this: NoDebug): int64 {.discardable.}
 method getStartTime*(this: NoDebug): int64 {.discardable.}
 method isRunning*(this: NoDebug): bool {.discardable.}
 
+
 var NoDebug_SINGLETONValue: DebugInterface
 var NoDebug_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NoDebug]): DebugInterface =
@@ -41,6 +42,7 @@ proc SINGLETON*(t: typedesc[NoDebug]): DebugInterface =
 proc `SINGLETON=`*(t: typedesc[NoDebug], value: DebugInterface) =
     NoDebug_SINGLETONSet = true
     NoDebug_SINGLETONValue = value
+
 
 proc initNoDebug*(this: NoDebug) =
     discard
@@ -66,4 +68,10 @@ method getStartTime*(this: NoDebug): int64 {.discardable.} =
 
 method isRunning*(this: NoDebug): bool {.discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoDebug() {.used.} =
+        discard NoDebug.getInstance()
+        discard NoDebug.SINGLETON
+
 

@@ -36,6 +36,7 @@ method getGameOverStr*(this: EndGameInfo): string {.base, discardable.}
 method setGameOverStr*(this: EndGameInfo, gameOverStr: string) {.base.}
 method getWinStr*(this: EndGameInfo): string {.base, discardable.}
 method setWinStr*(this: EndGameInfo, winStr: string) {.base.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -60,6 +61,7 @@ method update*(this: EndGameInfo, gameInfo: GameInfo, myCanvas: MyCanvas) {.base
         if gameInfo.isLastLevel():
             this.setWinStr(this.TEASER_DEMO_GAME_END_LAST_LEVEL)
             this.setGameOverStr(this.TEASER_DEMO_GAME_END_LAST_LEVEL)
+            discard
         else:
             this.setWinStr(this.NORMAL_GAME_OVER_WIN)
             this.setGameOverStr(this.TEASER_DEMO_GAME_END)

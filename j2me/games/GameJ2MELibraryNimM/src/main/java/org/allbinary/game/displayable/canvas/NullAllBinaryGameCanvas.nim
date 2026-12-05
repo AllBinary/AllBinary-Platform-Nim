@@ -37,13 +37,15 @@ method getWidth*(this: NullAllBinaryGameCanvas): int32 {.discardable.}
 method removeCommand*(this: NullAllBinaryGameCanvas, cmd: Command)
 method setCommandListener*(this: NullAllBinaryGameCanvas, l: CommandListener)
 
-var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASValue: NullAllBinaryGameCanvas
-var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASSet = false
+
+var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticValue: NullAllBinaryGameCanvas
+var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticSet = false
 proc NULL_ALLBINARY_GAME_CANVASStatic*(t: typedesc[NullAllBinaryGameCanvas]): NullAllBinaryGameCanvas =
-    if not NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASSet:
-        NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASSet = true
-        NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASValue = newNullAllBinaryGameCanvas()
-    NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASValue
+    if not NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticSet:
+        NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticSet = true
+        NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticValue = newNullAllBinaryGameCanvas()
+    NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticValue
+
 
 proc initNullAllBinaryGameCanvas*(this: NullAllBinaryGameCanvas) =
     discard
@@ -69,4 +71,9 @@ method removeCommand*(this: NullAllBinaryGameCanvas, cmd: Command) =
 
 method setCommandListener*(this: NullAllBinaryGameCanvas, l: CommandListener) =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullAllBinaryGameCanvas() {.used.} =
+        discard NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVASStatic
+
 

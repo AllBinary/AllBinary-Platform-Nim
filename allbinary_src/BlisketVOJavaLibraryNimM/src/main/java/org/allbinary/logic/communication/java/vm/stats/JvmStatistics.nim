@@ -1,155 +1,172 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.java.vm.stats
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/lang/Runtime as RuntimeModule
+export RuntimeModule
 
-import threading
+type
+    JvmStatistics* = ref object of JObject
+        runtime*: Runtime
+
+proc newJvmStatistics*(): JvmStatistics
+proc initJvmStatistics*(this: JvmStatistics)
+method getFreeMemoryBytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getFreeMemoryKilobytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getFreeMemoryMegabytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getMaxMemoryBytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getMaxMemoryKilobytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getMaxMemoryMegabytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getTotalMemoryBytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getTotalMemoryKilobytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getTotalMemoryMegabytes*(this: JvmStatistics): int64 {.base, discardable.}
+method getFreeMemoryBytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getFreeMemoryKilobytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getFreeMemoryMegabytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getMaxMemoryBytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getMaxMemoryKilobytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getMaxMemoryMegabytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getTotalMemoryBytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getTotalMemoryKilobytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getTotalMemoryMegabytesLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getFreeMemoryBytesString*(this: JvmStatistics): string {.base, discardable.}
+method getFreeMemoryKilobytesString*(this: JvmStatistics): string {.base, discardable.}
+method getFreeMemoryMegabytesString*(this: JvmStatistics): string {.base, discardable.}
+method getMaxMemoryBytesString*(this: JvmStatistics): string {.base, discardable.}
+method getMaxMemoryKilobytesString*(this: JvmStatistics): string {.base, discardable.}
+method getMaxMemoryMegabytesString*(this: JvmStatistics): string {.base, discardable.}
+method getTotalMemoryBytesString*(this: JvmStatistics): string {.base, discardable.}
+method getTotalMemoryKilobytesString*(this: JvmStatistics): string {.base, discardable.}
+method getTotalMemoryMegabytesString*(this: JvmStatistics): string {.base, discardable.}
+method getNumberOfThreads*(this: JvmStatistics): int64 {.base, discardable.}
+method getNumberOfThreadsLong*(this: JvmStatistics): int64 {.base, discardable.}
+method getNumberOfThreadsString*(this: JvmStatistics): string {.base, discardable.}
+method collectGarbage*(this: JvmStatistics) {.base.}
 
 
-class JvmStatistics:
 
-    def _init_fields(self) -> None:
-        self.runtime: Runtime = None
+# Java field initializers run after the base initializer
+proc initFieldsJvmStatistics(this: JvmStatistics) =
     
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-        self.runtime = Runtime.getRuntime()
-    
+proc initJvmStatistics*(this: JvmStatistics) =
+        this.initFieldsJvmStatistics()
+        this.runtime = Runtime.getRuntime()
 
-    def getFreeMemoryBytes(self) -> int:
-        return self.runtime.freeMemory()
-    
+proc newJvmStatistics*(): JvmStatistics =
+    result = JvmStatistics()
+    initJvmStatistics(result)
 
-    def getFreeMemoryKilobytes(self) -> int:
-        return int(self.getFreeMemoryBytes() / 1024)
-    
+method getFreeMemoryBytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.runtime.freeMemory()
 
-    def getFreeMemoryMegabytes(self) -> int:
-        return int(self.getFreeMemoryKilobytes() / 1024)
-    
+method getFreeMemoryKilobytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getFreeMemoryBytes() div 1024'i64
 
-    def getMaxMemoryBytes(self) -> int:
-        return self.runtime.maxMemory()
-    
+method getFreeMemoryMegabytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getFreeMemoryKilobytes() div 1024'i64
 
-    def getMaxMemoryKilobytes(self) -> int:
-        return int(self.getMaxMemoryBytes() / 1024)
-    
+method getMaxMemoryBytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.runtime.maxMemory()
 
-    def getMaxMemoryMegabytes(self) -> int:
-        return int(self.getMaxMemoryKilobytes() / 1024)
-    
+method getMaxMemoryKilobytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getMaxMemoryBytes() div 1024'i64
 
-    def getTotalMemoryBytes(self) -> int:
-        return self.runtime.totalMemory()
-    
+method getMaxMemoryMegabytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getMaxMemoryKilobytes() div 1024'i64
 
-    def getTotalMemoryKilobytes(self) -> int:
-        return int(self.getTotalMemoryBytes() / 1024)
-    
+method getTotalMemoryBytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.runtime.totalMemory()
 
-    def getTotalMemoryMegabytes(self) -> int:
-        return int(self.getTotalMemoryKilobytes() / 1024)
-    
+method getTotalMemoryKilobytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getTotalMemoryBytes() div 1024'i64
 
-    def getFreeMemoryBytesLong(self) -> int:
-        return int(self.getFreeMemoryBytes())
-    
+method getTotalMemoryMegabytes*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getTotalMemoryKilobytes() div 1024'i64
 
-    def getFreeMemoryKilobytesLong(self) -> int:
-        return int(self.getFreeMemoryKilobytes())
-    
+method getFreeMemoryBytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getFreeMemoryBytes()
 
-    def getFreeMemoryMegabytesLong(self) -> int:
-        return int(self.getFreeMemoryMegabytes())
-    
+method getFreeMemoryKilobytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getFreeMemoryKilobytes()
 
-    def getMaxMemoryBytesLong(self) -> int:
-        return int(self.getMaxMemoryBytes())
-    
+method getFreeMemoryMegabytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getFreeMemoryMegabytes()
 
-    def getMaxMemoryKilobytesLong(self) -> int:
-        return int(self.getMaxMemoryKilobytes())
-    
+method getMaxMemoryBytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getMaxMemoryBytes()
 
-    def getMaxMemoryMegabytesLong(self) -> int:
-        return int(self.getMaxMemoryMegabytes())
-    
+method getMaxMemoryKilobytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getMaxMemoryKilobytes()
 
-    def getTotalMemoryBytesLong(self) -> int:
-        return int(self.getTotalMemoryBytes())
-    
+method getMaxMemoryMegabytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getMaxMemoryMegabytes()
 
-    def getTotalMemoryKilobytesLong(self) -> int:
-        return int(self.getTotalMemoryKilobytes())
-    
+method getTotalMemoryBytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getTotalMemoryBytes()
 
-    def getTotalMemoryMegabytesLong(self) -> int:
-        return int(self.getTotalMemoryMegabytes())
-    
+method getTotalMemoryKilobytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getTotalMemoryKilobytes()
 
-    def getFreeMemoryBytesString(self) -> str:
-        return str(self.getFreeMemoryBytesLong())
-    
+method getTotalMemoryMegabytesLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getTotalMemoryMegabytes()
 
-    def getFreeMemoryKilobytesString(self) -> str:
-        return str(self.getFreeMemoryKilobytesLong())
-    
+method getFreeMemoryBytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getFreeMemoryBytesLong().toString()
 
-    def getFreeMemoryMegabytesString(self) -> str:
-        return str(self.getFreeMemoryMegabytesLong())
-    
+method getFreeMemoryKilobytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getFreeMemoryKilobytesLong().toString()
 
-    def getMaxMemoryBytesString(self) -> str:
-        return str(self.getMaxMemoryBytesLong())
-    
+method getFreeMemoryMegabytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getFreeMemoryMegabytesLong().toString()
 
-    def getMaxMemoryKilobytesString(self) -> str:
-        return str(self.getMaxMemoryKilobytesLong())
-    
+method getMaxMemoryBytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getMaxMemoryBytesLong().toString()
 
-    def getMaxMemoryMegabytesString(self) -> str:
-        return str(self.getMaxMemoryMegabytesLong())
-    
+method getMaxMemoryKilobytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getMaxMemoryKilobytesLong().toString()
 
-    def getTotalMemoryBytesString(self) -> str:
-        return str(self.getTotalMemoryBytesLong())
-    
+method getMaxMemoryMegabytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getMaxMemoryMegabytesLong().toString()
 
-    def getTotalMemoryKilobytesString(self) -> str:
-        return str(self.getTotalMemoryKilobytesLong())
-    
+method getTotalMemoryBytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getTotalMemoryBytesLong().toString()
 
-    def getTotalMemoryMegabytesString(self) -> str:
-        return str(self.getTotalMemoryMegabytesLong())
-    
+method getTotalMemoryKilobytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getTotalMemoryKilobytesLong().toString()
 
-    def getNumberOfThreads(self) -> int:
-        return Thread.activeCount()
-    
+method getTotalMemoryMegabytesString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getTotalMemoryMegabytesLong().toString()
 
-    def getNumberOfThreadsLong(self) -> int:
-        return int(self.getNumberOfThreads())
-    
+method getNumberOfThreads*(this: JvmStatistics): int64 {.base, discardable.} =
+        return JThread.activeCount()
 
-    def getNumberOfThreadsString(self) -> str:
-        return str(self.getNumberOfThreadsLong())
-    
+method getNumberOfThreadsLong*(this: JvmStatistics): int64 {.base, discardable.} =
+        return this.getNumberOfThreads()
 
-    def collectGarbage(self) -> None:
-        self.runtime.gc()
+method getNumberOfThreadsString*(this: JvmStatistics): string {.base, discardable.} =
+        return this.getNumberOfThreadsLong().toString()
 
+method collectGarbage*(this: JvmStatistics) {.base.} =
+        this.runtime.gc()
 

@@ -1,78 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.table
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/dhtml/html/HtmlTag as HtmlTagModule
+export HtmlTagModule
 
-from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
+type
+    HtmlCell* = ref object of HtmlTag
+        END*: string
+        START*: string
+        ENDTAG*: string
+        HEIGHT*: string
+        WIDTH*: string
+        height*: string
+        width*: string
+        before*: string
+        body*: string
+        after*: string
+
+proc newHtmlCell*(before: string, width: string, height: string, after: string): HtmlCell
+proc initHtmlCell*(this: HtmlCell, before: string, width: string, height: string, after: string)
+method addText*(this: HtmlCell, body: string) {.base.}
+method toString*(this: HtmlCell): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class HtmlCell(HtmlTag):
-
-    def _init_fields(self) -> None:
-        self.END: str = ">"
-        self.START: str = "<td "
-        self.ENDTAG: str = "</td>"
-        self.HEIGHT: str = "height"
-        self.WIDTH: str = "width"
-        self.height: str = None
-        self.width: str = None
-        self.before: str = None
-        self.body: str = None
-        self.after: str = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlCell(this: HtmlCell) =
+    this.END = ">"
+    this.START = "<td "
+    this.ENDTAG = "</td>"
+    this.HEIGHT = "height"
+    this.WIDTH = "width"
     
-
-    def __init__(self, before: str, width: str, height: str, after: str) -> None:
-        super().__init__()
-        self._init_fields()
-        self.before = str(before)
-        self.after = str(after)
-        self.height = str(height)
-        self.width = str(width)
-        self.addAttribute(self.HEIGHT, self.height)
-        self.addAttribute(self.WIDTH, self.width)
     
-
-    def addText(self, body: str) -> None:
-        self.body = body
     
+    this.body = ""
+    
+    discard
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        result: str = stringUtil.EMPTY_STRING
-        attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
-        attributeSize: int = len(attributeKeys)
-        result = self.before
-        result += self.START
-        result += " "
-        for i in range(0, attributeSize):
-            key: str = attributeKeys[i]
-            value: str = self.otherAttributes.get(key)
-            if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                result += key
-                result += "=\""
-                result += value
-                result += "\" "
-        result += self.END
-        result += self.body
-        result += self.ENDTAG
-        result += self.after
-        return result
+proc initHtmlCell*(this: HtmlCell, before: string, width: string, height: string, after: string) =
+        initHtmlTag(this)
+        this.initFieldsHtmlCell()
+        this.before = jNewString(before)
+        this.after = jNewString(after)
+        this.height = jNewString(height)
+        this.width = jNewString(width)
+        this.addAttribute(this.HEIGHT, this.height)
+        this.addAttribute(this.WIDTH, this.width)
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringUtil import StringUtil
+proc newHtmlCell*(before: string, width: string, height: string, after: string): HtmlCell =
+    result = HtmlCell()
+    initHtmlCell(result, before, width, height, after)
 
+method addText*(this: HtmlCell, body: string) {.base.} =
+        this.body = body
+
+method toString*(this: HtmlCell): string {.discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var jresult: string = stringUtil.EMPTY_STRING
+        var attributeKeys: JArray[JObject] = this.otherAttributes.keySet().toArray()
+        var attributeSize: int32 = attributeKeys.length
+        jresult = this.before
+        jresult = jresult & jstr(this.START)
+        jresult = jresult & jstr(" ")
+        block:
+            var i: int32 = 0
+            while i < attributeSize:
+                defer: i = i +% 1
+                var key: string = jstr(attributeKeys[i])
+                var value: string = jstr(this.otherAttributes.get(key))
+                if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
+                    jresult = jresult & jstr(key)
+                    jresult = jresult & jstr("=\"")
+                    jresult = jresult & jstr(value)
+                    jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.END)
+        jresult = jresult & jstr(this.body)
+        jresult = jresult & jstr(this.ENDTAG)
+        jresult = jresult & jstr(this.after)
+        return jresult
+
+when declared(newHtmlCellHook4):
+    newHtmlCellHook4 = proc (before: string, width: string, height: string, after: string): HtmlTag = newHtmlCell(before, width, height, after)
 

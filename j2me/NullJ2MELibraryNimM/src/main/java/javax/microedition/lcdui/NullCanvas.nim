@@ -40,16 +40,19 @@ method pointerDragged*(this: NullCanvas, x: int32, y: int32)
 method pointerPressed*(this: NullCanvas, x: int32, y: int32)
 method pointerReleased*(this: NullCanvas, x: int32, y: int32)
 
-var NullCanvas_NULL_CANVASValue: NullCanvas
-var NullCanvas_NULL_CANVASSet = false
+
+var NullCanvas_NULL_CANVASStaticValue: NullCanvas
+var NullCanvas_NULL_CANVASStaticSet = false
 proc NULL_CANVASStatic*(t: typedesc[NullCanvas]): NullCanvas =
-    if not NullCanvas_NULL_CANVASSet:
-        NullCanvas_NULL_CANVASSet = true
-        NullCanvas_NULL_CANVASValue = newNullCanvas()
-    NullCanvas_NULL_CANVASValue
+    if not NullCanvas_NULL_CANVASStaticSet:
+        NullCanvas_NULL_CANVASStaticSet = true
+        NullCanvas_NULL_CANVASStaticValue = newNullCanvas()
+    NullCanvas_NULL_CANVASStaticValue
+
 
 proc initNullCanvas*(this: NullCanvas) =
         initCanvas(this)
+        discard
         discard
 
 proc newNullCanvas*(): NullCanvas =
@@ -115,6 +118,11 @@ method pointerPressed*(this: NullCanvas, x: int32, y: int32) =
 
 method pointerReleased*(this: NullCanvas, x: int32, y: int32) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullCanvas() {.used.} =
+        discard NullCanvas.NULL_CANVASStatic
+
 
 when declared(newNullCanvasHook0):
     newNullCanvasHook0 = proc (): Canvas = newNullCanvas()

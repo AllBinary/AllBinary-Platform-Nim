@@ -23,6 +23,7 @@ type
 
 proc newGameEventHandlerUtil*(): GameEventHandlerUtil
 proc removeAllListeners*(t: typedesc[GameEventHandlerUtil])
+
 import org/allbinary/game/input/event/DownGameKeyEventHandler as DownGameKeyEventHandlerModule
 export DownGameKeyEventHandlerModule
 import org/allbinary/game/input/event/UpGameKeyEventHandler as UpGameKeyEventHandlerModule
@@ -39,4 +40,9 @@ proc newGameEventHandlerUtil*(): GameEventHandlerUtil =
 proc removeAllListeners*(t: typedesc[GameEventHandlerUtil]) =
         UpGameKeyEventHandler.getInstance().removeAllListeners()
         DownGameKeyEventHandler.getInstance().removeAllListeners()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameEventHandlerUtil() {.used.} =
+        GameEventHandlerUtil.removeAllListeners()
+
 

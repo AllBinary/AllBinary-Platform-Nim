@@ -1,37 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    CanvasTreeLabel* = ref object of JObject
+        label*: string
+
+proc newCanvasTreeLabel*(str: string): CanvasTreeLabel
+proc initCanvasTreeLabel*(this: CanvasTreeLabel, str: string)
+method toString*(this: CanvasTreeLabel): string {.discardable.}
 
 
 
-class CanvasTreeLabel:
-
-    def _init_fields(self) -> None:
-        self.label: str = None
+# Java field initializers run after the base initializer
+proc initFieldsCanvasTreeLabel(this: CanvasTreeLabel) =
     
+    discard
 
-    def __init__(self, str_: str) -> None:
-        self._init_fields()
-        self.label = str_
-    
+proc initCanvasTreeLabel*(this: CanvasTreeLabel, str: string) =
+        this.initFieldsCanvasTreeLabel()
+        this.label = str
 
-    def toString(self) -> str:
-        return self.label
+proc newCanvasTreeLabel*(str: string): CanvasTreeLabel =
+    result = CanvasTreeLabel()
+    initCanvasTreeLabel(result, str)
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: CanvasTreeLabel): string {.discardable.} =
+        return this.label
 

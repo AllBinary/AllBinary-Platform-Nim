@@ -43,6 +43,7 @@ method removeAllListeners*(this: TerrainEventHandler)
 method removeListener*(this: TerrainEventHandler, eventListenerInterface: EventListenerInterface)
 method fireEvent*(this: TerrainEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: TerrainEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
@@ -64,6 +65,7 @@ proc hashtable*(t: typedesc[TerrainEventHandler]): ABHashtable =
 proc `hashtable=`*(t: typedesc[TerrainEventHandler], value: ABHashtable) =
     TerrainEventHandler_hashtableSet = true
     TerrainEventHandler_hashtableValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTerrainEventHandler(this: TerrainEventHandler) =
@@ -116,6 +118,13 @@ method fireEvent*(this: TerrainEventHandler, eventObject: AllBinaryEventObject) 
 method process*(this: TerrainEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let terrainEventListenerInterface: TerrainEventListenerInterface = TerrainEventListenerInterface(JObject(eventListenerInterface))
         terrainEventListenerInterface.onTerrainEvent(TerrainEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckTerrainEventHandler() {.used.} =
+        TerrainEventHandler.init()
+        discard TerrainEventHandler.getInstance(default(JObject))
+        discard TerrainEventHandler.hashtable
+
 
 when declared(newTerrainEventHandlerHook0):
     newTerrainEventHandlerHook0 = proc (): BasicEventHandler = newTerrainEventHandler()

@@ -60,3 +60,9 @@ proc getInstance*(t: typedesc[ShaderInitializer]): ShaderInitializer {.discardab
 method init*(this: ShaderInitializer, gl: GL10, shader: JArray[Shader], attributeArray: JArray[string]): int32 {.base, discardable.} =
         return -1
 
+when defined(jStaticCheck):
+    proc jStaticCheckShaderInitializer() {.used.} =
+        discard ShaderInitializer.getInstance()
+        discard ShaderInitializer.instance
+
+

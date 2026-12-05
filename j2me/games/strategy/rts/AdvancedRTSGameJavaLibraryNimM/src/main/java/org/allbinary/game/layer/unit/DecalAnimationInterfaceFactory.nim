@@ -66,3 +66,9 @@ method getAnimationFactory*(this: DecalAnimationInterfaceFactory, basicGameResou
             animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance()
         return animationInterfaceFactoryInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckDecalAnimationInterfaceFactory() {.used.} =
+        discard DecalAnimationInterfaceFactory.getInstance()
+        discard DecalAnimationInterfaceFactory.instance
+
+

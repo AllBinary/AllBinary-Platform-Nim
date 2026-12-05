@@ -1,35 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    LogData* = ref object of JObject
+        MAX*: int64
+        extension*: string
+        backupFileExt*: string
+        ALLBINARY*: string
+        NAME*: string
+        DESCRIPTION*: string
+
+proc newLogData*(): LogData
+
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsLogData(this: LogData) =
+    this.MAX = 5000000'i64
+    this.extension = "log"
+    this.backupFileExt = jstr(jstr(jstr(AbPathData.getInstance().EXTENSION_SEP) & jstr("bak")) & jstr(AbPathData.getInstance().EXTENSION_SEP)) & jstr("txt")
+    this.ALLBINARY = "allbinary"
+    this.NAME = "LOG_NAME"
+    this.DESCRIPTION = "LOG_DESCRIPTION"
+    discard
 
-class LogData:
+proc initLogData*(this: LogData) =
+    this.initFieldsLogData()
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        self.MAX: int = 5000000
-        self.extension: str = "log"
-        self.backupFileExt: str = str(AbPathData.getInstance().EXTENSION_SEP) + "bak" + str(AbPathData.getInstance().EXTENSION_SEP) + "txt"
-        self.ALLBINARY: str = "allbinary"
-        self.NAME: str = "LOG_NAME"
-        self.DESCRIPTION: str = "LOG_DESCRIPTION"
-
-    def __init__(self) -> None:
-        self._init_fields()
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-
+proc newLogData*(): LogData =
+    result = LogData()
+    initLogData(result)
 

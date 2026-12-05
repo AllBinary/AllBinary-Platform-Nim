@@ -35,6 +35,7 @@ type
 
 proc newBasicGroupFactory*(): BasicGroupFactory
 proc getInstance*(t: typedesc[BasicGroupFactory]): BasicGroupFactory {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -48,6 +49,7 @@ proc instance*(t: typedesc[BasicGroupFactory]): JObject =
 proc `instance=`*(t: typedesc[BasicGroupFactory], value: JObject) =
     BasicGroupFactory_instanceSet = true
     BasicGroupFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicGroupFactory(this: BasicGroupFactory) =
@@ -74,4 +76,10 @@ proc getInstance*(t: typedesc[BasicGroupFactory]): BasicGroupFactory {.discardab
         if BasicGroupFactory.instance == NullUtil.getInstance().NULL_OBJECT:
             BasicGroupFactory.instance = newBasicGroupFactory()
         return BasicGroupFactory(JObject(BasicGroupFactory.instance))
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicGroupFactory() {.used.} =
+        discard BasicGroupFactory.getInstance()
+        discard BasicGroupFactory.instance
+
 

@@ -31,6 +31,7 @@ proc newDestroyableSimpleBehavior*(ownerLayer: CollidableCompositeLayer): Destro
 proc initDestroyableSimpleBehavior*(this: DestroyableSimpleBehavior, ownerLayer: CollidableCompositeLayer)
 method isDestroyed*(this: DestroyableSimpleBehavior): bool {.discardable.}
 method setDestroyed*(this: DestroyableSimpleBehavior, destroyed: bool)
+
 import org/allbinary/game/combat/destroy/DestroyedLayerProcessor as DestroyedLayerProcessorModule
 export DestroyedLayerProcessorModule
 

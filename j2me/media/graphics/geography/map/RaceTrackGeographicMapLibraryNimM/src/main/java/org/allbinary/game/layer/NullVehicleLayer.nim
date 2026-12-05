@@ -202,3 +202,8 @@ method paint*(this: NullVehicleLayer, graphics: Graphics) =
 method paintThreed*(this: NullVehicleLayer, graphics: Graphics) =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullVehicleLayer() {.used.} =
+        discard NullVehicleLayer.NULL_VEHICLE_LAYERStatic
+
+

@@ -54,6 +54,7 @@ method getColor*(this: MotionGestureConfiguration): BasicColor {.base, discardab
 method setColor*(this: MotionGestureConfiguration, color: BasicColor) {.base.}
 method getMouseButtonMask*(this: MotionGestureConfiguration): int32 {.base, discardable.}
 method setMouseButtonMask*(this: MotionGestureConfiguration, mouseButtonMask: int32) {.base.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/input/motion/gesture/MotionGestureToMotionGestureActionAssociation as MotionGestureToMotionGestureActionAssociationModule

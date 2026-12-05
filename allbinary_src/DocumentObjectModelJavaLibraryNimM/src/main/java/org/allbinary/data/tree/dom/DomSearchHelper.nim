@@ -1,90 +1,99 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+
+type
+    DomSearchHelper* = ref object of JObject
+
+proc newDomSearchHelper*(): DomSearchHelper
+proc initDomSearchHelper*(this: DomSearchHelper)
+proc getNodeNoThrow*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): Node {.discardable.}
+proc getNode*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): Node {.discardable.}
+proc getChildNodeList*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): NodeList {.discardable.}
+proc getAllNodes*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): BasicArrayList {.discardable.}
+proc getAllNodesNoThrow*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
+proc initDomSearchHelper*(this: DomSearchHelper) =
+        discard
+        discard
 
-class DomSearchHelper:
-    
+proc newDomSearchHelper*(): DomSearchHelper =
+    result = DomSearchHelper()
+    initDomSearchHelper(result)
 
-    def __init__(self) -> None:
-        pass
-    
+proc getNodeNoThrow*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): Node {.discardable.} =
+        let numberOfNodes: int32 = nodeList.getLength()
+        block:
+            var index: int32 = 0
+            while index < numberOfNodes:
+                defer: index = index +% 1
+                let node: Node = nodeList.item(index)
+                if node.getNodeName().compareTo(nodeName) == 0:
+                    return node
+        return nil
 
-    @staticmethod
-    def getNodeNoThrow(nodeName: str, nodeList: NodeList) -> Node:
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        numberOfNodes: int = nodeList.getLength()
-        for index in range(0, numberOfNodes):
-            node: Node = nodeList.item(index)
-            if node.getNodeName().compareTo(nodeName) == 0:
-                return node
-        return None
-    
-
-    # throws Exception
-    @staticmethod
-    def getNode(nodeName: str, nodeList: NodeList) -> Node:
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        node: Node = DomSearchHelper.getNodeNoThrow(nodeName, nodeList)
-        if node is not None:
+proc getNode*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): Node {.discardable.} =
+        var node: Node = DomSearchHelper.getNodeNoThrow(nodeName, nodeList)
+        if (not jIsNil(node)):
             return node
         else:
-            raise Exception(nodeName + " Node Not Found in search")
-    
+            raise newJException("Exception", jstr(nodeName) & jstr(" Node Not Found in search"))
 
-    # throws Exception
-    @staticmethod
-    def getChildNodeList(nodeName: str, nodeList: NodeList) -> NodeList:
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        node: Node = DomSearchHelper.getNode(nodeName, nodeList)
+proc getChildNodeList*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): NodeList {.discardable.} =
+        var node: Node = DomSearchHelper.getNode(nodeName, nodeList)
         return node.getChildNodes()
-    
 
-    # throws Exception
-    @staticmethod
-    def getAllNodes(nodeName: str, nodeList: NodeList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.NodeList import NodeList
-        vector: BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
-        if vector is None:
-            raise Exception(nodeName + " Node Not Found in search")
+proc getAllNodes*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): BasicArrayList {.discardable.} =
+        var vector: BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
+        if (jIsNil(vector)):
+            raise newJException("Exception", jstr(nodeName) & jstr(" Node Not Found in search"))
         else:
             return vector
-    
 
-    @staticmethod
-    def getAllNodesNoThrow(nodeName: str, nodeList: NodeList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        nodeVector: BasicArrayList = BasicArrayListD()
-        numberOfNodes: int = nodeList.getLength()
-        for index in range(0, numberOfNodes):
-            node: Node = nodeList.item(index)
-            if node.getNodeName().compareTo(nodeName) == 0:
-                nodeVector.add(node)
+proc getAllNodesNoThrow*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): BasicArrayList {.discardable.} =
+        var nodeVector: BasicArrayList = newBasicArrayListD()
+        var numberOfNodes: int32 = nodeList.getLength()
+        block:
+            var index: int32 = 0
+            while index < numberOfNodes:
+                defer: index = index +% 1
+                var node: Node = nodeList.item(index)
+                if node.getNodeName().compareTo(nodeName) == 0:
+                    nodeVector.add(node)
         return nodeVector
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+
+when defined(jStaticCheck):
+    proc jStaticCheckDomSearchHelper() {.used.} =
+        discard DomSearchHelper.getNodeNoThrow(default(string), default(NodeList))
+        discard DomSearchHelper.getNode(default(string), default(NodeList))
+        discard DomSearchHelper.getChildNodeList(default(string), default(NodeList))
+        discard DomSearchHelper.getAllNodes(default(string), default(NodeList))
+        discard DomSearchHelper.getAllNodesNoThrow(default(string), default(NodeList))
 
 

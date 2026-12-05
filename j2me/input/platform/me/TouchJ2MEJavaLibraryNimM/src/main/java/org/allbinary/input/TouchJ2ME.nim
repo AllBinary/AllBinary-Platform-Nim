@@ -34,6 +34,7 @@ proc initTouchJ2ME*(this: TouchJ2ME)
 method pointerDragged*(this: TouchJ2ME, x: int32, y: int32) {.base.}
 method pointerPressed*(this: TouchJ2ME, x: int32, y: int32) {.base.}
 method pointerReleased*(this: TouchJ2ME, x: int32, y: int32) {.base.}
+
 import org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler as BasicMotionGesturesHandlerModule
 export BasicMotionGesturesHandlerModule
 import org/allbinary/input/motion/gesture/observer/GameMotionGestureListener as GameMotionGestureListenerModule

@@ -27,6 +27,7 @@ proc initLockableFeature*(this: LockableFeature, name: string)
 method getName*(this: LockableFeature): string {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLockableFeature(this: LockableFeature) =
     

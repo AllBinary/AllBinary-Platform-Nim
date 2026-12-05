@@ -27,6 +27,7 @@ type
 
 proc newFallingPickupLayerFactory*(): FallingPickupLayerFactory
 method getInstance*(this: FallingPickupLayerFactory): AllBinaryLayer {.discardable.}
+
 import org/allbinary/game/multiplayer/layer/RemoteInfo as RemoteInfoModule
 export RemoteInfoModule
 import org/allbinary/game/ag/layer/pickup/FallingPickupLayer as FallingPickupLayerModule

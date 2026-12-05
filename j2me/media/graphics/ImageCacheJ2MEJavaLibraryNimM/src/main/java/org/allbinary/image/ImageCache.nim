@@ -19,6 +19,7 @@
 import allbinary_java
 import java/lang/Thread as ThreadModule
 export ThreadModule
+import java/lang/ClassLoader as ClassLoaderModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
 import javax/microedition/lcdui/Image as ImageModule
@@ -45,6 +46,7 @@ method loadImageForAnimation*(this: ImageCache) {.base.}
 method progressEnded*(this: ImageCache) {.base.}
 method runTask*(this: ImageCache) {.base.}
 method isLazy*(this: ImageCache): bool {.base, discardable.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -67,6 +69,7 @@ proc NULL_IMAGE_CACHE*(t: typedesc[ImageCache]): ImageCache =
         ImageCache_NULL_IMAGE_CACHESet = true
         ImageCache_NULL_IMAGE_CACHEValue = newImageCache()
     ImageCache_NULL_IMAGE_CACHEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsImageCache(this: ImageCache) =
@@ -94,7 +97,7 @@ method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                if (jSame(resourceStringArray[index], key)):
+                if resourceStringArray[index] == key:
                     return index
         this.logUtil.putF(newStringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.RUN)
         raise newJException("RuntimeException", "")
@@ -103,7 +106,7 @@ method get*(this: ImageCache, caller: string, width: int32, height: int32): Imag
         var foundIndex: int32 = this.getIndexWH(width, height)
         var image: Image = this.getFromAvailable(foundIndex, width, height)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
-            this.volume = this.volume + width *% height
+            this.volume = this.volume + (width *% height)
             if this.volume > 32000:
                 this.tsUtil.gc()
                 this.volume = 0
@@ -154,6 +157,11 @@ method runTask*(this: ImageCache) {.base.} =
 
 method isLazy*(this: ImageCache): bool {.base, discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageCache() {.used.} =
+        discard ImageCache.NULL_IMAGE_CACHE
+
 
 when declared(newImageCacheHook0):
     newImageCacheHook0 = proc (): ImageCacheBase = newImageCache()

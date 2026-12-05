@@ -40,6 +40,7 @@ type
 proc newDirectionFactory*(): DirectionFactory
 proc initDirectionFactory*(this: DirectionFactory)
 proc getInstance*(t: typedesc[DirectionFactory]): DirectionFactory {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
@@ -54,6 +55,7 @@ proc instance*(t: typedesc[DirectionFactory]): DirectionFactory =
         DirectionFactory_instanceSet = true
         DirectionFactory_instanceValue = newDirectionFactory()
     DirectionFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDirectionFactory(this: DirectionFactory) =
@@ -91,4 +93,10 @@ proc initDirectionFactory*(this: DirectionFactory) =
 proc newDirectionFactory*(): DirectionFactory =
     result = DirectionFactory()
     initDirectionFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDirectionFactory() {.used.} =
+        discard DirectionFactory.getInstance()
+        discard DirectionFactory.instance
+
 

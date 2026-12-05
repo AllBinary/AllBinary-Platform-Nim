@@ -43,6 +43,7 @@ method getBestScore*(this: ScoreComparator): int64 {.base, discardable.}
 method compare*(this: ScoreComparator, recordOne: JArray[int8], recordTwo: JArray[int8]): int32 {.discardable.}
 method getHighTooLow*(this: ScoreComparator, scoreOne: int64, scoreTwo: int64): int32 {.base, discardable.}
 method getLowTooHigh*(this: ScoreComparator, scoreOne: int64, scoreTwo: int64): int32 {.base, discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
@@ -62,7 +63,7 @@ proc newScoreComparator*(isHighestBest: bool): ScoreComparator =
     initScoreComparator(result, isHighestBest)
 
 method getBestScore*(this: ScoreComparator): int64 {.base, discardable.} =
-        return (if this.isHighestBest: Long.MAX_VALUE else: 0)
+        return (if this.isHighestBest: Long.MAX_VALUE else: int64(0))
 
 method compare*(this: ScoreComparator, recordOne: JArray[int8], recordTwo: JArray[int8]): int32 {.discardable.} =
         let byteArrayInputStreamOne: ByteArrayInputStream = newByteArrayInputStream(recordOne)

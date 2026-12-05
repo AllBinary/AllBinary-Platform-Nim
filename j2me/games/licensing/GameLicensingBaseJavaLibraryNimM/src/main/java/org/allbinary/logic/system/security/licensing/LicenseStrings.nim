@@ -25,6 +25,7 @@ type
 proc newLicenseStrings*(): LicenseStrings
 proc getInstance*(t: typedesc[LicenseStrings]): LicenseStrings {.discardable.}
 
+
 var LicenseStrings_instanceValue: LicenseStrings
 var LicenseStrings_instanceSet = false
 proc instance*(t: typedesc[LicenseStrings]): LicenseStrings =
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[LicenseStrings]): LicenseStrings =
         LicenseStrings_instanceSet = true
         LicenseStrings_instanceValue = newLicenseStrings()
     LicenseStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLicenseStrings(this: LicenseStrings) =
@@ -47,4 +49,10 @@ proc newLicenseStrings*(): LicenseStrings =
 
 proc getInstance*(t: typedesc[LicenseStrings]): LicenseStrings {.discardable.} =
         return LicenseStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseStrings() {.used.} =
+        discard LicenseStrings.getInstance()
+        discard LicenseStrings.instance
+
 

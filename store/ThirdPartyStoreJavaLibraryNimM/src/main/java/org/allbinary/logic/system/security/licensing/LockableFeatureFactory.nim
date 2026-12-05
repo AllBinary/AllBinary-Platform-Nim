@@ -27,6 +27,7 @@ type
 proc newLockableFeatureFactory*(): LockableFeatureFactory
 proc getInstance*(t: typedesc[LockableFeatureFactory]): LockableFeatureFactory {.discardable.}
 method getList*(this: LockableFeatureFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[LockableFeatureFactory]): LockableFeatureFactory =
         LockableFeatureFactory_instanceSet = true
         LockableFeatureFactory_instanceValue = newLockableFeatureFactory()
     LockableFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLockableFeatureFactory(this: LockableFeatureFactory) =
@@ -55,4 +57,10 @@ proc getInstance*(t: typedesc[LockableFeatureFactory]): LockableFeatureFactory {
 
 method getList*(this: LockableFeatureFactory): BasicArrayList {.base, discardable.} =
         return this.list
+
+when defined(jStaticCheck):
+    proc jStaticCheckLockableFeatureFactory() {.used.} =
+        discard LockableFeatureFactory.getInstance()
+        discard LockableFeatureFactory.instance
+
 

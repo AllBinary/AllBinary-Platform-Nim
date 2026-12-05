@@ -1,49 +1,59 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.advertisements
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/advertisements/StoreFrontAdvertisementsStatisticsInterface as StoreFrontAdvertisementsStatisticsInterfaceModule
+export StoreFrontAdvertisementsStatisticsInterfaceModule
 
-from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
+type
+    StoreFrontAdvertisementsStatistics* = ref object of StoreFrontAdvertisementsStatisticsInterface
+
+proc newStoreFrontAdvertisementsStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontAdvertisementsStatistics
+proc initStoreFrontAdvertisementsStatistics*(this: StoreFrontAdvertisementsStatistics, storeFrontInterface: StoreFrontInterface)
+method toHashMap*(this: StoreFrontAdvertisementsStatistics): HashMap {.discardable.}
+method toVector*(this: StoreFrontAdvertisementsStatistics): BasicArrayList {.discardable.}
+method getKey*(this: StoreFrontAdvertisementsStatistics): JObject {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
 
 
-class StoreFrontAdvertisementsStatistics(StoreFrontAdvertisementsStatisticsInterface):
-    
+proc initStoreFrontAdvertisementsStatistics*(this: StoreFrontAdvertisementsStatistics, storeFrontInterface: StoreFrontInterface) =
+        discard
+        discard
 
-    def __init__(self, storeFrontInterface: StoreFrontInterface) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        pass
-    
+proc newStoreFrontAdvertisementsStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontAdvertisementsStatistics =
+    result = StoreFrontAdvertisementsStatistics()
+    initStoreFrontAdvertisementsStatistics(result, storeFrontInterface)
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
+method toHashMap*(this: StoreFrontAdvertisementsStatistics): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
         return hashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return None
-    
+method toVector*(this: StoreFrontAdvertisementsStatistics): BasicArrayList {.discardable.} =
+        return nil
 
-    def getKey(self) -> object:
-        return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-
+method getKey*(this: StoreFrontAdvertisementsStatistics): JObject {.discardable.} =
+        return nil
 

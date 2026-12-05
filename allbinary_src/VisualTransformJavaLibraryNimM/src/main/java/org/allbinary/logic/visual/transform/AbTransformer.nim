@@ -1,98 +1,114 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import java/io/StringBufferInputStream as StringBufferInputStreamModule
+export StringBufferInputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/visual/transform/BasicTransformerInterface as BasicTransformerInterfaceModule
+export BasicTransformerInterfaceModule
 
-from org.allbinary.logic.visual.transform.BasicTransformerInterface import BasicTransformerInterface
+type
+    AbTransformer* = ref object of BasicTransformerInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        transformInfoInterface*: TransformInfoInterface
+        inputStream*: InputStream
+        uriResolver*: URIResolver
+
+proc newAbTransformer*(transformInfoInterface: TransformInfoInterface): AbTransformer
+proc initAbTransformer*(this: AbTransformer, transformInfoInterface: TransformInfoInterface)
+method getTransformInfoInterface*(this: AbTransformer): TransformInfoInterface {.discardable.}
+method setInputStream*(this: AbTransformer, inputStream: InputStream)
+method setURIResolver*(this: AbTransformer, uriResolver: URIResolver)
+method getInputStream*(this: AbTransformer): InputStream {.discardable.}
+method getURIResolver*(this: AbTransformer): URIResolver {.discardable.}
+method getStreamSource*(this: AbTransformer): StreamSource {.discardable.}
+method translate*(this: AbTransformer, xmlDocumentStr: string): string {.discardable.}
+
+import org/allbinary/data/tree/dom/XslHelper as XslHelperModule
+export XslHelperModule
+import org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGenerator as TransformInfoObjectConfigGeneratorModule
+export TransformInfoObjectConfigGeneratorModule
+import org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGeneratorFactory as TransformInfoObjectConfigGeneratorFactoryModule
+export TransformInfoObjectConfigGeneratorFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AbTransformer(BasicTransformerInterface):
-
-    def _init_fields(self) -> None:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.transformInfoInterface: TransformInfoInterface = None
-        self.inputStream: InputStream = None
-        self.uriResolver: URIResolver = None
+# Java field initializers run after the base initializer
+proc initFieldsAbTransformer(this: AbTransformer) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
     
-
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return self.transformInfoInterface
     
+    discard
 
-    def setInputStream(self, inputStream: InputStream) -> None:
-        from java.io.InputStream import InputStream
-        self.inputStream = inputStream
-    
+proc initAbTransformer*(this: AbTransformer, transformInfoInterface: TransformInfoInterface) =
+        this.initFieldsAbTransformer()
+        this.transformInfoInterface = transformInfoInterface
 
-    def setURIResolver(self, uriResolver: URIResolver) -> None:
-        self.uriResolver = uriResolver
-    
+proc newAbTransformer*(transformInfoInterface: TransformInfoInterface): AbTransformer =
+    result = AbTransformer()
+    initAbTransformer(result, transformInfoInterface)
 
-    def getInputStream(self) -> InputStream:
-        from java.io.InputStream import InputStream
-        return self.inputStream
-    
+method getTransformInfoInterface*(this: AbTransformer): TransformInfoInterface {.discardable.} =
+        return this.transformInfoInterface
 
-    def getURIResolver(self) -> URIResolver:
-        return self.uriResolver
-    
+method setInputStream*(this: AbTransformer, inputStream: InputStream) =
+        this.inputStream = inputStream
 
-    def getStreamSource(self) -> StreamSource:
-        return StreamSource(self.getInputStream())
-    
+method setURIResolver*(this: AbTransformer, uriResolver: URIResolver) =
+        this.uriResolver = uriResolver
 
-    # throws Exception
-    def translate(self, xmlDocumentStr: str) -> str:
-        from org.allbinary.data.tree.dom.XslHelper import XslHelper
-        from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator import TransformInfoObjectConfigGenerator
-        from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory import TransformInfoObjectConfigGeneratorFactory
+method getInputStream*(this: AbTransformer): InputStream {.discardable.} =
+        return this.inputStream
+
+method getURIResolver*(this: AbTransformer): URIResolver {.discardable.} =
+        return this.uriResolver
+
+method getStreamSource*(this: AbTransformer): StreamSource {.discardable.} =
+        return newStreamSource(this.getInputStream())
+
+method translate*(this: AbTransformer, xmlDocumentStr: string): string {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XMLLOGGING):
-                self.logUtil.putF("xml: \n" + xmlDocumentStr, self, "translate(String xmlDocumentStr)")
-            if self.getURIResolver() is None:
-                raise Exception("No URIResolver")
-            result: str = XslHelper.getInstance().translate(self.getURIResolver(), StreamSource(self.getInputStream()), StreamSource(StringBufferInputStream(xmlDocumentStr)))
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGING):
-                self.logUtil.putF("translated xml: " + result, self, "translate(String xmlDocumentStr)")
-            transformInfoObjectConfigGeneratorInterface: TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(self.getTransformInfoInterface())
-            return transformInfoObjectConfigGeneratorInterface.process(result)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.transformInfoInterface.log(), self, "translate(document)", e)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING):
+                this.logUtil.putF(jstr("xml: \n") & jstr(xmlDocumentStr), this, "translate(String xmlDocumentStr)")
+            if (jIsNil(this.getURIResolver())):
+                raise newJException("Exception", "No URIResolver")
+            var jresult: string = XslHelper.getInstance().translate(this.getURIResolver(), newStreamSource(this.getInputStream()), newStreamSource(newStringBufferInputStream(xmlDocumentStr)))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGING):
+                this.logUtil.putF(jstr("translated xml: ") & jstr(jresult), this, "translate(String xmlDocumentStr)")
+            var transformInfoObjectConfigGeneratorInterface: TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(this.getTransformInfoInterface())
+            return transformInfoObjectConfigGeneratorInterface.process(jresult)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put(this.transformInfoInterface.log(), this, "translate(document)", e)
             raise e
-# from java.io.InputStream import InputStream
-# from java.io.StringBufferInputStream import StringBufferInputStream
-# from javax.xml.transform.URIResolver import URIResolver
-# from javax.xml.transform.stream.StreamSource import StreamSource
-# from org.allbinary.data.tree.dom.XslHelper import XslHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator import TransformInfoObjectConfigGenerator
-# from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory import TransformInfoObjectConfigGeneratorFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-
 

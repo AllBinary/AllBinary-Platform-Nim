@@ -29,6 +29,7 @@ type
 
 proc newTimedVectorAnimationFactory*(): TimedVectorAnimationFactory
 method getInstance*(this: TimedVectorAnimationFactory, points: JArray[JArray[JArray[int32]]], basicColor: BasicColor): VectorAnimation {.discardable.}
+
 import org/allbinary/animation/TimedVectorAnimation as TimedVectorAnimationModule
 export TimedVectorAnimationModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule

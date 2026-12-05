@@ -43,3 +43,8 @@ proc newPlayersSingletonFactory*(): PlayersSingletonFactory =
     result = PlayersSingletonFactory()
     initPlayersSingletonFactory(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckPlayersSingletonFactory() {.used.} =
+        discard PlayersSingletonFactory.total
+
+

@@ -1,146 +1,172 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.bodies
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    GenericBodyValidation* = ref object of Validation
+        logUtil*: LogUtil
+        body*: string
+
+converter jAsDomNodeInterface*(value: GenericBodyValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newGenericBodyValidation*(): GenericBodyValidation
+proc newGenericBodyValidation*(document: Document): GenericBodyValidation
+proc newGenericBodyValidation*(hashMap: HashMap): GenericBodyValidation
+proc initGenericBodyValidation*(this: GenericBodyValidation)
+proc initGenericBodyValidation*(this: GenericBodyValidation, document: Document)
+proc initGenericBodyValidation*(this: GenericBodyValidation, hashMap: HashMap)
+method getFormData*(this: GenericBodyValidation, hashMap: HashMap) {.base.}
+method isValid*(this: GenericBodyValidation): bool {.discardable.}
+method validationInfo*(this: GenericBodyValidation): string {.discardable.}
+method toValidationInfoDoc*(this: GenericBodyValidation): Document {.discardable.}
+method toValidationInfoNode*(this: GenericBodyValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: GenericBodyValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/data/tree/dom/DomData as DomDataModule
+export DomDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/communication/sql/AbSqlData as AbSqlDataModule
+export AbSqlDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/template/customizer/bodies/BodyData as BodyDataModule
+export BodyDataModule
 
 
-class GenericBodyValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.body: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsGenericBodyValidation(this: GenericBodyValidation) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        super().__init__()
-        self._init_fields()
-        self.body = StringUtil.getInstance().EMPTY_STRING
-    
+proc initGenericBodyValidation*(this: GenericBodyValidation) =
+        initValidation(this)
+        this.initFieldsGenericBodyValidation()
+        this.body = StringUtil.getInstance().EMPTY_STRING
 
-    def _constructor1(self, document: Document) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.data.tree.dom.DomData import DomData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__()
-        self._init_fields()
-        nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
-        for index in range(0, nodeList.getLength()):
-            aBodyNode: Node = nodeList.item(index)
-            aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode.getChildNodes())
-            self.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
-    
+proc newGenericBodyValidation*(): GenericBodyValidation =
+    result = GenericBodyValidation()
+    initGenericBodyValidation(result)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        self.getFormData(hashMap)
-    
+proc initGenericBodyValidation*(this: GenericBodyValidation, document: Document) =
+        initValidation(this)
+        this.initFieldsGenericBodyValidation()
+        var nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var aBodyNode: Node = nodeList.item(index)
+                var aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode.getChildNodes())
+                this.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
 
-    # throws Exception
-    def getFormData(self, hashMap: HashMap) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from java.util.HashMap import HashMap
-        self.body = hashMap.get(BodyData.getInstance().NAME)
-    
+proc newGenericBodyValidation*(document: Document): GenericBodyValidation =
+    result = GenericBodyValidation()
+    initGenericBodyValidation(result, document)
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+proc initGenericBodyValidation*(this: GenericBodyValidation, hashMap: HashMap) =
+        initValidation(this)
+        this.initFieldsGenericBodyValidation()
+        this.getFormData(hashMap)
+
+proc newGenericBodyValidation*(hashMap: HashMap): GenericBodyValidation =
+    result = GenericBodyValidation()
+    initGenericBodyValidation(result, hashMap)
+
+method getFormData*(this: GenericBodyValidation, hashMap: HashMap) {.base.} =
+        this.body = jstr(hashMap.get(BodyData.getInstance().NAME))
+
+method isValid*(this: GenericBodyValidation): bool {.discardable.} =
         try:
-            isValid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            if not StringValidationUtil.getInstance().isValidNotRequired(self.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB):
-                isValid = False
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("BodyValidation: " + str(isValid), self, self.commonStrings.IS_VALID)
+            var isValid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
+            if (not StringValidationUtil.getInstance().isValidNotRequired(this.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB)):
+                isValid = false
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("BodyValidation: ") & jstr(isValid), this, this.commonStrings.IS_VALID)
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: GenericBodyValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if True:
+            var stringBuffer: StringMaker = newStringMaker()
+            block:
                 stringBuffer.append("Error: Data submitted is < ")
-                stringBuffer.appendint(int(BodyData.getInstance().MIN))
+                stringBuffer.appendint(BodyData.getInstance().MIN)
                 stringBuffer.append(" or > ")
-                stringBuffer.appendint(int(AbSqlData.MAXBLOB))
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+                stringBuffer.appendint(AbSqlData.MAXBLOB)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: GenericBodyValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: GenericBodyValidation, document: Document): Node {.discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
+method toXmlNode*(this: GenericBodyValidation, document: Document): Node {.base, discardable.} =
+        var node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, this.body)
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomData import DomData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
 
+when declared(newGenericBodyValidationHook0):
+    newGenericBodyValidationHook0 = proc (): Validation = newGenericBodyValidation()
+
+when declared(newGenericBodyValidationHook1):
+    newGenericBodyValidationHook1 = proc (document: Document): Validation = newGenericBodyValidation(document)
+
+when declared(newGenericBodyValidationHook1):
+    newGenericBodyValidationHook1 = proc (hashMap: HashMap): Validation = newGenericBodyValidation(hashMap)
 

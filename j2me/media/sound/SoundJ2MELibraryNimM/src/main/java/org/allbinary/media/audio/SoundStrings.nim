@@ -30,6 +30,7 @@ type
 proc newSoundStrings*(): SoundStrings
 proc getInstance*(t: typedesc[SoundStrings]): SoundStrings {.discardable.}
 
+
 var SoundStrings_instanceValue: SoundStrings
 var SoundStrings_instanceSet = false
 proc instance*(t: typedesc[SoundStrings]): SoundStrings =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[SoundStrings]): SoundStrings =
         SoundStrings_instanceSet = true
         SoundStrings_instanceValue = newSoundStrings()
     SoundStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSoundStrings(this: SoundStrings) =
@@ -57,4 +59,10 @@ proc newSoundStrings*(): SoundStrings =
 
 proc getInstance*(t: typedesc[SoundStrings]): SoundStrings {.discardable.} =
         return SoundStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckSoundStrings() {.used.} =
+        discard SoundStrings.getInstance()
+        discard SoundStrings.instance
+
 

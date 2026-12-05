@@ -1,52 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.api1
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/android/ActivityFractureUtil as ActivityFractureUtilModule
+export ActivityFractureUtilModule
+import android/app/Activity as ActivityModule
+export ActivityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.ActivityFractureUtil import ActivityFractureUtil
+type
+    ActivityFractureUtilAPI1* = ref object of ActivityFractureUtil
+
+proc newActivityFractureUtilAPI1*(): ActivityFractureUtilAPI1
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI1]): ActivityFractureUtilAPI1 {.discardable.}
+method process*(this: ActivityFractureUtilAPI1, activity: Activity)
+method setFullScreen*(this: ActivityFractureUtilAPI1, activity: Activity)
+
+import android/view/WindowManager as WindowManagerModule
+export WindowManagerModule
+
+var ActivityFractureUtilAPI1_instanceValue: ActivityFractureUtilAPI1
+var ActivityFractureUtilAPI1_instanceSet = false
+proc instance*(t: typedesc[ActivityFractureUtilAPI1]): ActivityFractureUtilAPI1 =
+    if not ActivityFractureUtilAPI1_instanceSet:
+        ActivityFractureUtilAPI1_instanceSet = true
+        ActivityFractureUtilAPI1_instanceValue = newActivityFractureUtilAPI1()
+    ActivityFractureUtilAPI1_instanceValue
 
 
-class ActivityFractureUtilAPI1(ActivityFractureUtil):
-    instance: ActivityFractureUtilAPI1 = None
+proc initActivityFractureUtilAPI1*(this: ActivityFractureUtilAPI1) =
+    initActivityFractureUtil(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newActivityFractureUtilAPI1*(): ActivityFractureUtilAPI1 =
+    result = ActivityFractureUtilAPI1()
+    initActivityFractureUtilAPI1(result)
 
-    @staticmethod
-    def getInstance() -> ActivityFractureUtilAPI1:
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI1]): ActivityFractureUtilAPI1 {.discardable.} =
         return ActivityFractureUtilAPI1.instance
-    
 
-    # throws Exception
-    def process(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        pass
-    
+method process*(this: ActivityFractureUtilAPI1, activity: Activity) =
+        discard
 
-    def setFullScreen(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        from android.view.WindowManager import WindowManager
+method setFullScreen*(this: ActivityFractureUtilAPI1, activity: Activity) =
         activity.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
-# from android.app.Activity import Activity
-# from android.view.WindowManager import WindowManager
+
+when defined(jStaticCheck):
+    proc jStaticCheckActivityFractureUtilAPI1() {.used.} =
+        discard ActivityFractureUtilAPI1.getInstance()
+        discard ActivityFractureUtilAPI1.instance
 
 
-def _ActivityFractureUtilAPI1_instance() -> object:
-    return ActivityFractureUtilAPI1()
-
-lazy_static(ActivityFractureUtilAPI1, "instance", _ActivityFractureUtilAPI1_instance)
+when declared(newActivityFractureUtilAPI1Hook0):
+    newActivityFractureUtilAPI1Hook0 = proc (): ActivityFractureUtil = newActivityFractureUtilAPI1()
 

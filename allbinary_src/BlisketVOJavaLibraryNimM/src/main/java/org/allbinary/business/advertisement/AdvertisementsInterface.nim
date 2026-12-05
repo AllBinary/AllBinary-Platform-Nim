@@ -1,94 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/advertisement/AdvertisementInterface as AdvertisementInterfaceModule
+export AdvertisementInterfaceModule
+
+type
+    AdvertisementsInterface* = ref object of JObject
+
+proc newAdvertisementsInterface*(): AdvertisementsInterface = AdvertisementsInterface()
 
 
 
-# Java interface
-class AdvertisementsInterface:
-    
+method add*(this: AdvertisementsInterface, advertisementInterface: AdvertisementInterface) {.base.} =
+        raise newJException("AbstractMethodError", "add")
 
-    def add(self, advertisementInterface: AdvertisementInterface) -> None:
-        raise NotImplementedError()
-    
+method get*(this: AdvertisementsInterface, index: int32): AdvertisementInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    def get(self, index: int) -> AdvertisementInterface:
-        raise NotImplementedError()
-    
+method getCurrentPageNum*(this: AdvertisementsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentPageNum")
 
-    def getCurrentPageNum(self) -> int:
-        raise NotImplementedError()
-    
+method getErrorDescription*(this: AdvertisementsInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getErrorDescription")
 
-    def getErrorDescription(self) -> str:
-        raise NotImplementedError()
-    
+method getErrorNum*(this: AdvertisementsInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getErrorNum")
 
-    def getErrorNum(self) -> str:
-        raise NotImplementedError()
-    
+method getNumberOfPosters*(this: AdvertisementsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNumberOfPosters")
 
-    def getNumberOfPosters(self) -> int:
-        raise NotImplementedError()
-    
+method getNumberOfProductsInPage*(this: AdvertisementsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNumberOfProductsInPage")
 
-    def getNumberOfProductsInPage(self) -> int:
-        raise NotImplementedError()
-    
+method getStatusCode*(this: AdvertisementsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStatusCode")
 
-    def getStatusCode(self) -> int:
-        raise NotImplementedError()
-    
+method getTotalNumberOfProducts*(this: AdvertisementsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTotalNumberOfProducts")
 
-    def getTotalNumberOfProducts(self) -> int:
-        raise NotImplementedError()
-    
+method isSearchValid*(this: AdvertisementsInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isSearchValid")
 
-    def isSearchValid(self) -> bool:
-        raise NotImplementedError()
-    
+method setCurrentPageNum*(this: AdvertisementsInterface, currentPageNum: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setCurrentPageNum")
 
-    def setCurrentPageNum(self, currentPageNum: int) -> None:
-        raise NotImplementedError()
-    
+method setErrorDescription*(this: AdvertisementsInterface, errorDescription: string) {.base.} =
+        raise newJException("AbstractMethodError", "setErrorDescription")
 
-    def setErrorDescription(self, errorDescription: str) -> None:
-        raise NotImplementedError()
-    
+method setErrorNum*(this: AdvertisementsInterface, errorNum: string) {.base.} =
+        raise newJException("AbstractMethodError", "setErrorNum")
 
-    def setErrorNum(self, errorNum: str) -> None:
-        raise NotImplementedError()
-    
+method setNumberOfProductsInPage*(this: AdvertisementsInterface, numberOfProductsInPage: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setNumberOfProductsInPage")
 
-    def setNumberOfProductsInPage(self, numberOfProductsInPage: int) -> None:
-        raise NotImplementedError()
-    
+method setStatusCode*(this: AdvertisementsInterface, statusCode: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setStatusCode")
 
-    def setStatusCode(self, statusCode: int) -> None:
-        raise NotImplementedError()
-    
+method setTotalNumberOfProducts*(this: AdvertisementsInterface, totalNumberOfProducts: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setTotalNumberOfProducts")
 
-    def setTotalNumberOfProducts(self, totalNumberOfProducts: int) -> None:
-        raise NotImplementedError()
-    
-
-    def toString(self) -> str:
-        raise NotImplementedError()
-
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: AdvertisementsInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "toString")
 

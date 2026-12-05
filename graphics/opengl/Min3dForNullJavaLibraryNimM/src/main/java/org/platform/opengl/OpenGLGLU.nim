@@ -48,3 +48,9 @@ method gluUnProject*(this: OpenGLGLU, gl: GL10, winX: float32, winY: float32, wi
 method glFrustumf*(this: OpenGLGLU, gl: GL10, lt: float32, rt: float32, btm: float32, top: float32, zNear: float32, zFar: float32) {.base.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLGLU() {.used.} =
+        discard OpenGLGLU.getInstance()
+        discard OpenGLGLU.instance
+
+

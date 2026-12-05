@@ -1,83 +1,105 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/commerce/money/payment/types/BasicPaymentType as BasicPaymentTypeModule
+export BasicPaymentTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BasicPaymentTypeUtil* = ref object of JObject
+        paymentTypeVector*: BasicArrayList
+
+proc newBasicPaymentTypeUtil*(): BasicPaymentTypeUtil
+proc initBasicPaymentTypeUtil*(this: BasicPaymentTypeUtil)
+proc getInstance*(t: typedesc[BasicPaymentTypeUtil]): BasicPaymentTypeUtil {.discardable.}
+method add*(this: BasicPaymentTypeUtil, paymentType: BasicPaymentType) {.base.}
+method get*(this: BasicPaymentTypeUtil, paymentTypeString: string): BasicPaymentType {.base, discardable.}
+method isContain*(this: BasicPaymentTypeUtil, paymentType: BasicPaymentType): bool {.base, discardable.}
+method difference*(this: BasicPaymentTypeUtil, a_PaymentTypeVector: BasicArrayList): BasicArrayList {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var BasicPaymentTypeUtil_instanceValue: BasicPaymentTypeUtil
+var BasicPaymentTypeUtil_instanceSet = false
+proc instance*(t: typedesc[BasicPaymentTypeUtil]): BasicPaymentTypeUtil =
+    if not BasicPaymentTypeUtil_instanceSet:
+        BasicPaymentTypeUtil_instanceSet = true
+        BasicPaymentTypeUtil_instanceValue = newBasicPaymentTypeUtil()
+    BasicPaymentTypeUtil_instanceValue
 
 
-class BasicPaymentTypeUtil:
-    instance: BasicPaymentTypeUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicPaymentTypeUtil(this: BasicPaymentTypeUtil) =
+    this.paymentTypeVector = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.paymentTypeVector: BasicArrayList = BasicArrayListD()
-    
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerBasicPaymentTypeUtil() =
+        discard
+staticInitializerBasicPaymentTypeUtil()
 
-    @staticmethod
-    def _static_init() -> None:
-        pass
-    
 
-    @staticmethod
-    def getInstance() -> BasicPaymentTypeUtil:
+proc getInstance*(t: typedesc[BasicPaymentTypeUtil]): BasicPaymentTypeUtil {.discardable.} =
         return BasicPaymentTypeUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initBasicPaymentTypeUtil*(this: BasicPaymentTypeUtil) =
+        this.initFieldsBasicPaymentTypeUtil()
+        discard
 
-    def add(self, paymentType: BasicPaymentType) -> None:
-        self.paymentTypeVector.add(paymentType)
-    
+proc newBasicPaymentTypeUtil*(): BasicPaymentTypeUtil =
+    result = BasicPaymentTypeUtil()
+    initBasicPaymentTypeUtil(result)
 
-    # throws Exception
-    def get(self, paymentTypeString: str) -> BasicPaymentType:
-        size: int = self.paymentTypeVector.size()
-        for i in range(0, size):
-            paymentType: BasicPaymentType = self.paymentTypeVector.get(i)
-            if paymentType.getName().compareTo(paymentTypeString) == 0:
-                return paymentType
-        raise Exception("Unknown PaymentType: " + paymentTypeString)
-    
+method add*(this: BasicPaymentTypeUtil, paymentType: BasicPaymentType) {.base.} =
+        this.paymentTypeVector.add(paymentType)
 
-    def isContain(self, paymentType: BasicPaymentType) -> bool:
-        return self.paymentTypeVector.contains(paymentType)
-    
+method get*(this: BasicPaymentTypeUtil, paymentTypeString: string): BasicPaymentType {.base, discardable.} =
+        var size: int32 = this.paymentTypeVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var paymentType: BasicPaymentType = BasicPaymentType(JObject(this.paymentTypeVector.get(i)))
+                if paymentType.getName().compareTo(paymentTypeString) == 0:
+                    return paymentType
+        raise newJException("Exception", jstr("Unknown PaymentType: ") & jstr(paymentTypeString))
 
-    def difference(self, a_PaymentTypeVector: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        diff: BasicArrayList = BasicArrayListD()
-        size: int = self.paymentTypeVector.size()
-        for i in range(0, size):
-            paymentType: BasicPaymentType = self.paymentTypeVector.get(i)
-            if not a_PaymentTypeVector.contains(paymentType):
-                diff.add(paymentType)
+method isContain*(this: BasicPaymentTypeUtil, paymentType: BasicPaymentType): bool {.base, discardable.} =
+        return this.paymentTypeVector.contains(paymentType)
+
+method difference*(this: BasicPaymentTypeUtil, a_PaymentTypeVector: BasicArrayList): BasicArrayList {.base, discardable.} =
+        var diff: BasicArrayList = newBasicArrayListD()
+        var size: int32 = this.paymentTypeVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var paymentType: BasicPaymentType = BasicPaymentType(JObject(this.paymentTypeVector.get(i)))
+                if (not a_PaymentTypeVector.contains(paymentType)):
+                    diff.add(paymentType)
         return diff
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicPaymentTypeUtil() {.used.} =
+        discard BasicPaymentTypeUtil.getInstance()
+        discard BasicPaymentTypeUtil.instance
 
-def _BasicPaymentTypeUtil_instance() -> object:
-    return BasicPaymentTypeUtil()
-
-lazy_static(BasicPaymentTypeUtil, "instance", _BasicPaymentTypeUtil_instance)
-
-BasicPaymentTypeUtil._static_init()
 

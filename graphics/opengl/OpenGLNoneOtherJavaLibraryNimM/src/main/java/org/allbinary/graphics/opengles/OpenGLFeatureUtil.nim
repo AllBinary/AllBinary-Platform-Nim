@@ -26,6 +26,7 @@ proc initOpenGLFeatureUtil*(this: OpenGLFeatureUtil)
 proc getInstance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil {.discardable.}
 method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.}
 
+
 var OpenGLFeatureUtil_instanceValue: OpenGLFeatureUtil
 var OpenGLFeatureUtil_instanceSet = false
 proc instance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil =
         OpenGLFeatureUtil_instanceSet = true
         OpenGLFeatureUtil_instanceValue = newOpenGLFeatureUtil()
     OpenGLFeatureUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil {.discardable.} =
         return OpenGLFeatureUtil.instance
@@ -47,4 +49,10 @@ proc newOpenGLFeatureUtil*(): OpenGLFeatureUtil =
 
 method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLFeatureUtil() {.used.} =
+        discard OpenGLFeatureUtil.getInstance()
+        discard OpenGLFeatureUtil.instance
+
 

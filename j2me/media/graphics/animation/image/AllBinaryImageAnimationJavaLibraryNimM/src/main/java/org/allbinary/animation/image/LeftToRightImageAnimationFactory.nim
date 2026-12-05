@@ -32,6 +32,7 @@ type
 proc newLeftToRightImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): LeftToRightImageAnimationFactory
 proc initLeftToRightImageAnimationFactory*(this: LeftToRightImageAnimationFactory, image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: LeftToRightImageAnimationFactory, instanceId: int32): Animation {.discardable.}
+
 import org/allbinary/animation/image/LeftToRightImageAnimation as LeftToRightImageAnimationModule
 export LeftToRightImageAnimationModule
 import org/allbinary/animation/image/AdjustedLeftToRightImageAnimation as AdjustedLeftToRightImageAnimationModule

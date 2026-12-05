@@ -32,8 +32,10 @@ proc initUniformCameraPositionOpenGLProcessor*(this: UniformCameraPositionOpenGL
 method process*(this: UniformCameraPositionOpenGLProcessor, gl: GL10, anyType: JObject)
 
 
+
 proc initUniformCameraPositionOpenGLProcessor*(this: UniformCameraPositionOpenGLProcessor, shaderComposite: ShaderComposite, handleIndex: int32) =
         initOpenGLObject3dProcessor(this)
+        discard
         discard
 
 proc newUniformCameraPositionOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformCameraPositionOpenGLProcessor =

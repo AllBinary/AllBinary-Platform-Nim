@@ -1,131 +1,165 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    CssStyleValidation* = ref object of Validation
+        logUtil*: LogUtil
+        cssStyleElementVector*: BasicArrayList
+
+converter jAsDomNodeInterface*(value: CssStyleValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newCssStyleValidation*(): CssStyleValidation
+proc newCssStyleValidation*(document: Document): CssStyleValidation
+proc newCssStyleValidation*(hashMap: HashMap): CssStyleValidation
+proc initCssStyleValidation*(this: CssStyleValidation)
+proc initCssStyleValidation*(this: CssStyleValidation, document: Document)
+proc initCssStyleValidation*(this: CssStyleValidation, hashMap: HashMap)
+method isValid*(this: CssStyleValidation): bool {.discardable.}
+method validationInfo*(this: CssStyleValidation): string {.discardable.}
+method toValidationInfoDoc*(this: CssStyleValidation): Document {.discardable.}
+method toValidationInfoNode*(this: CssStyleValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: CssStyleValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/dhtml/style/StyleData as StyleDataModule
+export StyleDataModule
+import org/allbinary/logic/visual/dhtml/style/StylesData as StylesDataModule
+export StylesDataModule
+import org/allbinary/logic/visual/dhtml/style/StylesValidationFactory as StylesValidationFactoryModule
+export StylesValidationFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CssStyleValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.cssStyleElementVector: BasicArrayList = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCssStyleValidation(this: CssStyleValidation) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        super().__init__()
-        self._init_fields()
-        self.cssStyleElementVector = BasicArrayListD()
-    
+proc initCssStyleValidation*(this: CssStyleValidation) =
+        initValidation(this)
+        this.initFieldsCssStyleValidation()
+        this.cssStyleElementVector = newBasicArrayListD()
 
-    def _constructor1(self, document: Document) -> None:
-        from org.allbinary.logic.visual.dhtml.style.StylesValidationFactory import StylesValidationFactory
-        from org.w3c.dom.Document import Document
-        super().__init__()
-        self._init_fields()
-        self.cssStyleElementVector = StylesValidationFactory.getInstance().getInstance(document)
-    
+proc newCssStyleValidation*(): CssStyleValidation =
+    result = CssStyleValidation()
+    initCssStyleValidation(result)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.dhtml.style.StylesValidationFactory import StylesValidationFactory
-        super().__init__()
-        self._init_fields()
-        self.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
-    
+proc initCssStyleValidation*(this: CssStyleValidation, document: Document) =
+        initValidation(this)
+        this.initFieldsCssStyleValidation()
+        this.cssStyleElementVector = StylesValidationFactory.getInstance().getInstance(document)
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
+proc newCssStyleValidation*(document: Document): CssStyleValidation =
+    result = CssStyleValidation()
+    initCssStyleValidation(result, document)
+
+proc initCssStyleValidation*(this: CssStyleValidation, hashMap: HashMap) =
+        initValidation(this)
+        this.initFieldsCssStyleValidation()
+        this.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
+
+proc newCssStyleValidation*(hashMap: HashMap): CssStyleValidation =
+    result = CssStyleValidation()
+    initCssStyleValidation(result, hashMap)
+
+method isValid*(this: CssStyleValidation): bool {.discardable.} =
         try:
-            isValid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            size: int = self.cssStyleElementVector.size()
-            for i in range(0, size):
-                styleValidationInterface: ValidationInterface = self.cssStyleElementVector.get(i)
-                if not styleValidationInterface.isValid():
-                    isValid = False
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("End: " + str(isValid), self, self.commonStrings.IS_VALID)
+            var isValid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
+            var size: int32 = this.cssStyleElementVector.size()
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    var styleValidationInterface: ValidationInterface = ValidationInterface(JObject(this.cssStyleElementVector.get(i)))
+                    if (not styleValidationInterface.isValid().booleanValue()):
+                        isValid = false
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("End: ") & jstr(isValid), this, this.commonStrings.IS_VALID)
             return isValid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: CssStyleValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: CssStyleValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: CssStyleValidation, document: Document): Node {.discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.dhtml.style.StyleData import StyleData
-        from org.allbinary.logic.visual.dhtml.style.StylesData import StylesData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(StylesData.getInstance().NAME)
-        styleNode: Node = document.createElement(StyleData.getInstance().NAME)
+method toXmlNode*(this: CssStyleValidation, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(StylesData.getInstance().NAME)
+        var styleNode: Node = document.createElement(StyleData.getInstance().NAME)
         node.appendChild(styleNode)
-        size: int = self.cssStyleElementVector.size()
-        for i in range(0, size):
-            styleDomNodeInterface: DomNodeInterface = self.cssStyleElementVector.get(i)
-            styleNode.appendChild(styleDomNodeInterface.toXmlNode(document))
+        var size: int32 = this.cssStyleElementVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var styleDomNodeInterface: DomNodeInterface = DomNodeInterface(JObject(this.cssStyleElementVector.get(i)))
+                styleNode.appendChild(styleDomNodeInterface.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.dhtml.style.StyleData import StyleData
-# from org.allbinary.logic.visual.dhtml.style.StylesData import StylesData
-# from org.allbinary.logic.visual.dhtml.style.StylesValidationFactory import StylesValidationFactory
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newCssStyleValidationHook0):
+    newCssStyleValidationHook0 = proc (): Validation = newCssStyleValidation()
+
+when declared(newCssStyleValidationHook1):
+    newCssStyleValidationHook1 = proc (document: Document): Validation = newCssStyleValidation(document)
+
+when declared(newCssStyleValidationHook1):
+    newCssStyleValidationHook1 = proc (hashMap: HashMap): Validation = newCssStyleValidation(hashMap)
 

@@ -34,6 +34,7 @@ method getRange*(this: SimpleWeaponProperties): int32 {.base, discardable.}
 method setRange*(this: SimpleWeaponProperties, range: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSimpleWeaponProperties(this: SimpleWeaponProperties) =
     this.damage = 0

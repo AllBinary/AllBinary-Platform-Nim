@@ -33,6 +33,7 @@ type
 
 proc newHorizontalRotationManeuverAIFactory*(): HorizontalRotationManeuverAIFactory
 method getInstance*(this: HorizontalRotationManeuverAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/ag/ai/HorizontaRotationManeuverAI as HorizontaRotationManeuverAIModule
 export HorizontaRotationManeuverAIModule
 

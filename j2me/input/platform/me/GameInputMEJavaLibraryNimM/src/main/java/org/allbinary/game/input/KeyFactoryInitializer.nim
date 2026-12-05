@@ -30,6 +30,7 @@ proc newKeyFactoryInitializer*(): KeyFactoryInitializer
 method init*(this: KeyFactoryInitializer)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsKeyFactoryInitializer(this: KeyFactoryInitializer) =
     this.logUtil = LogUtil.getInstance()

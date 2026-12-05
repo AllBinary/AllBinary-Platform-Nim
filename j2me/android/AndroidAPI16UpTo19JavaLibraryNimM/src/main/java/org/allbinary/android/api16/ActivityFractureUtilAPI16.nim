@@ -1,48 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.api16
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/android/api5/ActivityFractureUtilAPI5 as ActivityFractureUtilAPI5Module
+export ActivityFractureUtilAPI5Module
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.api5.ActivityFractureUtilAPI5 import ActivityFractureUtilAPI5
+type
+    ActivityFractureUtilAPI16* = ref object of ActivityFractureUtilAPI5
+
+proc newActivityFractureUtilAPI16*(): ActivityFractureUtilAPI16
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI16]): ActivityFractureUtilAPI16 {.discardable.}
+method setFullScreen*(this: ActivityFractureUtilAPI16, activity: Activity)
+
+import android/view/View as ViewModule
+export ViewModule
+
+var ActivityFractureUtilAPI16_instance16Value: ActivityFractureUtilAPI16
+var ActivityFractureUtilAPI16_instance16Set = false
+proc instance16*(t: typedesc[ActivityFractureUtilAPI16]): ActivityFractureUtilAPI16 =
+    if not ActivityFractureUtilAPI16_instance16Set:
+        ActivityFractureUtilAPI16_instance16Set = true
+        ActivityFractureUtilAPI16_instance16Value = newActivityFractureUtilAPI16()
+    ActivityFractureUtilAPI16_instance16Value
 
 
-class ActivityFractureUtilAPI16(ActivityFractureUtilAPI5):
-    instance16: ActivityFractureUtilAPI16 = None
+proc initActivityFractureUtilAPI16*(this: ActivityFractureUtilAPI16) =
+    initActivityFractureUtilAPI5(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newActivityFractureUtilAPI16*(): ActivityFractureUtilAPI16 =
+    result = ActivityFractureUtilAPI16()
+    initActivityFractureUtilAPI16(result)
 
-    @staticmethod
-    def getInstance() -> ActivityFractureUtilAPI16:
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI16]): ActivityFractureUtilAPI16 {.discardable.} =
         return ActivityFractureUtilAPI16.instance16
-    
 
-    def setFullScreen(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        from android.view.View import View
-        decorView: View = activity.getWindow().getDecorView()
-        visibility: int = View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+method setFullScreen*(this: ActivityFractureUtilAPI16, activity: Activity) =
+        let decorView: View = activity.getWindow().getDecorView()
+        let visibility: int32 = View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_FULLSCREEN
         decorView.setSystemUiVisibility(visibility)
-# from android.app.Activity import Activity
-# from android.view.View import View
+
+when defined(jStaticCheck):
+    proc jStaticCheckActivityFractureUtilAPI16() {.used.} =
+        discard ActivityFractureUtilAPI16.getInstance()
+        discard ActivityFractureUtilAPI16.instance16
 
 
-def _ActivityFractureUtilAPI16_instance16() -> object:
-    return ActivityFractureUtilAPI16()
-
-lazy_static(ActivityFractureUtilAPI16, "instance16", _ActivityFractureUtilAPI16_instance16)
+when declared(newActivityFractureUtilAPI16Hook0):
+    newActivityFractureUtilAPI16Hook0 = proc (): ActivityFractureUtilAPI5 = newActivityFractureUtilAPI16()
 

@@ -25,6 +25,7 @@ type
 proc newFilePathUtil*(): FilePathUtil
 proc initFilePathUtil*(this: FilePathUtil)
 proc adjust*(t: typedesc[FilePathUtil], path: string): string {.discardable.}
+
 import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
 export AbPathDataModule
 import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
@@ -50,4 +51,9 @@ proc adjust*(t: typedesc[FilePathUtil], path: string): string {.discardable.} =
             return filePathData.PATH_START
         path = jReplace(path, abPathData.SEPARATORCHAR, filePathData.SEPARATORCHAR)
         return path
+
+when defined(jStaticCheck):
+    proc jStaticCheckFilePathUtil() {.used.} =
+        discard FilePathUtil.adjust(default(string))
+
 

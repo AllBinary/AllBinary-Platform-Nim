@@ -1,46 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/payment/types/TransactionType as TransactionTypeModule
+export TransactionTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransactionTypeFactory* = ref object of JObject
+        SALE*: TransactionType
+        CREDIT*: TransactionType
+        AUTHORIZATION*: TransactionType
+        DELAYEDCAPTURE*: TransactionType
+        VOID*: TransactionType
+        INQUIRY*: TransactionType
+
+proc newTransactionTypeFactory*(): TransactionTypeFactory
+proc getInstance*(t: typedesc[TransactionTypeFactory]): TransactionTypeFactory {.discardable.}
 
 
-class TransactionTypeFactory:
-    instance: TransactionTypeFactory = None
+var TransactionTypeFactory_instanceValue: TransactionTypeFactory
+var TransactionTypeFactory_instanceSet = false
+proc instance*(t: typedesc[TransactionTypeFactory]): TransactionTypeFactory =
+    if not TransactionTypeFactory_instanceSet:
+        TransactionTypeFactory_instanceSet = true
+        TransactionTypeFactory_instanceValue = newTransactionTypeFactory()
+    TransactionTypeFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.SALE: TransactionType = TransactionType("Sale")
-        self.CREDIT: TransactionType = TransactionType("Credit")
-        self.AUTHORIZATION: TransactionType = TransactionType("Authorization")
-        self.DELAYEDCAPTURE: TransactionType = TransactionType("Delayed Capture")
-        self.VOID: TransactionType = TransactionType("Void")
-        self.INQUIRY: TransactionType = TransactionType("Inquiry")
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsTransactionTypeFactory(this: TransactionTypeFactory) =
+    this.SALE = newTransactionType("Sale")
+    this.CREDIT = newTransactionType("Credit")
+    this.AUTHORIZATION = newTransactionType("Authorization")
+    this.DELAYEDCAPTURE = newTransactionType("Delayed Capture")
+    this.VOID = newTransactionType("Void")
+    this.INQUIRY = newTransactionType("Inquiry")
+    discard
 
-    @staticmethod
-    def getInstance() -> TransactionTypeFactory:
+proc initTransactionTypeFactory*(this: TransactionTypeFactory) =
+    this.initFieldsTransactionTypeFactory()
+
+proc newTransactionTypeFactory*(): TransactionTypeFactory =
+    result = TransactionTypeFactory()
+    initTransactionTypeFactory(result)
+
+proc getInstance*(t: typedesc[TransactionTypeFactory]): TransactionTypeFactory {.discardable.} =
         return TransactionTypeFactory.instance
-from org.allbinary.business.user.commerce.money.payment.types.TransactionType import TransactionType
 
+when defined(jStaticCheck):
+    proc jStaticCheckTransactionTypeFactory() {.used.} =
+        discard TransactionTypeFactory.getInstance()
+        discard TransactionTypeFactory.instance
 
-def _TransactionTypeFactory_instance() -> object:
-    return TransactionTypeFactory()
-
-lazy_static(TransactionTypeFactory, "instance", _TransactionTypeFactory_instance)
 

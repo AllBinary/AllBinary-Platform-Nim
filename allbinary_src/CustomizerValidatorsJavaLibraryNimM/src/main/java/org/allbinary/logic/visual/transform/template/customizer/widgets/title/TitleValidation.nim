@@ -1,100 +1,133 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleView as TitleViewModule
+export TitleViewModule
 
-from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView import TitleView
+type
+    TitleValidation* = ref object of TitleView
+        logUtilOfTitleValidation*: LogUtil
+
+converter jAsValidationInterface*(value: TitleValidation): ValidationInterface = cast[ValidationInterface](value)
+proc newTitleValidation*(): TitleValidation
+proc newTitleValidation*(node: Node): TitleValidation
+proc newTitleValidation*(hashMap: HashMap): TitleValidation
+proc initTitleValidation*(this: TitleValidation)
+proc initTitleValidation*(this: TitleValidation, node: Node)
+proc initTitleValidation*(this: TitleValidation, hashMap: HashMap)
+method isValid*(this: TitleValidation): bool {.base, discardable.}
+method validationInfo*(this: TitleValidation): string {.base, discardable.}
+method toValidationInfoDoc*(this: TitleValidation): Document {.base, discardable.}
+method toValidationInfoNode*(this: TitleValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData as TitleDataModule
+export TitleDataModule
 
 
-class TitleValidation(TitleView, ValidationInterface):
+# Java field initializers run after the base initializer
+proc initFieldsTitleValidation(this: TitleValidation) =
+    this.logUtilOfTitleValidation = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initTitleValidation*(this: TitleValidation) =
+        initTitleView(this)
+        this.initFieldsTitleValidation()
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc newTitleValidation*(): TitleValidation =
+    result = TitleValidation()
+    initTitleValidation(result)
 
-    def _constructor0(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initTitleValidation*(this: TitleValidation, node: Node) =
+        initTitleView(this, node)
+        this.initFieldsTitleValidation()
 
-    def _constructor1(self, node: Node) -> None:
-        from org.w3c.dom.Node import Node
-        super().__init__(node)
-        self._init_fields()
-    
+proc newTitleValidation*(node: Node): TitleValidation =
+    result = TitleValidation()
+    initTitleValidation(result, node)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(hashMap)
-        self._init_fields()
-    
+proc initTitleValidation*(this: TitleValidation, hashMap: HashMap) =
+        initTitleView(this, hashMap)
+        this.initFieldsTitleValidation()
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+proc newTitleValidation*(hashMap: HashMap): TitleValidation =
+    result = TitleValidation()
+    initTitleValidation(result, hashMap)
+
+method isValid*(this: TitleValidation): bool {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TitleValidation", self, self.commonStrings.IS_VALID)
-            valid: bool = True
-            if not StringValidationUtil.getInstance().isValidRequired(self.getTitle(), 1, TitleData.getInstance().MAXLEN):
-                valid = False
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TitleValidation: " + str(valid), self, self.commonStrings.IS_VALID)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfTitleValidation.putF("TitleValidation", this, this.commonStrings.IS_VALID)
+            var valid: bool = true
+            if (not StringValidationUtil.getInstance().isValidRequired(this.getTitle(), 1, TitleData.getInstance().MAXLEN)):
+                valid = false
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfTitleValidation.putF(jstr("TitleValidation: ") & jstr(valid), this, this.commonStrings.IS_VALID)
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfTitleValidation.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: TitleValidation): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Title is not valid.")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfTitleValidation.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: TitleValidation): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toValidationInfoNode*(this: TitleValidation, document: Document): Node {.base, discardable.} =
+        return nil
 
+when declared(newTitleValidationHook0):
+    newTitleValidationHook0 = proc (): TitleView = newTitleValidation()
+
+when declared(newTitleValidationHook1):
+    newTitleValidationHook1 = proc (node: Node): TitleView = newTitleValidation(node)
+
+when declared(newTitleValidationHook1):
+    newTitleValidationHook1 = proc (hashMap: HashMap): TitleView = newTitleValidation(hashMap)
 

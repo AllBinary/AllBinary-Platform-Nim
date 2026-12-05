@@ -29,6 +29,7 @@ proc newDiveAndDirectionalTrackingAICompositeVisitorFactory*(): DiveAndDirection
 method getInstance*(this: DiveAndDirectionalTrackingAICompositeVisitorFactory, diveBombAI: DiveAndDirectionalTrackingAI): Visitor {.base, discardable.}
 
 
+
 proc initDiveAndDirectionalTrackingAICompositeVisitorFactory*(this: DiveAndDirectionalTrackingAICompositeVisitorFactory) =
     discard
 

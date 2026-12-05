@@ -33,6 +33,7 @@ type
 proc newTimedVectorAnimation*(currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): TimedVectorAnimation
 proc initTimedVectorAnimation*(this: TimedVectorAnimation, currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior)
 method nextFrame*(this: TimedVectorAnimation)
+
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule
 export GameTickTimeDelayHelperFactoryModule
 

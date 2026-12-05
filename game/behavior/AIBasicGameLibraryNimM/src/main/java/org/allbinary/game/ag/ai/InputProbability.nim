@@ -38,21 +38,23 @@ method getRepeatLikelyhoodIntegerArray*(this: InputProbability): JArray[int32] {
 method getMax*(this: InputProbability): int32 {.base, discardable.}
 method getTimeDelayHelper*(this: InputProbability): TimeDelayHelper {.base, discardable.}
 method toHashtable*(this: InputProbability): ABHashtable {.base, discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 
-var InputProbability_INPUT_PROBABILITYValue: int32
-var InputProbability_INPUT_PROBABILITYSet = false
+var InputProbability_INPUT_PROBABILITYStaticValue: int32
+var InputProbability_INPUT_PROBABILITYStaticSet = false
 proc INPUT_PROBABILITYStatic*(t: typedesc[InputProbability]): int32 =
-    if not InputProbability_INPUT_PROBABILITYSet:
-        InputProbability_INPUT_PROBABILITYSet = true
-        InputProbability_INPUT_PROBABILITYValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
-    InputProbability_INPUT_PROBABILITYValue
+    if not InputProbability_INPUT_PROBABILITYStaticSet:
+        InputProbability_INPUT_PROBABILITYStaticSet = true
+        InputProbability_INPUT_PROBABILITYStaticValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
+    InputProbability_INPUT_PROBABILITYStaticValue
 proc `INPUT_PROBABILITYStatic=`*(t: typedesc[InputProbability], value: int32) =
-    InputProbability_INPUT_PROBABILITYSet = true
-    InputProbability_INPUT_PROBABILITYValue = value
+    InputProbability_INPUT_PROBABILITYStaticSet = true
+    InputProbability_INPUT_PROBABILITYStaticValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInputProbability(this: InputProbability) =
@@ -89,4 +91,9 @@ method toHashtable*(this: InputProbability): ABHashtable {.base, discardable.} =
         var hashtable: ABHashtable = StdUtil.getInstance().createHashtable()
         hashtable.put(InputProbability.INPUT_PROBABILITYStatic, this)
         return hashtable
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputProbability() {.used.} =
+        discard InputProbability.INPUT_PROBABILITYStatic
+
 

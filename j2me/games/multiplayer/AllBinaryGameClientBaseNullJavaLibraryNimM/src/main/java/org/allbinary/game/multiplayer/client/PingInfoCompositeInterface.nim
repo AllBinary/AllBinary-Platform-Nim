@@ -21,6 +21,9 @@ import allbinary_java
 type
     PingInfoCompositeInterface* = ref object of JObject
 
+proc newPingInfoCompositeInterface*(): PingInfoCompositeInterface = PingInfoCompositeInterface()
+
+
 
 method setPingInfo*(this: PingInfoCompositeInterface, show: bool) {.base.} =
         raise newJException("AbstractMethodError", "setPingInfo")

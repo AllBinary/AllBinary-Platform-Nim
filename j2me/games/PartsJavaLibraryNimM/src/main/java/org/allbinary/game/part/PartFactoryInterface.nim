@@ -27,6 +27,9 @@ export PartInterfaceModule
 type
     PartFactoryInterface* = ref object of JObject
 
+proc newPartFactoryInterface*(): PartFactoryInterface = PartFactoryInterface()
+
+
 
 method getInstance*(this: PartFactoryInterface, sourceLayerInterface: AllBinaryLayer, relativeRelationship: RelativeRelationship): PartInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

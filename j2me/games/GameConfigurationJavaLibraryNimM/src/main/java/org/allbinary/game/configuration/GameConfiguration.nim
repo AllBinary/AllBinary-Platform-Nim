@@ -47,6 +47,7 @@ method setDefault*(this: GameConfiguration) {.base.}
 method toString*(this: GameConfiguration): string {.discardable.}
 method setModifiable*(this: GameConfiguration, modifiable: bool) {.base.}
 method isModifiable*(this: GameConfiguration): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/event/GameFeatureEvent as GameFeatureEventModule
 export GameFeatureEventModule
 import org/allbinary/game/configuration/event/GameFeatureEventHandler as GameFeatureEventHandlerModule
@@ -64,17 +65,18 @@ export GameConfigurationSingletonModule
 
 var GameConfiguration_MIN_VALUEValue: int32
 var GameConfiguration_MIN_VALUESet = false
-proc MIN_VALUE*(t: typedesc[GameConfiguration]): int32 =
+proc MIN_VALUEPrivate*(t: typedesc[GameConfiguration]): int32 =
     if not GameConfiguration_MIN_VALUESet:
         GameConfiguration_MIN_VALUESet = true
         GameConfiguration_MIN_VALUEValue = Integer.MIN_VALUE
     GameConfiguration_MIN_VALUEValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameConfiguration(this: GameConfiguration) =
     this.name = StringUtil.getInstance().EMPTY_STRING
     this.defaultValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
-    this.value = GameConfiguration.MIN_VALUE
+    this.value = GameConfiguration.MIN_VALUEPrivate
     this.minValue = this.defaultValue
     this.maxValue = this.defaultValue
     this.modifiable = BooleanFactory.getInstance().TRUE
@@ -150,4 +152,9 @@ method setModifiable*(this: GameConfiguration, modifiable: bool) {.base.} =
 
 method isModifiable*(this: GameConfiguration): bool {.base, discardable.} =
         return this.modifiable
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameConfiguration() {.used.} =
+        discard GameConfiguration.MIN_VALUEPrivate
+
 

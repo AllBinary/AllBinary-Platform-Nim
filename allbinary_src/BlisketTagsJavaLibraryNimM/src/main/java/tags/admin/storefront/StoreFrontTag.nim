@@ -1,70 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags.admin.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import tags/StoreValidationTransformTag as StoreValidationTransformTagModule
+export StoreValidationTransformTagModule
 
-from tags.StoreValidationTransformTag import StoreValidationTransformTag
+type
+    StoreFrontTag* = ref object of StoreValidationTransformTag
+
+proc newStoreFrontTag*(): StoreFrontTag
+proc initStoreFrontTag*(this: StoreFrontTag)
+method doStartTag*(this: StoreFrontTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
 
 
-class StoreFrontTag(StoreValidationTransformTag):
-    
+proc initStoreFrontTag*(this: StoreFrontTag) =
+        initStoreValidationTransformTag(this)
+        discard
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newStoreFrontTag*(): StoreFrontTag =
+    result = StoreFrontTag()
+    initStoreFrontTag(result)
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: StoreFrontTag): int32 {.discardable.} =
         try:
-            if self.getCommand() is not None:
-                if self.getCommand().compareTo(self.commonStrings.INSERT) == 0:
-                    self.setName("Add Validation StoreFront View")
-                    self.setObjectFile("views.admin.storefront.AddValidationStoreFrontView")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0:
-                    raise Exception("View not implemented")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.EDIT) == 0:
-                    self.setName("Edit Validation StoreFront View")
-                    self.setObjectFile("views.admin.storefront.EditValidationStoreFrontView")
-                elif self.getCommand().compareTo(self.commonStrings.UPDATE) == 0:
-                    self.setName("Update Validation StoreFront View")
-                    self.setObjectFile("views.admin.storefront.UpdateValidationStoreFrontView")
-                elif self.getCommand().compareTo(self.commonStrings.DELETE) == 0:
-                    self.setName("Delete Validation StoreFront View")
-                    self.setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0:
-                    raise Exception("View not implemented")
-                elif self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0:
-                    raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.DROP) == 0:
-                    raise Exception("View not implemented")
-                elif self.getCommand().compareTo(self.commonStrings.CREATE) == 0:
-                    raise Exception("View not implemented")
+            if (not jIsNil(this.getCommand())):
+                if this.getCommand().compareTo(this.commonStrings.INSERT) == 0:
+                    this.setName("Add Validation StoreFront View")
+                    this.setObjectFile("views.admin.storefront.AddValidationStoreFrontView")
+                    discard
+                elif this.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                    raise newJException("Exception", "View not implemented")
+                elif this.getCommand().compareTo(GLOBALS2.EDIT) == 0:
+                    this.setName("Edit Validation StoreFront View")
+                    this.setObjectFile("views.admin.storefront.EditValidationStoreFrontView")
+                    discard
+                elif this.getCommand().compareTo(this.commonStrings.UPDATE) == 0:
+                    this.setName("Update Validation StoreFront View")
+                    this.setObjectFile("views.admin.storefront.UpdateValidationStoreFrontView")
+                    discard
+                elif this.getCommand().compareTo(this.commonStrings.DELETE) == 0:
+                    this.setName("Delete Validation StoreFront View")
+                    this.setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView")
+                    discard
+                elif this.getCommand().compareTo(GLOBALS2.BACKUP) == 0:
+                    raise newJException("Exception", "View not implemented")
+                elif this.getCommand().compareTo(GLOBALS2.RESTORE) == 0:
+                    raise newJException("Exception", "View not implemented")
+                elif this.getCommand().compareTo(this.commonStrings.DROP) == 0:
+                    raise newJException("Exception", "View not implemented")
+                elif this.getCommand().compareTo(this.commonStrings.CREATE) == 0:
+                    raise newJException("Exception", "View not implemented")
                 else:
-                    raise Exception("No Such View Command: " + str(self.getCommand()))
-                return super().doStartTag()
-            raise Exception("Command Null")
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                    raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
+                return procCall StoreValidationTransformTag(this).doStartTag()
+            raise newJException("Exception", "Command Null")
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return StoreValidationTransformTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return StoreValidationTransformTag.SKIP_BODY
 
+when declared(newStoreFrontTagHook0):
+    newStoreFrontTagHook0 = proc (): StoreValidationTransformTag = newStoreFrontTag()
 

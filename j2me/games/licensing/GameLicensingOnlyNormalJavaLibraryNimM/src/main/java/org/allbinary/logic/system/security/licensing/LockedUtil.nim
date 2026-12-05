@@ -30,6 +30,7 @@ proc getInstance*(t: typedesc[LockedUtil]): LockedUtil {.discardable.}
 method isLocked*(this: LockedUtil): bool {.discardable.}
 method isLockedFeature*(this: LockedUtil, lockableFeatrue: LockableFeature): bool {.discardable.}
 
+
 var LockedUtil_instanceValue: LockedUtil
 var LockedUtil_instanceSet = false
 proc instance*(t: typedesc[LockedUtil]): LockedUtil =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[LockedUtil]): LockedUtil =
         LockedUtil_instanceSet = true
         LockedUtil_instanceValue = newLockedUtil()
     LockedUtil_instanceValue
+
 
 proc initLockedUtil*(this: LockedUtil) =
     discard
@@ -53,4 +55,10 @@ method isLocked*(this: LockedUtil): bool {.discardable.} =
 
 method isLockedFeature*(this: LockedUtil, lockableFeatrue: LockableFeature): bool {.discardable.} =
         return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckLockedUtil() {.used.} =
+        discard LockedUtil.getInstance()
+        discard LockedUtil.instance
+
 

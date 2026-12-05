@@ -23,6 +23,9 @@ export BasicEventHandlerInterfaceModule
 type
     BasicCompositeEventHandlerInterface* = ref object of JObject
 
+proc newBasicCompositeEventHandlerInterface*(): BasicCompositeEventHandlerInterface = BasicCompositeEventHandlerInterface()
+
+
 
 method getEventHandler*(this: BasicCompositeEventHandlerInterface): BasicEventHandlerInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getEventHandler")

@@ -25,6 +25,9 @@ export GameFeatureEventModule
 type
     GameFeatureListenerInterface* = ref object of EventListenerInterface
 
+proc newGameFeatureListenerInterface*(): GameFeatureListenerInterface = GameFeatureListenerInterface()
+
+
 
 method onGameFeatureChange*(this: GameFeatureListenerInterface, gameFeatureEvent: GameFeatureEvent) {.base.} =
         raise newJException("AbstractMethodError", "onGameFeatureChange")

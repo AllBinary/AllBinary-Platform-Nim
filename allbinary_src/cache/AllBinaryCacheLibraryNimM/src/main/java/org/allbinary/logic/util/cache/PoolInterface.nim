@@ -25,6 +25,9 @@ export CacheableInterfaceModule
 type
     PoolInterface* = ref object of CacheInterface
 
+proc newPoolInterface*(): PoolInterface = PoolInterface()
+
+
 
 method remove*(this: PoolInterface, key: JObject): CacheableInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "remove")

@@ -29,6 +29,7 @@ proc getInstance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphi
 method set*(this: OpenGLESGraphicsCompositeFactory, openGLESGraphicsFactory: OpenGLESGraphicsFactory) {.base.}
 method get*(this: OpenGLESGraphicsCompositeFactory): OpenGLESGraphicsFactory {.base, discardable.}
 
+
 var OpenGLESGraphicsCompositeFactory_instanceValue: OpenGLESGraphicsCompositeFactory
 var OpenGLESGraphicsCompositeFactory_instanceSet = false
 proc instance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphicsCompositeFactory =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphicsC
         OpenGLESGraphicsCompositeFactory_instanceSet = true
         OpenGLESGraphicsCompositeFactory_instanceValue = newOpenGLESGraphicsCompositeFactory()
     OpenGLESGraphicsCompositeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESGraphicsCompositeFactory(this: OpenGLESGraphicsCompositeFactory) =
@@ -57,4 +59,10 @@ method set*(this: OpenGLESGraphicsCompositeFactory, openGLESGraphicsFactory: Ope
 
 method get*(this: OpenGLESGraphicsCompositeFactory): OpenGLESGraphicsFactory {.base, discardable.} =
         return this.openGLESGraphicsFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESGraphicsCompositeFactory() {.used.} =
+        discard OpenGLESGraphicsCompositeFactory.getInstance()
+        discard OpenGLESGraphicsCompositeFactory.instance
+
 

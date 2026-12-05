@@ -1,60 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags.admin
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/StoreValidationTransformTag as StoreValidationTransformTagModule
+export StoreValidationTransformTagModule
 
-from tags.StoreValidationTransformTag import StoreValidationTransformTag
+type
+    DateRangeOrderHistoryTag* = ref object of StoreValidationTransformTag
+        logUtilOfDateRangeOrderHistoryTag*: LogUtil
+        status*: string
+
+proc newDateRangeOrderHistoryTag*(): DateRangeOrderHistoryTag
+proc initDateRangeOrderHistoryTag*(this: DateRangeOrderHistoryTag)
+method setStatus*(this: DateRangeOrderHistoryTag, value: string)
+method doStartTag*(this: DateRangeOrderHistoryTag): int32 {.discardable.}
+
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class DateRangeOrderHistoryTag(StoreValidationTransformTag):
+# Java field initializers run after the base initializer
+proc initFieldsDateRangeOrderHistoryTag(this: DateRangeOrderHistoryTag) =
+    this.logUtilOfDateRangeOrderHistoryTag = LogUtil.getInstance()
+    this.status = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.status: str = None
-    
+proc initDateRangeOrderHistoryTag*(this: DateRangeOrderHistoryTag) =
+        initStoreValidationTransformTag(this)
+        this.initFieldsDateRangeOrderHistoryTag()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newDateRangeOrderHistoryTag*(): DateRangeOrderHistoryTag =
+    result = DateRangeOrderHistoryTag()
+    initDateRangeOrderHistoryTag(result)
 
-    def setStatus(self, value: str) -> None:
-        self.status = value
-    
+method setStatus*(this: DateRangeOrderHistoryTag, value: string) =
+        this.status = value
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+method doStartTag*(this: DateRangeOrderHistoryTag): int32 {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                self.logUtil.putF("Tag Start", self, self.tagStrings.DO_START_TAG)
-            self.setName("Range Order History View")
-            self.setObjectFile("views.admin.orderhistory.DateRangeOrderHistoryView")
-            if self.getCommand() is not None:
-                if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0:
-                    pass
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                this.logUtilOfDateRangeOrderHistoryTag.putF("Tag Start", this, this.tagStrings.DO_START_TAG)
+            this.setName("Range Order History View")
+            this.setObjectFile("views.admin.orderhistory.DateRangeOrderHistoryView")
+            if (not jIsNil(this.getCommand())):
+                if this.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                    discard
                 else:
-                    raise Exception("No Such View Command: " + str(self.getCommand()))
-                return super().doStartTag()
-            raise Exception("Command Null")
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                    raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
+                return procCall StoreValidationTransformTag(this).doStartTag()
+            raise newJException("Exception", "Command Null")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+            return StoreValidationTransformTag.SKIP_BODY
 
+when declared(newDateRangeOrderHistoryTagHook0):
+    newDateRangeOrderHistoryTagHook0 = proc (): StoreValidationTransformTag = newDateRangeOrderHistoryTag()
 

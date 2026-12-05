@@ -35,6 +35,7 @@ method getText*(this: GameConfigurationTextInput): string {.base, discardable.}
 method setLabel*(this: GameConfigurationTextInput, label: string) {.base.}
 method getLabel*(this: GameConfigurationTextInput): string {.base, discardable.}
 proc getHashtable*(t: typedesc[GameConfigurationTextInput]): ABHashtable {.discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -50,6 +51,7 @@ proc hashtable*(t: typedesc[GameConfigurationTextInput]): ABHashtable =
 proc `hashtable=`*(t: typedesc[GameConfigurationTextInput], value: ABHashtable) =
     GameConfigurationTextInput_hashtableSet = true
     GameConfigurationTextInput_hashtableValue = value
+
 var GameConfigurationTextInput_SIMULATOR_IPValue: GameConfigurationTextInput
 var GameConfigurationTextInput_SIMULATOR_IPSet = false
 proc SIMULATOR_IP*(t: typedesc[GameConfigurationTextInput]): GameConfigurationTextInput =
@@ -60,6 +62,7 @@ proc SIMULATOR_IP*(t: typedesc[GameConfigurationTextInput]): GameConfigurationTe
 proc `SIMULATOR_IP=`*(t: typedesc[GameConfigurationTextInput], value: GameConfigurationTextInput) =
     GameConfigurationTextInput_SIMULATOR_IPSet = true
     GameConfigurationTextInput_SIMULATOR_IPValue = value
+
 var GameConfigurationTextInput_SIMULATOR_PORTValue: GameConfigurationTextInput
 var GameConfigurationTextInput_SIMULATOR_PORTSet = false
 proc SIMULATOR_PORT*(t: typedesc[GameConfigurationTextInput]): GameConfigurationTextInput =
@@ -70,6 +73,7 @@ proc SIMULATOR_PORT*(t: typedesc[GameConfigurationTextInput]): GameConfiguration
 proc `SIMULATOR_PORT=`*(t: typedesc[GameConfigurationTextInput], value: GameConfigurationTextInput) =
     GameConfigurationTextInput_SIMULATOR_PORTSet = true
     GameConfigurationTextInput_SIMULATOR_PORTValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameConfigurationTextInput(this: GameConfigurationTextInput) =
@@ -106,4 +110,13 @@ method getLabel*(this: GameConfigurationTextInput): string {.base, discardable.}
 
 proc getHashtable*(t: typedesc[GameConfigurationTextInput]): ABHashtable {.discardable.} =
         return GameConfigurationTextInput.hashtable
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameConfigurationTextInput() {.used.} =
+        GameConfigurationTextInput.update(default(TextField))
+        discard GameConfigurationTextInput.getHashtable()
+        discard GameConfigurationTextInput.hashtable
+        discard GameConfigurationTextInput.SIMULATOR_IP
+        discard GameConfigurationTextInput.SIMULATOR_PORT
+
 

@@ -29,6 +29,7 @@ type
 proc newTextItemNumberVisitor*(): TextItemNumberVisitor
 proc initTextItemNumberVisitor*(this: TextItemNumberVisitor)
 method visit*(this: TextItemNumberVisitor, anyType: JObject): JObject {.discardable.}
+
 import org/allbinary/game/input/TextNotificationUtil as TextNotificationUtilModule
 export TextNotificationUtilModule
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule

@@ -1,44 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    TenderType* = ref object of JObject
+        name*: string
+
+proc newTenderType*(name: string): TenderType
+proc initTenderType*(this: TenderType, name: string)
+method isEqual*(this: TenderType, tenderType: TenderType): bool {.base, discardable.}
+method toString*(this: TenderType): string {.discardable.}
 
 
 
-class TenderType:
-
-    def _init_fields(self) -> None:
-        self.name: str = None
+# Java field initializers run after the base initializer
+proc initFieldsTenderType(this: TenderType) =
     
+    discard
 
-    def __init__(self, name: str) -> None:
-        self._init_fields()
-        self.name = name
-    
+proc initTenderType*(this: TenderType, name: string) =
+        this.initFieldsTenderType()
+        this.name = name
 
-    def isEqual(self, tenderType: TenderType) -> bool:
-        if ((str(self) > str(tenderType)) - (str(self) < str(tenderType))) == 0:
-            return True
+proc newTenderType*(name: string): TenderType =
+    result = TenderType()
+    initTenderType(result, name)
+
+method isEqual*(this: TenderType, tenderType: TenderType): bool {.base, discardable.} =
+        if jCompareTo(this.toString(), tenderType.toString()) == 0:
+            return true
         else:
-            return False
-    
+            return false
 
-    def toString(self) -> str:
-        return self.name
-
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: TenderType): string {.discardable.} =
+        return this.name
 

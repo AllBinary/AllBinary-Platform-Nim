@@ -1,46 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StoreFrontsData* = ref object of JObject
+        TYPE*: string
+        RETAIL*: string
+        SUBSCRIPTION*: string
+        AUCTION*: string
+        NEWS*: string
+        BLOG*: string
+        FORUM*: string
+
+proc newStoreFrontsData*(): StoreFrontsData
+proc getInstance*(t: typedesc[StoreFrontsData]): StoreFrontsData {.discardable.}
 
 
-class StoreFrontsData:
-    instance: StoreFrontsData = None
+var StoreFrontsData_instanceValue: StoreFrontsData
+var StoreFrontsData_instanceSet = false
+proc instance*(t: typedesc[StoreFrontsData]): StoreFrontsData =
+    if not StoreFrontsData_instanceSet:
+        StoreFrontsData_instanceSet = true
+        StoreFrontsData_instanceValue = newStoreFrontsData()
+    StoreFrontsData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.TYPE: str = "STOREFRONTS_TYPE"
-        self.RETAIL: str = "STOREFRONTS_RETAIL"
-        self.SUBSCRIPTION: str = "STOREFRONTS_SUBSCRIPTION"
-        self.AUCTION: str = "STOREFRONTS_AUCTION"
-        self.NEWS: str = "STOREFRONTS_NEWS"
-        self.BLOG: str = "STOREFRONTS_BLOG"
-        self.FORUM: str = "STOREFRONTS_FORUM"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontsData(this: StoreFrontsData) =
+    this.TYPE = "STOREFRONTS_TYPE"
+    this.RETAIL = "STOREFRONTS_RETAIL"
+    this.SUBSCRIPTION = "STOREFRONTS_SUBSCRIPTION"
+    this.AUCTION = "STOREFRONTS_AUCTION"
+    this.NEWS = "STOREFRONTS_NEWS"
+    this.BLOG = "STOREFRONTS_BLOG"
+    this.FORUM = "STOREFRONTS_FORUM"
+    discard
 
-    @staticmethod
-    def getInstance() -> StoreFrontsData:
+proc initStoreFrontsData*(this: StoreFrontsData) =
+    this.initFieldsStoreFrontsData()
+
+proc newStoreFrontsData*(): StoreFrontsData =
+    result = StoreFrontsData()
+    initStoreFrontsData(result)
+
+proc getInstance*(t: typedesc[StoreFrontsData]): StoreFrontsData {.discardable.} =
         return StoreFrontsData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckStoreFrontsData() {.used.} =
+        discard StoreFrontsData.getInstance()
+        discard StoreFrontsData.instance
 
-def _StoreFrontsData_instance() -> object:
-    return StoreFrontsData()
-
-lazy_static(StoreFrontsData, "instance", _StoreFrontsData_instance)
 

@@ -31,6 +31,7 @@ proc initTempHorizontalFormProcessor*(this: TempHorizontalFormProcessor, scrollC
 method process*(this: TempHorizontalFormProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsTempHorizontalFormProcessor(this: TempHorizontalFormProcessor) =
     

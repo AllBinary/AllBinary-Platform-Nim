@@ -1,37 +1,49 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/BasicTransformer as BasicTransformerModule
+export BasicTransformerModule
 
-from org.allbinary.logic.visual.transform.BasicTransformer import BasicTransformer
+type
+    StoreTransformer* = ref object of BasicTransformer
+
+proc newStoreTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): StoreTransformer
+proc initStoreTransformer*(this: StoreTransformer, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface)
+
+import org/allbinary/data/tree/dom/BasicUriResolver as BasicUriResolverModule
+export BasicUriResolverModule
+import org/allbinary/data/tree/dom/StoreUriResolver as StoreUriResolverModule
+export StoreUriResolverModule
 
 
-class StoreTransformer(BasicTransformer):
-    
+proc initStoreTransformer*(this: StoreTransformer, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) =
+        initBasicTransformer(this, abeClientInformation, transformInfoInterface)
+        this.setURIResolver(URIResolver(JObject(newStoreUriResolver(this.getTransformInfoInterface(), BasicUriResolver(JObject(this.getURIResolver()))))))
 
-    def __init__(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-        from org.allbinary.data.tree.dom.StoreUriResolver import StoreUriResolver
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(abeClientInformation, transformInfoInterface)
-        self.setURIResolver(StoreUriResolver(self.getTransformInfoInterface(), self.getURIResolver()))
-# from javax.xml.transform.URIResolver import URIResolver
-# from org.allbinary.data.tree.dom.BasicUriResolver import BasicUriResolver
-# from org.allbinary.data.tree.dom.StoreUriResolver import StoreUriResolver
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+proc newStoreTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): StoreTransformer =
+    result = StoreTransformer()
+    initStoreTransformer(result, abeClientInformation, transformInfoInterface)
 
+when declared(newStoreTransformerHook2):
+    newStoreTransformerHook2 = proc (abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): BasicTransformer = newStoreTransformer(abeClientInformation, transformInfoInterface)
 

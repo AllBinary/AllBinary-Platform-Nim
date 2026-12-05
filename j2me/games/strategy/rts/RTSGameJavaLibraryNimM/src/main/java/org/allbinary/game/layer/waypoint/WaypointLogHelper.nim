@@ -98,3 +98,9 @@ method setCurrentPathGeographicMapCellPosition*(this: WaypointLogHelper, associa
 method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointLogHelper() {.used.} =
+        discard WaypointLogHelper.getInstance()
+        discard WaypointLogHelper.instance
+
+

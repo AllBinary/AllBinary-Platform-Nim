@@ -27,6 +27,9 @@ export AllBinaryMidletModule
 type
     MidletCompositeInterface* = ref object of JObject
 
+proc newMidletCompositeInterface*(): MidletCompositeInterface = MidletCompositeInterface()
+
+
 
 method setMidlet*(this: MidletCompositeInterface, midlet: MIDlet) {.base.} =
         raise newJException("AbstractMethodError", "setMidlet")

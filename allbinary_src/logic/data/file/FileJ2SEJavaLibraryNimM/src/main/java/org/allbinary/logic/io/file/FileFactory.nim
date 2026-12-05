@@ -29,6 +29,7 @@ method getInstance*(this: FileFactory, filePath: string): AbFile {.base, discard
 method getInstance*(this: FileFactory, file: AbFile, childFilePath: string): AbFile {.base, discardable.}
 method isFile*(this: FileFactory, path: string): bool {.base, discardable.}
 
+
 var FileFactory_instanceValue: FileFactory
 var FileFactory_instanceSet = false
 proc instance*(t: typedesc[FileFactory]): FileFactory =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[FileFactory]): FileFactory =
         FileFactory_instanceSet = true
         FileFactory_instanceValue = newFileFactory()
     FileFactory_instanceValue
+
 
 proc initFileFactory*(this: FileFactory) =
     discard
@@ -59,4 +61,10 @@ method isFile*(this: FileFactory, path: string): bool {.base, discardable.} =
             return true
         else:
             return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckFileFactory() {.used.} =
+        discard FileFactory.getInstance()
+        discard FileFactory.instance
+
 

@@ -1,56 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.includes.style.css
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    CssCustomizerView* = ref object of HttpStoreComponentView
+        logUtilOfCssCustomizerView*: LogUtil
+        styleValidationInterface*: ValidationInterface
+
+proc newCssCustomizerView*(transformInfoInterface: TransformInfoInterface): CssCustomizerView
+proc initCssCustomizerView*(this: CssCustomizerView, transformInfoInterface: TransformInfoInterface)
+method addDomNodeInterfaces*(this: CssCustomizerView) {.base.}
+method view*(this: CssCustomizerView): string {.discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CssCustomizerView(HttpStoreComponentView):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.styleValidationInterface: ValidationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsCssCustomizerView(this: CssCustomizerView) =
+    this.logUtilOfCssCustomizerView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc initCssCustomizerView*(this: CssCustomizerView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsCssCustomizerView()
 
-    # throws Exception
-    def addDomNodeInterfaces(self) -> None:
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        self.addDomNodeInterface(self.styleValidationInterface)
-    
+proc newCssCustomizerView*(transformInfoInterface: TransformInfoInterface): CssCustomizerView =
+    result = CssCustomizerView()
+    initCssCustomizerView(result, transformInfoInterface)
 
-    # throws Exception
-    def view(self) -> str:
+method addDomNodeInterfaces*(this: CssCustomizerView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this.styleValidationInterface)))
+
+method view*(this: CssCustomizerView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfCssCustomizerView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
+when declared(newCssCustomizerViewHook1):
+    newCssCustomizerViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newCssCustomizerView(transformInfoInterface)
 

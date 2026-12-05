@@ -23,6 +23,9 @@ export PlayerModule
 type
     SoundInterface* = ref object of JObject
 
+proc newSoundInterface*(): SoundInterface = SoundInterface()
+
+
 
 method getResource*(this: SoundInterface): string {.base, discardable.} =
         raise newJException("AbstractMethodError", "getResource")

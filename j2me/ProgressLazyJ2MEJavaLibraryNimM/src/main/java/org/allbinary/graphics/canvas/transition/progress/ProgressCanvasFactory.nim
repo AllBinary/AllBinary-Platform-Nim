@@ -65,3 +65,10 @@ proc getInstance*(t: typedesc[ProgressCanvasFactory]): ProgressCanvas {.discarda
 proc getLazyInstance*(t: typedesc[ProgressCanvasFactory]): PaintableInterface {.discardable.} =
         return ProgressCanvasFactory.getInstance()
 
+when defined(jStaticCheck):
+    proc jStaticCheckProgressCanvasFactory() {.used.} =
+        discard ProgressCanvasFactory.getInstance()
+        discard ProgressCanvasFactory.getLazyInstance()
+        discard ProgressCanvasFactory.PROGRESS_FORM_SCREEN
+
+

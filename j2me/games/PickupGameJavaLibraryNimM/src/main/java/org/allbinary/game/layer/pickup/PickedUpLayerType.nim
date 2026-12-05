@@ -27,6 +27,7 @@ proc initPickedUpLayerType*(this: PickedUpLayerType, name: string)
 method toString*(this: PickedUpLayerType): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPickedUpLayerType(this: PickedUpLayerType) =
     

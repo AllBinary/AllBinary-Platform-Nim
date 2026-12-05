@@ -23,6 +23,9 @@ export MultiplayerBehaviorModule
 type
     MultiPlayerGameLayerInterface* = ref object of JObject
 
+proc newMultiPlayerGameLayerInterface*(): MultiPlayerGameLayerInterface = MultiPlayerGameLayerInterface()
+
+
 
 method getMultiplayerBehavior*(this: MultiPlayerGameLayerInterface): MultiplayerBehavior {.base, discardable.} =
         raise newJException("AbstractMethodError", "getMultiplayerBehavior")

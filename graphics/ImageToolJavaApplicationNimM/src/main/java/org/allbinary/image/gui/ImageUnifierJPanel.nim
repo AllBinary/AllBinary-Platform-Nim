@@ -1,454 +1,454 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.gui
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Short as ShortModule
+export ShortModule
+import java/lang/Double as DoubleModule
+export DoubleModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/io/File as FileModule
+export FileModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageProcessorInput as ImageProcessorInputModule
+export ImageProcessorInputModule
+import org/allbinary/media/image/ImageProcessorInputCompositeInterface as ImageProcessorInputCompositeInterfaceModule
+export ImageProcessorInputCompositeInterfaceModule
+import org/allbinary/media/image/ImageStrings as ImageStringsModule
+export ImageStringsModule
+import org/allbinary/media/image/ImageUnifierProperties as ImageUnifierPropertiesModule
+export ImageUnifierPropertiesModule
+import org/allbinary/media/image/ImagesRatioUtil as ImagesRatioUtilModule
+export ImagesRatioUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import java/awt/event/KeyAdapter as KeyAdapterModule
+export KeyAdapterModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import java/beans/PropertyChangeEvent as PropertyChangeEventModule
+export PropertyChangeEventModule
+import java/beans/PropertyChangeListener as PropertyChangeListenerModule
+export PropertyChangeListenerModule
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_1 as ImageUnifierJPanel_Anon_initComponents_1Module
+export ImageUnifierJPanel_Anon_initComponents_1Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_2 as ImageUnifierJPanel_Anon_initComponents_2Module
+export ImageUnifierJPanel_Anon_initComponents_2Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_3 as ImageUnifierJPanel_Anon_initComponents_3Module
+export ImageUnifierJPanel_Anon_initComponents_3Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_4 as ImageUnifierJPanel_Anon_initComponents_4Module
+export ImageUnifierJPanel_Anon_initComponents_4Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_5 as ImageUnifierJPanel_Anon_initComponents_5Module
+export ImageUnifierJPanel_Anon_initComponents_5Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_6 as ImageUnifierJPanel_Anon_initComponents_6Module
+export ImageUnifierJPanel_Anon_initComponents_6Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_7 as ImageUnifierJPanel_Anon_initComponents_7Module
+export ImageUnifierJPanel_Anon_initComponents_7Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_8 as ImageUnifierJPanel_Anon_initComponents_8Module
+export ImageUnifierJPanel_Anon_initComponents_8Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_9 as ImageUnifierJPanel_Anon_initComponents_9Module
+export ImageUnifierJPanel_Anon_initComponents_9Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_10 as ImageUnifierJPanel_Anon_initComponents_10Module
+export ImageUnifierJPanel_Anon_initComponents_10Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_11 as ImageUnifierJPanel_Anon_initComponents_11Module
+export ImageUnifierJPanel_Anon_initComponents_11Module
+import org/allbinary/image/gui/ImageUnifierJPanel_Anon_initComponents_12 as ImageUnifierJPanel_Anon_initComponents_12Module
+export ImageUnifierJPanel_Anon_initComponents_12Module
+import org/allbinary/image/gui/ImageIconUnique as ImageIconUniqueModule
+export ImageIconUniqueModule
 
-from org.allbinary.media.image.ImageProcessorInputCompositeInterface import ImageProcessorInputCompositeInterface
-from org.allbinary.image.gui.JPanel import JPanel
+type
+    ImageUnifierJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        imageStrings*: ImageStrings
+        imagesRatioUtil*: ImagesRatioUtil
+        imageProcessorInput*: ImageProcessorInput
+        icon*: JArray[ImageIconUnique]
+        imageUnifierProperties*: ImageUnifierProperties
+        jresult*: BufferedImage
+        isImageFillIn*: bool
+        avgRatioJTextField*: JTextField
+        cellHeightJTextField*: JTextField
+        cellRatioJTextField*: JTextField
+        cellWidthJTextField*: JTextField
+        columnsJTextField*: JTextField
+        downJButton*: JButton
+        fudgeItJButton*: JButton
+        imageJList*: JList
+        jButton1*: JButton
+        jButton2*: JButton
+        jButtonOrder*: JButton
+        jLabel1*: JLabel
+        jLabel2*: JLabel
+        jLabel3*: JLabel
+        jLabel4*: JLabel
+        jLabel5*: JLabel
+        jLabel6*: JLabel
+        jPanel1*: JPanel
+        jScrollPane1*: JScrollPane
+        jScrollPane2*: JScrollPane
+        rowsJTextField*: JTextField
+        upJButton*: JButton
+
+converter jAsImageProcessorInputCompositeInterface*(value: ImageUnifierJPanel): ImageProcessorInputCompositeInterface = cast[ImageProcessorInputCompositeInterface](value)
+proc newImageUnifierJPanel*(imageProcessorInput: ImageProcessorInput): ImageUnifierJPanel
+proc initImageUnifierJPanel*(this: ImageUnifierJPanel, imageProcessorInput: ImageProcessorInput)
+method init*(this: ImageUnifierJPanel)
+method updateImage*(this: ImageUnifierJPanel)
+method updateImageWithFudgedImages*(this: ImageUnifierJPanel)
+method updateImage*(this: ImageUnifierJPanel, tempBufferedImageArray: JArray[BufferedImage])
+method updateOnPropertiesChange*(this: ImageUnifierJPanel)
+method initComponents*(this: ImageUnifierJPanel)
+method jButton2ActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method columnsJTextFieldKeyPressed*(this: ImageUnifierJPanel, evt: KeyEvent)
+method columnsJTextFieldKeyTyped*(this: ImageUnifierJPanel, evt: KeyEvent)
+method columnsJTextFieldPropertyChange*(this: ImageUnifierJPanel, evt: PropertyChangeEvent)
+method fudgeItJButtonActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method cellHeightJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method cellWidthJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method columnsJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method rowsJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method jButton1ActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method downJButtonActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method upJButtonActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method jButtonOrderActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent)
+method getImageProcessorInput*(this: ImageUnifierJPanel): ImageProcessorInput {.discardable.}
+method setImageProcessorInput*(this: ImageUnifierJPanel, imageProcessorInput: ImageProcessorInput)
+
+import org/allbinary/logic/io/file/FileWrapperUtil as FileWrapperUtilModule
+export FileWrapperUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/media/image/ImagePersistanceUtil as ImagePersistanceUtilModule
+export ImagePersistanceUtilModule
+import org/allbinary/media/image/ImageUnifierCell as ImageUnifierCellModule
+export ImageUnifierCellModule
+import org/allbinary/media/image/ImageUnifierUtil as ImageUnifierUtilModule
+export ImageUnifierUtilModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/image/gui/DefaultListModel as DefaultListModelModule
+export DefaultListModelModule
+import org/allbinary/image/gui/ImageIcon as ImageIconModule
+export ImageIconModule
+import org/allbinary/image/gui/Icon as IconModule
+export IconModule
 
 
-class ImageUnifierJPanel(JPanel, ImageProcessorInputCompositeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        from org.allbinary.media.image.ImageStrings import ImageStrings
-        from org.allbinary.media.image.ImageUnifierProperties import ImageUnifierProperties
-        from org.allbinary.media.image.ImagesRatioUtil import ImagesRatioUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageStrings: ImageStrings = ImageStrings.getInstance()
-        self.imagesRatioUtil: ImagesRatioUtil = ImagesRatioUtil.getInstance()
-        self.imageProcessorInput: ImageProcessorInput = None
-        self.icon: list[ImageIconUnique] = None
-        self.imageUnifierProperties: ImageUnifierProperties = None
-        self.result: BufferedImage = None
-        self.isImageFillIn: bool = True
-        self.avgRatioJTextField: JTextField = None
-        self.cellHeightJTextField: JTextField = None
-        self.cellRatioJTextField: JTextField = None
-        self.cellWidthJTextField: JTextField = None
-        self.columnsJTextField: JTextField = None
-        self.downJButton: JButton = None
-        self.fudgeItJButton: JButton = None
-        self.imageJList: JList = None
-        self.jButton1: JButton = None
-        self.jButton2: JButton = None
-        self.jButtonOrder: JButton = None
-        self.jLabel1: JLabel = None
-        self.jLabel2: JLabel = None
-        self.jLabel3: JLabel = None
-        self.jLabel4: JLabel = None
-        self.jLabel5: JLabel = None
-        self.jLabel6: JLabel = None
-        self.jPanel1: JPanel = None
-        self.jScrollPane1: JScrollPane = None
-        self.jScrollPane2: JScrollPane = None
-        self.rowsJTextField: JTextField = None
-        self.upJButton: JButton = None
+# Java field initializers run after the base initializer
+proc initFieldsImageUnifierJPanel(this: ImageUnifierJPanel) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.imageStrings = ImageStrings.getInstance()
+    this.imagesRatioUtil = ImagesRatioUtil.getInstance()
     
-
-    def __init__(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        self.setImageProcessorInput(imageProcessorInput)
     
+    
+    
+    this.isImageFillIn = true
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def init(self) -> None:
-        from org.allbinary.image.gui.DefaultListModel import DefaultListModel
-        from org.allbinary.image.gui.ImageIconUnique import ImageIconUnique
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        from org.allbinary.media.image.ImageUtil import ImageUtil
+proc initImageUnifierJPanel*(this: ImageUnifierJPanel, imageProcessorInput: ImageProcessorInput) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsImageUnifierJPanel()
+        this.initComponents()
+        this.setImageProcessorInput(imageProcessorInput)
+
+proc newImageUnifierJPanel*(imageProcessorInput: ImageProcessorInput): ImageUnifierJPanel =
+    result = ImageUnifierJPanel()
+    initImageUnifierJPanel(result, imageProcessorInput)
+
+method init*(this: ImageUnifierJPanel) =
         try:
-            imageProcessorInput: ImageProcessorInput = self.getImageProcessorInput()
-            bufferedImageArray: list[BufferedImage] = imageProcessorInput.getBufferedImageArray()
-            self.icon = [None] * (len(bufferedImageArray))
-            defaultListModel: DefaultListModel = DefaultListModel()
-            for index in range(0, len(bufferedImageArray)):
-                width: float = bufferedImageArray[index].getWidth()
-                height: float = bufferedImageArray[index].getHeight()
-                newWidth: int = 52
-                oldRatio: float = width / height
-                newHeight: int = int((float(newWidth) / oldRatio))
-                iconBufferedImage: BufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[index], newWidth, newHeight, True)
-                self.icon[index] = ImageIconUnique(iconBufferedImage, index)
-                defaultListModel.addElement(self.icon[index])
-            self.imageJList.setModel(defaultListModel)
-            self.updateOnPropertiesChange()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-    
+            let imageProcessorInput: ImageProcessorInput = this.getImageProcessorInput()
+            let bufferedImageArray: JArray[BufferedImage] = imageProcessorInput.getBufferedImageArray()
+            this.icon = newJArray[ImageIconUnique](bufferedImageArray.length, default(ImageIconUnique))
+            let defaultListModel: DefaultListModel = newDefaultListModel()
+            block:
+                var index: int32 = 0
+                while index < bufferedImageArray.length:
+                    defer: index = index +% 1
+                    let width: float64 = bufferedImageArray[index].getWidth()
+                    let height: float64 = bufferedImageArray[index].getHeight()
+                    let newWidth: int32 = 52
+                    let oldRatio: float64 = width / height
+                    let newHeight: int32 = jToInt32(float64((float64(float64(newWidth)) / oldRatio)))
+                    let iconBufferedImage: BufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[index], newWidth, newHeight, true)
+                    this.icon[index] = newImageIconUnique(iconBufferedImage, index)
+                    defaultListModel.addElement(this.icon[index])
+            this.imageJList.setModel(defaultListModel)
+            this.updateOnPropertiesChange()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
 
-    def updateImage(self) -> None:
-        from org.allbinary.media.image.ImageUtil import ImageUtil
+method updateImage*(this: ImageUnifierJPanel) =
         try:
-            bufferedImageArray: list[BufferedImage] = self.getImageProcessorInput().getBufferedImageArray()
-            tempBufferedImageArray: list[BufferedImage] = [None] * (len(bufferedImageArray))
-            for index in range(0, len(bufferedImageArray)):
-                indexedImageIcon: ImageIconUnique = self.imageJList.getModel().getElementAt(index)
-                bufferedImage: BufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], self.imageUnifierProperties.getImageUnifierCell().getWidth(), self.imageUnifierProperties.getImageUnifierCell().getHeight(), False)
-                tempBufferedImageArray[index] = bufferedImage
-            totalImages: int = self.imageUnifierProperties.getRows() * self.imageUnifierProperties.getColumns()
-            averageRatio: float = self.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
-            averageRatioString: str = str(float(averageRatio))
-            if len(averageRatioString) > 4:
-                averageRatioString = averageRatioString[0:4]
-            self.avgRatioJTextField.setText(averageRatioString)
-            self.fudgeItJButton.setEnabled(False)
-            if not self.imagesRatioUtil.isEqual(tempBufferedImageArray, totalImages):
-                if self.isImageFillIn:
-                    self.fudgeItJButton.setEnabled(True)
-            self.updateImage(tempBufferedImageArray)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "updateImage", e)
-    
+            let bufferedImageArray: JArray[BufferedImage] = this.getImageProcessorInput().getBufferedImageArray()
+            let tempBufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](bufferedImageArray.length, default(BufferedImage))
+            block:
+                var index: int32 = 0
+                while index < bufferedImageArray.length:
+                    defer: index = index +% 1
+                    let indexedImageIcon: ImageIconUnique = ImageIconUnique(JObject(this.imageJList.getModel().getElementAt(index)))
+                    let bufferedImage: BufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], this.imageUnifierProperties.getImageUnifierCell().getWidth(), this.imageUnifierProperties.getImageUnifierCell().getHeight(), false)
+                    tempBufferedImageArray[index] = bufferedImage
+            var totalImages: int32 = this.imageUnifierProperties.getRows() * this.imageUnifierProperties.getColumns()
+            var averageRatio: float64 = this.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
+            var averageRatioString: string = averageRatio.toString()
+            if jLength(averageRatioString) > 4:
+                averageRatioString = jSubstring(averageRatioString, 0, 4)
+            this.avgRatioJTextField.setText(averageRatioString)
+            this.fudgeItJButton.setEnabled(false)
+            if (not this.imagesRatioUtil.isEqual(tempBufferedImageArray, totalImages)):
+                if this.isImageFillIn:
+                    this.fudgeItJButton.setEnabled(true)
+            this.updateImage(tempBufferedImageArray)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "updateImage", e)
 
-    def updateImageWithFudgedImages(self) -> None:
-        from org.allbinary.media.image.ImageUtil import ImageUtil
+method updateImageWithFudgedImages*(this: ImageUnifierJPanel) =
         try:
-            bufferedImageArray: list[BufferedImage] = self.getImageProcessorInput().getBufferedImageArray()
-            tempBufferedImageArray: list[BufferedImage] = [None] * (len(bufferedImageArray))
-            for index in range(0, len(bufferedImageArray)):
-                indexedImageIcon: ImageIconUnique = self.imageJList.getModel().getElementAt(index)
-                bufferedImage: BufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], self.imageUnifierProperties.getImageUnifierCell().getWidth(), self.imageUnifierProperties.getImageUnifierCell().getHeight(), False)
-                tempBufferedImageArray[index] = bufferedImage
-            totalImages: int = self.imageUnifierProperties.getRows() * self.imageUnifierProperties.getColumns()
-            averageRatio: float = self.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
-            fudgedBufferedImageArray: list[BufferedImage] = self.imagesRatioUtil.fudge(tempBufferedImageArray, totalImages, averageRatio)
-            self.updateImage(fudgedBufferedImageArray)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "updateImageWithFudgedImages", e)
-    
+            let bufferedImageArray: JArray[BufferedImage] = this.getImageProcessorInput().getBufferedImageArray()
+            let tempBufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](bufferedImageArray.length, default(BufferedImage))
+            block:
+                var index: int32 = 0
+                while index < bufferedImageArray.length:
+                    defer: index = index +% 1
+                    let indexedImageIcon: ImageIconUnique = ImageIconUnique(JObject(this.imageJList.getModel().getElementAt(index)))
+                    let bufferedImage: BufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], this.imageUnifierProperties.getImageUnifierCell().getWidth(), this.imageUnifierProperties.getImageUnifierCell().getHeight(), false)
+                    tempBufferedImageArray[index] = bufferedImage
+            let totalImages: int32 = this.imageUnifierProperties.getRows() * this.imageUnifierProperties.getColumns()
+            let averageRatio: float64 = this.imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
+            let fudgedBufferedImageArray: JArray[BufferedImage] = this.imagesRatioUtil.fudge(tempBufferedImageArray, totalImages, averageRatio)
+            this.updateImage(fudgedBufferedImageArray)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "updateImageWithFudgedImages", e)
 
-    # Java overloaded method: Python keeps the last definition
-    def updateImage(self, tempBufferedImageArray: list[BufferedImage]) -> None:
-        from org.allbinary.image.gui.ImageIcon import ImageIcon
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.media.image.ImageUnifierUtil import ImageUnifierUtil
-        self.result = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, self.imageUnifierProperties)
-        image: Icon = ImageIcon(self.result)
-        label: JLabel = JLabel(image)
-        self.jScrollPane2.getViewport().add(label)
-        self.updateUI()
-    
+method updateImage*(this: ImageUnifierJPanel, tempBufferedImageArray: JArray[BufferedImage]) =
+        this.jresult = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, this.imageUnifierProperties)
+        let image: Icon = newImageIcon(this.jresult)
+        let label: JLabel = newJLabel(image)
+        this.jScrollPane2.getViewport().add(label)
+        this.updateUI()
 
-    def updateOnPropertiesChange(self) -> None:
-        from org.allbinary.media.image.ImageUnifierCell import ImageUnifierCell
-        from org.allbinary.media.image.ImageUnifierProperties import ImageUnifierProperties
-        if self.rowsJTextField.getText().length() > 0 and self.columnsJTextField.getText().length() > 0 and self.cellWidthJTextField.getText().length() > 0 and self.cellHeightJTextField.getText().length() > 0:
-            self.imageUnifierProperties = ImageUnifierProperties()
-            self.imageUnifierProperties.setRows(int(self.rowsJTextField.getText()))
-            self.imageUnifierProperties.setColumns(int(self.columnsJTextField.getText()))
-            imageUnifierCell: ImageUnifierCell = ImageUnifierCell(int(self.cellWidthJTextField.getText()), int(self.cellHeightJTextField.getText()))
-            self.imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
-            cellRatio: float = (float(imageUnifierCell.getWidth()) / imageUnifierCell.getHeight())
-            cellRatioString: str = str(float(cellRatio))
-            if len(cellRatioString) > 4:
-                cellRatioString = cellRatioString[0:4]
-            self.cellRatioJTextField.setText(cellRatioString)
-            self.updateImage()
-    
+method updateOnPropertiesChange*(this: ImageUnifierJPanel) =
+        if this.rowsJTextField.getText().length() > 0 and this.columnsJTextField.getText().length() > 0 and this.cellWidthJTextField.getText().length() > 0 and this.cellHeightJTextField.getText().length() > 0:
+            this.imageUnifierProperties = newImageUnifierProperties()
+            this.imageUnifierProperties.setRows(this.rowsJTextField.getText())
+            this.imageUnifierProperties.setColumns(this.columnsJTextField.getText())
+            let imageUnifierCell: ImageUnifierCell = newImageUnifierCell(this.cellWidthJTextField.getText(), this.cellHeightJTextField.getText())
+            this.imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
+            let cellRatio: float64 = (float64(imageUnifierCell.getWidth()) / imageUnifierCell.getHeight())
+            var cellRatioString: string = cellRatio.toString()
+            if jLength(cellRatioString) > 4:
+                cellRatioString = jSubstring(cellRatioString, 0, 4)
+            this.cellRatioJTextField.setText(cellRatioString)
+            this.updateImage()
 
-    def initComponents(self) -> None:
-        from org.allbinary.image.gui.JScrollPane import JScrollPane
-        from org.allbinary.image.gui.JList import JList
-        from org.allbinary.image.gui.JScrollPane import JScrollPane
-        from org.allbinary.image.gui.JPanel import JPanel
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JLabel import JLabel
-        from org.allbinary.image.gui.JTextField import JTextField
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.JButton import JButton
-        from org.allbinary.image.gui.Dimension import Dimension
-        from org.allbinary.image.gui.Dimension import Dimension
-        from org.allbinary.image.gui.Dimension import Dimension
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.PropertyChangeListener import PropertyChangeListener
-        from org.allbinary.image.gui.KeyAdapter import KeyAdapter
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.ActionListener import ActionListener
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.image.gui.GroupLayout import GroupLayout
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()
-        self.jScrollPane1 = JScrollPane()
-        self.imageJList = JList()
-        self.jScrollPane2 = JScrollPane()
-        self.jPanel1 = JPanel()
-        self.jButton1 = JButton()
-        self.upJButton = JButton()
-        self.downJButton = JButton()
-        self.fudgeItJButton = JButton()
-        self.jLabel2 = JLabel()
-        self.columnsJTextField = JTextField()
-        self.jLabel1 = JLabel()
-        self.rowsJTextField = JTextField()
-        self.jLabel3 = JLabel()
-        self.cellWidthJTextField = JTextField()
-        self.jLabel4 = JLabel()
-        self.cellHeightJTextField = JTextField()
-        self.jLabel5 = JLabel()
-        self.cellRatioJTextField = JTextField()
-        self.jLabel6 = JLabel()
-        self.avgRatioJTextField = JTextField()
-        self.jButton2 = JButton()
-        self.jButtonOrder = JButton()
-        self.setMinimumSize(Dimension(500, 375))
-        self.setPreferredSize(Dimension(0, 0))
-        self.imageJList.setMinimumSize(Dimension(50, 0))
-        self.jScrollPane1.setViewportView(self.imageJList)
-        self.jButton1.setText("Save")
-        self.jButton1.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.jButton1ActionPerformed(evt)
-))
-        self.upJButton.setText("Up")
-        self.upJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.upJButtonActionPerformed(evt)
-))
-        self.downJButton.setText("Down")
-        self.downJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.downJButtonActionPerformed(evt)
-))
-        self.fudgeItJButton.setText("Fudge It!")
-        self.fudgeItJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.fudgeItJButtonActionPerformed(evt)
-))
-        self.jLabel2.setText("Columns:")
-        self.columnsJTextField.setText(commonPhoneStrings.TWO)
-        self.columnsJTextField.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.columnsJTextFieldActionPerformed(evt)
-))
-        self.columnsJTextField.addPropertyChangeListener((PropertyChangeListener()  # Java anonymous class body:
-#             
-# 
-#             def propertyChange(self, evt: PropertyChangeEvent) -> None:
-#                 self.columnsJTextFieldPropertyChange(evt)
-))
-        self.columnsJTextField.addKeyListener((KeyAdapter()  # Java anonymous class body:
-#             
-# 
-#             def keyPressed(self, evt: KeyEvent) -> None:
-#                 self.columnsJTextFieldKeyPressed(evt)
-#             
-# 
-#             def keyTyped(self, evt: KeyEvent) -> None:
-#                 self.columnsJTextFieldKeyTyped(evt)
-))
-        self.jLabel1.setText("Rows:")
-        self.rowsJTextField.setText(commonPhoneStrings.TWO)
-        self.rowsJTextField.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.rowsJTextFieldActionPerformed(evt)
-))
-        self.jLabel3.setText("Cell Width:")
-        self.cellWidthJTextField.setText("200")
-        self.cellWidthJTextField.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.cellWidthJTextFieldActionPerformed(evt)
-))
-        self.jLabel4.setText("Cell Height:")
-        self.cellHeightJTextField.setText("150")
-        self.cellHeightJTextField.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.cellHeightJTextFieldActionPerformed(evt)
-))
-        self.jLabel5.setText("Cell Ratio:")
-        self.cellRatioJTextField.setEditable(False)
-        self.jLabel6.setText("Avg Image Ratio:")
-        self.avgRatioJTextField.setEditable(False)
-        self.jButton2.setText(self.commonStrings.UPDATE)
-        self.jButton2.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.jButton2ActionPerformed(evt)
-))
-        self.jButtonOrder.setText("Order")
-        self.jButtonOrder.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.jButtonOrderActionPerformed(evt)
-))
-        jPanel1Layout: GroupLayout = GroupLayout(self.jPanel1)
-        self.jPanel1.setLayout(jPanel1Layout)
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING).addComponent(self.jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.upJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE).addComponent(self.downJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)).addComponent(self.fudgeItJButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(self.jLabel3).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 99, javax.swing.GroupLayout.PREFERRED_SIZE)).addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(self.jLabel4).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 96, javax.swing.GroupLayout.PREFERRED_SIZE)).addComponent(self.avgRatioJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.cellRatioJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.cellHeightJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.cellWidthJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(self.jButton2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.jLabel2).addComponent(self.jLabel1)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(self.rowsJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(self.columnsJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE).addGap(1, 1, 1)))).addComponent(self.jButtonOrder, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)).addContainerGap()))
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(self.jButton1).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.upJButton).addComponent(self.downJButton)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jButtonOrder).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.fudgeItJButton).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel2).addComponent(self.columnsJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.rowsJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel3).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.cellWidthJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel4).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.cellHeightJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jButton2).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jLabel5).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.cellRatioJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addGap(7, 7, 7).addComponent(self.jLabel6).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.avgRatioJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addGap(66, 66, 66)))
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 527, Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING).addComponent(self.jPanel1, javax.swing.GroupLayout.Alignment.LEADING, 0, 445, Short.MAX_VALUE).addComponent(self.jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE).addComponent(self.jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE)).addContainerGap()))
-    
+method initComponents*(this: ImageUnifierJPanel) =
+        let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()
+        this.jScrollPane1 = newJScrollPane()
+        this.imageJList = newJList()
+        this.jScrollPane2 = newJScrollPane()
+        this.jPanel1 = newJPanel()
+        this.jButton1 = newJButton()
+        this.upJButton = newJButton()
+        this.downJButton = newJButton()
+        this.fudgeItJButton = newJButton()
+        this.jLabel2 = newJLabel()
+        this.columnsJTextField = newJTextField()
+        this.jLabel1 = newJLabel()
+        this.rowsJTextField = newJTextField()
+        this.jLabel3 = newJLabel()
+        this.cellWidthJTextField = newJTextField()
+        this.jLabel4 = newJLabel()
+        this.cellHeightJTextField = newJTextField()
+        this.jLabel5 = newJLabel()
+        this.cellRatioJTextField = newJTextField()
+        this.jLabel6 = newJLabel()
+        this.avgRatioJTextField = newJTextField()
+        this.jButton2 = newJButton()
+        this.jButtonOrder = newJButton()
+        this.setMinimumSize(newDimension(500, 375))
+        this.setPreferredSize(newDimension(0, 0))
+        this.imageJList.setMinimumSize(newDimension(50, 0))
+        this.jScrollPane1.setViewportView(this.imageJList)
+        this.jButton1.setText("Save")
+        this.jButton1.addActionListener(newImageUnifierJPanel_Anon_initComponents_1(this))
+        this.upJButton.setText("Up")
+        this.upJButton.addActionListener(newImageUnifierJPanel_Anon_initComponents_2(this))
+        this.downJButton.setText("Down")
+        this.downJButton.addActionListener(newImageUnifierJPanel_Anon_initComponents_3(this))
+        this.fudgeItJButton.setText("Fudge It!")
+        this.fudgeItJButton.addActionListener(newImageUnifierJPanel_Anon_initComponents_4(this))
+        this.jLabel2.setText("Columns:")
+        this.columnsJTextField.setText(commonPhoneStrings.TWO)
+        this.columnsJTextField.addActionListener(newImageUnifierJPanel_Anon_initComponents_5(this))
+        this.columnsJTextField.addPropertyChangeListener(newImageUnifierJPanel_Anon_initComponents_6(this))
+        this.columnsJTextField.addKeyListener(newImageUnifierJPanel_Anon_initComponents_7(this))
+        this.jLabel1.setText("Rows:")
+        this.rowsJTextField.setText(commonPhoneStrings.TWO)
+        this.rowsJTextField.addActionListener(newImageUnifierJPanel_Anon_initComponents_8(this))
+        this.jLabel3.setText("Cell Width:")
+        this.cellWidthJTextField.setText("200")
+        this.cellWidthJTextField.addActionListener(newImageUnifierJPanel_Anon_initComponents_9(this))
+        this.jLabel4.setText("Cell Height:")
+        this.cellHeightJTextField.setText("150")
+        this.cellHeightJTextField.addActionListener(newImageUnifierJPanel_Anon_initComponents_10(this))
+        this.jLabel5.setText("Cell Ratio:")
+        this.cellRatioJTextField.setEditable(false)
+        this.jLabel6.setText("Avg Image Ratio:")
+        this.avgRatioJTextField.setEditable(false)
+        this.jButton2.setText(this.commonStrings.UPDATE)
+        this.jButton2.addActionListener(newImageUnifierJPanel_Anon_initComponents_11(this))
+        this.jButtonOrder.setText("Order")
+        this.jButtonOrder.addActionListener(newImageUnifierJPanel_Anon_initComponents_12(this))
+        var jPanel1Layout: GroupLayout = newGroupLayout(this.jPanel1)
+        this.jPanel1.setLayout(jPanel1Layout)
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(this.jButton1, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.upJButton, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE).addComponent(this.downJButton, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE)).addComponent(this.fudgeItJButton, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(this.jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 99, GroupLayout.PREFERRED_SIZE)).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(this.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 96, GroupLayout.PREFERRED_SIZE)).addComponent(this.avgRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(this.jLabel6, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(this.cellRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(this.jLabel5, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(this.cellHeightJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(this.cellWidthJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addComponent(this.jButton2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.jLabel2).addComponent(this.jLabel1)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(this.rowsJTextField, GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(this.columnsJTextField, GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE).addGap(1, 1, 1)))).addComponent(this.jButtonOrder, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)).addContainerGap()))
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(this.jButton1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.upJButton).addComponent(this.downJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jButtonOrder).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.fudgeItJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel2).addComponent(this.columnsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel1).addComponent(this.rowsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.cellWidthJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.cellHeightJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jButton2).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jLabel5).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(this.cellRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(7, 7, 7).addComponent(this.jLabel6).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.avgRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(66, 66, 66)))
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 84, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jScrollPane2, GroupLayout.DEFAULT_SIZE, 527, Short.MAX_VALUE)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(this.jPanel1, GroupLayout.Alignment.LEADING, 0, 445, Short.MAX_VALUE).addComponent(this.jScrollPane2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE).addComponent(this.jScrollPane1, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE)).addContainerGap()))
 
-    def jButton2ActionPerformed(self, evt: ActionEvent) -> None:
-        self.updateOnPropertiesChange()
-    
+method jButton2ActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        this.updateOnPropertiesChange()
 
-    def columnsJTextFieldKeyPressed(self, evt: KeyEvent) -> None:
-        pass
-    
+method columnsJTextFieldKeyPressed*(this: ImageUnifierJPanel, evt: KeyEvent) =
+        discard
 
-    def columnsJTextFieldKeyTyped(self, evt: KeyEvent) -> None:
-        pass
-    
+method columnsJTextFieldKeyTyped*(this: ImageUnifierJPanel, evt: KeyEvent) =
+        discard
 
-    def columnsJTextFieldPropertyChange(self, evt: PropertyChangeEvent) -> None:
-        pass
-    
+method columnsJTextFieldPropertyChange*(this: ImageUnifierJPanel, evt: PropertyChangeEvent) =
+        discard
 
-    def fudgeItJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.updateImageWithFudgedImages()
-    
+method fudgeItJButtonActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        this.updateImageWithFudgedImages()
 
-    def cellHeightJTextFieldActionPerformed(self, evt: ActionEvent) -> None:
-        self.updateOnPropertiesChange()
-    
+method cellHeightJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        this.updateOnPropertiesChange()
 
-    def cellWidthJTextFieldActionPerformed(self, evt: ActionEvent) -> None:
-        self.updateOnPropertiesChange()
-    
+method cellWidthJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        this.updateOnPropertiesChange()
 
-    def columnsJTextFieldActionPerformed(self, evt: ActionEvent) -> None:
-        self.updateOnPropertiesChange()
-    
+method columnsJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        this.updateOnPropertiesChange()
 
-    def rowsJTextFieldActionPerformed(self, evt: ActionEvent) -> None:
-        self.updateOnPropertiesChange()
-    
+method rowsJTextFieldActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        this.updateOnPropertiesChange()
 
-    def jButton1ActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.image.ImagePersistanceUtil import ImagePersistanceUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
+method jButton1ActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
         try:
-            fileArray: list[File] = self.imageProcessorInput.getFiles()
-            file: File = fileArray[0]
-            filePath: str = file.getAbsolutePath()
-            extensionIndex: int = filePath.find(self.imageStrings.PNG_EXTENSION)
-            filePath = str(StringMaker().append(filePath[0:extensionIndex]).append(CommonSeps.getInstance().UNDERSCORE).appendint(int(self.imageUnifierProperties.getColumns())).append("_By_").appendint(int(self.imageUnifierProperties.getRows())).append("_Unified").append(self.imageStrings.PNG_EXTENSION))
-            self.logUtil.putF("New File Path: " + filePath, self, StringUtil.getInstance().EMPTY_STRING)
-            outputFile: File = File(filePath)
-            ImagePersistanceUtil.getInstance().saveWithBatik(FileWrapperUtil.wrapFile(outputFile), self.result)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "jButton1ActionPerformed", e)
-    
+            let fileArray: JArray[JFile] = this.imageProcessorInput.getFiles()
+            let file: JFile = fileArray[0]
+            var filePath: string = file.getAbsolutePath()
+            let extensionIndex: int32 = jIndexOf(filePath, this.imageStrings.PNG_EXTENSION)
+            filePath = newStringMaker().append(jSubstring(filePath, 0, extensionIndex)).append(CommonSeps.getInstance().UNDERSCORE).appendint(int32(this.imageUnifierProperties.getColumns())).append("_By_").appendint(int32(this.imageUnifierProperties.getRows())).append("_Unified").append(this.imageStrings.PNG_EXTENSION).toString()
+            this.logUtil.putF(jstr("New File Path: ") & jstr(filePath), this, StringUtil.getInstance().EMPTY_STRING)
+            let outputFile: JFile = newJFile(filePath)
+            ImagePersistanceUtil.getInstance().saveWithBatik(FileWrapperUtil.wrapFile(outputFile), this.jresult)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "jButton1ActionPerformed", e)
 
-    def downJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        index: int = self.imageJList.getSelectedIndex()
-        defaultListModel: DefaultListModel = self.imageJList.getModel()
-        if index >= 0 and index + 1 < defaultListModel.size():
-            indexedImageIcon: ImageIconUnique = defaultListModel.remove(index)
-            defaultListModel.insertElementAt(indexedImageIcon, index + 1)
-            self.imageJList.setSelectedIndex(index + 1)
-            self.updateImage()
-    
+method downJButtonActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        var index: int32 = this.imageJList.getSelectedIndex()
+        var defaultListModel: DefaultListModel = DefaultListModel(JObject(this.imageJList.getModel()))
+        if index >= 0 and index +% 1 < defaultListModel.size():
+            var indexedImageIcon: ImageIconUnique = ImageIconUnique(JObject(defaultListModel.remove(index)))
+            defaultListModel.insertElementAt(indexedImageIcon, index +% 1)
+            this.imageJList.setSelectedIndex(index +% 1)
+            this.updateImage()
 
-    def upJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        index: int = self.imageJList.getSelectedIndex()
+method upJButtonActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        var index: int32 = this.imageJList.getSelectedIndex()
         if index > 0:
-            defaultListModel: DefaultListModel = self.imageJList.getModel()
-            indexedImageIcon: ImageIconUnique = defaultListModel.remove(index)
-            defaultListModel.insertElementAt(indexedImageIcon, index - 1)
-            self.imageJList.setSelectedIndex(index - 1)
-            self.updateImage()
-    
+            var defaultListModel: DefaultListModel = DefaultListModel(JObject(this.imageJList.getModel()))
+            var indexedImageIcon: ImageIconUnique = ImageIconUnique(JObject(defaultListModel.remove(index)))
+            defaultListModel.insertElementAt(indexedImageIcon, index -% 1)
+            this.imageJList.setSelectedIndex(index -% 1)
+            this.updateImage()
 
-    def jButtonOrderActionPerformed(self, evt: ActionEvent) -> None:
-        defaultListModel: DefaultListModel = self.imageJList.getModel()
-        size: int = defaultListModel.size()
-        last: int = size - 1
-        for index in range(last, 0 - 1, -1):
-            indexedImageIcon: ImageIconUnique = defaultListModel.remove(last)
-            defaultListModel.insertElementAt(indexedImageIcon, last - index)
+method jButtonOrderActionPerformed*(this: ImageUnifierJPanel, evt: ActionEvent) =
+        var defaultListModel: DefaultListModel = DefaultListModel(JObject(this.imageJList.getModel()))
+        var size: int32 = defaultListModel.size()
+        var last: int32 = size -% 1
+        block:
+            var index: int32 = last
+            while index >= 0:
+                defer: index = index -% 1
+                var indexedImageIcon: ImageIconUnique = ImageIconUnique(JObject(defaultListModel.remove(last)))
+                defaultListModel.insertElementAt(indexedImageIcon, last -% index)
         if size > 0:
-            self.imageJList.setSelectedIndex(0)
-            self.updateImage()
-    
+            this.imageJList.setSelectedIndex(0)
+            this.updateImage()
 
-    def getImageProcessorInput(self) -> ImageProcessorInput:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        return self.imageProcessorInput
-    
+method getImageProcessorInput*(this: ImageUnifierJPanel): ImageProcessorInput {.discardable.} =
+        return this.imageProcessorInput
 
-    def setImageProcessorInput(self, imageProcessorInput: ImageProcessorInput) -> None:
-        from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-        self.imageProcessorInput = imageProcessorInput
-        self.init()
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.io.File import File
-# from javax.swing import *
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.FileWrapperUtil import FileWrapperUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.image.ImagePersistanceUtil import ImagePersistanceUtil
-# from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
-# from org.allbinary.media.image.ImageStrings import ImageStrings
-# from org.allbinary.media.image.ImageUnifierCell import ImageUnifierCell
-# from org.allbinary.media.image.ImageUnifierProperties import ImageUnifierProperties
-# from org.allbinary.media.image.ImageUnifierUtil import ImageUnifierUtil
-# from org.allbinary.media.image.ImageUtil import ImageUtil
-# from org.allbinary.media.image.ImagesRatioUtil import ImagesRatioUtil
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
+method setImageProcessorInput*(this: ImageUnifierJPanel, imageProcessorInput: ImageProcessorInput) =
+        this.imageProcessorInput = imageProcessorInput
+        this.init()
 
+when declared(newImageUnifierJPanelHook1):
+    newImageUnifierJPanelHook1 = proc (imageProcessorInput: ImageProcessorInput): JPanel = newImageUnifierJPanel(imageProcessorInput)
 

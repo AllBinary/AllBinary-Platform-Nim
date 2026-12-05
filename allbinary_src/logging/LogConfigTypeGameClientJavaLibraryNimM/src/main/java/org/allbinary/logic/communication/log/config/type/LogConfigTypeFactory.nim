@@ -29,6 +29,7 @@ type
 proc newLogConfigTypeFactory*(): LogConfigTypeFactory
 proc initLogConfigTypeFactory*(this: LogConfigTypeFactory)
 proc getInstance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory {.discardable.}
+
 import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
 export LogConfigTypesModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory =
         LogConfigTypeFactory_instanceSet = true
         LogConfigTypeFactory_instanceValue = newLogConfigTypeFactory()
     LogConfigTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLogConfigTypeFactory(this: LogConfigTypeFactory) =
@@ -58,4 +60,10 @@ proc initLogConfigTypeFactory*(this: LogConfigTypeFactory) =
 proc newLogConfigTypeFactory*(): LogConfigTypeFactory =
     result = LogConfigTypeFactory()
     initLogConfigTypeFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogConfigTypeFactory() {.used.} =
+        discard LogConfigTypeFactory.getInstance()
+        discard LogConfigTypeFactory.instance
+
 

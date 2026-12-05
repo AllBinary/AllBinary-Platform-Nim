@@ -62,18 +62,20 @@ method isRunning*(this: NullGameCanvasRunnable): bool {.discardable.}
 method setRunning*(this: NullGameCanvasRunnable, isRunning: bool)
 method setThread*(this: NullGameCanvasRunnable, thread: JThread)
 method run*(this: NullGameCanvasRunnable)
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
-var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEValue: NullGameCanvasRunnable
-var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLESet = false
+var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticValue: NullGameCanvasRunnable
+var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticSet = false
 proc NULL_GAME_CANVAS_RUNNABLEStatic*(t: typedesc[NullGameCanvasRunnable]): NullGameCanvasRunnable =
-    if not NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLESet:
-        NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLESet = true
-        NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEValue = newNullGameCanvasRunnable()
-    NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEValue
+    if not NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticSet:
+        NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticSet = true
+        NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticValue = newNullGameCanvasRunnable()
+    NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullGameCanvasRunnable(this: NullGameCanvasRunnable) =
@@ -155,4 +157,9 @@ method setThread*(this: NullGameCanvasRunnable, thread: JThread) =
 
 method run*(this: NullGameCanvasRunnable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullGameCanvasRunnable() {.used.} =
+        discard NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic
+
 

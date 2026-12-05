@@ -1,27 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    BasicUserRoleData* = ref object of JObject
+
+proc newBasicUserRoleData*(): BasicUserRoleData
+proc initBasicUserRoleData*(this: BasicUserRoleData)
+
+var BasicUserRoleData_NAMEValue: string
+var BasicUserRoleData_NAMESet = false
+proc NAME*(t: typedesc[BasicUserRoleData]): string =
+    if not BasicUserRoleData_NAMESet:
+        BasicUserRoleData_NAMESet = true
+        BasicUserRoleData_NAMEValue = "BASIC_USER_ROLE_NAME"
+    BasicUserRoleData_NAMEValue
 
 
 
-class BasicUserRoleData:
-    NAME: str = "BASIC_USER_ROLE_NAME"
-    
+proc initBasicUserRoleData*(this: BasicUserRoleData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newBasicUserRoleData*(): BasicUserRoleData =
+    result = BasicUserRoleData()
+    initBasicUserRoleData(result)
 

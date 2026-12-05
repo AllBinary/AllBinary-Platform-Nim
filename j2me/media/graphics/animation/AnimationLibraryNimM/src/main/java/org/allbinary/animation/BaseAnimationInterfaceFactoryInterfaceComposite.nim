@@ -36,6 +36,7 @@ method getInstance*(this: BaseAnimationInterfaceFactoryInterfaceComposite, insta
 method getBasicAnimationInterfaceFactoryInterfaceArray*(this: BaseAnimationInterfaceFactoryInterfaceComposite): JArray[BasicAnimationInterfaceFactoryInterface] {.base, discardable.}
 method setBasicAnimationInterfaceFactoryInterfaceArray*(this: BaseAnimationInterfaceFactoryInterfaceComposite, basicAnimationInterfaceFactoryInterfaceArray: JArray[BasicAnimationInterfaceFactoryInterface]) {.base.}
 method setInitialScale*(this: BaseAnimationInterfaceFactoryInterfaceComposite, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 

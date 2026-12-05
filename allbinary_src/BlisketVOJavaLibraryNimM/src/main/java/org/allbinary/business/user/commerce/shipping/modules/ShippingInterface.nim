@@ -1,39 +1,40 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.shipping.modules
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+
+type
+    ShippingInterface* = ref object of JObject
+
+proc newShippingInterface*(): ShippingInterface = ShippingInterface()
 
 
 
-# Java interface
-class ShippingInterface:
-    
+method getCost*(this: ShippingInterface, order: OrderInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCost")
 
-    def getCost(self, order: OrderInterface) -> Money:
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        raise NotImplementedError()
-    
+method getName*(this: ShippingInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getDescription(self) -> str:
-        raise NotImplementedError()
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-
+method getDescription*(this: ShippingInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDescription")
 

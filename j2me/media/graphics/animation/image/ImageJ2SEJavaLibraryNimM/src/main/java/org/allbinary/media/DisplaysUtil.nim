@@ -1,66 +1,90 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/DisplayMode as DisplayModeModule
+export DisplayModeModule
+import java/awt/GraphicsDevice as GraphicsDeviceModule
+export GraphicsDeviceModule
+import java/awt/GraphicsEnvironment as GraphicsEnvironmentModule
+export GraphicsEnvironmentModule
+import java/awt/Toolkit as ToolkitModule
+export ToolkitModule
+import org/allbinary/graphics/Rectangle as RectangleModule
+export RectangleModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    DisplaysUtil* = ref object of JObject
+
+proc newDisplaysUtil*(): DisplaysUtil
+proc getInstance*(t: typedesc[DisplaysUtil]): DisplaysUtil {.discardable.}
+method getPrimaryScreenSize*(this: DisplaysUtil): Rectangle {.base, discardable.}
+method getScreenSizesAsRectangleArray*(this: DisplaysUtil): JArray[Rectangle] {.base, discardable.}
+
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+
+var DisplaysUtil_instanceValue: DisplaysUtil
+var DisplaysUtil_instanceSet = false
+proc instance*(t: typedesc[DisplaysUtil]): DisplaysUtil =
+    if not DisplaysUtil_instanceSet:
+        DisplaysUtil_instanceSet = true
+        DisplaysUtil_instanceValue = newDisplaysUtil()
+    DisplaysUtil_instanceValue
 
 
-class DisplaysUtil:
-    instance: DisplaysUtil = None
-    
+proc initDisplaysUtil*(this: DisplaysUtil) =
+    discard
 
-    @staticmethod
-    def getInstance() -> DisplaysUtil:
+proc newDisplaysUtil*(): DisplaysUtil =
+    result = DisplaysUtil()
+    initDisplaysUtil(result)
+
+proc getInstance*(t: typedesc[DisplaysUtil]): DisplaysUtil {.discardable.} =
         return DisplaysUtil.instance
-    
 
-    def getPrimaryScreenSize(self) -> Rectangle:
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.Rectangle import Rectangle
-        dimension: Dimension = Toolkit.getDefaultToolkit().getScreenSize()
-        return Rectangle(PointFactory.getInstance().ZERO_ZERO, dimension.width, dimension.height)
-    
+method getPrimaryScreenSize*(this: DisplaysUtil): Rectangle {.base, discardable.} =
+        let dimension: Dimension = Toolkit.getDefaultToolkit().getScreenSize()
+        return newRectangle(PointFactory.getInstance().ZERO_ZERO, dimension.width, dimension.height)
 
-    def getScreenSizesAsRectangleArray(self) -> list[Rectangle]:
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.Rectangle import Rectangle
-        graphicsEnvironment: GraphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
-        graphicsDeviceArray: list[GraphicsDevice] = graphicsEnvironment.getScreenDevices()
-        graphicsDevice: GraphicsDevice = None
-        displayMode: DisplayMode = None
-        rectangle: Rectangle = None
-        size: int = len(graphicsDeviceArray)
-        rectangleArray: list[Rectangle] = [None] * (size)
-        for index in range(0, size):
-            graphicsDevice = graphicsDeviceArray[index]
-            displayMode = graphicsDevice.getDisplayMode()
-            rectangle = Rectangle(PointFactory.getInstance().ZERO_ZERO, displayMode.getWidth(), displayMode.getHeight())
-            rectangleArray[index] = rectangle
+method getScreenSizesAsRectangleArray*(this: DisplaysUtil): JArray[Rectangle] {.base, discardable.} =
+        let graphicsEnvironment: GraphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
+        let graphicsDeviceArray: JArray[GraphicsDevice] = graphicsEnvironment.getScreenDevices()
+        var graphicsDevice: GraphicsDevice = nil
+        var displayMode: DisplayMode = nil
+        var rectangle: Rectangle = nil
+        let size: int32 = graphicsDeviceArray.length
+        let rectangleArray: JArray[Rectangle] = newJArray[Rectangle](size, default(Rectangle))
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                graphicsDevice = graphicsDeviceArray[index]
+                displayMode = graphicsDevice.getDisplayMode()
+                rectangle = newRectangle(PointFactory.getInstance().ZERO_ZERO, displayMode.getWidth(), displayMode.getHeight())
+                rectangleArray[index] = rectangle
         return rectangleArray
-# from java.awt.Dimension import Dimension
-# from java.awt.DisplayMode import DisplayMode
-# from java.awt.GraphicsDevice import GraphicsDevice
-# from java.awt.GraphicsEnvironment import GraphicsEnvironment
-# from java.awt.Toolkit import Toolkit
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.Rectangle import Rectangle
 
+when defined(jStaticCheck):
+    proc jStaticCheckDisplaysUtil() {.used.} =
+        discard DisplaysUtil.getInstance()
+        discard DisplaysUtil.instance
 
-def _DisplaysUtil_instance() -> object:
-    return DisplaysUtil()
-
-lazy_static(DisplaysUtil, "instance", _DisplaysUtil_instance)
 

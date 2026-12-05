@@ -29,6 +29,7 @@ proc newItemPaintableFactory*(): ItemPaintableFactory
 proc getInstance*(t: typedesc[ItemPaintableFactory]): ItemPaintableFactory {.discardable.}
 method getInstanceItemPaintable*(this: ItemPaintableFactory, paintableForm: PaintableForm): ItemPaintable {.base, discardable.}
 
+
 var ItemPaintableFactory_instanceValue: ItemPaintableFactory
 var ItemPaintableFactory_instanceSet = false
 proc instance*(t: typedesc[ItemPaintableFactory]): ItemPaintableFactory =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[ItemPaintableFactory]): ItemPaintableFactory =
         ItemPaintableFactory_instanceSet = true
         ItemPaintableFactory_instanceValue = newItemPaintableFactory()
     ItemPaintableFactory_instanceValue
+
 
 proc initItemPaintableFactory*(this: ItemPaintableFactory) =
     initItemPaintable(this)
@@ -49,6 +51,12 @@ proc getInstance*(t: typedesc[ItemPaintableFactory]): ItemPaintableFactory {.dis
 
 method getInstanceItemPaintable*(this: ItemPaintableFactory, paintableForm: PaintableForm): ItemPaintable {.base, discardable.} =
         return ItemPaintableFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckItemPaintableFactory() {.used.} =
+        discard ItemPaintableFactory.getInstance()
+        discard ItemPaintableFactory.instance
+
 
 when declared(newItemPaintableFactoryHook0):
     newItemPaintableFactoryHook0 = proc (): ItemPaintable = newItemPaintableFactory()

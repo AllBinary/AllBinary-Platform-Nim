@@ -25,6 +25,7 @@ type
 
 proc newDebugFactory*(): DebugFactory
 proc getInstance*(t: typedesc[DebugFactory]): DebugInterface {.discardable.}
+
 import org/allbinary/debug/NoDebug as NoDebugModule
 export NoDebugModule
 
@@ -38,4 +39,9 @@ proc newDebugFactory*(): DebugFactory =
 
 proc getInstance*(t: typedesc[DebugFactory]): DebugInterface {.discardable.} =
         return NoDebug.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckDebugFactory() {.used.} =
+        discard DebugFactory.getInstance()
+
 

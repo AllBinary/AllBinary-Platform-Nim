@@ -27,6 +27,7 @@ proc newProcessPaintableSingletonFactory*(): ProcessPaintableSingletonFactory
 proc initProcessPaintableSingletonFactory*(this: ProcessPaintableSingletonFactory)
 proc getInstance*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintable {.discardable.}
 
+
 var ProcessPaintableSingletonFactory_SINGLETONValue: ProcessPaintable
 var ProcessPaintableSingletonFactory_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintable =
@@ -34,6 +35,7 @@ proc SINGLETON*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintable
         ProcessPaintableSingletonFactory_SINGLETONSet = true
         ProcessPaintableSingletonFactory_SINGLETONValue = newProcessPaintable()
     ProcessPaintableSingletonFactory_SINGLETONValue
+
 
 proc initProcessPaintableSingletonFactory*(this: ProcessPaintableSingletonFactory) =
         discard
@@ -45,4 +47,10 @@ proc newProcessPaintableSingletonFactory*(): ProcessPaintableSingletonFactory =
 
 proc getInstance*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintable {.discardable.} =
         return ProcessPaintableSingletonFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckProcessPaintableSingletonFactory() {.used.} =
+        discard ProcessPaintableSingletonFactory.getInstance()
+        discard ProcessPaintableSingletonFactory.SINGLETON
+
 

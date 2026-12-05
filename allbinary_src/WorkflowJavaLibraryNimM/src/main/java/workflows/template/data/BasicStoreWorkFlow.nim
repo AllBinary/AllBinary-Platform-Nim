@@ -1,38 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package workflows.template.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/control/workflow/StoreWorkFlowInterface as StoreWorkFlowInterfaceModule
+export StoreWorkFlowInterfaceModule
+import workflows/template/data/BasicWorkFlow as BasicWorkFlowModule
+export BasicWorkFlowModule
 
-from org.allbinary.logic.control.workflow.StoreWorkFlowInterface import StoreWorkFlowInterface
-from workflows.template.data.BasicWorkFlow import BasicWorkFlow
+type
+    BasicStoreWorkFlow* = ref object of BasicWorkFlow
+
+converter jAsStoreWorkFlowInterface*(value: BasicStoreWorkFlow): StoreWorkFlowInterface = cast[StoreWorkFlowInterface](value)
+converter jAsWorkFlowInterface*(value: BasicStoreWorkFlow): WorkFlowInterface = cast[WorkFlowInterface](value)
+proc newBasicStoreWorkFlow*(propertiesHashMap: HashMap, pageContext: PageContext): BasicStoreWorkFlow
+proc initBasicStoreWorkFlow*(this: BasicStoreWorkFlow, propertiesHashMap: HashMap, pageContext: PageContext)
+method getStoreName*(this: BasicStoreWorkFlow): string {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
 
 
-class BasicStoreWorkFlow(BasicWorkFlow, StoreWorkFlowInterface):
-    
+proc initBasicStoreWorkFlow*(this: BasicStoreWorkFlow, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initBasicWorkFlow(this, propertiesHashMap, pageContext)
 
-    def __init__(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(propertiesHashMap, pageContext)
-    
+proc newBasicStoreWorkFlow*(propertiesHashMap: HashMap, pageContext: PageContext): BasicStoreWorkFlow =
+    result = BasicStoreWorkFlow()
+    initBasicStoreWorkFlow(result, propertiesHashMap, pageContext)
 
-    # throws Exception
-    def getStoreName(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        return self.getPropertiesHashMap().get(StoreFrontData.getInstance().NAME)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
+method getStoreName*(this: BasicStoreWorkFlow): string {.base, discardable.} =
+        return jstr(this.getPropertiesHashMap().get(StoreFrontData.getInstance().NAME))
 
+when declared(newBasicStoreWorkFlowHook2):
+    newBasicStoreWorkFlowHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): BasicWorkFlow = newBasicStoreWorkFlow(propertiesHashMap, pageContext)
 

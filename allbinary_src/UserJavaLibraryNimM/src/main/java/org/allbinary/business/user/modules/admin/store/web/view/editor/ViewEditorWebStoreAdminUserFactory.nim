@@ -1,45 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin.store.web.view.editor
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/UserFactoryInterface as UserFactoryInterfaceModule
+export UserFactoryInterfaceModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
 
-from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
+type
+    ViewEditorWebStoreAdminUserFactory* = ref object of UserFactoryInterface
+
+proc newViewEditorWebStoreAdminUserFactory*(): ViewEditorWebStoreAdminUserFactory
+proc initViewEditorWebStoreAdminUserFactory*(this: ViewEditorWebStoreAdminUserFactory)
+method getInstance*(this: ViewEditorWebStoreAdminUserFactory): UserInterface {.discardable.}
+method getInstance*(this: ViewEditorWebStoreAdminUserFactory, hashMap: HashMap): UserInterface {.discardable.}
+
+import org/allbinary/business/user/modules/admin/store/web/view/editor/ViewEditorWebStoreAdminUser as ViewEditorWebStoreAdminUserModule
+export ViewEditorWebStoreAdminUserModule
 
 
-class ViewEditorWebStoreAdminUserFactory(UserFactoryInterface):
-    
+proc initViewEditorWebStoreAdminUserFactory*(this: ViewEditorWebStoreAdminUserFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newViewEditorWebStoreAdminUserFactory*(): ViewEditorWebStoreAdminUserFactory =
+    result = ViewEditorWebStoreAdminUserFactory()
+    initViewEditorWebStoreAdminUserFactory(result)
 
-    # throws Exception
-    def getInstance(self) -> UserInterface:
-        from org.allbinary.business.user.modules.admin.store.web.view.editor.ViewEditorWebStoreAdminUser import ViewEditorWebStoreAdminUser
-        from org.allbinary.business.user.UserInterface import UserInterface
-        return ViewEditorWebStoreAdminUser()
-    
+method getInstance*(this: ViewEditorWebStoreAdminUserFactory): UserInterface {.discardable.} =
+        return newViewEditorWebStoreAdminUser()
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, hashMap: HashMap) -> UserInterface:
-        from org.allbinary.business.user.modules.admin.store.web.view.editor.ViewEditorWebStoreAdminUser import ViewEditorWebStoreAdminUser
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserInterface import UserInterface
-        return ViewEditorWebStoreAdminUser(hashMap)
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.UserInterface import UserInterface
-
+method getInstance*(this: ViewEditorWebStoreAdminUserFactory, hashMap: HashMap): UserInterface {.discardable.} =
+        return newViewEditorWebStoreAdminUser(hashMap)
 

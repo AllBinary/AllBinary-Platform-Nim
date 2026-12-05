@@ -26,6 +26,7 @@ type
 proc newModifierOpenGLESImageProcessor*(): ModifierOpenGLESImageProcessor
 proc getInstance*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESImageProcessor {.discardable.}
 
+
 var ModifierOpenGLESImageProcessor_instanceCValue: ModifierOpenGLESImageProcessor
 var ModifierOpenGLESImageProcessor_instanceCSet = false
 proc instanceC*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESImageProcessor =
@@ -33,6 +34,7 @@ proc instanceC*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESIm
         ModifierOpenGLESImageProcessor_instanceCSet = true
         ModifierOpenGLESImageProcessor_instanceCValue = newModifierOpenGLESImageProcessor()
     ModifierOpenGLESImageProcessor_instanceCValue
+
 
 proc initModifierOpenGLESImageProcessor*(this: ModifierOpenGLESImageProcessor) =
     initOpenGLESImageProcessor(this)
@@ -43,6 +45,12 @@ proc newModifierOpenGLESImageProcessor*(): ModifierOpenGLESImageProcessor =
 
 proc getInstance*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESImageProcessor {.discardable.} =
         return ModifierOpenGLESImageProcessor.instanceC
+
+when defined(jStaticCheck):
+    proc jStaticCheckModifierOpenGLESImageProcessor() {.used.} =
+        discard ModifierOpenGLESImageProcessor.getInstance()
+        discard ModifierOpenGLESImageProcessor.instanceC
+
 
 when declared(newModifierOpenGLESImageProcessorHook0):
     newModifierOpenGLESImageProcessorHook0 = proc (): OpenGLESImageProcessor = newModifierOpenGLESImageProcessor()

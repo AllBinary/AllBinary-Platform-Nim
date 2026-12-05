@@ -1,40 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    LogHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newLogHelperFactory*(): LogHelperFactory
+proc initLogHelperFactory*(this: LogHelperFactory)
+method getInstance*(this: LogHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var LogHelperFactory_CLASSNAMEValue: string
+var LogHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[LogHelperFactory]): string =
+    if not LogHelperFactory_CLASSNAMESet:
+        LogHelperFactory_CLASSNAMESet = true
+        LogHelperFactory_CLASSNAMEValue = "admin.taghelpers.LogHelper"
+    LogHelperFactory_CLASSNAMEValue
+
+var LogHelperFactory_FACTORYNAMEValue: string
+var LogHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[LogHelperFactory]): string =
+    if not LogHelperFactory_FACTORYNAMESet:
+        LogHelperFactory_FACTORYNAMESet = true
+        LogHelperFactory_FACTORYNAMEValue = "LogelperFactory"
+    LogHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class LogHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.LogHelper"
-    FACTORYNAME: str = "LogelperFactory"
-    
+proc initLogHelperFactory*(this: LogHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newLogHelperFactory*(): LogHelperFactory =
+    result = LogHelperFactory()
+    initLogHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: LogHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(LogHelperFactory.FACTORYNAME, LogHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

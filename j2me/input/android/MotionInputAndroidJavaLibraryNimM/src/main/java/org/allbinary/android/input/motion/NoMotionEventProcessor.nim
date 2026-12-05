@@ -1,39 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2009 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2009 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/android/input/motion/MotionEventProcessor as MotionEventProcessorModule
+export MotionEventProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.input.motion.MotionEventProcessor import MotionEventProcessor
+type
+    NoMotionEventProcessor* = ref object of MotionEventProcessor
+
+proc newNoMotionEventProcessor*(): NoMotionEventProcessor
+proc getInstance*(t: typedesc[NoMotionEventProcessor]): MotionEventProcessor {.discardable.}
 
 
-class NoMotionEventProcessor(MotionEventProcessor):
-    SINGLETON: MotionEventProcessor = None
+var NoMotionEventProcessor_SINGLETONValue: MotionEventProcessor
+var NoMotionEventProcessor_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[NoMotionEventProcessor]): MotionEventProcessor =
+    if not NoMotionEventProcessor_SINGLETONSet:
+        NoMotionEventProcessor_SINGLETONSet = true
+        NoMotionEventProcessor_SINGLETONValue = newMotionEventProcessor()
+    NoMotionEventProcessor_SINGLETONValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
 
-    @staticmethod
-    def getInstance() -> MotionEventProcessor:
+proc initNoMotionEventProcessor*(this: NoMotionEventProcessor) =
+    initMotionEventProcessor(this)
+
+proc newNoMotionEventProcessor*(): NoMotionEventProcessor =
+    result = NoMotionEventProcessor()
+    initNoMotionEventProcessor(result)
+
+proc getInstance*(t: typedesc[NoMotionEventProcessor]): MotionEventProcessor {.discardable.} =
         return NoMotionEventProcessor.SINGLETON
 
+when defined(jStaticCheck):
+    proc jStaticCheckNoMotionEventProcessor() {.used.} =
+        discard NoMotionEventProcessor.getInstance()
+        discard NoMotionEventProcessor.SINGLETON
 
-def _NoMotionEventProcessor_SINGLETON() -> object:
-    from org.allbinary.android.input.motion.MotionEventProcessor import MotionEventProcessor
-    return MotionEventProcessor()
 
-lazy_static(NoMotionEventProcessor, "SINGLETON", _NoMotionEventProcessor_SINGLETON)
+when declared(newNoMotionEventProcessorHook0):
+    newNoMotionEventProcessorHook0 = proc (): MotionEventProcessor = newNoMotionEventProcessor()
 

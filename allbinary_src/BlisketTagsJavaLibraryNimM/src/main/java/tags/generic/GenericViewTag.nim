@@ -1,50 +1,71 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags.generic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/TransformTag as TransformTagModule
+export TransformTagModule
 
-from tags.TransformTag import TransformTag
+type
+    GenericViewTag* = ref object of TransformTag
+        logUtilOfGenericViewTag*: LogUtil
+        output*: string
+        file*: string
+
+proc newGenericViewTag*(): GenericViewTag
+proc initGenericViewTag*(this: GenericViewTag)
+method setOutput*(this: GenericViewTag, value: string)
+method setFile*(this: GenericViewTag, value: string)
+
+import org/allbinary/logic/io/InputOutputTypeData as InputOutputTypeDataModule
+export InputOutputTypeDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class GenericViewTag(TransformTag):
+# Java field initializers run after the base initializer
+proc initFieldsGenericViewTag(this: GenericViewTag) =
+    this.logUtilOfGenericViewTag = LogUtil.getInstance()
+    this.output = ""
+    this.file = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.output: str = None
-        self.file: str = None
-    
+proc initGenericViewTag*(this: GenericViewTag) =
+        initTransformTag(this)
+        this.initFieldsGenericViewTag()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtilOfGenericViewTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    
+proc newGenericViewTag*(): GenericViewTag =
+    result = GenericViewTag()
+    initGenericViewTag(result)
 
-    def setOutput(self, value: str) -> None:
-        from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-        self.output = value
-        self.getPropertiesHashMap().put(InputOutputTypeData.getInstance().NAME, self.output)
-    
+method setOutput*(this: GenericViewTag, value: string) =
+        this.output = value
+        this.getPropertiesHashMap().put(InputOutputTypeData.getInstance().NAME, this.output)
 
-    def setFile(self, value: str) -> None:
-        from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
-        self.file = value
-        self.getPropertiesHashMap().put(InputOutputTypeData.getInstance().FILE, self.file)
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.InputOutputTypeData import InputOutputTypeData
+method setFile*(this: GenericViewTag, value: string) =
+        this.file = value
+        this.getPropertiesHashMap().put(InputOutputTypeData.getInstance().FILE, this.file)
 
+when declared(newGenericViewTagHook0):
+    newGenericViewTagHook0 = proc (): TransformTag = newGenericViewTag()
 

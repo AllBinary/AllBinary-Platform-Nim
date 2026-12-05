@@ -33,6 +33,7 @@ method initMenu*(this: BaseMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanva
 method updateMenu*(this: BaseMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) {.base.}
 method popupMenu*(this: BaseMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) {.base.}
 method closeMenu*(this: BaseMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) {.base.}
+
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
 export NullPaintableModule
 
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[BaseMenuBehavior]): BaseMenuBehavior =
         BaseMenuBehavior_instanceSet = true
         BaseMenuBehavior_instanceValue = newBaseMenuBehavior()
     BaseMenuBehavior_instanceValue
+
 
 proc initBaseMenuBehavior*(this: BaseMenuBehavior) =
     discard
@@ -71,4 +73,10 @@ method popupMenu*(this: BaseMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanv
 
 method closeMenu*(this: BaseMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanvas) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckBaseMenuBehavior() {.used.} =
+        discard BaseMenuBehavior.getInstance()
+        discard BaseMenuBehavior.instance
+
 

@@ -1,43 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/http/AcceptableResponse as AcceptableResponseModule
+export AcceptableResponseModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AcceptableResponseFactory* = ref object of JObject
+        HTML*: AcceptableResponse
+        WML*: AcceptableResponse
+        VXML*: AcceptableResponse
+
+proc newAcceptableResponseFactory*(): AcceptableResponseFactory
+proc getInstance*(t: typedesc[AcceptableResponseFactory]): AcceptableResponseFactory {.discardable.}
 
 
-class AcceptableResponseFactory:
-    instance: AcceptableResponseFactory = None
+var AcceptableResponseFactory_instanceValue: AcceptableResponseFactory
+var AcceptableResponseFactory_instanceSet = false
+proc instance*(t: typedesc[AcceptableResponseFactory]): AcceptableResponseFactory =
+    if not AcceptableResponseFactory_instanceSet:
+        AcceptableResponseFactory_instanceSet = true
+        AcceptableResponseFactory_instanceValue = newAcceptableResponseFactory()
+    AcceptableResponseFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.HTML: AcceptableResponse = AcceptableResponse("text/html", "html", 0)
-        self.WML: AcceptableResponse = AcceptableResponse("text/wml", "wml", 1)
-        self.VXML: AcceptableResponse = AcceptableResponse("text/vxml", "vxml", 2)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsAcceptableResponseFactory(this: AcceptableResponseFactory) =
+    this.HTML = newAcceptableResponse("text/html", "html", 0)
+    this.WML = newAcceptableResponse("text/wml", "wml", 1)
+    this.VXML = newAcceptableResponse("text/vxml", "vxml", 2)
+    discard
 
-    @staticmethod
-    def getInstance() -> AcceptableResponseFactory:
+proc initAcceptableResponseFactory*(this: AcceptableResponseFactory) =
+    this.initFieldsAcceptableResponseFactory()
+
+proc newAcceptableResponseFactory*(): AcceptableResponseFactory =
+    result = AcceptableResponseFactory()
+    initAcceptableResponseFactory(result)
+
+proc getInstance*(t: typedesc[AcceptableResponseFactory]): AcceptableResponseFactory {.discardable.} =
         return AcceptableResponseFactory.instance
-from org.allbinary.logic.communication.http.AcceptableResponse import AcceptableResponse
 
+when defined(jStaticCheck):
+    proc jStaticCheckAcceptableResponseFactory() {.used.} =
+        discard AcceptableResponseFactory.getInstance()
+        discard AcceptableResponseFactory.instance
 
-def _AcceptableResponseFactory_instance() -> object:
-    return AcceptableResponseFactory()
-
-lazy_static(AcceptableResponseFactory, "instance", _AcceptableResponseFactory_instance)
 

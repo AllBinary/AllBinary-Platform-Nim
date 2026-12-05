@@ -21,6 +21,9 @@ import allbinary_java
 type
     KeyInterface* = ref object of JObject
 
+proc newKeyInterface*(): KeyInterface = KeyInterface()
+
+
 
 method keyPressed*(this: KeyInterface, keyCode: int32) {.base.} =
         raise newJException("AbstractMethodError", "keyPressed")

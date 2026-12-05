@@ -1,76 +1,88 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/smtp/EmailInterface as EmailInterfaceModule
+export EmailInterfaceModule
+import org/allbinary/logic/communication/smtp/Email as EmailModule
+export EmailModule
 
-from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
+type
+    AbEmail* = ref object of EmailInterface
+        email*: Email
+
+proc newAbEmail*(server: string, `from`: string, to: string, subject: string, textBody: string, htmlAttachment: string, contentBase: string): AbEmail
+proc initAbEmail*(this: AbEmail, server: string, `from`: string, to: string, subject: string, textBody: string, htmlAttachment: string, contentBase: string)
+method getMimeMessage*(this: AbEmail): MimeMessage {.discardable.}
+method getDebugInfo*(this: AbEmail): string {.discardable.}
+method log*(this: AbEmail): string {.discardable.}
+method toHashMap*(this: AbEmail): HashMap {.base, discardable.}
+method toXmlNode*(this: AbEmail, document: Document): Node {.discardable.}
+method getEmail*(this: AbEmail): Email {.base, discardable.}
+method toXmlDoc*(this: AbEmail): Document {.base, discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AbEmail(EmailInterface):
-
-    def _init_fields(self) -> None:
-        self.email: Email = None
+# Java field initializers run after the base initializer
+proc initFieldsAbEmail(this: AbEmail) =
     
+    discard
 
-    def __init__(self, server: str, from_: str, to: str, subject: str, textBody: str, htmlAttachment: str, contentBase: str) -> None:
-        from org.allbinary.logic.communication.smtp.Email import Email
-        from org.allbinary.logic.communication.smtp.Email import Email
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-            self.email = Email(from_, to, subject, server, textBody, htmlAttachment, contentBase, True)
+proc initAbEmail*(this: AbEmail, server: string, `from`: string, to: string, subject: string, textBody: string, htmlAttachment: string, contentBase: string) =
+        this.initFieldsAbEmail()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+            this.email = newEmail(`from`, to, subject, server, textBody, htmlAttachment, contentBase, true)
+            discard
         else:
-            self.email = Email(from_, to, subject, server, textBody, htmlAttachment, contentBase)
-    
+            this.email = newEmail(`from`, to, subject, server, textBody, htmlAttachment, contentBase)
 
-    def getMimeMessage(self) -> MimeMessage:
-        return self.email.getMimeMessage()
-    
+proc newAbEmail*(server: string, `from`: string, to: string, subject: string, textBody: string, htmlAttachment: string, contentBase: string): AbEmail =
+    result = AbEmail()
+    initAbEmail(result, server, `from`, to, subject, textBody, htmlAttachment, contentBase)
 
-    def getDebugInfo(self) -> str:
-        return self.email.getDebugInfo()
-    
+method getMimeMessage*(this: AbEmail): MimeMessage {.discardable.} =
+        return this.email.getMimeMessage()
 
-    # throws Exception
-    def log(self) -> str:
-        return self.email.log()
-    
+method getDebugInfo*(this: AbEmail): string {.discardable.} =
+        return this.email.getDebugInfo()
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.email.toHashMap()
-    
+method log*(this: AbEmail): string {.discardable.} =
+        return this.email.log()
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return self.email.toXmlNode(document)
-    
+method toHashMap*(this: AbEmail): HashMap {.base, discardable.} =
+        return this.email.toHashMap()
 
-    def getEmail(self) -> Email:
-        return self.email
-    
+method toXmlNode*(this: AbEmail, document: Document): Node {.discardable.} =
+        return this.email.toXmlNode(document)
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return self.email.toXmlDoc()
-# from java.util.HashMap import HashMap
-# from javax.mail.internet.MimeMessage import MimeMessage
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getEmail*(this: AbEmail): Email {.base, discardable.} =
+        return Email(JObject(this.email))
 
+method toXmlDoc*(this: AbEmail): Document {.base, discardable.} =
+        return this.email.toXmlDoc()
 

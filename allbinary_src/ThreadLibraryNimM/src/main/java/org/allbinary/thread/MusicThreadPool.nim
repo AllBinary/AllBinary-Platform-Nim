@@ -33,6 +33,7 @@ proc getInstance*(t: typedesc[MusicThreadPool]): ThreadPool {.discardable.}
 method runTask*(this: MusicThreadPool, task: Runnable)
 method startTask*(this: MusicThreadPool, task: Runnable)
 method completedTask*(this: MusicThreadPool, task: Runnable)
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -40,14 +41,15 @@ export StringUtilModule
 
 var MusicThreadPool_THREAD_POOLValue: ThreadPool
 var MusicThreadPool_THREAD_POOLSet = false
-proc THREAD_POOLStatic*(t: typedesc[MusicThreadPool]): ThreadPool =
+proc THREAD_POOLPrivate*(t: typedesc[MusicThreadPool]): ThreadPool =
     if not MusicThreadPool_THREAD_POOLSet:
         MusicThreadPool_THREAD_POOLSet = true
         MusicThreadPool_THREAD_POOLValue = newThreadPool("Music", 2, ThreadPool.NORMAL_PRIORITY)
     MusicThreadPool_THREAD_POOLValue
 
+
 proc getInstance*(t: typedesc[MusicThreadPool]): ThreadPool {.discardable.} =
-        return MusicThreadPool.THREAD_POOLStatic
+        return MusicThreadPool.THREAD_POOLPrivate
 
 proc initMusicThreadPool*(this: MusicThreadPool, poolName: string, numThreads: int32, priority: int32) =
         initThreadPool(this, poolName, numThreads, priority)
@@ -65,6 +67,12 @@ method startTask*(this: MusicThreadPool, task: Runnable) =
 
 method completedTask*(this: MusicThreadPool, task: Runnable) =
         this.logUtil.putF(newStringMaker().append(this.threadPoolStrings.COMPLETE_TASK).append(StringUtil.getInstance().toString(task)).appendlong(jCurrentTimeMillis()).toString(), this, this.commonStrings.RUN)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMusicThreadPool() {.used.} =
+        discard MusicThreadPool.getInstance()
+        discard MusicThreadPool.THREAD_POOLPrivate
+
 
 when declared(newMusicThreadPoolHook3):
     newMusicThreadPoolHook3 = proc (poolName: string, numThreads: int32, priority: int32): ThreadPool = newMusicThreadPool(poolName, numThreads, priority)

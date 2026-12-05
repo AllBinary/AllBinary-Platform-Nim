@@ -34,6 +34,7 @@ type
 proc newCustomGravityConstantVelocityMovement*(speedBasicDecimal: BasicDecimal, customGravity: int32): CustomGravityConstantVelocityMovement
 proc initCustomGravityConstantVelocityMovement*(this: CustomGravityConstantVelocityMovement, speedBasicDecimal: BasicDecimal, customGravity: int32)
 method process*(this: CustomGravityConstantVelocityMovement, layer: AllBinaryGameLayer)
+
 import org/allbinary/game/physics/velocity/VelocityProperties as VelocityPropertiesModule
 export VelocityPropertiesModule
 

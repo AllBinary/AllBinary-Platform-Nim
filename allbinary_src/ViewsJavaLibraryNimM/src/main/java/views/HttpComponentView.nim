@@ -1,132 +1,156 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpComposite as TransformInfoHttpCompositeModule
+export TransformInfoHttpCompositeModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-from org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite import TransformInfoHttpComposite
+type
+    HttpComponentView* = ref object of TransformInfoHttpComposite
+        logUtilOfHttpComponentView*: LogUtil
+        abeClientInformation*: AbeClientInformationInterface
+        domNodeInterfaceVector*: BasicArrayList
+        transformDocumentInterface*: TransformDocumentInterface
+        NO_TYPE*: int32
+
+converter jAsTransformInterface*(value: HttpComponentView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: HttpComponentView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: HttpComponentView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+proc newHttpComponentView*(transformInfoInterface: TransformInfoInterface): HttpComponentView
+proc initHttpComponentView*(this: HttpComponentView, transformInfoInterface: TransformInfoInterface)
+method getTypeId*(this: HttpComponentView): int32 {.base, discardable.}
+method getTransformDocumentInterface*(this: HttpComponentView): TransformDocumentInterface {.base, discardable.}
+method setTransformDocumentInterface*(this: HttpComponentView, transformDocumentInterface: TransformDocumentInterface) {.base.}
+method addDomNodeInterface*(this: HttpComponentView, domNodeInterface: DomNodeInterface) {.base.}
+method toXmlDoc*(this: HttpComponentView): Document {.base, discardable.}
+method getDoc*(this: HttpComponentView): Document {.base, discardable.}
+method view*(this: HttpComponentView): string {.base, discardable.}
+method getTransformInfoInterface*(this: HttpComponentView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/visual/transform/BasicTransformer as BasicTransformerModule
+export BasicTransformerModule
+import org/allbinary/logic/visual/transform/data/TransformHttpRequestDocumentFactory as TransformHttpRequestDocumentFactoryModule
+export TransformHttpRequestDocumentFactoryModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class HttpComponentView(TransformInfoHttpComposite, TransformInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.domNodeInterfaceVector: BasicArrayList = None
-        self.transformDocumentInterface: TransformDocumentInterface = None
-        self.NO_TYPE: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsHttpComponentView(this: HttpComponentView) =
+    this.logUtilOfHttpComponentView = LogUtil.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
-
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory import TransformHttpRequestDocumentFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
-        self.domNodeInterfaceVector = BasicArrayListD()
-        self.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(self.getPageContext(), self.getWeblisketSession()))
     
+    this.NO_TYPE = 0
+    discard
 
-    def getTypeId(self) -> int:
-        return self.NO_TYPE
-    
+proc initHttpComponentView*(this: HttpComponentView, transformInfoInterface: TransformInfoInterface) =
+        initTransformInfoHttpComposite(this, transformInfoInterface)
+        this.initFieldsHttpComponentView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfHttpComponentView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStrings.CONSTRUCTOR)
+        this.domNodeInterfaceVector = newBasicArrayListD()
+        this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
 
-    def getTransformDocumentInterface(self) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        return self.transformDocumentInterface
-    
+proc newHttpComponentView*(transformInfoInterface: TransformInfoInterface): HttpComponentView =
+    result = HttpComponentView()
+    initHttpComponentView(result, transformInfoInterface)
 
-    def setTransformDocumentInterface(self, transformDocumentInterface: TransformDocumentInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        self.transformDocumentInterface = transformDocumentInterface
-    
+method getTypeId*(this: HttpComponentView): int32 {.base, discardable.} =
+        return this.NO_TYPE
 
-    def addDomNodeInterface(self, domNodeInterface: DomNodeInterface) -> None:
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        self.domNodeInterfaceVector.add(domNodeInterface)
-    
+method getTransformDocumentInterface*(this: HttpComponentView): TransformDocumentInterface {.base, discardable.} =
+        return this.transformDocumentInterface
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-        from org.w3c.dom.Document import Document
+method setTransformDocumentInterface*(this: HttpComponentView, transformDocumentInterface: TransformDocumentInterface) {.base.} =
+        this.transformDocumentInterface = transformDocumentInterface
+
+method addDomNodeInterface*(this: HttpComponentView, domNodeInterface: DomNodeInterface) {.base.} =
+        this.domNodeInterfaceVector.add(domNodeInterface)
+
+method toXmlDoc*(this: HttpComponentView): Document {.base, discardable.} =
         try:
-            size: int = self.domNodeInterfaceVector.size()
-            for index in range(0, size):
-                domNodeInterface: DomNodeInterface = self.domNodeInterfaceVector.get(index)
-                self.transformDocumentInterface.getBaseNode().appendChild(domNodeInterface.toXmlNode(self.transformDocumentInterface.getDoc()))
-            return self.getTransformDocumentInterface().getDoc()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlDoc()", e)
+            let size: int32 = this.domNodeInterfaceVector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var domNodeInterface: DomNodeInterface = DomNodeInterface(JObject(this.domNodeInterfaceVector.get(index)))
+                    this.transformDocumentInterface.getBaseNode().appendChild(domNodeInterface.toXmlNode(this.transformDocumentInterface.getDoc()))
+            return this.getTransformDocumentInterface().getDoc()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfHttpComponentView.put(this.commonStrings.EXCEPTION, this, "toXmlDoc()", e)
             raise e
-    
 
-    # throws Exception
-    def getDoc(self) -> Document:
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        document: Document = self.getTransformInfoInterface().getDataDocument()
-        node: Node = DomNodeHelper.getFirstChildElement(document)
-        if node is not None:
-            dataNode: Node = self.getTransformDocumentInterface().getDoc().importNode(node, True)
-            if dataNode is not None:
-                self.getTransformDocumentInterface().getBaseNode().appendChild(dataNode)
-        return self.getTransformDocumentInterface().getDoc()
-    
+method getDoc*(this: HttpComponentView): Document {.base, discardable.} =
+        var document: Document = this.getTransformInfoInterface().getDataDocument()
+        var node: Node = DomNodeHelper.getFirstChildElement(document)
+        if (not jIsNil(node)):
+            var dataNode: Node = this.getTransformDocumentInterface().getDoc().importNode(node, true)
+            if (not jIsNil(dataNode)):
+                this.getTransformDocumentInterface().getBaseNode().appendChild(dataNode)
+        return this.getTransformDocumentInterface().getDoc()
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.allbinary.logic.visual.transform.BasicTransformer import BasicTransformer
+method view*(this: HttpComponentView): string {.base, discardable.} =
         try:
-            self.toXmlDoc()
-            success: str = XmlDocumentHelper.toString(self.getDoc())
-            result: str = BasicTransformer(self.abeClientInformation, self.getTransformInfoInterface()).translate(success)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.toXmlDoc()
+            var success: string = XmlDocumentHelper.toString(this.getDoc())
+            var jresult: string = newBasicTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success)
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfHttpComponentView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-    
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.logic.visual.transform.BasicTransformer import BasicTransformer
-# from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-# from org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory import TransformHttpRequestDocumentFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: HttpComponentView): TransformInfoInterface {.discardable.} =
+        return procCall TransformInfoHttpComposite(this).getTransformInfoInterface()
 
+when declared(newHttpComponentViewHook1):
+    newHttpComponentViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TransformInfoHttpComposite = newHttpComponentView(transformInfoInterface)
 

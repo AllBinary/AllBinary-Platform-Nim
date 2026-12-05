@@ -68,6 +68,7 @@ method load*(this: RecordStoreHighScores) {.base.}
 method isTooManyHighScores*(this: RecordStoreHighScores): bool {.base, discardable.}
 method isBestScore*(this: RecordStoreHighScores, newHighScore: HighScore): bool {.discardable.}
 method toString*(this: RecordStoreHighScores): string {.discardable.}
+
 import javax/microedition/rms/RecordEnumeration as RecordEnumerationModule
 export RecordEnumerationModule
 import javax/microedition/rms/RecordStore as RecordStoreModule
@@ -104,6 +105,7 @@ proc hashTable*(t: typedesc[RecordStoreHighScores]): ABHashtable =
         RecordStoreHighScores_hashTableSet = true
         RecordStoreHighScores_hashTableValue = StdUtil.getInstance().createHashtable()
     RecordStoreHighScores_hashTableValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRecordStoreHighScores(this: RecordStoreHighScores) =
@@ -330,6 +332,12 @@ method toString*(this: RecordStoreHighScores): string {.discardable.} =
                 stringBuffer.append(highScore.getScoreString())
                 stringBuffer.append(CommonSeps.getInstance().COMMA_SEP)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckRecordStoreHighScores() {.used.} =
+        discard RecordStoreHighScores.getInstance(default(AbeClientInformationInterface), default(GameInfo), default(string), default(string), default(string), default(RecordComparator))
+        discard RecordStoreHighScores.hashTable
+
 
 when declared(newRecordStoreHighScoresHook6):
     newRecordStoreHighScoresHook6 = proc (abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo, name: string, heading: string, columnTwoHeading: string, recordComparatorInterface: RecordComparator): HighScores = newRecordStoreHighScores(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface)

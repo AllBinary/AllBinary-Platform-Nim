@@ -1,512 +1,532 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/business/user/modules/configuration/UserConfigurationInterface as UserConfigurationInterfaceModule
+export UserConfigurationInterfaceModule
+import org/allbinary/business/user/password/Password as PasswordModule
+export PasswordModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-import datetime
-from org.allbinary.business.user.UserInterface import UserInterface
+type
+    User* = ref object of UserInterface
+        logUtil*: LogUtil
+        userName*: string
+        prefixName*: string
+        firstName*: string
+        lastName*: string
+        middleName*: string
+        suffixName*: string
+        company*: string
+        positionAtCompany*: string
+        mainEmail*: string
+        secondaryEmail*: string
+        homePhone*: string
+        cellPhone*: string
+        workPhone*: string
+        otherContact*: string
+        electronicDevice*: string
+        fax*: string
+        role*: UserRole
+        encryption*: string
+        secret*: string
+        password*: Password
+        enable*: string
+        permissions*: string
+        userConfigurationInterface*: UserConfigurationInterface
+
+proc newUser*(): User
+proc newUser*(request: HttpServletRequest): User
+proc newUser*(userHashMap: HashMap): User
+proc initUser*(this: User)
+proc initUser*(this: User, request: HttpServletRequest)
+proc initUser*(this: User, userHashMap: HashMap)
+method getFormData*(this: User, userHashMap: HashMap) {.base.}
+method isValid*(this: User): bool {.base, discardable.}
+method validationInfo*(this: User): string {.base, discardable.}
+method setUserName*(this: User, value: string)
+method setPrefixName*(this: User, value: string)
+method setFirstName*(this: User, value: string)
+method setLastName*(this: User, value: string)
+method setMiddleName*(this: User, value: string)
+method setSuffixName*(this: User, value: string)
+method setCompany*(this: User, value: string)
+method setPositionAtCompany*(this: User, value: string)
+method setMainEmail*(this: User, value: string)
+method setSecondaryEmail*(this: User, value: string)
+method setHomePhone*(this: User, value: string)
+method setCellPhone*(this: User, value: string)
+method setWorkPhone*(this: User, value: string)
+method setOtherContact*(this: User, value: string)
+method setElectronicContact*(this: User, value: string)
+method setFax*(this: User, value: string)
+method setRole*(this: User, role: UserRole)
+method setPermissions*(this: User, value: string)
+method setEncryption*(this: User, value: string)
+method setSecret*(this: User, value: string)
+method setPassword*(this: User, value: string)
+method enable*(this: User)
+method disable*(this: User) {.base.}
+method setEnable*(this: User, enable: string)
+method getUserName*(this: User): string {.discardable.}
+method getPrefixName*(this: User): string {.discardable.}
+method getFirstName*(this: User): string {.discardable.}
+method getLastName*(this: User): string {.discardable.}
+method getMiddleName*(this: User): string {.discardable.}
+method getSuffixName*(this: User): string {.discardable.}
+method getCompany*(this: User): string {.discardable.}
+method getPositionAtCompany*(this: User): string {.discardable.}
+method getMainEmail*(this: User): string {.discardable.}
+method getSecondaryEmail*(this: User): string {.discardable.}
+method getHomePhone*(this: User): string {.discardable.}
+method getCellPhone*(this: User): string {.discardable.}
+method getWorkPhone*(this: User): string {.discardable.}
+method getOtherContact*(this: User): string {.discardable.}
+method getElectronicContact*(this: User): string {.discardable.}
+method getFax*(this: User): string {.discardable.}
+method getRole*(this: User): UserRole {.discardable.}
+method getPermissions*(this: User): string {.discardable.}
+method getEncryption*(this: User): string {.discardable.}
+method getSecret*(this: User): string {.discardable.}
+method getPassword*(this: User): string {.discardable.}
+method toVector*(this: User): BasicArrayList {.discardable.}
+method toHashMap*(this: User): HashMap {.discardable.}
+method toPasswordHashMap*(this: User): HashMap {.discardable.}
+method validateSession*(this: User, weblisketSession: WeblisketSessionInterface)
+method updateSession*(this: User, weblisketSession: WeblisketSessionInterface)
+method isSessionValid*(this: User): bool {.discardable.}
+method getKey*(this: User): JObject {.discardable.}
+method toValidationInfoDoc*(this: User): Document {.base, discardable.}
+method toValidationInfoNode*(this: User, document: Document): Node {.base, discardable.}
+method getUserConfigurationInterface*(this: User): UserConfigurationInterface {.discardable.}
+method setUserConfigurationInterface*(this: User, userConfigurationInterface: UserConfigurationInterface)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/modules/configuration/UserConfigurationDomDocumentMapping as UserConfigurationDomDocumentMappingModule
+export UserConfigurationDomDocumentMappingModule
+import org/allbinary/business/user/modules/configuration/UserConfigurationInterfaceFactory as UserConfigurationInterfaceFactoryModule
+export UserConfigurationInterfaceFactoryModule
+import org/allbinary/business/user/role/UserRoleB as UserRoleBModule
+export UserRoleBModule
+import org/allbinary/business/user/role/UserRoleData as UserRoleDataModule
+export UserRoleDataModule
+import org/allbinary/business/user/username/UserName as UserNameModule
+export UserNameModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionData as WeblisketSessionDataModule
+export WeblisketSessionDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class User(UserInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
-        from org.allbinary.business.user.password.Password import Password
-        from org.allbinary.business.user.role.UserRole import UserRole
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.userName: str = None
-        self.prefixName: str = None
-        self.firstName: str = None
-        self.lastName: str = None
-        self.middleName: str = None
-        self.suffixName: str = None
-        self.company: str = None
-        self.positionAtCompany: str = None
-        self.mainEmail: str = None
-        self.secondaryEmail: str = None
-        self.homePhone: str = None
-        self.cellPhone: str = None
-        self.workPhone: str = None
-        self.otherContact: str = None
-        self.electronicDevice: str = None
-        self.fax: str = None
-        self.role: UserRole = None
-        self.encryption: str = None
-        self.secret: str = None
-        self.password: Password = None
-        self.enable: str = None
-        self.permissions: str = None
-        self.userConfigurationInterface: UserConfigurationInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsUser(this: User) =
+    this.logUtil = LogUtil.getInstance()
+    this.userName = ""
+    this.prefixName = ""
+    this.firstName = ""
+    this.lastName = ""
+    this.middleName = ""
+    this.suffixName = ""
+    this.company = ""
+    this.positionAtCompany = ""
+    this.mainEmail = ""
+    this.secondaryEmail = ""
+    this.homePhone = ""
+    this.cellPhone = ""
+    this.workPhone = ""
+    this.otherContact = ""
+    this.electronicDevice = ""
+    this.fax = ""
     
-
-    def _constructor0(self) -> None:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory import UserConfigurationInterfaceFactory
-        from org.allbinary.business.user.password.Password import Password
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self._init_fields()
-        self.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance()
-        self.password = Password(StringUtil.getInstance().EMPTY_STRING)
+    this.encryption = ""
+    this.secret = ""
     
-
-    def _constructor1(self, request: HttpServletRequest) -> None:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory import UserConfigurationInterfaceFactory
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        self._init_fields()
-        self.getFormData(RequestParams(request).toHashMap())
-        self.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(self.getRole())
+    this.enable = ""
+    this.permissions = ""
     
+    discard
 
-    def _constructor1(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory import UserConfigurationInterfaceFactory
-        self._init_fields()
-        self.getFormData(userHashMap)
-        self.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(self.getRole())
-    
+proc initUser*(this: User) =
+        this.initFieldsUser()
+        this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance()
+        this.password = newPassword(StringUtil.getInstance().EMPTY_STRING)
 
-    # throws Exception
-    def getFormData(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.password.Password import Password
-        from org.allbinary.business.user.role.UserRoleB import UserRoleB
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.business.user.username.UserName import UserName
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        self.userName = UserName(userHashMap).get()
-        stringUtil: StringUtil = StringUtil.getInstance()
-        passwordString: str = stringUtil.getNonNull(userHashMap.get(UserData.PASSWORD))
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if stringValidationUtil.isEmpty(self.userName) and stringValidationUtil.isEmpty(passwordString):
-            self.userName = stringUtil.getNonNull(userHashMap.get(WeblisketSessionData.REMOVABLEUSERNAME))
-            passwordString = stringUtil.getNonNull(userHashMap.get(WeblisketSessionData.REMOVABLEPASSWORD))
-        encryption: str = stringUtil.getNonNull(userHashMap.get(EntryData.getInstance().ENCRYPTION))
-        secret: str = stringUtil.getNonNull(userHashMap.get(UserData.SECRET))
-        self.password = Password(passwordString)
-        self.prefixName = stringUtil.getNonNull(userHashMap.get(UserData.PREFIXNAME))
-        self.firstName = stringUtil.getNonNull(userHashMap.get(UserData.FIRSTNAME))
-        self.lastName = stringUtil.getNonNull(userHashMap.get(UserData.LASTNAME))
-        self.middleName = stringUtil.getNonNull(userHashMap.get(UserData.MIDDLENAME))
-        self.suffixName = stringUtil.getNonNull(userHashMap.get(UserData.SUFFIXNAME))
-        self.company = stringUtil.getNonNull(userHashMap.get(UserData.COMPANY))
-        self.positionAtCompany = stringUtil.getNonNull(userHashMap.get(UserData.POSITIONATCOMPANY))
-        self.mainEmail = stringUtil.getNonNull(userHashMap.get(UserData.MAINEMAIL))
-        self.secondaryEmail = stringUtil.getNonNull(userHashMap.get(UserData.SECONDARYEMAIL))
-        self.homePhone = stringUtil.getNonNull(userHashMap.get(UserData.HOMEPHONE))
-        self.cellPhone = stringUtil.getNonNull(userHashMap.get(UserData.CELLPHONE))
-        self.workPhone = stringUtil.getNonNull(userHashMap.get(UserData.WORKPHONE))
-        self.otherContact = stringUtil.getNonNull(userHashMap.get(UserData.OTHERCONTACT))
-        self.electronicDevice = stringUtil.getNonNull(userHashMap.get(UserData.ELECTRONICDEVICE))
-        self.fax = stringUtil.getNonNull(userHashMap.get(UserData.FAX))
-        self.role = UserRoleB.getRole(userHashMap.get(str(UserRoleData.NAME)))
-        self.permissions = stringUtil.getNonNull(userHashMap.get(UserData.PERMISSIONS))
-        if not stringValidationUtil.isEmpty(self.permissions) and ((self.permissions > StoreFrontData.getInstance().NAME) - (self.permissions < StoreFrontData.getInstance().NAME)) == 0:
-            self.permissions = stringUtil.getNonNull(userHashMap.get(StoreFrontData.getInstance().NAME))
-        elif self.permissions is None:
-            self.permissions = "No Permissions"
-        self.enable = stringUtil.getNonNull(userHashMap.get(EntryData.getInstance().ENABLE))
-    
+proc newUser*(): User =
+    result = User()
+    initUser(result)
 
-    def isValid(self) -> bool:
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.username.UserName import UserName
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc initUser*(this: User, request: HttpServletRequest) =
+        this.initFieldsUser()
+        this.getFormData(newRequestParams(request).toHashMap())
+        this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole())
+
+proc newUser*(request: HttpServletRequest): User =
+    result = User()
+    initUser(result, request)
+
+proc initUser*(this: User, userHashMap: HashMap) =
+        this.initFieldsUser()
+        this.getFormData(userHashMap)
+        this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole())
+
+proc newUser*(userHashMap: HashMap): User =
+    result = User()
+    initUser(result, userHashMap)
+
+method getFormData*(this: User, userHashMap: HashMap) {.base.} =
+        this.userName = newUserName(userHashMap).get()
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var passwordString: string = stringUtil.getNonNull(jstr(userHashMap.get(UserData.PASSWORD)))
+        let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if stringValidationUtil.isEmpty(this.userName) and stringValidationUtil.isEmpty(passwordString):
+            this.userName = stringUtil.getNonNull(jstr(userHashMap.get(WeblisketSessionData.REMOVABLEUSERNAME)))
+            passwordString = stringUtil.getNonNull(jstr(userHashMap.get(WeblisketSessionData.REMOVABLEPASSWORD)))
+        var encryption: string = stringUtil.getNonNull(jstr(userHashMap.get(EntryData.getInstance().ENCRYPTION)))
+        var secret: string = stringUtil.getNonNull(jstr(userHashMap.get(UserData.SECRET)))
+        this.password = newPassword(passwordString)
+        this.prefixName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.PREFIXNAME)))
+        this.firstName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.FIRSTNAME)))
+        this.lastName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.LASTNAME)))
+        this.middleName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.MIDDLENAME)))
+        this.suffixName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.SUFFIXNAME)))
+        this.company = stringUtil.getNonNull(jstr(userHashMap.get(UserData.COMPANY)))
+        this.positionAtCompany = stringUtil.getNonNull(jstr(userHashMap.get(UserData.POSITIONATCOMPANY)))
+        this.mainEmail = stringUtil.getNonNull(jstr(userHashMap.get(UserData.MAINEMAIL)))
+        this.secondaryEmail = stringUtil.getNonNull(jstr(userHashMap.get(UserData.SECONDARYEMAIL)))
+        this.homePhone = stringUtil.getNonNull(jstr(userHashMap.get(UserData.HOMEPHONE)))
+        this.cellPhone = stringUtil.getNonNull(jstr(userHashMap.get(UserData.CELLPHONE)))
+        this.workPhone = stringUtil.getNonNull(jstr(userHashMap.get(UserData.WORKPHONE)))
+        this.otherContact = stringUtil.getNonNull(jstr(userHashMap.get(UserData.OTHERCONTACT)))
+        this.electronicDevice = stringUtil.getNonNull(jstr(userHashMap.get(UserData.ELECTRONICDEVICE)))
+        this.fax = stringUtil.getNonNull(jstr(userHashMap.get(UserData.FAX)))
+        this.role = UserRoleB.getRole(jstr(userHashMap.get(UserRoleData.NAME.toString())))
+        this.permissions = stringUtil.getNonNull(jstr(userHashMap.get(UserData.PERMISSIONS)))
+        if (not stringValidationUtil.isEmpty(this.permissions)) and jCompareTo(this.permissions, StoreFrontData.getInstance().NAME) == 0:
+            this.permissions = stringUtil.getNonNull(jstr(userHashMap.get(StoreFrontData.getInstance().NAME)))
+            discard
+        elif (jIsNil(this.permissions)):
+            this.permissions = "No Permissions"
+        this.enable = stringUtil.getNonNull(jstr(userHashMap.get(EntryData.getInstance().ENABLE)))
+
+method isValid*(this: User): bool {.base, discardable.} =
         try:
-            valid: bool = True
-            if not UserName.getInstance().isValid(self.userName):
-                valid = False
-            if not self.password.isValid():
-                valid = False
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            if not stringValidationUtil.isValidRequired(self.firstName, 1, UserData.MAXLEN):
-                valid = False
-            if not stringValidationUtil.isValidRequired(self.lastName, 1, UserData.MAXLEN):
-                valid = False
-            if not stringValidationUtil.isValidRequired(self.mainEmail, 1, UserData.MAXLEN) or self.mainEmail.find("@") == -1:
-                valid = False
+            var valid: bool = true
+            if (not UserName.getInstance().isValid(this.userName).booleanValue()):
+                valid = false
+            if (not this.password.isValid().booleanValue()):
+                valid = false
+            let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            if (not stringValidationUtil.isValidRequired(this.firstName, 1, UserData.MAXLEN)):
+                valid = false
+            if (not stringValidationUtil.isValidRequired(this.lastName, 1, UserData.MAXLEN)):
+                valid = false
+            if (not stringValidationUtil.isValidRequired(this.mainEmail, 1, UserData.MAXLEN)) or jIndexOf(this.mainEmail, "@") == -1:
+                valid = false
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VALIDATIONERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put("Failed to validate form", self, commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATIONERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put("Failed to validate form", this, commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.username.UserName import UserName
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+method validationInfo*(this: User): string {.base, discardable.} =
         try:
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(UserName.getValidationInfo(self.userName))
-            stringBuffer.append(self.password.getValidationInfo())
-            if not stringValidationUtil.isValidRequired(self.firstName, 1, UserData.MAXLEN):
+            let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(UserName.getValidationInfo(this.userName))
+            stringBuffer.append(this.password.getValidationInfo())
+            if (not stringValidationUtil.isValidRequired(this.firstName, 1, UserData.MAXLEN)):
                 stringBuffer.append("Please enter a valid First Name.<br />")
-            if not stringValidationUtil.isValidRequired(self.lastName, 1, UserData.MAXLEN):
+            if (not stringValidationUtil.isValidRequired(this.lastName, 1, UserData.MAXLEN)):
                 stringBuffer.append("Please enter a valid Last Name.<br />")
-            if not stringValidationUtil.isValidRequired(self.mainEmail, 1, UserData.MAXLEN) or self.mainEmail.find("@") == -1:
+            if (not stringValidationUtil.isValidRequired(this.mainEmail, 1, UserData.MAXLEN)) or jIndexOf(this.mainEmail, "@") == -1:
                 stringBuffer.append("Please enter a valid email address.<br />")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def setUserName(self, value: str) -> None:
-        self.userName = value
-    
+method setUserName*(this: User, value: string) =
+        this.userName = value
 
-    def setPrefixName(self, value: str) -> None:
-        self.prefixName = value
-    
+method setPrefixName*(this: User, value: string) =
+        this.prefixName = value
 
-    def setFirstName(self, value: str) -> None:
-        self.firstName = value
-    
+method setFirstName*(this: User, value: string) =
+        this.firstName = value
 
-    def setLastName(self, value: str) -> None:
-        self.lastName = value
-    
+method setLastName*(this: User, value: string) =
+        this.lastName = value
 
-    def setMiddleName(self, value: str) -> None:
-        self.middleName = value
-    
+method setMiddleName*(this: User, value: string) =
+        this.middleName = value
 
-    def setSuffixName(self, value: str) -> None:
-        self.suffixName = value
-    
+method setSuffixName*(this: User, value: string) =
+        this.suffixName = value
 
-    def setCompany(self, value: str) -> None:
-        self.company = value
-    
+method setCompany*(this: User, value: string) =
+        this.company = value
 
-    def setPositionAtCompany(self, value: str) -> None:
-        self.positionAtCompany = value
-    
+method setPositionAtCompany*(this: User, value: string) =
+        this.positionAtCompany = value
 
-    def setMainEmail(self, value: str) -> None:
-        self.mainEmail = value
-    
+method setMainEmail*(this: User, value: string) =
+        this.mainEmail = value
 
-    def setSecondaryEmail(self, value: str) -> None:
-        self.secondaryEmail = value
-    
+method setSecondaryEmail*(this: User, value: string) =
+        this.secondaryEmail = value
 
-    def setHomePhone(self, value: str) -> None:
-        self.homePhone = value
-    
+method setHomePhone*(this: User, value: string) =
+        this.homePhone = value
 
-    def setCellPhone(self, value: str) -> None:
-        self.cellPhone = value
-    
+method setCellPhone*(this: User, value: string) =
+        this.cellPhone = value
 
-    def setWorkPhone(self, value: str) -> None:
-        self.workPhone = value
-    
+method setWorkPhone*(this: User, value: string) =
+        this.workPhone = value
 
-    def setOtherContact(self, value: str) -> None:
-        self.otherContact = value
-    
+method setOtherContact*(this: User, value: string) =
+        this.otherContact = value
 
-    def setElectronicContact(self, value: str) -> None:
-        self.electronicDevice = value
-    
+method setElectronicContact*(this: User, value: string) =
+        this.electronicDevice = value
 
-    def setFax(self, value: str) -> None:
-        self.fax = value
-    
+method setFax*(this: User, value: string) =
+        this.fax = value
 
-    def setRole(self, role: UserRole) -> None:
-        from org.allbinary.business.user.role.UserRole import UserRole
-        self.role = role
-    
+method setRole*(this: User, role: UserRole) =
+        this.role = role
 
-    def setPermissions(self, value: str) -> None:
-        self.permissions = value
-    
+method setPermissions*(this: User, value: string) =
+        this.permissions = value
 
-    def setEncryption(self, value: str) -> None:
-        self.encryption = value
-    
+method setEncryption*(this: User, value: string) =
+        this.encryption = value
 
-    def setSecret(self, value: str) -> None:
-        self.secret = value
-    
+method setSecret*(this: User, value: string) =
+        this.secret = value
 
-    def setPassword(self, value: str) -> None:
-        self.password.set(value)
-    
+method setPassword*(this: User, value: string) =
+        this.password.set(value)
 
-    def enable(self) -> None:
-        self.setEnable("Yes")
-    
+method enable*(this: User) =
+        this.setEnable("Yes")
 
-    def disable(self) -> None:
-        self.setEnable("No")
-    
+method disable*(this: User) {.base.} =
+        this.setEnable("No")
 
-    def setEnable(self, enable: str) -> None:
-        self.enable = enable
-    
+method setEnable*(this: User, enable: string) =
+        this.enable = enable
 
-    def getUserName(self) -> str:
-        return self.userName
-    
+method getUserName*(this: User): string {.discardable.} =
+        return this.userName
 
-    def getPrefixName(self) -> str:
-        return self.prefixName
-    
+method getPrefixName*(this: User): string {.discardable.} =
+        return this.prefixName
 
-    def getFirstName(self) -> str:
-        return self.firstName
-    
+method getFirstName*(this: User): string {.discardable.} =
+        return this.firstName
 
-    def getLastName(self) -> str:
-        return self.lastName
-    
+method getLastName*(this: User): string {.discardable.} =
+        return this.lastName
 
-    def getMiddleName(self) -> str:
-        return self.middleName
-    
+method getMiddleName*(this: User): string {.discardable.} =
+        return this.middleName
 
-    def getSuffixName(self) -> str:
-        return self.suffixName
-    
+method getSuffixName*(this: User): string {.discardable.} =
+        return this.suffixName
 
-    def getCompany(self) -> str:
-        return self.company
-    
+method getCompany*(this: User): string {.discardable.} =
+        return this.company
 
-    def getPositionAtCompany(self) -> str:
-        return self.positionAtCompany
-    
+method getPositionAtCompany*(this: User): string {.discardable.} =
+        return this.positionAtCompany
 
-    def getMainEmail(self) -> str:
-        return self.mainEmail
-    
+method getMainEmail*(this: User): string {.discardable.} =
+        return this.mainEmail
 
-    def getSecondaryEmail(self) -> str:
-        return self.secondaryEmail
-    
+method getSecondaryEmail*(this: User): string {.discardable.} =
+        return this.secondaryEmail
 
-    def getHomePhone(self) -> str:
-        return self.homePhone
-    
+method getHomePhone*(this: User): string {.discardable.} =
+        return this.homePhone
 
-    def getCellPhone(self) -> str:
-        return self.cellPhone
-    
+method getCellPhone*(this: User): string {.discardable.} =
+        return this.cellPhone
 
-    def getWorkPhone(self) -> str:
-        return self.workPhone
-    
+method getWorkPhone*(this: User): string {.discardable.} =
+        return this.workPhone
 
-    def getOtherContact(self) -> str:
-        return self.otherContact
-    
+method getOtherContact*(this: User): string {.discardable.} =
+        return this.otherContact
 
-    def getElectronicContact(self) -> str:
-        return self.electronicDevice
-    
+method getElectronicContact*(this: User): string {.discardable.} =
+        return this.electronicDevice
 
-    def getFax(self) -> str:
-        return self.fax
-    
+method getFax*(this: User): string {.discardable.} =
+        return this.fax
 
-    def getRole(self) -> UserRole:
-        from org.allbinary.business.user.role.UserRole import UserRole
-        return self.role
-    
+method getRole*(this: User): UserRole {.discardable.} =
+        return this.role
 
-    def getPermissions(self) -> str:
-        return self.permissions
-    
+method getPermissions*(this: User): string {.discardable.} =
+        return this.permissions
 
-    def getEncryption(self) -> str:
-        return self.encryption
-    
+method getEncryption*(this: User): string {.discardable.} =
+        return this.encryption
 
-    def getSecret(self) -> str:
-        return self.secret
-    
+method getSecret*(this: User): string {.discardable.} =
+        return this.secret
 
-    def getPassword(self) -> str:
-        return self.password.get()
-    
+method getPassword*(this: User): string {.discardable.} =
+        return this.password.get()
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping import UserConfigurationDomDocumentMapping
-        values: BasicArrayList = BasicArrayListD()
-        values.add(self.userName)
-        values.add(self.prefixName)
-        values.add(self.firstName)
-        values.add(self.lastName)
-        values.add(self.middleName)
-        values.add(self.suffixName)
-        values.add(self.company)
-        values.add(self.positionAtCompany)
-        values.add(self.mainEmail)
-        values.add(self.secondaryEmail)
-        values.add(self.homePhone)
-        values.add(self.cellPhone)
-        values.add(self.workPhone)
-        values.add(self.otherContact)
-        values.add(self.electronicDevice)
-        values.add(self.fax)
-        values.add(str(self.getRole()))
-        userConfigurationDomDocumentMapping: UserConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping(self.getUserConfigurationInterface())
+method toVector*(this: User): BasicArrayList {.discardable.} =
+        var values: BasicArrayList = newBasicArrayListD()
+        values.add(this.userName)
+        values.add(this.prefixName)
+        values.add(this.firstName)
+        values.add(this.lastName)
+        values.add(this.middleName)
+        values.add(this.suffixName)
+        values.add(this.company)
+        values.add(this.positionAtCompany)
+        values.add(this.mainEmail)
+        values.add(this.secondaryEmail)
+        values.add(this.homePhone)
+        values.add(this.cellPhone)
+        values.add(this.workPhone)
+        values.add(this.otherContact)
+        values.add(this.electronicDevice)
+        values.add(this.fax)
+        values.add(this.getRole().toString())
+        var userConfigurationDomDocumentMapping: UserConfigurationDomDocumentMapping = newUserConfigurationDomDocumentMapping(this.getUserConfigurationInterface())
         values.add(userConfigurationDomDocumentMapping.toDomDocumentString())
-        values.add(self.permissions)
-        values.addAllList(self.password.toVector(self.secret))
-        values.add(self.enable)
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+        values.add(this.permissions)
+        values.addAllList(this.password.toVector(this.secret))
+        values.add(this.enable)
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         values.add(time)
         values.add(time)
         return values
-    
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping import UserConfigurationDomDocumentMapping
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.logic.StdUtil import StdUtil
-        values: HashMap = StdUtil.getInstance().createHashMap()
-        values.put(UserData.USERNAME, self.userName)
-        values.put(UserData.PREFIXNAME, self.prefixName)
-        values.put(UserData.FIRSTNAME, self.firstName)
-        values.put(UserData.LASTNAME, self.lastName)
-        values.put(UserData.MIDDLENAME, self.middleName)
-        values.put(UserData.SUFFIXNAME, self.suffixName)
-        values.put(UserData.COMPANY, self.company)
-        values.put(UserData.POSITIONATCOMPANY, self.positionAtCompany)
-        values.put(UserData.MAINEMAIL, self.mainEmail)
-        values.put(UserData.SECONDARYEMAIL, self.secondaryEmail)
-        values.put(UserData.HOMEPHONE, self.homePhone)
-        values.put(UserData.CELLPHONE, self.cellPhone)
-        values.put(UserData.WORKPHONE, self.workPhone)
-        values.put(UserData.OTHERCONTACT, self.otherContact)
-        values.put(UserData.ELECTRONICDEVICE, self.electronicDevice)
-        values.put(UserData.FAX, self.fax)
-        if self.getRole() is not None:
-            values.put(str(UserRoleData.NAME), str(self.getRole()))
-        userConfigurationDomDocumentMapping: UserConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping(self.getUserConfigurationInterface())
+method toHashMap*(this: User): HashMap {.discardable.} =
+        var values: HashMap = StdUtil.getInstance().createHashMap()
+        values.put(UserData.USERNAME, this.userName)
+        values.put(UserData.PREFIXNAME, this.prefixName)
+        values.put(UserData.FIRSTNAME, this.firstName)
+        values.put(UserData.LASTNAME, this.lastName)
+        values.put(UserData.MIDDLENAME, this.middleName)
+        values.put(UserData.SUFFIXNAME, this.suffixName)
+        values.put(UserData.COMPANY, this.company)
+        values.put(UserData.POSITIONATCOMPANY, this.positionAtCompany)
+        values.put(UserData.MAINEMAIL, this.mainEmail)
+        values.put(UserData.SECONDARYEMAIL, this.secondaryEmail)
+        values.put(UserData.HOMEPHONE, this.homePhone)
+        values.put(UserData.CELLPHONE, this.cellPhone)
+        values.put(UserData.WORKPHONE, this.workPhone)
+        values.put(UserData.OTHERCONTACT, this.otherContact)
+        values.put(UserData.ELECTRONICDEVICE, this.electronicDevice)
+        values.put(UserData.FAX, this.fax)
+        if (not jIsNil(this.getRole())):
+            values.put(UserRoleData.NAME.toString(), this.getRole().toString())
+        var userConfigurationDomDocumentMapping: UserConfigurationDomDocumentMapping = newUserConfigurationDomDocumentMapping(this.getUserConfigurationInterface())
         values.put(UserData.CONFIGURATION, userConfigurationDomDocumentMapping.toDomDocumentString())
-        values.put(UserData.PERMISSIONS, self.permissions)
-        values.putAll(self.password.toHashMap(self.secret))
-        values.put(EntryData.getInstance().ENABLE, self.enable)
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+        values.put(UserData.PERMISSIONS, this.permissions)
+        values.putAll(this.password.toHashMap(this.secret))
+        values.put(EntryData.getInstance().ENABLE, this.enable)
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
-    
 
-    def toPasswordHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.password.toHashMap(self.secret)
-    
+method toPasswordHashMap*(this: User): HashMap {.discardable.} =
+        return this.password.toHashMap(this.secret)
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method validateSession*(this: User, weblisketSession: WeblisketSessionInterface) =
         weblisketSession.setAuthenticated()
-        weblisketSession.setRole(self.getRole())
-        weblisketSession.setUserName(self.getUserName())
-    
+        weblisketSession.setRole(this.getRole())
+        weblisketSession.setUserName(this.getUserName())
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        pass
-    
+method updateSession*(this: User, weblisketSession: WeblisketSessionInterface) =
+        discard
 
-    def isSessionValid(self) -> bool:
-        return True
-    
+method isSessionValid*(this: User): bool {.discardable.} =
+        return true
 
-    # throws Exception
-    def getKey(self) -> object:
-        return self.userName
-    
+method getKey*(this: User): JObject {.discardable.} =
+        return JObject(JObject(this.userName))
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: User): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: User, document: Document): Node {.base, discardable.} =
+        return nil
 
-    def getUserConfigurationInterface(self) -> UserConfigurationInterface:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
-        return self.userConfigurationInterface
-    
+method getUserConfigurationInterface*(this: User): UserConfigurationInterface {.discardable.} =
+        return this.userConfigurationInterface
 
-    def setUserConfigurationInterface(self, userConfigurationInterface: UserConfigurationInterface) -> None:
-        from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
-        self.userConfigurationInterface = userConfigurationInterface
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping import UserConfigurationDomDocumentMapping
-# from org.allbinary.business.user.modules.configuration.UserConfigurationInterface import UserConfigurationInterface
-# from org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory import UserConfigurationInterfaceFactory
-# from org.allbinary.business.user.password.Password import Password
-# from org.allbinary.business.user.role.UserRole import UserRole
-# from org.allbinary.business.user.role.UserRoleB import UserRoleB
-# from org.allbinary.business.user.role.UserRoleData import UserRoleData
-# from org.allbinary.business.user.username.UserName import UserName
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionData import WeblisketSessionData
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method setUserConfigurationInterface*(this: User, userConfigurationInterface: UserConfigurationInterface) =
+        this.userConfigurationInterface = userConfigurationInterface
 

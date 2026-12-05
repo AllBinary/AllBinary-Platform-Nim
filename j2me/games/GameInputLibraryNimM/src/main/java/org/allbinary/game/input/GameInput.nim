@@ -44,6 +44,7 @@ method removeNonAIInputGameKeyEvents*(this: GameInput) {.base.}
 method update*(this: GameInput) {.base.}
 method getRemovalGameKeyEventList*(this: GameInput): BasicArrayList {.base, discardable.}
 method getGameKeyEventList*(this: GameInput): BasicArrayList {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/InputFeatureFactory as InputFeatureFactoryModule
@@ -74,6 +75,7 @@ method add*(this: GameInput, gameKeyEvent: GameKeyEvent) {.base.} =
             return
         if (not jIsNil(gameKeyEvent)):
             this.gameKeyEventList.add(gameKeyEvent)
+            discard
         else:
             this.logUtil.putF("Danger Passed Null GameKeyEvent", this, this.commonStrings.ADD)
 

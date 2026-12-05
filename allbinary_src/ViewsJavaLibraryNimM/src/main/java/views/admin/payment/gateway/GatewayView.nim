@@ -1,62 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import views/admin/payment/gateway/PaymentGatewayViewAbstract as PaymentGatewayViewAbstractModule
+export PaymentGatewayViewAbstractModule
 
-from views.admin.payment.gateway.PaymentGatewayViewAbstract import PaymentGatewayViewAbstract
+type
+    GatewayView* = ref object of PaymentGatewayViewAbstract
+        logUtilOfGatewayView*: LogUtil
+
+proc newGatewayView*(transformInfoInterface: TransformInfoInterface): GatewayView
+proc initGatewayView*(this: GatewayView, transformInfoInterface: TransformInfoInterface)
+method getFormData*(this: GatewayView, request: HttpServletRequest)
+method view*(this: GatewayView): string {.base, discardable.}
+
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface as PaymentGatewayInterfaceModule
+export PaymentGatewayInterfaceModule
+import org/allbinary/business/user/commerce/money/payment/types/BasicPaymentTypeUtil as BasicPaymentTypeUtilModule
+export BasicPaymentTypeUtilModule
+import org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntityFactory as PaymentGatewayEntityFactoryModule
+export PaymentGatewayEntityFactoryModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/admin/payment/gateway/PaymentGatewayComponent as PaymentGatewayComponentModule
+export PaymentGatewayComponentModule
 
 
-class GatewayView(PaymentGatewayViewAbstract):
+# Java field initializers run after the base initializer
+proc initFieldsGatewayView(this: GatewayView) =
+    this.logUtilOfGatewayView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initGatewayView*(this: GatewayView, transformInfoInterface: TransformInfoInterface) =
+        initPaymentGatewayViewAbstract(this, transformInfoInterface)
+        this.initFieldsGatewayView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newGatewayView*(transformInfoInterface: TransformInfoInterface): GatewayView =
+    result = GatewayView()
+    initGatewayView(result, transformInfoInterface)
 
-    def getFormData(self, request: HttpServletRequest) -> None:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        super().getFormData(request)
-        if StringValidationUtil.getInstance().isEmpty(self.getPaymentGatewayPrimaryKey().getName()):
-            self.getPaymentGatewayPrimaryKey().setName(self.getWeblisketSession().getPaymentMethod())
-    
+method getFormData*(this: GatewayView, request: HttpServletRequest) =
+        jSuperStatement(procCall PaymentGatewayViewAbstract(this).getFormData(request))
+        if StringValidationUtil.getInstance().isEmpty(this.getPaymentGatewayPrimaryKey().getName()):
+            this.getPaymentGatewayPrimaryKey().setName(this.getWeblisketSession().getPaymentMethod())
 
-    # throws Exception
-    def view(self) -> str:
-        from views.admin.payment.gateway.PaymentGatewayComponent import PaymentGatewayComponent
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-        from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil import BasicPaymentTypeUtil
-        from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory import PaymentGatewayEntityFactory
+method view*(this: GatewayView): string {.base, discardable.} =
         try:
-            paymentGatewayInterface: PaymentGatewayInterface = PaymentGatewayEntityFactory.getInstance().getPaymentGatewayInterface(self.getPaymentGatewayPrimaryKey().getStoreName(), BasicPaymentTypeUtil.getInstance().get(self.getPaymentGatewayPrimaryKey().getName()))
-            return PaymentGatewayComponent(self.getTransformInfoInterface(), paymentGatewayInterface).view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "edit()", e)
+            var paymentGatewayInterface: PaymentGatewayInterface = PaymentGatewayEntityFactory.getInstance().getPaymentGatewayInterface(this.getPaymentGatewayPrimaryKey().getStoreName(), BasicPaymentTypeUtil.getInstance().get(this.getPaymentGatewayPrimaryKey().getName()))
+            return newPaymentGatewayComponent(this.getTransformInfoInterface(), paymentGatewayInterface).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfGatewayView.put(this.commonStrings.EXCEPTION, this, "edit()", e)
             raise e
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
-# from org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil import BasicPaymentTypeUtil
-# from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory import PaymentGatewayEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
+when declared(newGatewayViewHook1):
+    newGatewayViewHook1 = proc (transformInfoInterface: TransformInfoInterface): PaymentGatewayViewAbstract = newGatewayView(transformInfoInterface)
 

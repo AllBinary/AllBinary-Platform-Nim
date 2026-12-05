@@ -1,103 +1,124 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing.client
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/allbinary/init/crypt/jcehelper/CryptInterface as CryptInterfaceModule
+export CryptInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient as XmlRpcAbeClientModule
+export XmlRpcAbeClientModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
 
-from org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient import XmlRpcAbeClient
+type
+    XmlRpcAbeLicenseRetrievalClient* = ref object of XmlRpcAbeClient
+        logUtilOfXmlRpcAbeLicenseRetrievalClient*: LogUtil
+
+proc newXmlRpcAbeLicenseRetrievalClient*(clientInfo: AbeClientInformationInterface): XmlRpcAbeLicenseRetrievalClient
+proc initXmlRpcAbeLicenseRetrievalClient*(this: XmlRpcAbeLicenseRetrievalClient, clientInfo: AbeClientInformationInterface)
+method get*(this: XmlRpcAbeLicenseRetrievalClient, anyType: JObject, cryptInterface: CryptInterface): JObject {.base, discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/java/exception/ExceptionUtil as ExceptionUtilModule
+export ExceptionUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/AbeClientLicense as AbeClientLicenseModule
+export AbeClientLicenseModule
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterface as AbeLicenseInterfaceModule
+export AbeLicenseInterfaceModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/apache/xmlrpc/XmlRpcClient as XmlRpcClientModule
+export XmlRpcClientModule
+import org/apache/xmlrpc/XmlRpcException as XmlRpcExceptionModule
+export XmlRpcExceptionModule
 
 
-class XmlRpcAbeLicenseRetrievalClient(XmlRpcAbeClient):
+# Java field initializers run after the base initializer
+proc initFieldsXmlRpcAbeLicenseRetrievalClient(this: XmlRpcAbeLicenseRetrievalClient) =
+    this.logUtilOfXmlRpcAbeLicenseRetrievalClient = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initXmlRpcAbeLicenseRetrievalClient*(this: XmlRpcAbeLicenseRetrievalClient, clientInfo: AbeClientInformationInterface) =
+        initXmlRpcAbeClient(this, clientInfo, "LicServ.getLicense")
+        this.initFieldsXmlRpcAbeLicenseRetrievalClient()
 
-    def __init__(self, clientInfo: AbeClientInformationInterface) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        super().__init__(clientInfo, "LicServ.getLicense")
-        self._init_fields()
-    
+proc newXmlRpcAbeLicenseRetrievalClient*(clientInfo: AbeClientInformationInterface): XmlRpcAbeLicenseRetrievalClient =
+    result = XmlRpcAbeLicenseRetrievalClient()
+    initXmlRpcAbeLicenseRetrievalClient(result, clientInfo)
 
-    # throws Exception
-    def get(self, anyType: object, cryptInterface: CryptInterface) -> object:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
-        from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.AbeClientLicense import AbeClientLicense
-        from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.apache.xmlrpc.XmlRpcClient import XmlRpcClient
-        from org.apache.xmlrpc.XmlRpcException import XmlRpcException
+method get*(this: XmlRpcAbeLicenseRetrievalClient, anyType: JObject, cryptInterface: CryptInterface): JObject {.base, discardable.} =
         try:
-            server: str = self.getClientInfo().getLicenseServer(self.getServer())
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.TRYING)
-            stringBuffer.appendint(int(self.getServer()))
-            stringBuffer.append(SEP)
+            let server: string = this.getClientInfo().getLicenseServer(this.getServer())
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.TRYING)
+            stringBuffer.appendint(this.getServer())
+            stringBuffer.append(this.SEP)
             stringBuffer.append(server)
-            self.logUtil.putF(str(CommonLabels.getInstance().START_LABEL) + str(stringBuffer), self, self.commonStrings.GET)
-            param: BasicArrayList = BasicArrayListD()
-            xmlRpcClient: XmlRpcClient = XmlRpcClient(server)
-            self.setClient(xmlRpcClient)
+            this.logUtilOfXmlRpcAbeLicenseRetrievalClient.putF(jstr(CommonLabels.getInstance().START_LABEL) & jstr(stringBuffer.toString()), this, this.commonStrings.GET)
+            let param: BasicArrayList = newBasicArrayListD()
+            let xmlRpcClient: XmlRpcClient = newXmlRpcClient(server)
+            this.setClient(xmlRpcClient)
             xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING)
-            hashtable: ABHashtable[object, object] = self.getClientInfo().toHashtable()
-            self.logUtil.putF(str(self.CLIENT_INFO) + str(hashtable), self, self.commonStrings.GET)
+            let hashtable: ABHashtable = this.getClientInfo().toHashtable()
+            this.logUtilOfXmlRpcAbeLicenseRetrievalClient.putF(jstr(this.CLIENT_INFO) & jstr(hashtable.toString()), this, this.commonStrings.GET)
             param.add(hashtable)
-            result: object = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, cryptInterface)
-            self.logUtil.putF(str(self.RESULT) + str(result), self, self.commonStrings.GET)
-            resultHashtable: ABHashtable[object, object] = result
-            if not AbeClientLicense.hasRequiredKeys(resultHashtable):
-                self.logUtil.putF(self.INVALID, self, self.commonStrings.GET)
-                return self.tryAnother(anyType)
-            abeLicenseInterface: AbeLicenseInterface = AbeClientLicense(resultHashtable)
-            self.logUtil.putF(str(self.commonStrings.END) + str(stringBuffer), self, self.commonStrings.GET)
-            self.isOnline = True
+            let jresult: JObject = xmlRpcClient.executeWithCrypt(this.getRemoteMethod(), param, cryptInterface)
+            this.logUtilOfXmlRpcAbeLicenseRetrievalClient.putF(jstr(this.RESULT) & jstr(jresult.toString()), this, this.commonStrings.GET)
+            let resultHashtable: ABHashtable = ABHashtable(JObject(jresult))
+            if (not AbeClientLicense.hasRequiredKeys(resultHashtable)):
+                this.logUtilOfXmlRpcAbeLicenseRetrievalClient.putF(this.INVALID, this, this.commonStrings.GET)
+                return this.tryAnother(anyType)
+            let abeLicenseInterface: AbeLicenseInterface = newAbeClientLicense(resultHashtable)
+            this.logUtilOfXmlRpcAbeLicenseRetrievalClient.putF(jstr(this.commonStrings.END) & jstr(stringBuffer.toString()), this, this.commonStrings.GET)
+            XmlRpcAbeClient.isOnline = true
             return abeLicenseInterface
-        except OSError as e:
-            self.logUtil.put(self.EXCEPTION_IN_CLIENT, self, self.commonStrings.GET, e)
-            self.logUtil.putF(self.TRYING_OTHER_SERVERS + ExceptionUtil.getInstance().getStackTrace(e), self, self.commonStrings.GET)
-            if not str(e).startsWith(self.HOST_NOT_RESOLVED):
-                return self.tryAnother(anyType)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "IOException"):
+                let e = jexception
+                this.logUtilOfXmlRpcAbeLicenseRetrievalClient.put(this.EXCEPTION_IN_CLIENT, this, this.commonStrings.GET, e)
+                this.logUtilOfXmlRpcAbeLicenseRetrievalClient.putF(jstr(this.TRYING_OTHER_SERVERS) & jstr(ExceptionUtil.getInstance().getStackTrace(e)), this, this.commonStrings.GET)
+                if (not e.getMessage().startsWith(this.HOST_NOT_RESOLVED)):
+                    return this.tryAnother(anyType)
+                else:
+                    XmlRpcAbeClient.isOnline = false
+                    raise newJException("Exception", this.HOST_NOT_RESOLVED_MSG)
+            elif jCatches(jexception, "XmlRpcException"):
+                let e = XmlRpcException(jexception)
+                this.logUtilOfXmlRpcAbeLicenseRetrievalClient.put(this.SERVER_REPORTED_ERROR, this, this.commonStrings.GET, e)
+                return this.tryAnother(anyType)
             else:
-                self.isOnline = False
-                raise Exception(self.HOST_NOT_RESOLVED_MSG)
-        except XmlRpcException as e:
-            self.logUtil.put(self.SERVER_REPORTED_ERROR, self, self.commonStrings.GET, e)
-            return self.tryAnother(anyType)
-        except Exception as e:
-            self.logUtil.put(self.UNKNOWN_ERROR, self, self.commonStrings.GET, e)
-            return self.tryAnother(anyType)
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from java.io.IOException import IOException
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.AbeClientLicense import AbeClientLicense
-# from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.apache.xmlrpc.XmlRpcClient import XmlRpcClient
-# from org.apache.xmlrpc.XmlRpcException import XmlRpcException
+                let e = jexception
+                this.logUtilOfXmlRpcAbeLicenseRetrievalClient.put(this.UNKNOWN_ERROR, this, this.commonStrings.GET, e)
+                return this.tryAnother(anyType)
 
+when declared(newXmlRpcAbeLicenseRetrievalClientHook1):
+    newXmlRpcAbeLicenseRetrievalClientHook1 = proc (clientInfo: AbeClientInformationInterface): XmlRpcAbeClient = newXmlRpcAbeLicenseRetrievalClient(clientInfo)
 

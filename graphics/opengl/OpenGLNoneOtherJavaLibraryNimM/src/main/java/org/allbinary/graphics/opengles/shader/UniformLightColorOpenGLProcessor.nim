@@ -32,8 +32,10 @@ proc initUniformLightColorOpenGLProcessor*(this: UniformLightColorOpenGLProcesso
 method process*(this: UniformLightColorOpenGLProcessor, gl: GL10, unused: JObject)
 
 
+
 proc initUniformLightColorOpenGLProcessor*(this: UniformLightColorOpenGLProcessor, shaderComposite: ShaderComposite, handleIndex: int32) =
         initOpenGLObject3dProcessor(this)
+        discard
         discard
 
 proc newUniformLightColorOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformLightColorOpenGLProcessor =

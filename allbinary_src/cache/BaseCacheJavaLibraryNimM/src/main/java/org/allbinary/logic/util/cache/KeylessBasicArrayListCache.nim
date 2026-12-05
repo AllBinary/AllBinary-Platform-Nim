@@ -36,6 +36,7 @@ proc initKeylessBasicArrayListCache*(this: KeylessBasicArrayListCache)
 method get*(this: KeylessBasicArrayListCache): BasicArrayList {.base, discardable.}
 method clear*(this: KeylessBasicArrayListCache)
 method log*(this: KeylessBasicArrayListCache): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

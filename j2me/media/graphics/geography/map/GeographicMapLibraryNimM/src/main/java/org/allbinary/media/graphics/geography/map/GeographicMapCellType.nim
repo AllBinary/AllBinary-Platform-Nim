@@ -83,3 +83,9 @@ method getType*(this: GeographicMapCellType): int32 {.base, discardable.} =
 method toString*(this: GeographicMapCellType): string {.discardable.} =
         return SmallIntegerSingletonFactory.getInstance().getAt(this.`type`).toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapCellType() {.used.} =
+        discard GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+        discard GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+
+

@@ -29,6 +29,7 @@ proc newFontDebugFactory*(): FontDebugFactory
 proc getInstance*(t: typedesc[FontDebugFactory]): FontDebugFactory {.discardable.}
 method setFont*(this: FontDebugFactory, font: Font, graphics: Graphics) {.base.}
 
+
 var FontDebugFactory_instanceValue: FontDebugFactory
 var FontDebugFactory_instanceSet = false
 proc instance*(t: typedesc[FontDebugFactory]): FontDebugFactory =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[FontDebugFactory]): FontDebugFactory =
         FontDebugFactory_instanceSet = true
         FontDebugFactory_instanceValue = newFontDebugFactory()
     FontDebugFactory_instanceValue
+
 
 proc initFontDebugFactory*(this: FontDebugFactory) =
     discard
@@ -49,4 +51,10 @@ proc getInstance*(t: typedesc[FontDebugFactory]): FontDebugFactory {.discardable
 
 method setFont*(this: FontDebugFactory, font: Font, graphics: Graphics) {.base.} =
         graphics.setFont(font)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFontDebugFactory() {.used.} =
+        discard FontDebugFactory.getInstance()
+        discard FontDebugFactory.instance
+
 

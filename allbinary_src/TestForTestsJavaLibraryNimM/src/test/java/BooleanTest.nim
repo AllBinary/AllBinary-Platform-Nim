@@ -1,13 +1,19 @@
 # Generated Code Do Not Modify
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    BooleanTest* = ref object of JObject
+
+proc newBooleanTest*(): BooleanTest
 
 
 
-class BooleanTest:
-    pass
-# from org.junit.jupiter.api.Assertions import Assertions
-# from org.junit.jupiter.api.DisplayName import DisplayName
-# from org.junit.jupiter.api.Test import Test
+proc initBooleanTest*(this: BooleanTest) =
+    discard
 
+proc newBooleanTest*(): BooleanTest =
+    result = BooleanTest()
+    initBooleanTest(result)
 

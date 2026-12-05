@@ -56,6 +56,7 @@ method setX*(this: HealthHudWidget, x: int32)
 method onHealthChange*(this: HealthHudWidget)
 method paint*(this: HealthHudWidget, graphics: Graphics)
 method paintThreed*(this: HealthHudWidget, graphics: Graphics)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule
@@ -114,8 +115,10 @@ method onHealthChange*(this: HealthHudWidget) =
             this.max = 1
             if this.healthScale -% this.healthInterface.getHealth() > (this.healthScale *% 2) div 3:
                 this.timeDelayHelper = this.slowBeatTimeDelayHelper
+                discard
             elif this.healthScale -% this.healthInterface.getHealth() > this.healthScale div 3:
                 this.timeDelayHelper = this.mediumBeatTimeDelayHelper
+                discard
             else:
                 this.timeDelayHelper = this.fastBeatTimeDelayHelper
 

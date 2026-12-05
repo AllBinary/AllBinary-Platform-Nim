@@ -64,6 +64,12 @@ method process*(this: LocalPlayerBuildingEventHandler, eventObject: AllBinaryEve
         let buildingEventListenerInterface: BuildingEventListenerInterface = (BuildingEventListenerInterface(JObject(eventListenerInterface)))
         buildingEventListenerInterface.onBuildingEvent(RTSLayerEvent(JObject(eventObject)))
 
+when defined(jStaticCheck):
+    proc jStaticCheckLocalPlayerBuildingEventHandler() {.used.} =
+        discard LocalPlayerBuildingEventHandler.getInstance()
+        discard LocalPlayerBuildingEventHandler.eventHandler
+
+
 when declared(newLocalPlayerBuildingEventHandlerHook0):
     newLocalPlayerBuildingEventHandlerHook0 = proc (): BasicEventHandler = newLocalPlayerBuildingEventHandler()
 

@@ -28,6 +28,7 @@ type
 proc newNoBasicConstantVelocityMovement*(): NoBasicConstantVelocityMovement
 proc initNoBasicConstantVelocityMovement*(this: NoBasicConstantVelocityMovement)
 method process*(this: NoBasicConstantVelocityMovement, layer: AllBinaryGameLayer)
+
 import org/allbinary/game/physics/velocity/BasicVelocityProperties as BasicVelocityPropertiesModule
 export BasicVelocityPropertiesModule
 import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule

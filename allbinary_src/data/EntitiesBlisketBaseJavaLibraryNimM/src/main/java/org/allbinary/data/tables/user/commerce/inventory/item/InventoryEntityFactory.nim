@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InventoryEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newInventoryEntityFactory*(): InventoryEntityFactory
+proc initInventoryEntityFactory*(this: InventoryEntityFactory)
+proc getInstance*(t: typedesc[InventoryEntityFactory]): InventoryEntityFactory {.discardable.}
+method getInventoryEntityInstance*(this: InventoryEntityFactory): InventoryEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var InventoryEntityFactory_instanceValue: InventoryEntityFactory
+var InventoryEntityFactory_instanceSet = false
+proc instance*(t: typedesc[InventoryEntityFactory]): InventoryEntityFactory =
+    if not InventoryEntityFactory_instanceSet:
+        InventoryEntityFactory_instanceSet = true
+        InventoryEntityFactory_instanceValue = newInventoryEntityFactory()
+    InventoryEntityFactory_instanceValue
 
 
-class InventoryEntityFactory:
-    instance: InventoryEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsInventoryEntityFactory(this: InventoryEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> InventoryEntityFactory:
+proc getInstance*(t: typedesc[InventoryEntityFactory]): InventoryEntityFactory {.discardable.} =
         return InventoryEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initInventoryEntityFactory*(this: InventoryEntityFactory) =
+        this.initFieldsInventoryEntityFactory()
+        discard
 
-    def getInventoryEntityInstance(self) -> InventoryEntity:
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newInventoryEntityFactory*(): InventoryEntityFactory =
+    result = InventoryEntityFactory()
+    initInventoryEntityFactory(result)
+
+method getInventoryEntityInstance*(this: InventoryEntityFactory): InventoryEntity {.base, discardable.} =
         try:
-            return InventoryEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, "getInventoryEntityInstance()", e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newInventoryEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, "getInventoryEntityInstance()", e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckInventoryEntityFactory() {.used.} =
+        discard InventoryEntityFactory.getInstance()
+        discard InventoryEntityFactory.instance
 
-def _InventoryEntityFactory_instance() -> object:
-    return InventoryEntityFactory()
-
-lazy_static(InventoryEntityFactory, "instance", _InventoryEntityFactory_instance)
 

@@ -28,6 +28,7 @@ method isShowTitleBar*(this: ApplicationConfiguration): bool {.base, discardable
 method setProgressBarView*(this: ApplicationConfiguration, progressBarView: bool) {.base.}
 method isProgressBarView*(this: ApplicationConfiguration): bool {.base, discardable.}
 method toString*(this: ApplicationConfiguration): string {.discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule
@@ -49,6 +50,7 @@ proc instance*(t: typedesc[ApplicationConfiguration]): JObject =
 proc `instance=`*(t: typedesc[ApplicationConfiguration], value: JObject) =
     ApplicationConfiguration_instanceSet = true
     ApplicationConfiguration_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsApplicationConfiguration(this: ApplicationConfiguration) =
@@ -124,4 +126,10 @@ method toString*(this: ApplicationConfiguration): string {.discardable.} =
         stringBuffer.append(" isShowTitleBar: ")
         stringBuffer.appendboolean(this.isShowTitleBar())
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckApplicationConfiguration() {.used.} =
+        discard ApplicationConfiguration.getInstance()
+        discard ApplicationConfiguration.instance
+
 

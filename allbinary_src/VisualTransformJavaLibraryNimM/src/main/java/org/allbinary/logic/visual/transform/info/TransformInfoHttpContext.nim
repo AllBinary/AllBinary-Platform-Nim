@@ -1,101 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttp as TransformInfoHttpModule
+export TransformInfoHttpModule
 
-from org.allbinary.logic.visual.transform.info.TransformInfoHttp import TransformInfoHttp
+type
+    TransformInfoHttpContext* = ref object of TransformInfoHttp
+        logUtilOfTransformInfoHttpContext*: LogUtil
+
+proc newTransformInfoHttpContext*(databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpContext
+proc newTransformInfoHttpContext*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpContext
+proc initTransformInfoHttpContext*(this: TransformInfoHttpContext, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext)
+proc initTransformInfoHttpContext*(this: TransformInfoHttpContext, propertiesHashMap: HashMap, pageContext: PageContext)
+method getPath*(this: TransformInfoHttpContext): string {.base, discardable.}
+method getTemplateFilePath*(this: TransformInfoHttpContext): AbPath {.discardable.}
+method getObjectConfigFilePath*(this: TransformInfoHttpContext): AbPath {.discardable.}
+method getDataFilePath*(this: TransformInfoHttpContext): AbPath {.discardable.}
+
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransformInfoHttpContext(TransformInfoHttp):
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoHttpContext(this: TransformInfoHttpContext) =
+    this.logUtilOfTransformInfoHttpContext = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-
-    def __init__(self, *args) -> None:
-        if len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-    
-
-    def _constructor3(self, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        super().__init__(databaseHashMap, propertiesHashMap, pageContext)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            stringBuffer: StringMaker = StringMaker()
+proc initTransformInfoHttpContext*(this: TransformInfoHttpContext, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initTransformInfoHttp(this, databaseHashMap, propertiesHashMap, pageContext)
+        this.initFieldsTransformInfoHttpContext()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Database HashMap: ")
-            stringBuffer.append(str(databaseHashMap))
+            stringBuffer.append(databaseHashMap.toString())
             stringBuffer.append("\nProperties HashMap: ")
-            stringBuffer.append(str(propertiesHashMap))
-            self.logUtil.putF(str(stringBuffer), self, self.commonStrings.CONSTRUCTOR)
-        self.setStoreName(StringUtil.getInstance().EMPTY_STRING)
-    
+            stringBuffer.append(propertiesHashMap.toString())
+            this.logUtilOfTransformInfoHttpContext.putF(stringBuffer.toString(), this, this.commonStrings.CONSTRUCTOR)
+        this.setStoreName(StringUtil.getInstance().EMPTY_STRING)
 
-    def _constructor2(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        super().__init__(propertiesHashMap, pageContext)
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
-        self.setStoreName(StringUtil.getInstance().EMPTY_STRING)
-    
+proc newTransformInfoHttpContext*(databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpContext =
+    result = TransformInfoHttpContext()
+    initTransformInfoHttpContext(result, databaseHashMap, propertiesHashMap, pageContext)
 
-    # throws Exception
-    def getPath(self) -> str:
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getMainPath())
-        stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
-        stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().INSTALLPATH)
-        stringBuffer.append(self.getStoreName())
+proc initTransformInfoHttpContext*(this: TransformInfoHttpContext, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initTransformInfoHttp(this, propertiesHashMap, pageContext)
+        this.initFieldsTransformInfoHttpContext()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfTransformInfoHttpContext.putF(jstr("Properties HashMap: ") & jstr(propertiesHashMap.toString()), this, this.commonStrings.CONSTRUCTOR)
+        this.setStoreName(StringUtil.getInstance().EMPTY_STRING)
+
+proc newTransformInfoHttpContext*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpContext =
+    result = TransformInfoHttpContext()
+    initTransformInfoHttpContext(result, propertiesHashMap, pageContext)
+
+method getPath*(this: TransformInfoHttpContext): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().INSTALLPATH)
+        stringBuffer.append(this.getStoreName())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    # throws Exception
-    def getTemplateFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getTemplateFile())
-    
+method getTemplateFilePath*(this: TransformInfoHttpContext): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getTemplateFile())
 
-    # throws Exception
-    def getObjectConfigFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getObjectConfigFile())
-    
+method getObjectConfigFilePath*(this: TransformInfoHttpContext): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getObjectConfigFile())
 
-    # throws Exception
-    def getDataFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getDataFile())
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method getDataFilePath*(this: TransformInfoHttpContext): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getDataFile())
 
+when declared(newTransformInfoHttpContextHook3):
+    newTransformInfoHttpContextHook3 = proc (databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp = newTransformInfoHttpContext(databaseHashMap, propertiesHashMap, pageContext)
+
+when declared(newTransformInfoHttpContextHook2):
+    newTransformInfoHttpContextHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp = newTransformInfoHttpContext(propertiesHashMap, pageContext)
 

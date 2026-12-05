@@ -30,6 +30,15 @@ proc put*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, fun
 proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string, exception: JObject)
 proc putS*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string)
 proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject)
+
+var PreLogUtil_LOG_SUCCESSValue: string
+var PreLogUtil_LOG_SUCCESSSet = false
+proc LOG_SUCCESSPrivate*(t: typedesc[PreLogUtil]): string =
+    if not PreLogUtil_LOG_SUCCESSSet:
+        PreLogUtil_LOG_SUCCESSSet = true
+        PreLogUtil_LOG_SUCCESSValue = "org.allbinary: "
+    PreLogUtil_LOG_SUCCESSValue
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -37,13 +46,6 @@ export CommonStringsModule
 import org/allbinary/logic/communication/log/LogFormatUtil as LogFormatUtilModule
 export LogFormatUtilModule
 
-var PreLogUtil_LOG_SUCCESSValue: string
-var PreLogUtil_LOG_SUCCESSSet = false
-proc LOG_SUCCESS*(t: typedesc[PreLogUtil]): string =
-    if not PreLogUtil_LOG_SUCCESSSet:
-        PreLogUtil_LOG_SUCCESSSet = true
-        PreLogUtil_LOG_SUCCESSValue = "org.allbinary: "
-    PreLogUtil_LOG_SUCCESSValue
 
 proc initPreLogUtil*(this: PreLogUtil) =
         discard
@@ -61,7 +63,7 @@ proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, f
         if (not jIsNil(jClassName(anyType))):
             className = jNewString(jClassName(anyType))
         let message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        echo jstr(PreLogUtil.LOG_SUCCESS)
+        echo jstr(PreLogUtil.LOG_SUCCESSPrivate)
         echo jstr(message)
 
 proc putS*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string) =
@@ -69,6 +71,14 @@ proc putS*(t: typedesc[PreLogUtil], specialMessage: string, className: string, f
 
 proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject) =
         let message: string = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        echo jstr(PreLogUtil.LOG_SUCCESS)
+        echo jstr(PreLogUtil.LOG_SUCCESSPrivate)
         echo jstr(message)
+
+when defined(jStaticCheck):
+    proc jStaticCheckPreLogUtil() {.used.} =
+        PreLogUtil.put(default(string), default(JObject), default(string))
+        PreLogUtil.putOE(default(string), default(JObject), default(string), default(JObject))
+        PreLogUtil.putS(default(string), default(string), default(string))
+        PreLogUtil.putSE(default(string), default(string), default(string), default(JObject))
+
 

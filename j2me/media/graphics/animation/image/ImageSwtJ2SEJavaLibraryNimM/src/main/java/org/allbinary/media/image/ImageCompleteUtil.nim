@@ -17,15 +17,15 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 type
     ImageCompleteUtil* = ref object of JObject
 
 proc newImageCompleteUtil*(): ImageCompleteUtil
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.}
-method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.}
+method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) {.base.}
 
 
 var ImageCompleteUtil_instanceValue: ImageCompleteUtil
@@ -47,6 +47,12 @@ proc newImageCompleteUtil*(): ImageCompleteUtil =
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.} =
         return ImageCompleteUtil.instance
 
-method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.} =
+method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageCompleteUtil() {.used.} =
+        discard ImageCompleteUtil.getInstance()
+        discard ImageCompleteUtil.instance
+
 

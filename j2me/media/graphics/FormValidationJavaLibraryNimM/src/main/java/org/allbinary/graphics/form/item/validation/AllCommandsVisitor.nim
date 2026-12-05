@@ -26,12 +26,14 @@ type
 proc newAllCommandsVisitor*(): AllCommandsVisitor
 proc initAllCommandsVisitor*(this: AllCommandsVisitor)
 method visit*(this: AllCommandsVisitor, anyType: JObject): JObject {.discardable.}
+
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
 export BooleanFactoryModule
 
 
 proc initAllCommandsVisitor*(this: AllCommandsVisitor) =
         initVisitor(this)
+        discard
         discard
 
 proc newAllCommandsVisitor*(): AllCommandsVisitor =

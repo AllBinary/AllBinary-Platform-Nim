@@ -1,47 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.thumbnail
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/control/contraints/size/TwoDimensionalConstraintInterface as TwoDimensionalConstraintInterfaceModule
+export TwoDimensionalConstraintInterfaceModule
+import org/allbinary/business/advertisement/thumbnail/AdvertisementThumbnailInterface as AdvertisementThumbnailInterfaceModule
+export AdvertisementThumbnailInterfaceModule
 
-from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
+type
+    AdvertisementThumbnail* = ref object of AdvertisementThumbnailInterface
+        imageFileName*: string
+        imageUrl*: string
+        constraint*: TwoDimensionalConstraintInterface
+
+proc newAdvertisementThumbnail*(): AdvertisementThumbnail
+proc initAdvertisementThumbnail*(this: AdvertisementThumbnail)
+method getFileName*(this: AdvertisementThumbnail): string {.discardable.}
+method getUrl*(this: AdvertisementThumbnail): string {.discardable.}
+method getTwoDimensionalConstraint*(this: AdvertisementThumbnail): TwoDimensionalConstraintInterface {.discardable.}
 
 
-class AdvertisementThumbnail(AdvertisementThumbnailInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-        self.imageFileName: str = None
-        self.imageUrl: str = None
-        self.constraint: TwoDimensionalConstraintInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementThumbnail(this: AdvertisementThumbnail) =
+    this.imageFileName = ""
+    this.imageUrl = ""
     
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAdvertisementThumbnail*(this: AdvertisementThumbnail) =
+        this.initFieldsAdvertisementThumbnail()
+        discard
 
-    def getFileName(self) -> str:
-        return self.imageFileName
-    
+proc newAdvertisementThumbnail*(): AdvertisementThumbnail =
+    result = AdvertisementThumbnail()
+    initAdvertisementThumbnail(result)
 
-    def getUrl(self) -> str:
-        return self.imageUrl
-    
+method getFileName*(this: AdvertisementThumbnail): string {.discardable.} =
+        return this.imageFileName
 
-    def getTwoDimensionalConstraint(self) -> TwoDimensionalConstraintInterface:
-        from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-        return self.constraint
-# from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
+method getUrl*(this: AdvertisementThumbnail): string {.discardable.} =
+        return this.imageUrl
 
+method getTwoDimensionalConstraint*(this: AdvertisementThumbnail): TwoDimensionalConstraintInterface {.discardable.} =
+        return this.constraint
 

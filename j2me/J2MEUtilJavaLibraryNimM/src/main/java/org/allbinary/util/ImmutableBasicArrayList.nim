@@ -29,6 +29,7 @@ proc initImmutableBasicArrayList*(this: ImmutableBasicArrayList, name: string, s
 method add*(this: ImmutableBasicArrayList, e: JObject): bool {.discardable.}
 method addAt*(this: ImmutableBasicArrayList, index: int32, element: JObject)
 method toString*(this: ImmutableBasicArrayList): string {.discardable.}
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 

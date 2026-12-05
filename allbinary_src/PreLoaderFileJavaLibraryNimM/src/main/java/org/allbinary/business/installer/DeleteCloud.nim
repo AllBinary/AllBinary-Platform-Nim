@@ -1,89 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.installer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+
+type
+    DeleteCloud* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newDeleteCloud*(): DeleteCloud
+proc initDeleteCloud*(this: DeleteCloud)
+method delete*(this: DeleteCloud, prePath: string, current: int32, total: int32): bool {.base, discardable.}
+
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/http/file/upload/FileUploadData as FileUploadDataModule
+export FileUploadDataModule
+import org/allbinary/logic/io/AbIOSystem as AbIOSystemModule
+export AbIOSystemModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsDeleteCloud(this: DeleteCloud) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-class DeleteCloud:
+proc initDeleteCloud*(this: DeleteCloud) =
+        this.initFieldsDeleteCloud()
+        discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc newDeleteCloud*(): DeleteCloud =
+    result = DeleteCloud()
+    initDeleteCloud(result)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    def delete(self, prePath: str, current: int, total: int) -> bool:
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.http.file.upload.FileUploadData import FileUploadData
-        from org.allbinary.logic.io.AbIOSystem import AbIOSystem
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method delete*(this: DeleteCloud, prePath: string, current: int32, total: int32): bool {.base, discardable.} =
         try:
             if AbIOSystem.getInstance().isType("com.vobject.appengine.java.io"):
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.URLGLOBALS.getWebappPath())
+                let stringBuffer: StringMaker = newStringMaker()
+                stringBuffer.append(URLGLOBALS.getWebappPath())
                 stringBuffer.append(prePath)
-                path: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-                file: AbFile = AbFile.createAbFileFromAbPath(path)
-                fileBasicArrayList: BasicArrayList = Directory.getInstance().search(file, True)
-                size: int = fileBasicArrayList.size()
+                let path: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
+                let file: AbFile = AbFile.createAbFileFromAbPath(path)
+                let fileBasicArrayList: BasicArrayList = Directory.getInstance().search(file, true)
+                var size: int32 = fileBasicArrayList.size()
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append("Searched: ")
                 stringBuffer.append(path.toFileSystemString())
                 stringBuffer.append(" BasicArrayList: ")
                 stringBuffer.appendint(size)
-                portion: int = int(size / total) + 1
-                start: int = portion * current
-                end: int = start + portion
-                if end > size:
-                    end = size
+                var portion: int32 = size div total +% 1
+                var start: int32 = portion *% current
+                var `end`: int32 = start +% portion
+                if `end` > size:
+                    `end` = size
                 stringBuffer.append(" Section: ")
                 stringBuffer.appendint(start)
                 stringBuffer.append(" - ")
-                stringBuffer.appendint(end)
-                self.logUtil.putF(str(stringBuffer), self, "initialize()")
-                nextFile: AbFile = None
-                for index in range(start, end):
-                    nextFile = fileBasicArrayList.get(index)
-                    try:
-                        if nextFile.getPath().indexOf(FileUploadData.getInstance().FILE) < 0:
-                            nextFile.delete()
-                    except Exception as e:
-                        pass
-                self.logUtil.putF("Deleted Files From Cloud", self, "initialize()")
-            return True
-        except Exception as e:
-            self.logUtil.put("Unable to copy installer files into cloud", self, "initialize()", e)
-            return False
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.http.file.upload.FileUploadData import FileUploadData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.AbIOSystem import AbIOSystem
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+                stringBuffer.appendint(`end`)
+                this.logUtil.putF(stringBuffer.toString(), this, "initialize()")
+                var nextFile: AbFile = nil
+                block:
+                    var index: int32 = start
+                    while index < `end`:
+                        defer: index = index +% 1
+                        nextFile = AbFile(JObject(fileBasicArrayList.get(index)))
+                        try:
+                            if nextFile.getPath().indexOf(FileUploadData.getInstance().FILE) < 0:
+                                nextFile.delete()
+                        except CatchableError as jcaught:
+                            discard
+                this.logUtil.putF("Deleted Files From Cloud", this, "initialize()")
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Unable to copy installer files into cloud", this, "initialize()", e)
+            return false
 

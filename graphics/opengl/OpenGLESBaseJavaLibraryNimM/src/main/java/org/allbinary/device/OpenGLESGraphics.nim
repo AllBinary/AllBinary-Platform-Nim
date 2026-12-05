@@ -37,6 +37,7 @@ method setOrthoginalMode*(this: OpenGLESGraphics) {.base.}
 method setCameraMode*(this: OpenGLESGraphics) {.base.}
 method getGl10*(this: OpenGLESGraphics): GL10 {.base, discardable.}
 method setFontDebug*(this: OpenGLESGraphics, font: Font, fontDebug: FontDebugBase)
+
 import org/allbinary/device/NullGL10 as NullGL10Module
 export NullGL10Module
 

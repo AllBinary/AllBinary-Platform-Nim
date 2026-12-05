@@ -116,3 +116,9 @@ method getLayerInterface*(this: WaypointCellPositionHistory, cellPosition: CellP
         else:
             return AllBinaryLayer.NULL_ALLBINARY_LAYER
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointCellPositionHistory() {.used.} =
+        discard WaypointCellPositionHistory.getInstance()
+        discard WaypointCellPositionHistory.SINGLETON
+
+

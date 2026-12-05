@@ -54,3 +54,9 @@ method drawRegion*(this: OpenGLESImageDraw, gl: GL10, viewHeight: int32, x_src: 
 method draw*(this: OpenGLESImageDraw, gl: GL10, x: int32, y: int32, z: int32) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESImageDraw() {.used.} =
+        discard OpenGLESImageDraw.getInstance()
+        discard OpenGLESImageDraw.instance
+
+

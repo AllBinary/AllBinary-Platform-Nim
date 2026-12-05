@@ -28,6 +28,7 @@ proc initStringValidationJSEUtil*(this: StringValidationJSEUtil)
 proc isBlank*(t: typedesc[StringValidationJSEUtil], string: string): bool {.discardable.}
 
 
+
 proc initStringValidationJSEUtil*(this: StringValidationJSEUtil) =
         discard
         discard
@@ -46,4 +47,9 @@ proc isBlank*(t: typedesc[StringValidationJSEUtil], string: string): bool {.disc
                 if Character.isWhitespace(c) == false:
                     return false
         return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckStringValidationJSEUtil() {.used.} =
+        discard StringValidationJSEUtil.isBlank(default(string))
+
 

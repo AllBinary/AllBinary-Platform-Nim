@@ -1,48 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    CategoriesView* = ref object of DomNodeInterface
+        categoryInterface*: CategoryInterface
+
+proc newCategoriesView*(categoryInterface: CategoryInterface): CategoriesView
+proc initCategoriesView*(this: CategoriesView, categoryInterface: CategoryInterface)
+method toXmlNode*(this: CategoriesView, document: Document): Node {.discardable.}
+
+import org/allbinary/business/category/CategoryView as CategoryViewModule
+export CategoryViewModule
 
 
-class CategoriesView(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        self.categoryInterface: CategoryInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsCategoriesView(this: CategoriesView) =
     
+    discard
 
-    def __init__(self, categoryInterface: CategoryInterface) -> None:
-        self._init_fields()
-        self.categoryInterface = categoryInterface
-    
+proc initCategoriesView*(this: CategoriesView, categoryInterface: CategoryInterface) =
+        this.initFieldsCategoriesView()
+        this.categoryInterface = categoryInterface
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.category.CategoryView import CategoryView
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = CategoryView(self.categoryInterface).toXmlNode(document)
-        childArray: list[object] = self.categoryInterface.getChildNodes().toArray()
-        size: int = len(childArray)
-        for i in range(0, size):
-            childCategoryInterface: CategoryInterface = childArray[i]
-            childCategoryNode: Node = CategoriesView(childCategoryInterface).toXmlNode(document)
-            node.appendChild(childCategoryNode)
+proc newCategoriesView*(categoryInterface: CategoryInterface): CategoriesView =
+    result = CategoriesView()
+    initCategoriesView(result, categoryInterface)
+
+method toXmlNode*(this: CategoriesView, document: Document): Node {.discardable.} =
+        var node: Node = newCategoryView(this.categoryInterface).toXmlNode(document)
+        var childArray: JArray[JObject] = this.categoryInterface.getChildNodes().toArray()
+        var size: int32 = childArray.length
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var childCategoryInterface: CategoryInterface = CategoryInterface(JObject(childArray[i]))
+                var childCategoryNode: Node = newCategoriesView(childCategoryInterface).toXmlNode(document)
+                node.appendChild(childCategoryNode)
         return node
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

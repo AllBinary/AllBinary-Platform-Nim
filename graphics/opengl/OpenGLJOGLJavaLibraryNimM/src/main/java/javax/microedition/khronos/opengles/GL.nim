@@ -1,12 +1,13 @@
 # Generated Code Do Not Modify
 # package javax.microedition.khronos.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
+type
+    GL* = ref object of JObject
 
+proc newGL*(): GL = GL()
 
-# Java interface
-class GL:
-    pass
 
 

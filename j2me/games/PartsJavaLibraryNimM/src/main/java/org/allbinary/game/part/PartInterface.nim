@@ -26,4 +26,7 @@ type
     PartInterface* = ref object of PaintableInterface
 
 converter jAsAnimationInterfaceCompositeInterface*(value: PartInterface): AnimationInterfaceCompositeInterface = cast[AnimationInterfaceCompositeInterface](value)
+proc newPartInterface*(): PartInterface = PartInterface()
+
+
 

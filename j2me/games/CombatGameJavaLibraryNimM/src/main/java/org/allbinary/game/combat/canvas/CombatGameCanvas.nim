@@ -43,6 +43,7 @@ method initConfigurablePortion*(this: CombatGameCanvas, portion: int32) {.base.}
 method processPlayingGame*(this: CombatGameCanvas)
 method cleanupGame*(this: CombatGameCanvas)
 method cleanupManager*(this: CombatGameCanvas) {.base.}
+
 import org/allbinary/game/combat/destroy/DestroyedLayerProcessor as DestroyedLayerProcessorModule
 export DestroyedLayerProcessorModule
 import org/allbinary/game/combat/destroy/event/DestroyEventCircularStaticPool as DestroyEventCircularStaticPoolModule
@@ -71,6 +72,7 @@ proc `basicLayerProcessor=`*(t: typedesc[CombatGameCanvas], value: JArray[BasicL
     CombatGameCanvas_basicLayerProcessorSet = true
     CombatGameCanvas_basicLayerProcessorValue = value
 
+
 proc initCombatGameCanvas*(this: CombatGameCanvas, cmdListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool) =
         initAllBinaryGameCanvas(this, cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
 
@@ -95,6 +97,7 @@ method initConfigurablePortion*(this: CombatGameCanvas, portion: int32) {.base.}
             CombatGameCanvas.basicLayerProcessor = newJArray[BasicLayerProcessor](2, default(BasicLayerProcessor))
             CombatGameCanvas.basicLayerProcessor[0] = DestroyedLayerProcessor.getInstance()
             CombatGameCanvas.basicLayerProcessor[1] = DropLayerProcessor.getInstance()
+            discard
         else:
             CombatGameCanvas.basicLayerProcessor = newJArray[BasicLayerProcessor](1, default(BasicLayerProcessor))
             CombatGameCanvas.basicLayerProcessor[0] = DestroyedLayerProcessor.getInstance()
@@ -119,6 +122,11 @@ method cleanupGame*(this: CombatGameCanvas) =
 
 method cleanupManager*(this: CombatGameCanvas) {.base.} =
         this.gameLayerManager.cleanup()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCombatGameCanvas() {.used.} =
+        discard CombatGameCanvas.basicLayerProcessor
+
 
 when declared(newCombatGameCanvasHook5):
     newCombatGameCanvasHook5 = proc (cmdListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool): AllBinaryGameCanvas = newCombatGameCanvas(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)

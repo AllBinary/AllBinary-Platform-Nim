@@ -45,6 +45,7 @@ method paintXY*(this: ImageAnimation, graphics: Graphics, x: int32, y: int32)
 method getImage*(this: ImageAnimation): Image {.base, discardable.}
 method close*(this: ImageAnimation) {.base.}
 method finalize*(this: ImageAnimation)
+
 import org/allbinary/DisposalUtil as DisposalUtilModule
 export DisposalUtilModule
 import org/allbinary/graphics/Anchor as AnchorModule

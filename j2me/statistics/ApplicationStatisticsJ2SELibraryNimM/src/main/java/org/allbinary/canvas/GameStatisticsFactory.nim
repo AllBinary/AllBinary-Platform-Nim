@@ -32,6 +32,7 @@ proc getInstance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory {.d
 method add*(this: GameStatisticsFactory, string: string)
 method toString*(this: GameStatisticsFactory): string {.discardable.}
 
+
 var GameStatisticsFactory_instanceValue: GameStatisticsFactory
 var GameStatisticsFactory_instanceSet = false
 proc instance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory =
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory =
         GameStatisticsFactory_instanceSet = true
         GameStatisticsFactory_instanceValue = newGameStatisticsFactory()
     GameStatisticsFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameStatisticsFactory(this: GameStatisticsFactory) =
@@ -64,6 +66,12 @@ method add*(this: GameStatisticsFactory, string: string) =
 
 method toString*(this: GameStatisticsFactory): string {.discardable.} =
         return newStringMaker().append(procCall BaseGameStatistics(this).toString()).append(this.stringBuffer.toString()).toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameStatisticsFactory() {.used.} =
+        discard GameStatisticsFactory.getInstance()
+        discard GameStatisticsFactory.instance
+
 
 when declared(newGameStatisticsFactoryHook0):
     newGameStatisticsFactoryHook0 = proc (): BaseGameStatistics = newGameStatisticsFactory()

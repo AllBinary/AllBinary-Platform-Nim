@@ -55,6 +55,7 @@ method set*(this: CommandCurrentSelectionForm, itemNum: int32, item: ABCustomIte
 method paint*(this: CommandCurrentSelectionForm, graphics: Graphics)
 method paintItem*(this: CommandCurrentSelectionForm, graphics: Graphics, index: int32, item: ABCustomItem, x: int32, y: int32): int32 {.discardable.}
 method paintUnselectedItem*(this: CommandCurrentSelectionForm, graphics: Graphics, index: int32, item: ABCustomItem, x: int32, y: int32): int32 {.discardable.}
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
@@ -120,11 +121,13 @@ method addAt*(this: CommandCurrentSelectionForm, index: int32, item: ABCustomIte
         let rectHeight: int32 = height +% this.border -% adjustedBorder
         if J2MEUtil.isJ2ME() or J2MEUtil.isHTML():
             this.selectedAnimationArray[index] = newRectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor)
+            discard
         else:
             this.selectedAnimationArray[index] = newRectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor)
         adjustedBorder = 4
         if J2MEUtil.isJ2ME() or J2MEUtil.isHTML():
             this.unSelectedAnimationArray[index] = newRectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor)
+            discard
         else:
             this.unSelectedAnimationArray[index] = newRectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor)
 
@@ -152,6 +155,7 @@ method updateAt*(this: CommandCurrentSelectionForm, index: int32, item: ABCustom
             rectangleAdjustedAnimation.setOffsetX(offset)
             rectangleAdjustedAnimation.setOffsetY(offset)
             rectangleAdjustedAnimation.setBasicColorP(selectedButtonColor)
+            discard
         else:
             let rectangleAdjustedAnimation: RectangleFilledAdjustedAnimation = RectangleFilledAdjustedAnimation(JObject(this.selectedAnimationArray[index]))
             rectangleAdjustedAnimation.setWidth(rectWidth)
@@ -167,6 +171,7 @@ method updateAt*(this: CommandCurrentSelectionForm, index: int32, item: ABCustom
             rectangleAdjustedAnimation.setOffsetX(offset)
             rectangleAdjustedAnimation.setOffsetY(offset)
             rectangleAdjustedAnimation.setBasicColorP(buttonColor)
+            discard
         else:
             let rectangleAdjustedAnimation: RectangleFilledAdjustedAnimation = RectangleFilledAdjustedAnimation(JObject(this.unSelectedAnimationArray[index]))
             rectangleAdjustedAnimation.setWidth(rectWidth)
@@ -181,9 +186,9 @@ method getSelectedCommand*(this: CommandCurrentSelectionForm): Command {.base, d
         return commandTextItem.getCommand()
 
 method append*(this: CommandCurrentSelectionForm, item: ABCustomItem): int32 {.discardable.} =
-        var `result`: int32 = procCall ScrollCurrentSelectionForm(this).append(item)
-        this.addAt(`result`, item)
-        return `result`
+        var jresult: int32 = procCall ScrollCurrentSelectionForm(this).append(item)
+        this.addAt(jresult, item)
+        return jresult
 
 method delete*(this: CommandCurrentSelectionForm, itemNum: int32) =
         jSuperStatement(procCall ScrollCurrentSelectionForm(this).delete(itemNum))

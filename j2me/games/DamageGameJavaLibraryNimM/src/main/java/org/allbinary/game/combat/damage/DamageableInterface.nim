@@ -23,6 +23,9 @@ export NamedInterfaceModule
 type
     DamageableInterface* = ref object of NamedInterface
 
+proc newDamageableInterface*(): DamageableInterface = DamageableInterface()
+
+
 
 method damage*(this: DamageableInterface, damage: int32, damageType: int32) {.base.} =
         raise newJException("AbstractMethodError", "damage")

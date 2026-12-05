@@ -1,75 +1,100 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2019 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2019 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/List as ListModule
+export ListModule
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AndroidServicesUtil* = ref object of JObject
+        logUtil*: LogUtil
+        resourceUtil*: ResourceUtil
+        SERVICE_LIMIT_MAX*: int32
+        IS_SERVICE_RUNNING*: string
+        SERVICE_NOT_FOUND_RUNNING*: string
+
+proc newAndroidServicesUtil*(): AndroidServicesUtil
+proc getInstance*(t: typedesc[AndroidServicesUtil]): AndroidServicesUtil {.discardable.}
+method isServiceRunning*(this: AndroidServicesUtil, name: string): bool {.base, discardable.}
+
+import android/app/ActivityManager as ActivityManagerModule
+export ActivityManagerModule
+import android/app/ActivityManager/RunningServiceInfo as RunningServiceInfoModule
+export RunningServiceInfoModule
+import android/content/ComponentName as ComponentNameModule
+export ComponentNameModule
+import android/content/Context as ContextModule
+export ContextModule
+
+var AndroidServicesUtil_instanceValue: AndroidServicesUtil
+var AndroidServicesUtil_instanceSet = false
+proc instance*(t: typedesc[AndroidServicesUtil]): AndroidServicesUtil =
+    if not AndroidServicesUtil_instanceSet:
+        AndroidServicesUtil_instanceSet = true
+        AndroidServicesUtil_instanceValue = newAndroidServicesUtil()
+    AndroidServicesUtil_instanceValue
 
 
-class AndroidServicesUtil:
-    instance: AndroidServicesUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsAndroidServicesUtil(this: AndroidServicesUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.resourceUtil = ResourceUtil.getInstance()
+    this.SERVICE_LIMIT_MAX = 1000
+    this.IS_SERVICE_RUNNING = "isServiceRunning"
+    this.SERVICE_NOT_FOUND_RUNNING = "Service not found Running: "
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.resourceUtil: ResourceUtil = ResourceUtil.getInstance()
-        self.SERVICE_LIMIT_MAX: int = 1000
-        self.IS_SERVICE_RUNNING: str = "isServiceRunning"
-        self.SERVICE_NOT_FOUND_RUNNING: str = "Service not found Running: "
+proc initAndroidServicesUtil*(this: AndroidServicesUtil) =
+    this.initFieldsAndroidServicesUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAndroidServicesUtil*(): AndroidServicesUtil =
+    result = AndroidServicesUtil()
+    initAndroidServicesUtil(result)
 
-    @staticmethod
-    def getInstance() -> AndroidServicesUtil:
+proc getInstance*(t: typedesc[AndroidServicesUtil]): AndroidServicesUtil {.discardable.} =
         return AndroidServicesUtil.instance
-    
 
-    def isServiceRunning(self, name: str) -> bool:
-        from java.util.List import List
-        from android.app.ActivityManager import ActivityManager
-        from android.app.ActivityManager.RunningServiceInfo import RunningServiceInfo
-        from android.content.ComponentName import ComponentName
-        from android.content.Context import Context
-        activityManager: ActivityManager = self.resourceUtil.getContext().getSystemService(Context.ACTIVITY_SERVICE)
-        runningServicesList: List[RunningServiceInfo] = activityManager.getRunningServices(self.SERVICE_LIMIT_MAX)
-        runningServiceInfo: RunningServiceInfo = None
-        serviceComponent: ComponentName = None
-        serviceName: str = None
-        size: int = runningServicesList.size()
-        for index in range(0, size):
-            runningServiceInfo = runningServicesList.get(index)
-            serviceComponent = runningServiceInfo.service
-            serviceName = str(serviceComponent)
-            if serviceName.find(name) >= 0:
-                return True
-        self.logUtil.putF(self.SERVICE_NOT_FOUND_RUNNING + name, self, self.IS_SERVICE_RUNNING)
-        return False
-# from java.util.List import List
-# from android.app.ActivityManager import ActivityManager
-# from android.app.ActivityManager.RunningServiceInfo import RunningServiceInfo
-# from android.content.ComponentName import ComponentName
-# from android.content.Context import Context
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method isServiceRunning*(this: AndroidServicesUtil, name: string): bool {.base, discardable.} =
+        let activityManager: ActivityManager = ActivityManager(JObject(this.resourceUtil.getContext().getSystemService(Context.ACTIVITY_SERVICE)))
+        let runningServicesList: List = activityManager.getRunningServices(this.SERVICE_LIMIT_MAX)
+        var runningServiceInfo: RunningServiceInfo = nil
+        var serviceComponent: ComponentName = nil
+        var serviceName: string = ""
+        let size: int32 = runningServicesList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                runningServiceInfo = RunningServiceInfo(JObject(runningServicesList.get(index)))
+                serviceComponent = runningServiceInfo.service
+                serviceName = serviceComponent.toString()
+                if jIndexOf(serviceName, name) >= 0:
+                    return true
+        this.logUtil.putF(jstr(this.SERVICE_NOT_FOUND_RUNNING) & jstr(name), this, this.IS_SERVICE_RUNNING)
+        return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidServicesUtil() {.used.} =
+        discard AndroidServicesUtil.getInstance()
+        discard AndroidServicesUtil.instance
 
-def _AndroidServicesUtil_instance() -> object:
-    return AndroidServicesUtil()
-
-lazy_static(AndroidServicesUtil, "instance", _AndroidServicesUtil_instance)
 

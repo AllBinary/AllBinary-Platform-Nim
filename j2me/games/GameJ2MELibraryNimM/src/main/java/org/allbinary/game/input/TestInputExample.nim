@@ -37,6 +37,7 @@ method paint*(this: TestInputExample, graphics: Graphics)
 method paintThreed*(this: TestInputExample, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsTestInputExample(this: TestInputExample) =
     this.testValue = 0

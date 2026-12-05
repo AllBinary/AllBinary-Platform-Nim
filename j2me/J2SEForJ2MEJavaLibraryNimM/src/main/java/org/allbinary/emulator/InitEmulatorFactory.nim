@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory {.disca
 method setInitEmulator*(this: InitEmulatorFactory, initEmulator: bool) {.base.}
 method isInitEmulator*(this: InitEmulatorFactory): bool {.base, discardable.}
 
+
 var InitEmulatorFactory_instanceValue: InitEmulatorFactory
 var InitEmulatorFactory_instanceSet = false
 proc instance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory =
         InitEmulatorFactory_instanceSet = true
         InitEmulatorFactory_instanceValue = newInitEmulatorFactory()
     InitEmulatorFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInitEmulatorFactory(this: InitEmulatorFactory) =
@@ -55,4 +57,10 @@ method setInitEmulator*(this: InitEmulatorFactory, initEmulator: bool) {.base.} 
 
 method isInitEmulator*(this: InitEmulatorFactory): bool {.base, discardable.} =
         return this.initEmulator
+
+when defined(jStaticCheck):
+    proc jStaticCheckInitEmulatorFactory() {.used.} =
+        discard InitEmulatorFactory.getInstance()
+        discard InitEmulatorFactory.instance
+
 

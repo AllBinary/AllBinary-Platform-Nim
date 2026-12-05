@@ -138,7 +138,6 @@ type
 converter jAsGameCanvasRunnableInterface*(value: StartCanvas): GameCanvasRunnableInterface = cast[GameCanvasRunnableInterface](value)
 converter jAsRunnableInterface*(value: StartCanvas): RunnableInterface = cast[RunnableInterface](value)
 converter jAsPaintableInterface*(value: StartCanvas): PaintableInterface = cast[PaintableInterface](value)
-converter jAsItemStateListener*(value: StartCanvas): ItemStateListener = cast[ItemStateListener](value)
 converter jAsGameStateCompositeInterface*(value: StartCanvas): GameStateCompositeInterface = cast[GameStateCompositeInterface](value)
 converter jAsMenuListener*(value: StartCanvas): MenuListener = cast[MenuListener](value)
 converter jAsGameKeyEventSourceInterface*(value: StartCanvas): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
@@ -219,6 +218,23 @@ method getGameInitializationInterfaceFactoryInterface*(this: StartCanvas): Basic
 method getTitle*(this: StartCanvas): string {.discardable.}
 method isPaused*(this: StartCanvas): bool {.discardable.}
 method getType*(this: StartCanvas): int32 {.discardable.}
+
+var StartCanvas_idValue: int32
+var StartCanvas_idSet = false
+proc id*(t: typedesc[StartCanvas]): int32 =
+    if not StartCanvas_idSet:
+        StartCanvas_idSet = true
+        StartCanvas_idValue = 0
+    StartCanvas_idValue
+
+var StartCanvas_BOT_GAME_STATSValue: string
+var StartCanvas_BOT_GAME_STATSSet = false
+proc BOT_GAME_STATSPrivate*(t: typedesc[StartCanvas]): string =
+    if not StartCanvas_BOT_GAME_STATSSet:
+        StartCanvas_BOT_GAME_STATSSet = true
+        StartCanvas_BOT_GAME_STATSValue = "Bot Game Statistics: "
+    StartCanvas_BOT_GAME_STATSValue
+
 import javax/microedition/lcdui/Command as CommandModule
 export CommandModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -326,20 +342,6 @@ export NullWaitGameRunnableModule
 import org/allbinary/game/displayable/canvas/GameInputMappingCanvas as GameInputMappingCanvasModule
 export GameInputMappingCanvasModule
 
-var StartCanvas_idValue: int32
-var StartCanvas_idSet = false
-proc id*(t: typedesc[StartCanvas]): int32 =
-    if not StartCanvas_idSet:
-        StartCanvas_idSet = true
-        StartCanvas_idValue = 0
-    StartCanvas_idValue
-var StartCanvas_BOT_GAME_STATSValue: string
-var StartCanvas_BOT_GAME_STATSSet = false
-proc BOT_GAME_STATS*(t: typedesc[StartCanvas]): string =
-    if not StartCanvas_BOT_GAME_STATSSet:
-        StartCanvas_BOT_GAME_STATSSet = true
-        StartCanvas_BOT_GAME_STATSValue = "Bot Game Statistics: "
-    StartCanvas_BOT_GAME_STATSValue
 
 # Java field initializers run after the base initializer
 proc initFieldsStartCanvas(this: StartCanvas) =
@@ -433,6 +435,7 @@ method getCustomCommands*(this: StartCanvas): JArray[JObject] {.base, discardabl
                 let isOverScan: bool = OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan()
                 if SWTUtil.isSWT:
                     commandList.add(GameInputMappingCanvas.DISPLAY)
+                    discard
                 elif (not isOverScan):
                     commandList.add(gameCommandsFactory.DISPLAY_OPTIONS)
                     commandList.add(gameCommandsFactory.DISPLAY_LOAD_FORM)
@@ -504,6 +507,7 @@ method addGameKeyEvent*(this: StartCanvas, keyCode: int32, repeated: bool) {.bas
             if gameKey != this.NONE:
                 var gameKeyEvent: GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey)
                 DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
+                discard
             else:
                 this.logUtil.putF(newStringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.ADD_KEY_EVENT)
         except CatchableError as jcaught:
@@ -516,6 +520,7 @@ method removeGameKeyEvent*(this: StartCanvas, keyCode: int32, repeated: bool) {.
             if gameKey != this.NONE:
                 var gameKeyEvent: GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey)
                 UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
+                discard
             else:
                 this.logUtil.putF(newStringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.REMOVE_KEY_EVENT)
         except CatchableError as jcaught:
@@ -573,13 +578,16 @@ method demoStateChange*(this: StartCanvas) {.base.} =
         var newState: int32 = this.state +% 1
         if newState > 2:
             newState = 0
+            discard
         elif newState == 2:
             if (not this.highScoresHelper.isAnyHighScores()):
                 newState = 0
+                discard
             else:
                 let highScores: HighScores = this.highScoresHelper.getNextHighScores()
                 if (jSame(highScores, NullHighScoresSingletonFactory.getInstance())):
                     newState = 0
+                    discard
                 else:
                     this.getRealHighScoresPaintable().setHighScores(highScores)
         this.setState(newState)
@@ -592,8 +600,10 @@ method updateDemoState*(this: StartCanvas) {.base.} =
             this.highScoresPaintable = NullPaintable.getInstance()
             this.paintedSpecialAnimationInterface = this.getSpecialAnimationInterface()
             this.getSpecialAnimationInterface().reset()
+            discard
         elif this.state == 1:
             this.paintedSpecialAnimationInterface = SpecialAnimation.getInstance()
+            discard
         elif this.state == 2:
             this.highScoresPaintable = this.getRealHighScoresPaintable()
         var gameAdState: GameAdState = this.gameAdStateFactory.getCurrentInstance()
@@ -644,6 +654,7 @@ method run*(this: StartCanvas) =
             this.setRunning(true)
             if this.features.isFeature(MainFeatureFactory.getInstance().LOAD_ONDEMAND):
                 progressCanvas.`end`()
+                discard
             else:
                 progressCanvas.addNormalPortion(50, "Demo Thread Running")
             this.fullScreenUtil.initOnRun(this, this.getCustomCommandListener())
@@ -678,7 +689,7 @@ method setRunning*(this: StartCanvas, running: bool) =
 
 method `end`*(this: StartCanvas) {.base.} =
         let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
-        this.baseGameStatistics.add(newStringMaker().append(StartCanvas.BOT_GAME_STATS).append(this.baseGameStatistics.toString()).append(CommonSeps.getInstance().NEW_LINE).toString())
+        this.baseGameStatistics.add(newStringMaker().append(StartCanvas.BOT_GAME_STATSPrivate).append(this.baseGameStatistics.toString()).append(CommonSeps.getInstance().NEW_LINE).toString())
         this.baseGameStatistics.init()
         if this.features.isFeature(MainFeatureFactory.getInstance().LOAD_ONDEMAND):
             progressCanvas.start()

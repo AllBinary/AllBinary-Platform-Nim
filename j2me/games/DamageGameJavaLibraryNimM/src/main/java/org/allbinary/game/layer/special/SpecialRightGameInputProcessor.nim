@@ -34,6 +34,7 @@ proc initSpecialRightGameInputProcessor*(this: SpecialRightGameInputProcessor, c
 method processEvent*(this: SpecialRightGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initSpecialRightGameInputProcessor*(this: SpecialRightGameInputProcessor, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer) =
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 

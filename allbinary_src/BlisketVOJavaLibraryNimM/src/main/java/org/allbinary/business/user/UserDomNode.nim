@@ -1,69 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    UserDomNode* = ref object of DomNodeInterface
+        dataMappingInterface*: TableMappingInterface
+
+proc newUserDomNode*(dataMappingInterface: TableMappingInterface): UserDomNode
+proc initUserDomNode*(this: UserDomNode, dataMappingInterface: TableMappingInterface)
+method toXmlNode*(this: UserDomNode, document: Document): Node {.discardable.}
+method toXmlDoc*(this: UserDomNode): Document {.base, discardable.}
+method view*(this: UserDomNode): string {.base, discardable.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
 
 
-class UserDomNode(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-        self.dataMappingInterface: TableMappingInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsUserDomNode(this: UserDomNode) =
     
+    discard
 
-    def __init__(self, dataMappingInterface: TableMappingInterface) -> None:
-        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-        self._init_fields()
-        self.dataMappingInterface = dataMappingInterface
-    
+proc initUserDomNode*(this: UserDomNode, dataMappingInterface: TableMappingInterface) =
+        this.initFieldsUserDomNode()
+        this.dataMappingInterface = dataMappingInterface
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.UserData import UserData
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        EMPTY_STRING: str = StringUtil.getInstance().EMPTY_STRING
-        hashMap: HashMap = self.dataMappingInterface.toHashMap()
+proc newUserDomNode*(dataMappingInterface: TableMappingInterface): UserDomNode =
+    result = UserDomNode()
+    initUserDomNode(result, dataMappingInterface)
+
+method toXmlNode*(this: UserDomNode, document: Document): Node {.discardable.} =
+        let EMPTY_STRING: string = StringUtil.getInstance().EMPTY_STRING
+        var hashMap: HashMap = this.dataMappingInterface.toHashMap()
         hashMap.put(EntryData.getInstance().LASTMODIFIED, EMPTY_STRING)
         hashMap.put(EntryData.getInstance().ENCRYPTION, EMPTY_STRING)
         hashMap.put(UserData.PASSWORD, EMPTY_STRING)
         return ModDomHelper.createNameValueNodes(document, UserData.NAME, hashMap)
-    
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toXmlDoc*(this: UserDomNode): Document {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def view(self) -> str:
-        return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method view*(this: UserDomNode): string {.base, discardable.} =
+        return ""
 

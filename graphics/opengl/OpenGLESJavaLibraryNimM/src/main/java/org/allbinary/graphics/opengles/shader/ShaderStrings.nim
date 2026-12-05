@@ -56,3 +56,9 @@ proc newShaderStrings*(): ShaderStrings =
 proc getInstance*(t: typedesc[ShaderStrings]): ShaderStrings {.discardable.} =
         return ShaderStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckShaderStrings() {.used.} =
+        discard ShaderStrings.getInstance()
+        discard ShaderStrings.instance
+
+

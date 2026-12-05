@@ -38,6 +38,7 @@ type
 
 proc newComponentFactory*(): ComponentFactory
 proc getInstance*(t: typedesc[ComponentFactory]): ComponentFactory {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
@@ -48,6 +49,7 @@ proc instance*(t: typedesc[ComponentFactory]): ComponentFactory =
         ComponentFactory_instanceSet = true
         ComponentFactory_instanceValue = newComponentFactory()
     ComponentFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsComponentFactory(this: ComponentFactory) =
@@ -75,4 +77,10 @@ proc newComponentFactory*(): ComponentFactory =
 
 proc getInstance*(t: typedesc[ComponentFactory]): ComponentFactory {.discardable.} =
         return ComponentFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckComponentFactory() {.used.} =
+        discard ComponentFactory.getInstance()
+        discard ComponentFactory.instance
+
 

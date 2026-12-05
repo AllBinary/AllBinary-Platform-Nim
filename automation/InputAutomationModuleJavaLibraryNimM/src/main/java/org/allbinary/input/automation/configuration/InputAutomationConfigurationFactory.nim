@@ -1,88 +1,107 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/File as FileModule
+export FileModule
+import java/io/FileInputStream as FileInputStreamModule
+export FileInputStreamModule
+import java/util/List as ListModule
+export ListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/input/automation/configuration/InputAutomationConfiguration as InputAutomationConfigurationModule
+export InputAutomationConfigurationModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InputAutomationConfigurationFactory* = ref object of JObject
+        logUtil*: LogUtil
+        inputAutomationConfiguration*: InputAutomationConfiguration
+
+proc newInputAutomationConfigurationFactory*(): InputAutomationConfigurationFactory
+proc initInputAutomationConfigurationFactory*(this: InputAutomationConfigurationFactory)
+proc getInstance*(t: typedesc[InputAutomationConfigurationFactory]): InputAutomationConfigurationFactory {.discardable.}
+method init*(this: InputAutomationConfigurationFactory, abeClientInformation: AbeClientInformationInterface) {.base.}
+
+import org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration as InputAutomationModuleConfigurationModule
+export InputAutomationModuleConfigurationModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var InputAutomationConfigurationFactory_instanceValue: InputAutomationConfigurationFactory
+var InputAutomationConfigurationFactory_instanceSet = false
+proc instance*(t: typedesc[InputAutomationConfigurationFactory]): InputAutomationConfigurationFactory =
+    if not InputAutomationConfigurationFactory_instanceSet:
+        InputAutomationConfigurationFactory_instanceSet = true
+        InputAutomationConfigurationFactory_instanceValue = newInputAutomationConfigurationFactory()
+    InputAutomationConfigurationFactory_instanceValue
 
 
-class InputAutomationConfigurationFactory:
-    instance: InputAutomationConfigurationFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationConfigurationFactory(this: InputAutomationConfigurationFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.inputAutomationConfiguration = nil
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.inputAutomationConfiguration: InputAutomationConfiguration = None
-    
-
-    @staticmethod
-    def getInstance() -> InputAutomationConfigurationFactory:
+proc getInstance*(t: typedesc[InputAutomationConfigurationFactory]): InputAutomationConfigurationFactory {.discardable.} =
         return InputAutomationConfigurationFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initInputAutomationConfigurationFactory*(this: InputAutomationConfigurationFactory) =
+        this.initFieldsInputAutomationConfigurationFactory()
+        discard
 
-    # throws Exception
-    def init(self, abeClientInformation: AbeClientInformationInterface) -> None:
-        from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
-        from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
-        from java.io.FileInputStream import FileInputStream
-        from java.util.List import List
-        from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        INPUT_AUTOMATION_CONFIGURATION: str = "InputAutomationConfiguration"
-        file: File = InputAutomationConfiguration.getFile()
+proc newInputAutomationConfigurationFactory*(): InputAutomationConfigurationFactory =
+    result = InputAutomationConfigurationFactory()
+    initInputAutomationConfigurationFactory(result)
+
+method init*(this: InputAutomationConfigurationFactory, abeClientInformation: AbeClientInformationInterface) {.base.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let INPUT_AUTOMATION_CONFIGURATION: string = "InputAutomationConfiguration"
+        let file: JFile = InputAutomationConfiguration.getFile()
         if file.isFile():
             logUtil.putF("LoadingConfiguration", INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
-            jaxbContext: JAXBContext = JAXBContext.newInstance(InputAutomationConfiguration)
-            unmarshaller: Unmarshaller = jaxbContext.createUnmarshaller()
-            root: JAXBElement[InputAutomationConfiguration] = unmarshaller.unmarshal(StreamSource(FileInputStream(file)), InputAutomationConfiguration)
-            self.inputAutomationConfiguration = root.getValue()
-            inputAutomationModuleConfigurationList: List[InputAutomationModuleConfiguration] = self.inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
-            logUtil.putF("isInstalled: " + str(self.inputAutomationConfiguration.isInstalled()) + " inputAutomationModuleConfigurationList: " + str(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
-            if inputAutomationModuleConfigurationList is not None:
-                size: int = inputAutomationModuleConfigurationList.size()
-                inputAutomationModuleConfiguration: InputAutomationModuleConfiguration = None
-                for index in range(0, size):
-                    inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.get(index)
-                    inputAutomationModuleConfiguration.init(abeClientInformation)
+            let jaxbContext: JAXBContext = JAXBContext.newInstance("InputAutomationConfiguration")
+            let unmarshaller: Unmarshaller = jaxbContext.createUnmarshaller()
+            let root: JAXBElement = unmarshaller.unmarshal(newStreamSource(newFileInputStream(file)), "InputAutomationConfiguration")
+            this.inputAutomationConfiguration = InputAutomationConfiguration(JObject(root.getValue()))
+            let inputAutomationModuleConfigurationList: List = this.inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
+            logUtil.putF(jstr(jstr(jstr("isInstalled: ") & jstr(this.inputAutomationConfiguration.isInstalled())) & jstr(" inputAutomationModuleConfigurationList: ")) & jstr(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
+            if (not jIsNil(inputAutomationModuleConfigurationList)):
+                let size: int32 = inputAutomationModuleConfigurationList.size()
+                var inputAutomationModuleConfiguration: InputAutomationModuleConfiguration = nil
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        inputAutomationModuleConfiguration = InputAutomationModuleConfiguration(JObject(inputAutomationModuleConfigurationList.get(index)))
+                        inputAutomationModuleConfiguration.init(abeClientInformation)
             logUtil.putF("LoadedConfiguration", INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
+            discard
         else:
             logUtil.putF("New Configuration", INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
-            self.inputAutomationConfiguration = InputAutomationConfiguration()
-# from java.io.File import File
-# from java.io.FileInputStream import FileInputStream
-# from java.util.List import List
-# from javax.xml.bind.JAXBContext import JAXBContext
-# from javax.xml.bind.JAXBElement import JAXBElement
-# from javax.xml.bind.Unmarshaller import Unmarshaller
-# from javax.xml.transform.stream.StreamSource import StreamSource
-# from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
+            this.inputAutomationConfiguration = newInputAutomationConfiguration()
 
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationConfigurationFactory() {.used.} =
+        discard InputAutomationConfigurationFactory.getInstance()
+        discard InputAutomationConfigurationFactory.instance
 
-def _InputAutomationConfigurationFactory_instance() -> object:
-    return InputAutomationConfigurationFactory()
-
-lazy_static(InputAutomationConfigurationFactory, "instance", _InputAutomationConfigurationFactory_instance)
 

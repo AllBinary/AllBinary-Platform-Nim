@@ -36,6 +36,7 @@ proc getInstance*(t: typedesc[GroupFactory]): GroupFactory {.discardable.}
 method getNextGroup*(this: GroupFactory): Group {.base, discardable.}
 method getNextGroupByName*(this: GroupFactory, name: string): Group {.base, discardable.}
 method init*(this: GroupFactory, groups: int16, nameArray: JArray[string]) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -50,6 +51,7 @@ proc instance*(t: typedesc[GroupFactory]): GroupFactory =
         GroupFactory_instanceSet = true
         GroupFactory_instanceValue = newGroupFactory()
     GroupFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGroupFactory(this: GroupFactory) =
@@ -91,9 +93,16 @@ method init*(this: GroupFactory, groups: int16, nameArray: JArray[string]) {.bas
             name = stringUtil.EMPTY_STRING
             if size < nameArray.length:
                 name = nameArray[size]
+                discard
             else:
                 stringMaker.delete(0, stringMaker.length())
                 name = stringMaker.append(TEAM).appendint(size).toString()
             this.list.add(newGroup(name, jToInt16((size +% 3))))
             size = size +% 1
+
+when defined(jStaticCheck):
+    proc jStaticCheckGroupFactory() {.used.} =
+        discard GroupFactory.getInstance()
+        discard GroupFactory.instance
+
 

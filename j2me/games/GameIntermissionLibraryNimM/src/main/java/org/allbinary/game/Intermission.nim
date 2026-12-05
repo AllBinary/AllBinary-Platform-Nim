@@ -36,6 +36,7 @@ method setListener*(this: Intermission, enableListener: IntermissionEnableListen
 method getTimeDelayHelper*(this: Intermission): TimeDelayHelper {.discardable.}
 method setEnabled*(this: Intermission, enabled: bool)
 method isEnabled*(this: Intermission): bool {.discardable.}
+
 import org/allbinary/game/NullIntermissionEnableListener as NullIntermissionEnableListenerModule
 export NullIntermissionEnableListenerModule
 

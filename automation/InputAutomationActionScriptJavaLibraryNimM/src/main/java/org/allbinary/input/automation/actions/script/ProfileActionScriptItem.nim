@@ -1,105 +1,213 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/actions/script/ProfileActionScriptItemInterface as ProfileActionScriptItemInterfaceModule
+export ProfileActionScriptItemInterfaceModule
+import org/allbinary/input/automation/actions/script/JPopupMenu as JPopupMenuModule
+export JPopupMenuModule
 
-# from java.awt.event.ActionListener import ActionListener
-# from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
-from org.allbinary.input.automation.actions.script.ProfileActionScriptItemInterface import ProfileActionScriptItemInterface
+type
+    ProfileActionScriptItem* = ref object of DefaultMutableTreeNode
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        jPopupMenu*: JPopupMenu
+
+converter jAsProfileActionScriptItemInterface*(value: ProfileActionScriptItem): ProfileActionScriptItemInterface = cast[ProfileActionScriptItemInterface](value)
+converter jAsActionListener*(value: ProfileActionScriptItem): ActionListener = cast[ActionListener](value)
+proc newProfileActionScriptItem*(label: string, node: Node): ProfileActionScriptItem
+proc newProfileActionScriptItem*(label: string): ProfileActionScriptItem
+proc initProfileActionScriptItem*(this: ProfileActionScriptItem, label: string, node: Node)
+proc initProfileActionScriptItem*(this: ProfileActionScriptItem, label: string)
+method init*(this: ProfileActionScriptItem)
+method process*(this: ProfileActionScriptItem, frame: int64)
+method getJPopupMenu*(this: ProfileActionScriptItem): JPopupMenu {.discardable.}
+method showDialog*(this: ProfileActionScriptItem)
+method actionPerformed*(this: ProfileActionScriptItem, actionEvent: ActionEvent)
+method setJPopupMenu*(this: ProfileActionScriptItem, jPopupMenu: JPopupMenu)
+
+var ProfileActionScriptItem_EDITValue: string
+var ProfileActionScriptItem_EDITSet = false
+proc EDIT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_EDITSet:
+        ProfileActionScriptItem_EDITSet = true
+        ProfileActionScriptItem_EDITValue = "Edit"
+    ProfileActionScriptItem_EDITValue
+
+var ProfileActionScriptItem_DELETEValue: string
+var ProfileActionScriptItem_DELETESet = false
+proc DELETE*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_DELETESet:
+        ProfileActionScriptItem_DELETESet = true
+        ProfileActionScriptItem_DELETEValue = "Delete"
+    ProfileActionScriptItem_DELETEValue
+
+var ProfileActionScriptItem_NEW_CONDITIONValue: string
+var ProfileActionScriptItem_NEW_CONDITIONSet = false
+proc NEW_CONDITION*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_CONDITIONSet:
+        ProfileActionScriptItem_NEW_CONDITIONSet = true
+        ProfileActionScriptItem_NEW_CONDITIONValue = "New Condition"
+    ProfileActionScriptItem_NEW_CONDITIONValue
+
+var ProfileActionScriptItem_NEW_INPUTValue: string
+var ProfileActionScriptItem_NEW_INPUTSet = false
+proc NEW_INPUT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_INPUTSet:
+        ProfileActionScriptItem_NEW_INPUTSet = true
+        ProfileActionScriptItem_NEW_INPUTValue = "New Input"
+    ProfileActionScriptItem_NEW_INPUTValue
+
+var ProfileActionScriptItem_NEW_OUTPUTValue: string
+var ProfileActionScriptItem_NEW_OUTPUTSet = false
+proc NEW_OUTPUT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_OUTPUTSet:
+        ProfileActionScriptItem_NEW_OUTPUTSet = true
+        ProfileActionScriptItem_NEW_OUTPUTValue = "New Output"
+    ProfileActionScriptItem_NEW_OUTPUTValue
+
+var ProfileActionScriptItem_NEW_COLOR_ATValue: string
+var ProfileActionScriptItem_NEW_COLOR_ATSet = false
+proc NEW_COLOR_AT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_COLOR_ATSet:
+        ProfileActionScriptItem_NEW_COLOR_ATSet = true
+        ProfileActionScriptItem_NEW_COLOR_ATValue = "Color At"
+    ProfileActionScriptItem_NEW_COLOR_ATValue
+
+var ProfileActionScriptItem_NEW_TIME_INTERVALValue: string
+var ProfileActionScriptItem_NEW_TIME_INTERVALSet = false
+proc NEW_TIME_INTERVAL*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_TIME_INTERVALSet:
+        ProfileActionScriptItem_NEW_TIME_INTERVALSet = true
+        ProfileActionScriptItem_NEW_TIME_INTERVALValue = "Time Interval"
+    ProfileActionScriptItem_NEW_TIME_INTERVALValue
+
+var ProfileActionScriptItem_NEW_ALWAYSValue: string
+var ProfileActionScriptItem_NEW_ALWAYSSet = false
+proc NEW_ALWAYS*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_ALWAYSSet:
+        ProfileActionScriptItem_NEW_ALWAYSSet = true
+        ProfileActionScriptItem_NEW_ALWAYSValue = "Always On/Off"
+    ProfileActionScriptItem_NEW_ALWAYSValue
+
+var ProfileActionScriptItem_NEW_KEY_INPUTValue: string
+var ProfileActionScriptItem_NEW_KEY_INPUTSet = false
+proc NEW_KEY_INPUT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_KEY_INPUTSet:
+        ProfileActionScriptItem_NEW_KEY_INPUTSet = true
+        ProfileActionScriptItem_NEW_KEY_INPUTValue = "Key"
+    ProfileActionScriptItem_NEW_KEY_INPUTValue
+
+var ProfileActionScriptItem_NEW_MOUSE_INPUTValue: string
+var ProfileActionScriptItem_NEW_MOUSE_INPUTSet = false
+proc NEW_MOUSE_INPUT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_MOUSE_INPUTSet:
+        ProfileActionScriptItem_NEW_MOUSE_INPUTSet = true
+        ProfileActionScriptItem_NEW_MOUSE_INPUTValue = "Mouse"
+    ProfileActionScriptItem_NEW_MOUSE_INPUTValue
+
+var ProfileActionScriptItem_NEW_JOYSTICK_INPUTValue: string
+var ProfileActionScriptItem_NEW_JOYSTICK_INPUTSet = false
+proc NEW_JOYSTICK_INPUT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_JOYSTICK_INPUTSet:
+        ProfileActionScriptItem_NEW_JOYSTICK_INPUTSet = true
+        ProfileActionScriptItem_NEW_JOYSTICK_INPUTValue = "Joystick"
+    ProfileActionScriptItem_NEW_JOYSTICK_INPUTValue
+
+var ProfileActionScriptItem_NEW_IMAGE_OUTPUTValue: string
+var ProfileActionScriptItem_NEW_IMAGE_OUTPUTSet = false
+proc NEW_IMAGE_OUTPUT*(t: typedesc[ProfileActionScriptItem]): string =
+    if not ProfileActionScriptItem_NEW_IMAGE_OUTPUTSet:
+        ProfileActionScriptItem_NEW_IMAGE_OUTPUTSet = true
+        ProfileActionScriptItem_NEW_IMAGE_OUTPUTValue = "Image"
+    ProfileActionScriptItem_NEW_IMAGE_OUTPUTValue
+
+import org/allbinary/input/automation/actions/script/JMenuItem as JMenuItemModule
+export JMenuItemModule
 
 
-class ProfileActionScriptItem(DefaultMutableTreeNode, ProfileActionScriptItemInterface, ActionListener):
-    EDIT: str = "Edit"
-    DELETE: str = "Delete"
-    NEW_CONDITION: str = "New Condition"
-    NEW_INPUT: str = "New Input"
-    NEW_OUTPUT: str = "New Output"
-    NEW_COLOR_AT: str = "Color At"
-    NEW_TIME_INTERVAL: str = "Time Interval"
-    NEW_ALWAYS: str = "Always On/Off"
-    NEW_KEY_INPUT: str = "Key"
-    NEW_MOUSE_INPUT: str = "Mouse"
-    NEW_JOYSTICK_INPUT: str = "Joystick"
-    NEW_IMAGE_OUTPUT: str = "Image"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.jPopupMenu: JPopupMenu = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsProfileActionScriptItem(this: ProfileActionScriptItem) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor2(self, label: str, node: Node) -> None:
-        from org.w3c.dom.Node import Node
-        super().__init__(label)
-        self._init_fields()
-        self.init()
-        self.logUtil.putF("Label: " + label, self, self.commonStrings.CONSTRUCTOR)
-    
+proc initProfileActionScriptItem*(this: ProfileActionScriptItem, label: string, node: Node) =
+        initDefaultMutableTreeNode(this, label)
+        this.initFieldsProfileActionScriptItem()
+        this.init()
+        this.logUtil.putF(jstr("Label: ") & jstr(label), this, this.commonStrings.CONSTRUCTOR)
 
-    def _constructor1(self, label: str) -> None:
-        super().__init__(label)
-        self._init_fields()
-        self.init()
-        self.logUtil.putF("Label: " + label, self, self.commonStrings.CONSTRUCTOR)
-    
+proc newProfileActionScriptItem*(label: string, node: Node): ProfileActionScriptItem =
+    result = ProfileActionScriptItem()
+    initProfileActionScriptItem(result, label, node)
 
-    def init(self) -> None:
-        from org.allbinary.input.automation.actions.script.JPopupMenu import JPopupMenu
-        from org.allbinary.input.automation.actions.script.JMenuItem import JMenuItem
-        from org.allbinary.input.automation.actions.script.JMenuItem import JMenuItem
-        self.setJPopupMenu(JPopupMenu())
-        jMenuItemEdit: JMenuItem = JMenuItem(ProfileActionScriptItem.EDIT)
-        jMenuItemDelete: JMenuItem = JMenuItem(ProfileActionScriptItem.DELETE)
-        jMenuItemEdit.addActionListener(self)
-        jMenuItemDelete.addActionListener(self)
-        self.getJPopupMenu().add(jMenuItemEdit)
-        self.getJPopupMenu().add(jMenuItemDelete)
-    
+proc initProfileActionScriptItem*(this: ProfileActionScriptItem, label: string) =
+        initDefaultMutableTreeNode(this, label)
+        this.initFieldsProfileActionScriptItem()
+        this.init()
+        this.logUtil.putF(jstr("Label: ") & jstr(label), this, this.commonStrings.CONSTRUCTOR)
 
-    # throws Exception
-    def process(self, frame: int) -> None:
-        raise RuntimeError()
-    
+proc newProfileActionScriptItem*(label: string): ProfileActionScriptItem =
+    result = ProfileActionScriptItem()
+    initProfileActionScriptItem(result, label)
 
-    def getJPopupMenu(self) -> JPopupMenu:
-        return self.jPopupMenu
-    
+method init*(this: ProfileActionScriptItem) =
+        this.setJPopupMenu(newJPopupMenu())
+        var jMenuItemEdit: JMenuItem = newJMenuItem(ProfileActionScriptItem.EDIT)
+        var jMenuItemDelete: JMenuItem = newJMenuItem(ProfileActionScriptItem.DELETE)
+        jMenuItemEdit.addActionListener(this)
+        jMenuItemDelete.addActionListener(this)
+        this.getJPopupMenu().add(jMenuItemEdit)
+        this.getJPopupMenu().add(jMenuItemDelete)
 
-    def showDialog(self) -> None:
-        raise RuntimeError()
-    
+method process*(this: ProfileActionScriptItem, frame: int64) =
+        raise newJException("RuntimeException", "")
 
-    def actionPerformed(self, actionEvent: ActionEvent) -> None:
+method getJPopupMenu*(this: ProfileActionScriptItem): JPopupMenu {.discardable.} =
+        return this.jPopupMenu
+
+method showDialog*(this: ProfileActionScriptItem) =
+        raise newJException("RuntimeException", "")
+
+method actionPerformed*(this: ProfileActionScriptItem, actionEvent: ActionEvent) =
         if actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.EDIT) == 0:
-            self.showDialog()
-    
+            this.showDialog()
 
-    def setJPopupMenu(self, jPopupMenu: JPopupMenu) -> None:
-        self.jPopupMenu = jPopupMenu
-# from java.awt.event.ActionEvent import ActionEvent
-# from javax.swing import *
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Node import Node
+method setJPopupMenu*(this: ProfileActionScriptItem, jPopupMenu: JPopupMenu) =
+        this.jPopupMenu = jPopupMenu
 
+when declared(newProfileActionScriptItemHook2):
+    newProfileActionScriptItemHook2 = proc (label: string, node: Node): DefaultMutableTreeNode = newProfileActionScriptItem(label, node)
+
+when declared(newProfileActionScriptItemHook1):
+    newProfileActionScriptItemHook1 = proc (label: string): DefaultMutableTreeNode = newProfileActionScriptItem(label)
 

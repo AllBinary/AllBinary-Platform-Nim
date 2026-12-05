@@ -42,6 +42,7 @@ proc newBoundBounceAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput
 proc initBoundBounceAI*(this: BoundBounceAI, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput, layerBounds: LayerBounds, boundsVisitorInterface: BoundsVisitorInterface)
 method paint*(this: BoundBounceAI, graphics: Graphics) {.base.}
 method processAI*(this: BoundBounceAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/graphics/Rectangle as RectangleModule
 export RectangleModule
 

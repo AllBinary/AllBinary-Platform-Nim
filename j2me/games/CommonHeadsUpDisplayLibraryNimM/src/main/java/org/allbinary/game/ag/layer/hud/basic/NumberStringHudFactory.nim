@@ -27,6 +27,7 @@ type
 proc newNumberStringHudFactory*(): NumberStringHudFactory
 proc getInstance*(t: typedesc[NumberStringHudFactory]): NumberStringHudFactory {.discardable.}
 method createHud*(this: NumberStringHudFactory): NumberStringHud {.base, discardable.}
+
 import org/allbinary/game/graphics/hud/BasicHudFactory as BasicHudFactoryModule
 export BasicHudFactoryModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -50,6 +51,7 @@ proc instance*(t: typedesc[NumberStringHudFactory]): JObject =
 proc `instance=`*(t: typedesc[NumberStringHudFactory], value: JObject) =
     NumberStringHudFactory_instanceSet = true
     NumberStringHudFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNumberStringHudFactory(this: NumberStringHudFactory) =
@@ -77,4 +79,10 @@ method createHud*(this: NumberStringHudFactory): NumberStringHud {.base, discard
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
             raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckNumberStringHudFactory() {.used.} =
+        discard NumberStringHudFactory.getInstance()
+        discard NumberStringHudFactory.instance
+
 

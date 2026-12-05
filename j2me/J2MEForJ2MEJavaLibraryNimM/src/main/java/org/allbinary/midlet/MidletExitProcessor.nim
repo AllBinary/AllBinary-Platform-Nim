@@ -31,6 +31,7 @@ proc initMidletExitProcessor*(this: MidletExitProcessor, midlet: MIDlet)
 method process*(this: MidletExitProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsMidletExitProcessor(this: MidletExitProcessor) =
     

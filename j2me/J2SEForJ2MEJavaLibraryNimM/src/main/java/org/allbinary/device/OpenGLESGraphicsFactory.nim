@@ -11,6 +11,7 @@ type
 
 proc newOpenGLESGraphicsFactory*(): OpenGLESGraphicsFactory
 method getOpenGLESGraphicsInstance*(this: OpenGLESGraphicsFactory): OpenGLESGraphics {.base, discardable.}
+
 import org/allbinary/device/OpenGLESNullGraphicsFactory as OpenGLESNullGraphicsFactoryModule
 export OpenGLESNullGraphicsFactoryModule
 

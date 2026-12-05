@@ -87,6 +87,11 @@ proc toString*(t: typedesc[PositionWidget], position: int32): string {.discardab
             stringBuffer.append("th")
         return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckPositionWidget() {.used.} =
+        discard PositionWidget.toString(default(int32))
+
+
 when declared(newPositionWidgetHook4):
     newPositionWidgetHook4 = proc (position: int32, location: int32, direction: int32, basicColor: BasicColor): BasicHud = newPositionWidget(position, location, direction, basicColor)
 

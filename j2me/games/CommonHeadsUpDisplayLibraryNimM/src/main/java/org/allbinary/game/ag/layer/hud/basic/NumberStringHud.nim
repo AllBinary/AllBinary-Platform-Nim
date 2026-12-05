@@ -50,6 +50,7 @@ method reduce*(this: NumberStringHud, value: int32) {.base.}
 method paint*(this: NumberStringHud, graphics: Graphics)
 method paintXY*(this: NumberStringHud, graphics: Graphics, x: int32, y: int32) {.base.}
 method paintThreed*(this: NumberStringHud, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/game/graphics/hud/BasicHudFactory as BasicHudFactoryModule

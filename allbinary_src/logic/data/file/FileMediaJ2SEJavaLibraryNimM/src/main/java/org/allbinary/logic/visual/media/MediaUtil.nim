@@ -1,58 +1,91 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.media
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/awt/image/RenderedImage as RenderedImageModule
+export RenderedImageModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/visual/media/MediaData as MediaDataModule
+export MediaDataModule
 
 #import com.sun.imageio.plugins.common.ImageUtil;
-class MediaUtil:
-    instance: MediaUtil = None
+type
+    MediaUtil* = ref object of JObject
+        logUtil*: LogUtil
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc newMediaUtil*(): MediaUtil
+proc initMediaUtil*(this: MediaUtil)
+proc getInstance*(t: typedesc[MediaUtil]): MediaUtil {.discardable.}
+method saveImageFile*(this: MediaUtil, originalImageFile: AbFile, newImageFileName: string, category: string, mediaData: MediaData, newWidth: int32, newHeight: int32) {.base.}
+proc getImageBufferPropertyHashMap*(t: typedesc[MediaUtil], bufferedImage: BufferedImage): HashMap {.discardable.}
 
-    @staticmethod
-    def getInstance() -> MediaUtil:
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/logic/visual/media/ImageIOUtil as ImageIOUtilModule
+export ImageIOUtilModule
+
+var MediaUtil_instanceValue: MediaUtil
+var MediaUtil_instanceSet = false
+proc instance*(t: typedesc[MediaUtil]): MediaUtil =
+    if not MediaUtil_instanceSet:
+        MediaUtil_instanceSet = true
+        MediaUtil_instanceValue = newMediaUtil()
+    MediaUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsMediaUtil(this: MediaUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
+
+proc getInstance*(t: typedesc[MediaUtil]): MediaUtil {.discardable.} =
         return MediaUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initMediaUtil*(this: MediaUtil) =
+        this.initFieldsMediaUtil()
+        discard
 
-    # throws Exception
-    def saveImageFile(self, originalImageFile: AbFile, newImageFileName: str, category: str, mediaData: MediaData, newWidth: int, newHeight: int) -> None:
-        from org.allbinary.logic.visual.media.ImageIOUtil import ImageIOUtil
-        from org.allbinary.logic.visual.media.ImageIOUtil import ImageIOUtil
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.image.ImageUtil import ImageUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        if originalImageFile is None or not originalImageFile.isFile():
-            raise Exception("Original Image File Does Not Exist.")
-        bufferedImage: BufferedImage = ImageIOUtil.read(originalImageFile)
-        if bufferedImage is None:
-            raise Exception("Unable to find ImageReader for this file.")
+proc newMediaUtil*(): MediaUtil =
+    result = MediaUtil()
+    initMediaUtil(result)
+
+method saveImageFile*(this: MediaUtil, originalImageFile: AbFile, newImageFileName: string, category: string, mediaData: MediaData, newWidth: int32, newHeight: int32) {.base.} =
+        if (jIsNil(originalImageFile)) or (not originalImageFile.isFile()):
+            raise newJException("Exception", "Original Image File Does Not Exist.")
+        var bufferedImage: BufferedImage = ImageIOUtil.read(originalImageFile)
+        if (jIsNil(bufferedImage)):
+            raise newJException("Exception", "Unable to find ImageReader for this file.")
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            hashMap: HashMap = self.getImageBufferPropertyHashMap(bufferedImage)
-            self.logUtil.putF("Image Properties: " + str(hashMap), self, "saveImageFile()")
-        imageFile: AbFile = AbFile.createAbFile(category + newImageFileName)
+            var hashMap: HashMap = this.getImageBufferPropertyHashMap(bufferedImage)
+            this.logUtil.putF(jstr("Image Properties: ") & jstr(hashMap.toString()), this, "saveImageFile()")
+        let imageFile: AbFile = AbFile.createAbFile(jstr(category) & jstr(newImageFileName))
         imageFile.createNewFile()
-        imageUtil: ImageUtil = ImageUtil.getInstance()
-        newBufferedImage: BufferedImage = imageUtil.createBufferedImageForSave(bufferedImage, newWidth, newHeight)
-        isWritten: bool = ImageIOUtil.write(newBufferedImage, mediaData.getName(), imageFile)
-        if not isWritten:
-            raise Exception("Unable to write.")
+        let imageUtil: ImageUtil = ImageUtil.getInstance()
+        var newBufferedImage: BufferedImage = imageUtil.createBufferedImageForSave(bufferedImage, newWidth, newHeight)
+        var isWritten: bool = ImageIOUtil.write(RenderedImage(JObject(newBufferedImage)), mediaData.getName(), imageFile)
+        if (not isWritten):
+            raise newJException("Exception", "Unable to write.")
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            commonLabels: CommonLabels = CommonLabels.getInstance()
-            stringBuffer: StringMaker = StringMaker()
+            let commonLabels: CommonLabels = CommonLabels.getInstance()
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Get Path: ")
             stringBuffer.append(originalImageFile.getPath())
             stringBuffer.append("\nNewImageFileName: ")
@@ -66,38 +99,27 @@ class MediaUtil:
             stringBuffer.append("\nNew").append(commonLabels.HEIGHT_LABEL)
             stringBuffer.appendint(newHeight)
             stringBuffer.append("\nFile Length: ")
-            stringBuffer.appendlong(originalImageFile.length())
+            stringBuffer.appendlong(int64(originalImageFile.length()))
             stringBuffer.append("\nNew File Length: ")
-            stringBuffer.appendlong(imageFile.length())
-            self.logUtil.putF(str(stringBuffer), self, "saveImageFile()")
-    
+            stringBuffer.appendlong(int64(imageFile.length()))
+            this.logUtil.putF(stringBuffer.toString(), this, "saveImageFile()")
 
-    @staticmethod
-    def getImageBufferPropertyHashMap(bufferedImage: BufferedImage) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        propertyStringArray: list[str] = bufferedImage.getPropertyNames()
-        if propertyStringArray is not None:
-            for index in range(0, len(propertyStringArray)):
-                propertyObject: object = bufferedImage.getProperty(propertyStringArray[index])
-                hashMap.put(propertyStringArray[index], str(propertyObject))
+proc getImageBufferPropertyHashMap*(t: typedesc[MediaUtil], bufferedImage: BufferedImage): HashMap {.discardable.} =
+        let hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        let propertyStringArray: JArray[string] = bufferedImage.getPropertyNames()
+        if (not jIsNil(propertyStringArray)):
+            block:
+                var index: int32 = 0
+                while index < propertyStringArray.length:
+                    defer: index = index +% 1
+                    var propertyObject: JObject = bufferedImage.getProperty(propertyStringArray[index])
+                    hashMap.put(propertyStringArray[index], propertyObject.toString())
         return hashMap
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.awt.image.RenderedImage import RenderedImage
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.image.ImageUtil import ImageUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
 
+when defined(jStaticCheck):
+    proc jStaticCheckMediaUtil() {.used.} =
+        discard MediaUtil.getInstance()
+        discard MediaUtil.getImageBufferPropertyHashMap(default(BufferedImage))
+        discard MediaUtil.instance
 
-def _MediaUtil_instance() -> object:
-    return MediaUtil()
-
-lazy_static(MediaUtil, "instance", _MediaUtil_instance)
 

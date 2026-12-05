@@ -32,6 +32,7 @@ type
 proc newThrustAIVisitor*(): ThrustAIVisitor
 proc initThrustAIVisitor*(this: ThrustAIVisitor)
 method visit*(this: ThrustAIVisitor, anyType: JObject): JObject {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/ai/BasicAI as BasicAIModule

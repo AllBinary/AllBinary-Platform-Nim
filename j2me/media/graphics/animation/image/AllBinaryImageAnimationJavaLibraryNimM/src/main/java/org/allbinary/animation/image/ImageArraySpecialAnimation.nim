@@ -50,6 +50,7 @@ method reset*(this: ImageArraySpecialAnimation)
 method nextFrame*(this: ImageArraySpecialAnimation)
 method isComplete*(this: ImageArraySpecialAnimation): bool {.discardable.}
 method paintXY*(this: ImageArraySpecialAnimation, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule

@@ -25,6 +25,9 @@ export CacheableInterfaceModule
 type
     AutomaticCacheInterface* = ref object of CacheInterface
 
+proc newAutomaticCacheInterface*(): AutomaticCacheInterface = AutomaticCacheInterface()
+
+
 
 method get*(this: AutomaticCacheInterface, key: JObject): CacheableInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "get")

@@ -1,115 +1,135 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    TitleView* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        title*: string
+
+proc newTitleView*(): TitleView
+proc newTitleView*(node: Node): TitleView
+proc newTitleView*(hashMap: HashMap): TitleView
+proc initTitleView*(this: TitleView)
+proc initTitleView*(this: TitleView, node: Node)
+proc initTitleView*(this: TitleView, hashMap: HashMap)
+method getTitle*(this: TitleView): string {.base, discardable.}
+method getFormData*(this: TitleView, hashMap: HashMap) {.base.}
+method toHashMap*(this: TitleView): HashMap {.base, discardable.}
+method toXmlNode*(this: TitleView, document: Document): Node {.discardable.}
+
+var TitleView_NAMEValue: string
+var TitleView_NAMESet = false
+proc NAME*(t: typedesc[TitleView]): string =
+    if not TitleView_NAMESet:
+        TitleView_NAMESet = true
+        TitleView_NAMEValue = "None"
+    TitleView_NAMEValue
+
+import org/allbinary/data/tree/dom/DomData as DomDataModule
+export DomDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData as TitleDataModule
+export TitleDataModule
 
 
-class TitleView(DomNodeInterface):
-    NAME: str = "None"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.title: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTitleView(this: TitleView) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-        self.title = TitleView.NAME
-    
+proc initTitleView*(this: TitleView) =
+        this.initFieldsTitleView()
+        this.title = TitleView.NAME
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from org.allbinary.data.tree.dom.DomData import DomData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        titleTextNode: Node = DomSearchHelper.getNode(TitleData.getInstance().TEXT, node.getChildNodes())
-        valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, titleTextNode.getChildNodes())
-        self.title = DomNodeHelper.getTextNodeValue(valueNode)
-        if StringValidationUtil.getInstance().isEmpty(self.title):
-            self.title = TitleView.NAME
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Title: " + str(self.getTitle()), self, "Consructor()")
-    
+proc newTitleView*(): TitleView =
+    result = TitleView()
+    initTitleView(result)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("HashMap: " + str(hashMap), self, self.commonStrings.CONSTRUCTOR)
-        self.getFormData(hashMap)
-    
+proc initTitleView*(this: TitleView, node: Node) =
+        this.initFieldsTitleView()
+        var titleTextNode: Node = DomSearchHelper.getNode(TitleData.getInstance().TEXT, node.getChildNodes())
+        var valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, titleTextNode.getChildNodes())
+        this.title = DomNodeHelper.getTextNodeValue(valueNode)
+        if StringValidationUtil.getInstance().isEmpty(this.title):
+            this.title = TitleView.NAME
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Title: ") & jstr(this.getTitle()), this, "Consructor()")
 
-    def getTitle(self) -> str:
-        return self.title
-    
+proc newTitleView*(node: Node): TitleView =
+    result = TitleView()
+    initTitleView(result, node)
 
-    def getFormData(self, hashMap: HashMap) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        self.title = hashMap.get(TitleData.getInstance().TEXT)
-        if StringValidationUtil.getInstance().isEmpty(self.title):
-            self.title = TitleView.NAME
-    
+proc initTitleView*(this: TitleView, hashMap: HashMap) =
+        this.initFieldsTitleView()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, this.commonStrings.CONSTRUCTOR)
+        this.getFormData(hashMap)
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(TitleData.getInstance().TEXT, self.getTitle())
+proc newTitleView*(hashMap: HashMap): TitleView =
+    result = TitleView()
+    initTitleView(result, hashMap)
+
+method getTitle*(this: TitleView): string {.base, discardable.} =
+        return this.title
+
+method getFormData*(this: TitleView, hashMap: HashMap) {.base.} =
+        this.title = jstr(hashMap.get(TitleData.getInstance().TEXT))
+        if StringValidationUtil.getInstance().isEmpty(this.title):
+            this.title = TitleView.NAME
+
+method toHashMap*(this: TitleView): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(TitleData.getInstance().TEXT, this.getTitle())
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = self.toHashMap()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("TitleView HashMap: " + str(hashMap), self, "toXmlNode()")
+method toXmlNode*(this: TitleView, document: Document): Node {.discardable.} =
+        var hashMap: HashMap = this.toHashMap()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("TitleView HashMap: ") & jstr(hashMap.toString()), this, "toXmlNode()")
         return ModDomHelper.createNameValueNodes(document, TitleData.getInstance().NAME, hashMap)
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomData import DomData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

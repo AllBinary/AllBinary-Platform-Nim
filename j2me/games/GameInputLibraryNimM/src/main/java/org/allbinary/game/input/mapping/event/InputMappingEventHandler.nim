@@ -31,6 +31,7 @@ proc newInputMappingEventHandler*(): InputMappingEventHandler
 proc initInputMappingEventHandler*(this: InputMappingEventHandler)
 proc getInstance*(t: typedesc[InputMappingEventHandler]): InputMappingEventHandler {.discardable.}
 method process*(this: InputMappingEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface as InputMappingEventListenerInterfaceModule
 export InputMappingEventListenerInterfaceModule
 import org/allbinary/game/input/mapping/event/InputMappingEvent as InputMappingEventModule
@@ -44,8 +45,10 @@ proc gameKeyEventHandler*(t: typedesc[InputMappingEventHandler]): InputMappingEv
         InputMappingEventHandler_gameKeyEventHandlerValue = newInputMappingEventHandler()
     InputMappingEventHandler_gameKeyEventHandlerValue
 
+
 proc initInputMappingEventHandler*(this: InputMappingEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newInputMappingEventHandler*(): InputMappingEventHandler =
@@ -58,6 +61,12 @@ proc getInstance*(t: typedesc[InputMappingEventHandler]): InputMappingEventHandl
 method process*(this: InputMappingEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let inputMappingEventListenerInterface: InputMappingEventListenerInterface = InputMappingEventListenerInterface(JObject(eventListenerInterface))
         inputMappingEventListenerInterface.onInputMappingEvent(InputMappingEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputMappingEventHandler() {.used.} =
+        discard InputMappingEventHandler.getInstance()
+        discard InputMappingEventHandler.gameKeyEventHandler
+
 
 when declared(newInputMappingEventHandlerHook0):
     newInputMappingEventHandlerHook0 = proc (): BasicEventHandler = newInputMappingEventHandler()

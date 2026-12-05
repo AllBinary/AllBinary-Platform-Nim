@@ -1,48 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HtmlInputData* = ref object of JObject
+        TEXT*: string
+        RADIO*: string
+        CHECKBOX*: string
+        HIDDEN*: string
+        IMAGE*: string
+        PASSWORD*: string
+        RESET*: string
+        SUBMIT*: string
+        TYPES*: JArray[string]
+
+proc newHtmlInputData*(): HtmlInputData
+proc getInstance*(t: typedesc[HtmlInputData]): HtmlInputData {.discardable.}
 
 
-class HtmlInputData:
-    instance: HtmlInputData = None
+var HtmlInputData_instanceValue: HtmlInputData
+var HtmlInputData_instanceSet = false
+proc instance*(t: typedesc[HtmlInputData]): HtmlInputData =
+    if not HtmlInputData_instanceSet:
+        HtmlInputData_instanceSet = true
+        HtmlInputData_instanceValue = newHtmlInputData()
+    HtmlInputData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.TEXT: str = "text"
-        self.RADIO: str = "radio"
-        self.CHECKBOX: str = "checkbox"
-        self.HIDDEN: str = "hidden"
-        self.IMAGE: str = "image"
-        self.PASSWORD: str = "password"
-        self.RESET: str = "reset"
-        self.SUBMIT: str = "submit"
-        self.TYPES: list[str] = [self.TEXT, self.RADIO, self.CHECKBOX, self.HIDDEN, self.IMAGE, self.PASSWORD, self.RADIO, self.RESET, self.SUBMIT]
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsHtmlInputData(this: HtmlInputData) =
+    this.TEXT = "text"
+    this.RADIO = "radio"
+    this.CHECKBOX = "checkbox"
+    this.HIDDEN = "hidden"
+    this.IMAGE = "image"
+    this.PASSWORD = "password"
+    this.RESET = "reset"
+    this.SUBMIT = "submit"
+    this.TYPES = newJArrayFrom[string]([this.TEXT, this.RADIO, this.CHECKBOX, this.HIDDEN, this.IMAGE, this.PASSWORD, this.RADIO, this.RESET, this.SUBMIT])
+    discard
 
-    @staticmethod
-    def getInstance() -> HtmlInputData:
+proc initHtmlInputData*(this: HtmlInputData) =
+    this.initFieldsHtmlInputData()
+
+proc newHtmlInputData*(): HtmlInputData =
+    result = HtmlInputData()
+    initHtmlInputData(result)
+
+proc getInstance*(t: typedesc[HtmlInputData]): HtmlInputData {.discardable.} =
         return HtmlInputData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckHtmlInputData() {.used.} =
+        discard HtmlInputData.getInstance()
+        discard HtmlInputData.instance
 
-def _HtmlInputData_instance() -> object:
-    return HtmlInputData()
-
-lazy_static(HtmlInputData, "instance", _HtmlInputData_instance)
 

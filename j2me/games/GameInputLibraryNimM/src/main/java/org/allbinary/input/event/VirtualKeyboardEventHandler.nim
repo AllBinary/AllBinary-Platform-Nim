@@ -39,6 +39,7 @@ proc getInstance*(t: typedesc[VirtualKeyboardEventHandler]): VirtualKeyboardEven
 method process*(this: VirtualKeyboardEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
 method open*(this: VirtualKeyboardEventHandler) {.base.}
 method close*(this: VirtualKeyboardEventHandler) {.base.}
+
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
 export BooleanFactoryModule
 import org/allbinary/input/event/VirtualKeyboardEventListenerInterface as VirtualKeyboardEventListenerInterfaceModule
@@ -51,6 +52,7 @@ proc gameKeyEventHandler*(t: typedesc[VirtualKeyboardEventHandler]): VirtualKeyb
         VirtualKeyboardEventHandler_gameKeyEventHandlerSet = true
         VirtualKeyboardEventHandler_gameKeyEventHandlerValue = newVirtualKeyboardEventHandler()
     VirtualKeyboardEventHandler_gameKeyEventHandlerValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsVirtualKeyboardEventHandler(this: VirtualKeyboardEventHandler) =
@@ -89,6 +91,12 @@ method close*(this: VirtualKeyboardEventHandler) {.base.} =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CLOSE, e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckVirtualKeyboardEventHandler() {.used.} =
+        discard VirtualKeyboardEventHandler.getInstance()
+        discard VirtualKeyboardEventHandler.gameKeyEventHandler
+
 
 when declared(newVirtualKeyboardEventHandlerHook0):
     newVirtualKeyboardEventHandlerHook0 = proc (): BasicEventHandler = newVirtualKeyboardEventHandler()

@@ -36,6 +36,7 @@ proc initAdjustedVectorAnimation*(this: AdjustedVectorAnimation, currentPoints: 
 method paintXY*(this: AdjustedVectorAnimation, graphics: Graphics, x: int32, y: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAdjustedVectorAnimation(this: AdjustedVectorAnimation) =
     

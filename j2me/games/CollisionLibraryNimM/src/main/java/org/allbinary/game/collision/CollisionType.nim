@@ -27,6 +27,7 @@ proc initCollisionType*(this: CollisionType, name: string)
 method toString*(this: CollisionType): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCollisionType(this: CollisionType) =
     

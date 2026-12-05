@@ -27,6 +27,7 @@ type
 
 proc newBasicHighScoresGameInfoFactory*(): BasicHighScoresGameInfoFactory
 proc getInstance*(t: typedesc[BasicHighScoresGameInfoFactory]): BasicHighScoresGameInfoFactory {.discardable.}
+
 import org/allbinary/game/GameTypeFactory as GameTypeFactoryModule
 export GameTypeFactoryModule
 import org/allbinary/game/GameMode as GameModeModule
@@ -41,6 +42,7 @@ proc SINGLETON*(t: typedesc[BasicHighScoresGameInfoFactory]): BasicHighScoresGam
         BasicHighScoresGameInfoFactory_SINGLETONSet = true
         BasicHighScoresGameInfoFactory_SINGLETONValue = newBasicHighScoresGameInfoFactory()
     BasicHighScoresGameInfoFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicHighScoresGameInfoFactory(this: BasicHighScoresGameInfoFactory) =
@@ -57,4 +59,10 @@ proc newBasicHighScoresGameInfoFactory*(): BasicHighScoresGameInfoFactory =
 
 proc getInstance*(t: typedesc[BasicHighScoresGameInfoFactory]): BasicHighScoresGameInfoFactory {.discardable.} =
         return BasicHighScoresGameInfoFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicHighScoresGameInfoFactory() {.used.} =
+        discard BasicHighScoresGameInfoFactory.getInstance()
+        discard BasicHighScoresGameInfoFactory.SINGLETON
+
 

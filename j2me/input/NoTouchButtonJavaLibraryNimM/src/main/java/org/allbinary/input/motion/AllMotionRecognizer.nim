@@ -42,6 +42,8 @@ proc `index=`*(t: typedesc[AllMotionRecognizer], value: int32) =
     AllMotionRecognizer_indexSet = true
     AllMotionRecognizer_indexValue = value
 
+
+
 # Java field initializers run after the base initializer
 proc initFieldsAllMotionRecognizer(this: AllMotionRecognizer) =
     

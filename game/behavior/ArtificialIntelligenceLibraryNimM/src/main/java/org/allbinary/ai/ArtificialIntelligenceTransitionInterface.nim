@@ -21,6 +21,9 @@ import allbinary_java
 type
     ArtificialIntelligenceTransitionInterface* = ref object of JObject
 
+proc newArtificialIntelligenceTransitionInterface*(): ArtificialIntelligenceTransitionInterface = ArtificialIntelligenceTransitionInterface()
+
+
 
 method transition*(this: ArtificialIntelligenceTransitionInterface) {.base.} =
         raise newJException("AbstractMethodError", "transition")

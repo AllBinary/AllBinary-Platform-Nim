@@ -1,75 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
 
-from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
+type
+    OrderItemInterface* = ref object of ItemInterface
+
+proc newOrderItemInterface*(): OrderItemInterface = OrderItemInterface()
 
 
-# Java interface
-class OrderItemInterface(ItemInterface):
-    
 
-    def setGroup(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setGroup*(this: OrderItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setGroup")
 
-    def setTax(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTax*(this: OrderItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTax")
 
-    def setShippingType(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setShippingType*(this: OrderItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setShippingType")
 
-    def setShippingCost(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setShippingCost*(this: OrderItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setShippingCost")
 
-    def setShippingAddress(self, value: StreetAddress) -> None:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        raise NotImplementedError()
-    
+method setShippingAddress*(this: OrderItemInterface, value: StreetAddress) {.base.} =
+        raise newJException("AbstractMethodError", "setShippingAddress")
 
-    def setSpecial(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSpecial*(this: OrderItemInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial")
 
-    def getGroup(self) -> str:
-        raise NotImplementedError()
-    
+method getGroup*(this: OrderItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGroup")
 
-    def getTax(self) -> str:
-        raise NotImplementedError()
-    
+method getTax*(this: OrderItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTax")
 
-    def getShippingType(self) -> str:
-        raise NotImplementedError()
-    
+method getShippingType*(this: OrderItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingType")
 
-    def getShippingCost(self) -> str:
-        raise NotImplementedError()
-    
+method getShippingCost*(this: OrderItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingCost")
 
-    def getShippingAddress(self) -> StreetAddress:
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        raise NotImplementedError()
-    
+method getShippingAddress*(this: OrderItemInterface): StreetAddress {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingAddress")
 
-    def getSpecial(self) -> str:
-        raise NotImplementedError()
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-
+method getSpecial*(this: OrderItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial")
 

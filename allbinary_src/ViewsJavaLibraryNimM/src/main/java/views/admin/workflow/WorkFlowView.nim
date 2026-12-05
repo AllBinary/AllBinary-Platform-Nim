@@ -1,67 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.workflow
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/workflow/WorkFlowInterface as WorkFlowInterfaceModule
+export WorkFlowInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    WorkFlowView* = ref object of HttpStoreComponentView
+        logUtilOfWorkFlowView*: LogUtil
+        workFlowInterface*: WorkFlowInterface
+
+converter jAsDomNodeInterface*(value: WorkFlowView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newWorkFlowView*(transformInfoInterface: TransformInfoInterface): WorkFlowView
+proc initWorkFlowView*(this: WorkFlowView, transformInfoInterface: TransformInfoInterface)
+method toXmlNode*(this: WorkFlowView, document: Document): Node {.base, discardable.}
+method addDomNodeInterfaces*(this: WorkFlowView) {.base.}
+method view*(this: WorkFlowView): string {.discardable.}
+
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class WorkFlowView(HttpStoreComponentView, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.workFlowInterface: WorkFlowInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsWorkFlowView(this: WorkFlowView) =
+    this.logUtilOfWorkFlowView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc initWorkFlowView*(this: WorkFlowView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsWorkFlowView()
 
-    def toXmlNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc newWorkFlowView*(transformInfoInterface: TransformInfoInterface): WorkFlowView =
+    result = WorkFlowView()
+    initWorkFlowView(result, transformInfoInterface)
+
+method toXmlNode*(this: WorkFlowView, document: Document): Node {.base, discardable.} =
         try:
-            return None
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlNode()", e)
-            return None
-    
+            return nil
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfWorkFlowView.put(this.commonStrings.EXCEPTION, this, "toXmlNode()", e)
+            return nil
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method addDomNodeInterfaces*(this: WorkFlowView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: WorkFlowView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfWorkFlowView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newWorkFlowViewHook1):
+    newWorkFlowViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newWorkFlowView(transformInfoInterface)
 

@@ -27,6 +27,7 @@ proc newColorChangeEventHandler*(): ColorChangeEventHandler
 proc initColorChangeEventHandler*(this: ColorChangeEventHandler)
 proc getInstance*(t: typedesc[ColorChangeEventHandler]): ColorChangeEventHandler {.discardable.}
 
+
 var ColorChangeEventHandler_eventHandlerValue: ColorChangeEventHandler
 var ColorChangeEventHandler_eventHandlerSet = false
 proc eventHandler*(t: typedesc[ColorChangeEventHandler]): ColorChangeEventHandler =
@@ -35,8 +36,10 @@ proc eventHandler*(t: typedesc[ColorChangeEventHandler]): ColorChangeEventHandle
         ColorChangeEventHandler_eventHandlerValue = newColorChangeEventHandler()
     ColorChangeEventHandler_eventHandlerValue
 
+
 proc initColorChangeEventHandler*(this: ColorChangeEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newColorChangeEventHandler*(): ColorChangeEventHandler =
@@ -45,6 +48,12 @@ proc newColorChangeEventHandler*(): ColorChangeEventHandler =
 
 proc getInstance*(t: typedesc[ColorChangeEventHandler]): ColorChangeEventHandler {.discardable.} =
         return ColorChangeEventHandler.eventHandler
+
+when defined(jStaticCheck):
+    proc jStaticCheckColorChangeEventHandler() {.used.} =
+        discard ColorChangeEventHandler.getInstance()
+        discard ColorChangeEventHandler.eventHandler
+
 
 when declared(newColorChangeEventHandlerHook0):
     newColorChangeEventHandlerHook0 = proc (): BasicEventHandler = newColorChangeEventHandler()

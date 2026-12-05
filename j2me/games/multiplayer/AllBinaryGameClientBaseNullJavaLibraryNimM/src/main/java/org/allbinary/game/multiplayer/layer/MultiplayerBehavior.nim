@@ -26,6 +26,7 @@ proc initMultiplayerBehavior*(this: MultiplayerBehavior, username: string)
 method startTick*(this: MultiplayerBehavior) {.base.}
 method endTick*(this: MultiplayerBehavior) {.base.}
 method getApproximateElapsed*(this: MultiplayerBehavior): int64 {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -36,6 +37,7 @@ proc NULL_MULTIPLAYER_BEHAVIOR*(t: typedesc[MultiplayerBehavior]): MultiplayerBe
         MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORSet = true
         MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue = newMultiplayerBehavior(StringUtil.getInstance().EMPTY_STRING)
     MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue
+
 
 proc initMultiplayerBehavior*(this: MultiplayerBehavior, username: string) =
         discard
@@ -53,4 +55,9 @@ method endTick*(this: MultiplayerBehavior) {.base.} =
 
 method getApproximateElapsed*(this: MultiplayerBehavior): int64 {.base, discardable.} =
         return 0'i64
+
+when defined(jStaticCheck):
+    proc jStaticCheckMultiplayerBehavior() {.used.} =
+        discard MultiplayerBehavior.NULL_MULTIPLAYER_BEHAVIOR
+
 

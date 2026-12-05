@@ -30,6 +30,7 @@ type
 proc newColorLessVectorAnimation*(currentPoints: JArray[JArray[JArray[int32]]], animationBehavior: AnimationBehavior): ColorLessVectorAnimation
 proc initColorLessVectorAnimation*(this: ColorLessVectorAnimation, currentPoints: JArray[JArray[JArray[int32]]], animationBehavior: AnimationBehavior)
 method paintXY*(this: ColorLessVectorAnimation, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

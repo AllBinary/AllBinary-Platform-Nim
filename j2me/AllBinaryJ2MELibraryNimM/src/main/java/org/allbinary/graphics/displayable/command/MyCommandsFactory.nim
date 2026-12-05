@@ -31,6 +31,7 @@ type
 proc newMyCommandsFactory*(): MyCommandsFactory
 proc initMyCommandsFactory*(this: MyCommandsFactory)
 proc getInstance*(t: typedesc[MyCommandsFactory]): MyCommandsFactory {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[MyCommandsFactory]): MyCommandsFactory =
         MyCommandsFactory_instanceSet = true
         MyCommandsFactory_instanceValue = newMyCommandsFactory()
     MyCommandsFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMyCommandsFactory(this: MyCommandsFactory) =
@@ -61,4 +63,10 @@ proc initMyCommandsFactory*(this: MyCommandsFactory) =
 proc newMyCommandsFactory*(): MyCommandsFactory =
     result = MyCommandsFactory()
     initMyCommandsFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMyCommandsFactory() {.used.} =
+        discard MyCommandsFactory.getInstance()
+        discard MyCommandsFactory.instance
+
 

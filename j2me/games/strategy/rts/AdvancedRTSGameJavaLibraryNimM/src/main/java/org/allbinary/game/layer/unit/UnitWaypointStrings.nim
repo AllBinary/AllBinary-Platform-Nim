@@ -86,3 +86,9 @@ proc newUnitWaypointStrings*(): UnitWaypointStrings =
 proc getInstance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings {.discardable.} =
         return UnitWaypointStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckUnitWaypointStrings() {.used.} =
+        discard UnitWaypointStrings.getInstance()
+        discard UnitWaypointStrings.instance
+
+

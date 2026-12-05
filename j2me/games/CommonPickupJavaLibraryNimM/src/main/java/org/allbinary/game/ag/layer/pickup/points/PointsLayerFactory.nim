@@ -29,6 +29,7 @@ type
 proc newPointsLayerFactory*(points: int32): PointsLayerFactory
 proc initPointsLayerFactory*(this: PointsLayerFactory, points: int32)
 method getInstance*(this: PointsLayerFactory): AllBinaryLayer {.discardable.}
+
 import org/allbinary/game/ag/layer/pickup/points/PointsLayer as PointsLayerModule
 export PointsLayerModule
 

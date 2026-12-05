@@ -32,6 +32,7 @@ type
 proc newPositionStrings*(): PositionStrings
 proc getInstance*(t: typedesc[PositionStrings]): PositionStrings {.discardable.}
 
+
 var PositionStrings_instanceValue: PositionStrings
 var PositionStrings_instanceSet = false
 proc instance*(t: typedesc[PositionStrings]): PositionStrings =
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[PositionStrings]): PositionStrings =
         PositionStrings_instanceSet = true
         PositionStrings_instanceValue = newPositionStrings()
     PositionStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPositionStrings(this: PositionStrings) =
@@ -61,4 +63,10 @@ proc newPositionStrings*(): PositionStrings =
 
 proc getInstance*(t: typedesc[PositionStrings]): PositionStrings {.discardable.} =
         return PositionStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckPositionStrings() {.used.} =
+        discard PositionStrings.getInstance()
+        discard PositionStrings.instance
+
 

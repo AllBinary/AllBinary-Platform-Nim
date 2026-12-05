@@ -40,6 +40,7 @@ method deaths*(this: Life, lives: int16)
 method getStartLives*(this: Life): int16 {.base, discardable.}
 method setStartLives*(this: Life, startLives: int16) {.base.}
 
+
 var Life_NO_LIFEValue: Life
 var Life_NO_LIFESet = false
 proc NO_LIFE*(t: typedesc[Life]): Life =
@@ -47,6 +48,7 @@ proc NO_LIFE*(t: typedesc[Life]): Life =
         Life_NO_LIFESet = true
         Life_NO_LIFEValue = Life.createLife()
     Life_NO_LIFEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLife(this: Life) =
@@ -87,6 +89,7 @@ method add*(this: Life, lives: int16) =
         if (not this.reachedLimit()):
             if this.lives +% lives <= int32(this.getMaxlives()):
                 this.lives = jToInt16((this.lives +% lives))
+                discard
             else:
                 this.lives = this.getMaxlives()
 
@@ -109,6 +112,7 @@ method deaths*(this: Life, lives: int16) =
         if (not this.reachedLimit()):
             if this.lives -% lives >= 0:
                 this.lives = jToInt16((this.lives -% lives))
+                discard
             else:
                 this.lives = 0
 
@@ -117,4 +121,10 @@ method getStartLives*(this: Life): int16 {.base, discardable.} =
 
 method setStartLives*(this: Life, startLives: int16) {.base.} =
         this.startLives = startLives
+
+when defined(jStaticCheck):
+    proc jStaticCheckLife() {.used.} =
+        discard Life.createLife()
+        discard Life.NO_LIFE
+
 

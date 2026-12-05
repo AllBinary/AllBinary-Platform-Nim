@@ -49,6 +49,7 @@ proc initHelpPaintable*(this: HelpPaintable, title: string, backgroundBasicColor
 method updateMeasurement*(this: HelpPaintable, graphics: Graphics)
 method setInputInfoP*(this: HelpPaintable, inputInfo: JArray[string]) {.base.}
 method paint*(this: HelpPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule

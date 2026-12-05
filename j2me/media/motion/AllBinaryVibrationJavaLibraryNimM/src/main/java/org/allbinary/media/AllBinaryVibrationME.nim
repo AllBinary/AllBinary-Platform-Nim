@@ -25,6 +25,7 @@ proc newAllBinaryVibrationME*(): AllBinaryVibrationME
 method vibrate*(this: AllBinaryVibrationME, duration: int32, `type`: int32, volume: int32) {.base.}
 
 
+
 proc initAllBinaryVibrationME*(this: AllBinaryVibrationME) =
     discard
 

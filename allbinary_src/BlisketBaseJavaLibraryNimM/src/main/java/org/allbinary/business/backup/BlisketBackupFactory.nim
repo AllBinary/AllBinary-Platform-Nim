@@ -1,233 +1,238 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.backup
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BlisketBackupFactory* = ref object of JObject
+        logUtil*: LogUtil
+        stringUtil*: StringUtil
+        commonStrings*: CommonStrings
+        directory*: Directory
+
+proc newBlisketBackupFactory*(): BlisketBackupFactory
+proc getInstance*(t: typedesc[BlisketBackupFactory]): BlisketBackupFactory {.discardable.}
+method getFileBasicArrayList*(this: BlisketBackupFactory, pathString: string): BasicArrayList {.base, discardable.}
+method backup*(this: BlisketBackupFactory) {.base.}
+method backupViews*(this: BlisketBackupFactory) {.base.}
+method backupResources*(this: BlisketBackupFactory) {.base.}
+method backupJsps*(this: BlisketBackupFactory) {.base.}
+method backup*(this: BlisketBackupFactory, fileBasicArrayList: BasicArrayList, zipFile: string) {.base.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntity as StoreFrontsEntityModule
+export StoreFrontsEntityModule
+import org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntityFactory as StoreFrontsEntityFactoryModule
+export StoreFrontsEntityFactoryModule
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/zip/ZipFileUtil as ZipFileUtilModule
+export ZipFileUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var BlisketBackupFactory_instanceValue: BlisketBackupFactory
+var BlisketBackupFactory_instanceSet = false
+proc instance*(t: typedesc[BlisketBackupFactory]): BlisketBackupFactory =
+    if not BlisketBackupFactory_instanceSet:
+        BlisketBackupFactory_instanceSet = true
+        BlisketBackupFactory_instanceValue = newBlisketBackupFactory()
+    BlisketBackupFactory_instanceValue
 
 
-class BlisketBackupFactory:
-    instance: BlisketBackupFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsBlisketBackupFactory(this: BlisketBackupFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.stringUtil = StringUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.directory = Directory.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.directory: Directory = Directory.getInstance()
+proc initBlisketBackupFactory*(this: BlisketBackupFactory) =
+    this.initFieldsBlisketBackupFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newBlisketBackupFactory*(): BlisketBackupFactory =
+    result = BlisketBackupFactory()
+    initBlisketBackupFactory(result)
 
-    @staticmethod
-    def getInstance() -> BlisketBackupFactory:
+proc getInstance*(t: typedesc[BlisketBackupFactory]): BlisketBackupFactory {.discardable.} =
         return BlisketBackupFactory.instance
-    
 
-    # throws Exception
-    def getFileBasicArrayList(self, pathString: str) -> BasicArrayList:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        path: AbPath = AbPath(pathString, self.stringUtil.EMPTY_STRING)
-        file: AbFile = AbFile.createAbFileFromAbPath(path)
-        return self.directory.search(file, True)
-    
+method getFileBasicArrayList*(this: BlisketBackupFactory, pathString: string): BasicArrayList {.base, discardable.} =
+        var path: AbPath = newAbPath(pathString, this.stringUtil.EMPTY_STRING)
+        var file: AbFile = AbFile.createAbFileFromAbPath(path)
+        return this.directory.search(file, true)
 
-    def backup(self) -> None:
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method backup*(this: BlisketBackupFactory) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "backup()")
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.URLGLOBALS.getWebappPath())
-            stringBuffer.append(self.PATH_GLOBALS.getInstance().BACKUP_PATH)
-            backupPath: str = str(stringBuffer)
-            path: AbPath = AbPath(backupPath, self.stringUtil.EMPTY_STRING)
-            fileBasicArrayList: BasicArrayList = self.getFileBasicArrayList(backupPath)
-            self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backup.zip")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, "backup()")
+            var stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(URLGLOBALS.getWebappPath())
+            stringBuffer.append(PATH_GLOBALS.getInstance().BACKUP_PATH)
+            var backupPath: string = stringBuffer.toString()
+            var path: AbPath = newAbPath(backupPath, this.stringUtil.EMPTY_STRING)
+            var fileBasicArrayList: BasicArrayList = this.getFileBasicArrayList(backupPath)
+            this.backup(fileBasicArrayList, jstr(path.toFileSystemString()) & jstr("backup.zip"))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
 
-    def backupViews(self) -> None:
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method backupViews*(this: BlisketBackupFactory) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "backupViews()")
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.URLGLOBALS.getWebappPath())
-            stringBuffer.append(self.PATH_GLOBALS.getInstance().BACKUP_PATH)
-            backupPath: str = str(stringBuffer)
-            path: AbPath = AbPath(backupPath, self.stringUtil.EMPTY_STRING)
-            fileBasicArrayList: BasicArrayList = BasicArrayListD()
-            storeFrontsEntity: StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
-            storeFrontNamesBasicArrayList: BasicArrayList = storeFrontsEntity.getStoreFrontNames()
-            size: int = storeFrontNamesBasicArrayList.size()
-            nextStore: str = None
-            viewsPath: str = None
-            for index in range(0, size):
-                nextStore = storeFrontNamesBasicArrayList.get(index)
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.URLGLOBALS.getWebappPath())
-                stringBuffer.append(self.PATH_GLOBALS.getInstance().VIEWS_PATH)
-                stringBuffer.append(nextStore)
-                viewsPath = str(stringBuffer)
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append("Backup Store Views: ")
-                stringBuffer.append(nextStore)
-                stringBuffer.append(" from: ")
-                stringBuffer.append(viewsPath)
-                PreLogUtil.put(str(stringBuffer), self, "backupViews()")
-                fileBasicArrayList.addAllList(self.getFileBasicArrayList(viewsPath))
-            self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backupViews.zip")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupViews()", e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, "backupViews()")
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(URLGLOBALS.getWebappPath())
+            stringBuffer.append(PATH_GLOBALS.getInstance().BACKUP_PATH)
+            let backupPath: string = stringBuffer.toString()
+            let path: AbPath = newAbPath(backupPath, this.stringUtil.EMPTY_STRING)
+            let fileBasicArrayList: BasicArrayList = newBasicArrayListD()
+            let storeFrontsEntity: StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
+            let storeFrontNamesBasicArrayList: BasicArrayList = storeFrontsEntity.getStoreFrontNames()
+            let size: int32 = storeFrontNamesBasicArrayList.size()
+            var nextStore: string = ""
+            var viewsPath: string = ""
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    nextStore = jstr(storeFrontNamesBasicArrayList.get(index))
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append(URLGLOBALS.getWebappPath())
+                    stringBuffer.append(PATH_GLOBALS.getInstance().VIEWS_PATH)
+                    stringBuffer.append(nextStore)
+                    viewsPath = stringBuffer.toString()
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append("Backup Store Views: ")
+                    stringBuffer.append(nextStore)
+                    stringBuffer.append(" from: ")
+                    stringBuffer.append(viewsPath)
+                    PreLogUtil.put(stringBuffer.toString(), this, "backupViews()")
+                    fileBasicArrayList.addAllList(this.getFileBasicArrayList(viewsPath))
+            this.backup(fileBasicArrayList, jstr(path.toFileSystemString()) & jstr("backupViews.zip"))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "backupViews()", e)
 
-    def backupResources(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method backupResources*(this: BlisketBackupFactory) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "backupResources()")
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.URLGLOBALS.getWebappPath())
-            stringBuffer.append(self.PATH_GLOBALS.getInstance().BACKUP_PATH)
-            backupPath: str = str(stringBuffer)
-            path: AbPath = AbPath(backupPath, self.stringUtil.EMPTY_STRING)
-            fileBasicArrayList: BasicArrayList = BasicArrayListD()
-            storeFrontsEntity: StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
-            storeFrontNamesBasicArrayList: BasicArrayList = storeFrontsEntity.getStoreFrontNames()
-            size: int = storeFrontNamesBasicArrayList.size()
-            nextStore: str = None
-            storeFrontInterface: StoreFrontInterface = None
-            resourcesPath: str = None
-            for index in range(0, size):
-                nextStore = storeFrontNamesBasicArrayList.get(index)
-                storeFrontInterface = storeFrontsEntity.getStoreFrontInterface(nextStore)
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.URLGLOBALS.getWebappPath())
-                stringBuffer.append(storeFrontInterface.getCurrentHostNamePath())
-                stringBuffer.append(storeFrontInterface.getCategoryPath())
-                resourcesPath = str(stringBuffer)
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append("Backup Store Resrouces: ")
-                stringBuffer.append(nextStore)
-                stringBuffer.append(" from: ")
-                stringBuffer.append(resourcesPath)
-                PreLogUtil.put(str(stringBuffer), self, "backupResources()")
-                fileBasicArrayList.addAllList(self.getFileBasicArrayList(resourcesPath))
-            self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backupResources.zip")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupResources()", e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, "backupResources()")
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(URLGLOBALS.getWebappPath())
+            stringBuffer.append(PATH_GLOBALS.getInstance().BACKUP_PATH)
+            let backupPath: string = stringBuffer.toString()
+            let path: AbPath = newAbPath(backupPath, this.stringUtil.EMPTY_STRING)
+            let fileBasicArrayList: BasicArrayList = newBasicArrayListD()
+            let storeFrontsEntity: StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
+            let storeFrontNamesBasicArrayList: BasicArrayList = storeFrontsEntity.getStoreFrontNames()
+            let size: int32 = storeFrontNamesBasicArrayList.size()
+            var nextStore: string = ""
+            var storeFrontInterface: StoreFrontInterface = nil
+            var resourcesPath: string = ""
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    nextStore = jstr(storeFrontNamesBasicArrayList.get(index))
+                    storeFrontInterface = storeFrontsEntity.getStoreFrontInterface(nextStore)
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append(URLGLOBALS.getWebappPath())
+                    stringBuffer.append(storeFrontInterface.getCurrentHostNamePath())
+                    stringBuffer.append(storeFrontInterface.getCategoryPath())
+                    resourcesPath = stringBuffer.toString()
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append("Backup Store Resrouces: ")
+                    stringBuffer.append(nextStore)
+                    stringBuffer.append(" from: ")
+                    stringBuffer.append(resourcesPath)
+                    PreLogUtil.put(stringBuffer.toString(), this, "backupResources()")
+                    fileBasicArrayList.addAllList(this.getFileBasicArrayList(resourcesPath))
+            this.backup(fileBasicArrayList, jstr(path.toFileSystemString()) & jstr("backupResources.zip"))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "backupResources()", e)
 
-    def backupJsps(self) -> None:
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method backupJsps*(this: BlisketBackupFactory) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "backupJsps()")
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.URLGLOBALS.getWebappPath())
-            stringBuffer.append(self.PATH_GLOBALS.getInstance().BACKUP_PATH)
-            backupPath: str = str(stringBuffer)
-            path: AbPath = AbPath(backupPath, self.stringUtil.EMPTY_STRING)
-            fileBasicArrayList: BasicArrayList = BasicArrayListD()
-            storeFrontsEntity: StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
-            storeFrontNamesBasicArrayList: BasicArrayList = storeFrontsEntity.getStoreFrontNames()
-            size: int = storeFrontNamesBasicArrayList.size()
-            nextStore: str = None
-            for index in range(0, size):
-                nextStore = storeFrontNamesBasicArrayList.get(index)
-                PreLogUtil.put("Backup Store Jsps: " + nextStore, self, "backupJsps()")
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.URLGLOBALS.getWebappPath())
-                stringBuffer.append(nextStore)
-                fileBasicArrayList.addAllList(self.getFileBasicArrayList(str(stringBuffer)))
-            self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backupJsps.zip")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupJsps()", e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, "backupJsps()")
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(URLGLOBALS.getWebappPath())
+            stringBuffer.append(PATH_GLOBALS.getInstance().BACKUP_PATH)
+            let backupPath: string = stringBuffer.toString()
+            let path: AbPath = newAbPath(backupPath, this.stringUtil.EMPTY_STRING)
+            let fileBasicArrayList: BasicArrayList = newBasicArrayListD()
+            let storeFrontsEntity: StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
+            let storeFrontNamesBasicArrayList: BasicArrayList = storeFrontsEntity.getStoreFrontNames()
+            let size: int32 = storeFrontNamesBasicArrayList.size()
+            var nextStore: string = ""
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    nextStore = jstr(storeFrontNamesBasicArrayList.get(index))
+                    PreLogUtil.put(jstr("Backup Store Jsps: ") & jstr(nextStore), this, "backupJsps()")
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append(URLGLOBALS.getWebappPath())
+                    stringBuffer.append(nextStore)
+                    fileBasicArrayList.addAllList(this.getFileBasicArrayList(stringBuffer.toString()))
+            this.backup(fileBasicArrayList, jstr(path.toFileSystemString()) & jstr("backupJsps.zip"))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "backupJsps()", e)
 
-    # Java overloaded method: Python keeps the last definition
-    def backup(self, fileBasicArrayList: BasicArrayList, zipFile: str) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.io.file.zip.ZipFileUtil import ZipFileUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method backup*(this: BlisketBackupFactory, fileBasicArrayList: BasicArrayList, zipFile: string) {.base.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("ZipFile: ")
             stringBuffer.append(zipFile)
             stringBuffer.append(" BasicArrayList: ")
             stringBuffer.appendint(fileBasicArrayList.size())
-            PreLogUtil.put("Creating Backup Zip File: " + str(stringBuffer), self, "backup()")
+            PreLogUtil.put(jstr("Creating Backup Zip File: ") & jstr(stringBuffer.toString()), this, "backup()")
             ZipFileUtil.getInstance().create(zipFile, fileBasicArrayList)
-            self.logUtil.putF("Created Backup Zip File", self, "backup()")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity import StoreFrontsEntity
-# from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
-# from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.io.file.zip.ZipFileUtil import ZipFileUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+            this.logUtil.putF("Created Backup Zip File", this, "backup()")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
 
+when defined(jStaticCheck):
+    proc jStaticCheckBlisketBackupFactory() {.used.} =
+        discard BlisketBackupFactory.getInstance()
+        discard BlisketBackupFactory.instance
 
-def _BlisketBackupFactory_instance() -> object:
-    return BlisketBackupFactory()
-
-lazy_static(BlisketBackupFactory, "instance", _BlisketBackupFactory_instance)
 

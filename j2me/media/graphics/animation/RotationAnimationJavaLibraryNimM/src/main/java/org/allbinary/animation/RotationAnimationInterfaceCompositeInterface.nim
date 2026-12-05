@@ -25,6 +25,9 @@ export RotationAnimationModule
 type
     RotationAnimationInterfaceCompositeInterface* = ref object of IndexedAnimationInterfaceCompositeInterface
 
+proc newRotationAnimationInterfaceCompositeInterface*(): RotationAnimationInterfaceCompositeInterface = RotationAnimationInterfaceCompositeInterface()
+
+
 
 method getRotationAnimationInterface*(this: RotationAnimationInterfaceCompositeInterface): RotationAnimation {.base, discardable.} =
         raise newJException("AbstractMethodError", "getRotationAnimationInterface")

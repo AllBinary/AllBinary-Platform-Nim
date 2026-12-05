@@ -1,71 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/os/GenericOperatingSystem as GenericOperatingSystemModule
+export GenericOperatingSystemModule
+import org/allbinary/logic/system/hardware/HardwareInterface as HardwareInterfaceModule
+export HardwareInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    HardwareFactory* = ref object of JObject
+        logUtil*: LogUtil
+        tsUtil*: TsUtil
+
+proc newHardwareFactory*(): HardwareFactory
+proc initHardwareFactory*(this: HardwareFactory)
+proc getInstance*(t: typedesc[HardwareFactory]): HardwareFactory {.discardable.}
+method getInstance*(this: HardwareFactory, os: GenericOperatingSystem): HardwareInterface {.base, discardable.}
+
+import org/allbinary/logic/system/hardware/android/AndroidHardware as AndroidHardwareModule
+export AndroidHardwareModule
+import org/allbinary/logic/system/os/OperatingSystems as OperatingSystemsModule
+export OperatingSystemsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/system/hardware/NoHardware as NoHardwareModule
+export NoHardwareModule
+
+var HardwareFactory_instanceValue: HardwareFactory
+var HardwareFactory_instanceSet = false
+proc instance*(t: typedesc[HardwareFactory]): HardwareFactory =
+    if not HardwareFactory_instanceSet:
+        HardwareFactory_instanceSet = true
+        HardwareFactory_instanceValue = newHardwareFactory()
+    HardwareFactory_instanceValue
 
 
-class HardwareFactory:
-    instance: HardwareFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsHardwareFactory(this: HardwareFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.tsUtil = TsUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tsUtil: TsUtil = TsUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> HardwareFactory:
+proc getInstance*(t: typedesc[HardwareFactory]): HardwareFactory {.discardable.} =
         return HardwareFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initHardwareFactory*(this: HardwareFactory) =
+        this.initFieldsHardwareFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, os: GenericOperatingSystem) -> HardwareInterface:
-        from org.allbinary.logic.system.hardware.NoHardware import NoHardware
-        from org.allbinary.logic.system.hardware.android.AndroidHardware import AndroidHardware
-        from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-        from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newHardwareFactory*(): HardwareFactory =
+    result = HardwareFactory()
+    initHardwareFactory(result)
+
+method getInstance*(this: HardwareFactory, os: GenericOperatingSystem): HardwareInterface {.base, discardable.} =
         try:
-            operatingSystems: OperatingSystems = OperatingSystems.getInstance()
-            if ((os.getName() > operatingSystems.ANDROID) - (os.getName() < operatingSystems.ANDROID)) == 0:
-                return AndroidHardware()
-            elif ((os.getName() > operatingSystems.HARMONY) - (os.getName() < operatingSystems.HARMONY)) == 0:
-                return AndroidHardware()
-            raise Exception("No Hardware Imp for: " + os.getName())
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put("Ignoring Exception Returning NoHardware", self, commonStrings.GET_INSTANCE, e)
-            return NoHardware()
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.hardware.android.AndroidHardware import AndroidHardware
-# from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-# from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
-# from org.allbinary.string.CommonStrings import CommonStrings
+            let operatingSystems: OperatingSystems = OperatingSystems.getInstance()
+            if this.tsUtil.compareTo(os.getName(), operatingSystems.ANDROID) == 0:
+                return newAndroidHardware()
+            elif this.tsUtil.compareTo(os.getName(), operatingSystems.HARMONY) == 0:
+                return newAndroidHardware()
+            raise newJException("Exception", jstr("No Hardware Imp for: ") & jstr(os.getName()))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put("Ignoring Exception Returning NoHardware", this, commonStrings.GET_INSTANCE, e)
+            return newNoHardware()
 
+when defined(jStaticCheck):
+    proc jStaticCheckHardwareFactory() {.used.} =
+        discard HardwareFactory.getInstance()
+        discard HardwareFactory.instance
 
-def _HardwareFactory_instance() -> object:
-    return HardwareFactory()
-
-lazy_static(HardwareFactory, "instance", _HardwareFactory_instance)
 

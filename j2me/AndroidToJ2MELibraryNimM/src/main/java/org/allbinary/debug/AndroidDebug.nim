@@ -1,67 +1,84 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.debug
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Long as LongModule
+export LongModule
+import org/allbinary/debug/DebugInterface as DebugInterfaceModule
+export DebugInterfaceModule
 
-import time
-from org.allbinary.debug.DebugInterface import DebugInterface
+type
+    AndroidDebug* = ref object of DebugInterface
+        startTime*: int64
+        running*: bool
+        bufferSize*: int32
+
+proc newAndroidDebug*(): AndroidDebug
+method start*(this: AndroidDebug)
+method stop*(this: AndroidDebug)
+method getMaxTime*(this: AndroidDebug): int64 {.discardable.}
+method setStartTime*(this: AndroidDebug, startTime: int64) {.base.}
+method getStartTime*(this: AndroidDebug): int64 {.discardable.}
+method setRunning*(this: AndroidDebug, running: bool) {.base.}
+method isRunning*(this: AndroidDebug): bool {.discardable.}
+
+import android/os/Debug as DebugModule
+export DebugModule
 
 
-class AndroidDebug(DebugInterface):
+# Java field initializers run after the base initializer
+proc initFieldsAndroidDebug(this: AndroidDebug) =
+    this.startTime = Long.MAX_VALUE
+    this.running = false
+    this.bufferSize = 32 * 1024 *% 1024
+    discard
 
-    def _init_fields(self) -> None:
-        self.startTime: int = 9223372036854775807
-        self.running: bool = False
-        self.bufferSize: int = 32 * 1024 * 1024
+proc initAndroidDebug*(this: AndroidDebug) =
+    this.initFieldsAndroidDebug()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAndroidDebug*(): AndroidDebug =
+    result = AndroidDebug()
+    initAndroidDebug(result)
 
-    def start(self) -> None:
-        from android.os.Debug import Debug
-        self.setStartTime(int(time.time() * 1000))
-        Debug.startMethodTracing("trace", self.bufferSize)
-        self.setRunning(True)
-    
+method start*(this: AndroidDebug) =
+        this.setStartTime(jCurrentTimeMillis())
+        Debug.startMethodTracing("trace", this.bufferSize)
+        this.setRunning(true)
 
-    def stop(self) -> None:
-        from android.os.Debug import Debug
-        self.startTime = 9223372036854775807
+method stop*(this: AndroidDebug) =
+        this.startTime = Long.MAX_VALUE
         Debug.stopMethodTracing()
-        self.setRunning(False)
-    
+        this.setRunning(false)
 
-    def getMaxTime(self) -> int:
-        return 120000
-    
+method getMaxTime*(this: AndroidDebug): int64 {.discardable.} =
+        return 120000'i64
 
-    def setStartTime(self, startTime: int) -> None:
-        self.startTime = startTime
-    
+method setStartTime*(this: AndroidDebug, startTime: int64) {.base.} =
+        this.startTime = startTime
 
-    def getStartTime(self) -> int:
-        return self.startTime
-    
+method getStartTime*(this: AndroidDebug): int64 {.discardable.} =
+        return this.startTime
 
-    def setRunning(self, running: bool) -> None:
-        self.running = running
-    
+method setRunning*(this: AndroidDebug, running: bool) {.base.} =
+        this.running = running
 
-    def isRunning(self) -> bool:
-        return self.running
-# from android.os.Debug import Debug
-
+method isRunning*(this: AndroidDebug): bool {.discardable.} =
+        return this.running
 

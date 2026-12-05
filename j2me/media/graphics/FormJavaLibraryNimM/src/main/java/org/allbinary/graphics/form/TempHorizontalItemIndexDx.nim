@@ -33,6 +33,7 @@ proc initTempHorizontalItemIndexDx*(this: TempHorizontalItemIndexDx, scrollCurre
 method getDx*(this: TempHorizontalItemIndexDx, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsTempHorizontalItemIndexDx(this: TempHorizontalItemIndexDx) =
     

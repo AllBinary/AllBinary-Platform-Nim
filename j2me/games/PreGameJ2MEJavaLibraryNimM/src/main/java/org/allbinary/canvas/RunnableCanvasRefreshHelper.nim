@@ -31,6 +31,7 @@ proc initRunnableCanvasRefreshHelper*(this: RunnableCanvasRefreshHelper, runnabl
 method process*(this: RunnableCanvasRefreshHelper)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRunnableCanvasRefreshHelper(this: RunnableCanvasRefreshHelper) =
     

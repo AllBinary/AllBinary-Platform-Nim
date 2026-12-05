@@ -1,47 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/image/analysis/ColorRangeInterface as ColorRangeInterfaceModule
+export ColorRangeInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/Point as PointModule
+export PointModule
+
+type
+    ColorAtActionScriptConditionInterface* = ref object of JObject
+
+proc newColorAtActionScriptConditionInterface*(): ColorAtActionScriptConditionInterface = ColorAtActionScriptConditionInterface()
 
 
 
-# Java interface
-class ColorAtActionScriptConditionInterface:
-    
+method getPoint*(this: ColorAtActionScriptConditionInterface): Point {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPoint")
 
-    def getPoint(self) -> Point:
-        raise NotImplementedError()
-    
+method setPoint*(this: ColorAtActionScriptConditionInterface, point: Point) {.base.} =
+        raise newJException("AbstractMethodError", "setPoint")
 
-    def setPoint(self, point: Point) -> None:
-        raise NotImplementedError()
-    
+method getColorRangeInterface*(this: ColorAtActionScriptConditionInterface): ColorRangeInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getColorRangeInterface")
 
-    def getColorRangeInterface(self) -> ColorRangeInterface:
-        from org.allbinary.media.image.analysis.ColorRangeInterface import ColorRangeInterface
-        raise NotImplementedError()
-    
+method setColorRangeInterface*(this: ColorAtActionScriptConditionInterface, colorRangeInterface: ColorRangeInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setColorRangeInterface")
 
-    def setColorRangeInterface(self, colorRangeInterface: ColorRangeInterface) -> None:
-        from org.allbinary.media.image.analysis.ColorRangeInterface import ColorRangeInterface
-        raise NotImplementedError()
-    
-
-    def log(self) -> None:
-        raise NotImplementedError()
-# from java.awt import *
-# from org.allbinary.media.image.analysis.ColorRangeInterface import ColorRangeInterface
-
+method log*(this: ColorAtActionScriptConditionInterface) {.base.} =
+        raise newJException("AbstractMethodError", "log")
 

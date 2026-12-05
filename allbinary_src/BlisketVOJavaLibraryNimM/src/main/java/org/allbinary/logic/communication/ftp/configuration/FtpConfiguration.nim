@@ -1,85 +1,99 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.ftp.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/ftp/configuration/FtpConfigurationInterface as FtpConfigurationInterfaceModule
+export FtpConfigurationInterfaceModule
 
-from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationInterface import FtpConfigurationInterface
+type
+    FtpConfiguration* = ref object of FtpConfigurationInterface
+        ftpServer*: string
+        ftpPath*: string
+        ftpUserName*: string
+        ftpPassword*: string
+
+proc newFtpConfiguration*(): FtpConfiguration
+proc newFtpConfiguration*(hashMap: HashMap): FtpConfiguration
+proc initFtpConfiguration*(this: FtpConfiguration)
+proc initFtpConfiguration*(this: FtpConfiguration, hashMap: HashMap)
+method getServer*(this: FtpConfiguration): string {.discardable.}
+method getPath*(this: FtpConfiguration): string {.discardable.}
+method getUserName*(this: FtpConfiguration): string {.discardable.}
+method getPassword*(this: FtpConfiguration): string {.discardable.}
+method setServer*(this: FtpConfiguration, value: string)
+method setPath*(this: FtpConfiguration, value: string)
+method setUserName*(this: FtpConfiguration, value: string)
+method setPassword*(this: FtpConfiguration, value: string)
+
+import org/allbinary/logic/communication/ftp/configuration/FtpConfigurationData as FtpConfigurationDataModule
+export FtpConfigurationDataModule
 
 
-class FtpConfiguration(FtpConfigurationInterface):
-
-    def _init_fields(self) -> None:
-        self.ftpServer: str = None
-        self.ftpPath: str = None
-        self.ftpUserName: str = None
-        self.ftpPassword: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsFtpConfiguration(this: FtpConfiguration) =
     
-
-    def _constructor0(self) -> None:
-        self._init_fields()
     
-
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData import FtpConfigurationData
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.ftpServer = hashMap.get(FtpConfigurationData.SERVER)
-        self.ftpPath = hashMap.get(FtpConfigurationData.PATH)
-        self.ftpUserName = hashMap.get(FtpConfigurationData.USERNAME)
-        self.ftpPassword = hashMap.get(FtpConfigurationData.PASSWORD)
     
-
-    def getServer(self) -> str:
-        return self.ftpServer
     
+    discard
 
-    def getPath(self) -> str:
-        return self.ftpPath
-    
+proc initFtpConfiguration*(this: FtpConfiguration) =
+        this.initFieldsFtpConfiguration()
+        discard
 
-    def getUserName(self) -> str:
-        return self.ftpUserName
-    
+proc newFtpConfiguration*(): FtpConfiguration =
+    result = FtpConfiguration()
+    initFtpConfiguration(result)
 
-    def getPassword(self) -> str:
-        return self.ftpPassword
-    
+proc initFtpConfiguration*(this: FtpConfiguration, hashMap: HashMap) =
+        this.initFieldsFtpConfiguration()
+        this.ftpServer = jstr(hashMap.get(FtpConfigurationData.SERVER))
+        this.ftpPath = jstr(hashMap.get(FtpConfigurationData.PATH))
+        this.ftpUserName = jstr(hashMap.get(FtpConfigurationData.USERNAME))
+        this.ftpPassword = jstr(hashMap.get(FtpConfigurationData.PASSWORD))
 
-    def setServer(self, value: str) -> None:
-        self.ftpServer = value
-    
+proc newFtpConfiguration*(hashMap: HashMap): FtpConfiguration =
+    result = FtpConfiguration()
+    initFtpConfiguration(result, hashMap)
 
-    def setPath(self, value: str) -> None:
-        self.ftpPath = value
-    
+method getServer*(this: FtpConfiguration): string {.discardable.} =
+        return this.ftpServer
 
-    def setUserName(self, value: str) -> None:
-        self.ftpUserName = value
-    
+method getPath*(this: FtpConfiguration): string {.discardable.} =
+        return this.ftpPath
 
-    def setPassword(self, value: str) -> None:
-        self.ftpPassword = value
-# from java.util.HashMap import HashMap
+method getUserName*(this: FtpConfiguration): string {.discardable.} =
+        return this.ftpUserName
 
+method getPassword*(this: FtpConfiguration): string {.discardable.} =
+        return this.ftpPassword
+
+method setServer*(this: FtpConfiguration, value: string) =
+        this.ftpServer = value
+
+method setPath*(this: FtpConfiguration, value: string) =
+        this.ftpPath = value
+
+method setUserName*(this: FtpConfiguration, value: string) =
+        this.ftpUserName = value
+
+method setPassword*(this: FtpConfiguration, value: string) =
+        this.ftpPassword = value
 

@@ -1,142 +1,163 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterface as AbeLicenseInterfaceModule
+export AbeLicenseInterfaceModule
+import org/allbinary/logic/system/security/licensing/LicenseType as LicenseTypeModule
+export LicenseTypeModule
 
-from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
+type
+    AbeClientLicense* = ref object of AbeLicenseInterface
+        hashtable*: ABHashtable
+        id*: string
+        servers*: BasicArrayList
+        special*: string
+        licenseType*: LicenseType
+
+proc newAbeClientLicense*(hashtable: ABHashtable): AbeClientLicense
+proc initAbeClientLicense*(this: AbeClientLicense, hashtable: ABHashtable)
+proc hasRequiredKeys*(t: typedesc[AbeClientLicense], resultHashtable: ABHashtable): bool {.discardable.}
+method hasKey*(this: AbeClientLicense): bool {.discardable.}
+method getKey*(this: AbeClientLicense, keyName: string): string {.discardable.}
+method getLicenseId*(this: AbeClientLicense): string {.discardable.}
+method getServers*(this: AbeClientLicense): BasicArrayList {.discardable.}
+method isValid*(this: AbeClientLicense): bool {.discardable.}
+method toString*(this: AbeClientLicense): string {.discardable.}
+method setSpecial*(this: AbeClientLicense, special: string) {.base.}
+method getSpecial*(this: AbeClientLicense): string {.discardable.}
+method getLicenseType*(this: AbeClientLicense): LicenseType {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationData as AbeClientInformationDataModule
+export AbeClientInformationDataModule
+import org/allbinary/logic/system/security/licensing/LicenseTypeFactory as LicenseTypeFactoryModule
+export LicenseTypeFactoryModule
 
 
-class AbeClientLicense(AbeLicenseInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.hashtable: ABHashtable[object, object] = None
-        self.id: str = None
-        self.servers: BasicArrayList = None
-        self.special: str = None
-        self.licenseType: LicenseType = None
+# Java field initializers run after the base initializer
+proc initFieldsAbeClientLicense(this: AbeClientLicense) =
     
-
-    def __init__(self, hashtable: ABHashtable[object, object]) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationData import AbeClientInformationData
-        from org.allbinary.logic.system.security.licensing.LicenseTypeFactory import LicenseTypeFactory
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.hashtable = StdUtil.getInstance().createHashtable()
-        abeClientInformationData: AbeClientInformationData = AbeClientInformationData.getInstance()
-        keyValue: object = hashtable.get(abeClientInformationData.KEY)
-        if keyValue is not None:
-            if isinstance(keyValue, str):
-                self.hashtable.put(abeClientInformationData.KEY, keyValue)
-        self.id = hashtable.get(abeClientInformationData.LICENSEID)
-        vector: BasicArrayList = hashtable.get(abeClientInformationData.LICENSESERVERS)
-        self.servers = BasicArrayListD()
-        size: int = vector.size()
-        for index in range(0, size):
-            self.servers.add(vector.get(index))
-        stringUtil: StringUtil = StringUtil.getInstance()
-        self.setSpecial(stringUtil.getNonNull(hashtable.get(abeClientInformationData.SPECIAL)))
-        licenseTypeString: str = stringUtil.getNonNull(hashtable.get(abeClientInformationData.LICENSE_TYPE))
-        self.licenseType = LicenseTypeFactory.getInstance().getInstance(licenseTypeString)
     
+    
+    this.special = ""
+    
+    discard
 
-    @staticmethod
-    def hasRequiredKeys(resultHashtable: ABHashtable[object, object]) -> bool:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationData import AbeClientInformationData
-        from org.allbinary.util.ABHashtable import ABHashtable
-        abeClientInformationData: AbeClientInformationData = AbeClientInformationData.getInstance()
+proc initAbeClientLicense*(this: AbeClientLicense, hashtable: ABHashtable) =
+        this.initFieldsAbeClientLicense()
+        this.hashtable = StdUtil.getInstance().createHashtable()
+        var abeClientInformationData: AbeClientInformationData = AbeClientInformationData.getInstance()
+        var keyValue: JObject = JObject(JObject(hashtable.get(abeClientInformationData.KEY)))
+        if (not jIsNil(keyValue)):
+            if (keyValue of JBoxedString):
+                this.hashtable.put(abeClientInformationData.KEY, keyValue)
+        this.id = jstr(hashtable.get(abeClientInformationData.LICENSEID))
+        var vector: BasicArrayList = BasicArrayList(JObject(hashtable.get(abeClientInformationData.LICENSESERVERS)))
+        this.servers = newBasicArrayListD()
+        var size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                this.servers.add(vector.get(index))
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        this.setSpecial(stringUtil.getNonNull(jstr(hashtable.get(abeClientInformationData.SPECIAL))))
+        var licenseTypeString: string = stringUtil.getNonNull(jstr(hashtable.get(abeClientInformationData.LICENSE_TYPE)))
+        this.licenseType = LicenseTypeFactory.getInstance().getInstance(licenseTypeString)
+
+proc newAbeClientLicense*(hashtable: ABHashtable): AbeClientLicense =
+    result = AbeClientLicense()
+    initAbeClientLicense(result, hashtable)
+
+proc hasRequiredKeys*(t: typedesc[AbeClientLicense], resultHashtable: ABHashtable): bool {.discardable.} =
+        let abeClientInformationData: AbeClientInformationData = AbeClientInformationData.getInstance()
         if resultHashtable.containsKey(abeClientInformationData.LICENSEID) and resultHashtable.containsKey(abeClientInformationData.LICENSESERVERS) and resultHashtable.containsKey(abeClientInformationData.KEY) and resultHashtable.containsKey(abeClientInformationData.LICENSE_TYPE):
-            return True
+            return true
         else:
-            return False
-    
+            return false
 
-    def hasKey(self) -> bool:
-        return self.isValid()
-    
+method hasKey*(this: AbeClientLicense): bool {.discardable.} =
+        return this.isValid()
 
-    def getKey(self, keyName: str) -> str:
-        return self.hashtable.get(keyName)
-    
+method getKey*(this: AbeClientLicense, keyName: string): string {.discardable.} =
+        return jstr(this.hashtable.get(keyName))
 
-    def getLicenseId(self) -> str:
-        return self.id
-    
+method getLicenseId*(this: AbeClientLicense): string {.discardable.} =
+        return this.id
 
-    def getServers(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.servers
-    
+method getServers*(this: AbeClientLicense): BasicArrayList {.discardable.} =
+        return this.servers
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationData import AbeClientInformationData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil.isEmpty(self.getKey(AbeClientInformationData.getInstance().KEY)):
-            return True
-        return False
-    
+method isValid*(this: AbeClientLicense): bool {.discardable.} =
+        let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if (not stringValidationUtil.isEmpty(this.getKey(AbeClientInformationData.getInstance().KEY))):
+            return true
+        return false
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringBuffer: StringMaker = StringMaker()
-        BREAK: str = "<br/>"
+method toString*(this: AbeClientLicense): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        let BREAK: string = "<br/>"
         stringBuffer.append("License Id: ")
-        stringBuffer.append(self.getLicenseId())
+        stringBuffer.append(this.getLicenseId())
         stringBuffer.append(BREAK)
         stringBuffer.append("Is Valid: ")
-        stringBuffer.appendboolean(self.isValid())
+        stringBuffer.appendboolean(this.isValid())
         stringBuffer.append(BREAK)
         stringBuffer.append("Keys: ")
-        stringBuffer.append(str(self.hashtable))
+        stringBuffer.append(this.hashtable.toString())
         stringBuffer.append(BREAK)
-        serverVector: BasicArrayList = self.getServers()
-        size: int = serverVector.size()
-        for index in range(0, size):
-            nextServerString: str = serverVector.get(index)
-            stringBuffer.append("Server: ")
-            stringBuffer.append(nextServerString)
-            stringBuffer.append(BREAK)
-        return str(stringBuffer)
+        var serverVector: BasicArrayList = this.getServers()
+        var size: int32 = serverVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var nextServerString: string = jstr(serverVector.get(index))
+                stringBuffer.append("Server: ")
+                stringBuffer.append(nextServerString)
+                stringBuffer.append(BREAK)
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method setSpecial*(this: AbeClientLicense, special: string) {.base.} =
+        this.special = special
 
-    def setSpecial(self, special: str) -> None:
-        self.special = special
-    
+method getSpecial*(this: AbeClientLicense): string {.discardable.} =
+        return this.special
 
-    def getSpecial(self) -> str:
-        return self.special
-    
+method getLicenseType*(this: AbeClientLicense): LicenseType {.discardable.} =
+        return this.licenseType
 
-    def getLicenseType(self) -> LicenseType:
-        return self.licenseType
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+when defined(jStaticCheck):
+    proc jStaticCheckAbeClientLicense() {.used.} =
+        discard AbeClientLicense.hasRequiredKeys(default(ABHashtable))
 
 

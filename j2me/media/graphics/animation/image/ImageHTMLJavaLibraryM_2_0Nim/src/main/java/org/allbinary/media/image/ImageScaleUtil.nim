@@ -1,100 +1,112 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/image/ImageCache as ImageCacheModule
+export ImageCacheModule
+import playn/html/HTMLPlaynUtil as HTMLPlaynUtilModule
+export HTMLPlaynUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageScaleUtil* = ref object of JObject
+        playnUtil*: HTMLPlaynUtil
+
+proc newImageScaleUtil*(): ImageScaleUtil
+proc initImageScaleUtil*(this: ImageScaleUtil)
+proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.}
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.}
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.}
+method createImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleX: float32, scaleY: float32, cached: bool): Image {.base, discardable.}
+method createImageInternal*(this: ImageScaleUtil, originalImage: Image, scaleX: float32, scaleY: float32): Image {.base, discardable.}
+
+import org/microemu/device/playn/PlaynImmutableImage as PlaynImmutableImageModule
+export PlaynImmutableImageModule
+import org/microemu/device/playn/PlaynMutableImage as PlaynMutableImageModule
+export PlaynMutableImageModule
+import playn/core/Canvas as CanvasModule
+export CanvasModule
+import playn/core/CoreImage as CoreImageModule
+export CoreImageModule
+import playn/core/ImageImpl as ImageImplModule
+export ImageImplModule
+import org/allbinary/media/image/ImageCreationUtil as ImageCreationUtilModule
+export ImageCreationUtilModule
+
+var ImageScaleUtil_instanceValue: ImageScaleUtil
+var ImageScaleUtil_instanceSet = false
+proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =
+    if not ImageScaleUtil_instanceSet:
+        ImageScaleUtil_instanceSet = true
+        ImageScaleUtil_instanceValue = newImageScaleUtil()
+    ImageScaleUtil_instanceValue
 
 
-class ImageScaleUtil:
-    instance: ImageScaleUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageScaleUtil(this: ImageScaleUtil) =
+    this.playnUtil = HTMLPlaynUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from playn.html.HTMLPlaynUtil import HTMLPlaynUtil
-        self.playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> ImageScaleUtil:
+proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.} =
         return ImageScaleUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageScaleUtil*(this: ImageScaleUtil) =
+        this.initFieldsImageScaleUtil()
+        discard
 
-    # throws Exception
-    def createImage2(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.ImageCache import ImageCache
-        return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, True)
-    
+proc newImageScaleUtil*(): ImageScaleUtil =
+    result = ImageScaleUtil()
+    initImageScaleUtil(result)
 
-    # throws Exception
-    def createImage3(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool, mutable: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.ImageCache import ImageCache
-        scaleX: float = scaleNominatorX / scaleDenominatorX
-        scaleY: float = scaleNominatorY / scaleDenominatorY
-        return self.createImage(imageCache, originalImage, scaleX, scaleY, cached)
-    
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.} =
+        return this.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
 
-    # throws Exception
-    def createImage(self, imageCache: ImageCache, originalImage: Image, scaleX: float, scaleY: float, cached: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.ImageCache import ImageCache
-        return self.createImageInternal(originalImage, scaleX, scaleY)
-    
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.} =
+        let scaleX: float32 = scaleNominatorX / scaleDenominatorX
+        let scaleY: float32 = scaleNominatorY / scaleDenominatorY
+        return this.createImage(imageCache, originalImage, scaleX, scaleY, cached)
 
-    # throws Exception
-    def createImageInternal(self, originalImage: Image, scaleX: float, scaleY: float) -> Image:
-        from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
-        from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        from playn.core.Canvas import Canvas
-        from playn.core.CoreImage import CoreImage
-        from playn.core.ImageImpl import ImageImpl
-        image: Image = ImageCreationUtil.getInstance().createImageWH(int((originalImage.getWidth() * scaleX)), int((originalImage.getHeight() * scaleY)))
+method createImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleX: float32, scaleY: float32, cached: bool): Image {.base, discardable.} =
+        return this.createImageInternal(originalImage, scaleX, scaleY)
+
+method createImageInternal*(this: ImageScaleUtil, originalImage: Image, scaleX: float32, scaleY: float32): Image {.base, discardable.} =
+        let image: Image = ImageCreationUtil.getInstance().createImageWH(jToInt32(float64((float32(float32(originalImage.getWidth())) * scaleX))), jToInt32(float64((float32(float32(originalImage.getHeight())) * scaleY))))
         if image.isMutable():
-            originalPlayNImage: CoreImage = None
+            var originalPlayNImage: CoreImage = nil
             if originalImage.isMutable():
-                originalHTMLImage: PlaynMutableImage = originalImage
-                originalPlayNImage = originalHTMLImage.getImage()
+                let originalHTMLImage: PlaynMutableImage = PlaynMutableImage(JObject(originalImage))
+                originalPlayNImage = CoreImage(JObject(originalHTMLImage.getImage()))
+                discard
             else:
-                originalHTMLImage: PlaynImmutableImage = originalImage
-                originalPlayNImage = originalHTMLImage.getImage()
-            htmlImage: PlaynMutableImage = image
-            canvasImage: ImageImpl = htmlImage.getImage()
-            canvas: Canvas = self.playnUtil.getCanvas(canvasImage)
+                let originalHTMLImage: PlaynImmutableImage = PlaynImmutableImage(JObject(originalImage))
+                originalPlayNImage = CoreImage(JObject(originalHTMLImage.getImage()))
+            let htmlImage: PlaynMutableImage = PlaynMutableImage(JObject(image))
+            let canvasImage: ImageImpl = ImageImpl(JObject(htmlImage.getImage()))
+            let canvas: Canvas = this.playnUtil.getCanvas(canvasImage)
             canvas.drawScale(originalPlayNImage, 0, 0, image.getWidth(), image.getHeight(), 0, 0, originalImage.getWidth(), originalImage.getHeight())
             return image
         else:
-            raise Exception("Not Mutable")
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.image.ImageCache import ImageCache
-# from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
-# from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-# from playn.core.Canvas import Canvas
-# from playn.core.CoreImage import CoreImage
-# from playn.core.ImageImpl import ImageImpl
-# from playn.html.HTMLPlaynUtil import HTMLPlaynUtil
+            raise newJException("Exception", "Not Mutable")
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageScaleUtil() {.used.} =
+        discard ImageScaleUtil.getInstance()
+        discard ImageScaleUtil.instance
 
-def _ImageScaleUtil_instance() -> object:
-    return ImageScaleUtil()
-
-lazy_static(ImageScaleUtil, "instance", _ImageScaleUtil_instance)
 

@@ -26,6 +26,7 @@ method getURL*(this: XmlRpcClient): URL {.base, discardable.}
 method setBasicAuthentication*(this: XmlRpcClient, user: string, password: string) {.base.}
 method execute*(this: XmlRpcClient, `method`: string, params: BasicArrayList): JObject {.discardable.}
 method executeWithCrypt*(this: XmlRpcClient, `method`: string, params: BasicArrayList, cryptInterface: CryptInterface): JObject {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/apache/xmlrpc/XmlRpcException as XmlRpcExceptionModule

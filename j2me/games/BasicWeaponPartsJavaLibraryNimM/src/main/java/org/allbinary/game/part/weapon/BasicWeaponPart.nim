@@ -59,6 +59,7 @@ method paint*(this: BasicWeaponPart, graphics: Graphics)
 method paintThreed*(this: BasicWeaponPart, graphics: Graphics)
 method getWeaponProperties*(this: BasicWeaponPart): WeaponProperties {.base, discardable.}
 method setWeaponProperties*(this: BasicWeaponPart, weaponProperties: WeaponProperties) {.base.}
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/game/score/NoScoreable as NoScoreableModule
@@ -75,6 +76,7 @@ proc NULL_BASIC_WEAPON_PART*(t: typedesc[BasicWeaponPart]): BasicWeaponPart =
         BasicWeaponPart_NULL_BASIC_WEAPON_PARTSet = true
         BasicWeaponPart_NULL_BASIC_WEAPON_PARTValue = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance().getInstance(0))
     BasicWeaponPart_NULL_BASIC_WEAPON_PARTValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicWeaponPart(this: BasicWeaponPart) =
@@ -135,4 +137,10 @@ method getWeaponProperties*(this: BasicWeaponPart): WeaponProperties {.base, dis
 
 method setWeaponProperties*(this: BasicWeaponPart, weaponProperties: WeaponProperties) {.base.} =
         this.weaponProperties = weaponProperties
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicWeaponPart() {.used.} =
+        discard BasicWeaponPart.createBasicWeaponPart(default(Animation))
+        discard BasicWeaponPart.NULL_BASIC_WEAPON_PART
+
 

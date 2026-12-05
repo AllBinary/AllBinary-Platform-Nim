@@ -1,50 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+
+type
+    CreateUserFactory* = ref object of JObject
+
+proc newCreateUserFactory*(): CreateUserFactory
+proc initCreateUserFactory*(this: CreateUserFactory)
+proc getInstance*(t: typedesc[CreateUserFactory], hashMap: HashMap): UserInterface {.discardable.}
+
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/business/user/role/UserRoleB as UserRoleBModule
+export UserRoleBModule
+import org/allbinary/business/user/role/UserRoleData as UserRoleDataModule
+export UserRoleDataModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
 
 
+proc initCreateUserFactory*(this: CreateUserFactory) =
+        discard
+        discard
 
-class CreateUserFactory:
-    
+proc newCreateUserFactory*(): CreateUserFactory =
+    result = CreateUserFactory()
+    initCreateUserFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getInstance(hashMap: HashMap) -> UserInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.role.UserRole import UserRole
-        from org.allbinary.business.user.role.UserRoleB import UserRoleB
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        if hashMap is not None:
-            roleString: str = hashMap.get(str(UserRoleData.NAME))
-            if not StringValidationUtil.getInstance().isEmpty(roleString):
-                role: UserRole = UserRoleB.getRole(roleString)
+proc getInstance*(t: typedesc[CreateUserFactory], hashMap: HashMap): UserInterface {.discardable.} =
+        if (not jIsNil(hashMap)):
+            var roleString: string = jstr(hashMap.get(UserRoleData.NAME.toString()))
+            if (not StringValidationUtil.getInstance().isEmpty(roleString)):
+                var role: UserRole = UserRoleB.getRole(roleString)
                 return role.getUserFactory().getInstance(hashMap)
             else:
-                raise Exception("No Role Specified")
+                raise newJException("Exception", "No Role Specified")
         else:
-            raise Exception("Null HashMap")
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.role.UserRole import UserRole
-# from org.allbinary.business.user.role.UserRoleB import UserRoleB
-# from org.allbinary.business.user.role.UserRoleData import UserRoleData
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+            raise newJException("Exception", "Null HashMap")
+
+when defined(jStaticCheck):
+    proc jStaticCheckCreateUserFactory() {.used.} =
+        discard CreateUserFactory.getInstance(default(HashMap))
 
 

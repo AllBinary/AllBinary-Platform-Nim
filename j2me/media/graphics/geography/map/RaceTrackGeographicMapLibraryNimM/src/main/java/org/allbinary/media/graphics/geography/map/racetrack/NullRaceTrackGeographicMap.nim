@@ -134,3 +134,8 @@ method getRaceTrackData*(this: NullRaceTrackGeographicMap): RaceTrackData {.disc
 method setRaceTrackData*(this: NullRaceTrackGeographicMap, raceTrackData: RaceTrackData) =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullRaceTrackGeographicMap() {.used.} =
+        discard NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAPStatic
+
+

@@ -29,6 +29,7 @@ proc newAbFileNativeUtil*(): AbFileNativeUtil
 proc get*(t: typedesc[AbFileNativeUtil], file: AbFile): JFile {.discardable.}
 
 
+
 proc initAbFileNativeUtil*(this: AbFileNativeUtil) =
     discard
 
@@ -38,4 +39,9 @@ proc newAbFileNativeUtil*(): AbFileNativeUtil =
 
 proc get*(t: typedesc[AbFileNativeUtil], file: AbFile): JFile {.discardable.} =
         return file.getFile()
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbFileNativeUtil() {.used.} =
+        discard AbFileNativeUtil.get(default(AbFile))
+
 

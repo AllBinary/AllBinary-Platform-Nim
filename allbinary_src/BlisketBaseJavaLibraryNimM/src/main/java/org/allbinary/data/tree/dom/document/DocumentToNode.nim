@@ -1,63 +1,119 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom.document
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    DocumentToNode* = ref object of JObject
+
+proc newDocumentToNode*(): DocumentToNode
+proc initDocumentToNode*(this: DocumentToNode)
+proc convertDocumentToNodeString*(t: typedesc[DocumentToNode], documentString: string): string {.discardable.}
+proc removeXmlDefinitionFromDocumentString*(t: typedesc[DocumentToNode], documentString: string): string {.discardable.}
+proc remove*(t: typedesc[DocumentToNode], documentString: string, start: string, `end`: string): string {.discardable.}
+
+var DocumentToNode_XMLROOTValue: string
+var DocumentToNode_XMLROOTSet = false
+proc XMLROOT*(t: typedesc[DocumentToNode]): string =
+    if not DocumentToNode_XMLROOTSet:
+        DocumentToNode_XMLROOTSet = true
+        DocumentToNode_XMLROOTValue = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+    DocumentToNode_XMLROOTValue
+
+var DocumentToNode_XMLROOTSTARTValue: string
+var DocumentToNode_XMLROOTSTARTSet = false
+proc XMLROOTSTART*(t: typedesc[DocumentToNode]): string =
+    if not DocumentToNode_XMLROOTSTARTSet:
+        DocumentToNode_XMLROOTSTARTSet = true
+        DocumentToNode_XMLROOTSTARTValue = "<?xml"
+    DocumentToNode_XMLROOTSTARTValue
+
+var DocumentToNode_XMLROOTENDValue: string
+var DocumentToNode_XMLROOTENDSet = false
+proc XMLROOTEND*(t: typedesc[DocumentToNode]): string =
+    if not DocumentToNode_XMLROOTENDSet:
+        DocumentToNode_XMLROOTENDSet = true
+        DocumentToNode_XMLROOTENDValue = "?>"
+    DocumentToNode_XMLROOTENDValue
+
+var DocumentToNode_XMLJSPROOTSTARTValue: string
+var DocumentToNode_XMLJSPROOTSTARTSet = false
+proc XMLJSPROOTSTART*(t: typedesc[DocumentToNode]): string =
+    if not DocumentToNode_XMLJSPROOTSTARTSet:
+        DocumentToNode_XMLJSPROOTSTARTSet = true
+        DocumentToNode_XMLJSPROOTSTARTValue = "<jsp:root"
+    DocumentToNode_XMLJSPROOTSTARTValue
+
+var DocumentToNode_XMLENDValue: string
+var DocumentToNode_XMLENDSet = false
+proc XMLEND*(t: typedesc[DocumentToNode]): string =
+    if not DocumentToNode_XMLENDSet:
+        DocumentToNode_XMLENDSet = true
+        DocumentToNode_XMLENDValue = ">"
+    DocumentToNode_XMLENDValue
+
+var DocumentToNode_XMLJSPROOTENDSTARTValue: string
+var DocumentToNode_XMLJSPROOTENDSTARTSet = false
+proc XMLJSPROOTENDSTART*(t: typedesc[DocumentToNode]): string =
+    if not DocumentToNode_XMLJSPROOTENDSTARTSet:
+        DocumentToNode_XMLJSPROOTENDSTARTSet = true
+        DocumentToNode_XMLJSPROOTENDSTARTValue = "</jsp:root"
+    DocumentToNode_XMLJSPROOTENDSTARTValue
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
 
 
+proc initDocumentToNode*(this: DocumentToNode) =
+        discard
+        discard
 
-class DocumentToNode:
-    XMLROOT: str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-    XMLROOTSTART: str = "<?xml"
-    XMLROOTEND: str = "?>"
-    XMLJSPROOTSTART: str = "<jsp:root"
-    XMLEND: str = ">"
-    XMLJSPROOTENDSTART: str = "</jsp:root"
-    
+proc newDocumentToNode*(): DocumentToNode =
+    result = DocumentToNode()
+    initDocumentToNode(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def convertDocumentToNodeString(documentString: str) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
+proc convertDocumentToNodeString*(t: typedesc[DocumentToNode], documentString: string): string {.discardable.} =
+        var documentString = documentString
         documentString = DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTSTART, DocumentToNode.XMLEND)
         documentString = DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTENDSTART, DocumentToNode.XMLEND)
-        replaceXmlRoot: Replace = Replace(DocumentToNode.XMLROOT, StringUtil.getInstance().EMPTY_STRING)
+        var replaceXmlRoot: Replace = newReplace(DocumentToNode.XMLROOT, StringUtil.getInstance().EMPTY_STRING)
         return replaceXmlRoot.all(documentString)
-    
 
-    @staticmethod
-    def removeXmlDefinitionFromDocumentString(documentString: str) -> str:
+proc removeXmlDefinitionFromDocumentString*(t: typedesc[DocumentToNode], documentString: string): string {.discardable.} =
         return DocumentToNode.remove(documentString, DocumentToNode.XMLROOTSTART, DocumentToNode.XMLROOTEND)
-    
 
-    @staticmethod
-    def remove(documentString: str, start: str, end: str) -> str:
-        startIndex: int = 0
-        while ((startIndex := documentString.find(start))) != -1:
+proc remove*(t: typedesc[DocumentToNode], documentString: string, start: string, `end`: string): string {.discardable.} =
+        var startIndex: int32 = 0
+        while (jAssign(startIndex, jIndexOf(documentString, start))) != -1:
             if startIndex >= 0:
-                endIndex: int = documentString.find(end, startIndex)
+                var endIndex: int32 = jIndexOf(documentString, `end`, startIndex)
                 if endIndex >= 0:
-                    startString: str = documentString[0:startIndex]
-                    resultString: str = documentString[endIndex + 1:]
-                    return startString + resultString
+                    var startString: string = jSubstring(documentString, 0, startIndex)
+                    var resultString: string = jSubstring(documentString, endIndex +% 1)
+                    return jstr(startString) & jstr(resultString)
         return documentString
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
+
+when defined(jStaticCheck):
+    proc jStaticCheckDocumentToNode() {.used.} =
+        discard DocumentToNode.convertDocumentToNodeString(default(string))
+        discard DocumentToNode.removeXmlDefinitionFromDocumentString(default(string))
+        discard DocumentToNode.remove(default(string), default(string), default(string))
 
 

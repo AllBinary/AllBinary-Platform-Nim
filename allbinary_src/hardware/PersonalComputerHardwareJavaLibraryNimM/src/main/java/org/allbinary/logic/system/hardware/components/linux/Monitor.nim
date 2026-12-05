@@ -1,43 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/MonitorInterface as MonitorInterfaceModule
+export MonitorInterfaceModule
 
-from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-from org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface import MonitorInterface
+type
+    Monitor* = ref object of HardwareComponentInterface
+        data*: string
+
+converter jAsMonitorInterface*(value: Monitor): MonitorInterface = cast[MonitorInterface](value)
+proc newMonitor*(data: string): Monitor
+proc initMonitor*(this: Monitor, data: string)
+method compareTo*(this: Monitor, componentInterface: HardwareComponentInterface): bool {.discardable.}
+method toString*(this: Monitor): string {.discardable.}
 
 
-class Monitor(HardwareComponentInterface, MonitorInterface):
 
-    def _init_fields(self) -> None:
-        self.data: str = None
+# Java field initializers run after the base initializer
+proc initFieldsMonitor(this: Monitor) =
     
+    discard
 
-    def __init__(self, data: str) -> None:
-        self._init_fields()
-        self.data = data
-    
+proc initMonitor*(this: Monitor, data: string) =
+        this.initFieldsMonitor()
+        this.data = data
 
-    def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
-        return True
-    
+proc newMonitor*(data: string): Monitor =
+    result = Monitor()
+    initMonitor(result, data)
 
-    def toString(self) -> str:
-        return self.data
+method compareTo*(this: Monitor, componentInterface: HardwareComponentInterface): bool {.discardable.} =
+        return true
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: Monitor): string {.discardable.} =
+        return this.data
 

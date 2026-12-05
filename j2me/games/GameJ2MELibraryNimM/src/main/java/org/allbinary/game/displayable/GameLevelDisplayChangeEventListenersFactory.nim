@@ -30,6 +30,7 @@ proc newGameLevelDisplayChangeEventListenersFactory*(): GameLevelDisplayChangeEv
 proc getInstance*(t: typedesc[GameLevelDisplayChangeEventListenersFactory]): GameLevelDisplayChangeEventListenersFactory {.discardable.}
 method add*(this: GameLevelDisplayChangeEventListenersFactory, displayChangeEventListener: DisplayChangeEventListener) {.base.}
 method clear*(this: GameLevelDisplayChangeEventListenersFactory) {.base.}
+
 import org/allbinary/graphics/displayable/event/DisplayChangeEventHandler as DisplayChangeEventHandlerModule
 export DisplayChangeEventHandlerModule
 import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[GameLevelDisplayChangeEventListenersFactory]): GameLe
         GameLevelDisplayChangeEventListenersFactory_instanceSet = true
         GameLevelDisplayChangeEventListenersFactory_instanceValue = newGameLevelDisplayChangeEventListenersFactory()
     GameLevelDisplayChangeEventListenersFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameLevelDisplayChangeEventListenersFactory(this: GameLevelDisplayChangeEventListenersFactory) =
@@ -73,4 +75,10 @@ method clear*(this: GameLevelDisplayChangeEventListenersFactory) {.base.} =
                 displayChangeEventListener = DisplayChangeEventListener(JObject(this.list.objectArray[index]))
                 displayChangeEventHandler.removeListener(displayChangeEventListener)
         this.list.clear()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameLevelDisplayChangeEventListenersFactory() {.used.} =
+        discard GameLevelDisplayChangeEventListenersFactory.getInstance()
+        discard GameLevelDisplayChangeEventListenersFactory.instance
+
 

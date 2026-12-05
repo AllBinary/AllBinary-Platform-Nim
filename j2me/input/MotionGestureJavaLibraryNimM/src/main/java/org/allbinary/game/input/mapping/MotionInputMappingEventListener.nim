@@ -30,6 +30,7 @@ type
 proc newMotionInputMappingEventListener*(): MotionInputMappingEventListener
 method onEvent*(this: MotionInputMappingEventListener, eventObject: AllBinaryEventObject)
 method onInputMappingEvent*(this: MotionInputMappingEventListener, inputMappingEvent: InputMappingEvent)
+
 import org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEventFactory as GameKeyCompleteMotionGestureInputEventFactoryModule
 export GameKeyCompleteMotionGestureInputEventFactoryModule
 import org/allbinary/input/motion/button/BasicTouchInputFactory as BasicTouchInputFactoryModule

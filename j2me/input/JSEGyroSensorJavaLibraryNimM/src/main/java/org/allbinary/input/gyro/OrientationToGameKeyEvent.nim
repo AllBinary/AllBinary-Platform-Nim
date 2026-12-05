@@ -33,6 +33,7 @@ method setAllBinaryGyroSensor*(this: OrientationToGameKeyEvent, allBinaryGyroSen
 method getAllBinaryGyroSensor*(this: OrientationToGameKeyEvent): AllBinaryOrientationSensor {.base, discardable.}
 method process*(this: OrientationToGameKeyEvent) {.base.}
 method updateGameKeyEvents*(this: OrientationToGameKeyEvent, orientation: Orientation, yaw: int32, pitch: int32, roll: int32) {.base.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/SensorFeatureFactory as SensorFeatureFactoryModule
@@ -51,6 +52,7 @@ proc initOrientationToGameKeyEvent*(this: OrientationToGameKeyEvent) =
         this.initFieldsOrientationToGameKeyEvent()
         if Features.getInstance().isFeature(SensorFeatureFactory.getInstance().NO_ORIENTATION):
             this.allBinaryGyroSensor = newNoGyroSensor()
+            discard
         else:
             raise newJException("Exception", "Not Such Feature")
 

@@ -1,138 +1,179 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterface as PaymentTransactionInterfaceModule
+export PaymentTransactionInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PaymentTransactionInterfaceRequestFactory* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newPaymentTransactionInterfaceRequestFactory*(): PaymentTransactionInterfaceRequestFactory
+proc initPaymentTransactionInterfaceRequestFactory*(this: PaymentTransactionInterfaceRequestFactory)
+proc getInstance*(t: typedesc[PaymentTransactionInterfaceRequestFactory]): PaymentTransactionInterfaceRequestFactory {.discardable.}
+method getInstance*(this: PaymentTransactionInterfaceRequestFactory, transformInfoInterface: TransformInfoInterface): PaymentTransactionInterface {.base, discardable.}
+method generateFromTestData*(this: PaymentTransactionInterfaceRequestFactory, transformInfoInterface: TransformInfoInterface): PaymentTransactionInterface {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/address/StreetAddress as StreetAddressModule
+export StreetAddressModule
+import org/allbinary/business/user/commerce/inventory/basket/Basket as BasketModule
+export BasketModule
+import org/allbinary/business/user/commerce/inventory/order/OrderHistory as OrderHistoryModule
+export OrderHistoryModule
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/business/user/commerce/money/payment/Payment as PaymentModule
+export PaymentModule
+import org/allbinary/business/user/commerce/money/payment/PaymentData as PaymentDataModule
+export PaymentDataModule
+import org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData as PaymentGatewayDataModule
+export PaymentGatewayDataModule
+import org/allbinary/business/user/commerce/money/payment/types/TenderTypeFactory as TenderTypeFactoryModule
+export TenderTypeFactoryModule
+import org/allbinary/business/user/commerce/money/payment/types/TransactionTypeFactory as TransactionTypeFactoryModule
+export TransactionTypeFactoryModule
+import org/allbinary/data/generator/OrderIdGenerator as OrderIdGeneratorModule
+export OrderIdGeneratorModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory as OrderHistoryEntityFactoryModule
+export OrderHistoryEntityFactoryModule
+import org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityInterface as OrderHistoryEntityInterfaceModule
+export OrderHistoryEntityInterfaceModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterfaceFactory as PaymentTransactionInterfaceFactoryModule
+export PaymentTransactionInterfaceFactoryModule
+
+var PaymentTransactionInterfaceRequestFactory_instanceValue: PaymentTransactionInterfaceRequestFactory
+var PaymentTransactionInterfaceRequestFactory_instanceSet = false
+proc instance*(t: typedesc[PaymentTransactionInterfaceRequestFactory]): PaymentTransactionInterfaceRequestFactory =
+    if not PaymentTransactionInterfaceRequestFactory_instanceSet:
+        PaymentTransactionInterfaceRequestFactory_instanceSet = true
+        PaymentTransactionInterfaceRequestFactory_instanceValue = newPaymentTransactionInterfaceRequestFactory()
+    PaymentTransactionInterfaceRequestFactory_instanceValue
 
 
-class PaymentTransactionInterfaceRequestFactory:
-    instance: PaymentTransactionInterfaceRequestFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentTransactionInterfaceRequestFactory(this: PaymentTransactionInterfaceRequestFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> PaymentTransactionInterfaceRequestFactory:
+proc getInstance*(t: typedesc[PaymentTransactionInterfaceRequestFactory]): PaymentTransactionInterfaceRequestFactory {.discardable.} =
         return PaymentTransactionInterfaceRequestFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initPaymentTransactionInterfaceRequestFactory*(this: PaymentTransactionInterfaceRequestFactory) =
+        this.initFieldsPaymentTransactionInterfaceRequestFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, transformInfoInterface: TransformInfoInterface) -> PaymentTransactionInterface:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory import PaymentTransactionInterfaceFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        from org.allbinary.business.user.commerce.money.payment.types.TenderTypeFactory import TenderTypeFactory
-        from org.allbinary.business.user.commerce.money.payment.types.TransactionTypeFactory import TransactionTypeFactory
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-        from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface import OrderHistoryEntityInterface
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+proc newPaymentTransactionInterfaceRequestFactory*(): PaymentTransactionInterfaceRequestFactory =
+    result = PaymentTransactionInterfaceRequestFactory()
+    initPaymentTransactionInterfaceRequestFactory(result)
+
+method getInstance*(this: PaymentTransactionInterfaceRequestFactory, transformInfoInterface: TransformInfoInterface): PaymentTransactionInterface {.base, discardable.} =
         try:
-            httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface
-            pageContext: PageContext = httpTransformInfoInterface.getPageContext()
-            httpServletRequest: HttpServletRequest = pageContext.getRequest()
-            command: str = httpServletRequest.getParameter(org.allbinary.globals.GLOBALS2.ADMINCOMMAND)
-            if command is not None and ((command > org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) - (command < org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR)) == 0:
-                return self.generateFromTestData(transformInfoInterface)
+            var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
+            var pageContext: PageContext = httpTransformInfoInterface.getPageContext()
+            var httpServletRequest: HttpServletRequest = HttpServletRequest(JObject(pageContext.getRequest()))
+            var command: string = httpServletRequest.getParameter(GLOBALS2.ADMINCOMMAND)
+            if (not jIsNil(command)) and jCompareTo(command, GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
+                return this.generateFromTestData(transformInfoInterface)
             else:
-                propertiesHashMap: HashMap = httpTransformInfoInterface.getPropertiesHashMap()
-                weblisketSession: WeblisketSession = WeblisketSession(propertiesHashMap, pageContext)
-                storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
-                order: OrderInterface = weblisketSession.getOrder()
-                orderId: str = order.getId()
-                orderHistoryEntityInterface: OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
-                orderReview: OrderHistory = orderHistoryEntityInterface.getOrder(orderId)
-                orderPaymentInfo: Payment = orderReview.getPaymentInfo()
-                orderPaymentInfo.setTransactionType(str(TransactionTypeFactory.getInstance().SALE))
-                orderPaymentInfo.setTenderType(str(TenderTypeFactory.getInstance().CREDITCARD))
+                var propertiesHashMap: HashMap = httpTransformInfoInterface.getPropertiesHashMap()
+                var weblisketSession: WeblisketSession = newWeblisketSession(propertiesHashMap, pageContext)
+                var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
+                var order: OrderInterface = weblisketSession.getOrder()
+                var orderId: string = order.getId()
+                var orderHistoryEntityInterface: OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
+                var orderReview: OrderHistory = orderHistoryEntityInterface.getOrder(orderId)
+                var orderPaymentInfo: Payment = orderReview.getPaymentInfo()
+                orderPaymentInfo.setTransactionType(TransactionTypeFactory.getInstance().SALE.toString())
+                orderPaymentInfo.setTenderType(TenderTypeFactory.getInstance().CREDITCARD.toString())
                 orderReview.setPaymentInfo(orderPaymentInfo)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENT):
-                    self.logUtil.putF(orderReview.getId(), self, "getPaymentTransactionInterface()")
-                paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstance(orderReview)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
+                    this.logUtil.putF(orderReview.getId(), this, "getPaymentTransactionInterface()")
+                var paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstance(orderReview)
                 return paymentTransactionInterface
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENTERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getPaymentTransactionInterface()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getPaymentTransactionInterface()", e)
             raise e
-    
 
-    # throws Exception
-    def generateFromTestData(self, transformInfoInterface: TransformInfoInterface) -> PaymentTransactionInterface:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory import PaymentTransactionInterfaceFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.address.StreetAddress import StreetAddress
-        from org.allbinary.business.user.commerce.inventory.basket.Basket import Basket
-        from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-        from org.allbinary.data.generator.OrderIdGenerator import OrderIdGenerator
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+method generateFromTestData*(this: PaymentTransactionInterfaceRequestFactory, transformInfoInterface: TransformInfoInterface): PaymentTransactionInterface {.base, discardable.} =
         try:
-            httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface
-            propertiesHashMap: HashMap = httpTransformInfoInterface.getPropertiesHashMap()
-            pageContext: PageContext = httpTransformInfoInterface.getPageContext()
-            weblisketSession: WeblisketSession = WeblisketSession(propertiesHashMap, pageContext)
-            storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
-            httpServletRequest: HttpServletRequest = pageContext.getRequest()
-            gatewayName: str = weblisketSession.getPaymentMethod()
+            var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
+            var propertiesHashMap: HashMap = httpTransformInfoInterface.getPropertiesHashMap()
+            var pageContext: PageContext = httpTransformInfoInterface.getPageContext()
+            var weblisketSession: WeblisketSession = newWeblisketSession(propertiesHashMap, pageContext)
+            var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
+            var httpServletRequest: HttpServletRequest = HttpServletRequest(JObject(pageContext.getRequest()))
+            var gatewayName: string = jstr(weblisketSession.getPaymentMethod())
             if StringValidationUtil.getInstance().isEmpty(gatewayName):
-                gatewayName = httpServletRequest.getParameter(str(PaymentGatewayData.NAME))
-            transactionType: str = httpServletRequest.getParameter(PaymentData.TRANSACTIONTYPE)
-            tenderType: str = httpServletRequest.getParameter(PaymentData.TENDERTYPE)
-            payment: Payment = Payment()
+                gatewayName = httpServletRequest.getParameter(PaymentGatewayData.NAME.toString())
+            var transactionType: string = httpServletRequest.getParameter(PaymentData.TRANSACTIONTYPE)
+            var tenderType: string = httpServletRequest.getParameter(PaymentData.TENDERTYPE)
+            var payment: Payment = newPayment()
             payment.setTransactionType(transactionType)
             payment.setTenderType(tenderType)
-            orderReview: OrderHistory = OrderHistory(Basket())
+            var orderReview: OrderHistory = newOrderHistory(newBasket())
             orderReview.setStoreName(storeFrontInterface.getName())
             orderReview.setPaymentMethod(gatewayName)
             orderReview.setUserName("testing")
-            orderId: str = httpServletRequest.getParameter("orderNumber")
-            if orderId is None or ((orderId > StringUtil.getInstance().EMPTY_STRING) - (orderId < StringUtil.getInstance().EMPTY_STRING)) == 0:
-                orderId = OrderIdGenerator().getNext()
+            var orderId: string = httpServletRequest.getParameter("orderNumber")
+            if (jIsNil(orderId)) or jCompareTo(orderId, StringUtil.getInstance().EMPTY_STRING) == 0:
+                orderId = newOrderIdGenerator().getNext()
                 orderReview.setId(orderId)
-                account: str = httpServletRequest.getParameter("account")
-                expirationDate: str = httpServletRequest.getParameter("expirationDate")
-                checkNumber: str = httpServletRequest.getParameter("checkNumber")
-                driversLicense: str = httpServletRequest.getParameter("driversLicense")
-                magneticInkCheckReader: str = httpServletRequest.getParameter("magneticInkCheckReader")
-                aba: str = httpServletRequest.getParameter("aba")
-                accountType: str = httpServletRequest.getParameter("accountType")
-                name: str = httpServletRequest.getParameter("name")
+                var account: string = httpServletRequest.getParameter("account")
+                var expirationDate: string = httpServletRequest.getParameter("expirationDate")
+                var checkNumber: string = httpServletRequest.getParameter("checkNumber")
+                var driversLicense: string = httpServletRequest.getParameter("driversLicense")
+                var magneticInkCheckReader: string = httpServletRequest.getParameter("magneticInkCheckReader")
+                var aba: string = httpServletRequest.getParameter("aba")
+                var accountType: string = httpServletRequest.getParameter("accountType")
+                var name: string = httpServletRequest.getParameter("name")
                 payment.setName(name)
                 payment.setNumber(account)
                 payment.setExpiration(expirationDate)
@@ -141,58 +182,35 @@ class PaymentTransactionInterfaceRequestFactory:
                 payment.setMagneticInkCheckReader(magneticInkCheckReader)
                 payment.setAba(aba)
                 payment.setAccountType(accountType)
-                street: str = httpServletRequest.getParameter("street")
-                city: str = httpServletRequest.getParameter("city")
-                state: str = httpServletRequest.getParameter("state")
-                zip: str = httpServletRequest.getParameter("zip")
-                streetAddress: StreetAddress = StreetAddress()
+                var street: string = httpServletRequest.getParameter("street")
+                var city: string = httpServletRequest.getParameter("city")
+                var state: string = httpServletRequest.getParameter("state")
+                var zip: string = httpServletRequest.getParameter("zip")
+                var streetAddress: StreetAddress = newStreetAddress()
                 streetAddress.setName(name)
                 streetAddress.setStreet(street)
                 streetAddress.setCity(city)
                 streetAddress.setState(state)
                 streetAddress.setCode(zip)
-                email: str = httpServletRequest.getParameter("email")
-                amount: str = httpServletRequest.getParameter("amount")
-                orderReview.setTotal(Money(amount))
+                var email: string = httpServletRequest.getParameter("email")
+                var amount: string = httpServletRequest.getParameter("amount")
+                orderReview.setTotal(newMoney(amount))
                 orderReview.setBillingAddress(streetAddress)
+                discard
             else:
                 orderReview.setId(orderId)
             orderReview.setPaymentInfo(payment)
-            paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstance(orderReview)
+            var paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstance(orderReview)
             return paymentTransactionInterface
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENTERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "generatePaymentTransactionInterfaceFromTestData()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "generatePaymentTransactionInterfaceFromTestData()", e)
             raise e
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.address.StreetAddress import StreetAddress
-# from org.allbinary.business.user.commerce.inventory.basket.Basket import Basket
-# from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.business.user.commerce.money.payment.Payment import Payment
-# from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-# from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData import PaymentGatewayData
-# from org.allbinary.business.user.commerce.money.payment.types.TenderTypeFactory import TenderTypeFactory
-# from org.allbinary.business.user.commerce.money.payment.types.TransactionTypeFactory import TransactionTypeFactory
-# from org.allbinary.data.generator.OrderIdGenerator import OrderIdGenerator
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory import OrderHistoryEntityFactory
-# from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface import OrderHistoryEntityInterface
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckPaymentTransactionInterfaceRequestFactory() {.used.} =
+        discard PaymentTransactionInterfaceRequestFactory.getInstance()
+        discard PaymentTransactionInterfaceRequestFactory.instance
 
-def _PaymentTransactionInterfaceRequestFactory_instance() -> object:
-    return PaymentTransactionInterfaceRequestFactory()
-
-lazy_static(PaymentTransactionInterfaceRequestFactory, "instance", _PaymentTransactionInterfaceRequestFactory_instance)
 

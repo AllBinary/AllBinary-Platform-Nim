@@ -29,6 +29,7 @@ proc newDragVelocityBehavior*(): DragVelocityBehavior
 method reduce*(this: DragVelocityBehavior, velocityProperties: BasicVelocityProperties, nominator: int32, denominator: int32)
 method reduceX*(this: DragVelocityBehavior, velocityProperties: BasicVelocityProperties, nominator: int32, denominator: int32)
 method reduceY*(this: DragVelocityBehavior, velocityProperties: BasicVelocityProperties, nominator: int32, denominator: int32)
+
 import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule
 export BasicDecimalModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[DragVelocityBehavior]): DragVelocityBehavior =
         DragVelocityBehavior_instanceSet = true
         DragVelocityBehavior_instanceValue = newDragVelocityBehavior()
     DragVelocityBehavior_instanceValue
+
 
 proc initDragVelocityBehavior*(this: DragVelocityBehavior) =
     initVelocityBehaviorBase(this)
@@ -68,6 +70,11 @@ method reduceY*(this: DragVelocityBehavior, velocityProperties: BasicVelocityPro
             let basicDecimal: BasicDecimal = velocityProperties.getVelocityYBasicDecimalP()
             basicDecimal.multiplyint(nominator)
             basicDecimal.divideint(denominator)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDragVelocityBehavior() {.used.} =
+        discard DragVelocityBehavior.instance
+
 
 when declared(newDragVelocityBehaviorHook0):
     newDragVelocityBehaviorHook0 = proc (): VelocityBehaviorBase = newDragVelocityBehavior()

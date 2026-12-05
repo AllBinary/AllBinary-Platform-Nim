@@ -72,3 +72,9 @@ method getForegroundColor*(this: ColorFromEventUtil, gameCanvasInterface: AllBin
             color = foregroundBasicColor
         return color
 
+when defined(jStaticCheck):
+    proc jStaticCheckColorFromEventUtil() {.used.} =
+        discard ColorFromEventUtil.getInstance()
+        discard ColorFromEventUtil.instance
+
+

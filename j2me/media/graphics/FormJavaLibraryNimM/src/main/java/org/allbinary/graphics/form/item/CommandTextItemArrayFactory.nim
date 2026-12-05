@@ -36,6 +36,7 @@ type
 proc newCommandTextItemArrayFactory*(visitorInterface: Visitor): CommandTextItemArrayFactory
 proc initCommandTextItemArrayFactory*(this: CommandTextItemArrayFactory, visitorInterface: Visitor)
 method getInstance*(this: CommandTextItemArrayFactory, vector: JObject, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): JArray[ABCustomItem] {.base, discardable.}
+
 import javax/microedition/lcdui/Command as CommandModule
 export CommandModule
 import javax/microedition/lcdui/ImageItem as ImageItemModule

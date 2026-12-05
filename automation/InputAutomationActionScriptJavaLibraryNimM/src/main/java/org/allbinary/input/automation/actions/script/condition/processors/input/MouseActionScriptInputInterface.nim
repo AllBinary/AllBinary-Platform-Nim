@@ -1,45 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/actions/script/condition/processors/input/ProfileActionScriptInputInterface as ProfileActionScriptInputInterfaceModule
+export ProfileActionScriptInputInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/Point as PointModule
+export PointModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface import ProfileActionScriptInputInterface
+type
+    MouseActionScriptInputInterface* = ref object of ProfileActionScriptInputInterface
+
+proc newMouseActionScriptInputInterface*(): MouseActionScriptInputInterface = MouseActionScriptInputInterface()
 
 
-# Java interface
-class MouseActionScriptInputInterface(ProfileActionScriptInputInterface):
-    
 
-    def setPoint(self, point: Point) -> None:
-        raise NotImplementedError()
-    
+method setPoint*(this: MouseActionScriptInputInterface, point: Point) =
+        raise newJException("AbstractMethodError", "setPoint")
 
-    def getPoint(self) -> Point:
-        raise NotImplementedError()
-    
+method getPoint*(this: MouseActionScriptInputInterface): Point {.discardable.} =
+        raise newJException("AbstractMethodError", "getPoint")
 
-    def getButtonClicks(self) -> int:
-        raise NotImplementedError()
-    
+method getButtonClicks*(this: MouseActionScriptInputInterface): int32 {.discardable.} =
+        raise newJException("AbstractMethodError", "getButtonClicks")
 
-    def setButtonClicks(self, buttons: int) -> None:
-        raise NotImplementedError()
-    
+method setButtonClicks*(this: MouseActionScriptInputInterface, buttons: int32) =
+        raise newJException("AbstractMethodError", "setButtonClicks")
 
-    def log(self) -> None:
-        raise NotImplementedError()
-# from java.awt import *
-
+method log*(this: MouseActionScriptInputInterface) =
+        raise newJException("AbstractMethodError", "log")
 

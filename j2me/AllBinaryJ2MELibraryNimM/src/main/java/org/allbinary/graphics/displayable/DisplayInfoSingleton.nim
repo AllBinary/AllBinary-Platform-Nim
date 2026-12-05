@@ -115,6 +115,7 @@ method getDisplayRatio*(this: DisplayInfoSingleton): float32 {.base, discardable
 method setOffset*(this: DisplayInfoSingleton, left: int32, top: int32) {.base.}
 method getxOffset*(this: DisplayInfoSingleton): int32 {.base, discardable.}
 method getyOffset*(this: DisplayInfoSingleton): int32 {.base, discardable.}
+
 import org/allbinary/AndroidUtil as AndroidUtilModule
 export AndroidUtilModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
@@ -143,6 +144,7 @@ proc SINGLETON*(t: typedesc[DisplayInfoSingleton]): DisplayInfoSingleton =
         DisplayInfoSingleton_SINGLETONSet = true
         DisplayInfoSingleton_SINGLETONValue = newDisplayInfoSingleton()
     DisplayInfoSingleton_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDisplayInfoSingleton(this: DisplayInfoSingleton) =
@@ -201,6 +203,7 @@ proc initDisplayInfoSingleton*(this: DisplayInfoSingleton) =
                 this.full[index] = 0
         if AndroidUtil.isAndroid():
             this.scaleLargestTo = 640'f32
+            discard
         else:
             this.scaleLargestTo = 1080'f32
 
@@ -243,25 +246,27 @@ method setLastSizeForce*(this: DisplayInfoSingleton, aLastWidth: int32, aLastHei
         if operatingSystemInterface.isScalable():
             if this.isPortraitWH(aLastWidth, aLastHeight):
                 if float32(aLastHeight) > this.scaleLargestTo:
-                    this.displayRatio = this.scaleLargestTo / float32(aLastHeight)
-                    this.ratio = float32(aLastHeight) / this.scaleLargestTo
+                    this.displayRatio = this.scaleLargestTo / float32(float32(aLastHeight))
+                    this.ratio = float32(float32(aLastHeight)) / this.scaleLargestTo
                     stringMaker.delete(0, stringMaker.length())
                     this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(this.displayRatio).toString(), this, this.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = jToInt32(float64((float32(aLastWidth) * this.displayRatio)))
-                    aLastHeight = jToInt32(float64((float32(aLastHeight) * this.displayRatio)))
+                    aLastWidth = jToInt32(float64((float32(float32(aLastWidth)) * this.displayRatio)))
+                    aLastHeight = jToInt32(float64((float32(float32(aLastHeight)) * this.displayRatio)))
                     this.scalableListener.scale(this.ratio)
+                    discard
                 else:
                     this.ratio = 1.0'f32
                     this.scalableListener.scale(this.ratio)
             else:
                 if float32(aLastWidth) > this.scaleLargestTo:
-                    this.displayRatio = this.scaleLargestTo / float32(aLastWidth)
-                    this.ratio = float32(aLastWidth) / this.scaleLargestTo
+                    this.displayRatio = this.scaleLargestTo / float32(float32(aLastWidth))
+                    this.ratio = float32(float32(aLastWidth)) / this.scaleLargestTo
                     stringMaker.delete(0, stringMaker.length())
                     this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(this.displayRatio).toString(), this, this.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = jToInt32(float64((float32(aLastWidth) * this.displayRatio)))
-                    aLastHeight = jToInt32(float64((float32(aLastHeight) * this.displayRatio)))
+                    aLastWidth = jToInt32(float64((float32(float32(aLastWidth)) * this.displayRatio)))
+                    aLastHeight = jToInt32(float64((float32(float32(aLastHeight)) * this.displayRatio)))
                     this.scalableListener.scale(this.ratio)
+                    discard
                 else:
                     this.ratio = 1.0'f32
                     this.scalableListener.scale(this.ratio)
@@ -336,25 +341,27 @@ method update*(this: DisplayInfoSingleton, displayable: Displayable, reason: str
                 if operatingSystemInterface.isScalable():
                     if this.isPortraitWH(aLastWidth, aLastHeight):
                         if float32(aLastHeight) > this.scaleLargestTo:
-                            this.displayRatio = this.scaleLargestTo / float32(aLastHeight)
-                            this.ratio = float32(aLastHeight) / this.scaleLargestTo
+                            this.displayRatio = this.scaleLargestTo / float32(float32(aLastHeight))
+                            this.ratio = float32(float32(aLastHeight)) / this.scaleLargestTo
                             stringMaker.delete(0, stringMaker.length())
                             this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(this.displayRatio).toString(), this, this.commonStrings.UPDATE)
-                            aLastWidth = jToInt32(float64((float32(aLastWidth) * this.displayRatio)))
-                            aLastHeight = jToInt32(float64((float32(aLastHeight) * this.displayRatio)))
+                            aLastWidth = jToInt32(float64((float32(float32(aLastWidth)) * this.displayRatio)))
+                            aLastHeight = jToInt32(float64((float32(float32(aLastHeight)) * this.displayRatio)))
                             this.scalableListener.scale(this.ratio)
+                            discard
                         else:
                             this.ratio = 1.0'f32
                             this.scalableListener.scale(this.ratio)
                     else:
                         if float32(aLastWidth) > this.scaleLargestTo:
-                            this.displayRatio = this.scaleLargestTo / float32(aLastWidth)
-                            this.ratio = float32(aLastWidth) / this.scaleLargestTo
+                            this.displayRatio = this.scaleLargestTo / float32(float32(aLastWidth))
+                            this.ratio = float32(float32(aLastWidth)) / this.scaleLargestTo
                             stringMaker.delete(0, stringMaker.length())
                             this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(this.displayRatio).toString(), this, this.commonStrings.UPDATE)
-                            aLastWidth = jToInt32(float64((float32(aLastWidth) * this.displayRatio)))
-                            aLastHeight = jToInt32(float64((float32(aLastHeight) * this.displayRatio)))
+                            aLastWidth = jToInt32(float64((float32(float32(aLastWidth)) * this.displayRatio)))
+                            aLastHeight = jToInt32(float64((float32(float32(aLastHeight)) * this.displayRatio)))
                             this.scalableListener.scale(this.ratio)
+                            discard
                         else:
                             this.ratio = 1.0'f32
                             this.scalableListener.scale(this.ratio)
@@ -462,4 +469,10 @@ method getxOffset*(this: DisplayInfoSingleton): int32 {.base, discardable.} =
 
 method getyOffset*(this: DisplayInfoSingleton): int32 {.base, discardable.} =
         return this.yOffset
+
+when defined(jStaticCheck):
+    proc jStaticCheckDisplayInfoSingleton() {.used.} =
+        discard DisplayInfoSingleton.getInstance()
+        discard DisplayInfoSingleton.SINGLETON
+
 

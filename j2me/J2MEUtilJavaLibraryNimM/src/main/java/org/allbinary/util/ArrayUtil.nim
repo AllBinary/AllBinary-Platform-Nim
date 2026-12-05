@@ -29,6 +29,7 @@ method flip*(this: ArrayUtil, intArray: JArray[int32], width: int32, height: int
 method toStringFromTwoDimensionaArray*(this: ArrayUtil, twoDimensionalIntArray: JArray[JArray[int32]]): string {.base, discardable.}
 method toStringFromObjectArray*(this: ArrayUtil, objectArray: JArray[JObject]): string {.base, discardable.}
 method toStringFromByteArray*(this: ArrayUtil, byteArray: JArray[int8]): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[ArrayUtil]): ArrayUtil =
         ArrayUtil_instanceSet = true
         ArrayUtil_instanceValue = newArrayUtil()
     ArrayUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsArrayUtil(this: ArrayUtil) =
@@ -179,4 +181,10 @@ method toStringFromByteArray*(this: ArrayUtil, byteArray: JArray[int8]): string 
                 stringBuffer.appendbyte(byteArray[index])
                 stringBuffer.append(commonSeps.COMMA_SEP)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckArrayUtil() {.used.} =
+        discard ArrayUtil.getInstance()
+        discard ArrayUtil.instance
+
 

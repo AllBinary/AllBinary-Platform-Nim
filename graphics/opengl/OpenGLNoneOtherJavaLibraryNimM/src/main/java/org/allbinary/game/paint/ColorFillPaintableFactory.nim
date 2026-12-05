@@ -28,6 +28,7 @@ type
 proc newColorFillPaintableFactory*(): ColorFillPaintableFactory
 proc getInstance*(t: typedesc[ColorFillPaintableFactory]): ColorFillPaintableFactory {.discardable.}
 method getInstance*(this: ColorFillPaintableFactory, basicColor: BasicColor, forThreedCanvas: bool): ColorFillBasePaintable {.base, discardable.}
+
 import org/allbinary/logic/system/os/GenericOperatingSystem as GenericOperatingSystemModule
 export GenericOperatingSystemModule
 import org/allbinary/logic/system/os/OperatingSystemFactory as OperatingSystemFactoryModule
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[ColorFillPaintableFactory]): ColorFillPaintableFactor
         ColorFillPaintableFactory_instanceValue = newColorFillPaintableFactory()
     ColorFillPaintableFactory_instanceValue
 
+
 proc initColorFillPaintableFactory*(this: ColorFillPaintableFactory) =
     discard
 
@@ -61,4 +63,10 @@ method getInstance*(this: ColorFillPaintableFactory, basicColor: BasicColor, for
             return newOverScanColorFillPaintable(basicColor)
         else:
             return newColorFillPaintable(basicColor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckColorFillPaintableFactory() {.used.} =
+        discard ColorFillPaintableFactory.getInstance()
+        discard ColorFillPaintableFactory.instance
+
 

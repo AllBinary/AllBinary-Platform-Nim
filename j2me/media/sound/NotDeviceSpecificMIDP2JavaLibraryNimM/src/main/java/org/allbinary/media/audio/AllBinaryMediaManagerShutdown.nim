@@ -25,6 +25,7 @@ type
 
 proc newAllBinaryMediaManagerShutdown*(): AllBinaryMediaManagerShutdown
 proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterface: SoundsFactoryInterface)
+
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[AllBinaryMediaManagerShutdown]): AllBinaryMediaManage
         AllBinaryMediaManagerShutdown_instanceValue = newAllBinaryMediaManagerShutdown()
     AllBinaryMediaManagerShutdown_instanceValue
 
+
 proc initAllBinaryMediaManagerShutdown*(this: AllBinaryMediaManagerShutdown) =
     discard
 
@@ -52,4 +54,10 @@ proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterfac
         let commonStrings: CommonStrings = CommonStrings.getInstance()
         logUtil.putF(commonStrings.START, AllBinaryMediaManagerShutdown.instance, "shutdown")
         AllBinaryMediaManager.shutdown(soundsFactoryInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManagerShutdown() {.used.} =
+        AllBinaryMediaManagerShutdown.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManagerShutdown.instance
+
 

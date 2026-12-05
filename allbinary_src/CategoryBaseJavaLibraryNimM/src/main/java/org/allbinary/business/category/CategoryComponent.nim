@@ -1,71 +1,88 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/business/category/CategoryView as CategoryViewModule
+export CategoryViewModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
 
-from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-from org.allbinary.business.category.CategoryView import CategoryView
+type
+    CategoryComponent* = ref object of CategoryView
+        NO_TYPE*: int32
+
+converter jAsTransformInterface*(value: CategoryComponent): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: CategoryComponent): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: CategoryComponent): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+proc newCategoryComponent*(categoryInterface: CategoryInterface): CategoryComponent
+proc initCategoryComponent*(this: CategoryComponent, categoryInterface: CategoryInterface)
+method getTypeId*(this: CategoryComponent): int32 {.base, discardable.}
+method getTransformDocumentInterface*(this: CategoryComponent): TransformDocumentInterface {.base, discardable.}
+method getTransformInfoInterface*(this: CategoryComponent): TransformInfoInterface {.base, discardable.}
+method setTransformDocumentInterface*(this: CategoryComponent, viewDocumentInterface: TransformDocumentInterface) {.base.}
+method toXmlDoc*(this: CategoryComponent): Document {.base, discardable.}
+method view*(this: CategoryComponent): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
 
 
-class CategoryComponent(CategoryView, TransformInterface):
+# Java field initializers run after the base initializer
+proc initFieldsCategoryComponent(this: CategoryComponent) =
+    this.NO_TYPE = 0
+    discard
 
-    def _init_fields(self) -> None:
-        self.NO_TYPE: int = 0
-    
+proc initCategoryComponent*(this: CategoryComponent, categoryInterface: CategoryInterface) =
+        initCategoryView(this, categoryInterface)
+        this.initFieldsCategoryComponent()
 
-    def __init__(self, categoryInterface: CategoryInterface) -> None:
-        super().__init__(categoryInterface)
-        self._init_fields()
-    
+proc newCategoryComponent*(categoryInterface: CategoryInterface): CategoryComponent =
+    result = CategoryComponent()
+    initCategoryComponent(result, categoryInterface)
 
-    def getTypeId(self) -> int:
-        return self.NO_TYPE
-    
+method getTypeId*(this: CategoryComponent): int32 {.base, discardable.} =
+        return this.NO_TYPE
 
-    def getTransformDocumentInterface(self) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        return None
-    
+method getTransformDocumentInterface*(this: CategoryComponent): TransformDocumentInterface {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return None
-    
+method getTransformInfoInterface*(this: CategoryComponent): TransformInfoInterface {.base, discardable.} =
+        return nil
 
-    def setTransformDocumentInterface(self, viewDocumentInterface: TransformDocumentInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        pass
-    
+method setTransformDocumentInterface*(this: CategoryComponent, viewDocumentInterface: TransformDocumentInterface) {.base.} =
+        discard
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.allbinary.business.category.CategoryView import CategoryView
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.w3c.dom.Document import Document
-        document: Document = DomDocumentHelper.create()
-        document.appendChild(CategoryView(self.getCategoryInterface()).toXmlNode(document))
+method toXmlDoc*(this: CategoryComponent): Document {.base, discardable.} =
+        var document: Document = DomDocumentHelper.create()
+        document.appendChild(newCategoryView(this.getCategoryInterface()).toXmlNode(document))
         return document
-    
 
-    # throws Exception
-    def view(self) -> str:
-        return None
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
+method view*(this: CategoryComponent): string {.base, discardable.} =
+        return ""
 
+when declared(newCategoryComponentHook1):
+    newCategoryComponentHook1 = proc (categoryInterface: CategoryInterface): CategoryView = newCategoryComponent(categoryInterface)
 

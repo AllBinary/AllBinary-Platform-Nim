@@ -36,6 +36,7 @@ method runTask*(this: PathFindingThreadPool, task: Runnable)
 method startTask*(this: PathFindingThreadPool, task: Runnable)
 method completedTask*(this: PathFindingThreadPool, task: Runnable)
 
+
 var PathFindingThreadPool_instanceValue: ThreadPool
 var PathFindingThreadPool_instanceSet = false
 proc instance*(t: typedesc[PathFindingThreadPool]): ThreadPool =
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[PathFindingThreadPool]): ThreadPool =
         PathFindingThreadPool_instanceSet = true
         PathFindingThreadPool_instanceValue = newPathFindingThreadPool("PathFinding", 1, 1)
     PathFindingThreadPool_instanceValue
+
 
 proc getInstance*(t: typedesc[PathFindingThreadPool]): ThreadPool {.discardable.} =
         return PathFindingThreadPool.instance
@@ -65,6 +67,12 @@ method startTask*(this: PathFindingThreadPool, task: Runnable) =
 
 method completedTask*(this: PathFindingThreadPool, task: Runnable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckPathFindingThreadPool() {.used.} =
+        discard PathFindingThreadPool.getInstance()
+        discard PathFindingThreadPool.instance
+
 
 when declared(newPathFindingThreadPoolHook3):
     newPathFindingThreadPoolHook3 = proc (poolName: string, numThreads: int32, priority: int32): ThreadPool = newPathFindingThreadPool(poolName, numThreads, priority)

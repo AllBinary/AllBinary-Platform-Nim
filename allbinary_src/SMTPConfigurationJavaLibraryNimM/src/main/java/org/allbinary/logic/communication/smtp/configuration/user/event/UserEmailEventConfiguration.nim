@@ -1,78 +1,96 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventConfigurationInterface as UserEmailEventConfigurationInterfaceModule
+export UserEmailEventConfigurationInterfaceModule
 
-from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationInterface import UserEmailEventConfigurationInterface
+type
+    UserEmailEventConfiguration* = ref object of UserEmailEventConfigurationInterface
+        logUtil*: LogUtil
+        name*: string
+        eventListenerClassPath*: string
+
+proc newUserEmailEventConfiguration*(): UserEmailEventConfiguration
+proc newUserEmailEventConfiguration*(hashMap: HashMap): UserEmailEventConfiguration
+proc initUserEmailEventConfiguration*(this: UserEmailEventConfiguration)
+proc initUserEmailEventConfiguration*(this: UserEmailEventConfiguration, hashMap: HashMap)
+method getName*(this: UserEmailEventConfiguration): string {.discardable.}
+method setName*(this: UserEmailEventConfiguration, name: string)
+method getEventListenerClassPath*(this: UserEmailEventConfiguration): string {.discardable.}
+method setEventListenerClassPath*(this: UserEmailEventConfiguration, eventListenerClassPath: string)
+method log*(this: UserEmailEventConfiguration): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventConfigurationData as UserEmailEventConfigurationDataModule
+export UserEmailEventConfigurationDataModule
 
 
-class UserEmailEventConfiguration(UserEmailEventConfigurationInterface):
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailEventConfiguration(this: UserEmailEventConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.name = ""
+    this.eventListenerClassPath = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.name: str = None
-        self.eventListenerClassPath: str = None
+proc initUserEmailEventConfiguration*(this: UserEmailEventConfiguration) =
+        this.initFieldsUserEmailEventConfiguration()
+        this.setName(StringUtil.getInstance().EMPTY_STRING)
+        this.setEventListenerClassPath(StringUtil.getInstance().EMPTY_STRING)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF("New", this, " Constructor")
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc newUserEmailEventConfiguration*(): UserEmailEventConfiguration =
+    result = UserEmailEventConfiguration()
+    initUserEmailEventConfiguration(result)
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self._init_fields()
-        self.setName(StringUtil.getInstance().EMPTY_STRING)
-        self.setEventListenerClassPath(StringUtil.getInstance().EMPTY_STRING)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("New", self, " Constructor")
-    
+proc initUserEmailEventConfiguration*(this: UserEmailEventConfiguration, hashMap: HashMap) =
+        this.initFieldsUserEmailEventConfiguration()
+        this.setName(jstr(hashMap.get(UserEmailEventConfigurationData.NAME)))
+        this.setEventListenerClassPath(jstr(hashMap.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH)))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(jstr("Log: ") & jstr(this.log()), this, " Constructor")
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData import UserEmailEventConfigurationData
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData import UserEmailEventConfigurationData
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.setName(hashMap.get(UserEmailEventConfigurationData.NAME))
-        self.setEventListenerClassPath(hashMap.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH))
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("Log: " + str(self.log()), self, " Constructor")
-    
+proc newUserEmailEventConfiguration*(hashMap: HashMap): UserEmailEventConfiguration =
+    result = UserEmailEventConfiguration()
+    initUserEmailEventConfiguration(result, hashMap)
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: UserEmailEventConfiguration): string {.discardable.} =
+        return this.name
 
-    def setName(self, name: str) -> None:
-        self.name = name
-    
+method setName*(this: UserEmailEventConfiguration, name: string) =
+        this.name = name
 
-    def getEventListenerClassPath(self) -> str:
-        return self.eventListenerClassPath
-    
+method getEventListenerClassPath*(this: UserEmailEventConfiguration): string {.discardable.} =
+        return this.eventListenerClassPath
 
-    def setEventListenerClassPath(self, eventListenerClassPath: str) -> None:
-        self.eventListenerClassPath = eventListenerClassPath
-    
+method setEventListenerClassPath*(this: UserEmailEventConfiguration, eventListenerClassPath: string) =
+        this.eventListenerClassPath = eventListenerClassPath
 
-    def log(self) -> str:
-        return "\nUser Email Event Log Info:" + "\nName: " + self.getName() + "\nEventListenerClassPath: " + str(self.getEventListenerClassPath())
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-
+method log*(this: UserEmailEventConfiguration): string {.discardable.} =
+        return jstr(jstr(jstr(jstr("\nUser Email Event Log Info:") & jstr("\nName: ")) & jstr(this.getName())) & jstr("\nEventListenerClassPath: ")) & jstr(this.getEventListenerClassPath())
 

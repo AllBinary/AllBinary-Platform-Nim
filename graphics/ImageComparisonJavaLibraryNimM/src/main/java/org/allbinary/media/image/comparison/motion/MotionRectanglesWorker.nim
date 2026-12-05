@@ -1,122 +1,145 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsEvent as ImageComparisonResultsEventModule
+export ImageComparisonResultsEventModule
+import org/allbinary/media/image/comparison/ImageComparisonResultsListener as ImageComparisonResultsListenerModule
+export ImageComparisonResultsListenerModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/comparison/motion/MotionRectangleConstraintsInterface as MotionRectangleConstraintsInterfaceModule
+export MotionRectangleConstraintsInterfaceModule
 
-import threading
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
-from org.allbinary.media.image.comparison.ImageComparisonResultsListener import ImageComparisonResultsListener
+type
+    MotionRectanglesWorker* = ref object of BasicEventHandler
+        logUtilOfMotionRectanglesWorker*: LogUtil
+        commonStringsOfMotionRectanglesWorker*: CommonStrings
+        imageComparisonInfoVector*: BasicArrayList
+        motionRectangleConstraintsInterface*: MotionRectangleConstraintsInterface
+        index*: int64
+        running*: bool
+
+converter jAsImageComparisonResultsListener*(value: MotionRectanglesWorker): ImageComparisonResultsListener = cast[ImageComparisonResultsListener](value)
+converter jAsBasicEventListenerInterface*(value: MotionRectanglesWorker): BasicEventListenerInterface = cast[BasicEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: MotionRectanglesWorker): EventListenerInterface = cast[EventListenerInterface](value)
+proc newMotionRectanglesWorker*(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): MotionRectanglesWorker
+proc initMotionRectanglesWorker*(this: MotionRectanglesWorker, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface)
+method onImageComparisonResultsEvent*(this: MotionRectanglesWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) {.base.}
+method onEvent*(this: MotionRectanglesWorker, allBinaryEventObject: AllBinaryEventObject) {.base.}
+method isRunning*(this: MotionRectanglesWorker): bool {.base, discardable.}
+method setRunning*(this: MotionRectanglesWorker, running: bool) {.base.}
+method run*(this: MotionRectanglesWorker)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/media/image/comparison/motion/AllMotionRectangles as AllMotionRectanglesModule
+export AllMotionRectanglesModule
+import org/allbinary/media/image/comparison/motion/AllMotionRectanglesResultsCacheSingleton as AllMotionRectanglesResultsCacheSingletonModule
+export AllMotionRectanglesResultsCacheSingletonModule
+import org/allbinary/media/image/comparison/motion/MotionRectanglesResultsFrameCacheable as MotionRectanglesResultsFrameCacheableModule
+export MotionRectanglesResultsFrameCacheableModule
+import org/allbinary/media/image/comparison/motion/ConsolidateMotionRectangles as ConsolidateMotionRectanglesModule
+export ConsolidateMotionRectanglesModule
+import org/allbinary/media/image/comparison/motion/ConsolidatedMotionRectanglesResultsCacheSingleton as ConsolidatedMotionRectanglesResultsCacheSingletonModule
+export ConsolidatedMotionRectanglesResultsCacheSingletonModule
+import org/allbinary/media/image/comparison/motion/ConstrainedMotionRectangles as ConstrainedMotionRectanglesModule
+export ConstrainedMotionRectanglesModule
+import org/allbinary/media/image/comparison/motion/ConstrainedMotionRectanglesResultsCacheSingleton as ConstrainedMotionRectanglesResultsCacheSingletonModule
+export ConstrainedMotionRectanglesResultsCacheSingletonModule
+import org/allbinary/media/image/comparison/motion/MotionRectanglesResultsEvent as MotionRectanglesResultsEventModule
+export MotionRectanglesResultsEventModule
+import org/allbinary/media/image/comparison/motion/MotionRectangles as MotionRectanglesModule
+export MotionRectanglesModule
 
 
-class MotionRectanglesWorker(BasicEventHandler, ImageComparisonResultsListener):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageComparisonInfoVector: BasicArrayList = BasicArrayListD()
-        self.motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface = None
-        self.index: int = 0
-        self.running: bool = False
+# Java field initializers run after the base initializer
+proc initFieldsMotionRectanglesWorker(this: MotionRectanglesWorker) =
+    this.logUtilOfMotionRectanglesWorker = LogUtil.getInstance()
+    this.commonStringsOfMotionRectanglesWorker = CommonStrings.getInstance()
+    this.imageComparisonInfoVector = newBasicArrayListD()
     
+    this.index = 0
+    this.running = false
+    discard
 
-    def __init__(self, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) -> None:
-        super().__init__()
-        self._init_fields()
-        self.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
-    
+proc initMotionRectanglesWorker*(this: MotionRectanglesWorker, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) =
+        initBasicEventHandler(this)
+        this.initFieldsMotionRectanglesWorker()
+        this.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
 
-    def onImageComparisonResultsEvent(self, imageComparisonResultsEvent: ImageComparisonResultsEvent) -> None:
-        from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-        self.imageComparisonInfoVector.add(imageComparisonResultsEvent)
-        self.run()
-    
+proc newMotionRectanglesWorker*(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): MotionRectanglesWorker =
+    result = MotionRectanglesWorker()
+    initMotionRectanglesWorker(result, motionRectangleConstraintsInterface)
 
-    def onEvent(self, allBinaryEventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-        self.onImageComparisonResultsEvent(allBinaryEventObject)
-    
+method onImageComparisonResultsEvent*(this: MotionRectanglesWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) {.base.} =
+        this.imageComparisonInfoVector.add(imageComparisonResultsEvent)
+        this.run()
 
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
+method onEvent*(this: MotionRectanglesWorker, allBinaryEventObject: AllBinaryEventObject) {.base.} =
+        this.onImageComparisonResultsEvent(ImageComparisonResultsEvent(JObject(allBinaryEventObject)))
 
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
-    
+method isRunning*(this: MotionRectanglesWorker): bool {.base, discardable.} =
+        return this.running
 
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
+method setRunning*(this: MotionRectanglesWorker, running: bool) {.base.} =
+        this.running = running
 
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
-    
-
-    def run(self) -> None:
-        from org.allbinary.media.image.comparison.motion.AllMotionRectangles import AllMotionRectangles
-        from org.allbinary.media.image.comparison.motion.AllMotionRectanglesResultsCacheSingleton import AllMotionRectanglesResultsCacheSingleton
-        from org.allbinary.media.image.comparison.motion.MotionRectanglesResultsFrameCacheable import MotionRectanglesResultsFrameCacheable
-        from org.allbinary.media.image.comparison.motion.ConsolidateMotionRectangles import ConsolidateMotionRectangles
-        from org.allbinary.media.image.comparison.motion.ConsolidatedMotionRectanglesResultsCacheSingleton import ConsolidatedMotionRectanglesResultsCacheSingleton
-        from org.allbinary.media.image.comparison.motion.MotionRectanglesResultsFrameCacheable import MotionRectanglesResultsFrameCacheable
-        from org.allbinary.media.image.comparison.motion.ConstrainedMotionRectangles import ConstrainedMotionRectangles
-        from org.allbinary.media.image.comparison.motion.ConstrainedMotionRectanglesResultsCacheSingleton import ConstrainedMotionRectanglesResultsCacheSingleton
-        from org.allbinary.media.image.comparison.motion.MotionRectanglesResultsFrameCacheable import MotionRectanglesResultsFrameCacheable
-        from org.allbinary.media.image.comparison.motion.MotionRectanglesResultsEvent import MotionRectanglesResultsEvent
-        from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-        from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+method run*(this: MotionRectanglesWorker) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
+            this.logUtilOfMotionRectanglesWorker.putF(this.commonStringsOfMotionRectanglesWorker.START, this, this.commonStringsOfMotionRectanglesWorker.RUN)
+            this.setRunning(true)
+            let timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            imageComparisonResultsEvent: ImageComparisonResultsEvent = self.imageComparisonInfoVector.get(0)
-            imageComparisonInfo: ImageComparisonResult = imageComparisonResultsEvent.getImageComparisonResult()
-            self.logUtil.putF(str(imageComparisonInfo), self, self.commonStrings.RUN)
-            allMotionRectangles: AllMotionRectangles = AllMotionRectangles(imageComparisonInfo)
-            AllMotionRectanglesResultsCacheSingleton.getInstance().add(MotionRectanglesResultsFrameCacheable(allMotionRectangles, imageComparisonInfo.getFrameTwo()))
-            consolidatedMotionRectangles: ConsolidateMotionRectangles = ConsolidateMotionRectangles(allMotionRectangles)
-            ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance().add(MotionRectanglesResultsFrameCacheable(consolidatedMotionRectangles, imageComparisonInfo.getFrameTwo()))
-            constrainedMotionRectangles: ConstrainedMotionRectangles = ConstrainedMotionRectangles(self.motionRectangleConstraintsInterface, consolidatedMotionRectangles)
+            let imageComparisonResultsEvent: ImageComparisonResultsEvent = ImageComparisonResultsEvent(JObject(this.imageComparisonInfoVector.get(0)))
+            let imageComparisonInfo: ImageComparisonResult = ImageComparisonResult(JObject(imageComparisonResultsEvent.getImageComparisonResult()))
+            this.logUtilOfMotionRectanglesWorker.putF(imageComparisonInfo.toString(), this, this.commonStringsOfMotionRectanglesWorker.RUN)
+            let allMotionRectangles: AllMotionRectangles = newAllMotionRectangles(imageComparisonInfo)
+            AllMotionRectanglesResultsCacheSingleton.getInstance().add(newMotionRectanglesResultsFrameCacheable(allMotionRectangles, imageComparisonInfo.getFrameTwo()))
+            let consolidatedMotionRectangles: ConsolidateMotionRectangles = newConsolidateMotionRectangles(allMotionRectangles)
+            ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance().add(newMotionRectanglesResultsFrameCacheable(consolidatedMotionRectangles, imageComparisonInfo.getFrameTwo()))
+            let constrainedMotionRectangles: ConstrainedMotionRectangles = newConstrainedMotionRectangles(this.motionRectangleConstraintsInterface, consolidatedMotionRectangles)
             constrainedMotionRectangles.applyMotionRectangleConstraints(consolidatedMotionRectangles)
-            ConstrainedMotionRectanglesResultsCacheSingleton.getInstance().add(MotionRectanglesResultsFrameCacheable(constrainedMotionRectangles, imageComparisonInfo.getFrameTwo()))
-            self.fireEvent(MotionRectanglesResultsEvent(self, imageComparisonInfo.getFrameTwo(), constrainedMotionRectangles))
-            self.imageComparisonInfoVector.remove(imageComparisonResultsEvent)
-            self.index += 1
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
-            self.setRunning(False)
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-# from org.allbinary.media.image.comparison.ImageComparisonResultsEvent import ImageComparisonResultsEvent
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+            ConstrainedMotionRectanglesResultsCacheSingleton.getInstance().add(newMotionRectanglesResultsFrameCacheable(constrainedMotionRectangles, imageComparisonInfo.getFrameTwo()))
+            this.fireEvent(newMotionRectanglesResultsEvent(this, imageComparisonInfo.getFrameTwo(), MotionRectangles(JObject(constrainedMotionRectangles))))
+            this.imageComparisonInfoVector.remove(imageComparisonResultsEvent)
+            this.index = this.index +% 1
+            this.logUtilOfMotionRectanglesWorker.putF(jstr(CommonLabels.getInstance().ELAPSED) & jstr(timeHelper.getElapsedTNT()), this, this.commonStringsOfMotionRectanglesWorker.RUN)
+            this.setRunning(false)
+            this.logUtilOfMotionRectanglesWorker.putF(this.commonStringsOfMotionRectanglesWorker.END, this, this.commonStringsOfMotionRectanglesWorker.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtilOfMotionRectanglesWorker.put(this.commonStringsOfMotionRectanglesWorker.EXCEPTION, this, this.commonStringsOfMotionRectanglesWorker.RUN, e)
 
+when declared(newMotionRectanglesWorkerHook1):
+    newMotionRectanglesWorkerHook1 = proc (motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): BasicEventHandler = newMotionRectanglesWorker(motionRectangleConstraintsInterface)
 

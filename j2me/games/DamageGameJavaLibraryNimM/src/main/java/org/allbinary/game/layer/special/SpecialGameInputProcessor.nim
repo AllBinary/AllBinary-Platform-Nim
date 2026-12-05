@@ -30,6 +30,7 @@ proc newSpecialGameInputProcessor*(collidableDestroyableDamageableLayer: Collida
 proc initSpecialGameInputProcessor*(this: SpecialGameInputProcessor, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSpecialGameInputProcessor(this: SpecialGameInputProcessor) =
     

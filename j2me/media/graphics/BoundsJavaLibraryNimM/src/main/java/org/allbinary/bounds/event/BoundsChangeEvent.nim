@@ -30,6 +30,7 @@ proc initBoundsChangeEvent*(this: BoundsChangeEvent, rectangle: Rectangle)
 method getRectangle*(this: BoundsChangeEvent): Rectangle {.base, discardable.}
 
 
+
 proc initBoundsChangeEvent*(this: BoundsChangeEvent, rectangle: Rectangle) =
         initAllBinaryEventObject(this, rectangle)
 

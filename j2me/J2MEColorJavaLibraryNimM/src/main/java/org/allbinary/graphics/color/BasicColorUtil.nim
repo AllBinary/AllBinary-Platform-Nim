@@ -34,6 +34,7 @@ method getARGB*(this: BasicColorUtil, alphaValue: int32, r: int32, g: int32, b: 
 method get*(this: BasicColorUtil, alphaValue: int32, color: int32): int32 {.base, discardable.}
 method invert*(this: BasicColorUtil, color: int32): int32 {.base, discardable.}
 
+
 var BasicColorUtil_instanceValue: BasicColorUtil
 var BasicColorUtil_instanceSet = false
 proc instance*(t: typedesc[BasicColorUtil]): BasicColorUtil =
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[BasicColorUtil]): BasicColorUtil =
         BasicColorUtil_instanceSet = true
         BasicColorUtil_instanceValue = newBasicColorUtil()
     BasicColorUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicColorUtil(this: BasicColorUtil) =
@@ -78,4 +80,10 @@ method get*(this: BasicColorUtil, alphaValue: int32, color: int32): int32 {.base
 
 method invert*(this: BasicColorUtil, color: int32): int32 {.base, discardable.} =
         return (0xFFFFFF -% color) or this.ALPHA
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicColorUtil() {.used.} =
+        discard BasicColorUtil.getInstance()
+        discard BasicColorUtil.instance
+
 

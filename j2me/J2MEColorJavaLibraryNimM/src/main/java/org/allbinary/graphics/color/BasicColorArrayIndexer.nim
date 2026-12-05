@@ -34,6 +34,7 @@ method get*(this: BasicColorArrayIndexer): BasicColor {.base, discardable.}
 method getBasicColorArray*(this: BasicColorArrayIndexer): JArray[BasicColor] {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBasicColorArrayIndexer(this: BasicColorArrayIndexer) =
     

@@ -46,6 +46,7 @@ method processInput*(this: PopupMenuInputProcessor, key: int32): int32 {.base, d
 method processInputList*(this: PopupMenuInputProcessor): int32 {.discardable.}
 method processMotionInputs*(this: PopupMenuInputProcessor): int32 {.base, discardable.}
 method processMotionInput*(this: PopupMenuInputProcessor, motionGestureEvent: MotionGestureEvent) {.base.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/input/GameInputStrings as GameInputStringsModule

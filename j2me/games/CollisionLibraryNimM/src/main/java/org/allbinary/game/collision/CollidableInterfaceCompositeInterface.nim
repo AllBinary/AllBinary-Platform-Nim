@@ -23,6 +23,9 @@ export CollidableBaseBehaviorModule
 type
     CollidableInterfaceCompositeInterface* = ref object of JObject
 
+proc newCollidableInterfaceCompositeInterface*(): CollidableInterfaceCompositeInterface = CollidableInterfaceCompositeInterface()
+
+
 
 method getCollidableInferface*(this: CollidableInterfaceCompositeInterface): CollidableBaseBehavior {.base, discardable.} =
         raise newJException("AbstractMethodError", "getCollidableInferface")

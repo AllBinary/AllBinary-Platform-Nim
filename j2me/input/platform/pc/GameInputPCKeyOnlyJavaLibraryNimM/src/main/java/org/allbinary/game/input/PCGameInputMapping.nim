@@ -32,6 +32,7 @@ proc initPCGameInputMapping*(this: PCGameInputMapping)
 method init*(this: PCGameInputMapping, abeClientInformation: AbeClientInformationInterface)
 method isDelete*(this: PCGameInputMapping, input: Input): bool {.discardable.}
 method isSystemInput*(this: PCGameInputMapping, input: Input): bool {.discardable.}
+
 import org/allbinary/game/configuration/persistance/GamePersistanceStrings as GamePersistanceStringsModule
 export GamePersistanceStringsModule
 import org/allbinary/game/input/PCKeyFactory as PCKeyFactoryModule

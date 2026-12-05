@@ -1,121 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    TransactionResultInterface* = ref object of JObject
+
+proc newTransactionResultInterface*(): TransactionResultInterface = TransactionResultInterface()
 
 
 
-# Java interface
-class TransactionResultInterface:
-    
+method toString*(this: TransactionResultInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "toString")
 
-    def toString(self) -> str:
-        raise NotImplementedError()
+method getValues*(this: TransactionResultInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getValues")
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method getResult*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getResult")
 
-    def getValues(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getPnRef*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPnRef")
 
-    def getResult(self) -> str:
-        raise NotImplementedError()
-    
+method getRespMsg*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRespMsg")
 
-    def getPnRef(self) -> str:
-        raise NotImplementedError()
-    
+method getAvsAddr*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAvsAddr")
 
-    def getRespMsg(self) -> str:
-        raise NotImplementedError()
-    
+method getAvsZip*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAvsZip")
 
-    def getAvsAddr(self) -> str:
-        raise NotImplementedError()
-    
+method getOrigResult*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOrigResult")
 
-    def getAvsZip(self) -> str:
-        raise NotImplementedError()
-    
+method getStatus*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStatus")
 
-    def getOrigResult(self) -> str:
-        raise NotImplementedError()
-    
+method getFraudCode*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFraudCode")
 
-    def getStatus(self) -> str:
-        raise NotImplementedError()
-    
+method getFraudMsg*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFraudMsg")
 
-    def getFraudCode(self) -> str:
-        raise NotImplementedError()
-    
+method getErrCode*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getErrCode")
 
-    def getFraudMsg(self) -> str:
-        raise NotImplementedError()
-    
+method getScore*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getScore")
 
-    def getErrCode(self) -> str:
-        raise NotImplementedError()
-    
+method getReason1*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getReason1")
 
-    def getScore(self) -> str:
-        raise NotImplementedError()
-    
+method getReason2*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getReason2")
 
-    def getReason1(self) -> str:
-        raise NotImplementedError()
-    
+method getReason3*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getReason3")
 
-    def getReason2(self) -> str:
-        raise NotImplementedError()
-    
+method getException1*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getException1")
 
-    def getReason3(self) -> str:
-        raise NotImplementedError()
-    
+method getException2*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getException2")
 
-    def getException1(self) -> str:
-        raise NotImplementedError()
-    
+method getException3*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getException3")
 
-    def getException2(self) -> str:
-        raise NotImplementedError()
-    
+method getException4*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getException4")
 
-    def getException3(self) -> str:
-        raise NotImplementedError()
-    
+method getException5*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getException5")
 
-    def getException4(self) -> str:
-        raise NotImplementedError()
-    
+method getException6*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getException6")
 
-    def getException5(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getException6(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getException7(self) -> str:
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+method getException7*(this: TransactionResultInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getException7")
 

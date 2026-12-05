@@ -1,50 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion.button
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/init/Init as InitModule
+export InitModule
 
-from org.allbinary.init.Init import Init
+type
+    TouchButtonAndroidResources* = ref object of Init
+
+proc newTouchButtonAndroidResources*(): TouchButtonAndroidResources
+method init*(this: TouchButtonAndroidResources)
+
+import org/allbinary/AndroidResources as AndroidResourcesModule
+export AndroidResourcesModule
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/input/motion/button/CommonButtons as CommonButtonsModule
+export CommonButtonsModule
+import org/allbinary/input/motion/button/TouchButtonBlankResource as TouchButtonBlankResourceModule
+export TouchButtonBlankResourceModule
+import org/allbinary/input/motion/button/TouchButtonDownResource as TouchButtonDownResourceModule
+export TouchButtonDownResourceModule
+import org/allbinary/input/motion/button/TouchButtonGenericActionResource as TouchButtonGenericActionResourceModule
+export TouchButtonGenericActionResourceModule
+import org/allbinary/input/motion/button/TouchButtonResource as TouchButtonResourceModule
+export TouchButtonResourceModule
+import org/allbinary/input/motion/button/TouchButtonStartResource as TouchButtonStartResourceModule
+export TouchButtonStartResourceModule
+import org/allbinary/input/motion/button/TouchButtonStrafeLeftResource as TouchButtonStrafeLeftResourceModule
+export TouchButtonStrafeLeftResourceModule
+import org/allbinary/input/motion/button/TouchButtonStrafeRightResource as TouchButtonStrafeRightResourceModule
+export TouchButtonStrafeRightResourceModule
+import org/allbinary/input/motion/button/TouchButtonTurnLeftResource as TouchButtonTurnLeftResourceModule
+export TouchButtonTurnLeftResourceModule
+import org/allbinary/input/motion/button/TouchButtonTurnRightResource as TouchButtonTurnRightResourceModule
+export TouchButtonTurnRightResourceModule
+import org/allbinary/input/motion/button/TouchButtonUpResource as TouchButtonUpResourceModule
+export TouchButtonUpResourceModule
+import org/allbinary/logic/system/os/OperatingSystemFactory as OperatingSystemFactoryModule
+export OperatingSystemFactoryModule
 
 
-class TouchButtonAndroidResources(Init):
+proc initTouchButtonAndroidResources*(this: TouchButtonAndroidResources) =
+    initInit(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newTouchButtonAndroidResources*(): TouchButtonAndroidResources =
+    result = TouchButtonAndroidResources()
+    initTouchButtonAndroidResources(result)
 
-    def init(self) -> None:
-        from org.allbinary.android.input.motion.button.RESOURCE_STRING_ARRAY import RESOURCE_STRING_ARRAY
-        from org.allbinary.android.input.motion.button.RESOURCE_ARRAY import RESOURCE_ARRAY
-        from org.allbinary.AndroidResources import AndroidResources
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        from org.allbinary.input.motion.button.TouchButtonBlankResource import TouchButtonBlankResource
-        from org.allbinary.input.motion.button.TouchButtonDownResource import TouchButtonDownResource
-        from org.allbinary.input.motion.button.TouchButtonGenericActionResource import TouchButtonGenericActionResource
-        from org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
-        from org.allbinary.input.motion.button.TouchButtonStartResource import TouchButtonStartResource
-        from org.allbinary.input.motion.button.TouchButtonStrafeLeftResource import TouchButtonStrafeLeftResource
-        from org.allbinary.input.motion.button.TouchButtonStrafeRightResource import TouchButtonStrafeRightResource
-        from org.allbinary.input.motion.button.TouchButtonTurnLeftResource import TouchButtonTurnLeftResource
-        from org.allbinary.input.motion.button.TouchButtonTurnRightResource import TouchButtonTurnRightResource
-        from org.allbinary.input.motion.button.TouchButtonUpResource import TouchButtonUpResource
-        from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
-        resourceUtil: ResourceUtil = ResourceUtil.getInstance()
-        androidResources: AndroidResources = AndroidResources.getInstance()
-        RESOURCE_STRING_ARRAY: list[TouchButtonResource] = [TouchButtonBlankResource.getInstance(), TouchButtonGenericActionResource.getInstance(), TouchButtonStartResource.getInstance(), TouchButtonUpResource.getInstance(), TouchButtonDownResource.getInstance(), TouchButtonTurnLeftResource.getInstance(), TouchButtonTurnRightResource.getInstance(), TouchButtonStrafeLeftResource.getInstance(), TouchButtonStrafeRightResource.getInstance()]
-        RESOURCE_ARRAY: list[int] = [0] * (len(RESOURCE_STRING_ARRAY))
+method init*(this: TouchButtonAndroidResources) =
+        let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
+        let androidResources: AndroidResources = AndroidResources.getInstance()
+        let RESOURCE_STRING_ARRAY: JArray[TouchButtonResource] = newJArrayFromRefs[TouchButtonResource](TouchButtonBlankResource.getInstance(), TouchButtonGenericActionResource.getInstance(), TouchButtonStartResource.getInstance(), TouchButtonUpResource.getInstance(), TouchButtonDownResource.getInstance(), TouchButtonTurnLeftResource.getInstance(), TouchButtonTurnRightResource.getInstance(), TouchButtonStrafeLeftResource.getInstance(), TouchButtonStrafeRightResource.getInstance())
+        let RESOURCE_ARRAY: JArray[int32] = newJArray[int32](RESOURCE_STRING_ARRAY.length, default(int32))
         if CommonButtons.getInstance().STANDARD_BUTTON_SIZE == 128:
             RESOURCE_ARRAY[0] = androidResources.raw.touch_button_128_by_128
             RESOURCE_ARRAY[1] = androidResources.raw.touch_button_generic_action_128_by_128
@@ -56,7 +81,7 @@ class TouchButtonAndroidResources(Init):
             RESOURCE_ARRAY[7] = androidResources.raw.touch_button_strafe_left_arrow_128_by_128
             RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_128_by_128
             if OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan():
-                resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, str(androidResources.raw.ouya_o))
+                resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, jValueOfInt(androidResources.raw.ouya_o))
         else:
             RESOURCE_ARRAY[0] = androidResources.raw.touch_button_64_by_64
             RESOURCE_ARRAY[1] = androidResources.raw.touch_button_generic_action_64_by_64
@@ -67,21 +92,12 @@ class TouchButtonAndroidResources(Init):
             RESOURCE_ARRAY[6] = androidResources.raw.touch_button_turn_right_arrow_64_by_64
             RESOURCE_ARRAY[7] = androidResources.raw.touch_button_strafe_left_arrow_64_by_64
             RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_64_by_64
-        for index in range(0, len(RESOURCE_ARRAY)):
-            resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, str(RESOURCE_ARRAY[index]))
-# from org.allbinary.AndroidResources import AndroidResources
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-# from org.allbinary.input.motion.button.TouchButtonBlankResource import TouchButtonBlankResource
-# from org.allbinary.input.motion.button.TouchButtonDownResource import TouchButtonDownResource
-# from org.allbinary.input.motion.button.TouchButtonGenericActionResource import TouchButtonGenericActionResource
-# from org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
-# from org.allbinary.input.motion.button.TouchButtonStartResource import TouchButtonStartResource
-# from org.allbinary.input.motion.button.TouchButtonStrafeLeftResource import TouchButtonStrafeLeftResource
-# from org.allbinary.input.motion.button.TouchButtonStrafeRightResource import TouchButtonStrafeRightResource
-# from org.allbinary.input.motion.button.TouchButtonTurnLeftResource import TouchButtonTurnLeftResource
-# from org.allbinary.input.motion.button.TouchButtonTurnRightResource import TouchButtonTurnRightResource
-# from org.allbinary.input.motion.button.TouchButtonUpResource import TouchButtonUpResource
-# from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
+        block:
+            var index: int32 = 0
+            while index < RESOURCE_ARRAY.length:
+                defer: index = index +% 1
+                resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, jValueOfInt(RESOURCE_ARRAY[index]))
 
+when declared(newTouchButtonAndroidResourcesHook0):
+    newTouchButtonAndroidResourcesHook0 = proc (): Init = newTouchButtonAndroidResources()
 

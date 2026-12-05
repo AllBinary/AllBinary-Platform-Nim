@@ -27,6 +27,7 @@ proc newNullRunnable*(): NullRunnable
 proc initNullRunnable*(this: NullRunnable)
 proc getInstance*(t: typedesc[NullRunnable]): NullRunnable {.discardable.}
 
+
 var NullRunnable_instanceValue: NullRunnable
 var NullRunnable_instanceSet = false
 proc instance*(t: typedesc[NullRunnable]): NullRunnable =
@@ -35,16 +36,24 @@ proc instance*(t: typedesc[NullRunnable]): NullRunnable =
         NullRunnable_instanceValue = newNullRunnable()
     NullRunnable_instanceValue
 
+
 proc getInstance*(t: typedesc[NullRunnable]): NullRunnable {.discardable.} =
         return NullRunnable.instance
 
 proc initNullRunnable*(this: NullRunnable) =
         initARunnable(this)
         discard
+        discard
 
 proc newNullRunnable*(): NullRunnable =
     result = NullRunnable()
     initNullRunnable(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullRunnable() {.used.} =
+        discard NullRunnable.getInstance()
+        discard NullRunnable.instance
+
 
 when declared(newNullRunnableHook0):
     newNullRunnableHook0 = proc (): ARunnable = newNullRunnable()

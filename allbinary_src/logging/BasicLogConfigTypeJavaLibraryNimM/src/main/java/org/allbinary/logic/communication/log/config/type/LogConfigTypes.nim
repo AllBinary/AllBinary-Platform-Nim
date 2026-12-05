@@ -25,6 +25,7 @@ type
 
 proc newLogConfigTypes*(): LogConfigTypes
 proc initLogConfigTypes*(this: LogConfigTypes)
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -39,6 +40,7 @@ proc `LOGGING=`*(t: typedesc[LogConfigTypes], value: BasicArrayList) =
     LogConfigTypes_LOGGINGSet = true
     LogConfigTypes_LOGGINGValue = value
 
+
 proc initLogConfigTypes*(this: LogConfigTypes) =
         discard
         discard
@@ -46,4 +48,9 @@ proc initLogConfigTypes*(this: LogConfigTypes) =
 proc newLogConfigTypes*(): LogConfigTypes =
     result = LogConfigTypes()
     initLogConfigTypes(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogConfigTypes() {.used.} =
+        discard LogConfigTypes.LOGGING
+
 

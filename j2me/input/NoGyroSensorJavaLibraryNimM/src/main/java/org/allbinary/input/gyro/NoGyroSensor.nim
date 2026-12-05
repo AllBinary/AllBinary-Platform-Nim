@@ -34,6 +34,7 @@ method getOrientation*(this: NoGyroSensor): Orientation {.discardable.}
 method onSensorChange*(this: NoGyroSensor)
 
 
+
 proc initNoGyroSensor*(this: NoGyroSensor) =
         initAllBinaryOrientationSensor(this)
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)

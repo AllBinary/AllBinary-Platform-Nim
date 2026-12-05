@@ -30,6 +30,7 @@ type
 proc newMathData*(): MathData
 proc initMathData*(this: MathData)
 proc getInstance*(t: typedesc[MathData]): MathData {.discardable.}
+
 import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
 export CommonPhoneStringsModule
 import org/allbinary/string/CommonSeps as CommonSepsModule
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[MathData]): MathData =
         MathData_instanceSet = true
         MathData_instanceValue = newMathData()
     MathData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMathData(this: MathData) =
@@ -67,4 +69,10 @@ proc initMathData*(this: MathData) =
 proc newMathData*(): MathData =
     result = MathData()
     initMathData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMathData() {.used.} =
+        discard MathData.getInstance()
+        discard MathData.instance
+
 

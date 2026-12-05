@@ -23,6 +23,9 @@ export BasicVelocityPropertiesModule
 type
     VelocityInterfaceCompositeInterface* = ref object of JObject
 
+proc newVelocityInterfaceCompositeInterface*(): VelocityInterfaceCompositeInterface = VelocityInterfaceCompositeInterface()
+
+
 
 method getVelocityProperties*(this: VelocityInterfaceCompositeInterface): BasicVelocityProperties {.base, discardable.} =
         raise newJException("AbstractMethodError", "getVelocityProperties")

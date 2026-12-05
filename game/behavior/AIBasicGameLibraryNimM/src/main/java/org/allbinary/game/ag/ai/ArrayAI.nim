@@ -38,6 +38,7 @@ method processAI*(this: ArrayAI, allBinaryLayerManager: AllBinaryLayerManager)
 method getArtificialIntelligenceInterface*(this: ArrayAI): JArray[ArtificialIntelligenceInterface] {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsArrayAI(this: ArrayAI) =
     

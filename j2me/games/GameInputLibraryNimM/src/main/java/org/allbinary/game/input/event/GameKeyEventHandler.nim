@@ -45,6 +45,7 @@ method addListenerForPlayer*(this: GameKeyEventHandler, eventListenerInterface: 
 method addListener*(this: GameKeyEventHandler, eventListenerInterface: EventListenerInterface) {.base.}
 method removeListener*(this: GameKeyEventHandler, eventListenerInterface: EventListenerInterface) {.base.}
 
+
 var GameKeyEventHandler_instanceValue: GameKeyEventHandler
 var GameKeyEventHandler_instanceSet = false
 proc instance*(t: typedesc[GameKeyEventHandler]): GameKeyEventHandler =
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[GameKeyEventHandler]): GameKeyEventHandler =
         GameKeyEventHandler_instanceSet = true
         GameKeyEventHandler_instanceValue = newGameKeyEventHandler()
     GameKeyEventHandler_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameKeyEventHandler(this: GameKeyEventHandler) =
@@ -94,4 +96,10 @@ method removeListener*(this: GameKeyEventHandler, eventListenerInterface: EventL
         this.pressGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
         this.upGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
         this.downGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyEventHandler() {.used.} =
+        discard GameKeyEventHandler.getInstance()
+        discard GameKeyEventHandler.instance
+
 

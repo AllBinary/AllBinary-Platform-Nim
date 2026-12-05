@@ -1,57 +1,72 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Canvas as CanvasModule
+export CanvasModule
+import javax/microedition/lcdui/CommandListener as CommandListenerModule
+export CommandListenerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FullScreenUtil* = ref object of JObject
+
+proc newFullScreenUtil*(): FullScreenUtil
+proc getInstance*(t: typedesc[FullScreenUtil]): FullScreenUtil {.discardable.}
+method initOnRun*(this: FullScreenUtil, fullScreenInterface: Canvas, commandListener: CommandListener) {.base.}
+method init*(this: FullScreenUtil, fullScreenInterface: Canvas) {.base.}
+method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, discardable.}
+method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.}
 
 
-class FullScreenUtil:
-    instance: FullScreenUtil = None
-    
+var FullScreenUtil_instanceValue: FullScreenUtil
+var FullScreenUtil_instanceSet = false
+proc instance*(t: typedesc[FullScreenUtil]): FullScreenUtil =
+    if not FullScreenUtil_instanceSet:
+        FullScreenUtil_instanceSet = true
+        FullScreenUtil_instanceValue = newFullScreenUtil()
+    FullScreenUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> FullScreenUtil:
+
+proc initFullScreenUtil*(this: FullScreenUtil) =
+    discard
+
+proc newFullScreenUtil*(): FullScreenUtil =
+    result = FullScreenUtil()
+    initFullScreenUtil(result)
+
+proc getInstance*(t: typedesc[FullScreenUtil]): FullScreenUtil {.discardable.} =
         return FullScreenUtil.instance
-    
 
-    # throws Exception
-    def initOnRun(self, fullScreenInterface: Canvas, commandListener: CommandListener) -> None:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from javax.microedition.lcdui.CommandListener import CommandListener
-        pass
-    
+method initOnRun*(this: FullScreenUtil, fullScreenInterface: Canvas, commandListener: CommandListener) {.base.} =
+        discard
 
-    def init(self, fullScreenInterface: Canvas) -> None:
-        from javax.microedition.lcdui.Canvas import Canvas
-        pass
-    
+method init*(this: FullScreenUtil, fullScreenInterface: Canvas) {.base.} =
+        discard
 
-    def isScreenChange(self, isFullScreen: bool) -> bool:
-        return False
-    
+method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, discardable.} =
+        return false
 
-    def isScreenChangeCanvas(self, fullScreenInterface: Canvas) -> bool:
-        from javax.microedition.lcdui.Canvas import Canvas
-        return self.isScreenChange(fullScreenInterface.isFullScreenMode())
-# from javax.microedition.lcdui.Canvas import Canvas
-# from javax.microedition.lcdui.CommandListener import CommandListener
+method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.} =
+        return this.isScreenChange(fullScreenInterface.isFullScreenMode())
 
+when defined(jStaticCheck):
+    proc jStaticCheckFullScreenUtil() {.used.} =
+        discard FullScreenUtil.getInstance()
+        discard FullScreenUtil.instance
 
-def _FullScreenUtil_instance() -> object:
-    return FullScreenUtil()
-
-lazy_static(FullScreenUtil, "instance", _FullScreenUtil_instance)
 

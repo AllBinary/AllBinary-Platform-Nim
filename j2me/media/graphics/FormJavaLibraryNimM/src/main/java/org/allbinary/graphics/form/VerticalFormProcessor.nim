@@ -31,6 +31,7 @@ proc initVerticalFormProcessor*(this: VerticalFormProcessor, scrollCurrentSelect
 method process*(this: VerticalFormProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsVerticalFormProcessor(this: VerticalFormProcessor) =
     

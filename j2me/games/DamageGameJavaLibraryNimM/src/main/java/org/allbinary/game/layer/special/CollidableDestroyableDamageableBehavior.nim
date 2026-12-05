@@ -36,6 +36,7 @@ method isCollision*(this: CollidableDestroyableDamageableBehavior, ownerLayer: C
 method collide*(this: CollidableDestroyableDamageableBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer)
 method isCollisionInterface*(this: CollidableDestroyableDamageableBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface): bool {.discardable.}
 method collideInterface*(this: CollidableDestroyableDamageableBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface)
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule

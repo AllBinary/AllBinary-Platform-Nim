@@ -27,6 +27,7 @@ proc newVirtualKeyboardEvent*(anyType: JObject): VirtualKeyboardEvent
 proc initVirtualKeyboardEvent*(this: VirtualKeyboardEvent, anyType: JObject)
 
 
+
 proc initVirtualKeyboardEvent*(this: VirtualKeyboardEvent, anyType: JObject) =
         initAllBinaryEventObject(this, anyType)
 

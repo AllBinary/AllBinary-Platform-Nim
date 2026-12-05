@@ -1,69 +1,84 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationInterface as UserEmailEventsConfigurationInterfaceModule
+export UserEmailEventsConfigurationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationInterface as UserEmailConfigurationInterfaceModule
+export UserEmailConfigurationInterfaceModule
 
-from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
+type
+    UserEmailConfiguration* = ref object of UserEmailConfigurationInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        userEmailEventsConfigurationInterface*: UserEmailEventsConfigurationInterface
+
+proc newUserEmailConfiguration*(): UserEmailConfiguration
+proc newUserEmailConfiguration*(hashMap: HashMap): UserEmailConfiguration
+proc initUserEmailConfiguration*(this: UserEmailConfiguration)
+proc initUserEmailConfiguration*(this: UserEmailConfiguration, hashMap: HashMap)
+method getUserEmailEventsConfigurationInterface*(this: UserEmailConfiguration): UserEmailEventsConfigurationInterface {.discardable.}
+method setUserEmailEventsConfigurationInterface*(this: UserEmailConfiguration, userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface)
+
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfiguration as UserEmailEventsConfigurationModule
+export UserEmailEventsConfigurationModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class UserEmailConfiguration(UserEmailConfigurationInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailConfiguration(this: UserEmailConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration import UserEmailEventsConfiguration
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
-        self.setUserEmailEventsConfigurationInterface(UserEmailEventsConfiguration())
-    
+proc initUserEmailConfiguration*(this: UserEmailConfiguration) =
+        this.initFieldsUserEmailConfiguration()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
+        this.setUserEmailEventsConfigurationInterface(newUserEmailEventsConfiguration())
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration import UserEmailEventsConfiguration
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
-        self.setUserEmailEventsConfigurationInterface(UserEmailEventsConfiguration(hashMap))
-    
+proc newUserEmailConfiguration*(): UserEmailConfiguration =
+    result = UserEmailConfiguration()
+    initUserEmailConfiguration(result)
 
-    def getUserEmailEventsConfigurationInterface(self) -> UserEmailEventsConfigurationInterface:
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
-        return self.userEmailEventsConfigurationInterface
-    
+proc initUserEmailConfiguration*(this: UserEmailConfiguration, hashMap: HashMap) =
+        this.initFieldsUserEmailConfiguration()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
+        this.setUserEmailEventsConfigurationInterface(newUserEmailEventsConfiguration(hashMap))
 
-    def setUserEmailEventsConfigurationInterface(self, userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
-        self.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration import UserEmailEventsConfiguration
-# from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
+proc newUserEmailConfiguration*(hashMap: HashMap): UserEmailConfiguration =
+    result = UserEmailConfiguration()
+    initUserEmailConfiguration(result, hashMap)
 
+method getUserEmailEventsConfigurationInterface*(this: UserEmailConfiguration): UserEmailEventsConfigurationInterface {.discardable.} =
+        return this.userEmailEventsConfigurationInterface
+
+method setUserEmailEventsConfigurationInterface*(this: UserEmailConfiguration, userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface) =
+        this.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
 

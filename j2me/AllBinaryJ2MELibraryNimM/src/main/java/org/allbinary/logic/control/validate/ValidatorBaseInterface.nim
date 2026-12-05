@@ -27,6 +27,9 @@ export BasicArrayListModule
 type
     ValidatorBaseInterface* = ref object of JObject
 
+proc newValidatorBaseInterface*(): ValidatorBaseInterface = ValidatorBaseInterface()
+
+
 
 method isValid*(this: ValidatorBaseInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isValid")

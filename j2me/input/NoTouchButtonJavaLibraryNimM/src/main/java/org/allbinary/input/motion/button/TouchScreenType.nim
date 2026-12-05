@@ -28,6 +28,7 @@ method getName*(this: TouchScreenType): string {.base, discardable.}
 method toString*(this: TouchScreenType): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsTouchScreenType(this: TouchScreenType) =
     

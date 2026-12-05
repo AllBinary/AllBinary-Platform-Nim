@@ -21,6 +21,9 @@ import allbinary_java
 type
     AllBinarySensorListener* = ref object of JObject
 
+proc newAllBinarySensorListener*(): AllBinarySensorListener = AllBinarySensorListener()
+
+
 
 method onSensorChange*(this: AllBinarySensorListener) {.base.} =
         raise newJException("AbstractMethodError", "onSensorChange")

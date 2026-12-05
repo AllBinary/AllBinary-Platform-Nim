@@ -1,60 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterfaceFactoryInterface as RaceTrackGeographicMapInterfaceFactoryInterfaceModule
+export RaceTrackGeographicMapInterfaceFactoryInterfaceModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTracksPathPrinter as RaceTracksPathPrinterModule
+export RaceTracksPathPrinterModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo as PathFindingInfoModule
+export PathFindingInfoModule
 
-from org.allbinary.media.graphics.geography.map.racetrack.RaceTracksPathPrinter import RaceTracksPathPrinter
+type
+    DynamicRaceTracksPathPrinter* = ref object of RaceTracksPathPrinter
+        logUtil*: LogUtil
+
+proc newDynamicRaceTracksPathPrinter*(): DynamicRaceTracksPathPrinter
+method printAllPaths*(this: DynamicRaceTracksPathPrinter, raceTrackGeographicMapInterfaceFactoryInterface: RaceTrackGeographicMapInterfaceFactoryInterface, pathFindingInfo: PathFindingInfo, size: int32) {.base.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory as RaceTrackRoadsGeographicMapCellHistoryFactoryModule
+export RaceTrackRoadsGeographicMapCellHistoryFactoryModule
+import org/allbinary/media/graphics/geography/pathfinding/PathGenerator as PathGeneratorModule
+export PathGeneratorModule
 
 
-class DynamicRaceTracksPathPrinter(RaceTracksPathPrinter):
+# Java field initializers run after the base initializer
+proc initFieldsDynamicRaceTracksPathPrinter(this: DynamicRaceTracksPathPrinter) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initDynamicRaceTracksPathPrinter*(this: DynamicRaceTracksPathPrinter) =
+    initRaceTracksPathPrinter(this)
+    this.initFieldsDynamicRaceTracksPathPrinter()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newDynamicRaceTracksPathPrinter*(): DynamicRaceTracksPathPrinter =
+    result = DynamicRaceTracksPathPrinter()
+    initDynamicRaceTracksPathPrinter(result)
 
-    def printAllPaths(self, raceTrackGeographicMapInterfaceFactoryInterface: RaceTrackGeographicMapInterfaceFactoryInterface, pathFindingInfo: PathFindingInfo, size: int) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterfaceFactoryInterface import RaceTrackGeographicMapInterfaceFactoryInterface
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.media.graphics.geography.pathfinding.PathGenerator import PathGenerator
+method printAllPaths*(this: DynamicRaceTracksPathPrinter, raceTrackGeographicMapInterfaceFactoryInterface: RaceTrackGeographicMapInterfaceFactoryInterface, pathFindingInfo: PathFindingInfo, size: int32) {.base.} =
         try:
-            for index in range(0, size):
-                geographicMapInterface: BasicGeographicMap = raceTrackGeographicMapInterfaceFactoryInterface.getTrackInstance(SmallIntegerSingletonFactory.getInstance().getAt(index))
-                list_: BasicArrayList = PathGenerator.getInstance().createList(geographicMapInterface, RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance(), pathFindingInfo, 10)
-                print("Track " + str(index))
-                self.printPaths(list_)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.PROCESS, e)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterfaceFactoryInterface import RaceTrackGeographicMapInterfaceFactoryInterface
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-# from org.allbinary.media.graphics.geography.pathfinding.PathGenerator import PathGenerator
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var geographicMapInterface: BasicGeographicMap = raceTrackGeographicMapInterfaceFactoryInterface.getTrackInstance(SmallIntegerSingletonFactory.getInstance().getAt(index))
+                    var list: BasicArrayList = PathGenerator.getInstance().createList(geographicMapInterface, RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance(), pathFindingInfo, 10)
+                    echo jstr(jstr("Track ") & jstr(index))
+                    this.printPaths(list)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e)
 
+when declared(newDynamicRaceTracksPathPrinterHook0):
+    newDynamicRaceTracksPathPrinterHook0 = proc (): RaceTracksPathPrinter = newDynamicRaceTracksPathPrinter()
 

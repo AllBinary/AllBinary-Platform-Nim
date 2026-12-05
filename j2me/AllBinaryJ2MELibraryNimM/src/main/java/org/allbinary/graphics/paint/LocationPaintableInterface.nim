@@ -23,6 +23,9 @@ export GraphicsModule
 type
     LocationPaintableInterface* = ref object of JObject
 
+proc newLocationPaintableInterface*(): LocationPaintableInterface = LocationPaintableInterface()
+
+
 
 method paintXY*(this: LocationPaintableInterface, graphics: Graphics, x: int32, y: int32) {.base.} =
         raise newJException("AbstractMethodError", "paintXY")

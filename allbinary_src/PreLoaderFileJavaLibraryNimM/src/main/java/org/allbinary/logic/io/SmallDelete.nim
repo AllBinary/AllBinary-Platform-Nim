@@ -1,85 +1,104 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/DataOutputStream as DataOutputStreamModule
+export DataOutputStreamModule
+import java/io/FileOutputStream as FileOutputStreamModule
+export FileOutputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    SmallDelete* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        fileName*: string
+        string*: string
+
+proc newSmallDelete*(fileName: string): SmallDelete
+proc initSmallDelete*(this: SmallDelete, fileName: string)
+method deleteAtStart*(this: SmallDelete, start: string, `end`: string): bool {.base, discardable.}
+method deleteBetween*(this: SmallDelete, start: string, `end`: string, newText: string): bool {.base, discardable.}
+
+import org/allbinary/logic/io/file/AbFileSystem as AbFileSystemModule
+export AbFileSystemModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class SmallDelete:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.fileName: str = None
-        self.string: str = None
+# Java field initializers run after the base initializer
+proc initFieldsSmallDelete(this: SmallDelete) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, fileName: str) -> None:
-        from org.allbinary.logic.io.file.AbFileSystem import AbFileSystem
-        self._init_fields()
-        self.fileName = fileName
-        self.string = AbFileSystem.getInstance().readAsString(fileName)
     
+    discard
 
-    def deleteAtStart(self, start: str, end: str) -> bool:
-        from java.io.DataOutputStream import DataOutputStream
-        from java.io.FileOutputStream import FileOutputStream
+proc initSmallDelete*(this: SmallDelete, fileName: string) =
+        this.initFieldsSmallDelete()
+        this.fileName = fileName
+        this.string = AbFileSystem.getInstance().readAsString(fileName)
+
+proc newSmallDelete*(fileName: string): SmallDelete =
+    result = SmallDelete()
+    initSmallDelete(result, fileName)
+
+method deleteAtStart*(this: SmallDelete, start: string, `end`: string): bool {.base, discardable.} =
         try:
-            beginIndex: int = 0
-            endIndex: int = 0
-            beginIndex = self.string.find(start)
-            endIndex = self.string.find(end)
+            var beginIndex: int32 = 0
+            var endIndex: int32 = 0
+            beginIndex = jIndexOf(this.string, start)
+            endIndex = jIndexOf(this.string, `end`)
             if endIndex > beginIndex and beginIndex >= 0 and endIndex >= 0 and beginIndex < 10 and endIndex < 525:
-                text: str = self.string[endIndex:len(self.string)]
-                idFile: FileOutputStream = FileOutputStream(self.fileName)
-                idOutData: DataOutputStream = DataOutputStream(idFile)
+                let text: string = jSubstring(this.string, endIndex, jLength(this.string))
+                var idFile: FileOutputStream = newFileOutputStream(this.fileName)
+                var idOutData: DataOutputStream = newDataOutputStream(idFile)
                 idOutData.writeBytes(text)
-                return True
-            return False
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().IDLOGGING):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "deleteAtStart", e)
-            return False
-    
+                return true
+            return false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "deleteAtStart", e)
+            return false
 
-    def deleteBetween(self, start: str, end: str, newText: str) -> bool:
-        from java.io.DataOutputStream import DataOutputStream
-        from java.io.FileOutputStream import FileOutputStream
+method deleteBetween*(this: SmallDelete, start: string, `end`: string, newText: string): bool {.base, discardable.} =
         try:
-            beginIndex: int = 0
-            endIndex: int = 0
-            beginIndex = self.string.find(start)
-            endIndex = self.string.find(end)
+            var beginIndex: int32 = 0
+            var endIndex: int32 = 0
+            beginIndex = jIndexOf(this.string, start)
+            endIndex = jIndexOf(this.string, `end`)
             if endIndex > beginIndex and beginIndex >= 0 and endIndex >= 0 and beginIndex < 50 and endIndex < 425:
-                newStart: str = self.string[0:beginIndex]
-                text: str = self.string[endIndex + len(end):len(self.string)]
-                idFile: FileOutputStream = FileOutputStream(self.fileName)
-                idOutData: DataOutputStream = DataOutputStream(idFile)
-                idOutData.writeBytes(newStart + newText + text)
-                return True
-            return False
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().IDLOGGING):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "deleteAtStart", e)
-            return False
-# from java.io.DataOutputStream import DataOutputStream
-# from java.io.FileOutputStream import FileOutputStream
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFileSystem import AbFileSystem
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+                let newStart: string = jSubstring(this.string, 0, beginIndex)
+                let text: string = jSubstring(this.string, endIndex +% jLength(`end`), jLength(this.string))
+                var idFile: FileOutputStream = newFileOutputStream(this.fileName)
+                var idOutData: DataOutputStream = newDataOutputStream(idFile)
+                idOutData.writeBytes(jstr(jstr(newStart) & jstr(newText)) & jstr(text))
+                return true
+            return false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "deleteAtStart", e)
+            return false
 

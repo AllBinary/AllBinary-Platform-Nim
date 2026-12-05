@@ -34,6 +34,7 @@ proc initTimeStampUtil*(this: TimeStampUtil)
 proc getInstance*(t: typedesc[TimeStampUtil]): TimeStampUtil {.discardable.}
 method getAsString*(this: TimeStampUtil): string {.base, discardable.}
 
+
 var TimeStampUtil_instanceValue: TimeStampUtil
 var TimeStampUtil_instanceSet = false
 proc instance*(t: typedesc[TimeStampUtil]): TimeStampUtil =
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[TimeStampUtil]): TimeStampUtil =
         TimeStampUtil_instanceSet = true
         TimeStampUtil_instanceValue = newTimeStampUtil()
     TimeStampUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTimeStampUtil(this: TimeStampUtil) =
@@ -62,4 +64,10 @@ method getAsString*(this: TimeStampUtil): string {.base, discardable.} =
         let calendar: Calendar = Calendar.getInstance()
         let date: Date = calendar.getTime()
         return this.simpleDataFormat.format(date)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTimeStampUtil() {.used.} =
+        discard TimeStampUtil.getInstance()
+        discard TimeStampUtil.instance
+
 

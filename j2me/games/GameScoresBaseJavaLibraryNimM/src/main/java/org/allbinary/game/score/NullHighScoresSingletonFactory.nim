@@ -25,6 +25,7 @@ type
 
 proc newNullHighScoresSingletonFactory*(): NullHighScoresSingletonFactory
 proc getInstance*(t: typedesc[NullHighScoresSingletonFactory]): HighScores {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
@@ -36,6 +37,7 @@ proc SINGLETON*(t: typedesc[NullHighScoresSingletonFactory]): HighScores =
         NullHighScoresSingletonFactory_SINGLETONValue = newHighScores(CommonStrings.getInstance().LOADING, "High Scores Not Loaded", CommonStrings.getInstance().PERIODS)
     NullHighScoresSingletonFactory_SINGLETONValue
 
+
 proc initNullHighScoresSingletonFactory*(this: NullHighScoresSingletonFactory) =
     discard
 
@@ -45,4 +47,10 @@ proc newNullHighScoresSingletonFactory*(): NullHighScoresSingletonFactory =
 
 proc getInstance*(t: typedesc[NullHighScoresSingletonFactory]): HighScores {.discardable.} =
         return NullHighScoresSingletonFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullHighScoresSingletonFactory() {.used.} =
+        discard NullHighScoresSingletonFactory.getInstance()
+        discard NullHighScoresSingletonFactory.SINGLETON
+
 

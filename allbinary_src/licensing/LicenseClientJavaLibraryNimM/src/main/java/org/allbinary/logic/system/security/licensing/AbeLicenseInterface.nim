@@ -1,60 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/system/security/licensing/LicenseType as LicenseTypeModule
+export LicenseTypeModule
+
+type
+    AbeLicenseInterface* = ref object of JObject
+
+proc newAbeLicenseInterface*(): AbeLicenseInterface = AbeLicenseInterface()
 
 
 
-# Java interface
-class AbeLicenseInterface:
-    
+method hasKey*(this: AbeLicenseInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "hasKey")
 
-    def hasKey(self) -> bool:
-        raise NotImplementedError()
-    
+method getKey*(this: AbeLicenseInterface, keyName: string): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getKey")
 
-    def getKey(self, keyName: str) -> str:
-        raise NotImplementedError()
-    
+method getLicenseId*(this: AbeLicenseInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLicenseId")
 
-    def getLicenseId(self) -> str:
-        raise NotImplementedError()
-    
+method getServers*(this: AbeLicenseInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getServers")
 
-    def getServers(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getSpecial*(this: AbeLicenseInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial")
 
-    def getSpecial(self) -> str:
-        raise NotImplementedError()
-    
+method getLicenseType*(this: AbeLicenseInterface): LicenseType {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLicenseType")
 
-    def getLicenseType(self) -> LicenseType:
-        raise NotImplementedError()
-    
+method isValid*(this: AbeLicenseInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isValid")
 
-    def isValid(self) -> bool:
-        raise NotImplementedError()
-    
-
-    def toString(self) -> str:
-        raise NotImplementedError()
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+method toString*(this: AbeLicenseInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "toString")
 

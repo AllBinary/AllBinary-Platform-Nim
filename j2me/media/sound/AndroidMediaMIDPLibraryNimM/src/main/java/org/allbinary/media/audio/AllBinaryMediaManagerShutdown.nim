@@ -1,38 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/audio/SoundsFactoryInterface as SoundsFactoryInterfaceModule
+export SoundsFactoryInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AllBinaryMediaManagerShutdown* = ref object of JObject
+
+proc newAllBinaryMediaManagerShutdown*(): AllBinaryMediaManagerShutdown
+proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterface: SoundsFactoryInterface)
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+
+var AllBinaryMediaManagerShutdown_instanceValue: AllBinaryMediaManagerShutdown
+var AllBinaryMediaManagerShutdown_instanceSet = false
+proc instance*(t: typedesc[AllBinaryMediaManagerShutdown]): AllBinaryMediaManagerShutdown =
+    if not AllBinaryMediaManagerShutdown_instanceSet:
+        AllBinaryMediaManagerShutdown_instanceSet = true
+        AllBinaryMediaManagerShutdown_instanceValue = newAllBinaryMediaManagerShutdown()
+    AllBinaryMediaManagerShutdown_instanceValue
 
 
-class AllBinaryMediaManagerShutdown:
-    instance: AllBinaryMediaManagerShutdown = None
-    
+proc initAllBinaryMediaManagerShutdown*(this: AllBinaryMediaManagerShutdown) =
+    discard
 
-    # throws Exception
-    @staticmethod
-    def shutdown(soundsFactoryInterface: SoundsFactoryInterface) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        logUtil: LogUtil = LogUtil.getInstance()
+proc newAllBinaryMediaManagerShutdown*(): AllBinaryMediaManagerShutdown =
+    result = AllBinaryMediaManagerShutdown()
+    initAllBinaryMediaManagerShutdown(result)
+
+proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterface: SoundsFactoryInterface) =
+        let logUtil: LogUtil = LogUtil.getInstance()
         logUtil.putF("No Media Shutdown for Android Process", AllBinaryMediaManagerShutdown.instance, "shutdown")
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManagerShutdown() {.used.} =
+        AllBinaryMediaManagerShutdown.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManagerShutdown.instance
 
-def _AllBinaryMediaManagerShutdown_instance() -> object:
-    return AllBinaryMediaManagerShutdown()
-
-lazy_static(AllBinaryMediaManagerShutdown, "instance", _AllBinaryMediaManagerShutdown_instance)
 

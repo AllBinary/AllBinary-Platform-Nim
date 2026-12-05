@@ -1,29 +1,32 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+
+type
+    IdGeneratorInterface* = ref object of JObject
+
+proc newIdGeneratorInterface*(): IdGeneratorInterface = IdGeneratorInterface()
 
 
 
-# Java interface
-class IdGeneratorInterface:
-    
-
-    # throws IOException
-    def getNext(self) -> str:
-        raise NotImplementedError()
-# from java.io.IOException import IOException
-
+method getNext*(this: IdGeneratorInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNext")
 

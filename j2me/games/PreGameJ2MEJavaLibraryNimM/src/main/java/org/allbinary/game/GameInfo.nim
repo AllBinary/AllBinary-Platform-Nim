@@ -59,6 +59,15 @@ method previousGameLevel*(this: GameInfo) {.base.}
 method isLastLevel*(this: GameInfo): bool {.base, discardable.}
 method toHashtable*(this: GameInfo): ABHashtable {.base, discardable.}
 method toString*(this: GameInfo): string {.discardable.}
+
+var GameInfo_LEVEL_NAMEValue: string
+var GameInfo_LEVEL_NAMESet = false
+proc LEVEL_NAME*(t: typedesc[GameInfo]): string =
+    if not GameInfo_LEVEL_NAMESet:
+        GameInfo_LEVEL_NAMESet = true
+        GameInfo_LEVEL_NAMEValue = "LEVEL"
+    GameInfo_LEVEL_NAMEValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -81,13 +90,7 @@ proc NONE*(t: typedesc[GameInfo]): GameInfo =
         GameInfo_NONESet = true
         GameInfo_NONEValue = newGameInfo(GameTypeFactory.getInstance().NONE, GameMode.NONE, PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, -1, -1)
     GameInfo_NONEValue
-var GameInfo_LEVEL_NAMEValue: string
-var GameInfo_LEVEL_NAMESet = false
-proc LEVEL_NAME*(t: typedesc[GameInfo]): string =
-    if not GameInfo_LEVEL_NAMESet:
-        GameInfo_LEVEL_NAMESet = true
-        GameInfo_LEVEL_NAMEValue = "LEVEL"
-    GameInfo_LEVEL_NAMEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameInfo(this: GameInfo) =
@@ -184,4 +187,9 @@ method toString*(this: GameInfo): string {.discardable.} =
         stringBuffer.append(commonSeps.EQUALS)
         stringBuffer.appendint(this.currentLevel)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInfo() {.used.} =
+        discard GameInfo.NONE
+
 

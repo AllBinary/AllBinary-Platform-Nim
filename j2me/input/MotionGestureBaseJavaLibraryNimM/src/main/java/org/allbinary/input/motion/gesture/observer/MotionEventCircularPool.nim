@@ -33,6 +33,7 @@ proc newMotionEventCircularPool*(id: int32): MotionEventCircularPool
 proc initMotionEventCircularPool*(this: MotionEventCircularPool, id: int32)
 proc createPool*(t: typedesc[MotionEventCircularPool], id: int32): MotionEventCircularPool {.discardable.}
 method getInstance*(this: MotionEventCircularPool, motionGestureInput: MotionGestureInput): MotionGestureEvent {.base, discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
@@ -60,4 +61,9 @@ proc newMotionEventCircularPool*(id: int32): MotionEventCircularPool =
 
 method getInstance*(this: MotionEventCircularPool, motionGestureInput: MotionGestureInput): MotionGestureEvent {.base, discardable.} =
         return MotionGestureEvent(JObject(this.eventPool.getInstance(motionGestureInput.getId() -% this.MIN)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckMotionEventCircularPool() {.used.} =
+        discard MotionEventCircularPool.createPool(default(int32))
+
 

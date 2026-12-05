@@ -1,170 +1,201 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/ModifyTable as ModifyTableModule
+export ModifyTableModule
 
-import datetime
-from admin.taghelpers.ModifyTable import ModifyTable
+type
+    PermissionItemsRequestHelper* = ref object of ModifyTable
+        logUtil*: LogUtil
+        basicItemData*: BasicItemData
+        request*: HttpServletRequest
+        id*: string
+        enabled*: string
+        number*: string
+        who*: string
+        what*: string
+        `type`*: string
+        remoteAddr*: string
+        startTime*: string
+        endTime*: string
+        price*: string
+        timeEntered*: string
+        lastModified*: string
+
+proc newPermissionItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): PermissionItemsRequestHelper
+proc initPermissionItemsRequestHelper*(this: PermissionItemsRequestHelper, hashMap: HashMap, pageContext: PageContext)
+method getFormData*(this: PermissionItemsRequestHelper) {.base.}
+method getHashMap*(this: PermissionItemsRequestHelper): HashMap {.base, discardable.}
+method insert*(this: PermissionItemsRequestHelper): string {.discardable.}
+method delete*(this: PermissionItemsRequestHelper): string {.discardable.}
+method update*(this: PermissionItemsRequestHelper): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/user/commerce/inventory/item/permission/PermissionItemData as PermissionItemDataModule
+export PermissionItemDataModule
+import org/allbinary/data/tables/user/commerce/inventory/item/permissions/PermissionItemsEntityFactory as PermissionItemsEntityFactoryModule
+export PermissionItemsEntityFactoryModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PermissionItemsRequestHelper(ModifyTable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-        self.request: HttpServletRequest = None
-        self.id: str = None
-        self.enabled: str = None
-        self.number: str = None
-        self.who: str = None
-        self.what: str = None
-        self.type_: str = None
-        self.remoteAddr: str = None
-        self.startTime: str = None
-        self.endTime: str = None
-        self.price: str = None
-        self.timeEntered: str = None
-        self.lastModified: str = None
+# Java field initializers run after the base initializer
+proc initFieldsPermissionItemsRequestHelper(this: PermissionItemsRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.basicItemData = BasicItemData.getInstance()
     
+    this.id = ""
+    this.enabled = ""
+    this.number = ""
+    this.who = ""
+    this.what = ""
+    this.`type` = ""
+    this.remoteAddr = ""
+    this.startTime = ""
+    this.endTime = ""
+    this.price = ""
+    this.timeEntered = ""
+    this.lastModified = ""
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        self.request = pageContext.getRequest()
-        self.getFormData()
-    
+proc initPermissionItemsRequestHelper*(this: PermissionItemsRequestHelper, hashMap: HashMap, pageContext: PageContext) =
+        initModifyTable(this)
+        this.initFieldsPermissionItemsRequestHelper()
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.getFormData()
 
-    def getFormData(self) -> None:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.item.permission.PermissionItemData import PermissionItemData
-        self.id = self.request.getParameter(self.basicItemData.ID)
-        self.number = self.request.getParameter(self.basicItemData.NUMBER)
-        self.enabled = self.request.getParameter(EntryData.getInstance().ENABLE)
-        self.who = self.request.getParameter(PermissionItemData.WHO)
-        self.what = self.request.getParameter(PermissionItemData.WHAT)
-        self.type_ = self.request.getParameter(PermissionItemData.TYPE)
-        self.remoteAddr = self.request.getParameter(PermissionItemData.REMOTE_ADDR)
-        self.startTime = self.request.getParameter(PermissionItemData.START_TIME)
-        self.endTime = self.request.getParameter(PermissionItemData.END_TIME)
-        self.price = self.request.getParameter(self.basicItemData.PRICE)
-        self.timeEntered = self.request.getParameter(EntryData.getInstance().TIMECREATED)
-        self.lastModified = self.request.getParameter(EntryData.getInstance().LASTMODIFIED)
-    
+proc newPermissionItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): PermissionItemsRequestHelper =
+    result = PermissionItemsRequestHelper()
+    initPermissionItemsRequestHelper(result, hashMap, pageContext)
 
-    def getHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.commerce.inventory.item.permission.PermissionItemData import PermissionItemData
-        from org.allbinary.logic.StdUtil import StdUtil
-        values: HashMap = StdUtil.getInstance().createHashMap()
-        values.put(self.basicItemData.ID, self.id)
-        values.put(self.basicItemData.NUMBER, self.number)
-        values.put(EntryData.getInstance().ENABLE, self.enabled)
-        values.put(PermissionItemData.WHO, self.who)
-        values.put(PermissionItemData.WHAT, self.what)
-        values.put(PermissionItemData.TYPE, self.type_)
-        values.put(PermissionItemData.REMOTE_ADDR, self.remoteAddr)
-        values.put(PermissionItemData.START_TIME, self.startTime)
-        values.put(PermissionItemData.END_TIME, self.endTime)
-        values.put(self.basicItemData.PRICE, self.price)
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+method getFormData*(this: PermissionItemsRequestHelper) {.base.} =
+        this.id = this.request.getParameter(this.basicItemData.ID)
+        this.number = this.request.getParameter(this.basicItemData.NUMBER)
+        this.enabled = this.request.getParameter(EntryData.getInstance().ENABLE)
+        this.who = this.request.getParameter(PermissionItemData.WHO)
+        this.what = this.request.getParameter(PermissionItemData.WHAT)
+        this.`type` = this.request.getParameter(PermissionItemData.TYPE)
+        this.remoteAddr = this.request.getParameter(PermissionItemData.REMOTE_ADDR)
+        this.startTime = this.request.getParameter(PermissionItemData.START_TIME)
+        this.endTime = this.request.getParameter(PermissionItemData.END_TIME)
+        this.price = this.request.getParameter(this.basicItemData.PRICE)
+        this.timeEntered = this.request.getParameter(EntryData.getInstance().TIMECREATED)
+        this.lastModified = this.request.getParameter(EntryData.getInstance().LASTMODIFIED)
+
+method getHashMap*(this: PermissionItemsRequestHelper): HashMap {.base, discardable.} =
+        var values: HashMap = StdUtil.getInstance().createHashMap()
+        values.put(this.basicItemData.ID, this.id)
+        values.put(this.basicItemData.NUMBER, this.number)
+        values.put(EntryData.getInstance().ENABLE, this.enabled)
+        values.put(PermissionItemData.WHO, this.who)
+        values.put(PermissionItemData.WHAT, this.what)
+        values.put(PermissionItemData.TYPE, this.`type`)
+        values.put(PermissionItemData.REMOTE_ADDR, this.remoteAddr)
+        values.put(PermissionItemData.START_TIME, this.startTime)
+        values.put(PermissionItemData.END_TIME, this.endTime)
+        values.put(this.basicItemData.PRICE, this.price)
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
-    
 
-    def insert(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory import PermissionItemsEntityFactory
+method insert*(this: PermissionItemsRequestHelper): string {.discardable.} =
         try:
-            calendar: datetime.datetime = datetime.datetime.now()
-            time: str = str(str(int(calendar.getTimeInMillis())))
-            values: BasicArrayList = BasicArrayListD()
-            values.add(self.id)
-            values.add(self.number)
-            values.add(self.enabled)
-            values.add(self.who)
-            values.add(self.what)
-            values.add(self.type_)
-            values.add(self.remoteAddr)
-            values.add(self.startTime)
-            values.add(self.endTime)
-            values.add(self.price)
+            var calendar: Calendar = Calendar.getInstance()
+            var time: string = jNewString(calendar.getTimeInMillis().toString())
+            var values: BasicArrayList = newBasicArrayListD()
+            values.add(this.id)
+            values.add(this.number)
+            values.add(this.enabled)
+            values.add(this.who)
+            values.add(this.what)
+            values.add(this.`type`)
+            values.add(this.remoteAddr)
+            values.add(this.startTime)
+            values.add(this.endTime)
+            values.add(this.price)
             values.add(time)
             values.add(time)
             PermissionItemsEntityFactory.getInstance().getPermissionItemsEntityInstance().insert(values)
-            success: str = "Successfully inserted " + self.id + " into items table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "insert()")
+            var success: string = jstr(jstr("Successfully inserted ") & jstr(this.id)) & jstr(" into items table")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "insert()")
             return success
-        except Exception as e:
-            error: str = "Failed to insert " + self.id + " into items table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "inserts()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = jstr(jstr("Failed to insert ") & jstr(this.id)) & jstr(" into items table")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "inserts()", e)
             return error
-    
 
-    def delete(self) -> str:
-        from org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory import PermissionItemsEntityFactory
+method delete*(this: PermissionItemsRequestHelper): string {.discardable.} =
         try:
-            PermissionItemsEntityFactory.getInstance().getPermissionItemsEntityInstance().delete(self.id)
-            success: str = "Successfully deleted"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "delete()")
+            PermissionItemsEntityFactory.getInstance().getPermissionItemsEntityInstance().delete(this.id)
+            var success: string = "Successfully deleted"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "delete()")
             return success
-        except Exception as e:
-            error: str = "Failed to delete"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to delete"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-    
 
-    def update(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory import PermissionItemsEntityFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
+method update*(this: PermissionItemsRequestHelper): string {.discardable.} =
         try:
-            success: str = "Update Pricing Successful"
-            values: HashMap = self.getHashMap()
+            var success: string = "Update Pricing Successful"
+            var values: HashMap = this.getHashMap()
             PermissionItemsEntityFactory.getInstance().getPermissionItemsEntityInstance().update(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(str(StringMaker().append(self.id).append(CommonSeps.getInstance().SPACE).append(success)), self, "update()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(newStringMaker().append(this.id).append(CommonSeps.getInstance().SPACE).append(success).toString(), this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to update: " + self.id
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = jstr("Failed to update: ") & jstr(this.id)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.permission.PermissionItemData import PermissionItemData
-# from org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory import PermissionItemsEntityFactory
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
 
+when declared(newPermissionItemsRequestHelperHook2):
+    newPermissionItemsRequestHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): ModifyTable = newPermissionItemsRequestHelper(hashMap, pageContext)
 

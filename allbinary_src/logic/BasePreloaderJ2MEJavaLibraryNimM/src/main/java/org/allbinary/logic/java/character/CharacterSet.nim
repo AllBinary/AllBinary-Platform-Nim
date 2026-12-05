@@ -27,6 +27,7 @@ proc initCharacterSet*(this: CharacterSet)
 method toString*(this: CharacterSet): string {.discardable.}
 
 
+
 proc initCharacterSet*(this: CharacterSet) =
         discard
         discard

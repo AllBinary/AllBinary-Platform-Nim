@@ -26,8 +26,9 @@ type
 proc newABHashMap*(): ABHashMap
 
 
+
 proc initABHashMap*(this: ABHashMap) =
-    initHashMap(this)
+    when declared(initHashMap): initHashMap(this)
 
 proc newABHashMap*(): ABHashMap =
     result = ABHashMap()

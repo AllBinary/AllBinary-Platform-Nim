@@ -29,6 +29,7 @@ proc newUsernameValidator*(textFieldItem: ABTextFieldItem, min: int32, max: int3
 proc initUsernameValidator*(this: UsernameValidator, textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool)
 
 
+
 proc initUsernameValidator*(this: UsernameValidator, textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool) =
         initTextFieldItemValidator(this, textFieldItem, min, max, allowOnEmpty)
 

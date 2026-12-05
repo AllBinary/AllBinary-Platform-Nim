@@ -27,6 +27,7 @@ proc newOrientationData*(): OrientationData
 proc initOrientationData*(this: OrientationData)
 proc getInstance*(t: typedesc[OrientationData]): OrientationData {.discardable.}
 
+
 var OrientationData_SINGLETONValue: OrientationData
 var OrientationData_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[OrientationData]): OrientationData =
@@ -34,6 +35,7 @@ proc SINGLETON*(t: typedesc[OrientationData]): OrientationData =
         OrientationData_SINGLETONSet = true
         OrientationData_SINGLETONValue = newOrientationData()
     OrientationData_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOrientationData(this: OrientationData) =
@@ -51,4 +53,10 @@ proc newOrientationData*(): OrientationData =
 
 proc getInstance*(t: typedesc[OrientationData]): OrientationData {.discardable.} =
         return OrientationData.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckOrientationData() {.used.} =
+        discard OrientationData.getInstance()
+        discard OrientationData.SINGLETON
+
 

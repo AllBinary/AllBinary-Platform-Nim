@@ -32,6 +32,7 @@ type
 proc newGraphicsStrings*(): GraphicsStrings
 proc getInstance*(t: typedesc[GraphicsStrings]): GraphicsStrings {.discardable.}
 
+
 var GraphicsStrings_instanceValue: GraphicsStrings
 var GraphicsStrings_instanceSet = false
 proc instance*(t: typedesc[GraphicsStrings]): GraphicsStrings =
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[GraphicsStrings]): GraphicsStrings =
         GraphicsStrings_instanceSet = true
         GraphicsStrings_instanceValue = newGraphicsStrings()
     GraphicsStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGraphicsStrings(this: GraphicsStrings) =
@@ -61,4 +63,10 @@ proc newGraphicsStrings*(): GraphicsStrings =
 
 proc getInstance*(t: typedesc[GraphicsStrings]): GraphicsStrings {.discardable.} =
         return GraphicsStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGraphicsStrings() {.used.} =
+        discard GraphicsStrings.getInstance()
+        discard GraphicsStrings.instance
+
 

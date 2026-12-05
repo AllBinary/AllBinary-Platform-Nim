@@ -49,6 +49,7 @@ method init*(this: BasicTouchInputFactory, inputToGameKeyMapping: InputToGameKey
 method updateAll*(this: BasicTouchInputFactory, inputToGameKeyMapping: InputToGameKeyMapping) {.base.}
 method updateAllList*(this: BasicTouchInputFactory, list: BasicArrayList, inputToGameKeyMapping: InputToGameKeyMapping) {.base.}
 method getList*(this: BasicTouchInputFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -70,6 +71,7 @@ proc instance*(t: typedesc[BasicTouchInputFactory]): JObject =
 proc `instance=`*(t: typedesc[BasicTouchInputFactory], value: JObject) =
     BasicTouchInputFactory_instanceSet = true
     BasicTouchInputFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicTouchInputFactory(this: BasicTouchInputFactory) =
@@ -130,4 +132,10 @@ method updateAllList*(this: BasicTouchInputFactory, list: BasicArrayList, inputT
 
 method getList*(this: BasicTouchInputFactory): BasicArrayList {.base, discardable.} =
         return this.list
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicTouchInputFactory() {.used.} =
+        discard BasicTouchInputFactory.getInstance()
+        discard BasicTouchInputFactory.instance
+
 

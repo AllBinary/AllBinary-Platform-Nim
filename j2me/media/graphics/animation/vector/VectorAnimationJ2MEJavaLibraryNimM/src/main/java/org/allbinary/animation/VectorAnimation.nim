@@ -65,6 +65,7 @@ method setFrame*(this: VectorAnimation, index: int32)
 method getPoints*(this: VectorAnimation, frame: int32): JArray[JArray[int32]] {.discardable.}
 method setPoints*(this: VectorAnimation, currentPoints: JArray[JArray[JArray[int32]]]) {.base.}
 method getBasicColorP*(this: VectorAnimation): BasicColor {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
@@ -165,6 +166,7 @@ method paintVectors*(this: VectorAnimation, graphics: Graphics, x: int32, y: int
                 nextPointY = nextPoint[1]
                 if nextPointX != 1000:
                     graphics.drawLine(point[0] +% x, point[1] +% y, nextPointX +% x, nextPointY +% y)
+                    discard
                 else:
                     index = index -% 1
         except CatchableError as jcaught:
@@ -190,6 +192,11 @@ method setPoints*(this: VectorAnimation, currentPoints: JArray[JArray[JArray[int
 
 method getBasicColorP*(this: VectorAnimation): BasicColor {.discardable.} =
         return procCall IndexedAnimation(this).getBasicColorP()
+
+when defined(jStaticCheck):
+    proc jStaticCheckVectorAnimation() {.used.} =
+        discard VectorAnimation.createVectorAnimation(default(JArray[JArray[int32]]), default(BasicColor), default(AnimationBehavior))
+
 
 when declared(newVectorAnimationHook3):
     newVectorAnimationHook3 = proc (currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): IndexedAnimation = newVectorAnimation(currentPoints, basicColor, animationBehavior)

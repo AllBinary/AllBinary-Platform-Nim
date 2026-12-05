@@ -1,62 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    TransformInfoEntityInterface* = ref object of BasicDataTableInterface
+
+proc newTransformInfoEntityInterface*(): TransformInfoEntityInterface = TransformInfoEntityInterface()
 
 
-# Java interface
-class TransformInfoEntityInterface(BasicDataTableInterface):
-    
 
-    # throws Exception
-    def get(self, name: str, propertiesHashMap: HashMap, pageContext: PageContext) -> TransformInfoInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        raise NotImplementedError()
-    
+method get*(this: TransformInfoEntityInterface, name: string, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    # throws Exception
-    def getObjectConfigs(self, storeName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getObjectConfigs*(this: TransformInfoEntityInterface, storeName: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getObjectConfigs")
 
-    # throws Exception
-    def getNames(self, storeName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getNames*(this: TransformInfoEntityInterface, storeName: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNames")
 
-    def delete(self, name: str) -> None:
-        raise NotImplementedError()
-    
+method delete*(this: TransformInfoEntityInterface, name: string) {.base.} =
+        raise newJException("AbstractMethodError", "delete")
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method insert*(this: TransformInfoEntityInterface, values: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "insert")
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-
+method update*(this: TransformInfoEntityInterface, updatedValues: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

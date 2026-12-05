@@ -31,6 +31,7 @@ method setGameKey*(this: GameInputMapping, gameKey: GameKey) {.base.}
 method getGameKey*(this: GameInputMapping): GameKey {.base, discardable.}
 method setName*(this: GameInputMapping, name: string) {.base.}
 method getName*(this: GameInputMapping): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 

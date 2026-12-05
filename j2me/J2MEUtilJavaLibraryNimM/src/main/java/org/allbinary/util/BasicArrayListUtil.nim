@@ -38,6 +38,7 @@ method reverse*(this: BasicArrayListUtil, list: BasicArrayList) {.base.}
 method log*(this: BasicArrayListUtil, list: BasicArrayList): string {.base, discardable.}
 method getImmutableInstance*(this: BasicArrayListUtil): BasicArrayList {.base, discardable.}
 proc main*(t: typedesc[BasicArrayListUtil], args: JArray[string])
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule
@@ -56,6 +57,7 @@ proc instance*(t: typedesc[BasicArrayListUtil]): BasicArrayListUtil =
         BasicArrayListUtil_instanceSet = true
         BasicArrayListUtil_instanceValue = newBasicArrayListUtil()
     BasicArrayListUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicArrayListUtil(this: BasicArrayListUtil) =
@@ -127,4 +129,11 @@ proc main*(t: typedesc[BasicArrayListUtil], args: JArray[string]) =
         list.add(commonPhoneStrings.NINE)
         BasicArrayListUtil.getInstance().reverse(list)
         echo jstr(list.toString())
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicArrayListUtil() {.used.} =
+        discard BasicArrayListUtil.getInstance()
+        BasicArrayListUtil.main(default(JArray[string]))
+        discard BasicArrayListUtil.instance
+
 

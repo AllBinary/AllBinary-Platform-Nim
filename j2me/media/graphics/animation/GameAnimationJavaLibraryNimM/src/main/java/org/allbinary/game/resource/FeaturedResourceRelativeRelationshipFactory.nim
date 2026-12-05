@@ -35,6 +35,7 @@ proc initFeaturedResourceRelativeRelationshipFactory*(this: FeaturedResourceRela
 proc getInstance*(t: typedesc[FeaturedResourceRelativeRelationshipFactory]): FeaturedResourceRelativeRelationshipFactory {.discardable.}
 method getRelativeRelationshipList*(this: FeaturedResourceRelativeRelationshipFactory, resource: string, layer: AllBinaryLayer): BasicArrayList {.base, discardable.}
 method duplicate*(this: FeaturedResourceRelativeRelationshipFactory, list: BasicArrayList, layer: AllBinaryLayer): BasicArrayList {.base, discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/RelativeRelationship as RelativeRelationshipModule
@@ -58,6 +59,7 @@ proc INSTANCE*(t: typedesc[FeaturedResourceRelativeRelationshipFactory]): Featur
 proc `INSTANCE=`*(t: typedesc[FeaturedResourceRelativeRelationshipFactory], value: FeaturedResourceRelativeRelationshipFactory) =
     FeaturedResourceRelativeRelationshipFactory_INSTANCESet = true
     FeaturedResourceRelativeRelationshipFactory_INSTANCEValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFeaturedResourceRelativeRelationshipFactory(this: FeaturedResourceRelativeRelationshipFactory) =
@@ -101,6 +103,12 @@ method duplicate*(this: FeaturedResourceRelativeRelationshipFactory, list: Basic
                 var relativeRelationship: RelativeRelationship = RelativeRelationship(JObject(list.objectArray[index]))
                 newList.add(newRelativeLayerRelationship(layer, pointFactory.createXY(relativeRelationship.getX(), relativeRelationship.getY()), BasicArrayListUtil.getInstance().getImmutableInstance()))
         return newList
+
+when defined(jStaticCheck):
+    proc jStaticCheckFeaturedResourceRelativeRelationshipFactory() {.used.} =
+        discard FeaturedResourceRelativeRelationshipFactory.getInstance()
+        discard FeaturedResourceRelativeRelationshipFactory.INSTANCE
+
 
 when declared(newFeaturedResourceRelativeRelationshipFactoryHook0):
     newFeaturedResourceRelativeRelationshipFactoryHook0 = proc (): FeaturedResourceFactory = newFeaturedResourceRelativeRelationshipFactory()

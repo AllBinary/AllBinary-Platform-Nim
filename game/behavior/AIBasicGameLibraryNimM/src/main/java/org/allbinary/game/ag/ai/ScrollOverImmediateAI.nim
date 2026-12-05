@@ -32,6 +32,7 @@ type
 proc newScrollOverImmediateAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ScrollOverImmediateAI
 proc initScrollOverImmediateAI*(this: ScrollOverImmediateAI, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: ScrollOverImmediateAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 

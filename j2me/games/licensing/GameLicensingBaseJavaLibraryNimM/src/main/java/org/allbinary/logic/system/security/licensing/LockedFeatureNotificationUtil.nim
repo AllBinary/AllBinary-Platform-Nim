@@ -30,6 +30,7 @@ proc newLockedFeatureNotificationUtil*(): LockedFeatureNotificationUtil
 proc getInstance*(t: typedesc[LockedFeatureNotificationUtil]): LockedFeatureNotificationUtil {.discardable.}
 method fire*(this: LockedFeatureNotificationUtil) {.base.}
 method fireWithColor*(this: LockedFeatureNotificationUtil, basicColor: BasicColor) {.base.}
+
 import org/allbinary/game/layer/hud/event/GameNotificationEventHandler as GameNotificationEventHandlerModule
 export GameNotificationEventHandlerModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[LockedFeatureNotificationUtil]): LockedFeatureNotific
         LockedFeatureNotificationUtil_instanceSet = true
         LockedFeatureNotificationUtil_instanceValue = newLockedFeatureNotificationUtil()
     LockedFeatureNotificationUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLockedFeatureNotificationUtil(this: LockedFeatureNotificationUtil) =
@@ -76,4 +78,10 @@ method fireWithColor*(this: LockedFeatureNotificationUtil, basicColor: BasicColo
         PrimaryPlayerQueueFactory.getInstance().add(ErrorSound.getInstance())
         this.gameNotificationEvent.setBasicColorP(basicColor)
         GameNotificationEventHandler.getInstance().fireEvent(this.gameNotificationEvent)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLockedFeatureNotificationUtil() {.used.} =
+        discard LockedFeatureNotificationUtil.getInstance()
+        discard LockedFeatureNotificationUtil.instance
+
 

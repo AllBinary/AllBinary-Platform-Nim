@@ -84,6 +84,15 @@ method getType*(this: AllBinaryLayer): int32 {.discardable.}
 method getMultiPlayerType*(this: AllBinaryLayer): int32 {.base, discardable.}
 method toStringAppend*(this: AllBinaryLayer, stringBuffer: StringMaker)
 method toString*(this: AllBinaryLayer): string {.discardable.}
+
+var AllBinaryLayer_TYPEValue: string
+var AllBinaryLayer_TYPESet = false
+proc TYPE*(t: typedesc[AllBinaryLayer]): string =
+    if not AllBinaryLayer_TYPESet:
+        AllBinaryLayer_TYPESet = true
+        AllBinaryLayer_TYPEValue = "Type: "
+    AllBinaryLayer_TYPEValue
+
 import org/allbinary/game/identification/BasicGroupFactory as BasicGroupFactoryModule
 export BasicGroupFactoryModule
 import org/allbinary/graphics/GPoint as GPointModule
@@ -110,13 +119,7 @@ proc NULL_ALLBINARY_LAYER*(t: typedesc[AllBinaryLayer]): AllBinaryLayer =
         AllBinaryLayer_NULL_ALLBINARY_LAYERSet = true
         AllBinaryLayer_NULL_ALLBINARY_LAYERValue = newAllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION)
     AllBinaryLayer_NULL_ALLBINARY_LAYERValue
-var AllBinaryLayer_TYPEValue: string
-var AllBinaryLayer_TYPESet = false
-proc TYPE*(t: typedesc[AllBinaryLayer]): string =
-    if not AllBinaryLayer_TYPESet:
-        AllBinaryLayer_TYPESet = true
-        AllBinaryLayer_TYPEValue = "Type: "
-    AllBinaryLayer_TYPEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinaryLayer(this: AllBinaryLayer) =
@@ -265,6 +268,11 @@ method toString*(this: AllBinaryLayer): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
         this.toStringAppend(stringBuffer)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryLayer() {.used.} =
+        discard AllBinaryLayer.NULL_ALLBINARY_LAYER
+
 
 when declared(newAllBinaryLayerHook3):
     newAllBinaryLayerHook3 = proc (name: string, rectangle: Rectangle, viewPosition: ViewPositionBase): Layer = newAllBinaryLayer(name, rectangle, viewPosition)

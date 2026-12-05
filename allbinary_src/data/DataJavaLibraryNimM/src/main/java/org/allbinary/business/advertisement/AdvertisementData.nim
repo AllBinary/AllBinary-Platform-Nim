@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AdvertisementData* = ref object of JObject
+        NAME*: string
+        DESCRIPTION*: string
+
+proc newAdvertisementData*(): AdvertisementData
+proc initAdvertisementData*(this: AdvertisementData)
+proc getInstance*(t: typedesc[AdvertisementData]): AdvertisementData {.discardable.}
 
 
-class AdvertisementData:
-    instance: AdvertisementData = None
+var AdvertisementData_instanceValue: AdvertisementData
+var AdvertisementData_instanceSet = false
+proc instance*(t: typedesc[AdvertisementData]): AdvertisementData =
+    if not AdvertisementData_instanceSet:
+        AdvertisementData_instanceSet = true
+        AdvertisementData_instanceValue = newAdvertisementData()
+    AdvertisementData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "ADVERTISEMENT_NAME"
-        self.DESCRIPTION: str = "ADVERTISEMENT_DESCRIPTION"
-    
 
-    @staticmethod
-    def getInstance() -> AdvertisementData:
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementData(this: AdvertisementData) =
+    this.NAME = "ADVERTISEMENT_NAME"
+    this.DESCRIPTION = "ADVERTISEMENT_DESCRIPTION"
+    discard
+
+proc getInstance*(t: typedesc[AdvertisementData]): AdvertisementData {.discardable.} =
         return AdvertisementData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initAdvertisementData*(this: AdvertisementData) =
+        this.initFieldsAdvertisementData()
+        discard
 
+proc newAdvertisementData*(): AdvertisementData =
+    result = AdvertisementData()
+    initAdvertisementData(result)
 
-def _AdvertisementData_instance() -> object:
-    return AdvertisementData()
+when defined(jStaticCheck):
+    proc jStaticCheckAdvertisementData() {.used.} =
+        discard AdvertisementData.getInstance()
+        discard AdvertisementData.instance
 
-lazy_static(AdvertisementData, "instance", _AdvertisementData_instance)
 

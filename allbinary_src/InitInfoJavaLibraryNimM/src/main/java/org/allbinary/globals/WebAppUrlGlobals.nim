@@ -1,71 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.globals
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/globals/UrlGlobalsInterface as UrlGlobalsInterfaceModule
+export UrlGlobalsInterfaceModule
 
-import threading
-from org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
+type
+    WebAppUrlGlobals* = ref object of UrlGlobalsInterface
+        path*: string
+        isWebappPathSet*: bool
+
+proc newWebAppUrlGlobals*(): WebAppUrlGlobals
+method isTestingMode*(this: WebAppUrlGlobals): bool {.discardable.}
+method getWebappPath*(this: WebAppUrlGlobals): string {.discardable.}
+method setWebappPath*(this: WebAppUrlGlobals, path: string) {.base.}
+method getTestHtmlPath*(this: WebAppUrlGlobals): string {.discardable.}
+method getMainPath*(this: WebAppUrlGlobals): string {.discardable.}
+
+import org/allbinary/business/init/InitInfo as InitInfoModule
+export InitInfoModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
 
 
-class WebAppUrlGlobals(UrlGlobalsInterface):
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsWebAppUrlGlobals(this: WebAppUrlGlobals) =
+    this.path = ""
+    this.isWebappPathSet = false
+    discard
 
-    def _init_fields(self) -> None:
-        self.path: str = None
-        self.isWebappPathSet: bool = False
+proc initWebAppUrlGlobals*(this: WebAppUrlGlobals) =
+    initUrlGlobalsInterface(this)
+    this.initFieldsWebAppUrlGlobals()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newWebAppUrlGlobals*(): WebAppUrlGlobals =
+    result = WebAppUrlGlobals()
+    initWebAppUrlGlobals(result)
 
-    def isTestingMode(self) -> bool:
-        from org.allbinary.business.init.InitInfo import InitInfo
+method isTestingMode*(this: WebAppUrlGlobals): bool {.discardable.} =
         return InitInfo.getInstance().isTesting()
-    
 
-    def getWebappPath(self) -> str:
-        return self.path
-    
+method getWebappPath*(this: WebAppUrlGlobals): string {.discardable.} =
+        return this.path
 
-    def setWebappPath(self, path: str) -> None:
-        with self._lock:
-            return self._setWebappPath_unlocked(path)
-
-    def _setWebappPath_unlocked(self, path: str) -> None:
+method setWebappPath*(this: WebAppUrlGlobals, path: string) {.base.} =
+        var path = path
         path = path
-        self.isWebappPathSet = True
-    
+        this.isWebappPathSet = true
 
-    def getTestHtmlPath(self) -> str:
-        from org.allbinary.business.init.InitInfo import InitInfo
+method getTestHtmlPath*(this: WebAppUrlGlobals): string {.discardable.} =
         return InitInfo.getInstance().getTestHtmlPath()
-    
 
-    # throws Exception
-    def getMainPath(self) -> str:
-        from org.allbinary.business.init.InitInfo import InitInfo
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        mainPath: str = InitInfo.getInstance().getMainPath()
-        if not StringValidationUtil.getInstance().isEmpty(mainPath):
+method getMainPath*(this: WebAppUrlGlobals): string {.discardable.} =
+        var mainPath: string = InitInfo.getInstance().getMainPath()
+        if (not StringValidationUtil.getInstance().isEmpty(mainPath)):
             return mainPath
-        elif self.isWebappPathSet:
-            return self.getWebappPath()
+        elif this.isWebappPathSet:
+            return this.getWebappPath()
         else:
-            raise Exception("Webapp Path is not set")
-# from org.allbinary.business.init.InitInfo import InitInfo
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+            raise newJException("Exception", "Webapp Path is not set")
 
+when declared(newWebAppUrlGlobalsHook0):
+    newWebAppUrlGlobalsHook0 = proc (): UrlGlobalsInterface = newWebAppUrlGlobals()
 

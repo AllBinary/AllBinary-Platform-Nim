@@ -27,6 +27,7 @@ proc newShaderManagerFactory*(): ShaderManagerFactory
 proc getInstance*(t: typedesc[ShaderManagerFactory]): ShaderManagerFactory {.discardable.}
 method create*(this: ShaderManagerFactory): ShaderManager {.base, discardable.}
 
+
 var ShaderManagerFactory_instanceValue: ShaderManagerFactory
 var ShaderManagerFactory_instanceSet = false
 proc instance*(t: typedesc[ShaderManagerFactory]): ShaderManagerFactory =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[ShaderManagerFactory]): ShaderManagerFactory =
         ShaderManagerFactory_instanceSet = true
         ShaderManagerFactory_instanceValue = newShaderManagerFactory()
     ShaderManagerFactory_instanceValue
+
 
 proc initShaderManagerFactory*(this: ShaderManagerFactory) =
     discard
@@ -47,4 +49,10 @@ proc getInstance*(t: typedesc[ShaderManagerFactory]): ShaderManagerFactory {.dis
 
 method create*(this: ShaderManagerFactory): ShaderManager {.base, discardable.} =
         return ShaderManager.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckShaderManagerFactory() {.used.} =
+        discard ShaderManagerFactory.getInstance()
+        discard ShaderManagerFactory.instance
+
 

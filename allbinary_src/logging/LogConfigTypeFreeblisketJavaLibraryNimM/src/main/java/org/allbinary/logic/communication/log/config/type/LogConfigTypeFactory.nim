@@ -1,115 +1,202 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config.type
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/config/type/LogConfigType as LogConfigTypeModule
+export LogConfigTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LogConfigTypeFactory* = ref object of JObject
+        NO_DESCRIPTION*: string
+        AUTHENTICATION*: LogConfigType
+        AUTHENTICATIONERROR*: LogConfigType
+        CATEGORY*: LogConfigType
+        CATEGORYERROR*: LogConfigType
+        CRYPT*: LogConfigType
+        CRYPTERROR*: LogConfigType
+        EMAILLOGGING*: LogConfigType
+        EMAILLOGGINGERROR*: LogConfigType
+        ENTITYFACTORYERROR*: LogConfigType
+        NETBEANS_MODULE*: LogConfigType
+        NETBEANS_MODULE_ERROR*: LogConfigType
+        FACTORYERROR*: LogConfigType
+        FILE*: LogConfigType
+        FILEERROR*: LogConfigType
+        HTTP*: LogConfigType
+        HTTPERROR*: LogConfigType
+        HTTPREQUEST*: LogConfigType
+        HTTPREQUESTERROR*: LogConfigType
+        IDLOGGING*: LogConfigType
+        JSPEXTRAOUTPUT*: LogConfigType
+        JSPTAGEXTRAOUTPUT*: LogConfigType
+        JSPTAG*: LogConfigType
+        JSPTAGERROR*: LogConfigType
+        LICENSING*: LogConfigType
+        LICENSINGERROR*: LogConfigType
+        LOADER*: LogConfigType
+        LOADERERROR*: LogConfigType
+        OS*: LogConfigType
+        OSERROR*: LogConfigType
+        PAYMENT*: LogConfigType
+        PAYMENTERROR*: LogConfigType
+        PRELOADER*: LogConfigType
+        PRELOADERERROR*: LogConfigType
+        PRODUCTSEARCHLOGGING*: LogConfigType
+        PRODUCTSEARCHLOGGINGERROR*: LogConfigType
+        SERVLET*: LogConfigType
+        SERVLETERROR*: LogConfigType
+        SHIPPINGERROR*: LogConfigType
+        SQLLOGGINGERROR*: LogConfigType
+        SQLLOGGING*: LogConfigType
+        SQLTAGS*: LogConfigType
+        SQLTAGSERROR*: LogConfigType
+        STYLE*: LogConfigType
+        STYLEERROR*: LogConfigType
+        TAGHELPER*: LogConfigType
+        TAGHELPERERROR*: LogConfigType
+        TAGHELPERFACTORY*: LogConfigType
+        TAGHELPERFACTORYERROR*: LogConfigType
+        TAX*: LogConfigType
+        TAXERROR*: LogConfigType
+        VALIDATION*: LogConfigType
+        VALIDATIONERROR*: LogConfigType
+        VIEW*: LogConfigType
+        VIEWERROR*: LogConfigType
+        VIEWFACTORYERROR*: LogConfigType
+        WORKFLOW*: LogConfigType
+        WORKFLOWERROR*: LogConfigType
+        XMLLOGGING*: LogConfigType
+        XMLLOGGINGERROR*: LogConfigType
+        XSLLOGGING*: LogConfigType
+        XSLLOGGINGERROR*: LogConfigType
+        REPLACE*: LogConfigType
+        REPLACE_INFO*: LogConfigType
+        REPLACEERROR*: LogConfigType
+        SQLLOGGINGPOOL*: LogConfigType
+        SQLLOGGINGPOOLERROR*: LogConfigType
+        STATICPAGEGENERATIONLOGGING*: LogConfigType
+        STATICPAGEGENERATIONLOGGINGERROR*: LogConfigType
+
+proc newLogConfigTypeFactory*(): LogConfigTypeFactory
+proc initLogConfigTypeFactory*(this: LogConfigTypeFactory)
+proc getInstance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory {.discardable.}
+
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var LogConfigTypeFactory_instanceValue: LogConfigTypeFactory
+var LogConfigTypeFactory_instanceSet = false
+proc instance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory =
+    if not LogConfigTypeFactory_instanceSet:
+        LogConfigTypeFactory_instanceSet = true
+        LogConfigTypeFactory_instanceValue = newLogConfigTypeFactory()
+    LogConfigTypeFactory_instanceValue
 
 
-class LogConfigTypeFactory:
-    instance: LogConfigTypeFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsLogConfigTypeFactory(this: LogConfigTypeFactory) =
+    this.NO_DESCRIPTION = "No Description"
+    this.AUTHENTICATION = newLogConfigType("Authentication", this.NO_DESCRIPTION)
+    this.AUTHENTICATIONERROR = newLogConfigType("Authentication Error", this.NO_DESCRIPTION)
+    this.CATEGORY = newLogConfigType("Category", this.NO_DESCRIPTION)
+    this.CATEGORYERROR = newLogConfigType("Category Error", this.NO_DESCRIPTION)
+    this.CRYPT = newLogConfigType("Crypt", this.NO_DESCRIPTION)
+    this.CRYPTERROR = newLogConfigType("Crypt Error", this.NO_DESCRIPTION)
+    this.EMAILLOGGING = newLogConfigType("Email", this.NO_DESCRIPTION)
+    this.EMAILLOGGINGERROR = newLogConfigType("Email Error", this.NO_DESCRIPTION)
+    this.ENTITYFACTORYERROR = newLogConfigType("Entity Factory Error", this.NO_DESCRIPTION)
+    this.NETBEANS_MODULE = newLogConfigType("NetBeans Module", this.NO_DESCRIPTION)
+    this.NETBEANS_MODULE_ERROR = newLogConfigType("NetBeans Module Error", this.NO_DESCRIPTION)
+    this.FACTORYERROR = newLogConfigType("General Factory Error", this.NO_DESCRIPTION)
+    this.FILE = newLogConfigType("File", this.NO_DESCRIPTION)
+    this.FILEERROR = newLogConfigType("File Error", this.NO_DESCRIPTION)
+    this.HTTP = newLogConfigType("HTTP", this.NO_DESCRIPTION)
+    this.HTTPERROR = newLogConfigType("HTTP Error", this.NO_DESCRIPTION)
+    this.HTTPREQUEST = newLogConfigType("Http Request", this.NO_DESCRIPTION)
+    this.HTTPREQUESTERROR = newLogConfigType("Http Request Error", this.NO_DESCRIPTION)
+    this.IDLOGGING = newLogConfigType("ID Logging", this.NO_DESCRIPTION)
+    this.JSPEXTRAOUTPUT = newLogConfigType("JSP Extra Output", this.NO_DESCRIPTION)
+    this.JSPTAGEXTRAOUTPUT = newLogConfigType("JSP Tag Extra Output", this.NO_DESCRIPTION)
+    this.JSPTAG = newLogConfigType("JSP Tag", this.NO_DESCRIPTION)
+    this.JSPTAGERROR = newLogConfigType("JSP Tag Error", this.NO_DESCRIPTION)
+    this.LICENSING = newLogConfigType("Licensing", this.NO_DESCRIPTION)
+    this.LICENSINGERROR = newLogConfigType("Licensing Error", this.NO_DESCRIPTION)
+    this.LOADER = newLogConfigType("Loader", this.NO_DESCRIPTION)
+    this.LOADERERROR = newLogConfigType("Loader Error", this.NO_DESCRIPTION)
+    this.OS = newLogConfigType("OS", this.NO_DESCRIPTION)
+    this.OSERROR = newLogConfigType("OS Error", this.NO_DESCRIPTION)
+    this.PAYMENT = newLogConfigType("Payment", this.NO_DESCRIPTION)
+    this.PAYMENTERROR = newLogConfigType("Payment Error", this.NO_DESCRIPTION)
+    this.PRELOADER = newLogConfigType("PreLoader", this.NO_DESCRIPTION)
+    this.PRELOADERERROR = newLogConfigType("PreLoader Error", this.NO_DESCRIPTION)
+    this.PRODUCTSEARCHLOGGING = newLogConfigType("Product Search Logging", this.NO_DESCRIPTION)
+    this.PRODUCTSEARCHLOGGINGERROR = newLogConfigType("Product Search Logging Error", this.NO_DESCRIPTION)
+    this.SERVLET = newLogConfigType("Servlet", this.NO_DESCRIPTION)
+    this.SERVLETERROR = newLogConfigType("Servlet Error", this.NO_DESCRIPTION)
+    this.SHIPPINGERROR = newLogConfigType("Shipping Error", this.NO_DESCRIPTION)
+    this.SQLLOGGINGERROR = newLogConfigType("SQL Error", this.NO_DESCRIPTION)
+    this.SQLLOGGING = newLogConfigType("SQL Logging", this.NO_DESCRIPTION)
+    this.SQLTAGS = newLogConfigType("SQL Tag Logging", this.NO_DESCRIPTION)
+    this.SQLTAGSERROR = newLogConfigType("SQL Tag Error", this.NO_DESCRIPTION)
+    this.STYLE = newLogConfigType("Style", this.NO_DESCRIPTION)
+    this.STYLEERROR = newLogConfigType("Style Error", this.NO_DESCRIPTION)
+    this.TAGHELPER = newLogConfigType("Tag Helper", this.NO_DESCRIPTION)
+    this.TAGHELPERERROR = newLogConfigType("Tag Helper Error", this.NO_DESCRIPTION)
+    this.TAGHELPERFACTORY = newLogConfigType("Tag Helper Factory", this.NO_DESCRIPTION)
+    this.TAGHELPERFACTORYERROR = newLogConfigType("Tag Helper Factory Error", this.NO_DESCRIPTION)
+    this.TAX = newLogConfigType("Tax", this.NO_DESCRIPTION)
+    this.TAXERROR = newLogConfigType("Tax Error", this.NO_DESCRIPTION)
+    this.VALIDATION = newLogConfigType("Validation", this.NO_DESCRIPTION)
+    this.VALIDATIONERROR = newLogConfigType("Validation Error", this.NO_DESCRIPTION)
+    this.VIEW = newLogConfigType("View", this.NO_DESCRIPTION)
+    this.VIEWERROR = newLogConfigType("View Error", this.NO_DESCRIPTION)
+    this.VIEWFACTORYERROR = newLogConfigType("View Factory Error", this.NO_DESCRIPTION)
+    this.WORKFLOW = newLogConfigType("Workflow", this.NO_DESCRIPTION)
+    this.WORKFLOWERROR = newLogConfigType("Workflow Error", this.NO_DESCRIPTION)
+    this.XMLLOGGING = newLogConfigType("XML Logging", this.NO_DESCRIPTION)
+    this.XMLLOGGINGERROR = newLogConfigType("XML Logging Error", this.NO_DESCRIPTION)
+    this.XSLLOGGING = newLogConfigType("XSL Logging", this.NO_DESCRIPTION)
+    this.XSLLOGGINGERROR = newLogConfigType("XSL Logging Error", this.NO_DESCRIPTION)
+    this.REPLACE = newLogConfigType("Replace", this.NO_DESCRIPTION)
+    this.REPLACE_INFO = newLogConfigType("Replace Info", this.NO_DESCRIPTION)
+    this.REPLACEERROR = newLogConfigType("Replace Error", this.NO_DESCRIPTION)
+    this.SQLLOGGINGPOOL = newLogConfigType("SQL Pool", this.NO_DESCRIPTION)
+    this.SQLLOGGINGPOOLERROR = newLogConfigType("SQL Pool Error", this.NO_DESCRIPTION)
+    this.STATICPAGEGENERATIONLOGGING = newLogConfigType("Static Page Generation Logging", this.NO_DESCRIPTION)
+    this.STATICPAGEGENERATIONLOGGINGERROR = newLogConfigType("Static Page Generation Logging Error", this.NO_DESCRIPTION)
+    discard
 
-    def _init_fields(self) -> None:
-        self.NO_DESCRIPTION: str = "No Description"
-        self.AUTHENTICATION: LogConfigType = LogConfigType("Authentication", self.NO_DESCRIPTION)
-        self.AUTHENTICATIONERROR: LogConfigType = LogConfigType("Authentication Error", self.NO_DESCRIPTION)
-        self.CATEGORY: LogConfigType = LogConfigType("Category", self.NO_DESCRIPTION)
-        self.CATEGORYERROR: LogConfigType = LogConfigType("Category Error", self.NO_DESCRIPTION)
-        self.CRYPT: LogConfigType = LogConfigType("Crypt", self.NO_DESCRIPTION)
-        self.CRYPTERROR: LogConfigType = LogConfigType("Crypt Error", self.NO_DESCRIPTION)
-        self.EMAILLOGGING: LogConfigType = LogConfigType("Email", self.NO_DESCRIPTION)
-        self.EMAILLOGGINGERROR: LogConfigType = LogConfigType("Email Error", self.NO_DESCRIPTION)
-        self.ENTITYFACTORYERROR: LogConfigType = LogConfigType("Entity Factory Error", self.NO_DESCRIPTION)
-        self.NETBEANS_MODULE: LogConfigType = LogConfigType("NetBeans Module", self.NO_DESCRIPTION)
-        self.NETBEANS_MODULE_ERROR: LogConfigType = LogConfigType("NetBeans Module Error", self.NO_DESCRIPTION)
-        self.FACTORYERROR: LogConfigType = LogConfigType("General Factory Error", self.NO_DESCRIPTION)
-        self.FILE: LogConfigType = LogConfigType("File", self.NO_DESCRIPTION)
-        self.FILEERROR: LogConfigType = LogConfigType("File Error", self.NO_DESCRIPTION)
-        self.HTTP: LogConfigType = LogConfigType("HTTP", self.NO_DESCRIPTION)
-        self.HTTPERROR: LogConfigType = LogConfigType("HTTP Error", self.NO_DESCRIPTION)
-        self.HTTPREQUEST: LogConfigType = LogConfigType("Http Request", self.NO_DESCRIPTION)
-        self.HTTPREQUESTERROR: LogConfigType = LogConfigType("Http Request Error", self.NO_DESCRIPTION)
-        self.IDLOGGING: LogConfigType = LogConfigType("ID Logging", self.NO_DESCRIPTION)
-        self.JSPEXTRAOUTPUT: LogConfigType = LogConfigType("JSP Extra Output", self.NO_DESCRIPTION)
-        self.JSPTAGEXTRAOUTPUT: LogConfigType = LogConfigType("JSP Tag Extra Output", self.NO_DESCRIPTION)
-        self.JSPTAG: LogConfigType = LogConfigType("JSP Tag", self.NO_DESCRIPTION)
-        self.JSPTAGERROR: LogConfigType = LogConfigType("JSP Tag Error", self.NO_DESCRIPTION)
-        self.LICENSING: LogConfigType = LogConfigType("Licensing", self.NO_DESCRIPTION)
-        self.LICENSINGERROR: LogConfigType = LogConfigType("Licensing Error", self.NO_DESCRIPTION)
-        self.LOADER: LogConfigType = LogConfigType("Loader", self.NO_DESCRIPTION)
-        self.LOADERERROR: LogConfigType = LogConfigType("Loader Error", self.NO_DESCRIPTION)
-        self.OS: LogConfigType = LogConfigType("OS", self.NO_DESCRIPTION)
-        self.OSERROR: LogConfigType = LogConfigType("OS Error", self.NO_DESCRIPTION)
-        self.PAYMENT: LogConfigType = LogConfigType("Payment", self.NO_DESCRIPTION)
-        self.PAYMENTERROR: LogConfigType = LogConfigType("Payment Error", self.NO_DESCRIPTION)
-        self.PRELOADER: LogConfigType = LogConfigType("PreLoader", self.NO_DESCRIPTION)
-        self.PRELOADERERROR: LogConfigType = LogConfigType("PreLoader Error", self.NO_DESCRIPTION)
-        self.PRODUCTSEARCHLOGGING: LogConfigType = LogConfigType("Product Search Logging", self.NO_DESCRIPTION)
-        self.PRODUCTSEARCHLOGGINGERROR: LogConfigType = LogConfigType("Product Search Logging Error", self.NO_DESCRIPTION)
-        self.SERVLET: LogConfigType = LogConfigType("Servlet", self.NO_DESCRIPTION)
-        self.SERVLETERROR: LogConfigType = LogConfigType("Servlet Error", self.NO_DESCRIPTION)
-        self.SHIPPINGERROR: LogConfigType = LogConfigType("Shipping Error", self.NO_DESCRIPTION)
-        self.SQLLOGGINGERROR: LogConfigType = LogConfigType("SQL Error", self.NO_DESCRIPTION)
-        self.SQLLOGGING: LogConfigType = LogConfigType("SQL Logging", self.NO_DESCRIPTION)
-        self.SQLTAGS: LogConfigType = LogConfigType("SQL Tag Logging", self.NO_DESCRIPTION)
-        self.SQLTAGSERROR: LogConfigType = LogConfigType("SQL Tag Error", self.NO_DESCRIPTION)
-        self.STYLE: LogConfigType = LogConfigType("Style", self.NO_DESCRIPTION)
-        self.STYLEERROR: LogConfigType = LogConfigType("Style Error", self.NO_DESCRIPTION)
-        self.TAGHELPER: LogConfigType = LogConfigType("Tag Helper", self.NO_DESCRIPTION)
-        self.TAGHELPERERROR: LogConfigType = LogConfigType("Tag Helper Error", self.NO_DESCRIPTION)
-        self.TAGHELPERFACTORY: LogConfigType = LogConfigType("Tag Helper Factory", self.NO_DESCRIPTION)
-        self.TAGHELPERFACTORYERROR: LogConfigType = LogConfigType("Tag Helper Factory Error", self.NO_DESCRIPTION)
-        self.TAX: LogConfigType = LogConfigType("Tax", self.NO_DESCRIPTION)
-        self.TAXERROR: LogConfigType = LogConfigType("Tax Error", self.NO_DESCRIPTION)
-        self.VALIDATION: LogConfigType = LogConfigType("Validation", self.NO_DESCRIPTION)
-        self.VALIDATIONERROR: LogConfigType = LogConfigType("Validation Error", self.NO_DESCRIPTION)
-        self.VIEW: LogConfigType = LogConfigType("View", self.NO_DESCRIPTION)
-        self.VIEWERROR: LogConfigType = LogConfigType("View Error", self.NO_DESCRIPTION)
-        self.VIEWFACTORYERROR: LogConfigType = LogConfigType("View Factory Error", self.NO_DESCRIPTION)
-        self.WORKFLOW: LogConfigType = LogConfigType("Workflow", self.NO_DESCRIPTION)
-        self.WORKFLOWERROR: LogConfigType = LogConfigType("Workflow Error", self.NO_DESCRIPTION)
-        self.XMLLOGGING: LogConfigType = LogConfigType("XML Logging", self.NO_DESCRIPTION)
-        self.XMLLOGGINGERROR: LogConfigType = LogConfigType("XML Logging Error", self.NO_DESCRIPTION)
-        self.XSLLOGGING: LogConfigType = LogConfigType("XSL Logging", self.NO_DESCRIPTION)
-        self.XSLLOGGINGERROR: LogConfigType = LogConfigType("XSL Logging Error", self.NO_DESCRIPTION)
-        self.REPLACE: LogConfigType = LogConfigType("Replace", self.NO_DESCRIPTION)
-        self.REPLACE_INFO: LogConfigType = LogConfigType("Replace Info", self.NO_DESCRIPTION)
-        self.REPLACEERROR: LogConfigType = LogConfigType("Replace Error", self.NO_DESCRIPTION)
-        self.SQLLOGGINGPOOL: LogConfigType = LogConfigType("SQL Pool", self.NO_DESCRIPTION)
-        self.SQLLOGGINGPOOLERROR: LogConfigType = LogConfigType("SQL Pool Error", self.NO_DESCRIPTION)
-        self.STATICPAGEGENERATIONLOGGING: LogConfigType = LogConfigType("Static Page Generation Logging", self.NO_DESCRIPTION)
-        self.STATICPAGEGENERATIONLOGGINGERROR: LogConfigType = LogConfigType("Static Page Generation Logging Error", self.NO_DESCRIPTION)
-    
-
-    @staticmethod
-    def getInstance() -> LogConfigTypeFactory:
+proc getInstance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory {.discardable.} =
         return LogConfigTypeFactory.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        PreLogUtil.put("FreeBlisket", self, CommonStrings.getInstance().CONSTRUCTOR)
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.logic.communication.log.config.type.LogConfigType import LogConfigType
+proc initLogConfigTypeFactory*(this: LogConfigTypeFactory) =
+        this.initFieldsLogConfigTypeFactory()
+        PreLogUtil.put("FreeBlisket", this, CommonStrings.getInstance().CONSTRUCTOR)
 
+proc newLogConfigTypeFactory*(): LogConfigTypeFactory =
+    result = LogConfigTypeFactory()
+    initLogConfigTypeFactory(result)
 
-def _LogConfigTypeFactory_instance() -> object:
-    return LogConfigTypeFactory()
+when defined(jStaticCheck):
+    proc jStaticCheckLogConfigTypeFactory() {.used.} =
+        discard LogConfigTypeFactory.getInstance()
+        discard LogConfigTypeFactory.instance
 
-lazy_static(LogConfigTypeFactory, "instance", _LogConfigTypeFactory_instance)
 

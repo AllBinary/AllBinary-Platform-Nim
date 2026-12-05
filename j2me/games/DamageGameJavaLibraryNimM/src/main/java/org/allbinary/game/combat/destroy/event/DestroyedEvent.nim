@@ -36,6 +36,7 @@ method getLayerInterface*(this: DestroyedEvent): AllBinaryLayer {.base, discarda
 method setAllBinaryGameCanvas*(this: DestroyedEvent, allBinaryGameCanvas: AllBinaryGameCanvas) {.base.}
 method setLayerInterfaceForCircularStaticPool*(this: DestroyedEvent, allBinaryLayerInterface: AllBinaryLayer) {.base.}
 method toString*(this: DestroyedEvent): string {.discardable.}
+
 import org/allbinary/game/displayable/canvas/NullGameCanvas as NullGameCanvasModule
 export NullGameCanvasModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

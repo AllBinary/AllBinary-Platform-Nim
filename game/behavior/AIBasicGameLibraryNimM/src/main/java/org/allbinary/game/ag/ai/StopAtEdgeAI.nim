@@ -32,6 +32,7 @@ type
 proc newStopAtEdgeAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): StopAtEdgeAI
 proc initStopAtEdgeAI*(this: StopAtEdgeAI, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: StopAtEdgeAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/game/physics/velocity/BasicVelocityProperties as BasicVelocityPropertiesModule
 export BasicVelocityPropertiesModule
 import org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface as VelocityInterfaceCompositeInterfaceModule

@@ -49,6 +49,7 @@ type
 
 proc newGameKeyFactory*(): GameKeyFactory
 proc getInstance*(t: typedesc[GameKeyFactory]): GameKeyFactory {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -68,6 +69,7 @@ proc instance*(t: typedesc[GameKeyFactory]): JObject =
 proc `instance=`*(t: typedesc[GameKeyFactory], value: JObject) =
     GameKeyFactory_instanceSet = true
     GameKeyFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameKeyFactory(this: GameKeyFactory) =
@@ -108,4 +110,10 @@ proc getInstance*(t: typedesc[GameKeyFactory]): GameKeyFactory {.discardable.} =
         if GameKeyFactory.instance == NullUtil.getInstance().NULL_OBJECT:
             GameKeyFactory.instance = newGameKeyFactory()
         return GameKeyFactory(JObject(GameKeyFactory.instance))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyFactory() {.used.} =
+        discard GameKeyFactory.getInstance()
+        discard GameKeyFactory.instance
+
 

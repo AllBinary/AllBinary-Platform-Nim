@@ -27,6 +27,7 @@ type
 
 proc newViewPositionFactory*(): ViewPositionFactory
 method getInstance*(this: ViewPositionFactory): ViewPositionBase {.discardable.}
+
 import org/allbinary/view/ViewPosition as ViewPositionModule
 export ViewPositionModule
 

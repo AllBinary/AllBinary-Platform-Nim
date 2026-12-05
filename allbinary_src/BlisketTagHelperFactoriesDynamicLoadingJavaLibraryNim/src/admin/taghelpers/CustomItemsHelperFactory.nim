@@ -1,40 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    CustomItemsHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newCustomItemsHelperFactory*(): CustomItemsHelperFactory
+proc initCustomItemsHelperFactory*(this: CustomItemsHelperFactory)
+method getInstance*(this: CustomItemsHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var CustomItemsHelperFactory_CLASSNAMEValue: string
+var CustomItemsHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[CustomItemsHelperFactory]): string =
+    if not CustomItemsHelperFactory_CLASSNAMESet:
+        CustomItemsHelperFactory_CLASSNAMESet = true
+        CustomItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomItemsHelper"
+    CustomItemsHelperFactory_CLASSNAMEValue
+
+var CustomItemsHelperFactory_FACTORYNAMEValue: string
+var CustomItemsHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[CustomItemsHelperFactory]): string =
+    if not CustomItemsHelperFactory_FACTORYNAMESet:
+        CustomItemsHelperFactory_FACTORYNAMESet = true
+        CustomItemsHelperFactory_FACTORYNAMEValue = "CustomItemselperFactory"
+    CustomItemsHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class CustomItemsHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.CustomItemsHelper"
-    FACTORYNAME: str = "CustomItemselperFactory"
-    
+proc initCustomItemsHelperFactory*(this: CustomItemsHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newCustomItemsHelperFactory*(): CustomItemsHelperFactory =
+    result = CustomItemsHelperFactory()
+    initCustomItemsHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: CustomItemsHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(CustomItemsHelperFactory.FACTORYNAME, CustomItemsHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

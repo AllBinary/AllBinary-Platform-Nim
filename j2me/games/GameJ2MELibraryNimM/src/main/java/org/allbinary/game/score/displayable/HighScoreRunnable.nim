@@ -29,6 +29,7 @@ type
 proc newHighScoreRunnable*(highScoresCanvas: HighScoresCanvas): HighScoreRunnable
 proc initHighScoreRunnable*(this: HighScoreRunnable, highScoresCanvas: HighScoresCanvas)
 method run*(this: HighScoreRunnable)
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/logic/ABSystemWrapper as ABSystemWrapperModule

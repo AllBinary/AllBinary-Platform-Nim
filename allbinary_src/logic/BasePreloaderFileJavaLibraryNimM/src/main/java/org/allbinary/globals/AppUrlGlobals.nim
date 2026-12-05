@@ -31,6 +31,7 @@ method getWebappPath*(this: AppUrlGlobals): string {.discardable.}
 method setWebappPath*(this: AppUrlGlobals, path: string) {.base.}
 method getTestHtmlPath*(this: AppUrlGlobals): string {.discardable.}
 method getMainPath*(this: AppUrlGlobals): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -41,6 +42,7 @@ proc NULL_APP_URL_GLOBALS*(t: typedesc[AppUrlGlobals]): AppUrlGlobals =
         AppUrlGlobals_NULL_APP_URL_GLOBALSSet = true
         AppUrlGlobals_NULL_APP_URL_GLOBALSValue = newAppUrlGlobals()
     AppUrlGlobals_NULL_APP_URL_GLOBALSValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAppUrlGlobals(this: AppUrlGlobals) =
@@ -71,6 +73,11 @@ method getTestHtmlPath*(this: AppUrlGlobals): string {.discardable.} =
 
 method getMainPath*(this: AppUrlGlobals): string {.discardable.} =
         return this.path
+
+when defined(jStaticCheck):
+    proc jStaticCheckAppUrlGlobals() {.used.} =
+        discard AppUrlGlobals.NULL_APP_URL_GLOBALS
+
 
 when declared(newAppUrlGlobalsHook0):
     newAppUrlGlobalsHook0 = proc (): UrlGlobalsInterface = newAppUrlGlobals()

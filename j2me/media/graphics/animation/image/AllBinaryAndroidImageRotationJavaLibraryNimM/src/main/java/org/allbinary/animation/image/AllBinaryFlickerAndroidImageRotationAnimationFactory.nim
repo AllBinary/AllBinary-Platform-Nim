@@ -1,80 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
+export AnimationBehaviorFactoryModule
+import org/allbinary/animation/AnimationInterfaceFactoryInterface as AnimationInterfaceFactoryInterfaceModule
+export AnimationInterfaceFactoryInterfaceModule
+import org/allbinary/media/ScaleProperties as ScalePropertiesModule
+export ScalePropertiesModule
 
-from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
+type
+    AllBinaryFlickerAndroidImageRotationAnimationFactory* = ref object of AnimationInterfaceFactoryInterface
+        image*: Image
+        angleIncrement*: int16
+        animationBehaviorFactory*: AnimationBehaviorFactory
+
+proc newAllBinaryFlickerAndroidImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryFlickerAndroidImageRotationAnimationFactory
+proc initAllBinaryFlickerAndroidImageRotationAnimationFactory*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory)
+method getInstance*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
+method getAngleIncrement*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory): int16 {.base, discardable.}
+method setImage*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, image: Image) {.base.}
+method getImage*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory): Image {.base, discardable.}
+method setInitialScale*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, scaleProperties: ScaleProperties)
+
+import javax/microedition/lcdui/NullImage as NullImageModule
+export NullImageModule
+import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
+export ImageCopyUtilModule
+import org/allbinary/math/AngleFactory as AngleFactoryModule
+export AngleFactoryModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/animation/image/AllBinaryFlickerAndroidImageRotationAnimation as AllBinaryFlickerAndroidImageRotationAnimationModule
+export AllBinaryFlickerAndroidImageRotationAnimationModule
 
 
-class AllBinaryFlickerAndroidImageRotationAnimationFactory(AnimationInterfaceFactoryInterface):
-
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        self.image: Image = NullImage.NULL_IMAGE
-        self.angleIncrement: int = None
-        self.animationBehaviorFactory: AnimationBehaviorFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryFlickerAndroidImageRotationAnimationFactory(this: AllBinaryFlickerAndroidImageRotationAnimationFactory) =
+    this.image = NullImage.NULL_IMAGEStatic
     
-
-    def __init__(self, image: Image, width: int, height: int, angleIncrement: int, animationBehaviorFactory: AnimationBehaviorFactory) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        self._init_fields()
-        self.setImage(image)
-        self.angleIncrement = angleIncrement
-        self.animationBehaviorFactory = animationBehaviorFactory
     
+    discard
 
-    # throws Exception
-    def getInstance(self, instanceId: int) -> Animation:
-        from org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation import AllBinaryFlickerAndroidImageRotationAnimation
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-        from org.allbinary.math.AngleFactory import AngleFactory
-        from org.allbinary.math.AngleInfo import AngleInfo
-        image: Image = ImageCopyUtil.getInstance().createImage(self.getImage())
-        return AllBinaryFlickerAndroidImageRotationAnimation(self.getImage(), image, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
-    
+proc initAllBinaryFlickerAndroidImageRotationAnimationFactory*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory) =
+        this.initFieldsAllBinaryFlickerAndroidImageRotationAnimationFactory()
+        this.setImage(image)
+        this.angleIncrement = angleIncrement
+        this.animationBehaviorFactory = animationBehaviorFactory
 
-    def getAngleIncrement(self) -> int:
-        return self.angleIncrement
-    
+proc newAllBinaryFlickerAndroidImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryFlickerAndroidImageRotationAnimationFactory =
+    result = AllBinaryFlickerAndroidImageRotationAnimationFactory()
+    initAllBinaryFlickerAndroidImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory)
 
-    def setImage(self, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.image = image
-    
+method getInstance*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =
+        let image: Image = ImageCopyUtil.getInstance().createImage(this.getImage())
+        return newAllBinaryFlickerAndroidImageRotationAnimation(this.getImage(), image, AngleInfo.getInstance(this.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, this.animationBehaviorFactory.getOrCreateInstance())
 
-    def getImage(self) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        return self.image
-    
+method getAngleIncrement*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory): int16 {.base, discardable.} =
+        return this.angleIncrement
 
-    def setInitialScale(self, scaleProperties: ScaleProperties) -> None:
-        from org.allbinary.media.ScaleProperties import ScaleProperties
-        pass
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-# from org.allbinary.math.AngleFactory import AngleFactory
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.media.ScaleProperties import ScaleProperties
+method setImage*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, image: Image) {.base.} =
+        this.image = image
 
+method getImage*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory): Image {.base, discardable.} =
+        return this.image
+
+method setInitialScale*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, scaleProperties: ScaleProperties) =
+        discard
 

@@ -1,67 +1,84 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.contraints.display.browser
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/control/contraints/display/browser/DisplayInBrowserContraintsInterface as DisplayInBrowserContraintsInterfaceModule
+export DisplayInBrowserContraintsInterfaceModule
 
-from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
+type
+    DisplayInBrowserContraints* = ref object of DisplayInBrowserContraintsInterface
+        frameable*: bool
+        mountable*: bool
+        quickFrameable*: bool
+        mountedLink*: string
+
+proc newDisplayInBrowserContraints*(node: Node): DisplayInBrowserContraints
+proc initDisplayInBrowserContraints*(this: DisplayInBrowserContraints, node: Node)
+method isMountable*(this: DisplayInBrowserContraints): bool {.discardable.}
+method setMountable*(this: DisplayInBrowserContraints, mountable: bool)
+method isFrameable*(this: DisplayInBrowserContraints): bool {.discardable.}
+method setFrameable*(this: DisplayInBrowserContraints, frameable: bool)
+method isQuickFrameable*(this: DisplayInBrowserContraints): bool {.discardable.}
+method setQuickFrameable*(this: DisplayInBrowserContraints, quickFrameable: bool)
+method getMountedLink*(this: DisplayInBrowserContraints): string {.discardable.}
+method setMountedLink*(this: DisplayInBrowserContraints, mountedLink: string)
 
 
-class DisplayInBrowserContraints(DisplayInBrowserContraintsInterface):
 
-    def _init_fields(self) -> None:
-        self.frameable: bool = False
-        self.mountable: bool = False
-        self.quickFrameable: bool = False
-        self.mountedLink: str = None
-    
+# Java field initializers run after the base initializer
+proc initFieldsDisplayInBrowserContraints(this: DisplayInBrowserContraints) =
+    this.frameable = false
+    this.mountable = false
+    this.quickFrameable = false
+    this.mountedLink = ""
+    discard
 
-    def __init__(self, node: Node) -> None:
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-    
+proc initDisplayInBrowserContraints*(this: DisplayInBrowserContraints, node: Node) =
+        this.initFieldsDisplayInBrowserContraints()
+        discard
 
-    def isMountable(self) -> bool:
-        return self.mountable
-    
+proc newDisplayInBrowserContraints*(node: Node): DisplayInBrowserContraints =
+    result = DisplayInBrowserContraints()
+    initDisplayInBrowserContraints(result, node)
 
-    def setMountable(self, mountable: bool) -> None:
-        self.mountable = mountable
-    
+method isMountable*(this: DisplayInBrowserContraints): bool {.discardable.} =
+        return this.mountable
 
-    def isFrameable(self) -> bool:
-        return self.frameable
-    
+method setMountable*(this: DisplayInBrowserContraints, mountable: bool) =
+        this.mountable = mountable
 
-    def setFrameable(self, frameable: bool) -> None:
-        self.frameable = frameable
-    
+method isFrameable*(this: DisplayInBrowserContraints): bool {.discardable.} =
+        return this.frameable
 
-    def isQuickFrameable(self) -> bool:
-        return self.quickFrameable
-    
+method setFrameable*(this: DisplayInBrowserContraints, frameable: bool) =
+        this.frameable = frameable
 
-    def setQuickFrameable(self, quickFrameable: bool) -> None:
-        self.quickFrameable = quickFrameable
-    
+method isQuickFrameable*(this: DisplayInBrowserContraints): bool {.discardable.} =
+        return this.quickFrameable
 
-    def getMountedLink(self) -> str:
-        return self.mountedLink
-    
+method setQuickFrameable*(this: DisplayInBrowserContraints, quickFrameable: bool) =
+        this.quickFrameable = quickFrameable
 
-    def setMountedLink(self, mountedLink: str) -> None:
-        self.mountedLink = mountedLink
-# from org.w3c.dom.Node import Node
+method getMountedLink*(this: DisplayInBrowserContraints): string {.discardable.} =
+        return this.mountedLink
 
+method setMountedLink*(this: DisplayInBrowserContraints, mountedLink: string) =
+        this.mountedLink = mountedLink
 

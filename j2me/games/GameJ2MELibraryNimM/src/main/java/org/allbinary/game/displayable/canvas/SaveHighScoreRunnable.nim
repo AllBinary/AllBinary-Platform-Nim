@@ -33,6 +33,7 @@ type
 proc newSaveHighScoreRunnable*(isLast: bool, textBox: HighScoreTextBox): SaveHighScoreRunnable
 proc initSaveHighScoreRunnable*(this: SaveHighScoreRunnable, isLast: bool, textBox: HighScoreTextBox)
 method run*(this: SaveHighScoreRunnable)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
 export ProgressCanvasFactoryModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
@@ -62,6 +63,7 @@ method run*(this: SaveHighScoreRunnable) =
         try:
             if this.isLast:
                 this.textBox.submit()
+                discard
             else:
                 this.textBox.saveHighScore()
         except CatchableError as jcaught:

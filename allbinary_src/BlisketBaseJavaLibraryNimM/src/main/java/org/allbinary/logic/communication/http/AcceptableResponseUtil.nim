@@ -1,68 +1,86 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AcceptableResponseUtil* = ref object of JObject
+        candidateVector*: BasicArrayList
+        tagNameVector*: BasicArrayList
+
+proc newAcceptableResponseUtil*(): AcceptableResponseUtil
+proc getInstance*(t: typedesc[AcceptableResponseUtil]): AcceptableResponseUtil {.discardable.}
+method get*(this: AcceptableResponseUtil, index: int32): string {.base, discardable.}
+method getTagName*(this: AcceptableResponseUtil, index: int32): string {.base, discardable.}
+method size*(this: AcceptableResponseUtil): int32 {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/logic/communication/http/AcceptableResponseFactory as AcceptableResponseFactoryModule
+export AcceptableResponseFactoryModule
+
+var AcceptableResponseUtil_instanceValue: AcceptableResponseUtil
+var AcceptableResponseUtil_instanceSet = false
+proc instance*(t: typedesc[AcceptableResponseUtil]): AcceptableResponseUtil =
+    if not AcceptableResponseUtil_instanceSet:
+        AcceptableResponseUtil_instanceSet = true
+        AcceptableResponseUtil_instanceValue = newAcceptableResponseUtil()
+    AcceptableResponseUtil_instanceValue
 
 
-class AcceptableResponseUtil:
-    instance: AcceptableResponseUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsAcceptableResponseUtil(this: AcceptableResponseUtil) =
+    this.candidateVector = newBasicArrayListD()
+    this.tagNameVector = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.candidateVector: BasicArrayList = BasicArrayListD()
-        self.tagNameVector: BasicArrayList = BasicArrayListD()
+proc initAcceptableResponseUtil*(this: AcceptableResponseUtil) =
+    this.initFieldsAcceptableResponseUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAcceptableResponseUtil*(): AcceptableResponseUtil =
+    result = AcceptableResponseUtil()
+    initAcceptableResponseUtil(result)
 
-    @staticmethod
-    def getInstance() -> AcceptableResponseUtil:
+proc getInstance*(t: typedesc[AcceptableResponseUtil]): AcceptableResponseUtil {.discardable.} =
         return AcceptableResponseUtil.instance
-    
 
-    @staticmethod
-    def _static_init() -> None:
-        from org.allbinary.TsUtil import TsUtil
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerAcceptableResponseUtil() =
         TsUtil.getInstance().hashCode(AcceptableResponseFactory.getInstance().HTML)
-    
-
-    def get(self, index: int) -> str:
-        return self.candidateVector.get(index)
-    
-
-    def getTagName(self, index: int) -> str:
-        return self.tagNameVector.get(index)
-    
-
-    def size(self) -> int:
-        return self.candidateVector.size()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.logic.StdUtil import StdUtil
-from org.allbinary.logic.communication.http.AcceptableResponseFactory import AcceptableResponseFactory
+staticInitializerAcceptableResponseUtil()
 
 
-def _AcceptableResponseUtil_instance() -> object:
-    return AcceptableResponseUtil()
+method get*(this: AcceptableResponseUtil, index: int32): string {.base, discardable.} =
+        return jstr(this.candidateVector.get(index))
 
-lazy_static(AcceptableResponseUtil, "instance", _AcceptableResponseUtil_instance)
+method getTagName*(this: AcceptableResponseUtil, index: int32): string {.base, discardable.} =
+        return jstr(this.tagNameVector.get(index))
 
-AcceptableResponseUtil._static_init()
+method size*(this: AcceptableResponseUtil): int32 {.base, discardable.} =
+        return this.candidateVector.size()
+
+when defined(jStaticCheck):
+    proc jStaticCheckAcceptableResponseUtil() {.used.} =
+        discard AcceptableResponseUtil.getInstance()
+        discard AcceptableResponseUtil.instance
+
 

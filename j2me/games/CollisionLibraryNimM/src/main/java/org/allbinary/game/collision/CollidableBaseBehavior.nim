@@ -55,6 +55,7 @@ method isCollisionInterface*(this: CollidableBaseBehavior, ownerLayer: Collidabl
 method collideInterface*(this: CollidableBaseBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) {.base.}
 method paint*(this: CollidableBaseBehavior, ownerLayer: CollidableCompositeLayer, graphics: Graphics) {.base.}
 method getCollisionTypeWith*(this: CollidableBaseBehavior, layerInterface: AllBinaryLayer): CollisionType {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule

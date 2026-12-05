@@ -1,102 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentInterface as TransformDocumentInterfaceModule
+export TransformDocumentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
 
-from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    DirectoryDataModel* = ref object of DomNodeInterface
+        fileBasicArrayList*: BasicArrayList
+        transformDocumentInterface*: TransformDocumentInterface
+        NO_TYPE*: int32
+
+converter jAsTransformInterface*(value: DirectoryDataModel): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: DirectoryDataModel): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: DirectoryDataModel): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+proc newDirectoryDataModel*(file: AbFile): DirectoryDataModel
+proc initDirectoryDataModel*(this: DirectoryDataModel, file: AbFile)
+method getTypeId*(this: DirectoryDataModel): int32 {.base, discardable.}
+method getTransformInfoInterface*(this: DirectoryDataModel): TransformInfoInterface {.base, discardable.}
+method setTransformDocumentInterface*(this: DirectoryDataModel, transformDocumentInterface: TransformDocumentInterface) {.base.}
+method getTransformDocumentInterface*(this: DirectoryDataModel): TransformDocumentInterface {.base, discardable.}
+method toXmlNode*(this: DirectoryDataModel, document: Document): Node {.discardable.}
+method toXmlDoc*(this: DirectoryDataModel): Document {.base, discardable.}
+method view*(this: DirectoryDataModel): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/logic/visual/transform/data/TransformDocumentFactory as TransformDocumentFactoryModule
+export TransformDocumentFactoryModule
+import org/allbinary/data/tree/dom/FileDomDataModel as FileDomDataModelModule
+export FileDomDataModelModule
 
 
-class DirectoryDataModel(DomNodeInterface, TransformInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.fileBasicArrayList: BasicArrayList = None
-        self.transformDocumentInterface: TransformDocumentInterface = None
-        self.NO_TYPE: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsDirectoryDataModel(this: DirectoryDataModel) =
     
-
-    def __init__(self, file: AbFile) -> None:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.logic.visual.transform.data.TransformDocumentFactory import TransformDocumentFactory
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        self._init_fields()
-        self.fileBasicArrayList = Directory.getInstance().search(file)
-        self.transformDocumentInterface = TransformDocumentFactory.getInstance()
     
+    this.NO_TYPE = 0
+    discard
 
-    def getTypeId(self) -> int:
-        return self.NO_TYPE
-    
+proc initDirectoryDataModel*(this: DirectoryDataModel, file: AbFile) =
+        this.initFieldsDirectoryDataModel()
+        this.fileBasicArrayList = Directory.getInstance().search(file)
+        this.transformDocumentInterface = TransformDocumentInterface(JObject(TransformDocumentFactory.getInstance()))
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return None
-    
+proc newDirectoryDataModel*(file: AbFile): DirectoryDataModel =
+    result = DirectoryDataModel()
+    initDirectoryDataModel(result, file)
 
-    def setTransformDocumentInterface(self, transformDocumentInterface: TransformDocumentInterface) -> None:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        self.transformDocumentInterface = transformDocumentInterface
-    
+method getTypeId*(this: DirectoryDataModel): int32 {.base, discardable.} =
+        return this.NO_TYPE
 
-    def getTransformDocumentInterface(self) -> TransformDocumentInterface:
-        from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-        return self.transformDocumentInterface
-    
+method getTransformInfoInterface*(this: DirectoryDataModel): TransformInfoInterface {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.data.tree.dom.FileDomDataModel import FileDomDataModel
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        dirNode: Node = document.createElement("dir")
-        size: int = self.fileBasicArrayList.size()
-        nextFile: AbFile = None
-        fileNode: Node = None
-        for index in range(0, size):
-            nextFile = self.fileBasicArrayList.get(index)
-            fileNode = FileDomDataModel(nextFile).toXmlNode(document)
-            dirNode.appendChild(fileNode)
+method setTransformDocumentInterface*(this: DirectoryDataModel, transformDocumentInterface: TransformDocumentInterface) {.base.} =
+        this.transformDocumentInterface = transformDocumentInterface
+
+method getTransformDocumentInterface*(this: DirectoryDataModel): TransformDocumentInterface {.base, discardable.} =
+        return this.transformDocumentInterface
+
+method toXmlNode*(this: DirectoryDataModel, document: Document): Node {.discardable.} =
+        let dirNode: Node = document.createElement("dir")
+        let size: int32 = this.fileBasicArrayList.size()
+        var nextFile: AbFile = nil
+        var fileNode: Node = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                nextFile = AbFile(JObject(this.fileBasicArrayList.get(index)))
+                fileNode = newFileDomDataModel(nextFile).toXmlNode(document)
+                dirNode.appendChild(fileNode)
         return dirNode
-    
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return self.getTransformDocumentInterface().getDoc()
-    
+method toXmlDoc*(this: DirectoryDataModel): Document {.base, discardable.} =
+        return this.getTransformDocumentInterface().getDoc()
 
-    # throws Exception
-    def view(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.w3c.dom.Node import Node
-        node: Node = self.toXmlNode(self.getTransformDocumentInterface().getDoc())
-        self.getTransformDocumentInterface().getBaseNode().appendChild(node)
-        return XmlDocumentHelper.toString(self.getTransformDocumentInterface().getDoc())
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.visual.transform.data.TransformDocumentFactory import TransformDocumentFactory
-# from org.allbinary.logic.visual.transform.data.TransformDocumentInterface import TransformDocumentInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method view*(this: DirectoryDataModel): string {.base, discardable.} =
+        var node: Node = this.toXmlNode(this.getTransformDocumentInterface().getDoc())
+        this.getTransformDocumentInterface().getBaseNode().appendChild(node)
+        return XmlDocumentHelper.toString(this.getTransformDocumentInterface().getDoc())
 

@@ -62,6 +62,7 @@ method update*(this: CurrentDisplayableFactory) {.base.}
 method getDisplayable*(this: CurrentDisplayableFactory): Displayable {.base, discardable.}
 method getUsedRunnable*(this: CurrentDisplayableFactory): GameRunnable {.base, discardable.}
 method setUsedRunnable*(this: CurrentDisplayableFactory, usedRunnable: GameRunnable) {.base.}
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
@@ -104,6 +105,7 @@ proc instance*(t: typedesc[CurrentDisplayableFactory]): CurrentDisplayableFactor
         CurrentDisplayableFactory_instanceSet = true
         CurrentDisplayableFactory_instanceValue = newCurrentDisplayableFactory()
     CurrentDisplayableFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCurrentDisplayableFactory(this: CurrentDisplayableFactory) =
@@ -161,6 +163,7 @@ method setRunnable*(this: CurrentDisplayableFactory, runnable: GameRunnable) {.b
         this.runnable = runnable
         if this.usedRunnable != this.runnable:
             this.update()
+            discard
         else:
             PreLogUtil.put(newStringMaker().append(this.RUNNABLE_WAS_ALREADY_IN_USE).append(this.stringUtil.toString(runnable)).toString(), this, this.SET_RUNNABLE)
 
@@ -177,12 +180,15 @@ method update*(this: CurrentDisplayableFactory) {.base.} =
             if SWTUtil.isSWT and (not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):
                 PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(SWTUtil.SWT).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString(NullRunnable.getInstance())).toString(), this, this.commonStrings.UPDATE)
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance())
+                discard
             elif J2MEUtil.isHTML():
                 PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(GraphicsStrings.getInstance().HTML).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString(this.runnable)).toString(), this, this.commonStrings.UPDATE)
                 this.setUsedRunnable(this.runnable)
+                discard
             elif (this.openGlReadydisplayable of DemoCanvas) or (this.openGlReadydisplayable of AllBinaryGameCanvas) or features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
                 PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(OpenGLFeatureFactory.getInstance().OPENGL.toString()).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString(this.runnable)).toString(), this, this.commonStrings.UPDATE)
                 this.setUsedRunnable(this.runnable)
+                discard
             else:
                 PreLogUtil.put(stringMaker.append(this.RUNNABLE).append(this.stringUtil.toString(NullRunnable.getInstance())).toString(), this, this.commonStrings.UPDATE)
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance())
@@ -196,4 +202,10 @@ method getUsedRunnable*(this: CurrentDisplayableFactory): GameRunnable {.base, d
 method setUsedRunnable*(this: CurrentDisplayableFactory, usedRunnable: GameRunnable) {.base.} =
         PreLogUtil.put(newStringMaker().append(this.RUNNABLE).append(this.stringUtil.toString(this.runnable)).append(CommonSeps.getInstance().COLON_SEP).append(this.stringUtil.toString(usedRunnable)).toString(), this, this.SET_USED_RUNNABLE)
         this.usedRunnable = usedRunnable
+
+when defined(jStaticCheck):
+    proc jStaticCheckCurrentDisplayableFactory() {.used.} =
+        discard CurrentDisplayableFactory.getInstance()
+        discard CurrentDisplayableFactory.instance
+
 

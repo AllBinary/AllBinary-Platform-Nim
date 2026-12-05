@@ -46,6 +46,7 @@ method setGameKey*(this: GameKeyCompleteMotionGestureInputEvent, gameKey: GameKe
 method getGameKey*(this: GameKeyCompleteMotionGestureInputEvent): GameKey {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGameKeyCompleteMotionGestureInputEvent(this: GameKeyCompleteMotionGestureInputEvent) =
     this.gameKey = GameKey.NULL_GAME_KEY

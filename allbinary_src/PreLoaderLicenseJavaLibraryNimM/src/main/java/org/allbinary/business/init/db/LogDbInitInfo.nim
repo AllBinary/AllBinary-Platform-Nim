@@ -1,38 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init.db
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DbInitInfo as DbInitInfoModule
+export DbInitInfoModule
 
-from org.allbinary.business.init.db.DbInitInfo import DbInitInfo
+type
+    LogDbInitInfo* = ref object of DbInitInfo
+
+proc newLogDbInitInfo*(): LogDbInitInfo
+proc newLogDbInitInfo*(read: bool): LogDbInitInfo
+proc initLogDbInitInfo*(this: LogDbInitInfo)
+proc initLogDbInitInfo*(this: LogDbInitInfo, read: bool)
+
+var LogDbInitInfo_INITFILEValue: string
+var LogDbInitInfo_INITFILESet = false
+proc INITFILE*(t: typedesc[LogDbInitInfo]): string =
+    if not LogDbInitInfo_INITFILESet:
+        LogDbInitInfo_INITFILESet = true
+        LogDbInitInfo_INITFILEValue = "logdbinitdata.dat"
+    LogDbInitInfo_INITFILEValue
 
 
-class LogDbInitInfo(DbInitInfo):
-    INITFILE: str = "logdbinitdata.dat"
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initLogDbInitInfo*(this: LogDbInitInfo) =
+        initDbInitInfo(this, LogDbInitInfo.INITFILE, true)
 
-    def _constructor0(self) -> None:
-        super().__init__(LogDbInitInfo.INITFILE, True)
-    
+proc newLogDbInitInfo*(): LogDbInitInfo =
+    result = LogDbInitInfo()
+    initLogDbInitInfo(result)
 
-    def _constructor1(self, read: bool) -> None:
-        super().__init__(LogDbInitInfo.INITFILE, read)
+proc initLogDbInitInfo*(this: LogDbInitInfo, read: bool) =
+        initDbInitInfo(this, LogDbInitInfo.INITFILE, read)
 
+proc newLogDbInitInfo*(read: bool): LogDbInitInfo =
+    result = LogDbInitInfo()
+    initLogDbInitInfo(result, read)
+
+when declared(newLogDbInitInfoHook0):
+    newLogDbInitInfoHook0 = proc (): DbInitInfo = newLogDbInitInfo()
+
+when declared(newLogDbInitInfoHook1):
+    newLogDbInitInfoHook1 = proc (read: bool): DbInitInfo = newLogDbInitInfo(read)
 

@@ -45,6 +45,7 @@ method collideInterface*(this: CollidableDamageWeaponBehavior, ownerLayer: Colli
 method getCollisionTypeWith*(this: CollidableDamageWeaponBehavior, layerInterface: AllBinaryLayer): CollisionType {.discardable.}
 method isCollided*(this: CollidableDamageWeaponBehavior): bool {.base, discardable.}
 method setCollided*(this: CollidableDamageWeaponBehavior, collided: bool) {.base.}
+
 import org/allbinary/game/collision/CollidableHelperFactory as CollidableHelperFactoryModule
 export CollidableHelperFactoryModule
 import org/allbinary/game/collision/CollisionTypeFactory as CollisionTypeFactoryModule

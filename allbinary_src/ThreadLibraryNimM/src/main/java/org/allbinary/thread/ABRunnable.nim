@@ -31,7 +31,8 @@ method setThread*(this: ABRunnable, thread: JThread)
 method isRunning*(this: ABRunnable): bool {.discardable.}
 method setRunning*(this: ABRunnable, running: bool)
 method run*(this: ABRunnable)
-method getType*(this: ABRunnable): int32 {.base, discardable.}
+method getType*(this: ABRunnable): int32 {.discardable.}
+
 
 
 # Java field initializers run after the base initializer
@@ -58,6 +59,6 @@ method setRunning*(this: ABRunnable, running: bool) =
 method run*(this: ABRunnable) =
         discard
 
-method getType*(this: ABRunnable): int32 {.base, discardable.} =
+method getType*(this: ABRunnable): int32 {.discardable.} =
         return -1
 

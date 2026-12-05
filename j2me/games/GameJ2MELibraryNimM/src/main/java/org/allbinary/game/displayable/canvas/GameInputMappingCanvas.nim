@@ -80,6 +80,15 @@ method deleteCurrentMapping*(this: GameInputMappingCanvas) {.base.}
 method setDefault*(this: GameInputMappingCanvas) {.base.}
 method update*(this: GameInputMappingCanvas)
 method paint*(this: GameInputMappingCanvas, graphics: Graphics)
+
+var GameInputMappingCanvas_NAMEValue: string
+var GameInputMappingCanvas_NAMESet = false
+proc NAME*(t: typedesc[GameInputMappingCanvas]): string =
+    if not GameInputMappingCanvas_NAMESet:
+        GameInputMappingCanvas_NAMESet = true
+        GameInputMappingCanvas_NAMEValue = "GameInputMappingCanvas"
+    GameInputMappingCanvas_NAMEValue
+
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
 export GameCommandsFactoryModule
 import org/allbinary/game/input/GameKeyFactory as GameKeyFactoryModule
@@ -97,13 +106,6 @@ export BasicArrayListModule
 import org/allbinary/game/displayable/canvas/GameInputMappingInstructionsCanvas as GameInputMappingInstructionsCanvasModule
 export GameInputMappingInstructionsCanvasModule
 
-var GameInputMappingCanvas_NAMEValue: string
-var GameInputMappingCanvas_NAMESet = false
-proc NAME*(t: typedesc[GameInputMappingCanvas]): string =
-    if not GameInputMappingCanvas_NAMESet:
-        GameInputMappingCanvas_NAMESet = true
-        GameInputMappingCanvas_NAMEValue = "GameInputMappingCanvas"
-    GameInputMappingCanvas_NAMEValue
 var GameInputMappingCanvas_DISPLAYValue: Command
 var GameInputMappingCanvas_DISPLAYSet = false
 proc DISPLAY*(t: typedesc[GameInputMappingCanvas]): Command =
@@ -111,6 +113,7 @@ proc DISPLAY*(t: typedesc[GameInputMappingCanvas]): Command =
         GameInputMappingCanvas_DISPLAYSet = true
         GameInputMappingCanvas_DISPLAYValue = newCommand("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
     GameInputMappingCanvas_DISPLAYValue
+
 var GameInputMappingCanvas_DEFAULTValue: Command
 var GameInputMappingCanvas_DEFAULTSet = false
 proc DEFAULT*(t: typedesc[GameInputMappingCanvas]): Command =
@@ -118,6 +121,7 @@ proc DEFAULT*(t: typedesc[GameInputMappingCanvas]): Command =
         GameInputMappingCanvas_DEFAULTSet = true
         GameInputMappingCanvas_DEFAULTValue = newCommand("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
     GameInputMappingCanvas_DEFAULTValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameInputMappingCanvas(this: GameInputMappingCanvas) =
@@ -194,6 +198,7 @@ method processInputMapping*(this: GameInputMappingCanvas, gameKey: GameKey, inpu
         this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.PROCESS)
         if this.selectedGameKey != this.NONE:
             this.gameActionCrud(gameKey, input)
+            discard
         else:
             this.setSelectedAction(gameKey)
 
@@ -219,10 +224,12 @@ method gameActionCrud*(this: GameInputMappingCanvas, gameKey: GameKey, input: In
                 this.selectedInput = input
                 this.helpPaintable.update(this.selectedGameKey, this.selectedInput)
                 this.repaintBehavior.onChangeRepaint(this)
+                discard
             else:
                 this.addNewMapping(gameKey, input)
         elif this.inputMapping.isDelete(input):
             this.deleteCurrentMapping()
+            discard
         else:
             this.setSelectedAction(gameKey)
 
@@ -240,6 +247,7 @@ method addNewMapping*(this: GameInputMappingCanvas, gameKey: GameKey, input: Inp
             this.inputMapping.getInputMapping().add(this.selectedGameKey, input)
             this.selectedInput = input
             this.update()
+            discard
         else:
             this.logUtil.putF("Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to", this, METHOD_NAME)
             this.setSelectedAction(gameKey)
@@ -258,6 +266,7 @@ method deleteCurrentMapping*(this: GameInputMappingCanvas) {.base.} =
             this.inputMapping.getInputMapping().remove(this.selectedGameKey, this.selectedInput)
             this.selectedInput = this.NONE
             this.update()
+            discard
         else:
             this.logUtil.putF("Can't Remove Last Key Mapping", this, METHOD_NAME)
 
@@ -276,6 +285,12 @@ method paint*(this: GameInputMappingCanvas, graphics: Graphics) =
         this.helpPaintable.paint(graphics)
         this.paintable.paint(graphics)
         jSuperStatement(procCall GameCommandCanvas(this).paint(graphics))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInputMappingCanvas() {.used.} =
+        discard GameInputMappingCanvas.DISPLAY
+        discard GameInputMappingCanvas.DEFAULT
+
 
 when declared(newGameInputMappingCanvasHook4):
     newGameInputMappingCanvasHook4 = proc (abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, allBinaryGameLayerManager: AllBinaryGameLayerManager, helpPaintable: HelpPaintable): GameCommandCanvas = newGameInputMappingCanvas(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable)

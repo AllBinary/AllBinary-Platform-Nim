@@ -1,60 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/automation/module/DefaultListModel as DefaultListModelModule
+export DefaultListModelModule
+import org/allbinary/input/automation/module/ListModel as ListModelModule
+export ListModelModule
+
+type
+    DefaultListModelHelper* = ref object of JObject
+        defaultListModel*: DefaultListModel
+        vector*: BasicArrayList
+
+proc newDefaultListModelHelper*(): DefaultListModelHelper
+proc initDefaultListModelHelper*(this: DefaultListModelHelper)
+method initDefaultModelList*(this: DefaultListModelHelper) {.base.}
+method getListModel*(this: DefaultListModelHelper): ListModel {.base, discardable.}
+method add*(this: DefaultListModelHelper, string: string) {.base.}
+method remove*(this: DefaultListModelHelper, string: string) {.base.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-
-class DefaultListModelHelper:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.defaultListModel: DefaultListModel = None
-        self.vector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsDefaultListModelHelper(this: DefaultListModelHelper) =
     
-
-    def __init__(self) -> None:
-        from org.allbinary.input.automation.module.DefaultListModel import DefaultListModel
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.vector = BasicArrayListD()
-        self.defaultListModel = DefaultListModel()
     
+    discard
 
-    def initDefaultModelList(self) -> None:
-        from org.allbinary.input.automation.module.DefaultListModel import DefaultListModel
-        self.defaultListModel = DefaultListModel()
-        size: int = self.vector.size()
-        for index in range(0, size):
-            moduleName: str = self.vector.get(index)
-            self.defaultListModel.addElement(moduleName)
-    
+proc initDefaultListModelHelper*(this: DefaultListModelHelper) =
+        this.initFieldsDefaultListModelHelper()
+        this.vector = newBasicArrayListD()
+        this.defaultListModel = newDefaultListModel()
 
-    def getListModel(self) -> ListModel:
-        return self.defaultListModel
-    
+proc newDefaultListModelHelper*(): DefaultListModelHelper =
+    result = DefaultListModelHelper()
+    initDefaultListModelHelper(result)
 
-    def add(self, string: str) -> None:
-        self.vector.add(string)
-    
+method initDefaultModelList*(this: DefaultListModelHelper) {.base.} =
+        this.defaultListModel = newDefaultListModel()
+        let size: int32 = this.vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var moduleName: string = jstr(this.vector.get(index))
+                this.defaultListModel.addElement(moduleName)
 
-    def remove(self, string: str) -> None:
-        self.vector.remove(string)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.swing import *
-# from org.allbinary.logic.StdUtil import StdUtil
+method getListModel*(this: DefaultListModelHelper): ListModel {.base, discardable.} =
+        return ListModel(JObject(this.defaultListModel))
 
+method add*(this: DefaultListModelHelper, string: string) {.base.} =
+        this.vector.add(string)
+
+method remove*(this: DefaultListModelHelper, string: string) {.base.} =
+        this.vector.remove(string)
 

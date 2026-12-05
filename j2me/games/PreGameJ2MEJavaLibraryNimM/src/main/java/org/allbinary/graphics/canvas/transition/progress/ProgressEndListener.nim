@@ -24,6 +24,7 @@ type
 proc newProgressEndListener*(): ProgressEndListener
 method onEndEvent*(this: ProgressEndListener) {.base.}
 
+
 var ProgressEndListener_instanceValue: ProgressEndListener
 var ProgressEndListener_instanceSet = false
 proc instance*(t: typedesc[ProgressEndListener]): ProgressEndListener =
@@ -31,6 +32,7 @@ proc instance*(t: typedesc[ProgressEndListener]): ProgressEndListener =
         ProgressEndListener_instanceSet = true
         ProgressEndListener_instanceValue = newProgressEndListener()
     ProgressEndListener_instanceValue
+
 
 proc initProgressEndListener*(this: ProgressEndListener) =
     discard
@@ -41,4 +43,9 @@ proc newProgressEndListener*(): ProgressEndListener =
 
 method onEndEvent*(this: ProgressEndListener) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckProgressEndListener() {.used.} =
+        discard ProgressEndListener.instance
+
 

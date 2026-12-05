@@ -1,331 +1,365 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.inventory.download
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemData as BasicItemDataModule
+export BasicItemDataModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/admin/inventory/download/DownloadableInventoryItemView as DownloadableInventoryItemViewModule
+export DownloadableInventoryItemViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
+type
+    AddFileValidationView* = ref object of DownloadableInventoryItemView
+        logUtilOfAddFileValidationView*: LogUtil
+        basicItemDataOfAddFileValidationView*: BasicItemData
+
+converter jAsValidationComponentInterface*(value: AddFileValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: AddFileValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: AddFileValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: AddFileValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: AddFileValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newAddFileValidationView*(transformInfoInterface: TransformInfoInterface): AddFileValidationView
+proc initAddFileValidationView*(this: AddFileValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: AddFileValidationView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: AddFileValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: AddFileValidationView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: AddFileValidationView): string {.base, discardable.}
+method isValid*(this: AddFileValidationView, fileName: string, size: int64): bool {.base, discardable.}
+method validationInfo*(this: AddFileValidationView, stringBuffer: StringMaker, fileName: string, size: int64) {.base.}
+method getTransformInfoInterface*(this: AddFileValidationView): TransformInfoInterface {.discardable.}
+
+var AddFileValidationView_ADDPRODUCTValue: string
+var AddFileValidationView_ADDPRODUCTSet = false
+proc ADDPRODUCT*(t: typedesc[AddFileValidationView]): string =
+    if not AddFileValidationView_ADDPRODUCTSet:
+        AddFileValidationView_ADDPRODUCTSet = true
+        AddFileValidationView_ADDPRODUCTValue = "Finish"
+    AddFileValidationView_ADDPRODUCTValue
+
+var AddFileValidationView_ADDANOTHERDOWNLOADABLEValue: string
+var AddFileValidationView_ADDANOTHERDOWNLOADABLESet = false
+proc ADDANOTHERDOWNLOADABLE*(t: typedesc[AddFileValidationView]): string =
+    if not AddFileValidationView_ADDANOTHERDOWNLOADABLESet:
+        AddFileValidationView_ADDANOTHERDOWNLOADABLESet = true
+        AddFileValidationView_ADDANOTHERDOWNLOADABLEValue = "Add Another"
+    AddFileValidationView_ADDANOTHERDOWNLOADABLEValue
+
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemValidation as BasicItemValidationModule
+export BasicItemValidationModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadItemData as DownloadItemDataModule
+export DownloadItemDataModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadableItem as DownloadableItemModule
+export DownloadableItemModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadableItemValidation as DownloadableItemValidationModule
+export DownloadableItemValidationModule
+import org/allbinary/business/user/commerce/money/MoneyException as MoneyExceptionModule
+export MoneyExceptionModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity as InventoryEntityModule
+export InventoryEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory as InventoryEntityFactoryModule
+export InventoryEntityFactoryModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/http/file/upload/HttpFileUploadUtil as HttpFileUploadUtilModule
+export HttpFileUploadUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/FileData as FileDataModule
+export FileDataModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/apache/commons/fileupload/FileItem as FileItemModule
+export FileItemModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class AddFileValidationView(DownloadableInventoryItemView, ValidationComponentInterface):
-    ADDPRODUCT: str = "Finish"
-    ADDANOTHERDOWNLOADABLE: str = "Add Another"
+# Java field initializers run after the base initializer
+proc initFieldsAddFileValidationView(this: AddFileValidationView) =
+    this.logUtilOfAddFileValidationView = LogUtil.getInstance()
+    this.basicItemDataOfAddFileValidationView = BasicItemData.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicItemData: BasicItemData = BasicItemData.getInstance()
-    
+proc initAddFileValidationView*(this: AddFileValidationView, transformInfoInterface: TransformInfoInterface) =
+        initDownloadableInventoryItemView(this, transformInfoInterface)
+        this.initFieldsAddFileValidationView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newAddFileValidationView*(transformInfoInterface: TransformInfoInterface): AddFileValidationView =
+    result = AddFileValidationView()
+    initAddFileValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemValidation import BasicItemValidation
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemValidation import DownloadableItemValidation
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.apache.commons.fileupload.FileItem import FileItem
+method isValid*(this: AddFileValidationView): bool {.base, discardable.} =
         try:
-            command: str = self.getRequestHashMap().get(self.GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance().isEmpty(command) or (((command > AddFileValidationView.ADDPRODUCT) - (command < AddFileValidationView.ADDPRODUCT)) != 0 and ((command > AddFileValidationView.ADDANOTHERDOWNLOADABLE) - (command < AddFileValidationView.ADDANOTHERDOWNLOADABLE)) != 0):
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Invalid AdminCommand=" + command, self, self.commonStrings.IS_VALID)
-                return False
+            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            if StringValidationUtil.getInstance().isEmpty(command) or (jCompareTo(command, AddFileValidationView.ADDPRODUCT) != 0 and jCompareTo(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddFileValidationView.putF(jstr("Invalid AdminCommand=") & jstr(command), this, this.commonStrings.IS_VALID)
+                return false
             try:
-                inventoryEntity: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-                self.itemInterface = inventoryEntity.getItem(self.id)
-            except MoneyException as e:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.put("Existing Item With MoneyException", self, self.commonStrings.IS_VALID, e)
-            if self.itemInterface is None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Item Does Not Exist", self, self.commonStrings.IS_VALID)
-                return False
-            if BasicItemValidation(self.itemInterface).isValid() == False:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("BasicItem is not valid", self, self.commonStrings.IS_VALID)
-                return False
-            storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
-            fullCategory: str = str(StringMaker().append(self.URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(self.itemInterface.getCategory()))
-            categoryFile: AbFile = AbFile.createAbFile(fullCategory)
-            if not categoryFile.isDirectory():
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Category Does Not Exist: " + fullCategory, self, self.commonStrings.IS_VALID)
-                return False
-            downloadableFileObject: object = self.getRequestHashMap().get(DownloadItemData.FILE)
+                var inventoryEntity: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+                this.itemInterface = inventoryEntity.getItem(this.id)
+            except CatchableError as jcaught:
+                let jexception = jToException(jcaught)
+                if jCatches(jexception, "MoneyException"):
+                    let e = MoneyException(jexception)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        this.logUtilOfAddFileValidationView.put("Existing Item With MoneyException", this, this.commonStrings.IS_VALID, e)
+                else:
+                    raise jcaught
+            if (jIsNil(this.itemInterface)):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddFileValidationView.putF("Item Does Not Exist", this, this.commonStrings.IS_VALID)
+                return false
+            if newBasicItemValidation(this.itemInterface).isValid() == false:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddFileValidationView.putF("BasicItem is not valid", this, this.commonStrings.IS_VALID)
+                return false
+            var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
+            var fullCategory: string = newStringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(this.itemInterface.getCategory()).toString()
+            var categoryFile: AbFile = AbFile.createAbFile(fullCategory)
+            if (not categoryFile.isDirectory()):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddFileValidationView.putF(jstr("Category Does Not Exist: ") & jstr(fullCategory), this, this.commonStrings.IS_VALID)
+                return false
+            var downloadableFileObject: JObject = this.getRequestHashMap().get(DownloadItemData.FILE)
             if HttpFileUploadUtil.getInstance().isValid(downloadableFileObject):
-                fileItem: FileItem = downloadableFileObject
-                fileName: str = fileItem.getName()
-                size: int = fileItem.getSize()
+                var fileItem: FileItem = FileItem(JObject(downloadableFileObject))
+                var fileName: string = fileItem.getName()
+                var size: int64 = fileItem.getSize()
                 HttpFileUploadUtil.log(fileItem)
-                if self.isValid(fileName, size) == False:
-                    return False
+                if this.isValid(fileName, size) == false:
+                    return false
                 else:
-                    self.processFile(fileItem)
-                    self.getRequestHashMap().put(DownloadItemData.SIZE, str(size))
+                    this.processFile(fileItem)
+                    this.getRequestHashMap().put(DownloadItemData.SIZE, jstr(size))
             else:
-                self.getRequestHashMap().remove(DownloadItemData.FILE)
-            licenseFileObject: object = self.getRequestHashMap().get(DownloadItemData.LICENSE_FILE)
+                this.getRequestHashMap().remove(DownloadItemData.FILE)
+            var licenseFileObject: JObject = this.getRequestHashMap().get(DownloadItemData.LICENSE_FILE)
             if HttpFileUploadUtil.getInstance().isValid(licenseFileObject):
-                fileItem: FileItem = licenseFileObject
-                fileName: str = fileItem.getName()
-                size: int = fileItem.getSize()
+                var fileItem: FileItem = FileItem(JObject(licenseFileObject))
+                var fileName: string = fileItem.getName()
+                var size: int64 = fileItem.getSize()
                 HttpFileUploadUtil.log(fileItem)
-                if self.isValid(fileName, size) == False:
-                    pass
+                if this.isValid(fileName, size) == false:
+                    discard
                 else:
-                    self.processFile(fileItem)
+                    this.processFile(fileItem)
             else:
-                self.getRequestHashMap().remove(DownloadItemData.LICENSE_FILE)
-            extraFilesObject: object = self.getRequestHashMap().get(DownloadItemData.EXTRA_FILES)
+                this.getRequestHashMap().remove(DownloadItemData.LICENSE_FILE)
+            var extraFilesObject: JObject = this.getRequestHashMap().get(DownloadItemData.EXTRA_FILES)
             if HttpFileUploadUtil.getInstance().isValid(extraFilesObject):
-                fileItem: FileItem = extraFilesObject
-                fileName: str = fileItem.getName()
-                size: int = fileItem.getSize()
+                var fileItem: FileItem = FileItem(JObject(extraFilesObject))
+                var fileName: string = fileItem.getName()
+                var size: int64 = fileItem.getSize()
                 HttpFileUploadUtil.log(fileItem)
-                if self.isValid(fileName, size) == False:
-                    pass
+                if this.isValid(fileName, size) == false:
+                    discard
                 else:
-                    self.processFile(fileItem)
-                    self.unzip(fileItem)
+                    this.processFile(fileItem)
+                    this.unzip(fileItem)
             else:
-                self.getRequestHashMap().remove(DownloadItemData.EXTRA_FILES)
-            hashMap: HashMap = self.getRequestHashMap()
-            hashMap.put(self.basicItemData.ID, self.itemInterface.getId())
-            licenseObject: object = hashMap.get(DownloadItemData.LICENSE_FILE)
-            if licenseObject is not None:
-                hashMap.put(DownloadItemData.LICENSE_FILE, (licenseObject).getName())
+                this.getRequestHashMap().remove(DownloadItemData.EXTRA_FILES)
+            var hashMap: HashMap = this.getRequestHashMap()
+            hashMap.put(this.basicItemDataOfAddFileValidationView.ID, this.itemInterface.getId())
+            var licenseObject: JObject = hashMap.get(DownloadItemData.LICENSE_FILE)
+            if (not jIsNil(licenseObject)):
+                hashMap.put(DownloadItemData.LICENSE_FILE, (FileItem(JObject(licenseObject))).getName())
+                discard
             else:
                 hashMap.put(DownloadItemData.LICENSE_FILE, StringUtil.getInstance().EMPTY_STRING)
-            fileObject: object = hashMap.get(DownloadItemData.FILE)
-            if fileObject is not None:
-                hashMap.put(DownloadItemData.FILE, (fileObject).getName())
+            var fileObject: JObject = hashMap.get(DownloadItemData.FILE)
+            if (not jIsNil(fileObject)):
+                hashMap.put(DownloadItemData.FILE, (FileItem(JObject(fileObject))).getName())
+                discard
             else:
                 hashMap.put(DownloadItemData.FILE, StringUtil.getInstance().EMPTY_STRING)
-            self.downloadableItem = DownloadableItem(hashMap)
-            downloadableItemValidation: DownloadableItemValidation = DownloadableItemValidation(self.downloadableItem)
-            if downloadableItemValidation.isValid() == False:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("DownloadableItem is not valid", self, self.commonStrings.IS_VALID)
-                return False
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Exception in validation", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+            this.downloadableItem = newDownloadableItem(hashMap)
+            var downloadableItemValidation: DownloadableItemValidation = newDownloadableItemValidation(this.downloadableItem)
+            if downloadableItemValidation.isValid() == false:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddFileValidationView.putF("DownloadableItem is not valid", this, this.commonStrings.IS_VALID)
+                return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfAddFileValidationView.put("Exception in validation", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: AddFileValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: AddFileValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    def validationInfo(self) -> str:
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemValidation import BasicItemValidation
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemValidation import DownloadableItemValidation
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.apache.commons.fileupload.FileItem import FileItem
+method validationInfo*(this: AddFileValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            command: str = self.getRequestHashMap().get(self.GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance().isEmpty(command) or (((command > AddFileValidationView.ADDPRODUCT) - (command < AddFileValidationView.ADDPRODUCT)) != 0 and ((command > AddFileValidationView.ADDANOTHERDOWNLOADABLE) - (command < AddFileValidationView.ADDANOTHERDOWNLOADABLE)) != 0):
+            var stringBuffer: StringMaker = newStringMaker()
+            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            if StringValidationUtil.getInstance().isEmpty(command) or (jCompareTo(command, AddFileValidationView.ADDPRODUCT) != 0 and jCompareTo(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0):
                 return StringUtil.getInstance().EMPTY_STRING
-            if self.itemInterface is None:
-                ITEM_NOT_FOUND: str = "Item Does Not Exist"
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF(ITEM_NOT_FOUND, self, "validationInfo()")
+            if (jIsNil(this.itemInterface)):
+                let ITEM_NOT_FOUND: string = "Item Does Not Exist"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddFileValidationView.putF(ITEM_NOT_FOUND, this, "validationInfo()")
                 return ITEM_NOT_FOUND
-            basicItemValidation: BasicItemValidation = BasicItemValidation(self.itemInterface)
-            if basicItemValidation.isValid() == False:
+            var basicItemValidation: BasicItemValidation = newBasicItemValidation(this.itemInterface)
+            if basicItemValidation.isValid() == false:
                 stringBuffer.append(basicItemValidation.validationInfo())
                 stringBuffer.append("<br/>")
-            storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
-            fullCategory: str = str(StringMaker().append(self.URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(self.itemInterface.getCategory()))
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Category: " + fullCategory, self, "validationInfo()")
-            categoryFile: AbFile = AbFile.createAbFile(fullCategory)
-            if not categoryFile.isDirectory():
+            var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
+            var fullCategory: string = newStringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(this.itemInterface.getCategory()).toString()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfAddFileValidationView.putF(jstr("Category: ") & jstr(fullCategory), this, "validationInfo()")
+            var categoryFile: AbFile = AbFile.createAbFile(fullCategory)
+            if (not categoryFile.isDirectory()):
                 stringBuffer.append("Category ")
-                stringBuffer.append(self.itemInterface.getCategory())
+                stringBuffer.append(this.itemInterface.getCategory())
                 stringBuffer.append(" does not exist.")
                 stringBuffer.append("<br />")
-            downloadableFileObject: object = self.getRequestHashMap().get(DownloadItemData.FILE)
+            var downloadableFileObject: JObject = this.getRequestHashMap().get(DownloadItemData.FILE)
             if HttpFileUploadUtil.getInstance().isValid(downloadableFileObject):
-                fileItem: FileItem = downloadableFileObject
-                fileName: str = fileItem.getName()
-                size: int = fileItem.getSize()
-                self.validationInfo(stringBuffer, fileName, size)
+                var fileItem: FileItem = FileItem(JObject(downloadableFileObject))
+                var fileName: string = fileItem.getName()
+                var size: int64 = fileItem.getSize()
+                this.validationInfo(stringBuffer, fileName, size)
+                discard
             else:
                 stringBuffer.append("Download File Missing")
                 stringBuffer.append("<br/>")
-            licenseFileObject: object = self.getRequestHashMap().get(DownloadItemData.LICENSE_FILE)
+            var licenseFileObject: JObject = this.getRequestHashMap().get(DownloadItemData.LICENSE_FILE)
             if HttpFileUploadUtil.getInstance().isValid(licenseFileObject):
-                fileItem: FileItem = licenseFileObject
-                fileName: str = fileItem.getName()
-                size: int = fileItem.getSize()
-                self.validationInfo(stringBuffer, fileName, size)
+                var fileItem: FileItem = FileItem(JObject(licenseFileObject))
+                var fileName: string = fileItem.getName()
+                var size: int64 = fileItem.getSize()
+                this.validationInfo(stringBuffer, fileName, size)
+                discard
             else:
-                pass
-            extraFilesObject: object = self.getRequestHashMap().get(DownloadItemData.EXTRA_FILES)
+                discard
+            var extraFilesObject: JObject = this.getRequestHashMap().get(DownloadItemData.EXTRA_FILES)
             if HttpFileUploadUtil.getInstance().isValid(extraFilesObject):
-                fileItem: FileItem = extraFilesObject
-                fileName: str = fileItem.getName()
-                size: int = fileItem.getSize()
-                self.validationInfo(stringBuffer, fileName, size)
+                var fileItem: FileItem = FileItem(JObject(extraFilesObject))
+                var fileName: string = fileItem.getName()
+                var size: int64 = fileItem.getSize()
+                this.validationInfo(stringBuffer, fileName, size)
+                discard
             else:
-                pass
-            if self.downloadableItem is not None:
-                downloadableItemValidation: DownloadableItemValidation = DownloadableItemValidation(self.downloadableItem)
-                if downloadableItemValidation.isValid() == False:
-                    log: str = downloadableItemValidation.validationInfo()
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF(log, self, self.commonStrings.IS_VALID)
+                discard
+            if (not jIsNil(this.downloadableItem)):
+                var downloadableItemValidation: DownloadableItemValidation = newDownloadableItemValidation(this.downloadableItem)
+                if downloadableItemValidation.isValid() == false:
+                    let log: string = downloadableItemValidation.validationInfo()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        this.logUtilOfAddFileValidationView.putF(log, this, this.commonStrings.IS_VALID)
                     stringBuffer.append(log)
                     stringBuffer.append("<br/>")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfAddFileValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def isValid(self, fileName: str, size: int) -> bool:
-        from org.allbinary.logic.io.file.FileData import FileData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        fileData: FileData = FileData.getInstance()
-        if size > fileData.MINDOWNLOADABLEFILESIZE:
-            if size < fileData.MAXDOWNLOADABLEFILESIZE:
-                if not StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN):
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                        stringBuffer: StringMaker = StringMaker()
+method isValid*(this: AddFileValidationView, fileName: string, size: int64): bool {.base, discardable.} =
+        var fileData: FileData = FileData.getInstance()
+        if size > int64(fileData.MINDOWNLOADABLEFILESIZE):
+            if size < int64(fileData.MAXDOWNLOADABLEFILESIZE):
+                if (not StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)):
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                        var stringBuffer: StringMaker = newStringMaker()
                         stringBuffer.append("File name is not valid: ")
                         stringBuffer.append(fileName)
-                        self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-                    return False
+                        this.logUtilOfAddFileValidationView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+                    return false
                 else:
-                    pass
+                    discard
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    stringBuffer: StringMaker = StringMaker()
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
                     stringBuffer.append(">")
-                    stringBuffer.appendint(int(fileData.MAXDOWNLOADABLEFILESIZE))
-                    self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-                return False
+                    stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
+                    this.logUtilOfAddFileValidationView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+                return false
         else:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("File Size To Small: ")
                 stringBuffer.appendlong(size)
                 stringBuffer.append(">")
-                stringBuffer.appendint(int(fileData.MINDOWNLOADABLEFILESIZE))
-                self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-            return False
-        return True
-    
+                stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
+                this.logUtilOfAddFileValidationView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+            return false
+        return true
 
-    # Java overloaded method: Python keeps the last definition
-    def validationInfo(self, stringBuffer: StringMaker, fileName: str, size: int) -> None:
-        from org.allbinary.logic.io.file.FileData import FileData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        fileData: FileData = FileData.getInstance()
-        if size > fileData.MINDOWNLOADABLEFILESIZE:
-            if size < fileData.MAXDOWNLOADABLEFILESIZE:
-                if not StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN):
+method validationInfo*(this: AddFileValidationView, stringBuffer: StringMaker, fileName: string, size: int64) {.base.} =
+        var fileData: FileData = FileData.getInstance()
+        if size > int64(fileData.MINDOWNLOADABLEFILESIZE):
+            if size < int64(fileData.MAXDOWNLOADABLEFILESIZE):
+                if (not StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)):
                     stringBuffer.append("File Name must be more than ")
-                    stringBuffer.appendint(int(fileData.MINLEN))
+                    stringBuffer.appendint(fileData.MINLEN)
                     stringBuffer.append(" and less than ")
-                    stringBuffer.appendint(int(fileData.MAXLEN))
+                    stringBuffer.appendint(fileData.MAXLEN)
                     stringBuffer.append(" characters in length: ")
                     stringBuffer.append(fileName)
                     stringBuffer.append("<br/>")
+                    discard
                 else:
-                    pass
+                    discard
             else:
                 stringBuffer.append("File Is Not The Right Size. ")
-                stringBuffer.appendint(int(fileData.MINDOWNLOADABLEFILESIZE))
+                stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
                 stringBuffer.append("< >")
-                stringBuffer.appendint(int(fileData.MAXDOWNLOADABLEFILESIZE))
+                stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
                 stringBuffer.append("<br/>")
-    
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
-# from org.allbinary.business.user.commerce.inventory.item.BasicItemValidation import BasicItemValidation
-# from org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData import DownloadItemData
-# from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
-# from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemValidation import DownloadableItemValidation
-# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity import InventoryEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory import InventoryEntityFactory
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil import HttpFileUploadUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileData import FileData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.apache.commons.fileupload.FileItem import FileItem
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: AddFileValidationView): TransformInfoInterface {.discardable.} =
+        return procCall DownloadableInventoryItemView(this).getTransformInfoInterface()
 
+when declared(newAddFileValidationViewHook1):
+    newAddFileValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): DownloadableInventoryItemView = newAddFileValidationView(transformInfoInterface)
 

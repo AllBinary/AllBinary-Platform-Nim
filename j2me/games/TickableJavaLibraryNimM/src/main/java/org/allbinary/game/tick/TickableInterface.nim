@@ -25,6 +25,9 @@ export NamedInterfaceModule
 type
     TickableInterface* = ref object of NamedInterface
 
+proc newTickableInterface*(): TickableInterface = TickableInterface()
+
+
 
 method processTick*(this: TickableInterface, allBinaryLayerManager: AllBinaryLayerManager) {.base.} =
         raise newJException("AbstractMethodError", "processTick")

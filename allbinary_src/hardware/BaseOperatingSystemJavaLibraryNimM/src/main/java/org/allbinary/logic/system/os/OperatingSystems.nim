@@ -39,6 +39,7 @@ method isUnknownSpecificOSAllowed*(this: OperatingSystems): bool {.base, discard
 method setUnknownSpecificOSAllowed*(this: OperatingSystems, aUnknownSpecificOSAllowed: bool) {.base.}
 proc getInstance*(t: typedesc[OperatingSystems]): OperatingSystems {.discardable.}
 
+
 var OperatingSystems_instanceValue: OperatingSystems
 var OperatingSystems_instanceSet = false
 proc instance*(t: typedesc[OperatingSystems]): OperatingSystems =
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[OperatingSystems]): OperatingSystems =
         OperatingSystems_instanceSet = true
         OperatingSystems_instanceValue = newOperatingSystems()
     OperatingSystems_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOperatingSystems(this: OperatingSystems) =
@@ -79,4 +81,10 @@ method setUnknownSpecificOSAllowed*(this: OperatingSystems, aUnknownSpecificOSAl
 
 proc getInstance*(t: typedesc[OperatingSystems]): OperatingSystems {.discardable.} =
         return OperatingSystems.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckOperatingSystems() {.used.} =
+        discard OperatingSystems.getInstance()
+        discard OperatingSystems.instance
+
 

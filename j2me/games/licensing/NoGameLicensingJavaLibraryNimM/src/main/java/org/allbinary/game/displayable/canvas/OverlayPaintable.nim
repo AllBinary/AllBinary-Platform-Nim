@@ -32,6 +32,7 @@ proc newOverlayPaintable*(): OverlayPaintable
 proc initOverlayPaintable*(this: OverlayPaintable)
 method update*(this: OverlayPaintable)
 method paint*(this: OverlayPaintable, graphics: Graphics)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 

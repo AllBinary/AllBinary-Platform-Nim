@@ -41,6 +41,31 @@ method setHealth*(this: Health, health: int32) {.base.}
 method getHealth*(this: Health): int32 {.discardable.}
 method addListener*(this: Health, healthGraphic: HealthListenerInterface)
 method toString*(this: Health): string {.discardable.}
+
+var Health_NAMEValue: string
+var Health_NAMESet = false
+proc NAME*(t: typedesc[Health]): string =
+    if not Health_NAMESet:
+        Health_NAMESet = true
+        Health_NAMEValue = "Health Resource"
+    Health_NAMEValue
+
+var Health_HEALTH_LABELValue: string
+var Health_HEALTH_LABELSet = false
+proc HEALTH_LABELPrivate*(t: typedesc[Health]): string =
+    if not Health_HEALTH_LABELSet:
+        Health_HEALTH_LABELSet = true
+        Health_HEALTH_LABELValue = "Health: "
+    Health_HEALTH_LABELValue
+
+var Health_MAX_HEALTH_LABELValue: string
+var Health_MAX_HEALTH_LABELSet = false
+proc MAX_HEALTH_LABELPrivate*(t: typedesc[Health]): string =
+    if not Health_MAX_HEALTH_LABELSet:
+        Health_MAX_HEALTH_LABELSet = true
+        Health_MAX_HEALTH_LABELValue = " Max: "
+    Health_MAX_HEALTH_LABELValue
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -57,27 +82,7 @@ proc NULL_HEALTH*(t: typedesc[Health]): Health =
         Health_NULL_HEALTHSet = true
         Health_NULL_HEALTHValue = newHealth(0)
     Health_NULL_HEALTHValue
-var Health_NAMEValue: string
-var Health_NAMESet = false
-proc NAME*(t: typedesc[Health]): string =
-    if not Health_NAMESet:
-        Health_NAMESet = true
-        Health_NAMEValue = "Health Resource"
-    Health_NAMEValue
-var Health_HEALTH_LABELValue: string
-var Health_HEALTH_LABELSet = false
-proc HEALTH_LABEL*(t: typedesc[Health]): string =
-    if not Health_HEALTH_LABELSet:
-        Health_HEALTH_LABELSet = true
-        Health_HEALTH_LABELValue = "Health: "
-    Health_HEALTH_LABELValue
-var Health_MAX_HEALTH_LABELValue: string
-var Health_MAX_HEALTH_LABELSet = false
-proc MAX_HEALTH_LABEL*(t: typedesc[Health]): string =
-    if not Health_MAX_HEALTH_LABELSet:
-        Health_MAX_HEALTH_LABELSet = true
-        Health_MAX_HEALTH_LABELValue = " Max: "
-    Health_MAX_HEALTH_LABELValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHealth(this: Health) =
@@ -99,6 +104,7 @@ method heal*(this: Health, ahealth: int32) =
         var newHealth: int32 = this.getHealth() +% ahealth
         if newHealth > this.getMaxHealth():
             this.setHealth(this.getMaxHealth())
+            discard
         else:
             this.setHealth(newHealth)
 
@@ -138,8 +144,10 @@ method setMaxHealth*(this: Health, maxHealth: int32) =
 method setHealth*(this: Health, health: int32) {.base.} =
         if health > this.getMaxHealth():
             this.health = this.getMaxHealth()
+            discard
         elif health < 0:
             this.health = 0
+            discard
         else:
             this.health = health
         if (not jIsNil(this.healthListenerInterface)):
@@ -153,9 +161,14 @@ method addListener*(this: Health, healthGraphic: HealthListenerInterface) =
 
 method toString*(this: Health): string {.discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(Health.HEALTH_LABEL)
+        stringBuffer.append(Health.HEALTH_LABELPrivate)
         stringBuffer.appendint(this.health)
-        stringBuffer.append(Health.MAX_HEALTH_LABEL)
+        stringBuffer.append(Health.MAX_HEALTH_LABELPrivate)
         stringBuffer.appendint(this.maxHealth)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckHealth() {.used.} =
+        discard Health.NULL_HEALTH
+
 

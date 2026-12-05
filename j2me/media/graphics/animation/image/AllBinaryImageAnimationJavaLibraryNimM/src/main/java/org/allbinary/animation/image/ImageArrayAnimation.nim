@@ -49,6 +49,7 @@ method getImage*(this: ImageArrayAnimation, index: int32): Image {.base, discard
 method getImageArray*(this: ImageArrayAnimation): JArray[Image] {.base, discardable.}
 method setImageArray*(this: ImageArrayAnimation, imageArray: JArray[Image]) {.base.}
 method paintXY*(this: ImageArrayAnimation, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/graphics/Anchor as AnchorModule

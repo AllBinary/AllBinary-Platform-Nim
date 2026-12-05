@@ -56,3 +56,9 @@ method abs*(this: J2SEMath, value: float32): float32 {.base, discardable.} =
 method absdouble*(this: J2SEMath, value: float64): float64 {.base, discardable.} =
         return (if (value < 0.0): -value else: value)
 
+when defined(jStaticCheck):
+    proc jStaticCheckJ2SEMath() {.used.} =
+        discard J2SEMath.getInstance()
+        discard J2SEMath.instance
+
+

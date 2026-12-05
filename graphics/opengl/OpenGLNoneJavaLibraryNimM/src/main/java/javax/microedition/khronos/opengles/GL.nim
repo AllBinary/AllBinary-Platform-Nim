@@ -7,4 +7,7 @@ import allbinary_java
 type
     GL* = ref object of JObject
 
+proc newGL*(): GL = GL()
+
+
 

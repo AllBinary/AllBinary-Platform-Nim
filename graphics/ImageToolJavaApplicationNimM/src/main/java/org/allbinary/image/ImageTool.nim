@@ -1,57 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import java/awt/EventQueue as EventQueueModule
+export EventQueueModule
+import org/allbinary/image/ImageTool_Anon_main_1 as ImageTool_Anon_main_1Module
+export ImageTool_Anon_main_1Module
+
+type
+    ImageTool* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newImageTool*(): ImageTool
+proc initImageTool*(this: ImageTool)
+proc main*(t: typedesc[ImageTool], args: JArray[string])
+
+import org/allbinary/thread/ARunnable as ARunnableModule
+export ARunnableModule
+import org/allbinary/image/gui/ImageToolJFrame as ImageToolJFrameModule
+export ImageToolJFrameModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsImageTool(this: ImageTool) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-class ImageTool:
+proc initImageTool*(this: ImageTool) =
+        this.initFieldsImageTool()
+        discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc newImageTool*(): ImageTool =
+    result = ImageTool()
+    initImageTool(result)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc main*(t: typedesc[ImageTool], args: JArray[string]) =
+        EventQueue.invokeLater(newImageTool_Anon_main_1())
 
-    @staticmethod
-    def main(args: list[str]) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from org.allbinary.image.gui.ImageToolJFrame import ImageToolJFrame
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        java.awt.EventQueue.invokeLater((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.image.gui.ImageToolJFrame import ImageToolJFrame
-#                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
-#                 from org.allbinary.string.CommonStrings import CommonStrings
-#                 logUtil: LogUtil = LogUtil.getInstance()
-#                 commonStrings: CommonStrings = CommonStrings.getInstance()
-#                 try:
-#                     logUtil.putF(commonStrings.START, self, commonStrings.RUN)
-#                     ImageToolJFrame().setVisible(True)
-#                 except Exception as e:
-#                     logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-))
-# from org.allbinary.thread.ARunnable import ARunnable
-# from org.allbinary.image.gui.ImageToolJFrame import ImageToolJFrame
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+when defined(jStaticCheck):
+    proc jStaticCheckImageTool() {.used.} =
+        ImageTool.main(default(JArray[string]))
 
 

@@ -1,61 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    AbContext* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        propertiesHashMap*: HashMap
+        pageContext*: PageContext
+
+proc newAbContext*(propertiesHashMap: HashMap, pageContext: PageContext): AbContext
+proc initAbContext*(this: AbContext, propertiesHashMap: HashMap, pageContext: PageContext)
+method getWeblisketSession*(this: AbContext): WeblisketSessionInterface {.base, discardable.}
+method getPageContext*(this: AbContext): PageContext {.base, discardable.}
+method getPropertiesHashMap*(this: AbContext): HashMap {.base, discardable.}
+
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-
-class AbContext:
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.propertiesHashMap: HashMap = None
-        self.pageContext: PageContext = None
+# Java field initializers run after the base initializer
+proc initFieldsAbContext(this: AbContext) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
-        self.propertiesHashMap = propertiesHashMap
-        self.pageContext = pageContext
     
+    discard
 
-    def getWeblisketSession(self) -> WeblisketSessionInterface:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        return WeblisketSession(self.propertiesHashMap, self.pageContext)
-    
+proc initAbContext*(this: AbContext, propertiesHashMap: HashMap, pageContext: PageContext) =
+        this.initFieldsAbContext()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Properties HashMap: ") & jstr(propertiesHashMap.toString()), this, this.commonStrings.CONSTRUCTOR)
+        this.propertiesHashMap = propertiesHashMap
+        this.pageContext = pageContext
 
-    def getPageContext(self) -> PageContext:
-        return self.pageContext
-    
+proc newAbContext*(propertiesHashMap: HashMap, pageContext: PageContext): AbContext =
+    result = AbContext()
+    initAbContext(result, propertiesHashMap, pageContext)
 
-    def getPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.propertiesHashMap
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+method getWeblisketSession*(this: AbContext): WeblisketSessionInterface {.base, discardable.} =
+        return newWeblisketSession(this.propertiesHashMap, this.pageContext)
 
+method getPageContext*(this: AbContext): PageContext {.base, discardable.} =
+        return this.pageContext
+
+method getPropertiesHashMap*(this: AbContext): HashMap {.base, discardable.} =
+        return this.propertiesHashMap
 

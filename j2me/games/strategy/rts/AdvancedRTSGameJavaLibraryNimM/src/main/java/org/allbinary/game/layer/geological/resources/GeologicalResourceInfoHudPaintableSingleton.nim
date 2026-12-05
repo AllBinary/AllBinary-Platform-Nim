@@ -46,3 +46,9 @@ proc newGeologicalResourceInfoHudPaintableSingleton*(): GeologicalResourceInfoHu
 proc getInstance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): GeologicalResourceInfoHudPaintable {.discardable.} =
         return GeologicalResourceInfoHudPaintableSingleton.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeologicalResourceInfoHudPaintableSingleton() {.used.} =
+        discard GeologicalResourceInfoHudPaintableSingleton.getInstance()
+        discard GeologicalResourceInfoHudPaintableSingleton.instance
+
+

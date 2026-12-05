@@ -1,40 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    BillingAddressHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newBillingAddressHelperFactory*(): BillingAddressHelperFactory
+proc initBillingAddressHelperFactory*(this: BillingAddressHelperFactory)
+method getInstance*(this: BillingAddressHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var BillingAddressHelperFactory_CLASSNAMEValue: string
+var BillingAddressHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[BillingAddressHelperFactory]): string =
+    if not BillingAddressHelperFactory_CLASSNAMESet:
+        BillingAddressHelperFactory_CLASSNAMESet = true
+        BillingAddressHelperFactory_CLASSNAMEValue = "admin.taghelpers.BillingAddressHelper"
+    BillingAddressHelperFactory_CLASSNAMEValue
+
+var BillingAddressHelperFactory_FACTORYNAMEValue: string
+var BillingAddressHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[BillingAddressHelperFactory]): string =
+    if not BillingAddressHelperFactory_FACTORYNAMESet:
+        BillingAddressHelperFactory_FACTORYNAMESet = true
+        BillingAddressHelperFactory_FACTORYNAMEValue = "BillingAddressHelperFactory"
+    BillingAddressHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class BillingAddressHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.BillingAddressHelper"
-    FACTORYNAME: str = "BillingAddressHelperFactory"
-    
+proc initBillingAddressHelperFactory*(this: BillingAddressHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newBillingAddressHelperFactory*(): BillingAddressHelperFactory =
+    result = BillingAddressHelperFactory()
+    initBillingAddressHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: BillingAddressHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(BillingAddressHelperFactory.FACTORYNAME, BillingAddressHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

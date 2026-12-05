@@ -16,13 +16,15 @@ type
 proc newNullCommandListener*(): NullCommandListener
 method commandAction*(this: NullCommandListener, c: Command, d: Displayable)
 
-var NullCommandListener_NULL_COMMAND_LISTENERValue: NullCommandListener
-var NullCommandListener_NULL_COMMAND_LISTENERSet = false
+
+var NullCommandListener_NULL_COMMAND_LISTENERStaticValue: NullCommandListener
+var NullCommandListener_NULL_COMMAND_LISTENERStaticSet = false
 proc NULL_COMMAND_LISTENERStatic*(t: typedesc[NullCommandListener]): NullCommandListener =
-    if not NullCommandListener_NULL_COMMAND_LISTENERSet:
-        NullCommandListener_NULL_COMMAND_LISTENERSet = true
-        NullCommandListener_NULL_COMMAND_LISTENERValue = newNullCommandListener()
-    NullCommandListener_NULL_COMMAND_LISTENERValue
+    if not NullCommandListener_NULL_COMMAND_LISTENERStaticSet:
+        NullCommandListener_NULL_COMMAND_LISTENERStaticSet = true
+        NullCommandListener_NULL_COMMAND_LISTENERStaticValue = newNullCommandListener()
+    NullCommandListener_NULL_COMMAND_LISTENERStaticValue
+
 
 proc initNullCommandListener*(this: NullCommandListener) =
     discard
@@ -33,4 +35,9 @@ proc newNullCommandListener*(): NullCommandListener =
 
 method commandAction*(this: NullCommandListener, c: Command, d: Displayable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullCommandListener() {.used.} =
+        discard NullCommandListener.NULL_COMMAND_LISTENERStatic
+
 

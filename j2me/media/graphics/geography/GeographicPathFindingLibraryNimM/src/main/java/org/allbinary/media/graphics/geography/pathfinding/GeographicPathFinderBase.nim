@@ -60,3 +60,8 @@ method searchTotalPath*(this: GeographicPathFinderBase, startPathFindingNodeList
 method searchTotalPathN*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicPathFinderBase() {.used.} =
+        discard GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE
+
+

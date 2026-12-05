@@ -46,6 +46,7 @@ method paint*(this: HealthBar, graphics: Graphics)
 method paintThreed*(this: HealthBar, graphics: Graphics)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsHealthBar(this: HealthBar) =
     

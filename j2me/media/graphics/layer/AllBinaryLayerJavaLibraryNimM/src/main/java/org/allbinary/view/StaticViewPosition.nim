@@ -30,6 +30,7 @@ method getY*(this: StaticViewPosition): int32 {.discardable.}
 method getZ*(this: StaticViewPosition): int32 {.discardable.}
 
 
+
 proc initStaticViewPosition*(this: StaticViewPosition, x: int32, y: int32, z: int32) =
         initViewPosition(this, x, y, z)
 

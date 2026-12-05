@@ -33,8 +33,6 @@ proc newDemoGameStartupRunnable*(demoCanvas: DemoCanvas): DemoGameStartupRunnabl
 proc initDemoGameStartupRunnable*(this: DemoGameStartupRunnable, demoCanvas: DemoCanvas)
 method run*(this: DemoGameStartupRunnable)
 method getType*(this: DemoGameStartupRunnable): int32 {.discardable.}
-import org/allbinary/string/CommonStrings as CommonStringsModule
-export CommonStringsModule
 
 var DemoGameStartupRunnable_TYPEValue: int32
 var DemoGameStartupRunnable_TYPESet = false
@@ -43,6 +41,10 @@ proc TYPE*(t: typedesc[DemoGameStartupRunnable]): int32 =
         DemoGameStartupRunnable_TYPESet = true
         DemoGameStartupRunnable_TYPEValue = 4
     DemoGameStartupRunnable_TYPEValue
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDemoGameStartupRunnable(this: DemoGameStartupRunnable) =

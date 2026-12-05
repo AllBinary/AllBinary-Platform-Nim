@@ -25,6 +25,9 @@ export BoundsChangeEventModule
 type
     BoundsChangeEventListener* = ref object of EventListenerInterface
 
+proc newBoundsChangeEventListener*(): BoundsChangeEventListener = BoundsChangeEventListener()
+
+
 
 method onBoundsChangeEvent*(this: BoundsChangeEventListener, boundsChangeEvent: BoundsChangeEvent) {.base.} =
         raise newJException("AbstractMethodError", "onBoundsChangeEvent")

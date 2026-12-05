@@ -42,3 +42,9 @@ proc isMemoryRestrictive*(t: typedesc[AndroidUtil]): bool {.discardable.} =
 proc isAndroid*(t: typedesc[AndroidUtil]): bool {.discardable.} =
         return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidUtil() {.used.} =
+        discard AndroidUtil.isMemoryRestrictive()
+        discard AndroidUtil.isAndroid()
+
+

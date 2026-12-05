@@ -32,6 +32,7 @@ proc newGameStateFactory*(): GameStateFactory
 proc initGameStateFactory*(this: GameStateFactory)
 proc getInstance*(t: typedesc[GameStateFactory]): GameStateFactory {.discardable.}
 method createGameState*(this: GameStateFactory, name: string): GameState {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[GameStateFactory]): JObject =
 proc `instance=`*(t: typedesc[GameStateFactory], value: JObject) =
     GameStateFactory_instanceSet = true
     GameStateFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameStateFactory(this: GameStateFactory) =
@@ -70,4 +72,10 @@ proc newGameStateFactory*(): GameStateFactory =
 
 method createGameState*(this: GameStateFactory, name: string): GameState {.base, discardable.} =
         return newGameState(name, jPostIncrement(this.index))
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameStateFactory() {.used.} =
+        discard GameStateFactory.getInstance()
+        discard GameStateFactory.instance
+
 

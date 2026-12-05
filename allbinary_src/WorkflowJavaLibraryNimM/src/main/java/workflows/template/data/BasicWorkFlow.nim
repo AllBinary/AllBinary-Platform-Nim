@@ -1,86 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package workflows.template.data
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/control/workflow/WorkFlowInterface as WorkFlowInterfaceModule
+export WorkFlowInterfaceModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
+type
+    BasicWorkFlow* = ref object of WorkFlowInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        abeClientInformation*: AbeClientInformationInterface
+        validationDomNodeInterface*: ValidationComponentInterface
+        propertiesHashMap*: HashMap
+        pageContext*: PageContext
+
+proc newBasicWorkFlow*(propertiesHashMap: HashMap, pageContext: PageContext): BasicWorkFlow
+proc initBasicWorkFlow*(this: BasicWorkFlow, propertiesHashMap: HashMap, pageContext: PageContext)
+method getName*(this: BasicWorkFlow): string {.discardable.}
+method getPropertiesHashMap*(this: BasicWorkFlow): HashMap {.base, discardable.}
+method getPageContext*(this: BasicWorkFlow): PageContext {.base, discardable.}
+method process*(this: BasicWorkFlow): int32 {.discardable.}
+
+import org/allbinary/logic/control/workflow/WorkFlowData as WorkFlowDataModule
+export WorkFlowDataModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/visual/transform/TransformFactory as TransformFactoryModule
+export TransformFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasicWorkFlow(WorkFlowInterface):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.validationDomNodeInterface: ValidationComponentInterface = None
-        self.propertiesHashMap: HashMap = None
-        self.pageContext: PageContext = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicWorkFlow(this: BasicWorkFlow) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
-
-    def __init__(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-        from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().WORKFLOW):
-            self.logUtil.putF("Properties: " + str(propertiesHashMap), self, "BasicWorkFlow()")
-        self.propertiesHashMap = propertiesHashMap
-        self.pageContext = pageContext
-        self.validationDomNodeInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, propertiesHashMap, pageContext)
     
-
-    # throws Exception
-    def getName(self) -> str:
-        from org.allbinary.logic.control.workflow.WorkFlowData import WorkFlowData
-        return self.getPropertiesHashMap().get(WorkFlowData.getInstance().NAME)
     
+    discard
 
-    def getPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.propertiesHashMap
-    
+proc initBasicWorkFlow*(this: BasicWorkFlow, propertiesHashMap: HashMap, pageContext: PageContext) =
+        this.initFieldsBasicWorkFlow()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().WORKFLOW):
+            this.logUtil.putF(jstr("Properties: ") & jstr(propertiesHashMap.toString()), this, "BasicWorkFlow()")
+        this.propertiesHashMap = propertiesHashMap
+        this.pageContext = pageContext
+        this.validationDomNodeInterface = ValidationComponentInterface(JObject(TransformFactory.getInstance().getInstance(this.abeClientInformation, propertiesHashMap, pageContext)))
 
-    def getPageContext(self) -> PageContext:
-        return self.pageContext
-    
+proc newBasicWorkFlow*(propertiesHashMap: HashMap, pageContext: PageContext): BasicWorkFlow =
+    result = BasicWorkFlow()
+    initBasicWorkFlow(result, propertiesHashMap, pageContext)
 
-    # throws Exception
-    def process(self) -> int:
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().WORKFLOW):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.PROCESS)
-        if self.validationDomNodeInterface.isValid():
-            self.pageContext.getOut().print_(self.validationDomNodeInterface.view())
-            return str(TagSupport.EVAL_BODY_INCLUDE)
+method getName*(this: BasicWorkFlow): string {.discardable.} =
+        return jstr(this.getPropertiesHashMap().get(WorkFlowData.getInstance().NAME))
+
+method getPropertiesHashMap*(this: BasicWorkFlow): HashMap {.base, discardable.} =
+        return this.propertiesHashMap
+
+method getPageContext*(this: BasicWorkFlow): PageContext {.base, discardable.} =
+        return this.pageContext
+
+method process*(this: BasicWorkFlow): int32 {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().WORKFLOW):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS)
+        if this.validationDomNodeInterface.isValid().booleanValue():
+            this.pageContext.getOut().print(this.validationDomNodeInterface.view())
+            return jValueOfInt(TagSupport.EVAL_BODY_INCLUDE)
         else:
-            self.pageContext.getOut().print_(self.validationDomNodeInterface.validationInfo())
-            return str(TagSupport.SKIP_BODY)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from javax.servlet.jsp.tagext.TagSupport import TagSupport
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-# from org.allbinary.logic.control.workflow.WorkFlowData import WorkFlowData
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-# from org.allbinary.logic.visual.transform.TransformFactory import TransformFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+            this.pageContext.getOut().print(this.validationDomNodeInterface.validationInfo())
+            return jValueOfInt(TagSupport.SKIP_BODY)
 

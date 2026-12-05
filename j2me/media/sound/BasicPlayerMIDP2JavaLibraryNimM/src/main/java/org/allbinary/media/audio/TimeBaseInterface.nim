@@ -22,6 +22,9 @@ export TimeBaseModule
 
 type
     TimeBaseInterface* = ref object of JObject
+
+proc newTimeBaseInterface*(): TimeBaseInterface = TimeBaseInterface()
+
 import javax/microedition/media/MediaException as MediaExceptionModule
 export MediaExceptionModule
 

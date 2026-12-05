@@ -118,6 +118,15 @@ method setPartInterfaceArray*(this: CollidableDestroyableDamageableLayer, partIn
 method getPartInterfaceArray*(this: CollidableDestroyableDamageableLayer): JArray[PartInterface] {.base, discardable.}
 method toStringAppend*(this: CollidableDestroyableDamageableLayer, stringBuffer: StringMaker)
 method toString*(this: CollidableDestroyableDamageableLayer): string {.discardable.}
+
+var CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue: string
+var CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet = false
+proc READYFOREXPLOSION*(t: typedesc[CollidableDestroyableDamageableLayer]): string =
+    if not CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet:
+        CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet = true
+        CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue = "ReadyForExplosion: "
+    CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue
+
 import org/allbinary/game/collision/CollidableNeverCollideBehaviorFactory as CollidableNeverCollideBehaviorFactoryModule
 export CollidableNeverCollideBehaviorFactoryModule
 import org/allbinary/game/identification/BasicGroupFactory as BasicGroupFactoryModule
@@ -145,13 +154,7 @@ proc NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER*(t: typedesc[CollidableDestroyable
 proc `NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER=`*(t: typedesc[CollidableDestroyableDamageableLayer], value: JObject) =
     CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERSet = true
     CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERValue = value
-var CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue: string
-var CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet = false
-proc READYFOREXPLOSION*(t: typedesc[CollidableDestroyableDamageableLayer]): string =
-    if not CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet:
-        CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet = true
-        CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue = "ReadyForExplosion: "
-    CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCollidableDestroyableDamageableLayer(this: CollidableDestroyableDamageableLayer) =
@@ -342,6 +345,12 @@ method toString*(this: CollidableDestroyableDamageableLayer): string {.discardab
         let stringBuffer: StringMaker = newStringMaker()
         this.toStringAppend(stringBuffer)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCollidableDestroyableDamageableLayer() {.used.} =
+        discard CollidableDestroyableDamageableLayer.getNullInstance()
+        discard CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
+
 
 when declared(newCollidableDestroyableDamageableLayerHook4):
     newCollidableDestroyableDamageableLayerHook4 = proc (groupInterface: JArray[Group], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase): CollidableCompositeLayer = newCollidableDestroyableDamageableLayer(groupInterface, name, layerInfo, viewPosition)

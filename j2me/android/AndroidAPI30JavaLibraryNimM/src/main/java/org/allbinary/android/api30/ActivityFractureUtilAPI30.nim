@@ -1,55 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.api30
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/android/api5/ActivityFractureUtilAPI5 as ActivityFractureUtilAPI5Module
+export ActivityFractureUtilAPI5Module
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.api5.ActivityFractureUtilAPI5 import ActivityFractureUtilAPI5
+type
+    ActivityFractureUtilAPI30* = ref object of ActivityFractureUtilAPI5
+
+proc newActivityFractureUtilAPI30*(): ActivityFractureUtilAPI30
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI30]): ActivityFractureUtilAPI30 {.discardable.}
+method setFullScreen*(this: ActivityFractureUtilAPI30, activity: Activity)
+
+import android/view/Window as WindowModule
+export WindowModule
+import androidx/core/view/WindowCompat as WindowCompatModule
+export WindowCompatModule
+import androidx/core/view/WindowInsetsCompat as WindowInsetsCompatModule
+export WindowInsetsCompatModule
+import androidx/core/view/WindowInsetsControllerCompat as WindowInsetsControllerCompatModule
+export WindowInsetsControllerCompatModule
+
+var ActivityFractureUtilAPI30_instance30Value: ActivityFractureUtilAPI30
+var ActivityFractureUtilAPI30_instance30Set = false
+proc instance30*(t: typedesc[ActivityFractureUtilAPI30]): ActivityFractureUtilAPI30 =
+    if not ActivityFractureUtilAPI30_instance30Set:
+        ActivityFractureUtilAPI30_instance30Set = true
+        ActivityFractureUtilAPI30_instance30Value = newActivityFractureUtilAPI30()
+    ActivityFractureUtilAPI30_instance30Value
 
 
-class ActivityFractureUtilAPI30(ActivityFractureUtilAPI5):
-    instance30: ActivityFractureUtilAPI30 = None
+proc initActivityFractureUtilAPI30*(this: ActivityFractureUtilAPI30) =
+    initActivityFractureUtilAPI5(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newActivityFractureUtilAPI30*(): ActivityFractureUtilAPI30 =
+    result = ActivityFractureUtilAPI30()
+    initActivityFractureUtilAPI30(result)
 
-    @staticmethod
-    def getInstance() -> ActivityFractureUtilAPI30:
+proc getInstance*(t: typedesc[ActivityFractureUtilAPI30]): ActivityFractureUtilAPI30 {.discardable.} =
         return ActivityFractureUtilAPI30.instance30
-    
 
-    def setFullScreen(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        from android.view.Window import Window
-        from androidx.core.view.WindowCompat import WindowCompat
-        from androidx.core.view.WindowInsetsCompat import WindowInsetsCompat
-        from androidx.core.view.WindowInsetsControllerCompat import WindowInsetsControllerCompat
-        window: Window = activity.getWindow()
-        windowInsetsController: WindowInsetsControllerCompat = WindowCompat.getInsetsController(window, window.getDecorView())
+method setFullScreen*(this: ActivityFractureUtilAPI30, activity: Activity) =
+        let window: Window = activity.getWindow()
+        let windowInsetsController: WindowInsetsControllerCompat = WindowCompat.getInsetsController(window, window.getDecorView())
         windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
         windowInsetsController.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE)
-# from android.app.Activity import Activity
-# from android.view.Window import Window
-# from androidx.core.view.WindowCompat import WindowCompat
-# from androidx.core.view.WindowInsetsCompat import WindowInsetsCompat
-# from androidx.core.view.WindowInsetsControllerCompat import WindowInsetsControllerCompat
+
+when defined(jStaticCheck):
+    proc jStaticCheckActivityFractureUtilAPI30() {.used.} =
+        discard ActivityFractureUtilAPI30.getInstance()
+        discard ActivityFractureUtilAPI30.instance30
 
 
-def _ActivityFractureUtilAPI30_instance30() -> object:
-    return ActivityFractureUtilAPI30()
-
-lazy_static(ActivityFractureUtilAPI30, "instance30", _ActivityFractureUtilAPI30_instance30)
+when declared(newActivityFractureUtilAPI30Hook0):
+    newActivityFractureUtilAPI30Hook0 = proc (): ActivityFractureUtilAPI5 = newActivityFractureUtilAPI30()
 

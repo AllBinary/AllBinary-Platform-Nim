@@ -1,66 +1,72 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import admin/taghelpers/TableInterface as TableInterfaceModule
+export TableInterfaceModule
 
-from admin.taghelpers.TableInterface import TableInterface
+type
+    Table* = ref object of TableInterface
+        commonStrings*: CommonStrings
+
+proc newTable*(): Table
+method drop*(this: Table): string {.discardable.}
+method create*(this: Table): string {.discardable.}
+method restore*(this: Table): string {.discardable.}
+method backup*(this: Table): string {.discardable.}
+method insert*(this: Table): string {.base, discardable.}
+method delete*(this: Table): string {.base, discardable.}
+method update*(this: Table): string {.base, discardable.}
 
 
-class Table(TableInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsTable(this: Table) =
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTable*(this: Table) =
+    this.initFieldsTable()
 
-    # throws Exception
-    def drop(self) -> str:
-        raise RuntimeError()
-    
+proc newTable*(): Table =
+    result = Table()
+    initTable(result)
 
-    # throws Exception
-    def create(self) -> str:
-        raise RuntimeError()
-    
+method drop*(this: Table): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def restore(self) -> str:
-        raise RuntimeError()
-    
+method create*(this: Table): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def backup(self) -> str:
-        raise RuntimeError()
-    
+method restore*(this: Table): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def insert(self) -> str:
-        raise RuntimeError()
-    
+method backup*(this: Table): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def delete(self) -> str:
-        raise RuntimeError()
-    
+method insert*(this: Table): string {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def update(self) -> str:
-        raise RuntimeError()
-# from org.allbinary.string.CommonStrings import CommonStrings
+method delete*(this: Table): string {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
+method update*(this: Table): string {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

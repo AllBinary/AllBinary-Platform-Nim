@@ -1,282 +1,315 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/sql/ResultSet as ResultSetModule
+export ResultSetModule
+import java/sql/ResultSetMetaData as ResultSetMetaDataModule
+export ResultSetMetaDataModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import org/allbinary/business/installer/Portion as PortionModule
+export PortionModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import java/io/OutputStream as OutputStreamModule
+export OutputStreamModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/sql/SqlStrings as SqlStringsModule
+export SqlStringsModule
+import org/allbinary/logic/communication/sql/AbSqlTable as AbSqlTableModule
+export AbSqlTableModule
 
-import datetime
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbSqlTableUtil* = ref object of JObject
+        logUtil*: LogUtil
+        EXTENSION*: string
+        END*: string
+        SAVING_BACKUP_PATH*: string
+        FILE_LABEL*: string
+        METHOD_RESTORE_TABLE*: string
+        METHOD_BACKUP_TABLE*: string
+        METHOD_BACKUP_FILE*: string
+        METHOD_GET_OUTPUT_STREAM*: string
+        TABLE_CREATION_SUCCESS*: string
+        DROPPED_SUCCESS*: string
+        SAVING*: string
+        APPENDING*: string
+        TABLE_LABEL*: string
+        BACKUP_SUCCESS*: string
+        ERROR_CREATING*: string
+        TOTAL_LABEL*: string
+        SECTION_LABEL*: string
+        DASH*: string
+        PORTION_RESTORED*: string
+        specialCharArray*: JArray[uint16]
+        NEW_LINE*: string
+        stringUtil*: StringUtil
+        commonStrings*: CommonStrings
+        commonSeps*: CommonSeps
+        sqlStrings*: SqlStrings
+
+proc newAbSqlTableUtil*(): AbSqlTableUtil
+proc getInstance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil {.discardable.}
+method getOutputStream*(this: AbSqlTableUtil, backupPath: string, tableName: string): OutputStream {.base, discardable.}
+method backupFile*(this: AbSqlTableUtil, path: AbPath, backupPath: string, tableName: string): bool {.base, discardable.}
+method convertNewLines*(this: AbSqlTableUtil, value: string): string {.base, discardable.}
+method backupTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable): string {.base, discardable.}
+method restoreTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable, portion: Portion): string {.base, discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/io/AbFileOutputStream as AbFileOutputStreamModule
+export AbFileOutputStreamModule
+import org/allbinary/logic/io/BufferedLineReader as BufferedLineReaderModule
+export BufferedLineReaderModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/FileUtil as FileUtilModule
+export FileUtilModule
+import org/allbinary/logic/io/file/directory/Directory as DirectoryModule
+export DirectoryModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var AbSqlTableUtil_instanceValue: AbSqlTableUtil
+var AbSqlTableUtil_instanceSet = false
+proc instance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil =
+    if not AbSqlTableUtil_instanceSet:
+        AbSqlTableUtil_instanceSet = true
+        AbSqlTableUtil_instanceValue = newAbSqlTableUtil()
+    AbSqlTableUtil_instanceValue
 
 
-class AbSqlTableUtil:
-    instance: AbSqlTableUtil = None
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsAbSqlTableUtil(this: AbSqlTableUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.EXTENSION = ".adb"
+    this.END = "')\n"
+    this.SAVING_BACKUP_PATH = "Saving Backup: Path: "
+    this.FILE_LABEL = " File: "
+    this.METHOD_RESTORE_TABLE = "restoreTable()"
+    this.METHOD_BACKUP_TABLE = "backupTable()"
+    this.METHOD_BACKUP_FILE = "backupFile()"
+    this.METHOD_GET_OUTPUT_STREAM = "getOutputStream()"
+    this.TABLE_CREATION_SUCCESS = "Table Creation Successful: "
+    this.DROPPED_SUCCESS = " Dropped Successfully"
+    this.SAVING = "Saving: "
+    this.APPENDING = "Appending: "
+    this.TABLE_LABEL = "Table: "
+    this.BACKUP_SUCCESS = " Backup Success"
+    this.ERROR_CREATING = "Error Creating: "
+    this.TOTAL_LABEL = " Total: "
+    this.SECTION_LABEL = " Section: "
+    this.DASH = " - "
+    this.PORTION_RESTORED = " Portion Restored"
+    this.specialCharArray = newJArrayFrom[uint16]([uint16(ord('\n')), uint16(ord('\f')), uint16(ord('\r'))])
+    this.NEW_LINE = "\\n"
+    this.stringUtil = StringUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.sqlStrings = SqlStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.EXTENSION: str = ".adb"
-        self.END: str = "')\n"
-        self.SAVING_BACKUP_PATH: str = "Saving Backup: Path: "
-        self.FILE_LABEL: str = " File: "
-        self.METHOD_RESTORE_TABLE: str = "restoreTable()"
-        self.METHOD_BACKUP_TABLE: str = "backupTable()"
-        self.METHOD_BACKUP_FILE: str = "backupFile()"
-        self.METHOD_GET_OUTPUT_STREAM: str = "getOutputStream()"
-        self.TABLE_CREATION_SUCCESS: str = "Table Creation Successful: "
-        self.DROPPED_SUCCESS: str = " Dropped Successfully"
-        self.SAVING: str = "Saving: "
-        self.APPENDING: str = "Appending: "
-        self.TABLE_LABEL: str = "Table: "
-        self.BACKUP_SUCCESS: str = " Backup Success"
-        self.ERROR_CREATING: str = "Error Creating: "
-        self.TOTAL_LABEL: str = " Total: "
-        self.SECTION_LABEL: str = " Section: "
-        self.DASH: str = " - "
-        self.PORTION_RESTORED: str = " Portion Restored"
-        self.specialCharArray: list[str] = ['\n', '\f', '\r']
-        self.NEW_LINE: str = "\\n"
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.sqlStrings: SqlStrings = SqlStrings.getInstance()
+proc initAbSqlTableUtil*(this: AbSqlTableUtil) =
+    this.initFieldsAbSqlTableUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAbSqlTableUtil*(): AbSqlTableUtil =
+    result = AbSqlTableUtil()
+    initAbSqlTableUtil(result)
 
-    @staticmethod
-    def getInstance() -> AbSqlTableUtil:
+proc getInstance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil {.discardable.} =
         return AbSqlTableUtil.instance
-    
 
-    def getOutputStream(self, backupPath: str, tableName: str) -> OutputStream:
-        with self._lock:
-            return self._getOutputStream_unlocked(backupPath, tableName)
-
-    def _getOutputStream_unlocked(self, backupPath: str, tableName: str) -> OutputStream:
-        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from java.io.OutputStream import OutputStream
+method getOutputStream*(this: AbSqlTableUtil, backupPath: string, tableName: string): OutputStream {.base, discardable.} =
         try:
-            fileName: str = tableName + self.EXTENSION
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.SAVING + tableName, self, self.METHOD_GET_OUTPUT_STREAM)
-            backupFilePath: AbPath = AbPath(backupPath, fileName)
-            backupFile: AbFile = AbFile.createAbFile(backupFilePath)
+            var fileName: string = jstr(tableName) & jstr(this.EXTENSION)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtil.putF(jstr(this.SAVING) & jstr(tableName), this, this.METHOD_GET_OUTPUT_STREAM)
+            var backupFilePath: AbPath = newAbPath(backupPath, fileName)
+            var backupFile: AbFile = AbFile.createAbFile(backupFilePath)
             if backupFile.exists():
-                self.backupFile(backupFilePath, backupPath, tableName)
+                this.backupFile(backupFilePath, backupPath, tableName)
                 backupFile.delete()
             backupFile.createNewFile()
-            outputStream: OutputStream = AbFileOutputStream(backupFile)
+            var outputStream: OutputStream = newAbFileOutputStream(backupFile)
             return outputStream
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put("Create File", self, self.METHOD_GET_OUTPUT_STREAM, e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtil.put("Create File", this, this.METHOD_GET_OUTPUT_STREAM, e)
+            return nil
 
-    def backupFile(self, path: AbPath, backupPath: str, tableName: str) -> bool:
-        with self._lock:
-            return self._backupFile_unlocked(path, backupPath, tableName)
-
-    def _backupFile_unlocked(self, path: AbPath, backupPath: str, tableName: str) -> bool:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
+method backupFile*(this: AbSqlTableUtil, path: AbPath, backupPath: string, tableName: string): bool {.base, discardable.} =
         try:
-            calendar: datetime.datetime = datetime.datetime.now()
-            timeLong: int = int(calendar.getTimeInMillis())
-            time: str = str(timeLong)
-            stringBuffer: StringMaker = StringMaker()
-            fileName: str = tableName + self.EXTENSION
+            var calendar: Calendar = Calendar.getInstance()
+            var timeLong: int64 = calendar.getTimeInMillis()
+            var time: string = timeLong.toString()
+            let stringBuffer: StringMaker = newStringMaker()
+            var fileName: string = jstr(tableName) & jstr(this.EXTENSION)
             stringBuffer.append(backupPath)
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
             stringBuffer.append(time)
-            backupAbPath: AbPath = AbPath(str(stringBuffer))
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
+            var backupAbPath: AbPath = newAbPath(stringBuffer.toString())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.SAVING_BACKUP_PATH)
+                stringBuffer.append(this.SAVING_BACKUP_PATH)
                 stringBuffer.append(backupAbPath.toFileSystemString())
-                stringBuffer.append(self.FILE_LABEL)
+                stringBuffer.append(this.FILE_LABEL)
                 stringBuffer.append(fileName)
-                self.logUtil.putF(str(stringBuffer), self, self.METHOD_BACKUP_FILE)
+                this.logUtil.putF(stringBuffer.toString(), this, this.METHOD_BACKUP_FILE)
             Directory.create(backupAbPath)
-            backupFileBak: AbFile = AbFile.createAbFile(backupAbPath.toFileSystemString())
+            var backupFileBak: AbFile = AbFile.createAbFile(backupAbPath.toFileSystemString())
             backupFileBak.createNewFile()
             FileUtil.getInstance().copy(path, backupAbPath)
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.METHOD_BACKUP_FILE, e)
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.METHOD_BACKUP_FILE, e)
+            return false
 
-    def convertNewLines(self, value: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        index: int = 0
-        lastIndex: int = 0
-        while index < len(value):
-            index = value.find(self.specialCharArray[0], lastIndex)
+method convertNewLines*(this: AbSqlTableUtil, value: string): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        var index: int32 = 0
+        var lastIndex: int32 = 0
+        while index < jLength(value):
+            index = jIndexOf(value, this.specialCharArray[0], lastIndex)
             if index != -1:
-                nextLine: str = value[lastIndex:index - 1]
+                var nextLine: string = jSubstring(value, lastIndex, index -% 1)
                 stringBuffer.append(nextLine)
-                stringBuffer.append(self.NEW_LINE)
-                lastIndex = index + 1
+                stringBuffer.append(this.NEW_LINE)
+                lastIndex = index +% 1
+                discard
             else:
                 break
-        if lastIndex < len(value):
-            stringBuffer.append(value[lastIndex:len(value)])
-        return str(stringBuffer)
-    
+        if lastIndex < jLength(value):
+            stringBuffer.append(jSubstring(value, lastIndex, jLength(value)))
+        return stringBuffer.toString()
 
-    def backupTable(self, abSqlTable: AbSqlTable) -> str:
-        with self._lock:
-            return self._backupTable_unlocked(abSqlTable)
-
-    def _backupTable_unlocked(self, abSqlTable: AbSqlTable) -> str:
-        from org.allbinary.logic.communication.sql.StringBuilder import StringBuilder
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        from java.io.OutputStream import OutputStream
-        tableName: str = abSqlTable.getTableName()
+method backupTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable): string {.base, discardable.} =
+        let tableName: string = abSqlTable.getTableName()
         try:
-            count: int = 0
-            sqlStatement: str = str(self.sqlStrings.SELECT_ALL_FROM) + tableName
-            path: str = org.allbinary.globals.URLGLOBALS.getMainPath() + self.PATH_GLOBALS.getInstance().BACKUP_PATH
-            if not Directory.create(AbPath(path)):
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.ERROR_CREATING + str(path), self, self.METHOD_BACKUP_TABLE)
-            rset: ResultSet = abSqlTable.executeSQLStatement(sqlStatement)
-            rsmd: ResultSetMetaData = rset.getMetaData()
-            colNum: int = rsmd.getColumnCount()
-            QUERY_START: str = str(StringBuilder().append(self.sqlStrings.INSERT_INTO).append(tableName).append(self.sqlStrings.VALUES))
-            stringBuffer: StringMaker = StringMaker()
-            outputStream: OutputStream = self.getOutputStream(path, tableName)
+            var count: int32 = 0
+            var sqlStatement: string = jstr(this.sqlStrings.SELECT_ALL_FROM) & jstr(tableName)
+            var path: string = jstr(URLGLOBALS.getMainPath()) & jstr(PATH_GLOBALS.getInstance().BACKUP_PATH)
+            if (not Directory.create(newAbPath(path))):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtil.putF(jstr(this.ERROR_CREATING) & jstr(path), this, this.METHOD_BACKUP_TABLE)
+            var rset: ResultSet = abSqlTable.executeSQLStatement(sqlStatement)
+            var rsmd: ResultSetMetaData = rset.getMetaData()
+            var colNum: int32 = rsmd.getColumnCount()
+            let QUERY_START: string = newStringBuilder().append(this.sqlStrings.INSERT_INTO).append(tableName).append(this.sqlStrings.VALUES).toString()
+            var stringBuffer: StringMaker = newStringMaker()
+            var outputStream: OutputStream = this.getOutputStream(path, tableName)
             while rset.next():
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(QUERY_START)
-                for i in range(1, colNum):
-                    value: str = rset.getString(i)
-                    stringBuffer.append(self.convertNewLines(value))
-                    stringBuffer.append(self.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
+                block:
+                    var i: int32 = 1
+                    while i < colNum:
+                        defer: i = i +% 1
+                        var value: string = rset.getString(i)
+                        stringBuffer.append(this.convertNewLines(value))
+                        stringBuffer.append(this.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
                 stringBuffer.append(rset.getString(colNum))
-                stringBuffer.append(self.END)
-                sqlStatementLine: str = str(stringBuffer)
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.APPENDING + sqlStatementLine, self, self.METHOD_BACKUP_TABLE)
-                outputStream.write(list(sqlStatementLine.encode()))
+                stringBuffer.append(this.END)
+                var sqlStatementLine: string = stringBuffer.toString()
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtil.putF(jstr(this.APPENDING) & jstr(sqlStatementLine), this, this.METHOD_BACKUP_TABLE)
+                outputStream.write(jGetBytes(sqlStatementLine))
             StreamUtil.getInstance().close(outputStream)
-            return self.TABLE_LABEL + tableName + self.BACKUP_SUCCESS
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put("Backup Table Failed\nSQL Statement", self, self.METHOD_BACKUP_TABLE, e)
-            return self.TABLE_LABEL + tableName + " Backup Failed"
-    
+            return jstr(jstr(this.TABLE_LABEL) & jstr(tableName)) & jstr(this.BACKUP_SUCCESS)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtil.put("Backup Table Failed\nSQL Statement", this, this.METHOD_BACKUP_TABLE, e)
+            return jstr(jstr(this.TABLE_LABEL) & jstr(tableName)) & jstr(" Backup Failed")
 
-    def restoreTable(self, abSqlTable: AbSqlTable, portion: Portion) -> str:
-        with self._lock:
-            return self._restoreTable_unlocked(abSqlTable, portion)
-
-    def _restoreTable_unlocked(self, abSqlTable: AbSqlTable, portion: Portion) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.logic.io.BufferedLineReader import BufferedLineReader
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.directory.Directory import Directory
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        tableName: str = abSqlTable.getTableName()
+method restoreTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable, portion: Portion): string {.base, discardable.} =
+        let tableName: string = abSqlTable.getTableName()
         try:
-            path: str = org.allbinary.globals.URLGLOBALS.getMainPath() + self.PATH_GLOBALS.getInstance().BACKUP_PATH
-            current: int = int(portion.getCurrent())
+            var path: string = jstr(URLGLOBALS.getMainPath()) & jstr(PATH_GLOBALS.getInstance().BACKUP_PATH)
+            var current: int32 = portion.getCurrent().intValue()
             if current == 0:
-                if Directory.create(AbPath(path)):
-                    if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                        self.logUtil.putF(self.ERROR_CREATING + str(path), self, self.METHOD_RESTORE_TABLE)
-            backupFile: AbFile = AbFile.createAbFile(path, tableName + self.EXTENSION)
-            bufferedLineReader: BufferedLineReader = BufferedLineReader(backupFile)
-            size: int = bufferedLineReader.getSize()
-            section: int = size / int(portion.getTotal()) + 1
-            start: int = section * current
-            end: int = start + section
-            if end > size:
-                end = size
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.TOTAL_LABEL)
+                if Directory.create(newAbPath(path)):
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                        this.logUtil.putF(jstr(this.ERROR_CREATING) & jstr(path), this, this.METHOD_RESTORE_TABLE)
+            var backupFile: AbFile = AbFile.createAbFile(path, jstr(tableName) & jstr(this.EXTENSION))
+            var bufferedLineReader: BufferedLineReader = newBufferedLineReader(backupFile)
+            var size: int64 = bufferedLineReader.getSize()
+            var section: int64 = size div portion.getTotal().intValue() +% 1
+            var start: int64 = section *% int64(current)
+            var `end`: int64 = start +% section
+            if `end` > size:
+                `end` = size
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.TOTAL_LABEL)
             stringBuffer.append(size)
-            stringBuffer.append(self.SECTION_LABEL)
+            stringBuffer.append(this.SECTION_LABEL)
             stringBuffer.append(start)
-            stringBuffer.append(self.DASH)
-            stringBuffer.append(end)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(stringBuffer), self, self.METHOD_RESTORE_TABLE)
+            stringBuffer.append(this.DASH)
+            stringBuffer.append(`end`)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtil.putF(stringBuffer.toString(), this, this.METHOD_RESTORE_TABLE)
             bufferedLineReader.readUpToLines(start)
-            line: str = self.stringUtil.EMPTY_STRING
-            while bufferedLineReader.getCurrent() < end and bufferedLineReader.ready():
+            var line: string = this.stringUtil.EMPTY_STRING
+            while int64(bufferedLineReader.getCurrent()) < `end` and bufferedLineReader.ready():
                 line = bufferedLineReader.readLine()
-                if len(line) > 1:
+                if jLength(line) > 1:
                     abSqlTable.executeSQLStatement(line)
-            stringBuffer.append(self.commonSeps.SPACE)
-            stringBuffer.append(self.TABLE_LABEL)
+            stringBuffer.append(this.commonSeps.SPACE)
+            stringBuffer.append(this.TABLE_LABEL)
             stringBuffer.append(tableName)
-            stringBuffer.append(self.PORTION_RESTORED)
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put("Restore Table Failed\nSQL Statement", self, self.METHOD_RESTORE_TABLE, e)
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.TABLE_LABEL)
+            stringBuffer.append(this.PORTION_RESTORED)
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
+                this.logUtil.put("Restore Table Failed\nSQL Statement", this, this.METHOD_RESTORE_TABLE, e)
+            var stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.TABLE_LABEL)
             stringBuffer.append(tableName)
             stringBuffer.append(" Restoration Failed")
-            return str(stringBuffer)
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from java.sql.ResultSet import ResultSet
-# from java.sql.ResultSetMetaData import ResultSetMetaData
-# from java.util.Calendar import Calendar
-# from org.allbinary.business.installer.Portion import Portion
-# from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-# from org.allbinary.logic.io.BufferedLineReader import BufferedLineReader
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileUtil import FileUtil
-# from org.allbinary.logic.io.file.directory.Directory import Directory
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-# from java.io.OutputStream import OutputStream
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringUtil import StringUtil
-from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
+            return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbSqlTableUtil() {.used.} =
+        discard AbSqlTableUtil.getInstance()
+        discard AbSqlTableUtil.instance
 
-def _AbSqlTableUtil_instance() -> object:
-    return AbSqlTableUtil()
-
-lazy_static(AbSqlTableUtil, "instance", _AbSqlTableUtil_instance)
 

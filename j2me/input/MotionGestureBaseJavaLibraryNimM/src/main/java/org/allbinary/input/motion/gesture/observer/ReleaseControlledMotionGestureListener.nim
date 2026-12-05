@@ -58,6 +58,7 @@ method onPressedMotionGestureEvent*(this: ReleaseControlledMotionGestureListener
 method onScrolledMotionGestureEvent*(this: ReleaseControlledMotionGestureListener, motionGestureEvent: MotionGestureEvent)
 method released*(this: ReleaseControlledMotionGestureListener, ev: MotionGestureEvent)
 method onMotionGestureEvent*(this: ReleaseControlledMotionGestureListener, ev: MotionGestureEvent)
+
 import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
 export TouchMotionGestureFactoryModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
@@ -141,8 +142,10 @@ method onMotionGestureEvent*(this: ReleaseControlledMotionGestureListener, ev: M
         var motionGestureInput: MotionGestureInput = ev.getMotionGesture()
         if (jSame(motionGestureInput, TouchMotionGestureFactory.getInstance().PRESSED)):
             this.onPressedMotionGestureEvent(ev)
+            discard
         elif (jSame(motionGestureInput, TouchMotionGestureFactory.getInstance().RELEASED)):
             this.released(ev)
+            discard
         else:
             if this.currentMotionGesture != motionGestureInput:
                 this.currentMotionGesture = motionGestureInput

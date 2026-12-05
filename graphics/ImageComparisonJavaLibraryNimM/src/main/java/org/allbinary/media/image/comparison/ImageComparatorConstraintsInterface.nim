@@ -1,54 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/media/image/comparison/Rectangle as RectangleModule
+export RectangleModule
+import org/allbinary/media/image/comparison/Color as ColorModule
+export ColorModule
+
+type
+    ImageComparatorConstraintsInterface* = ref object of JObject
+
+proc newImageComparatorConstraintsInterface*(): ImageComparatorConstraintsInterface = ImageComparatorConstraintsInterface()
 
 
 
-# Java interface
-class ImageComparatorConstraintsInterface:
-    
+method getMaxNonMatchingPixelDeltas*(this: ImageComparatorConstraintsInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMaxNonMatchingPixelDeltas")
 
-    def getMaxNonMatchingPixelDeltas(self) -> int:
-        raise NotImplementedError()
-    
+method isCollisionWithAvoidRectangles*(this: ImageComparatorConstraintsInterface, rectangle: Rectangle): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isCollisionWithAvoidRectangles")
 
-    def isCollisionWithAvoidRectangles(self, rectangle: Rectangle) -> bool:
-        raise NotImplementedError()
-    
+method isCollisionWithAvoidRectangles*(this: ImageComparatorConstraintsInterface, point: GPoint): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isCollisionWithAvoidRectangles")
 
-    # Java overloaded method: Python keeps the last definition
-    def isCollisionWithAvoidRectangles(self, point: GPoint) -> bool:
-        from org.allbinary.graphics.GPoint import GPoint
-        raise NotImplementedError()
-    
+method isColorAllowed*(this: ImageComparatorConstraintsInterface, frame: int32, point: GPoint, color: Color): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isColorAllowed")
 
-    def isColorAllowed(self, frame: int, point: GPoint, color: Color) -> bool:
-        from org.allbinary.graphics.GPoint import GPoint
-        raise NotImplementedError()
-    
+method isImageValid*(this: ImageComparatorConstraintsInterface, bufferedImage: BufferedImage): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isImageValid")
 
-    # throws Exception
-    def isImageValid(self, bufferedImage: BufferedImage) -> bool:
-        raise NotImplementedError()
-    
-
-    def isFrameAllowed(self, frame: int) -> bool:
-        raise NotImplementedError()
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.graphics.GPoint import GPoint
-
+method isFrameAllowed*(this: ImageComparatorConstraintsInterface, frame: int32): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isFrameAllowed")
 

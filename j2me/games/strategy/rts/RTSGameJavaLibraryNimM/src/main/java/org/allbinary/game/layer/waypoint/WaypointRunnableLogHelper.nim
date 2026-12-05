@@ -54,3 +54,9 @@ method start*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFi
 method `end`*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointRunnableLogHelper() {.used.} =
+        discard WaypointRunnableLogHelper.getInstance()
+        discard WaypointRunnableLogHelper.instance
+
+

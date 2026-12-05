@@ -1,34 +1,37 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.money.payment.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionInterface as PaymentTransactionInterfaceModule
+export PaymentTransactionInterfaceModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    TransactionEntityInterface* = ref object of BasicDataTableInterface
+
+proc newTransactionEntityInterface*(): TransactionEntityInterface = TransactionEntityInterface()
 
 
-# Java interface
-class TransactionEntityInterface(BasicDataTableInterface):
-    
 
-    def remove(self, userName: str, orderNumber: str) -> None:
-        raise NotImplementedError()
-    
+method remove*(this: TransactionEntityInterface, userName: string, orderNumber: string) {.base.} =
+        raise newJException("AbstractMethodError", "remove")
 
-    def add(self, userName: str, orderNumber: str, paymentTransactionInterface: PaymentTransactionInterface) -> None:
-        from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface import PaymentTransactionInterface
-        raise NotImplementedError()
-# from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface import PaymentTransactionInterface
-
+method add*(this: TransactionEntityInterface, userName: string, orderNumber: string, paymentTransactionInterface: PaymentTransactionInterface) {.base.} =
+        raise newJException("AbstractMethodError", "add")
 

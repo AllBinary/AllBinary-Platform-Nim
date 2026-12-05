@@ -31,6 +31,7 @@ proc newHighScoresCanvasNoInputProcessorFactory*(): HighScoresCanvasNoInputProce
 method getInstance*(this: HighScoresCanvasNoInputProcessorFactory, highScoresCanvas: HighScoresCanvas): HighScoresCanvasInputProcessor {.discardable.}
 
 
+
 proc initHighScoresCanvasNoInputProcessorFactory*(this: HighScoresCanvasNoInputProcessorFactory) =
     discard
 

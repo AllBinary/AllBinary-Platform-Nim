@@ -1,179 +1,191 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/File as FileModule
+export FileModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    DomHelper* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newDomHelper*(): DomHelper
+proc initDomHelper*(this: DomHelper)
+proc getInstance*(t: typedesc[DomHelper]): DomHelper {.discardable.}
+method createDocument*(this: DomHelper): Document {.base, discardable.}
+method createDocument*(this: DomHelper, xmlFile: JFile): Document {.base, discardable.}
+method toString*(this: DomHelper, document: Document): string {.base, discardable.}
+method save*(this: DomHelper, file: JFile, document: Document) {.base.}
+method getChildNodeList*(this: DomHelper, nodeName: string, nodeList: NodeList): NodeList {.base, discardable.}
+method getChildrenWithoutTextNodes*(this: DomHelper, nodeName: string, nodeList: NodeList): BasicArrayList {.base, discardable.}
+method getWithoutTextNodes*(this: DomHelper, nodeList: NodeList): BasicArrayList {.base, discardable.}
+method searchNodeList*(this: DomHelper, nodeName: string, nodeList: NodeList): Node {.base, discardable.}
+method searchNodeList*(this: DomHelper, nodeName: string, nodeList: BasicArrayList): Node {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+
+var DomHelper_instanceValue: DomHelper
+var DomHelper_instanceSet = false
+proc instance*(t: typedesc[DomHelper]): DomHelper =
+    if not DomHelper_instanceSet:
+        DomHelper_instanceSet = true
+        DomHelper_instanceValue = newDomHelper()
+    DomHelper_instanceValue
 
 
-class DomHelper:
-    instance: DomHelper = None
+# Java field initializers run after the base initializer
+proc initFieldsDomHelper(this: DomHelper) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> DomHelper:
+proc getInstance*(t: typedesc[DomHelper]): DomHelper {.discardable.} =
         return DomHelper.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initDomHelper*(this: DomHelper) =
+        this.initFieldsDomHelper()
+        discard
 
-    def createDocument(self) -> Document:
-        from org.w3c.dom.Document import Document
+proc newDomHelper*(): DomHelper =
+    result = DomHelper()
+    initDomHelper(result)
+
+method createDocument*(this: DomHelper): Document {.base, discardable.} =
         try:
-            factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
-            builder: DocumentBuilder = factory.newDocumentBuilder()
-            document: Document = builder.newDocument()
+            var factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
+            var builder: DocumentBuilder = factory.newDocumentBuilder()
+            var document: Document = builder.newDocument()
             return document
-        except Exception as e:
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return nil
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def createDocument(self, xmlFile: File) -> Document:
-        from org.w3c.dom.Document import Document
+method createDocument*(this: DomHelper, xmlFile: JFile): Document {.base, discardable.} =
         try:
-            factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
-            builder: DocumentBuilder = factory.newDocumentBuilder()
-            document: Document = builder.parse(xmlFile)
+            var factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
+            var builder: DocumentBuilder = factory.newDocumentBuilder()
+            var document: Document = builder.parse(xmlFile)
             return document
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    def toString(self, document: Document) -> str:
-        from org.w3c.dom.Document import Document
+method toString*(this: DomHelper, document: Document): string {.base, discardable.} =
         try:
-            domSource: DOMSource = DOMSource(document)
-            byteArrayOutputStream: ByteArrayOutputStream = ByteArrayOutputStream()
-            streamResult: StreamResult = StreamResult(byteArrayOutputStream)
-            copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
-            copyTransformer: Transformer = copyTransformerFactory.newTransformer()
+            var domSource: DOMSource = newDOMSource(document)
+            var byteArrayOutputStream: ByteArrayOutputStream = newByteArrayOutputStream()
+            var streamResult: StreamResult = newStreamResult(byteArrayOutputStream)
+            var copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            var copyTransformer: Transformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
-            return str(byteArrayOutputStream)
-        except Exception as e:
+            return byteArrayOutputStream.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    def save(self, file: File, document: Document) -> None:
-        from org.w3c.dom.Document import Document
+method save*(this: DomHelper, file: JFile, document: Document) {.base.} =
         try:
-            copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
-            copyTransformer: Transformer = copyTransformerFactory.newTransformer()
-            domSource: DOMSource = DOMSource(document)
+            var copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            var copyTransformer: Transformer = copyTransformerFactory.newTransformer()
+            var domSource: DOMSource = newDOMSource(document)
             file.createNewFile()
-            streamResult: StreamResult = StreamResult(file)
+            var streamResult: StreamResult = newStreamResult(file)
             copyTransformer.transform(domSource, streamResult)
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    def getChildNodeList(self, nodeName: str, nodeList: NodeList) -> NodeList:
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        numberOfNodes: int = nodeList.getLength()
-        for index in range(0, numberOfNodes):
-            node: Node = nodeList.item(index)
-            if node.getNodeName().compareTo(nodeName) == 0:
-                return node.getChildNodes()
-        raise Exception(nodeName + " Node Not Found")
-    
+method getChildNodeList*(this: DomHelper, nodeName: string, nodeList: NodeList): NodeList {.base, discardable.} =
+        var numberOfNodes: int32 = nodeList.getLength()
+        block:
+            var index: int32 = 0
+            while index < numberOfNodes:
+                defer: index = index +% 1
+                var node: Node = nodeList.item(index)
+                if node.getNodeName().compareTo(nodeName) == 0:
+                    return node.getChildNodes()
+        raise newJException("Exception", jstr(nodeName) & jstr(" Node Not Found"))
 
-    # throws Exception
-    def getChildrenWithoutTextNodes(self, nodeName: str, nodeList: NodeList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        list_: BasicArrayList = BasicArrayListD()
-        childNodeList: NodeList = self.getChildNodeList(nodeName, nodeList)
-        numberOfChildren: int = childNodeList.getLength()
-        for index in range(0, numberOfChildren):
-            node: Node = childNodeList.item(index)
-            if node.getNodeType() != Node.TEXT_NODE:
-                list_.add(node)
-        return list_
-    
+method getChildrenWithoutTextNodes*(this: DomHelper, nodeName: string, nodeList: NodeList): BasicArrayList {.base, discardable.} =
+        var list: BasicArrayList = newBasicArrayListD()
+        var childNodeList: NodeList = this.getChildNodeList(nodeName, nodeList)
+        var numberOfChildren: int32 = childNodeList.getLength()
+        block:
+            var index: int32 = 0
+            while index < numberOfChildren:
+                defer: index = index +% 1
+                var node: Node = childNodeList.item(index)
+                if node.getNodeType() != Node.TEXT_NODE:
+                    list.add(node)
+        return list
 
-    # throws Exception
-    def getWithoutTextNodes(self, nodeList: NodeList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        list_: BasicArrayList = BasicArrayListD()
-        numberOfChildren: int = nodeList.getLength()
-        for index in range(0, numberOfChildren):
-            node: Node = nodeList.item(index)
-            if node.getNodeType() != Node.TEXT_NODE:
-                list_.add(node)
-        return list_
-    
+method getWithoutTextNodes*(this: DomHelper, nodeList: NodeList): BasicArrayList {.base, discardable.} =
+        var list: BasicArrayList = newBasicArrayListD()
+        var numberOfChildren: int32 = nodeList.getLength()
+        block:
+            var index: int32 = 0
+            while index < numberOfChildren:
+                defer: index = index +% 1
+                var node: Node = nodeList.item(index)
+                if node.getNodeType() != Node.TEXT_NODE:
+                    list.add(node)
+        return list
 
-    # throws Exception
-    def searchNodeList(self, nodeName: str, nodeList: NodeList) -> Node:
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        numberOfNodes: int = nodeList.getLength()
-        for index in range(0, numberOfNodes):
-            node: Node = nodeList.item(index)
-            self.logUtil.putF("NodeName: " + str(node.getNodeName()), self, "searchNodeList")
-            if node.getNodeName().compareTo(nodeName) == 0:
-                return node
-        raise Exception(nodeName + " Node Not Found in search")
-    
+method searchNodeList*(this: DomHelper, nodeName: string, nodeList: NodeList): Node {.base, discardable.} =
+        var numberOfNodes: int32 = nodeList.getLength()
+        block:
+            var index: int32 = 0
+            while index < numberOfNodes:
+                defer: index = index +% 1
+                var node: Node = nodeList.item(index)
+                this.logUtil.putF(jstr("NodeName: ") & jstr(node.getNodeName()), this, "searchNodeList")
+                if node.getNodeName().compareTo(nodeName) == 0:
+                    return node
+        raise newJException("Exception", jstr(nodeName) & jstr(" Node Not Found in search"))
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def searchNodeList(self, nodeName: str, nodeList: BasicArrayList) -> Node:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Node import Node
-        numberOfNodes: int = nodeList.size()
-        for index in range(0, numberOfNodes):
-            node: Node = nodeList.get(index)
-            self.logUtil.putF("NodeName: " + str(node.getNodeName()), self, "searchNodeList")
-            if node.getNodeName().compareTo(nodeName) == 0:
-                return node
-        raise Exception(nodeName + " Node Not Found in search")
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.File import File
-# from javax.xml.parsers.DocumentBuilder import DocumentBuilder
-# from javax.xml.parsers.DocumentBuilderFactory import DocumentBuilderFactory
-# from javax.xml.transform.Transformer import Transformer
-# from javax.xml.transform.TransformerFactory import TransformerFactory
-# from javax.xml.transform.dom.DOMSource import DOMSource
-# from javax.xml.transform.stream.StreamResult import StreamResult
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+method searchNodeList*(this: DomHelper, nodeName: string, nodeList: BasicArrayList): Node {.base, discardable.} =
+        var numberOfNodes: int32 = nodeList.size()
+        block:
+            var index: int32 = 0
+            while index < numberOfNodes:
+                defer: index = index +% 1
+                var node: Node = Node(JObject(nodeList.get(index)))
+                this.logUtil.putF(jstr("NodeName: ") & jstr(node.getNodeName()), this, "searchNodeList")
+                if node.getNodeName().compareTo(nodeName) == 0:
+                    return node
+        raise newJException("Exception", jstr(nodeName) & jstr(" Node Not Found in search"))
 
+when defined(jStaticCheck):
+    proc jStaticCheckDomHelper() {.used.} =
+        discard DomHelper.getInstance()
+        discard DomHelper.instance
 
-def _DomHelper_instance() -> object:
-    return DomHelper()
-
-lazy_static(DomHelper, "instance", _DomHelper_instance)
 

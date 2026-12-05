@@ -1,50 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.game
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+
+type
+    GraphicsAnalysisUtil* = ref object of JObject
+
+proc newGraphicsAnalysisUtil*(): GraphicsAnalysisUtil
+proc initGraphicsAnalysisUtil*(this: GraphicsAnalysisUtil)
+proc getNominator*(t: typedesc[GraphicsAnalysisUtil], bufferedImage: BufferedImage, min_x: int32, max_x: int32, y: int32): float64 {.discardable.}
+
+var GraphicsAnalysisUtil_MAXValue: int32
+var GraphicsAnalysisUtil_MAXSet = false
+proc MAX*(t: typedesc[GraphicsAnalysisUtil]): int32 =
+    if not GraphicsAnalysisUtil_MAXSet:
+        GraphicsAnalysisUtil_MAXSet = true
+        GraphicsAnalysisUtil_MAXValue = 122
+    GraphicsAnalysisUtil_MAXValue
+
+import org/allbinary/graphics/color/ColorCacheFactory as ColorCacheFactoryModule
+export ColorCacheFactoryModule
+import org/allbinary/graphics/color/ColorCacheable as ColorCacheableModule
+export ColorCacheableModule
+import org/allbinary/logic/util/cache/AutomaticCacheInterface as AutomaticCacheInterfaceModule
+export AutomaticCacheInterfaceModule
+import org/allbinary/input/automation/module/game/Color as ColorModule
+export ColorModule
 
 
+proc initGraphicsAnalysisUtil*(this: GraphicsAnalysisUtil) =
+        discard
+        discard
 
-class GraphicsAnalysisUtil:
-    MAX: int = 122
-    
+proc newGraphicsAnalysisUtil*(): GraphicsAnalysisUtil =
+    result = GraphicsAnalysisUtil()
+    initGraphicsAnalysisUtil(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getNominator(bufferedImage: BufferedImage, min_x: int, max_x: int, y: int) -> float:
-        from org.allbinary.graphics.color.ColorCacheFactory import ColorCacheFactory
-        from org.allbinary.graphics.color.ColorCacheable import ColorCacheable
-        from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-        for index in range(int(max_x), int(min_x), -1):
-            colorInteger: int = str(bufferedImage.getRGB(index, int(y)))
-            automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()
-            colorCacheable: ColorCacheable = automaticCacheInterface.get(colorInteger)
-            color: Color = colorCacheable.getColor()
-            if color.getRed() < GraphicsAnalysisUtil.MAX and color.getGreen() < GraphicsAnalysisUtil.MAX and color.getBlue() < GraphicsAnalysisUtil.MAX:
-                pass
-            else:
-                return index - int(min_x)
+proc getNominator*(t: typedesc[GraphicsAnalysisUtil], bufferedImage: BufferedImage, min_x: int32, max_x: int32, y: int32): float64 {.discardable.} =
+        block:
+            var index: int32 = max_x.intValue()
+            while index > min_x.intValue():
+                defer: index = index -% 1
+                var colorInteger: int32 = jUnboxInteger(jValueOfInt(bufferedImage.getRGB(index, y.intValue())))
+                var automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()
+                var colorCacheable: ColorCacheable = ColorCacheable(JObject(automaticCacheInterface.get(colorInteger)))
+                var color: Color = colorCacheable.getColor()
+                if color.getRed() < GraphicsAnalysisUtil.MAX and color.getGreen() < GraphicsAnalysisUtil.MAX and color.getBlue() < GraphicsAnalysisUtil.MAX:
+                    discard
+                else:
+                    return index -% min_x.intValue()
         return 0.0
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.graphics.color.ColorCacheFactory import ColorCacheFactory
-# from org.allbinary.graphics.color.ColorCacheable import ColorCacheable
-# from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckGraphicsAnalysisUtil() {.used.} =
+        discard GraphicsAnalysisUtil.getNominator(default(BufferedImage), default(int32), default(int32), default(int32))
 
 

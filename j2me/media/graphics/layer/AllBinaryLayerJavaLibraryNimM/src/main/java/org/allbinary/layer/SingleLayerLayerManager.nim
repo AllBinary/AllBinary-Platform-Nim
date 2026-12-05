@@ -25,6 +25,7 @@ type
 
 proc newSingleLayerLayerManager*(): SingleLayerLayerManager
 proc initSingleLayerLayerManager*(this: SingleLayerLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

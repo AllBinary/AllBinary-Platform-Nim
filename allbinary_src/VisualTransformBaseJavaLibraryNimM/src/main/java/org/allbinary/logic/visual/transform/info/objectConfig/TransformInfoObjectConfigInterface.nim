@@ -1,92 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface as DomDocumentMappingInterfaceModule
+export DomDocumentMappingInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-from org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
+type
+    TransformInfoObjectConfigInterface* = ref object of DomDocumentMappingInterface
+
+proc newTransformInfoObjectConfigInterface*(): TransformInfoObjectConfigInterface = TransformInfoObjectConfigInterface()
 
 
-# Java interface
-class TransformInfoObjectConfigInterface(DomDocumentMappingInterface):
-    
 
-    def containsView(self, transformInfoInterface: TransformInfoInterface) -> bool:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        raise NotImplementedError()
-    
+method containsView*(this: TransformInfoObjectConfigInterface, transformInfoInterface: TransformInfoInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "containsView")
 
-    # throws Exception
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: TransformInfoObjectConfigInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    # throws Exception
-    def getTransformsGroup(self, group: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getTransformsGroup*(this: TransformInfoObjectConfigInterface, group: string): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTransformsGroup")
 
-    # throws Exception
-    def getTransforms(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getTransforms*(this: TransformInfoObjectConfigInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTransforms")
 
-    # throws Exception
-    def getParentTransforms(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getParentTransforms*(this: TransformInfoObjectConfigInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getParentTransforms")
 
-    # throws Exception
-    def getGroupTransforms(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getGroupTransforms*(this: TransformInfoObjectConfigInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGroupTransforms")
 
-    # throws Exception
-    def getOutputTypeName(self) -> str:
-        raise NotImplementedError()
-    
+method getOutputTypeName*(this: TransformInfoObjectConfigInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOutputTypeName")
 
-    def setOutputTypeName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setOutputTypeName*(this: TransformInfoObjectConfigInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setOutputTypeName")
 
-    # throws Exception
-    def getInputOutputTypeName(self) -> str:
-        raise NotImplementedError()
-    
+method getInputOutputTypeName*(this: TransformInfoObjectConfigInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInputOutputTypeName")
 
-    # throws Exception
-    def getInputOutputTypeFile(self) -> str:
-        raise NotImplementedError()
-    
+method getInputOutputTypeFile*(this: TransformInfoObjectConfigInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInputOutputTypeFile")
 
-    # throws Exception
-    def getImportUriPath(self) -> str:
-        raise NotImplementedError()
-    
+method getImportUriPath*(this: TransformInfoObjectConfigInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getImportUriPath")
 
-    def toString(self) -> str:
-        raise NotImplementedError()
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-
+method toString*(this: TransformInfoObjectConfigInterface): string {.discardable.} =
+        raise newJException("AbstractMethodError", "toString")
 

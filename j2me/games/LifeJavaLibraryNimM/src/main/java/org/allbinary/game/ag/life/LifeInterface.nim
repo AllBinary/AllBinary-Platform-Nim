@@ -21,6 +21,9 @@ import allbinary_java
 type
     LifeInterface* = ref object of JObject
 
+proc newLifeInterface*(): LifeInterface = LifeInterface()
+
+
 
 method get*(this: LifeInterface): int16 {.base, discardable.} =
         raise newJException("AbstractMethodError", "get")

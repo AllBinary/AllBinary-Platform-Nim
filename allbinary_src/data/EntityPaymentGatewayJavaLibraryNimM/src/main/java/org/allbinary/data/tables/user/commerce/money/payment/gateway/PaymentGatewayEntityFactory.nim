@@ -1,44 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntity as PaymentGatewayEntityModule
+export PaymentGatewayEntityModule
+
+type
+    PaymentGatewayEntityFactory* = ref object of JObject
+
+proc newPaymentGatewayEntityFactory*(): PaymentGatewayEntityFactory
+proc initPaymentGatewayEntityFactory*(this: PaymentGatewayEntityFactory)
+proc getInstance*(t: typedesc[PaymentGatewayEntityFactory]): PaymentGatewayEntity {.discardable.}
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
+proc initPaymentGatewayEntityFactory*(this: PaymentGatewayEntityFactory) =
+        discard
+        discard
 
-class PaymentGatewayEntityFactory:
-    
+proc newPaymentGatewayEntityFactory*(): PaymentGatewayEntityFactory =
+    result = PaymentGatewayEntityFactory()
+    initPaymentGatewayEntityFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getInstance() -> PaymentGatewayEntity:
-        from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntity import PaymentGatewayEntity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[PaymentGatewayEntityFactory]): PaymentGatewayEntity {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            return PaymentGatewayEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+            return newPaymentGatewayEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
                 logUtil.put(commonStrings.EXCEPTION, "PaymentGatewayEntityFactory", commonStrings.GET_INSTANCE, e)
             raise e
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+
+when defined(jStaticCheck):
+    proc jStaticCheckPaymentGatewayEntityFactory() {.used.} =
+        discard PaymentGatewayEntityFactory.getInstance()
 
 

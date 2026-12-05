@@ -164,6 +164,12 @@ method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointSelectedLogH
         if existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition:
             this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(this.stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition)).toString(), this, "setNextUnvisitedPathGeographicMapCellPosition")
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointSelectedLogHelper() {.used.} =
+        discard WaypointSelectedLogHelper.getInstance()
+        discard WaypointSelectedLogHelper.instanceC
+
+
 when declared(newWaypointSelectedLogHelperHook0):
     newWaypointSelectedLogHelperHook0 = proc (): WaypointLogHelper = newWaypointSelectedLogHelper()
 

@@ -29,6 +29,7 @@ proc newAbDataOutputStream*(`out`: OutputStream): AbDataOutputStream
 proc initAbDataOutputStream*(this: AbDataOutputStream, `out`: OutputStream)
 
 
+
 proc initAbDataOutputStream*(this: AbDataOutputStream, `out`: OutputStream) =
         initDataOutputStream(this, `out`)
 

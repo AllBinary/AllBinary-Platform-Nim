@@ -44,6 +44,7 @@ proc initCountedPickedUpLayerInterfaceFactory*(this: CountedPickedUpLayerInterfa
 method getNextInstance*(this: CountedPickedUpLayerInterfaceFactory, hashtable: ABHashtable, x: int32, y: int32, z: int32): AllBinaryLayer {.discardable.}
 method getTotal*(this: CountedPickedUpLayerInterfaceFactory): int32 {.discardable.}
 method getId*(this: CountedPickedUpLayerInterfaceFactory): int32 {.discardable.}
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -62,6 +63,7 @@ proc NULL_COUNTED_PICKUP_LAYER_FACTORY*(t: typedesc[CountedPickedUpLayerInterfac
         CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYSet = true
         CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYValue = newCountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory.getInstance().NONE, IconLayer.NULL_ICON_LAYER, NullAnimationFactory.getFactoryInstance().getInstance(0))
     CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCountedPickedUpLayerInterfaceFactory(this: CountedPickedUpLayerInterfaceFactory) =
@@ -87,6 +89,11 @@ method getTotal*(this: CountedPickedUpLayerInterfaceFactory): int32 {.discardabl
 
 method getId*(this: CountedPickedUpLayerInterfaceFactory): int32 {.discardable.} =
         return this.id
+
+when defined(jStaticCheck):
+    proc jStaticCheckCountedPickedUpLayerInterfaceFactory() {.used.} =
+        discard CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+
 
 when declared(newCountedPickedUpLayerInterfaceFactoryHook3):
     newCountedPickedUpLayerInterfaceFactoryHook3 = proc (pickeUpLayerType: PickedUpLayerType, iconLayer: IconLayer, animationInterface: Animation): PickedUpLayerInterfaceFactory = newCountedPickedUpLayerInterfaceFactory(pickeUpLayerType, iconLayer, animationInterface)

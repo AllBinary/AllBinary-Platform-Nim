@@ -1,173 +1,213 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/BasicProfileActionScriptOutput as BasicProfileActionScriptOutputModule
+export BasicProfileActionScriptOutputModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputInterface as ImageActionScriptOutputInterfaceModule
+export ImageActionScriptOutputInterfaceModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageTypes as ImageTypesModule
+export ImageTypesModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputJPanel as ImageActionScriptOutputJPanelModule
+export ImageActionScriptOutputJPanelModule
 
-from org.allbinary.input.automation.module.actions.script.condition.processors.output.BasicProfileActionScriptOutput import BasicProfileActionScriptOutput
-from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputInterface import ImageActionScriptOutputInterface
+type
+    ImageActionScriptOutput* = ref object of BasicProfileActionScriptOutput
+        logUtilOfImageActionScriptOutput*: LogUtil
+        saved*: bool
+        display*: bool
+        imageTypes*: ImageTypes
+        actionScriptOutputJPanel*: ImageActionScriptOutputJPanel
+
+converter jAsImageActionScriptOutputInterface*(value: ImageActionScriptOutput): ImageActionScriptOutputInterface = cast[ImageActionScriptOutputInterface](value)
+converter jAsProfileActionScriptOutputInterface*(value: ImageActionScriptOutput): ProfileActionScriptOutputInterface = cast[ProfileActionScriptOutputInterface](value)
+converter jAsProfileActionScriptProcessorInterface*(value: ImageActionScriptOutput): ProfileActionScriptProcessorInterface = cast[ProfileActionScriptProcessorInterface](value)
+converter jAsCustomTreeNodeInterface*(value: ImageActionScriptOutput): CustomTreeNodeInterface = cast[CustomTreeNodeInterface](value)
+converter jAsMutableTreeNode*(value: ImageActionScriptOutput): MutableTreeNode = cast[MutableTreeNode](value)
+converter jAsDomNodeInterface*(value: ImageActionScriptOutput): DomNodeInterface = cast[DomNodeInterface](value)
+converter jAsProfileActionScriptItemInterface*(value: ImageActionScriptOutput): ProfileActionScriptItemInterface = cast[ProfileActionScriptItemInterface](value)
+proc newImageActionScriptOutput*(node: Node): ImageActionScriptOutput
+proc newImageActionScriptOutput*(): ImageActionScriptOutput
+proc initImageActionScriptOutput*(this: ImageActionScriptOutput, node: Node)
+proc initImageActionScriptOutput*(this: ImageActionScriptOutput)
+method getActionScriptOutputJPanel*(this: ImageActionScriptOutput): ImageActionScriptOutputJPanel {.discardable.}
+method toHashMap*(this: ImageActionScriptOutput): HashMap {.discardable.}
+method toXmlNode*(this: ImageActionScriptOutput, document: Document): Node {.discardable.}
+method process*(this: ImageActionScriptOutput, frame: int64)
+method showDialog*(this: ImageActionScriptOutput)
+method isSaved*(this: ImageActionScriptOutput): bool {.discardable.}
+method setSaved*(this: ImageActionScriptOutput, saved: bool)
+method isDisplay*(this: ImageActionScriptOutput): bool {.discardable.}
+method setDisplay*(this: ImageActionScriptOutput, display: bool)
+method future_toString*(this: ImageActionScriptOutput): string {.discardable.}
+method log*(this: ImageActionScriptOutput)
+method getImageTypes*(this: ImageActionScriptOutput): ImageTypes {.discardable.}
+method setImageTypes*(this: ImageActionScriptOutput, imageTypes: ImageTypes)
+
+var ImageActionScriptOutput_NAMEValue: string
+var ImageActionScriptOutput_NAMESet = false
+proc NAME*(t: typedesc[ImageActionScriptOutput]): string =
+    if not ImageActionScriptOutput_NAMESet:
+        ImageActionScriptOutput_NAMESet = true
+        ImageActionScriptOutput_NAMEValue = "Captures"
+    ImageActionScriptOutput_NAMEValue
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputData as ImageActionScriptOutputDataModule
+export ImageActionScriptOutputDataModule
+import org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputProcessor as ImageActionScriptOutputProcessorModule
+export ImageActionScriptOutputProcessorModule
 
 
-class ImageActionScriptOutput(BasicProfileActionScriptOutput, ImageActionScriptOutputInterface):
-    NAME: str = "Captures"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.saved: bool = False
-        self.display: bool = False
-        self.imageTypes: ImageTypes = None
-        self.actionScriptOutputJPanel: ImageActionScriptOutputJPanel = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
+# Java field initializers run after the base initializer
+proc initFieldsImageActionScriptOutput(this: ImageActionScriptOutput) =
+    this.logUtilOfImageActionScriptOutput = LogUtil.getInstance()
+    this.saved = false
+    this.display = false
     
+    
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageTypes import ImageTypes
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel import ImageActionScriptOutputJPanel
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__(ImageActionScriptOutput.NAME, node)
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        actionNode: Node = DomSearchHelper.getNode(ImageActionScriptOutputData.NAME, node.getChildNodes())
-        if actionNode is not None:
-            nodeList: NodeList = actionNode.getChildNodes()
-            for index in range(0, nodeList.getLength()):
-                childNode: Node = nodeList.item(index)
-                if childNode.getNodeName().compareTo(ImageActionScriptOutputData.SAVE) == 0:
-                    booleanString: str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.setSaved(booleanString)
-                elif childNode.getNodeName().compareTo(ImageActionScriptOutputData.DISPLAY) == 0:
-                    booleanString: str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.setSaved(booleanString)
-                elif childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPES) == 0:
-                    self.setImageTypes(ImageTypes(childNode))
-                else:
-                    raise Exception("Action Script Output Unknown Node")
+proc initImageActionScriptOutput*(this: ImageActionScriptOutput, node: Node) =
+        initBasicProfileActionScriptOutput(this, ImageActionScriptOutput.NAME, node)
+        this.initFieldsImageActionScriptOutput()
+        this.logUtilOfImageActionScriptOutput.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        var actionNode: Node = DomSearchHelper.getNode(ImageActionScriptOutputData.NAME, node.getChildNodes())
+        if (not jIsNil(actionNode)):
+            var nodeList: NodeList = actionNode.getChildNodes()
+            block:
+                var index: int32 = 0
+                while index < nodeList.getLength():
+                    defer: index = index +% 1
+                    var childNode: Node = nodeList.item(index)
+                    if childNode.getNodeName().compareTo(ImageActionScriptOutputData.SAVE) == 0:
+                        var booleanString: string = DomNodeHelper.getTextNodeValue(childNode)
+                        this.setSaved(booleanString.booleanValue())
+                        discard
+                    elif childNode.getNodeName().compareTo(ImageActionScriptOutputData.DISPLAY) == 0:
+                        var booleanString: string = DomNodeHelper.getTextNodeValue(childNode)
+                        this.setSaved(booleanString.booleanValue())
+                        discard
+                    elif childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPES) == 0:
+                        this.setImageTypes(newImageTypes(childNode))
+                        discard
+                    else:
+                        raise newJException("Exception", "Action Script Output Unknown Node")
         else:
-            raise Exception("Action Script Output Node Null")
-        self.setAllowsChildren(False)
-        self.actionScriptOutputJPanel = ImageActionScriptOutputJPanel(self)
-    
+            raise newJException("Exception", "Action Script Output Node Null")
+        this.setAllowsChildren(false)
+        this.actionScriptOutputJPanel = newImageActionScriptOutputJPanel(this)
 
-    def _constructor0(self) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageTypes import ImageTypes
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel import ImageActionScriptOutputJPanel
-        super().__init__(ImageActionScriptOutput.NAME)
-        self._init_fields()
-        self.setImageTypes(ImageTypes())
-        self.setAllowsChildren(False)
-        self.actionScriptOutputJPanel = ImageActionScriptOutputJPanel(self)
-    
+proc newImageActionScriptOutput*(node: Node): ImageActionScriptOutput =
+    result = ImageActionScriptOutput()
+    initImageActionScriptOutput(result, node)
 
-    def getActionScriptOutputJPanel(self) -> ImageActionScriptOutputJPanel:
-        return self.actionScriptOutputJPanel
-    
+proc initImageActionScriptOutput*(this: ImageActionScriptOutput) =
+        initBasicProfileActionScriptOutput(this, ImageActionScriptOutput.NAME)
+        this.initFieldsImageActionScriptOutput()
+        this.setImageTypes(newImageTypes())
+        this.setAllowsChildren(false)
+        this.actionScriptOutputJPanel = newImageActionScriptOutputJPanel(this)
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(ImageActionScriptOutputData.DISPLAY, str(self.isDisplay()))
-        hashMap.put(ImageActionScriptOutputData.SAVE, str(self.isSaved()))
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+proc newImageActionScriptOutput*(): ImageActionScriptOutput =
+    result = ImageActionScriptOutput()
+    initImageActionScriptOutput(result)
+
+method getActionScriptOutputJPanel*(this: ImageActionScriptOutput): ImageActionScriptOutputJPanel {.discardable.} =
+        return this.actionScriptOutputJPanel
+
+method toHashMap*(this: ImageActionScriptOutput): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(ImageActionScriptOutputData.DISPLAY, jstr(this.isDisplay()))
+        hashMap.put(ImageActionScriptOutputData.SAVE, jstr(this.isSaved()))
+        this.logUtilOfImageActionScriptOutput.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, "toHashMap()")
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData import ImageActionScriptOutputData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = super().toXmlNode(document)
-        newNode: Node = ModDomHelper.createNodeWithValueNodes(document, ImageActionScriptOutputData.NAME, self.toHashMap())
-        newNode.appendChild(self.getImageTypes().toXmlNode(document))
+method toXmlNode*(this: ImageActionScriptOutput, document: Document): Node {.discardable.} =
+        var node: Node = procCall BasicProfileActionScriptOutput(this).toXmlNode(document)
+        var newNode: Node = ModDomHelper.createNodeWithValueNodes(document, ImageActionScriptOutputData.NAME, this.toHashMap())
+        newNode.appendChild(this.getImageTypes().toXmlNode(document))
         node.appendChild(newNode)
         return node
-    
 
-    # throws Exception
-    def process(self, frame: int) -> None:
-        from org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputProcessor import ImageActionScriptOutputProcessor
-        ImageActionScriptOutputProcessor.process(self, frame)
-    
+method process*(this: ImageActionScriptOutput, frame: int64) =
+        ImageActionScriptOutputProcessor.process(this, frame)
 
-    def showDialog(self) -> None:
-        self.actionScriptOutputJPanel.getCapturedImageActionJDialog().setVisible(True)
-    
+method showDialog*(this: ImageActionScriptOutput) =
+        this.actionScriptOutputJPanel.getCapturedImageActionJDialog().setVisible(true)
 
-    def isSaved(self) -> bool:
-        return self.saved
-    
+method isSaved*(this: ImageActionScriptOutput): bool {.discardable.} =
+        return this.saved
 
-    def setSaved(self, saved: bool) -> None:
-        self.saved = saved
-    
+method setSaved*(this: ImageActionScriptOutput, saved: bool) =
+        this.saved = saved
 
-    def isDisplay(self) -> bool:
-        return self.display
-    
+method isDisplay*(this: ImageActionScriptOutput): bool {.discardable.} =
+        return this.display
 
-    def setDisplay(self, display: bool) -> None:
-        self.display = display
-    
+method setDisplay*(this: ImageActionScriptOutput, display: bool) =
+        this.display = display
 
-    def future_toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method future_toString*(this: ImageActionScriptOutput): string {.discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(" Is Save: ")
-        stringBuffer.appendboolean(self.isSaved())
+        stringBuffer.appendboolean(this.isSaved())
         stringBuffer.append(" Is Display: ")
-        stringBuffer.appendboolean(self.isDisplay())
+        stringBuffer.appendboolean(this.isDisplay())
         stringBuffer.append(" ")
-        stringBuffer.append(str(self.getImageTypes()))
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.getImageTypes().toString())
+        return stringBuffer.toString()
 
-    def log(self) -> None:
-        self.logUtil.putF(self.future_toString(), self, "log")
-    
+method log*(this: ImageActionScriptOutput) =
+        this.logUtilOfImageActionScriptOutput.putF(this.future_toString(), this, "log")
 
-    def getImageTypes(self) -> ImageTypes:
-        return self.imageTypes
-    
+method getImageTypes*(this: ImageActionScriptOutput): ImageTypes {.discardable.} =
+        return this.imageTypes
 
-    def setImageTypes(self, imageTypes: ImageTypes) -> None:
-        self.imageTypes = imageTypes
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+method setImageTypes*(this: ImageActionScriptOutput, imageTypes: ImageTypes) =
+        this.imageTypes = imageTypes
 
+when declared(newImageActionScriptOutputHook1):
+    newImageActionScriptOutputHook1 = proc (node: Node): BasicProfileActionScriptOutput = newImageActionScriptOutput(node)
+
+when declared(newImageActionScriptOutputHook0):
+    newImageActionScriptOutputHook0 = proc (): BasicProfileActionScriptOutput = newImageActionScriptOutput()
 

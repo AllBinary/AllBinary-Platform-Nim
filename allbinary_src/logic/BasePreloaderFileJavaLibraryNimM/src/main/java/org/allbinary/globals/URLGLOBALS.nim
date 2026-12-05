@@ -29,6 +29,7 @@ proc isTestingMode*(t: typedesc[URLGLOBALS]): bool {.discardable.}
 proc getWebappPath*(t: typedesc[URLGLOBALS]): string {.discardable.}
 proc getTestHtmlPath*(t: typedesc[URLGLOBALS]): string {.discardable.}
 proc getMainPath*(t: typedesc[URLGLOBALS]): string {.discardable.}
+
 import org/allbinary/globals/AppUrlGlobals as AppUrlGlobalsModule
 export AppUrlGlobalsModule
 
@@ -42,6 +43,7 @@ proc urlGlobalsInterface*(t: typedesc[URLGLOBALS]): UrlGlobalsInterface =
 proc `urlGlobalsInterface=`*(t: typedesc[URLGLOBALS], value: UrlGlobalsInterface) =
     URLGLOBALS_urlGlobalsInterfaceSet = true
     URLGLOBALS_urlGlobalsInterfaceValue = value
+
 
 proc initURLGLOBALS*(this: URLGLOBALS) =
     discard
@@ -64,4 +66,14 @@ proc getTestHtmlPath*(t: typedesc[URLGLOBALS]): string {.discardable.} =
 
 proc getMainPath*(t: typedesc[URLGLOBALS]): string {.discardable.} =
         return URLGLOBALS.urlGlobalsInterface.getMainPath()
+
+when defined(jStaticCheck):
+    proc jStaticCheckURLGLOBALS() {.used.} =
+        URLGLOBALS.init(default(UrlGlobalsInterface))
+        discard URLGLOBALS.isTestingMode()
+        discard URLGLOBALS.getWebappPath()
+        discard URLGLOBALS.getTestHtmlPath()
+        discard URLGLOBALS.getMainPath()
+        discard URLGLOBALS.urlGlobalsInterface
+
 

@@ -57,6 +57,12 @@ proc newEmptyRaceRaceTrackGeographicMapCellTypeFactory*(): EmptyRaceRaceTrackGeo
     result = EmptyRaceRaceTrackGeographicMapCellTypeFactory()
     initEmptyRaceRaceTrackGeographicMapCellTypeFactory(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckEmptyRaceRaceTrackGeographicMapCellTypeFactory() {.used.} =
+        discard EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
+
+
 when declared(newEmptyRaceRaceTrackGeographicMapCellTypeFactoryHook0):
     newEmptyRaceRaceTrackGeographicMapCellTypeFactoryHook0 = proc (): RaceTrackGeographicMapCellTypeFactory = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
 

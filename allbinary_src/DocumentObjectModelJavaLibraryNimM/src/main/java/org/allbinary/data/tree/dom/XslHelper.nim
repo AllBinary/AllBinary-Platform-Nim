@@ -1,131 +1,138 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/File as FileModule
+export FileModule
+import java/io/OutputStream as OutputStreamModule
+export OutputStreamModule
+import java/io/StringBufferInputStream as StringBufferInputStreamModule
+export StringBufferInputStreamModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
 #import org.allbinary.data.tree.dom.document.DomDocumentHelper;
-class XslHelper:
-    instance: XslHelper = None
-    
+type
+    XslHelper* = ref object of JObject
 
-    @staticmethod
-    def getInstance() -> XslHelper:
+proc newXslHelper*(): XslHelper
+proc initXslHelper*(this: XslHelper)
+proc getInstance*(t: typedesc[XslHelper]): XslHelper {.discardable.}
+method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.}
+method translate*(this: XslHelper, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.}
+method translateTemplate*(this: XslHelper, templates: Templates, xmlStreamSource: StreamSource): string {.base, discardable.}
+method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlDocument: Document): string {.base, discardable.}
+method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource): string {.base, discardable.}
+method translate*(this: XslHelper, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource): string {.base, discardable.}
+method `export`*(this: XslHelper, outputFile: JFile, xsltFilePath: string, xmlDocument: Document) {.base.}
+
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+
+var XslHelper_instanceValue: XslHelper
+var XslHelper_instanceSet = false
+proc instance*(t: typedesc[XslHelper]): XslHelper =
+    if not XslHelper_instanceSet:
+        XslHelper_instanceSet = true
+        XslHelper_instanceValue = newXslHelper()
+    XslHelper_instanceValue
+
+
+proc getInstance*(t: typedesc[XslHelper]): XslHelper {.discardable.} =
         return XslHelper.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initXslHelper*(this: XslHelper) =
+        discard
+        discard
 
-    # throws Exception
-    def translate(self, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult) -> OutputStream:
-        from java.io.OutputStream import OutputStream
+proc newXslHelper*(): XslHelper =
+    result = XslHelper()
+    initXslHelper(result)
+
+method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.} =
         try:
-            transformerFactory: TransformerFactory = TransformerFactory.newInstance()
-            transformer: Transformer = transformerFactory.newTransformer(xsltStreamSource)
+            let transformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            let transformer: Transformer = transformerFactory.newTransformer(xsltStreamSource)
             transformer.transform(xmlStreamSource, streamResult)
             return streamResult.getOutputStream()
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def translate(self, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult) -> OutputStream:
-        from java.io.OutputStream import OutputStream
+method translate*(this: XslHelper, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.} =
         try:
-            tFactory: TransformerFactory = TransformerFactory.newInstance()
+            let tFactory: TransformerFactory = TransformerFactory.newInstance()
             tFactory.setURIResolver(resolver)
-            transformer: Transformer = tFactory.newTransformer(xsltStreamSource)
+            let transformer: Transformer = tFactory.newTransformer(xsltStreamSource)
             transformer.transform(xmlStreamSource, streamResult)
             return streamResult.getOutputStream()
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    def translateTemplate(self, templates: Templates, xmlStreamSource: StreamSource) -> str:
+method translateTemplate*(this: XslHelper, templates: Templates, xmlStreamSource: StreamSource): string {.base, discardable.} =
         try:
-            outputStream: ByteArrayOutputStream = ByteArrayOutputStream()
-            streamResult: StreamResult = StreamResult(outputStream)
+            let outputStream: ByteArrayOutputStream = newByteArrayOutputStream()
+            let streamResult: StreamResult = newStreamResult(outputStream)
             templates.newTransformer().transform(xmlStreamSource, streamResult)
-            return str(streamResult.getOutputStream())
-        except Exception as e:
+            return streamResult.getOutputStream().toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def translate(self, xsltStreamSource: StreamSource, xmlDocument: Document) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.w3c.dom.Document import Document
+method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlDocument: Document): string {.base, discardable.} =
         try:
-            outputStream: ByteArrayOutputStream = ByteArrayOutputStream()
-            return str(self.translate(xsltStreamSource, StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), StreamResult(outputStream)))
-        except Exception as e:
+            let outputStream: ByteArrayOutputStream = newByteArrayOutputStream()
+            return this.translate(xsltStreamSource, newStreamSource(newStringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), newStreamResult(outputStream)).toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def translate(self, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource) -> str:
+method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource): string {.base, discardable.} =
         try:
-            outputStream: ByteArrayOutputStream = ByteArrayOutputStream()
-            return str(self.translate(xsltStreamSource, xmlStreamSource, StreamResult(outputStream)))
-        except Exception as e:
+            let outputStream: ByteArrayOutputStream = newByteArrayOutputStream()
+            return this.translate(xsltStreamSource, xmlStreamSource, newStreamResult(outputStream)).toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def translate(self, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource) -> str:
+method translate*(this: XslHelper, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource): string {.base, discardable.} =
         try:
-            outputStream: ByteArrayOutputStream = ByteArrayOutputStream()
-            return str(self.translate(resolver, xsltStreamSource, xmlStreamSource, StreamResult(outputStream)))
-        except Exception as e:
+            let outputStream: ByteArrayOutputStream = newByteArrayOutputStream()
+            return this.translate(resolver, xsltStreamSource, xmlStreamSource, newStreamResult(outputStream)).toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    def export(self, outputFile: File, xsltFilePath: str, xmlDocument: Document) -> None:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.w3c.dom.Document import Document
+method `export`*(this: XslHelper, outputFile: JFile, xsltFilePath: string, xmlDocument: Document) {.base.} =
         try:
             outputFile.createNewFile()
-            self.translate(StreamSource(xsltFilePath), StreamSource(StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), StreamResult(outputFile))
-        except Exception as e:
+            this.translate(newStreamSource(xsltFilePath), newStreamSource(newStringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), newStreamResult(outputFile))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.File import File
-# from java.io.OutputStream import OutputStream
-# from java.io.StringBufferInputStream import StringBufferInputStream
-# from javax.xml.transform.Templates import Templates
-# from javax.xml.transform.Transformer import Transformer
-# from javax.xml.transform.TransformerFactory import TransformerFactory
-# from javax.xml.transform.URIResolver import URIResolver
-# from javax.xml.transform.stream.StreamResult import StreamResult
-# from javax.xml.transform.stream.StreamSource import StreamSource
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.w3c.dom.Document import Document
 
+when defined(jStaticCheck):
+    proc jStaticCheckXslHelper() {.used.} =
+        discard XslHelper.getInstance()
+        discard XslHelper.instance
 
-def _XslHelper_instance() -> object:
-    return XslHelper()
-
-lazy_static(XslHelper, "instance", _XslHelper_instance)
 

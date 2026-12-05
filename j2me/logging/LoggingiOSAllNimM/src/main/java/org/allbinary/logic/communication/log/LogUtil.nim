@@ -1,92 +1,119 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/logic/communication/log/LogFormatUtil as LogFormatUtilModule
+export LogFormatUtilModule
+import org/allbinary/logic/communication/log/Log as LogModule
+export LogModule
 
 #ActualPlatform
-class LogUtil:
-    instance: LogUtil = None
-    LOG_SUCCESS: str = "org.allbinary: "
+type
+    LogUtil* = ref object of JObject
+        logFormatUtil*: LogFormatUtil
 
-    def _init_fields(self) -> None:
-        self.logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()
-    
+proc newLogUtil*(): LogUtil
+proc initLogUtil*(this: LogUtil)
+proc getInstance*(t: typedesc[LogUtil]): LogUtil {.discardable.}
+method putL*(this: LogUtil, log: Log) {.base.}
+method putF*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string) {.base.}
+method putFS*(this: LogUtil, specialMessage: string, className: string, functionName: string) {.base.}
+method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string, exception: JObject) {.base.}
 
-    @staticmethod
-    def getInstance() -> LogUtil:
+var LogUtil_LOG_SUCCESSValue: string
+var LogUtil_LOG_SUCCESSSet = false
+proc LOG_SUCCESSPrivate*(t: typedesc[LogUtil]): string =
+    if not LogUtil_LOG_SUCCESSSet:
+        LogUtil_LOG_SUCCESSSet = true
+        LogUtil_LOG_SUCCESSValue = "org.allbinary: "
+    LogUtil_LOG_SUCCESSValue
+
+import org/allbinary/logic/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var LogUtil_instanceValue: LogUtil
+var LogUtil_instanceSet = false
+proc instance*(t: typedesc[LogUtil]): LogUtil =
+    if not LogUtil_instanceSet:
+        LogUtil_instanceSet = true
+        LogUtil_instanceValue = newLogUtil()
+    LogUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsLogUtil(this: LogUtil) =
+    this.logFormatUtil = LogFormatUtil.getInstance()
+    discard
+
+proc getInstance*(t: typedesc[LogUtil]): LogUtil {.discardable.} =
         return LogUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initLogUtil*(this: LogUtil) =
+        this.initFieldsLogUtil()
+        discard
 
-    def putL(self, log: Log) -> None:
-        specialMessage: str = log.getSpecialMessage()
-        anyType: object = log.getObject()
-        functionName: str = log.getFunctionName()
-        exception: object = log.getThrowable()
-        self.put(specialMessage, anyType, functionName, exception)
-    
+proc newLogUtil*(): LogUtil =
+    result = LogUtil()
+    initLogUtil(result)
 
-    def putF(self, specialMessage: str, anyType: object, functionName: str) -> None:
-        from org.allbinary.logic.TsUtil import TsUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        className: str = CommonStrings.getInstance().EMPTY
-        if type(anyType).__module__ + "." + type(anyType).__qualname__ is not None:
-            className = str(str(StringMaker().append(type(anyType).__module__ + "." + type(anyType).__qualname__).append(CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(anyType), "x"))))
-        message: str = self.logFormatUtil.getS(className, functionName, specialMessage)
-        print(LogUtil.LOG_SUCCESS, end="")
-        print(message)
-    
+method putL*(this: LogUtil, log: Log) {.base.} =
+        let specialMessage: string = log.getSpecialMessage()
+        let anyType: JObject = log.getObject()
+        let functionName: string = log.getFunctionName()
+        let exception: JObject = log.getThrowable()
+        this.put(specialMessage, anyType, functionName, exception)
 
-    def putFS(self, specialMessage: str, className: str, functionName: str) -> None:
-        from org.allbinary.logic.TsUtil import TsUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        className = str(str(StringMaker().append(className).append(CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(self.anyType), "x"))))
-        message: str = self.logFormatUtil.getS(className, functionName, specialMessage)
-        print(LogUtil.LOG_SUCCESS, end="")
-        print(message)
-    
+method putF*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string) {.base.} =
+        var className: string = CommonStrings.getInstance().EMPTY
+        if (not jIsNil(jClassName(anyType))):
+            className = jNewString(newStringMaker().append(jClassName(anyType)).append(CommonSeps.getInstance().COLON).append(Integer.toHexString(TsUtil.getInstance().hashCode(anyType))).toString())
+        let message: string = this.logFormatUtil.getS(className, functionName, specialMessage)
+        echo jstr(LogUtil.LOG_SUCCESSPrivate)
+        echo jstr(message)
 
-    def put(self, specialMessage: str, anyType: object, functionName: str, exception: object) -> None:
-        from org.allbinary.logic.TsUtil import TsUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        className: str = CommonStrings.getInstance().EMPTY
-        if type(anyType).__module__ + "." + type(anyType).__qualname__ is not None:
-            className = str(str(StringMaker().append(type(anyType).__module__ + "." + type(anyType).__qualname__).append(CommonSeps.getInstance().COLON).append(format(TsUtil.getInstance().hashCode(anyType), "x"))))
-        message: str = self.logFormatUtil.get(className, functionName, specialMessage, exception)
-        print(LogUtil.LOG_SUCCESS, end="")
-        print(message)
-# from org.allbinary.logic.TsUtil import TsUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+method putFS*(this: LogUtil, specialMessage: string, className: string, functionName: string) {.base.} =
+        var className = className
+        className = jNewString(newStringMaker().append(className).append(CommonSeps.getInstance().COLON).append(Integer.toHexString(TsUtil.getInstance().hashCode(this.anyType))).toString())
+        let message: string = this.logFormatUtil.getS(className, functionName, specialMessage)
+        echo jstr(LogUtil.LOG_SUCCESSPrivate)
+        echo jstr(message)
 
+method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionName: string, exception: JObject) {.base.} =
+        var className: string = CommonStrings.getInstance().EMPTY
+        if (not jIsNil(jClassName(anyType))):
+            className = jNewString(newStringMaker().append(jClassName(anyType)).append(CommonSeps.getInstance().COLON).append(Integer.toHexString(TsUtil.getInstance().hashCode(anyType))).toString())
+        let message: string = this.logFormatUtil.get(className, functionName, specialMessage, exception)
+        echo jstr(LogUtil.LOG_SUCCESSPrivate)
+        echo jstr(message)
 
-def _LogUtil_instance() -> object:
-    return LogUtil()
+when defined(jStaticCheck):
+    proc jStaticCheckLogUtil() {.used.} =
+        discard LogUtil.getInstance()
+        discard LogUtil.instance
 
-lazy_static(LogUtil, "instance", _LogUtil_instance)
 

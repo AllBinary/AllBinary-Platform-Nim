@@ -33,6 +33,7 @@ method isMultiTouch*(this: TouchScreenFactory): bool {.base, discardable.}
 method setTouch*(this: TouchScreenFactory, touch: bool) {.base.}
 method isTouch*(this: TouchScreenFactory): bool {.base, discardable.}
 method getTouchScreenType*(this: TouchScreenFactory): TouchScreenType {.base, discardable.}
+
 import org/allbinary/input/motion/button/TouchScreenTypesFactory as TouchScreenTypesFactoryModule
 export TouchScreenTypesFactoryModule
 
@@ -43,6 +44,7 @@ proc SINGLETON*(t: typedesc[TouchScreenFactory]): TouchScreenFactory =
         TouchScreenFactory_SINGLETONSet = true
         TouchScreenFactory_SINGLETONValue = newTouchScreenFactory()
     TouchScreenFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTouchScreenFactory(this: TouchScreenFactory) =
@@ -73,4 +75,10 @@ method isTouch*(this: TouchScreenFactory): bool {.base, discardable.} =
 
 method getTouchScreenType*(this: TouchScreenFactory): TouchScreenType {.base, discardable.} =
         return this.touchScreenType
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchScreenFactory() {.used.} =
+        discard TouchScreenFactory.getInstance()
+        discard TouchScreenFactory.SINGLETON
+
 

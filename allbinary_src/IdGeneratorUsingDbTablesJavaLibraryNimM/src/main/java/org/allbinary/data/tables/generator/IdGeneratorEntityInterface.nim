@@ -1,46 +1,47 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/BasicDataTableInterface as BasicDataTableInterfaceModule
+export BasicDataTableInterfaceModule
 
-from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+type
+    IdGeneratorEntityInterface* = ref object of BasicDataTableInterface
+
+proc newIdGeneratorEntityInterface*(): IdGeneratorEntityInterface = IdGeneratorEntityInterface()
 
 
-# Java interface
-class IdGeneratorEntityInterface(BasicDataTableInterface):
-    
 
-    # throws Exception
-    def get(self, name: str) -> int:
-        raise NotImplementedError()
-    
+method get*(this: IdGeneratorEntityInterface, name: string): int64 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "get")
 
-    def deleteWhere(self, key: str, value: str) -> None:
-        raise NotImplementedError()
-    
+method deleteWhere*(this: IdGeneratorEntityInterface, key: string, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "deleteWhere")
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method insert*(this: IdGeneratorEntityInterface, values: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "insert")
 
-    def update(self, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+method update*(this: IdGeneratorEntityInterface, updatedValues: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

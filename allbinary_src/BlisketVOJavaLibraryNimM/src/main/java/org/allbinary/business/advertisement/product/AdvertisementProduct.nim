@@ -1,52 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.product
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/control/contraints/size/TwoDimensionalConstraintInterface as TwoDimensionalConstraintInterfaceModule
+export TwoDimensionalConstraintInterfaceModule
+import org/allbinary/business/advertisement/product/AdvertisementProductInterface as AdvertisementProductInterfaceModule
+export AdvertisementProductInterfaceModule
 
-from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
+type
+    AdvertisementProduct* = ref object of AdvertisementProductInterface
+        `type`*: string
+        link*: string
+        number*: int32
+        constraint*: TwoDimensionalConstraintInterface
+
+proc newAdvertisementProduct*(): AdvertisementProduct
+proc initAdvertisementProduct*(this: AdvertisementProduct)
+method getType*(this: AdvertisementProduct): string {.discardable.}
+method getLink*(this: AdvertisementProduct): string {.discardable.}
+method getNumber*(this: AdvertisementProduct): int32 {.discardable.}
+method getTwoDimensionalConstraint*(this: AdvertisementProduct): TwoDimensionalConstraintInterface {.discardable.}
 
 
-class AdvertisementProduct(AdvertisementProductInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-        self.type_: str = None
-        self.link: str = None
-        self.number: int = 0
-        self.constraint: TwoDimensionalConstraintInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementProduct(this: AdvertisementProduct) =
+    this.`type` = ""
+    this.link = ""
+    this.number = 0
     
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAdvertisementProduct*(this: AdvertisementProduct) =
+        this.initFieldsAdvertisementProduct()
+        discard
 
-    def getType(self) -> str:
-        return self.type_
-    
+proc newAdvertisementProduct*(): AdvertisementProduct =
+    result = AdvertisementProduct()
+    initAdvertisementProduct(result)
 
-    def getLink(self) -> str:
-        return self.link
-    
+method getType*(this: AdvertisementProduct): string {.discardable.} =
+        return this.`type`
 
-    def getNumber(self) -> int:
-        return self.number
-    
+method getLink*(this: AdvertisementProduct): string {.discardable.} =
+        return this.link
 
-    def getTwoDimensionalConstraint(self) -> TwoDimensionalConstraintInterface:
-        from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-        return self.constraint
-# from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
+method getNumber*(this: AdvertisementProduct): int32 {.discardable.} =
+        return this.number
 
+method getTwoDimensionalConstraint*(this: AdvertisementProduct): TwoDimensionalConstraintInterface {.discardable.} =
+        return this.constraint
 

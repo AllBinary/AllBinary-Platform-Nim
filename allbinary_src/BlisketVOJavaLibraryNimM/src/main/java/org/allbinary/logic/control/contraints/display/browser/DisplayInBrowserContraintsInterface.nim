@@ -1,55 +1,51 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.contraints.display.browser
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    DisplayInBrowserContraintsInterface* = ref object of JObject
+
+proc newDisplayInBrowserContraintsInterface*(): DisplayInBrowserContraintsInterface = DisplayInBrowserContraintsInterface()
 
 
 
-# Java interface
-class DisplayInBrowserContraintsInterface:
-    
+method isMountable*(this: DisplayInBrowserContraintsInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isMountable")
 
-    def isMountable(self) -> bool:
-        raise NotImplementedError()
-    
+method isFrameable*(this: DisplayInBrowserContraintsInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isFrameable")
 
-    def isFrameable(self) -> bool:
-        raise NotImplementedError()
-    
+method isQuickFrameable*(this: DisplayInBrowserContraintsInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isQuickFrameable")
 
-    def isQuickFrameable(self) -> bool:
-        raise NotImplementedError()
-    
+method setMountable*(this: DisplayInBrowserContraintsInterface, canBeMounted: bool) {.base.} =
+        raise newJException("AbstractMethodError", "setMountable")
 
-    def setMountable(self, canBeMounted: bool) -> None:
-        raise NotImplementedError()
-    
+method setFrameable*(this: DisplayInBrowserContraintsInterface, canBeFramed: bool) {.base.} =
+        raise newJException("AbstractMethodError", "setFrameable")
 
-    def setFrameable(self, canBeFramed: bool) -> None:
-        raise NotImplementedError()
-    
+method setQuickFrameable*(this: DisplayInBrowserContraintsInterface, canBeQuickFramed: bool) {.base.} =
+        raise newJException("AbstractMethodError", "setQuickFrameable")
 
-    def setQuickFrameable(self, canBeQuickFramed: bool) -> None:
-        raise NotImplementedError()
-    
+method setMountedLink*(this: DisplayInBrowserContraintsInterface, mountedLink: string) {.base.} =
+        raise newJException("AbstractMethodError", "setMountedLink")
 
-    def setMountedLink(self, mountedLink: str) -> None:
-        raise NotImplementedError()
-    
-
-    def getMountedLink(self) -> str:
-        raise NotImplementedError()
-
+method getMountedLink*(this: DisplayInBrowserContraintsInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMountedLink")
 

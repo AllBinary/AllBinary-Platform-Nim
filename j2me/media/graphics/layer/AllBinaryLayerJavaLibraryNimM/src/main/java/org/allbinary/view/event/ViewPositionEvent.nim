@@ -27,6 +27,7 @@ proc newViewPositionEvent*(anyType: JObject): ViewPositionEvent
 proc initViewPositionEvent*(this: ViewPositionEvent, anyType: JObject)
 
 
+
 proc initViewPositionEvent*(this: ViewPositionEvent, anyType: JObject) =
         initAllBinaryEventObject(this, anyType)
 

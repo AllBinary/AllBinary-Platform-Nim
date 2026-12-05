@@ -21,6 +21,9 @@ import allbinary_java
 type
     ScalableListener* = ref object of JObject
 
+proc newScalableListener*(): ScalableListener = ScalableListener()
+
+
 
 method getRatio*(this: ScalableListener, ratio: float32): float32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getRatio")

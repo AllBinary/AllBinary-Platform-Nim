@@ -21,6 +21,9 @@ import allbinary_java
 type
     BoundsVisitorInterface* = ref object of JObject
 
+proc newBoundsVisitorInterface*(): BoundsVisitorInterface = BoundsVisitorInterface()
+
+
 
 method getX*(this: BoundsVisitorInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getX")

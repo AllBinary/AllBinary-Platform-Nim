@@ -36,6 +36,7 @@ method clear*(this: CompositeGroup) {.base.}
 method add*(this: CompositeGroup, groupInterface: Group) {.base.}
 method isInGroup*(this: CompositeGroup, groupInterface: Group): bool {.base, discardable.}
 method getGroup*(this: CompositeGroup): Group {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

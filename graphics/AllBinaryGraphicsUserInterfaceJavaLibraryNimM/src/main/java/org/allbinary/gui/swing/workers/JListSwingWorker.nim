@@ -1,59 +1,79 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.gui.swing.workers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/gui/swing/workers/SwingWorker as SwingWorkerModule
+export SwingWorkerModule
+import org/allbinary/gui/swing/workers/JList as JListModule
+export JListModule
+import org/allbinary/gui/swing/workers/ListModel as ListModelModule
+export ListModelModule
 
-from org.allbinary.gui.swing.workers.SwingWorker import SwingWorker
+type
+    JListSwingWorker* = ref object of SwingWorker
+        jList*: JList
+        listModel*: ListModel
+
+proc newJListSwingWorker*(jList: JList, listModel: ListModel): JListSwingWorker
+proc initJListSwingWorker*(this: JListSwingWorker, jList: JList, listModel: ListModel)
+method doInBackground*(this: JListSwingWorker): JObject {.discardable.}
+method done*(this: JListSwingWorker)
+method getJList*(this: JListSwingWorker): JList {.discardable.}
+method setJList*(this: JListSwingWorker, jList: JList)
+method getListModel*(this: JListSwingWorker): ListModel {.discardable.}
+method setListModel*(this: JListSwingWorker, listModel: ListModel)
 
 
-class JListSwingWorker(SwingWorker):
 
-    def _init_fields(self) -> None:
-        self.jList: JList = None
-        self.listModel: ListModel = None
+# Java field initializers run after the base initializer
+proc initFieldsJListSwingWorker(this: JListSwingWorker) =
     
-
-    def __init__(self, jList: JList, listModel: ListModel) -> None:
-        super().__init__()
-        self._init_fields()
-        self.setJList(jList)
-        self.setListModel(listModel)
     
+    discard
 
-    def doInBackground(self) -> object:
-        return None
-    
+proc initJListSwingWorker*(this: JListSwingWorker, jList: JList, listModel: ListModel) =
+        when declared(initSwingWorker): initSwingWorker(this)
+        this.initFieldsJListSwingWorker()
+        this.setJList(jList)
+        this.setListModel(listModel)
 
-    def done(self) -> None:
-        self.getJList().setModel(self.getListModel())
-    
+proc newJListSwingWorker*(jList: JList, listModel: ListModel): JListSwingWorker =
+    result = JListSwingWorker()
+    initJListSwingWorker(result, jList, listModel)
 
-    def getJList(self) -> JList:
-        return self.jList
-    
+method doInBackground*(this: JListSwingWorker): JObject {.discardable.} =
+        return nil
 
-    def setJList(self, jList: JList) -> None:
-        self.jList = jList
-    
+method done*(this: JListSwingWorker) =
+        this.getJList().setModel(this.getListModel())
 
-    def getListModel(self) -> ListModel:
-        return self.listModel
-    
+method getJList*(this: JListSwingWorker): JList {.discardable.} =
+        return this.jList
 
-    def setListModel(self, listModel: ListModel) -> None:
-        self.listModel = listModel
-# from javax.swing import *
+method setJList*(this: JListSwingWorker, jList: JList) =
+        this.jList = jList
 
+method getListModel*(this: JListSwingWorker): ListModel {.discardable.} =
+        return this.listModel
+
+method setListModel*(this: JListSwingWorker, listModel: ListModel) =
+        this.listModel = listModel
+
+when declared(newJListSwingWorkerHook2):
+    newJListSwingWorkerHook2 = proc (jList: JList, listModel: ListModel): SwingWorker = newJListSwingWorker(jList, listModel)
 

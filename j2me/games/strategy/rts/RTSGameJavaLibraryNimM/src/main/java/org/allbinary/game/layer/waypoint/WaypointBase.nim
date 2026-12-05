@@ -125,3 +125,8 @@ method reset*(this: WaypointBase) {.base.} =
 method getType*(this: WaypointBase): int32 {.base, discardable.} =
         return 0
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointBase() {.used.} =
+        discard WaypointBase.NULL_WAYPOINT_BASE
+
+

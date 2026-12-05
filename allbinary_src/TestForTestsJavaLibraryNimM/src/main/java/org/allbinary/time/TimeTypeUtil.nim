@@ -1,64 +1,77 @@
 # Generated Code Do Not Modify
 # package org.allbinary.time
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Calendar as CalendarModule
+export CalendarModule
 
-import datetime
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TimeTypeUtil* = ref object of JObject
+        NIGHT*: string
+        DAY*: string
+
+proc newTimeTypeUtil*(): TimeTypeUtil
+proc getInstance*(t: typedesc[TimeTypeUtil]): TimeTypeUtil {.discardable.}
+method isNight*(this: TimeTypeUtil): bool {.base, discardable.}
+method getHourOfDay*(this: TimeTypeUtil): int32 {.base, discardable.}
+method getNightOrDay*(this: TimeTypeUtil): string {.base, discardable.}
+method getHourOfDay*(this: TimeTypeUtil, timeInMillis: int64): int32 {.base, discardable.}
+method isNight*(this: TimeTypeUtil, timeInMillis: int64): bool {.base, discardable.}
+method getNightOrDay*(this: TimeTypeUtil, timeInMillis: int64): string {.base, discardable.}
 
 
-class TimeTypeUtil:
-    instance: TimeTypeUtil = None
+var TimeTypeUtil_instanceValue: TimeTypeUtil
+var TimeTypeUtil_instanceSet = false
+proc instance*(t: typedesc[TimeTypeUtil]): TimeTypeUtil =
+    if not TimeTypeUtil_instanceSet:
+        TimeTypeUtil_instanceSet = true
+        TimeTypeUtil_instanceValue = newTimeTypeUtil()
+    TimeTypeUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NIGHT: str = "Night"
-        self.DAY: str = "Day"
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsTimeTypeUtil(this: TimeTypeUtil) =
+    this.NIGHT = "Night"
+    this.DAY = "Day"
+    discard
 
-    @staticmethod
-    def getInstance() -> TimeTypeUtil:
+proc initTimeTypeUtil*(this: TimeTypeUtil) =
+    this.initFieldsTimeTypeUtil()
+
+proc newTimeTypeUtil*(): TimeTypeUtil =
+    result = TimeTypeUtil()
+    initTimeTypeUtil(result)
+
+proc getInstance*(t: typedesc[TimeTypeUtil]): TimeTypeUtil {.discardable.} =
         return TimeTypeUtil.instance
-    
 
-    def isNight(self) -> bool:
-        hoursOfDay: int = self.getHourOfDay()
+method isNight*(this: TimeTypeUtil): bool {.base, discardable.} =
+        let hoursOfDay: int32 = this.getHourOfDay()
         return hoursOfDay < 6 or hoursOfDay > 18
-    
 
-    def getHourOfDay(self) -> int:
-        calendar: datetime.datetime = datetime.datetime.now()
+method getHourOfDay*(this: TimeTypeUtil): int32 {.base, discardable.} =
+        let calendar: Calendar = Calendar.getInstance()
         return calendar.get(Calendar.HOUR_OF_DAY)
-    
 
-    def getNightOrDay(self) -> str:
-        return (self.NIGHT if self.isNight() else self.DAY)
-    
+method getNightOrDay*(this: TimeTypeUtil): string {.base, discardable.} =
+        return (if this.isNight(): this.NIGHT else: this.DAY)
 
-    # Java overloaded method: Python keeps the last definition
-    def getHourOfDay(self, timeInMillis: int) -> int:
-        calendar: datetime.datetime = datetime.datetime.now()
+method getHourOfDay*(this: TimeTypeUtil, timeInMillis: int64): int32 {.base, discardable.} =
+        let calendar: Calendar = Calendar.getInstance()
         calendar.setTimeInMillis(timeInMillis)
         return calendar.get(Calendar.HOUR_OF_DAY)
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def isNight(self, timeInMillis: int) -> bool:
-        hoursOfDay: int = self.getHourOfDay(timeInMillis)
+method isNight*(this: TimeTypeUtil, timeInMillis: int64): bool {.base, discardable.} =
+        let hoursOfDay: int32 = this.getHourOfDay(timeInMillis)
         return hoursOfDay < 6 or hoursOfDay > 18
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def getNightOrDay(self, timeInMillis: int) -> str:
-        return (self.NIGHT if self.isNight(timeInMillis) else self.DAY)
-# from java.util.Calendar import Calendar
-# from java.util.TimeZone import TimeZone
+method getNightOrDay*(this: TimeTypeUtil, timeInMillis: int64): string {.base, discardable.} =
+        return (if this.isNight(timeInMillis): this.NIGHT else: this.DAY)
 
+when defined(jStaticCheck):
+    proc jStaticCheckTimeTypeUtil() {.used.} =
+        discard TimeTypeUtil.getInstance()
+        discard TimeTypeUtil.instance
 
-def _TimeTypeUtil_instance() -> object:
-    return TimeTypeUtil()
-
-lazy_static(TimeTypeUtil, "instance", _TimeTypeUtil_instance)
 

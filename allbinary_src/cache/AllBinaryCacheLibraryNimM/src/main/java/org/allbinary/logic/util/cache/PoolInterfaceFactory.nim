@@ -34,6 +34,7 @@ proc initPoolInterfaceFactory*(this: PoolInterfaceFactory)
 proc getInstance*(t: typedesc[PoolInterfaceFactory], cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface, poolType: PoolType, cachePolicy: CachePolicy): PoolInterface {.discardable.}
 
 
+
 proc initPoolInterfaceFactory*(this: PoolInterfaceFactory) =
         discard
         discard
@@ -44,4 +45,9 @@ proc newPoolInterfaceFactory*(): PoolInterfaceFactory =
 
 proc getInstance*(t: typedesc[PoolInterfaceFactory], cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface, poolType: PoolType, cachePolicy: CachePolicy): PoolInterface {.discardable.} =
         raise newJException("Exception", jstr("No Such PoolType: ") & jstr(poolType.toString()))
+
+when defined(jStaticCheck):
+    proc jStaticCheckPoolInterfaceFactory() {.used.} =
+        discard PoolInterfaceFactory.getInstance(default(CacheableInterfaceFactoryInterface), default(PoolType), default(CachePolicy))
+
 

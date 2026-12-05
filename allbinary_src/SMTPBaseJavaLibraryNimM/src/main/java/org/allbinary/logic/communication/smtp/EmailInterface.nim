@@ -1,39 +1,41 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface as DomDocumentMappingInterfaceModule
+export DomDocumentMappingInterfaceModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
+type
+    EmailInterface* = ref object of DomNodeInterface
+
+converter jAsDomDocumentMappingInterface*(value: EmailInterface): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+proc newEmailInterface*(): EmailInterface = EmailInterface()
 
 
-# Java interface
-class EmailInterface(DomNodeInterface, DomDocumentMappingInterface):
-    
 
-    def getDebugInfo(self) -> str:
-        raise NotImplementedError()
-    
+method getDebugInfo*(this: EmailInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDebugInfo")
 
-    def getMimeMessage(self) -> MimeMessage:
-        raise NotImplementedError()
-    
+method getMimeMessage*(this: EmailInterface): MimeMessage {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMimeMessage")
 
-    # throws Exception
-    def log(self) -> str:
-        raise NotImplementedError()
-# from javax.mail.internet.MimeMessage import MimeMessage
-
+method log*(this: EmailInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "log")
 

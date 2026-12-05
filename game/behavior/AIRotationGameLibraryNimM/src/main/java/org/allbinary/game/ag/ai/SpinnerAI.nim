@@ -34,6 +34,7 @@ type
 proc newSpinnerAI*(direction: JArray[int32], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): SpinnerAI
 proc initSpinnerAI*(this: SpinnerAI, direction: JArray[int32], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: SpinnerAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 
@@ -57,6 +58,7 @@ method processAI*(this: SpinnerAI, allBinaryLayerManager: AllBinaryLayerManager)
         if this.isEven:
             jSuperStatement(procCall BasicAI(this).processKeyAI(this.direction[0]))
             this.isEven = false
+            discard
         else:
             jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM1))
             this.isEven = true

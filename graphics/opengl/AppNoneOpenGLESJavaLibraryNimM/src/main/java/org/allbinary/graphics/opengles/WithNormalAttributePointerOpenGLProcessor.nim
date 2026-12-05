@@ -1,45 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor as ObjectThreedOpenGLProcessorModule
+export ObjectThreedOpenGLProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor import ObjectThreedOpenGLProcessor
+type
+    WithNormalAttributePointerOpenGLProcessor* = ref object of ObjectThreedOpenGLProcessor
+
+proc newWithNormalAttributePointerOpenGLProcessor*(): WithNormalAttributePointerOpenGLProcessor
+proc initWithNormalAttributePointerOpenGLProcessor*(this: WithNormalAttributePointerOpenGLProcessor)
+proc getInstance*(t: typedesc[WithNormalAttributePointerOpenGLProcessor]): WithNormalAttributePointerOpenGLProcessor {.discardable.}
+method process*(this: WithNormalAttributePointerOpenGLProcessor, gl: GL10, aObject3d: JObject)
 
 
-class WithNormalAttributePointerOpenGLProcessor(ObjectThreedOpenGLProcessor):
-    instance: WithNormalAttributePointerOpenGLProcessor = None
-    
+var WithNormalAttributePointerOpenGLProcessor_instanceValue: WithNormalAttributePointerOpenGLProcessor
+var WithNormalAttributePointerOpenGLProcessor_instanceSet = false
+proc instance*(t: typedesc[WithNormalAttributePointerOpenGLProcessor]): WithNormalAttributePointerOpenGLProcessor =
+    if not WithNormalAttributePointerOpenGLProcessor_instanceSet:
+        WithNormalAttributePointerOpenGLProcessor_instanceSet = true
+        WithNormalAttributePointerOpenGLProcessor_instanceValue = newWithNormalAttributePointerOpenGLProcessor()
+    WithNormalAttributePointerOpenGLProcessor_instanceValue
 
-    @staticmethod
-    def getInstance() -> WithNormalAttributePointerOpenGLProcessor:
+
+proc getInstance*(t: typedesc[WithNormalAttributePointerOpenGLProcessor]): WithNormalAttributePointerOpenGLProcessor {.discardable.} =
         return WithNormalAttributePointerOpenGLProcessor.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initWithNormalAttributePointerOpenGLProcessor*(this: WithNormalAttributePointerOpenGLProcessor) =
+        when declared(initObjectThreedOpenGLProcessor): initObjectThreedOpenGLProcessor(this)
+        discard
+        discard
 
-    def process(self, gl: GL10, aObject3d: object) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
+proc newWithNormalAttributePointerOpenGLProcessor*(): WithNormalAttributePointerOpenGLProcessor =
+    result = WithNormalAttributePointerOpenGLProcessor()
+    initWithNormalAttributePointerOpenGLProcessor(result)
+
+method process*(this: WithNormalAttributePointerOpenGLProcessor, gl: GL10, aObject3d: JObject) =
+        raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckWithNormalAttributePointerOpenGLProcessor() {.used.} =
+        discard WithNormalAttributePointerOpenGLProcessor.getInstance()
+        discard WithNormalAttributePointerOpenGLProcessor.instance
 
 
-def _WithNormalAttributePointerOpenGLProcessor_instance() -> object:
-    return WithNormalAttributePointerOpenGLProcessor()
-
-lazy_static(WithNormalAttributePointerOpenGLProcessor, "instance", _WithNormalAttributePointerOpenGLProcessor_instance)
+when declared(newWithNormalAttributePointerOpenGLProcessorHook0):
+    newWithNormalAttributePointerOpenGLProcessorHook0 = proc (): ObjectThreedOpenGLProcessor = newWithNormalAttributePointerOpenGLProcessor()
 

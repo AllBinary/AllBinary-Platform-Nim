@@ -36,6 +36,7 @@ method createImage*(this: OpenGLImageUtilBase, name: string): OpenGLBitmap {.bas
 method createImageFromInputStream*(this: OpenGLImageUtilBase, inputStream: InputStream): OpenGLBitmap {.base, discardable.}
 
 
+
 proc initOpenGLImageUtilBase*(this: OpenGLImageUtilBase) =
     discard
 

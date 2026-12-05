@@ -1,45 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/Log as LogModule
+export LogModule
 
 #NoPlatform
-class LogFactory:
-    LOG: Log = None
-    
+type
+    LogFactory* = ref object of JObject
 
-    @staticmethod
-    def getInstance(specialMessage: str, anyType: object, functionName: str, exception: object) -> Log:
-        raise RuntimeError()
-    
+proc newLogFactory*(): LogFactory
+proc getInstance*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string, exception: JObject): Log {.discardable.}
+proc getInstanceF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string): Log {.discardable.}
 
-    @staticmethod
-    def getInstanceF(specialMessage: str, anyType: object, functionName: str) -> Log:
-        raise RuntimeError()
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+
+var LogFactory_LOGValue: Log
+var LogFactory_LOGSet = false
+proc LOG*(t: typedesc[LogFactory]): Log =
+    if not LogFactory_LOGSet:
+        LogFactory_LOGSet = true
+        LogFactory_LOGValue = newLog(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
+    LogFactory_LOGValue
 
 
-def _LogFactory_LOG() -> object:
-    from org.allbinary.logic.communication.log.Log import Log
-    from org.allbinary.logic.NullUtil import NullUtil
-    from org.allbinary.logic.string.StringUtil import StringUtil
-    return Log(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
+proc initLogFactory*(this: LogFactory) =
+    discard
 
-lazy_static(LogFactory, "LOG", _LogFactory_LOG)
+proc newLogFactory*(): LogFactory =
+    result = LogFactory()
+    initLogFactory(result)
+
+proc getInstance*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string, exception: JObject): Log {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+proc getInstanceF*(t: typedesc[LogFactory], specialMessage: string, anyType: JObject, functionName: string): Log {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckLogFactory() {.used.} =
+        discard LogFactory.getInstance(default(string), default(JObject), default(string), default(JObject))
+        discard LogFactory.getInstanceF(default(string), default(JObject), default(string))
+        discard LogFactory.LOG
+
 

@@ -37,6 +37,7 @@ proc initKeyValueDrawString*(this: KeyValueDrawString, label: string, x: int32)
 method updateMeasurement*(this: KeyValueDrawString, graphics: Graphics)
 method paint*(this: KeyValueDrawString, graphics: Graphics, y: int32) {.base.}
 method update*(this: KeyValueDrawString, value: string) {.base.}
+
 import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
 export UpdateMyFontProcessorModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

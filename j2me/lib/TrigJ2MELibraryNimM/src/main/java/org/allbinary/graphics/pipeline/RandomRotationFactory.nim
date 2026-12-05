@@ -33,6 +33,7 @@ proc newRandomRotationFactory*(): RandomRotationFactory
 proc getInstance*(t: typedesc[RandomRotationFactory]): RandomRotationFactory {.discardable.}
 method getInstanceList*(this: RandomRotationFactory, vector: BasicArrayList, howMuch: int32): BasicArrayList {.base, discardable.}
 method getNextRandomAngle*(this: RandomRotationFactory, howMuch: int32): int32 {.base, discardable.}
+
 import org/allbinary/graphics/pipeline/BasicGraphicsPipeline as BasicGraphicsPipelineModule
 export BasicGraphicsPipelineModule
 
@@ -43,6 +44,7 @@ proc instance*(t: typedesc[RandomRotationFactory]): RandomRotationFactory =
         RandomRotationFactory_instanceSet = true
         RandomRotationFactory_instanceValue = newRandomRotationFactory()
     RandomRotationFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRandomRotationFactory(this: RandomRotationFactory) =
@@ -68,4 +70,10 @@ method getInstanceList*(this: RandomRotationFactory, vector: BasicArrayList, how
 
 method getNextRandomAngle*(this: RandomRotationFactory, howMuch: int32): int32 {.base, discardable.} =
         return this.myRandomFactory.getNextInt(howMuch *% 10)
+
+when defined(jStaticCheck):
+    proc jStaticCheckRandomRotationFactory() {.used.} =
+        discard RandomRotationFactory.getInstance()
+        discard RandomRotationFactory.instance
+
 

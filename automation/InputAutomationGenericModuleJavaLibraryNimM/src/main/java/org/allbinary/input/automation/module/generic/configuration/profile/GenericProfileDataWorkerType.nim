@@ -1,109 +1,150 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerTypeInterface as GenericProfileDataWorkerTypeInterfaceModule
+export GenericProfileDataWorkerTypeInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerTypeInterface import GenericProfileDataWorkerTypeInterface
+type
+    GenericProfileDataWorkerType* = ref object of GenericProfileDataWorkerTypeInterface
+        name*: string
+
+proc newGenericProfileDataWorkerType*(name: string): GenericProfileDataWorkerType
+proc initGenericProfileDataWorkerType*(this: GenericProfileDataWorkerType, name: string)
+method getName*(this: GenericProfileDataWorkerType): string {.discardable.}
+method setName*(this: GenericProfileDataWorkerType, name: string)
+method toXmlNode*(this: GenericProfileDataWorkerType, document: Document): Node {.discardable.}
+method toString*(this: GenericProfileDataWorkerType): string {.discardable.}
+proc getInstance*(t: typedesc[GenericProfileDataWorkerType], node: Node): GenericProfileDataWorkerType {.discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/input/media/image/InputImageType as InputImageTypeModule
+export InputImageTypeModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/input/automation/module/generic/configuration/profile/SavedCaptureGenericProfileDataWorkerType as SavedCaptureGenericProfileDataWorkerTypeModule
+export SavedCaptureGenericProfileDataWorkerTypeModule
+import org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerData as GenericProfileDataWorkerDataModule
+export GenericProfileDataWorkerDataModule
+
+var GenericProfileDataWorkerType_hashMapValue: HashMap
+var GenericProfileDataWorkerType_hashMapSet = false
+proc hashMap*(t: typedesc[GenericProfileDataWorkerType]): HashMap =
+    if not GenericProfileDataWorkerType_hashMapSet:
+        GenericProfileDataWorkerType_hashMapSet = true
+        GenericProfileDataWorkerType_hashMapValue = StdUtil.getInstance().createHashMap()
+    GenericProfileDataWorkerType_hashMapValue
+proc `hashMap=`*(t: typedesc[GenericProfileDataWorkerType], value: HashMap) =
+    GenericProfileDataWorkerType_hashMapSet = true
+    GenericProfileDataWorkerType_hashMapValue = value
+
+var GenericProfileDataWorkerType_SAVED_CAPTUREValue: GenericProfileDataWorkerType
+var GenericProfileDataWorkerType_SAVED_CAPTURESet = false
+proc SAVED_CAPTURE*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
+    if not GenericProfileDataWorkerType_SAVED_CAPTURESet:
+        GenericProfileDataWorkerType_SAVED_CAPTURESet = true
+        GenericProfileDataWorkerType_SAVED_CAPTUREValue = SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE
+    GenericProfileDataWorkerType_SAVED_CAPTUREValue
+proc `SAVED_CAPTURE=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
+    GenericProfileDataWorkerType_SAVED_CAPTURESet = true
+    GenericProfileDataWorkerType_SAVED_CAPTUREValue = value
+
+var GenericProfileDataWorkerType_SCREEN_CAPTUREValue: GenericProfileDataWorkerType
+var GenericProfileDataWorkerType_SCREEN_CAPTURESet = false
+proc SCREEN_CAPTURE*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
+    if not GenericProfileDataWorkerType_SCREEN_CAPTURESet:
+        GenericProfileDataWorkerType_SCREEN_CAPTURESet = true
+        GenericProfileDataWorkerType_SCREEN_CAPTUREValue = newGenericProfileDataWorkerType(jstr("Screen ") & jstr(InputImageType.CAPTURE.getName()))
+    GenericProfileDataWorkerType_SCREEN_CAPTUREValue
+proc `SCREEN_CAPTURE=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
+    GenericProfileDataWorkerType_SCREEN_CAPTURESet = true
+    GenericProfileDataWorkerType_SCREEN_CAPTUREValue = value
+
+var GenericProfileDataWorkerType_COMPARISONValue: GenericProfileDataWorkerType
+var GenericProfileDataWorkerType_COMPARISONSet = false
+proc COMPARISON*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
+    if not GenericProfileDataWorkerType_COMPARISONSet:
+        GenericProfileDataWorkerType_COMPARISONSet = true
+        GenericProfileDataWorkerType_COMPARISONValue = newGenericProfileDataWorkerType(InputImageType.COMPARISON.getName())
+    GenericProfileDataWorkerType_COMPARISONValue
+proc `COMPARISON=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
+    GenericProfileDataWorkerType_COMPARISONSet = true
+    GenericProfileDataWorkerType_COMPARISONValue = value
+
+var GenericProfileDataWorkerType_MOTIONValue: GenericProfileDataWorkerType
+var GenericProfileDataWorkerType_MOTIONSet = false
+proc MOTION*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
+    if not GenericProfileDataWorkerType_MOTIONSet:
+        GenericProfileDataWorkerType_MOTIONSet = true
+        GenericProfileDataWorkerType_MOTIONValue = newGenericProfileDataWorkerType(InputImageType.MOTION.getName())
+    GenericProfileDataWorkerType_MOTIONValue
+proc `MOTION=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
+    GenericProfileDataWorkerType_MOTIONSet = true
+    GenericProfileDataWorkerType_MOTIONValue = value
 
 
-class GenericProfileDataWorkerType(GenericProfileDataWorkerTypeInterface):
-    hashMap: HashMap = None
-    SAVED_CAPTURE: GenericProfileDataWorkerType = None
-    SCREEN_CAPTURE: GenericProfileDataWorkerType = None
-    COMPARISON: GenericProfileDataWorkerType = None
-    MOTION: GenericProfileDataWorkerType = None
+# Java field initializers run after the base initializer
+proc initFieldsGenericProfileDataWorkerType(this: GenericProfileDataWorkerType) =
+    this.name = ""
+    discard
 
-    def _init_fields(self) -> None:
-        self.name: str = None
-    
+proc initGenericProfileDataWorkerType*(this: GenericProfileDataWorkerType, name: string) =
+        this.initFieldsGenericProfileDataWorkerType()
+        this.setName(name)
+        GenericProfileDataWorkerType.hashMap.put(this.getName(), this)
 
-    def __init__(self, name: str) -> None:
-        self._init_fields()
-        self.setName(name)
-        GenericProfileDataWorkerType.hashMap.put(self.getName(), self)
-    
+proc newGenericProfileDataWorkerType*(name: string): GenericProfileDataWorkerType =
+    result = GenericProfileDataWorkerType()
+    initGenericProfileDataWorkerType(result, name)
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: GenericProfileDataWorkerType): string {.discardable.} =
+        return this.name
 
-    def setName(self, name: str) -> None:
-        self.name = name
-    
+method setName*(this: GenericProfileDataWorkerType, name: string) =
+        this.name = name
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerData import GenericProfileDataWorkerData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = ModDomHelper.createTextNode(document, GenericProfileDataWorkerData.NAME, self.name)
+method toXmlNode*(this: GenericProfileDataWorkerType, document: Document): Node {.discardable.} =
+        var node: Node = ModDomHelper.createTextNode(document, GenericProfileDataWorkerData.NAME, this.name)
         return node
-    
 
-    def toString(self) -> str:
-        return "GenericProfileDataWorkerType: " + self.getName()
+method toString*(this: GenericProfileDataWorkerType): string {.discardable.} =
+        return jstr("GenericProfileDataWorkerType: ") & jstr(this.getName())
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+proc getInstance*(t: typedesc[GenericProfileDataWorkerType], node: Node): GenericProfileDataWorkerType {.discardable.} =
+        var name: string = DomNodeHelper.getTextNodeValue(node)
+        return GenericProfileDataWorkerType(JObject(GenericProfileDataWorkerType.hashMap.get(name)))
 
-    @staticmethod
-    def getInstance(node: Node) -> GenericProfileDataWorkerType:
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.w3c.dom.Node import Node
-        name: str = DomNodeHelper.getTextNodeValue(node)
-        return GenericProfileDataWorkerType.hashMap.get(name)
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.input.media.image.InputImageType import InputImageType
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+when defined(jStaticCheck):
+    proc jStaticCheckGenericProfileDataWorkerType() {.used.} =
+        discard GenericProfileDataWorkerType.getInstance(default(Node))
+        discard GenericProfileDataWorkerType.hashMap
+        discard GenericProfileDataWorkerType.SAVED_CAPTURE
+        discard GenericProfileDataWorkerType.SCREEN_CAPTURE
+        discard GenericProfileDataWorkerType.COMPARISON
+        discard GenericProfileDataWorkerType.MOTION
 
-
-def _GenericProfileDataWorkerType_hashMap() -> object:
-    from java.util.HashMap import HashMap
-    from org.allbinary.logic.StdUtil import StdUtil
-    return StdUtil.getInstance().createHashMap()
-
-lazy_static(GenericProfileDataWorkerType, "hashMap", _GenericProfileDataWorkerType_hashMap)
-
-def _GenericProfileDataWorkerType_SAVED_CAPTURE() -> object:
-    from org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType import SavedCaptureGenericProfileDataWorkerType
-    return SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE
-
-lazy_static(GenericProfileDataWorkerType, "SAVED_CAPTURE", _GenericProfileDataWorkerType_SAVED_CAPTURE)
-
-def _GenericProfileDataWorkerType_SCREEN_CAPTURE() -> object:
-    from org.allbinary.input.media.image.InputImageType import InputImageType
-    return GenericProfileDataWorkerType("Screen " + InputImageType.CAPTURE.getName())
-
-lazy_static(GenericProfileDataWorkerType, "SCREEN_CAPTURE", _GenericProfileDataWorkerType_SCREEN_CAPTURE)
-
-def _GenericProfileDataWorkerType_COMPARISON() -> object:
-    from org.allbinary.input.media.image.InputImageType import InputImageType
-    return GenericProfileDataWorkerType(InputImageType.COMPARISON.getName())
-
-lazy_static(GenericProfileDataWorkerType, "COMPARISON", _GenericProfileDataWorkerType_COMPARISON)
-
-def _GenericProfileDataWorkerType_MOTION() -> object:
-    from org.allbinary.input.media.image.InputImageType import InputImageType
-    return GenericProfileDataWorkerType(InputImageType.MOTION.getName())
-
-lazy_static(GenericProfileDataWorkerType, "MOTION", _GenericProfileDataWorkerType_MOTION)
 

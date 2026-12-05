@@ -1,31 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    LogTag* = ref object of TableTag
+
+proc newLogTag*(): LogTag
+proc initLogTag*(this: LogTag)
+
+import admin/taghelpers/LogHelperFactory as LogHelperFactoryModule
+export LogHelperFactoryModule
 
 
-class LogTag(TableTag):
-    
+proc initLogTag*(this: LogTag) =
+        initTableTag(this)
+        this.setTagHelperFactory(newLogHelperFactory())
+        this.setTagRequestHelperFactory(newLogHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.LogHelperFactory import LogHelperFactory
-        super().__init__()
-        self.setTagHelperFactory(LogHelperFactory())
-        self.setTagRequestHelperFactory(LogHelperFactory())
-# from admin.taghelpers.LogHelperFactory import LogHelperFactory
+proc newLogTag*(): LogTag =
+    result = LogTag()
+    initLogTag(result)
 
+when declared(newLogTagHook0):
+    newLogTagHook0 = proc (): TableTag = newLogTag()
 

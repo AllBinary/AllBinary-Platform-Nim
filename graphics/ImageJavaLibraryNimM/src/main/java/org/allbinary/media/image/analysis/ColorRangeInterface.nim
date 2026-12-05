@@ -1,76 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.analysis
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/image/analysis/Color as ColorModule
+export ColorModule
+
+type
+    ColorRangeInterface* = ref object of JObject
+
+proc newColorRangeInterface*(): ColorRangeInterface = ColorRangeInterface()
 
 
 
-# Java interface
-class ColorRangeInterface:
-    
+method getMinRed*(this: ColorRangeInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMinRed")
 
-    def getMinRed(self) -> int:
-        raise NotImplementedError()
-    
+method setMinRed*(this: ColorRangeInterface, minRed: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setMinRed")
 
-    def setMinRed(self, minRed: int) -> None:
-        raise NotImplementedError()
-    
+method getMaxRed*(this: ColorRangeInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMaxRed")
 
-    def getMaxRed(self) -> int:
-        raise NotImplementedError()
-    
+method setMaxRed*(this: ColorRangeInterface, maxRed: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setMaxRed")
 
-    def setMaxRed(self, maxRed: int) -> None:
-        raise NotImplementedError()
-    
+method getMinGreen*(this: ColorRangeInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMinGreen")
 
-    def getMinGreen(self) -> int:
-        raise NotImplementedError()
-    
+method setMinGreen*(this: ColorRangeInterface, minGreen: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setMinGreen")
 
-    def setMinGreen(self, minGreen: int) -> None:
-        raise NotImplementedError()
-    
+method getMaxGreen*(this: ColorRangeInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMaxGreen")
 
-    def getMaxGreen(self) -> int:
-        raise NotImplementedError()
-    
+method setMaxGreen*(this: ColorRangeInterface, maxGreen: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setMaxGreen")
 
-    def setMaxGreen(self, maxGreen: int) -> None:
-        raise NotImplementedError()
-    
+method getMinBlue*(this: ColorRangeInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMinBlue")
 
-    def getMinBlue(self) -> int:
-        raise NotImplementedError()
-    
+method setMinBlue*(this: ColorRangeInterface, minBlue: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setMinBlue")
 
-    def setMinBlue(self, minBlue: int) -> None:
-        raise NotImplementedError()
-    
+method getMaxBlue*(this: ColorRangeInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMaxBlue")
 
-    def getMaxBlue(self) -> int:
-        raise NotImplementedError()
-    
+method setMaxBlue*(this: ColorRangeInterface, maxBlue: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setMaxBlue")
 
-    def setMaxBlue(self, maxBlue: int) -> None:
-        raise NotImplementedError()
-    
-
-    def isInRange(self, color: Color) -> bool:
-        raise NotImplementedError()
-# from java.awt import *
-
+method isInRange*(this: ColorRangeInterface, color: Color): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isInRange")
 

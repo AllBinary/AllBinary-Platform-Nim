@@ -25,6 +25,9 @@ export ABHashtableModule
 type
     HardwareInterface* = ref object of JObject
 
+proc newHardwareInterface*(): HardwareInterface = HardwareInterface()
+
+
 
 method getComponent*(this: HardwareInterface, index: int32): HardwareComponentInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getComponent")

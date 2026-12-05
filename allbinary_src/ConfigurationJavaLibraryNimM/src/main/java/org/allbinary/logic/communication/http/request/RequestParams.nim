@@ -1,134 +1,152 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request
 
-from __future__ import annotations
-
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Map as MapModule
+export MapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
 #Note: if request is destroyed or messed up this will not work. Use fileRequestParams
-class RequestParams:
+type
+    RequestParams* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        map*: Map
+        KEY*: string
+        VALUE*: string
 
-    def _init_fields(self) -> None:
-        from java.util.Map import Map
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.map: Map = None
-        self.KEY: str = "Key: "
-        self.VALUE: str = " Value: "
+proc newRequestParams*(): RequestParams
+proc newRequestParams*(request: HttpServletRequest): RequestParams
+proc newRequestParams*(pageContext: PageContext): RequestParams
+proc initRequestParams*(this: RequestParams)
+proc initRequestParams*(this: RequestParams, request: HttpServletRequest)
+proc initRequestParams*(this: RequestParams, pageContext: PageContext)
+method setMap*(this: RequestParams, map: Map) {.base.}
+method getMap*(this: RequestParams): Map {.base, discardable.}
+method toXmlNode*(this: RequestParams, document: Document): Node {.base, discardable.}
+method toHashMap*(this: RequestParams): HashMap {.base, discardable.}
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/http/request/RequestData as RequestDataModule
+export RequestDataModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsRequestParams(this: RequestParams) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    this.KEY = "Key: "
+    this.VALUE = " Value: "
+    discard
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-        self.logUtil.putF("New RequestParams Size: 0", self, self.commonStrings.CONSTRUCTOR)
-    
+proc initRequestParams*(this: RequestParams) =
+        this.initFieldsRequestParams()
+        this.logUtil.putF("New RequestParams Size: 0", this, this.commonStrings.CONSTRUCTOR)
 
-    def _constructor1(self, request: HttpServletRequest) -> None:
-        self._init_fields()
-        self.map = request.getParameterMap()
-        self.logUtil.putF("RequestParams Size: " + str(self.getMap().keySet().size()), self, self.commonStrings.CONSTRUCTOR)
-    
+proc newRequestParams*(): RequestParams =
+    result = RequestParams()
+    initRequestParams(result)
 
-    def _constructor1(self, pageContext: PageContext) -> None:
-        self._init_fields()
-        self.map = pageContext.getRequest().getParameterMap()
-        self.logUtil.putF("Request Params Size: " + str(self.getMap().keySet().size()), self, self.commonStrings.CONSTRUCTOR)
-    
+proc initRequestParams*(this: RequestParams, request: HttpServletRequest) =
+        this.initFieldsRequestParams()
+        this.map = request.getParameterMap()
+        this.logUtil.putF(jstr("RequestParams Size: ") & jstr(this.getMap().keySet().size()), this, this.commonStrings.CONSTRUCTOR)
 
-    def setMap(self, map: Map) -> None:
-        from java.util.Map import Map
-        self.map = map
-    
+proc newRequestParams*(request: HttpServletRequest): RequestParams =
+    result = RequestParams()
+    initRequestParams(result, request)
 
-    def getMap(self) -> Map:
-        from java.util.Map import Map
-        return self.map
-    
+proc initRequestParams*(this: RequestParams, pageContext: PageContext) =
+        this.initFieldsRequestParams()
+        this.map = pageContext.getRequest().getParameterMap()
+        this.logUtil.putF(jstr("Request Params Size: ") & jstr(this.getMap().keySet().size()), this, this.commonStrings.CONSTRUCTOR)
 
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.communication.http.request.RequestData import RequestData
-        from org.allbinary.logic.communication.http.request.RequestData import RequestData
-        from java.util.Set import Set
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+proc newRequestParams*(pageContext: PageContext): RequestParams =
+    result = RequestParams()
+    initRequestParams(result, pageContext)
+
+method setMap*(this: RequestParams, map: Map) {.base.} =
+        this.map = map
+
+method getMap*(this: RequestParams): Map {.base, discardable.} =
+        return this.map
+
+method toXmlNode*(this: RequestParams, document: Document): Node {.base, discardable.} =
         try:
-            node: Node = document.createElement(RequestData.REQUEST)
-            stringBuffer: StringMaker = StringMaker()
-            keys: Set = self.map.keySet()
-            keyArray: list[object] = keys.toArray()
-            size: int = len(keyArray)
-            for i in range(0, size):
-                key: str = keyArray[i]
-                values: list[str] = self.map.get(key)
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(self.KEY)
-                stringBuffer.append(key)
-                stringBuffer.append(self.VALUE)
-                stringBuffer.append(values[0])
-                self.logUtil.putF(str(stringBuffer), self, "toXmlNode(document)")
-                node.appendChild(ModDomHelper.createNameValueNodes(document, RequestData.PARAMETER, str(key), str(values[0])))
+            let node: Node = document.createElement(RequestData.REQUEST)
+            let stringBuffer: StringMaker = newStringMaker()
+            let keys: Set = this.map.keySet()
+            let keyArray: JArray[JObject] = keys.toArray()
+            let size: int32 = keyArray.length
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    var key: string = jstr(keyArray[i])
+                    var values: JArray[string] = jObjectsToStrings(this.map.get(key))
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append(this.KEY)
+                    stringBuffer.append(key)
+                    stringBuffer.append(this.VALUE)
+                    stringBuffer.append(values[0])
+                    this.logUtil.putF(stringBuffer.toString(), this, "toXmlNode(document)")
+                    node.appendChild(ModDomHelper.createNameValueNodes(document, RequestData.PARAMETER, jNewString(key), jNewString(values[0])))
             return node
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "toXmlNode(document)", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode(document)", e)
+            return nil
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        keys: Set = self.map.keySet()
-        keyArray: list[object] = keys.toArray()
-        size: int = len(keyArray)
-        stringBuffer: StringMaker = StringMaker()
-        for i in range(0, size):
-            key: str = keyArray[i]
-            values: list[str] = self.map.get(key)
-            hashMap.put(str(key), str(values[0]))
+method toHashMap*(this: RequestParams): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        var keys: Set = this.map.keySet()
+        var keyArray: JArray[JObject] = keys.toArray()
+        var size: int32 = keyArray.length
+        var stringBuffer: StringMaker = newStringMaker()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var key: string = jstr(keyArray[i])
+                var values: JArray[string] = jObjectsToStrings(this.map.get(key))
+                hashMap.put(jNewString(key), jNewString(values[0]))
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append("RequestParams: ")
-        stringBuffer.append(str(self.map))
+        stringBuffer.append(this.map.toString())
         stringBuffer.append("\ntoHashMap: ")
-        stringBuffer.append(str(hashMap))
-        self.logUtil.putF(str(stringBuffer), self, "toHashMap()")
+        stringBuffer.append(hashMap.toString())
+        this.logUtil.putF(stringBuffer.toString(), this, "toHashMap()")
         return hashMap
-# from java.util.HashMap import HashMap
-# from java.util.Map import Map
-# from java.util.Set import Set
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

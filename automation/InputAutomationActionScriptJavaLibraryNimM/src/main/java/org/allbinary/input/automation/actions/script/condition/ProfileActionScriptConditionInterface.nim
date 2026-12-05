@@ -1,42 +1,49 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import org/allbinary/input/automation/actions/script/ProfileActionScriptItemInterface as ProfileActionScriptItemInterfaceModule
+export ProfileActionScriptItemInterfaceModule
+import org/allbinary/input/automation/actions/script/ProfileActionScriptNodeInterface as ProfileActionScriptNodeInterfaceModule
+export ProfileActionScriptNodeInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/processors/ProfileActionScriptProcessorInterface as ProfileActionScriptProcessorInterfaceModule
+export ProfileActionScriptProcessorInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/CustomTreeNodeInterface as CustomTreeNodeInterfaceModule
+export CustomTreeNodeInterfaceModule
 
-from org.allbinary.input.automation.actions.script.ProfileActionScriptItemInterface import ProfileActionScriptItemInterface
-from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
-from org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface import CustomTreeNodeInterface
+type
+    ProfileActionScriptConditionInterface* = ref object of ProfileActionScriptNodeInterface
+
+converter jAsCustomTreeNodeInterface*(value: ProfileActionScriptConditionInterface): CustomTreeNodeInterface = cast[CustomTreeNodeInterface](value)
+converter jAsMutableTreeNode*(value: ProfileActionScriptConditionInterface): MutableTreeNode = cast[MutableTreeNode](value)
+converter jAsProfileActionScriptItemInterface*(value: ProfileActionScriptConditionInterface): ProfileActionScriptItemInterface = cast[ProfileActionScriptItemInterface](value)
+proc newProfileActionScriptConditionInterface*(): ProfileActionScriptConditionInterface = ProfileActionScriptConditionInterface()
 
 
-# Java interface
-class ProfileActionScriptConditionInterface(ProfileActionScriptNodeInterface, CustomTreeNodeInterface, ProfileActionScriptItemInterface):
-    
 
-    def addProcessor(self, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-        raise NotImplementedError()
-    
+method addProcessor*(this: ProfileActionScriptConditionInterface, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) {.base.} =
+        raise newJException("AbstractMethodError", "addProcessor")
 
-    def removeProcessor(self, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-        raise NotImplementedError()
-    
+method removeProcessor*(this: ProfileActionScriptConditionInterface, profileActionProcessorInterface: ProfileActionScriptProcessorInterface) {.base.} =
+        raise newJException("AbstractMethodError", "removeProcessor")
 
-    # throws Exception
-    def shouldProcess(self, frame: int) -> bool:
-        raise NotImplementedError()
-# from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
-
+method shouldProcess*(this: ProfileActionScriptConditionInterface, frame: int64): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "shouldProcess")
 

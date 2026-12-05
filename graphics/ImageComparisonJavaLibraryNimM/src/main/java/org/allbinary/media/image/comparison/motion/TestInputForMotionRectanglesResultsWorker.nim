@@ -1,144 +1,161 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/awt/Rectangle as RectangleModule
+export RectangleModule
+import java/awt/event/InputEvent as InputEventModule
+export InputEventModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/comparison/motion/MotionRectanglesResultsListener as MotionRectanglesResultsListenerModule
+export MotionRectanglesResultsListenerModule
+import org/allbinary/media/image/comparison/motion/MotionRectanglesResultsEvent as MotionRectanglesResultsEventModule
+export MotionRectanglesResultsEventModule
 
-import time
-import threading
-from org.allbinary.media.image.comparison.motion.MotionRectanglesResultsListener import MotionRectanglesResultsListener
+type
+    TestInputForMotionRectanglesResultsWorker* = ref object of MotionRectanglesResultsListener
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        index*: int64
+        running*: bool
+        motionRectanglesVector*: BasicArrayList
+
+proc newTestInputForMotionRectanglesResultsWorker*(): TestInputForMotionRectanglesResultsWorker
+proc initTestInputForMotionRectanglesResultsWorker*(this: TestInputForMotionRectanglesResultsWorker)
+method getMotionRectanglesVector*(this: TestInputForMotionRectanglesResultsWorker): BasicArrayList {.base, discardable.}
+method onMotionRectanglesImageComparisonResultsEvent*(this: TestInputForMotionRectanglesResultsWorker, motionRectanglesImageComparisonResultsEvent: MotionRectanglesResultsEvent)
+method onEvent*(this: TestInputForMotionRectanglesResultsWorker, allBinaryEventObject: AllBinaryEventObject)
+method isRunning*(this: TestInputForMotionRectanglesResultsWorker): bool {.base, discardable.}
+method setRunning*(this: TestInputForMotionRectanglesResultsWorker, running: bool) {.base.}
+method run*(this: TestInputForMotionRectanglesResultsWorker)
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/input/automation/robot/TempInputRobotNames as TempInputRobotNamesModule
+export TempInputRobotNamesModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/media/image/comparison/motion/MotionRectangles as MotionRectanglesModule
+export MotionRectanglesModule
 
 
-class TestInputForMotionRectanglesResultsWorker(MotionRectanglesResultsListener):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.index: int = 0
-        self.running: bool = False
-        self.motionRectanglesVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsTestInputForMotionRectanglesResultsWorker(this: TestInputForMotionRectanglesResultsWorker) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.index = 0
+    this.running = false
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.motionRectanglesVector = BasicArrayListD()
-    
+proc initTestInputForMotionRectanglesResultsWorker*(this: TestInputForMotionRectanglesResultsWorker) =
+        this.initFieldsTestInputForMotionRectanglesResultsWorker()
+        this.motionRectanglesVector = newBasicArrayListD()
 
-    def getMotionRectanglesVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.motionRectanglesVector
-    
+proc newTestInputForMotionRectanglesResultsWorker*(): TestInputForMotionRectanglesResultsWorker =
+    result = TestInputForMotionRectanglesResultsWorker()
+    initTestInputForMotionRectanglesResultsWorker(result)
 
-    def onMotionRectanglesImageComparisonResultsEvent(self, motionRectanglesImageComparisonResultsEvent: MotionRectanglesResultsEvent) -> None:
-        self.getMotionRectanglesVector().add(motionRectanglesImageComparisonResultsEvent.getMotionRectangles())
-        self.run()
-    
+method getMotionRectanglesVector*(this: TestInputForMotionRectanglesResultsWorker): BasicArrayList {.base, discardable.} =
+        return this.motionRectanglesVector
 
-    def onEvent(self, allBinaryEventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        self.onMotionRectanglesImageComparisonResultsEvent(allBinaryEventObject)
-    
+method onMotionRectanglesImageComparisonResultsEvent*(this: TestInputForMotionRectanglesResultsWorker, motionRectanglesImageComparisonResultsEvent: MotionRectanglesResultsEvent) =
+        this.getMotionRectanglesVector().add(motionRectanglesImageComparisonResultsEvent.getMotionRectangles())
+        this.run()
 
-    def isRunning(self) -> bool:
-        with self._lock:
-            return self._isRunning_unlocked()
+method onEvent*(this: TestInputForMotionRectanglesResultsWorker, allBinaryEventObject: AllBinaryEventObject) =
+        this.onMotionRectanglesImageComparisonResultsEvent(MotionRectanglesResultsEvent(JObject(allBinaryEventObject)))
 
-    def _isRunning_unlocked(self) -> bool:
-        return self.running
-    
+method isRunning*(this: TestInputForMotionRectanglesResultsWorker): bool {.base, discardable.} =
+        return this.running
 
-    def setRunning(self, running: bool) -> None:
-        with self._lock:
-            return self._setRunning_unlocked(running)
+method setRunning*(this: TestInputForMotionRectanglesResultsWorker, running: bool) {.base.} =
+        this.running = running
 
-    def _setRunning_unlocked(self, running: bool) -> None:
-        self.running = running
-    
-
-    def run(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.input.automation.robot.TempInputRobotNames import TempInputRobotNames
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.allbinary.util.ABHashtable import ABHashtable
+method run*(this: TestInputForMotionRectanglesResultsWorker) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self.setRunning(True)
-            timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN)
+            this.setRunning(true)
+            var timeHelper: TimeDelayHelper = newTimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            motionRectangles: MotionRectangles = self.getMotionRectanglesVector().get(0)
-            motionRectangleVector: BasicArrayList = motionRectangles.getVector()
+            var motionRectangles: MotionRectangles = MotionRectangles(JObject(this.getMotionRectanglesVector().get(0)))
+            var motionRectangleVector: BasicArrayList = motionRectangles.getVector()
             if motionRectangleVector.size() > 0:
-                rectangle: Rectangle = motionRectangleVector.get(0)
-                robotHashtable: ABHashtable[object, object] = InputRobotFactory.getInstance().get()
-                inputTypeNameArray: list[object] = robotHashtable.keySet().toArray()
-                size: int = len(inputTypeNameArray)
-                for index in range(0, size):
-                    inputTypeNameString: str = inputTypeNameArray[index]
-                    inputRobotInterface: InputRobotInterface = robotHashtable.get(inputTypeNameString)
-                    inputRobotInterface.mouseMoveToTarget(rectangle)
-                    if inputRobotInterface.getName().compareTo(TempInputRobotNames.DX_NAME) == 0:
-                        inputRobotInterface.mousePress(InputEvent.BUTTON1_MASK)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.mouseRelease(InputEvent.BUTTON1_MASK)
-                        inputRobotInterface.mousePress(InputEvent.BUTTON2_MASK)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.mouseRelease(InputEvent.BUTTON2_MASK)
-                        inputRobotInterface.mousePress(InputEvent.BUTTON3_MASK)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.mouseRelease(InputEvent.BUTTON3_MASK)
-                        inputRobotInterface.keyPress(KeyEvent.VK_1)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.keyRelease(KeyEvent.VK_1)
-                        inputRobotInterface.keyPress(KeyEvent.VK_2)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.keyRelease(KeyEvent.VK_2)
-                        inputRobotInterface.keyPress(KeyEvent.VK_3)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.keyRelease(KeyEvent.VK_3)
-                        inputRobotInterface.keyPress(KeyEvent.VK_4)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.keyRelease(KeyEvent.VK_4)
-                        inputRobotInterface.keyPress(KeyEvent.VK_F1)
-                        time.sleep((300) / 1000)
-                        inputRobotInterface.keyRelease(KeyEvent.VK_F1)
-            self.index += 1
-            self.getMotionRectanglesVector().remove(motionRectangles)
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
-            self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-# from java.awt.Rectangle import Rectangle
-# from java.awt.event.InputEvent import InputEvent
-# from java.awt.event.KeyEvent import KeyEvent
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.input.automation.robot.TempInputRobotNames import TempInputRobotNames
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.allbinary.util.ABHashtable import ABHashtable
-
+                let rectangle: Rectangle = Rectangle(JObject(motionRectangleVector.get(0)))
+                let robotHashtable: ABHashtable = InputRobotFactory.getInstance().get()
+                let inputTypeNameArray: JArray[JObject] = robotHashtable.keySet().toArray()
+                let size: int32 = inputTypeNameArray.length
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        var inputTypeNameString: string = jstr(inputTypeNameArray[index])
+                        var inputRobotInterface: InputRobotInterface = InputRobotInterface(JObject(robotHashtable.get(inputTypeNameString)))
+                        inputRobotInterface.mouseMoveToTarget(rectangle)
+                        if inputRobotInterface.getName().compareTo(TempInputRobotNames.DX_NAME) == 0:
+                            inputRobotInterface.mousePress(InputEvent.BUTTON1_MASK)
+                            JThread.sleep(300)
+                            inputRobotInterface.mouseRelease(InputEvent.BUTTON1_MASK)
+                            inputRobotInterface.mousePress(InputEvent.BUTTON2_MASK)
+                            JThread.sleep(300)
+                            inputRobotInterface.mouseRelease(InputEvent.BUTTON2_MASK)
+                            inputRobotInterface.mousePress(InputEvent.BUTTON3_MASK)
+                            JThread.sleep(300)
+                            inputRobotInterface.mouseRelease(InputEvent.BUTTON3_MASK)
+                            inputRobotInterface.keyPress(KeyEvent.VK_1)
+                            JThread.sleep(300)
+                            inputRobotInterface.keyRelease(KeyEvent.VK_1)
+                            inputRobotInterface.keyPress(KeyEvent.VK_2)
+                            JThread.sleep(300)
+                            inputRobotInterface.keyRelease(KeyEvent.VK_2)
+                            inputRobotInterface.keyPress(KeyEvent.VK_3)
+                            JThread.sleep(300)
+                            inputRobotInterface.keyRelease(KeyEvent.VK_3)
+                            inputRobotInterface.keyPress(KeyEvent.VK_4)
+                            JThread.sleep(300)
+                            inputRobotInterface.keyRelease(KeyEvent.VK_4)
+                            inputRobotInterface.keyPress(KeyEvent.VK_F1)
+                            JThread.sleep(300)
+                            inputRobotInterface.keyRelease(KeyEvent.VK_F1)
+            this.index = this.index +% 1
+            this.getMotionRectanglesVector().remove(motionRectangles)
+            this.logUtil.putF(jstr(CommonLabels.getInstance().ELAPSED) & jstr(timeHelper.getElapsedTNT()), this, this.commonStrings.RUN)
+            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e)
 

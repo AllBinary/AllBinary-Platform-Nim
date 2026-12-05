@@ -1,126 +1,129 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.properties
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/Font as FontModule
+export FontModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
 
-from org.allbinary.graphics.j2me.workarea.properties.JPanel import JPanel
+type
+    PropertiesJPanel* = ref object of JPanel
+        rotateJButton*: JButton
+        copyVerticalJButton*: JButton
+        leftJButton*: JButton
+        rotateJPanel*: JPanel
+        angleJTextField*: JTextField
+        workAreaPropertiesJPanel*: JPanel
+        modifierJPanel*: JPanel
+        upJButton*: JButton
+        jPanel8*: JPanel
+        downJButton*: JButton
+        jPanel7*: JPanel
+        rightJButton*: JButton
+        copyHorizontalJButton*: JButton
+
+proc newPropertiesJPanel*(): PropertiesJPanel
+proc initPropertiesJPanel*(this: PropertiesJPanel)
+method set*(this: PropertiesJPanel, panel: JPanel)
+method initComponents*(this: PropertiesJPanel)
 
 
-class PropertiesJPanel(JPanel):
 
-    def _init_fields(self) -> None:
-        self.rotateJButton: JButton = None
-        self.copyVerticalJButton: JButton = None
-        self.leftJButton: JButton = None
-        self.rotateJPanel: JPanel = None
-        self.angleJTextField: JTextField = None
-        self.workAreaPropertiesJPanel: JPanel = None
-        self.modifierJPanel: JPanel = None
-        self.upJButton: JButton = None
-        self.jPanel8: JPanel = None
-        self.downJButton: JButton = None
-        self.jPanel7: JPanel = None
-        self.rightJButton: JButton = None
-        self.copyHorizontalJButton: JButton = None
+# Java field initializers run after the base initializer
+proc initFieldsPropertiesJPanel(this: PropertiesJPanel) =
     
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
     
-
-    def set(self, panel: JPanel) -> None:
-        self.workAreaPropertiesJPanel.add(panel)
-        self.repaint()
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def initComponents(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.properties.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.properties.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.properties.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.properties.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.properties.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.properties.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.properties.JTextField import JTextField
-        from org.allbinary.graphics.j2me.workarea.properties.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.properties.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.properties.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.properties.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.properties.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.properties.JButton import JButton
-        from org.allbinary.graphics.j2me.workarea.properties.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.properties.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.properties.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.properties.Font import Font
-        from org.allbinary.graphics.j2me.workarea.properties.Font import Font
-        from org.allbinary.graphics.j2me.workarea.properties.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.properties.Font import Font
-        from org.allbinary.graphics.j2me.workarea.properties.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.properties.Font import Font
-        from org.allbinary.graphics.j2me.workarea.properties.Font import Font
-        from org.allbinary.graphics.j2me.workarea.properties.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.properties.Font import Font
-        from org.allbinary.graphics.j2me.workarea.properties.Font import Font
-        self.workAreaPropertiesJPanel = JPanel()
-        self.modifierJPanel = JPanel()
-        self.copyVerticalJButton = JButton()
-        self.copyHorizontalJButton = JButton()
-        self.rotateJPanel = JPanel()
-        self.rotateJButton = JButton()
-        self.angleJTextField = JTextField()
-        self.jPanel7 = JPanel()
-        self.upJButton = JButton()
-        self.downJButton = JButton()
-        self.jPanel8 = JPanel()
-        self.leftJButton = JButton()
-        self.rightJButton = JButton()
-        self.setLayout(GridLayout(2, 1))
-        self.workAreaPropertiesJPanel.setLayout(GridLayout())
-        self.add(self.workAreaPropertiesJPanel)
-        self.modifierJPanel.setLayout(GridLayout(6, 0))
-        self.copyVerticalJButton.setFont(Font("Dialog", 0, 10))
-        self.copyVerticalJButton.setText("Copy Vertical")
-        self.modifierJPanel.add(self.copyVerticalJButton)
-        self.copyHorizontalJButton.setFont(Font("Dialog", 0, 10))
-        self.copyHorizontalJButton.setText("Copy Horizontal")
-        self.modifierJPanel.add(self.copyHorizontalJButton)
-        self.rotateJPanel.setLayout(GridLayout(1, 2))
-        self.rotateJButton.setFont(Font("Dialog", 0, 10))
-        self.rotateJButton.setText("Rotate")
-        self.rotateJPanel.add(self.rotateJButton)
-        self.angleJTextField.setText("Angle")
-        self.rotateJPanel.add(self.angleJTextField)
-        self.modifierJPanel.add(self.rotateJPanel)
-        self.jPanel7.setLayout(GridLayout(1, 2))
-        self.upJButton.setFont(Font("Dialog", 0, 10))
-        self.upJButton.setText("Up")
-        self.jPanel7.add(self.upJButton)
-        self.downJButton.setFont(Font("Dialog", 0, 10))
-        self.downJButton.setText("Down")
-        self.jPanel7.add(self.downJButton)
-        self.modifierJPanel.add(self.jPanel7)
-        self.jPanel8.setLayout(GridLayout(1, 2))
-        self.leftJButton.setFont(Font("Dialog", 0, 10))
-        self.leftJButton.setText("Left")
-        self.jPanel8.add(self.leftJButton)
-        self.rightJButton.setFont(Font("Dialog", 0, 10))
-        self.rightJButton.setText("Right")
-        self.jPanel8.add(self.rightJButton)
-        self.modifierJPanel.add(self.jPanel8)
-        self.add(self.modifierJPanel)
-# from javax.swing import *
+proc initPropertiesJPanel*(this: PropertiesJPanel) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsPropertiesJPanel()
+        this.initComponents()
 
+proc newPropertiesJPanel*(): PropertiesJPanel =
+    result = PropertiesJPanel()
+    initPropertiesJPanel(result)
+
+method set*(this: PropertiesJPanel, panel: JPanel) =
+        this.workAreaPropertiesJPanel.add(panel)
+        this.repaint()
+
+method initComponents*(this: PropertiesJPanel) =
+        this.workAreaPropertiesJPanel = newJPanel()
+        this.modifierJPanel = newJPanel()
+        this.copyVerticalJButton = newJButton()
+        this.copyHorizontalJButton = newJButton()
+        this.rotateJPanel = newJPanel()
+        this.rotateJButton = newJButton()
+        this.angleJTextField = newJTextField()
+        this.jPanel7 = newJPanel()
+        this.upJButton = newJButton()
+        this.downJButton = newJButton()
+        this.jPanel8 = newJPanel()
+        this.leftJButton = newJButton()
+        this.rightJButton = newJButton()
+        this.setLayout(newGridLayout(2, 1))
+        this.workAreaPropertiesJPanel.setLayout(newGridLayout())
+        this.add(this.workAreaPropertiesJPanel)
+        this.modifierJPanel.setLayout(newGridLayout(6, 0))
+        this.copyVerticalJButton.setFont(newFont("Dialog", 0, 10))
+        this.copyVerticalJButton.setText("Copy Vertical")
+        this.modifierJPanel.add(this.copyVerticalJButton)
+        this.copyHorizontalJButton.setFont(newFont("Dialog", 0, 10))
+        this.copyHorizontalJButton.setText("Copy Horizontal")
+        this.modifierJPanel.add(this.copyHorizontalJButton)
+        this.rotateJPanel.setLayout(newGridLayout(1, 2))
+        this.rotateJButton.setFont(newFont("Dialog", 0, 10))
+        this.rotateJButton.setText("Rotate")
+        this.rotateJPanel.add(this.rotateJButton)
+        this.angleJTextField.setText("Angle")
+        this.rotateJPanel.add(this.angleJTextField)
+        this.modifierJPanel.add(this.rotateJPanel)
+        this.jPanel7.setLayout(newGridLayout(1, 2))
+        this.upJButton.setFont(newFont("Dialog", 0, 10))
+        this.upJButton.setText("Up")
+        this.jPanel7.add(this.upJButton)
+        this.downJButton.setFont(newFont("Dialog", 0, 10))
+        this.downJButton.setText("Down")
+        this.jPanel7.add(this.downJButton)
+        this.modifierJPanel.add(this.jPanel7)
+        this.jPanel8.setLayout(newGridLayout(1, 2))
+        this.leftJButton.setFont(newFont("Dialog", 0, 10))
+        this.leftJButton.setText("Left")
+        this.jPanel8.add(this.leftJButton)
+        this.rightJButton.setFont(newFont("Dialog", 0, 10))
+        this.rightJButton.setText("Right")
+        this.jPanel8.add(this.rightJButton)
+        this.modifierJPanel.add(this.jPanel8)
+        this.add(this.modifierJPanel)
+
+when declared(newPropertiesJPanelHook0):
+    newPropertiesJPanelHook0 = proc (): JPanel = newPropertiesJPanel()
 

@@ -25,6 +25,7 @@ type
 
 proc newRemoteHighScoresSubmissionProcessorFactory*(): RemoteHighScoresSubmissionProcessorFactory
 proc getInstance*(t: typedesc[RemoteHighScoresSubmissionProcessorFactory]): RemoteHighScoresSubmissionProcessorInterface {.discardable.}
+
 import org/allbinary/game/score/remote/RemoteHighScoresSubmissionProcessor as RemoteHighScoresSubmissionProcessorModule
 export RemoteHighScoresSubmissionProcessorModule
 
@@ -36,6 +37,7 @@ proc SINGLETON*(t: typedesc[RemoteHighScoresSubmissionProcessorFactory]): Remote
         RemoteHighScoresSubmissionProcessorFactory_SINGLETONValue = newRemoteHighScoresSubmissionProcessor()
     RemoteHighScoresSubmissionProcessorFactory_SINGLETONValue
 
+
 proc initRemoteHighScoresSubmissionProcessorFactory*(this: RemoteHighScoresSubmissionProcessorFactory) =
     discard
 
@@ -45,4 +47,10 @@ proc newRemoteHighScoresSubmissionProcessorFactory*(): RemoteHighScoresSubmissio
 
 proc getInstance*(t: typedesc[RemoteHighScoresSubmissionProcessorFactory]): RemoteHighScoresSubmissionProcessorInterface {.discardable.} =
         return RemoteHighScoresSubmissionProcessorFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckRemoteHighScoresSubmissionProcessorFactory() {.used.} =
+        discard RemoteHighScoresSubmissionProcessorFactory.getInstance()
+        discard RemoteHighScoresSubmissionProcessorFactory.SINGLETON
+
 

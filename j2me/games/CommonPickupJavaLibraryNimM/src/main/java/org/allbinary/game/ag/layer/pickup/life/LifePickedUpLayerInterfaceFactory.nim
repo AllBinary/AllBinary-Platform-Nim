@@ -39,6 +39,7 @@ proc init*(t: typedesc[LifePickedUpLayerInterfaceFactory])
 method getTotal*(this: LifePickedUpLayerInterfaceFactory): int32 {.base, discardable.}
 proc getInstance*(t: typedesc[LifePickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface {.discardable.}
 method process*(this: LifePickedUpLayerInterfaceFactory, sourceLayerInterface: AllBinaryLayer)
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory as CountedPickedUpLayerInterfaceFactoryModule
@@ -62,6 +63,7 @@ proc pickedUpLayerInterfaceFactoryInterface*(t: typedesc[LifePickedUpLayerInterf
 proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[LifePickedUpLayerInterfaceFactory], value: PickedUpLayerInterfaceFactoryInterface) =
     LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
     LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLifePickedUpLayerInterfaceFactory(this: LifePickedUpLayerInterfaceFactory) =
@@ -87,6 +89,13 @@ proc getInstance*(t: typedesc[LifePickedUpLayerInterfaceFactory]): PickedUpLayer
 
 method process*(this: LifePickedUpLayerInterfaceFactory, sourceLayerInterface: AllBinaryLayer) =
         this.pool.visit(sourceLayerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLifePickedUpLayerInterfaceFactory() {.used.} =
+        LifePickedUpLayerInterfaceFactory.init()
+        discard LifePickedUpLayerInterfaceFactory.getInstance()
+        discard LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
 
 when declared(newLifePickedUpLayerInterfaceFactoryHook0):
     newLifePickedUpLayerInterfaceFactoryHook0 = proc (): PickedUpLayerInterfaceFactory = newLifePickedUpLayerInterfaceFactory()

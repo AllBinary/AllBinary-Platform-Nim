@@ -48,6 +48,7 @@ method setCollidableInferface*(this: CollidableCompositeLayer, collidableInferfa
 method implmentsCollidableInterface*(this: CollidableCompositeLayer): bool {.discardable.}
 method toStringAppend*(this: CollidableCompositeLayer, stringBuffer: StringMaker)
 method toString*(this: CollidableCompositeLayer): string {.discardable.}
+
 import org/allbinary/ai/ArtificialIntelligence as ArtificialIntelligenceModule
 export ArtificialIntelligenceModule
 import org/allbinary/game/collision/CollidableNeverCollideBehaviorFactory as CollidableNeverCollideBehaviorFactoryModule
@@ -73,6 +74,7 @@ proc NULL_COLLIDABLE_COMPOSITE_LAYER*(t: typedesc[CollidableCompositeLayer]): JO
 proc `NULL_COLLIDABLE_COMPOSITE_LAYER=`*(t: typedesc[CollidableCompositeLayer], value: JObject) =
     CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERSet = true
     CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCollidableCompositeLayer(this: CollidableCompositeLayer) =
@@ -117,6 +119,12 @@ method toString*(this: CollidableCompositeLayer): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
         this.toStringAppend(stringBuffer)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCollidableCompositeLayer() {.used.} =
+        discard CollidableCompositeLayer.getNullInstance()
+        discard CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER
+
 
 when declared(newCollidableCompositeLayerHook4):
     newCollidableCompositeLayerHook4 = proc (name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase, collidableBaseBehaviorFactory: CollidableBaseBehaviorFactory): AllBinaryGameLayer = newCollidableCompositeLayer(name, layerInfo, viewPosition, collidableBaseBehaviorFactory)

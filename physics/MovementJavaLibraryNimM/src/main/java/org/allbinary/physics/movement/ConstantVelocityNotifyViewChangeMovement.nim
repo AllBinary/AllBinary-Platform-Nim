@@ -42,6 +42,7 @@ method init*(this: ConstantVelocityNotifyViewChangeMovement, speedBasicDecimal: 
 method moveOutsideRadius*(this: ConstantVelocityNotifyViewChangeMovement, layer: AllBinaryLayer, radius: int64, angle: int32, otherAngle: int32) {.base.}
 method process*(this: ConstantVelocityNotifyViewChangeMovement, layer: AllBinaryGameLayer)
 method stop*(this: ConstantVelocityNotifyViewChangeMovement)
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 

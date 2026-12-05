@@ -1,40 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    PermissionItemsHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newPermissionItemsHelperFactory*(): PermissionItemsHelperFactory
+proc initPermissionItemsHelperFactory*(this: PermissionItemsHelperFactory)
+method getInstance*(this: PermissionItemsHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var PermissionItemsHelperFactory_CLASSNAMEValue: string
+var PermissionItemsHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[PermissionItemsHelperFactory]): string =
+    if not PermissionItemsHelperFactory_CLASSNAMESet:
+        PermissionItemsHelperFactory_CLASSNAMESet = true
+        PermissionItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.PermissionItemsHelper"
+    PermissionItemsHelperFactory_CLASSNAMEValue
+
+var PermissionItemsHelperFactory_FACTORYNAMEValue: string
+var PermissionItemsHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[PermissionItemsHelperFactory]): string =
+    if not PermissionItemsHelperFactory_FACTORYNAMESet:
+        PermissionItemsHelperFactory_FACTORYNAMESet = true
+        PermissionItemsHelperFactory_FACTORYNAMEValue = "PermissionItemsHelperFactory"
+    PermissionItemsHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class PermissionItemsHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.PermissionItemsHelper"
-    FACTORYNAME: str = "PermissionItemsHelperFactory"
-    
+proc initPermissionItemsHelperFactory*(this: PermissionItemsHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newPermissionItemsHelperFactory*(): PermissionItemsHelperFactory =
+    result = PermissionItemsHelperFactory()
+    initPermissionItemsHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: PermissionItemsHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(PermissionItemsHelperFactory.FACTORYNAME, PermissionItemsHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

@@ -1,40 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/TagHelperFactoryInterface as TagHelperFactoryInterfaceModule
+export TagHelperFactoryInterfaceModule
 
-from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
+type
+    CustomItemsRequestHelperFactory* = ref object of TagHelperFactoryInterface
+
+proc newCustomItemsRequestHelperFactory*(): CustomItemsRequestHelperFactory
+proc initCustomItemsRequestHelperFactory*(this: CustomItemsRequestHelperFactory)
+method getInstance*(this: CustomItemsRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+var CustomItemsRequestHelperFactory_CLASSNAMEValue: string
+var CustomItemsRequestHelperFactory_CLASSNAMESet = false
+proc CLASSNAME*(t: typedesc[CustomItemsRequestHelperFactory]): string =
+    if not CustomItemsRequestHelperFactory_CLASSNAMESet:
+        CustomItemsRequestHelperFactory_CLASSNAMESet = true
+        CustomItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomItemsRequestHelper"
+    CustomItemsRequestHelperFactory_CLASSNAMEValue
+
+var CustomItemsRequestHelperFactory_FACTORYNAMEValue: string
+var CustomItemsRequestHelperFactory_FACTORYNAMESet = false
+proc FACTORYNAME*(t: typedesc[CustomItemsRequestHelperFactory]): string =
+    if not CustomItemsRequestHelperFactory_FACTORYNAMESet:
+        CustomItemsRequestHelperFactory_FACTORYNAMESet = true
+        CustomItemsRequestHelperFactory_FACTORYNAMEValue = "CustomItemsRequestHelperFactory"
+    CustomItemsRequestHelperFactory_FACTORYNAMEValue
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import admin/taghelpers/HelperFactory as HelperFactoryModule
+export HelperFactoryModule
 
 
-class CustomItemsRequestHelperFactory(TagHelperFactoryInterface):
-    CLASSNAME: str = "admin.taghelpers.CustomItemsRequestHelper"
-    FACTORYNAME: str = "CustomItemsRequestHelperFactory"
-    
+proc initCustomItemsRequestHelperFactory*(this: CustomItemsRequestHelperFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newCustomItemsRequestHelperFactory*(): CustomItemsRequestHelperFactory =
+    result = CustomItemsRequestHelperFactory()
+    initCustomItemsRequestHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.HelperFactory import HelperFactory
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: CustomItemsRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         return HelperFactory.getInstance(CustomItemsRequestHelperFactory.FACTORYNAME, CustomItemsRequestHelperFactory.CLASSNAME, hashMap, pageContext)
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-
 

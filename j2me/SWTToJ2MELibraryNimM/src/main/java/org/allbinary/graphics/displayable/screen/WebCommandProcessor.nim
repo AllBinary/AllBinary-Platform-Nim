@@ -21,8 +21,8 @@ import java/awt/Desktop as DesktopModule
 export DesktopModule
 import java/net/URI as URIModule
 export URIModule
-import javax/microedition/lcdui/Canvas as CanvasModule
-export CanvasModule
+import javax/microedition/lcdui/Canvas as JQ_javax_microedition_lcdui_CanvasModule
+export JQ_javax_microedition_lcdui_CanvasModule
 import javax/microedition/lcdui/Command as CommandModule
 export CommandModule
 import javax/microedition/lcdui/CommandListener as CommandListenerModule
@@ -42,7 +42,7 @@ type
 
 proc newWebCommandProcessor*(): WebCommandProcessor
 proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.}
-method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.}
+method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: JQ_javax_microedition_lcdui_CanvasModule.Canvas) {.base.}
 
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
@@ -75,7 +75,7 @@ proc newWebCommandProcessor*(): WebCommandProcessor =
 proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.} =
         return WebCommandProcessor.instance
 
-method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.} =
+method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: JQ_javax_microedition_lcdui_CanvasModule.Canvas) {.base.} =
         try:
             if Desktop.isDesktopSupported() and Desktop.getDesktop().isSupported(Desktop.Action.BROWSE):
                 Desktop.getDesktop().browse(newURI(jstr(this.list.removeAt(0))))
@@ -83,4 +83,10 @@ method process*(this: WebCommandProcessor, midletCommandListener: CommandListene
             let e = jToException(jcaught)
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, "process", e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckWebCommandProcessor() {.used.} =
+        discard WebCommandProcessor.getInstance()
+        discard WebCommandProcessor.instance
+
 

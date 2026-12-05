@@ -23,6 +23,7 @@ type
 
 proc newPropertyInitUtil*(): PropertyInitUtil
 proc getInstance*(t: typedesc[PropertyInitUtil], value: int32): PropertyInitUtil {.discardable.}
+
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[PropertyInitUtil]): PropertyInitUtil =
         PropertyInitUtil_instanceValue = newPropertyInitUtil()
     PropertyInitUtil_instanceValue
 
+
 proc initPropertyInitUtil*(this: PropertyInitUtil) =
     discard
 
@@ -50,4 +52,10 @@ proc getInstance*(t: typedesc[PropertyInitUtil], value: int32): PropertyInitUtil
         let logUtil: LogUtil = LogUtil.getInstance()
         logUtil.putF(newStringMaker().append("PropertyInitUtil: ").appendint(value).toString(), logUtil, commonStrings.CONSTRUCTOR)
         return PropertyInitUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckPropertyInitUtil() {.used.} =
+        discard PropertyInitUtil.getInstance(default(int32))
+        discard PropertyInitUtil.instance
+
 

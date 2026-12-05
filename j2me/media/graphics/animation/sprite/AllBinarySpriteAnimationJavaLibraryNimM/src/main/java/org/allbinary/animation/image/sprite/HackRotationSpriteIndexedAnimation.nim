@@ -48,6 +48,7 @@ method setFrame*(this: HackRotationSpriteIndexedAnimation, frame: int32)
 method getFrame*(this: HackRotationSpriteIndexedAnimation): int32 {.discardable.}
 method setSequence*(this: HackRotationSpriteIndexedAnimation, sequence: JArray[int32])
 method getSequence*(this: HackRotationSpriteIndexedAnimation): JArray[int32] {.discardable.}
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule

@@ -28,6 +28,7 @@ type
 proc newAllBinaryEventCircularPool*(max: int32): AllBinaryEventCircularPool
 proc initAllBinaryEventCircularPool*(this: AllBinaryEventCircularPool, max: int32)
 method initAllBinaryEventCircularPool*(this: AllBinaryEventCircularPool, allBinaryEventObjectFactoryInterface: AllBinaryEventObjectFactoryInterface) {.base.}
+
 import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule
 export CircularIndexUtilModule
 

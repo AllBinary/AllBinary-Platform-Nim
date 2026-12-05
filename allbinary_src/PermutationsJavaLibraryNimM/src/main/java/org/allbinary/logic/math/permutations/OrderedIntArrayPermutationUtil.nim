@@ -35,6 +35,7 @@ method swap*(this: OrderedIntArrayPermutationUtil, data: JArray[int32], a: int32
 method factorial*(this: OrderedIntArrayPermutationUtil, dataLength: int32): int64 {.base, discardable.}
 method generate*(this: OrderedIntArrayPermutationUtil, data: JArray[int32], visitor: Visitor) {.base.}
 proc main*(t: typedesc[OrderedIntArrayPermutationUtil], args: JArray[string])
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/math/permutations/IntPermutationVisitor as IntPermutationVisitorModule
@@ -47,6 +48,7 @@ proc instance*(t: typedesc[OrderedIntArrayPermutationUtil]): OrderedIntArrayPerm
         OrderedIntArrayPermutationUtil_instanceSet = true
         OrderedIntArrayPermutationUtil_instanceValue = newOrderedIntArrayPermutationUtil()
     OrderedIntArrayPermutationUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOrderedIntArrayPermutationUtil(this: OrderedIntArrayPermutationUtil) =
@@ -121,4 +123,11 @@ proc main*(t: typedesc[OrderedIntArrayPermutationUtil], args: JArray[string]) =
         echo jstr(ORIGINAL_DATA_LABEL)
         permutationVisitor.print(data, newStringMaker())
         OrderedIntArrayPermutationUtil.getInstance().generate(data, permutationVisitor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckOrderedIntArrayPermutationUtil() {.used.} =
+        discard OrderedIntArrayPermutationUtil.getInstance()
+        OrderedIntArrayPermutationUtil.main(default(JArray[string]))
+        discard OrderedIntArrayPermutationUtil.instance
+
 

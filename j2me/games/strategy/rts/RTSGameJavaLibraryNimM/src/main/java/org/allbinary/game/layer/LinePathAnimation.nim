@@ -54,3 +54,9 @@ proc getInstance*(t: typedesc[LinePathAnimation]): LinePathAnimation {.discardab
 method paint*(this: LinePathAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) {.base.} =
         graphics.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY())
 
+when defined(jStaticCheck):
+    proc jStaticCheckLinePathAnimation() {.used.} =
+        discard LinePathAnimation.getInstance()
+        discard LinePathAnimation.instance
+
+

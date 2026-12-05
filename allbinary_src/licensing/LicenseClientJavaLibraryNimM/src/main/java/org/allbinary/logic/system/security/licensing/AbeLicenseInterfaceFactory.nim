@@ -1,105 +1,137 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterface as AbeLicenseInterfaceModule
+export AbeLicenseInterfaceModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
 
-import datetime
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbeLicenseInterfaceFactory* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        time*: int64
+        check*: bool
+        checkPeriod*: int32
+        abeLicenseInterface*: AbeLicenseInterface
+
+proc newAbeLicenseInterfaceFactory*(): AbeLicenseInterfaceFactory
+proc initAbeLicenseInterfaceFactory*(this: AbeLicenseInterfaceFactory)
+proc getInstance*(t: typedesc[AbeLicenseInterfaceFactory]): AbeLicenseInterfaceFactory {.discardable.}
+method getLicenseInstance*(this: AbeLicenseInterfaceFactory, abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface {.base, discardable.}
+method get*(this: AbeLicenseInterfaceFactory, abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface {.base, discardable.}
+method isTimeToGetKey*(this: AbeLicenseInterfaceFactory): bool {.base, discardable.}
+method setCheck*(this: AbeLicenseInterfaceFactory, check: bool) {.base.}
+method isCheck*(this: AbeLicenseInterfaceFactory): bool {.base, discardable.}
+
+import org/allbinary/logic/system/security/licensing/client/AbeLicenseClient as AbeLicenseClientModule
+export AbeLicenseClientModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/system/security/licensing/AbeNoLicense as AbeNoLicenseModule
+export AbeNoLicenseModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationData as AbeClientInformationDataModule
+export AbeClientInformationDataModule
+
+var AbeLicenseInterfaceFactory_SINGLETONValue: AbeLicenseInterfaceFactory
+var AbeLicenseInterfaceFactory_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[AbeLicenseInterfaceFactory]): AbeLicenseInterfaceFactory =
+    if not AbeLicenseInterfaceFactory_SINGLETONSet:
+        AbeLicenseInterfaceFactory_SINGLETONSet = true
+        AbeLicenseInterfaceFactory_SINGLETONValue = newAbeLicenseInterfaceFactory()
+    AbeLicenseInterfaceFactory_SINGLETONValue
 
 
-class AbeLicenseInterfaceFactory:
-    SINGLETON: AbeLicenseInterfaceFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsAbeLicenseInterfaceFactory(this: AbeLicenseInterfaceFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.time = 0'i64
+    this.check = false
+    this.checkPeriod = 36000000
+    this.abeLicenseInterface = nil
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.time: int = 0
-        self.check: bool = False
-        self.checkPeriod: int = 36000000
-        self.abeLicenseInterface: AbeLicenseInterface = None
-    
-
-    @staticmethod
-    def getInstance() -> AbeLicenseInterfaceFactory:
+proc getInstance*(t: typedesc[AbeLicenseInterfaceFactory]): AbeLicenseInterfaceFactory {.discardable.} =
         return AbeLicenseInterfaceFactory.SINGLETON
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAbeLicenseInterfaceFactory*(this: AbeLicenseInterfaceFactory) =
+        this.initFieldsAbeLicenseInterfaceFactory()
+        discard
 
-    # throws LicensingException
-    def getLicenseInstance(self, abeClientInformation: AbeClientInformationInterface) -> AbeLicenseInterface:
-        if self.isTimeToGetKey():
-            return self.get(abeClientInformation)
+proc newAbeLicenseInterfaceFactory*(): AbeLicenseInterfaceFactory =
+    result = AbeLicenseInterfaceFactory()
+    initAbeLicenseInterfaceFactory(result)
+
+method getLicenseInstance*(this: AbeLicenseInterfaceFactory, abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface {.base, discardable.} =
+        if this.isTimeToGetKey():
+            return this.get(abeClientInformation)
         else:
-            return self.abeLicenseInterface
-    
+            return this.abeLicenseInterface
 
-    # throws LicensingException
-    def get(self, abeClientInformation: AbeClientInformationInterface) -> AbeLicenseInterface:
-        from org.allbinary.logic.system.security.licensing.AbeNoLicense import AbeNoLicense
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationData import AbeClientInformationData
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.logic.system.security.licensing.client.AbeLicenseClient import AbeLicenseClient
+method get*(this: AbeLicenseInterfaceFactory, abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface {.base, discardable.} =
         try:
-            self.logUtil.putF("Getting Keys", self, self.commonStrings.GET)
-            self.abeLicenseInterface = AbeNoLicense.getInstance()
-            licenseClient: AbeLicenseClient = AbeLicenseClient()
-            self.abeLicenseInterface = licenseClient.get(abeClientInformation)
-            if self.abeLicenseInterface is not None:
-                self.logUtil.putF("Default Key: " + str(self.abeLicenseInterface.getKey(AbeClientInformationData.getInstance().KEY)), self, self.commonStrings.GET)
-            return self.abeLicenseInterface
-        except OSError as e:
-            self.logUtil.put("Licensing IO Error", self, self.commonStrings.GET, e)
-            raise LicensingException("License Server Connection Error")
-        except Exception as e:
-            self.logUtil.put("Licensing Failure", self, self.commonStrings.GET, e)
-            raise LicensingException("Unknown License Failure: " + type(self).__module__ + "." + type(self).__qualname__)
-    
+            this.logUtil.putF("Getting Keys", this, this.commonStrings.GET)
+            this.abeLicenseInterface = AbeNoLicense.getInstance()
+            var licenseClient: AbeLicenseClient = newAbeLicenseClient()
+            this.abeLicenseInterface = licenseClient.get(abeClientInformation)
+            if (not jIsNil(this.abeLicenseInterface)):
+                this.logUtil.putF(jstr("Default Key: ") & jstr(this.abeLicenseInterface.getKey(AbeClientInformationData.getInstance().KEY)), this, this.commonStrings.GET)
+            return this.abeLicenseInterface
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "IOException"):
+                let e = jexception
+                this.logUtil.put("Licensing IO Error", this, this.commonStrings.GET, e)
+                raise newLicensingException("License Server Connection Error")
+            else:
+                let e = jexception
+                this.logUtil.put("Licensing Failure", this, this.commonStrings.GET, e)
+                raise newLicensingException(jstr("Unknown License Failure: ") & jstr(jClassName(this)))
 
-    def isTimeToGetKey(self) -> bool:
-        from org.allbinary.logic.system.security.licensing.AbeNoLicense import AbeNoLicense
-        calendar: datetime.datetime = datetime.datetime.now()
-        currentTime: int = calendar.getTimeInMillis()
-        if self.abeLicenseInterface is None or self.abeLicenseInterface == AbeNoLicense.getInstance() or not self.abeLicenseInterface.hasKey() or self.isCheck() or currentTime - self.checkPeriod > self.time:
-            self.abeLicenseInterface = None
-            self.time = currentTime
-            return True
+method isTimeToGetKey*(this: AbeLicenseInterfaceFactory): bool {.base, discardable.} =
+        var calendar: Calendar = Calendar.getInstance()
+        var currentTime: int64 = calendar.getTimeInMillis()
+        if (jIsNil(this.abeLicenseInterface)) or (jSame(this.abeLicenseInterface, AbeNoLicense.getInstance())) or (not this.abeLicenseInterface.hasKey()) or this.isCheck() or currentTime -% int64(this.checkPeriod) > this.time:
+            this.abeLicenseInterface = nil
+            this.time = currentTime
+            return true
         else:
-            return False
-    
+            return false
 
-    def setCheck(self, check: bool) -> None:
-        self.check = check
-    
+method setCheck*(this: AbeLicenseInterfaceFactory, check: bool) {.base.} =
+        this.check = check
 
-    def isCheck(self) -> bool:
-        return self.check
-# from java.io.IOException import IOException
-# from java.util.Calendar import Calendar
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.client.AbeLicenseClient import AbeLicenseClient
-# from org.allbinary.string.CommonStrings import CommonStrings
+method isCheck*(this: AbeLicenseInterfaceFactory): bool {.base, discardable.} =
+        return this.check
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbeLicenseInterfaceFactory() {.used.} =
+        discard AbeLicenseInterfaceFactory.getInstance()
+        discard AbeLicenseInterfaceFactory.SINGLETON
 
-def _AbeLicenseInterfaceFactory_SINGLETON() -> object:
-    return AbeLicenseInterfaceFactory()
-
-lazy_static(AbeLicenseInterfaceFactory, "SINGLETON", _AbeLicenseInterfaceFactory_SINGLETON)
 

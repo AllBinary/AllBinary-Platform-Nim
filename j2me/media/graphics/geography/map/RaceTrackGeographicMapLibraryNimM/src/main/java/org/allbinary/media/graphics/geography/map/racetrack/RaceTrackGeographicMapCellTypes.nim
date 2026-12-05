@@ -75,3 +75,9 @@ proc newRaceTrackGeographicMapCellTypes*(): RaceTrackGeographicMapCellTypes =
     result = RaceTrackGeographicMapCellTypes()
     initRaceTrackGeographicMapCellTypes(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackGeographicMapCellTypes() {.used.} =
+        discard RaceTrackGeographicMapCellTypes.getInstance()
+        discard RaceTrackGeographicMapCellTypes.instance
+
+

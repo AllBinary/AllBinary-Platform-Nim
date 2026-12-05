@@ -31,6 +31,7 @@ proc newScoreHudWidget*(maxscore: int32, location: int32, direction: int32, buff
 proc initScoreHudWidget*(this: ScoreHudWidget, maxscore: int32, location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor)
 proc getInstance*(t: typedesc[ScoreHudWidget], maxscore: int32, location: int32, direction: int32): ScoreHudWidget {.discardable.}
 method updateMeasurement*(this: ScoreHudWidget, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -52,6 +53,11 @@ method updateMeasurement*(this: ScoreHudWidget, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.updateMaxWidth = font.getSize() *% 5
         jSuperStatement(procCall NumberStringHud(this).updateMeasurement(graphics))
+
+when defined(jStaticCheck):
+    proc jStaticCheckScoreHudWidget() {.used.} =
+        discard ScoreHudWidget.getInstance(default(int32), default(int32), default(int32))
+
 
 when declared(newScoreHudWidgetHook5):
     newScoreHudWidgetHook5 = proc (maxscore: int32, location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): NumberStringHud = newScoreHudWidget(maxscore, location, direction, bufferZone, basicColor)

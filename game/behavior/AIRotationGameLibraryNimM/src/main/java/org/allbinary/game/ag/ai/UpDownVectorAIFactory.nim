@@ -33,6 +33,7 @@ type
 
 proc newUpDownVectorAIFactory*(): UpDownVectorAIFactory
 method getInstance*(this: UpDownVectorAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/ag/ai/UpDownVectorAI as UpDownVectorAIModule
 export UpDownVectorAIModule
 

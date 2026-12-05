@@ -42,6 +42,7 @@ proc getInstance*(t: typedesc[BufferedWriterUtil]): BufferedWriterUtil {.discard
 method overwrite*(this: BufferedWriterUtil, path: string, data: string) {.base.}
 method overwrite*(this: BufferedWriterUtil, abFile: AbFile, data: string) {.base.}
 method write*(this: BufferedWriterUtil, abFile: AbFile, data: string) {.base.}
+
 import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
 export AbFileNativeUtilModule
 import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
@@ -56,6 +57,7 @@ proc instance*(t: typedesc[BufferedWriterUtil]): BufferedWriterUtil =
         BufferedWriterUtil_instanceSet = true
         BufferedWriterUtil_instanceValue = newBufferedWriterUtil()
     BufferedWriterUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBufferedWriterUtil(this: BufferedWriterUtil) =
@@ -80,6 +82,7 @@ method overwrite*(this: BufferedWriterUtil, path: string, data: string) {.base.}
         if abFile.exists():
             this.logUtil.putF(jstr(this.REMOVING_OLD) & jstr(path), this, this.commonStrings.CREATE)
             abFile.delete()
+            discard
         else:
             let name: string = AbPathData.getInstance().removeNameFromPath(path)
             let abFileDirectory: AbFile = AbFile.createAbFile(name)
@@ -88,15 +91,16 @@ method overwrite*(this: BufferedWriterUtil, path: string, data: string) {.base.}
             else:
                 let stringBuilder: StringMaker = newStringMaker()
                 this.logUtil.putF(stringBuilder.append(this.commonStrings.CREATE).append(this.commonLabels.COLON_SEP).append(name).toString(), this, this.commonStrings.CREATE)
-                var `result`: bool = abFileDirectory.mkdirs()
+                var jresult: bool = abFileDirectory.mkdirs()
                 stringBuilder.delete(0, stringBuilder.length())
-                this.logUtil.putF(stringBuilder.append(this.commonLabels.RESULT_U).appendboolean(`result`).toString(), this, this.commonStrings.CREATE)
+                this.logUtil.putF(stringBuilder.append(this.commonLabels.RESULT_U).appendboolean(jresult).toString(), this, this.commonStrings.CREATE)
         this.write(abFile, data)
 
 method overwrite*(this: BufferedWriterUtil, abFile: AbFile, data: string) {.base.} =
         if abFile.exists():
             this.logUtil.putF(jstr(this.REMOVING_OLD) & jstr(abFile.getPath()), this, this.commonStrings.CREATE)
             abFile.delete()
+            discard
         else:
             let name: string = AbPathData.getInstance().removeNameFromPath(abFile.getAbsolutePath())
             let abFileDirectory: AbFile = AbFile.createAbFile(name)
@@ -105,9 +109,9 @@ method overwrite*(this: BufferedWriterUtil, abFile: AbFile, data: string) {.base
             else:
                 let stringBuilder: StringMaker = newStringMaker()
                 this.logUtil.putF(stringBuilder.append(this.commonStrings.CREATE).append(this.commonLabels.COLON_SEP).append(name).toString(), this, this.commonStrings.CREATE)
-                var `result`: bool = abFileDirectory.mkdirs()
+                var jresult: bool = abFileDirectory.mkdirs()
                 stringBuilder.delete(0, stringBuilder.length())
-                this.logUtil.putF(stringBuilder.append(this.commonLabels.RESULT_U).appendboolean(`result`).toString(), this, this.commonStrings.CREATE)
+                this.logUtil.putF(stringBuilder.append(this.commonLabels.RESULT_U).appendboolean(jresult).toString(), this, this.commonStrings.CREATE)
         this.write(abFile, data)
 
 method write*(this: BufferedWriterUtil, abFile: AbFile, data: string) {.base.} =
@@ -115,4 +119,10 @@ method write*(this: BufferedWriterUtil, abFile: AbFile, data: string) {.base.} =
         fileOut.write(data, 0, jLength(data))
         fileOut.newLine()
         fileOut.flush()
+
+when defined(jStaticCheck):
+    proc jStaticCheckBufferedWriterUtil() {.used.} =
+        discard BufferedWriterUtil.getInstance()
+        discard BufferedWriterUtil.instance
+
 

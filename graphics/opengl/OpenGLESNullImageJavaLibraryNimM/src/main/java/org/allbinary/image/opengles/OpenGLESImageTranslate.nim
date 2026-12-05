@@ -30,6 +30,7 @@ proc getInstance*(t: typedesc[OpenGLESImageTranslate]): OpenGLESImageTranslate {
 method translate*(this: OpenGLESImageTranslate, gl: GL10, openGLESImage: OpenGLESImage, x: float32, y: float32) {.base.}
 method translate2*(this: OpenGLESImageTranslate, gl: GL10, openGLESImage: OpenGLESImage) {.base.}
 
+
 var OpenGLESImageTranslate_instanceValue: OpenGLESImageTranslate
 var OpenGLESImageTranslate_instanceSet = false
 proc instance*(t: typedesc[OpenGLESImageTranslate]): OpenGLESImageTranslate =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[OpenGLESImageTranslate]): OpenGLESImageTranslate =
         OpenGLESImageTranslate_instanceSet = true
         OpenGLESImageTranslate_instanceValue = newOpenGLESImageTranslate()
     OpenGLESImageTranslate_instanceValue
+
 
 proc initOpenGLESImageTranslate*(this: OpenGLESImageTranslate) =
     discard
@@ -53,4 +55,10 @@ method translate*(this: OpenGLESImageTranslate, gl: GL10, openGLESImage: OpenGLE
 
 method translate2*(this: OpenGLESImageTranslate, gl: GL10, openGLESImage: OpenGLESImage) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESImageTranslate() {.used.} =
+        discard OpenGLESImageTranslate.getInstance()
+        discard OpenGLESImageTranslate.instance
+
 

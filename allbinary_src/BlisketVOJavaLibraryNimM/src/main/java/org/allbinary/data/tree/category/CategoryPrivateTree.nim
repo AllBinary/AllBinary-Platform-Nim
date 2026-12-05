@@ -1,87 +1,90 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/CategoryFactoryInterface as CategoryFactoryInterfaceModule
+export CategoryFactoryInterfaceModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-import threading
+type
+    CategoryPrivateTree* = ref object of JObject
+        logUtil*: LogUtil
+        categoryFactoryInterface*: CategoryFactoryInterface
+
+proc newCategoryPrivateTree*(categoryFactoryInterface: CategoryFactoryInterface): CategoryPrivateTree
+proc initCategoryPrivateTree*(this: CategoryPrivateTree, categoryFactoryInterface: CategoryFactoryInterface)
+method save*(this: CategoryPrivateTree, categoryInterface: CategoryInterface) {.base.}
+method delete*(this: CategoryPrivateTree, categoryInterface: CategoryInterface) {.base.}
+
+import org/allbinary/business/category/CategoryComponent as CategoryComponentModule
+export CategoryComponentModule
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/allbinary/logic/control/crypt/file/CryptFileWriter as CryptFileWriterModule
+export CryptFileWriterModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CategoryPrivateTree:
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.categoryFactoryInterface: CategoryFactoryInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsCategoryPrivateTree(this: CategoryPrivateTree) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, categoryFactoryInterface: CategoryFactoryInterface) -> None:
-        from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.START, self, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")
-        self.categoryFactoryInterface = categoryFactoryInterface
-    
+proc initCategoryPrivateTree*(this: CategoryPrivateTree, categoryFactoryInterface: CategoryFactoryInterface) =
+        this.initFieldsCategoryPrivateTree()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.START, this, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")
+        this.categoryFactoryInterface = categoryFactoryInterface
 
-    # throws Exception
-    def save(self, categoryInterface: CategoryInterface) -> None:
-        with self._lock:
-            return self._save_unlocked(categoryInterface)
+proc newCategoryPrivateTree*(categoryFactoryInterface: CategoryFactoryInterface): CategoryPrivateTree =
+    result = CategoryPrivateTree()
+    initCategoryPrivateTree(result, categoryFactoryInterface)
 
-    def _save_unlocked(self, categoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryComponent import CategoryComponent
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
-        from org.w3c.dom.Document import Document
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Saving Category File: " + str(categoryInterface.getFilePath()), self, "save()")
-        document: Document = CategoryComponent(categoryInterface).toXmlDoc()
-        cryptFileWriter: CryptFileWriter = CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
+method save*(this: CategoryPrivateTree, categoryInterface: CategoryInterface) {.base.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+            this.logUtil.putF(jstr("Saving Category File: ") & jstr(categoryInterface.getFilePath()), this, "save()")
+        var document: Document = newCategoryComponent(categoryInterface).toXmlDoc()
+        var cryptFileWriter: CryptFileWriter = newCryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
         cryptFileWriter.write(categoryInterface.getFilePath(), document)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("end", self, "save()")
-    
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+            this.logUtil.putF("end", this, "save()")
 
-    # throws Exception
-    def delete(self, categoryInterface: CategoryInterface) -> None:
-        with self._lock:
-            return self._delete_unlocked(categoryInterface)
-
-    def _delete_unlocked(self, categoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.logic.io.file.AbFile import AbFile
+method delete*(this: CategoryPrivateTree, categoryInterface: CategoryInterface) {.base.} =
         if categoryInterface.isLeaf():
-            categoryFile: AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
+            var categoryFile: AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
             if categoryFile.delete():
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("Removed: " + str(categoryInterface.getFilePath()), self, "delete(CategoryInterface)")
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtil.putF(jstr("Removed: ") & jstr(categoryInterface.getFilePath()), this, "delete(CategoryInterface)")
         else:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
-# from org.allbinary.business.category.CategoryComponent import CategoryComponent
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtil.putF("Not a leaf unable to remove", this, "delete(CategoryInterface)")
 

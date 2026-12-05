@@ -1,220 +1,229 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LoggingInitInfo* = ref object of JObject
+
+proc newLoggingInitInfo*(): LoggingInitInfo
+proc initLoggingInitInfo*(this: LoggingInitInfo)
+proc getDoc*(t: typedesc[LoggingInitInfo]): Document {.discardable.}
+proc write*(t: typedesc[LoggingInitInfo])
+proc read*(t: typedesc[LoggingInitInfo])
+proc setHasRead*(t: typedesc[LoggingInitInfo], value: bool)
+proc updateIfNeeded*(t: typedesc[LoggingInitInfo])
+method isValid*(this: LoggingInitInfo): bool {.base, discardable.}
+proc set*(t: typedesc[LoggingInitInfo], logConfigInfoVector: BasicArrayList)
+proc get*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.}
+proc getTypeNameList*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.}
+proc getTypeList*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.}
+method getNumberOfLogConfigs*(this: LoggingInitInfo): int32 {.base, discardable.}
+method toString*(this: LoggingInitInfo): string {.discardable.}
+
+var LoggingInitInfo_INITFILENAMEValue: string
+var LoggingInitInfo_INITFILENAMESet = false
+proc INITFILENAME*(t: typedesc[LoggingInitInfo]): string =
+    if not LoggingInitInfo_INITFILENAMESet:
+        LoggingInitInfo_INITFILENAMESet = true
+        LoggingInitInfo_INITFILENAMEValue = "logConfig.xml"
+    LoggingInitInfo_INITFILENAMEValue
+
+var LoggingInitInfo_hasReadValue: bool
+var LoggingInitInfo_hasReadSet = false
+proc hasRead*(t: typedesc[LoggingInitInfo]): bool =
+    if not LoggingInitInfo_hasReadSet:
+        LoggingInitInfo_hasReadSet = true
+        LoggingInitInfo_hasReadValue = false
+    LoggingInitInfo_hasReadValue
+proc `hasRead=`*(t: typedesc[LoggingInitInfo], value: bool) =
+    LoggingInitInfo_hasReadSet = true
+    LoggingInitInfo_hasReadValue = value
+
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/io/AbFileLocalInputStream as AbFileLocalInputStreamModule
+export AbFileLocalInputStreamModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/LogConfigsData as LogConfigsDataModule
+export LogConfigsDataModule
+import org/allbinary/logic/communication/log/config/LogConfigData as LogConfigDataModule
+export LogConfigDataModule
+import org/allbinary/logic/communication/log/config/LogConfig as LogConfigModule
+export LogConfigModule
+
+var LoggingInitInfo_PACKAGEValue: string
+var LoggingInitInfo_PACKAGESet = false
+proc PACKAGE*(t: typedesc[LoggingInitInfo]): string =
+    if not LoggingInitInfo_PACKAGESet:
+        LoggingInitInfo_PACKAGESet = true
+        LoggingInitInfo_PACKAGEValue = PATH_GLOBALS.getInstance().INIT_PATH
+    LoggingInitInfo_PACKAGEValue
+
+var LoggingInitInfo_logConfigInfoListValue: BasicArrayList
+var LoggingInitInfo_logConfigInfoListSet = false
+proc logConfigInfoList*(t: typedesc[LoggingInitInfo]): BasicArrayList =
+    if not LoggingInitInfo_logConfigInfoListSet:
+        LoggingInitInfo_logConfigInfoListSet = true
+        LoggingInitInfo_logConfigInfoListValue = nil
+    LoggingInitInfo_logConfigInfoListValue
+proc `logConfigInfoList=`*(t: typedesc[LoggingInitInfo], value: BasicArrayList) =
+    LoggingInitInfo_logConfigInfoListSet = true
+    LoggingInitInfo_logConfigInfoListValue = value
 
 
-class LoggingInitInfo:
-    INITFILENAME: str = "logConfig.xml"
-    PACKAGE: str = None
-    logConfigInfoList: BasicArrayList = None
-    hasRead: bool = False
-    _lock = threading.RLock()
-    
+proc initLoggingInitInfo*(this: LoggingInitInfo) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newLoggingInitInfo*(): LoggingInitInfo =
+    result = LoggingInitInfo()
+    initLoggingInitInfo(result)
 
-    # throws Exception
-    @staticmethod
-    def getDoc() -> Document:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._getDoc_unlocked()
-
-    @staticmethod
-    def _getDoc_unlocked() -> Document:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.w3c.dom.Document import Document
-        path: str = self.URLGLOBALS.getWebappPath() + LoggingInitInfo.PACKAGE
-        FILEABPATH: AbPath = AbPath(path, LoggingInitInfo.INITFILENAME)
-        file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-        document: Document = DomDocumentHelper.create(AbFileLocalInputStream(file))
+proc getDoc*(t: typedesc[LoggingInitInfo]): Document {.discardable.} =
+        let path: string = jstr(URLGLOBALS.getWebappPath()) & jstr(LoggingInitInfo.PACKAGE)
+        let FILEABPATH: AbPath = newAbPath(path, LoggingInitInfo.INITFILENAME)
+        let file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+        let document: Document = DomDocumentHelper.create(newAbFileLocalInputStream(file))
         return document
-    
 
-    # throws Exception
-    @staticmethod
-    def write() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._write_unlocked()
-
-    @staticmethod
-    def _write_unlocked() -> None:
+proc write*(t: typedesc[LoggingInitInfo]) =
         try:
-            LoggingInitInfo.hasRead = False
-        except Exception as e:
+            LoggingInitInfo.hasRead = false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    @staticmethod
-    def read() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._read_unlocked()
-
-    @staticmethod
-    def _read_unlocked() -> None:
-        from org.allbinary.logic.communication.log.config.LogConfigsData import LogConfigsData
-        from org.allbinary.logic.communication.log.config.LogConfigData import LogConfigData
-        from org.allbinary.logic.communication.log.config.LogConfig import LogConfig
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
+proc read*(t: typedesc[LoggingInitInfo]) =
         try:
-            document: Document = LoggingInitInfo.getDoc()
-            logConfigsNodeList: NodeList = document.getElementsByTagName(LogConfigsData.getInstance().NAME)
-            logConfigsNode: Node = logConfigsNodeList.item(0)
-            logConfigNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(LogConfigData.getInstance().NAME, logConfigsNode.getChildNodes())
-            LoggingInitInfo.logConfigInfoList = BasicArrayListD()
-            size: int = logConfigNodeVector.size()
-            for i in range(0, size):
-                node: Node = logConfigNodeVector.get(i)
-                logConfigInfo: LogConfig = LogConfig(node)
-                LoggingInitInfo.logConfigInfoList.add(logConfigInfo)
-        except Exception as e:
+            let document: Document = LoggingInitInfo.getDoc()
+            let logConfigsNodeList: NodeList = document.getElementsByTagName(LogConfigsData.getInstance().NAME)
+            let logConfigsNode: Node = logConfigsNodeList.item(0)
+            let logConfigNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(LogConfigData.getInstance().NAME, logConfigsNode.getChildNodes())
+            LoggingInitInfo.logConfigInfoList = newBasicArrayListD()
+            let size: int32 = logConfigNodeVector.size()
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    let node: Node = Node(JObject(logConfigNodeVector.get(i)))
+                    var logConfigInfo: LogConfig = newLogConfig(node)
+                    LoggingInitInfo.logConfigInfoList.add(logConfigInfo)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    @staticmethod
-    def setHasRead(value: bool) -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._setHasRead_unlocked(value)
-
-    @staticmethod
-    def _setHasRead_unlocked(value: bool) -> None:
+proc setHasRead*(t: typedesc[LoggingInitInfo], value: bool) =
         LoggingInitInfo.hasRead = value
-    
 
-    # throws Exception
-    @staticmethod
-    def updateIfNeeded() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._updateIfNeeded_unlocked()
-
-    @staticmethod
-    def _updateIfNeeded_unlocked() -> None:
-        if not LoggingInitInfo.hasRead:
+proc updateIfNeeded*(t: typedesc[LoggingInitInfo]) =
+        if (not LoggingInitInfo.hasRead):
             LoggingInitInfo.read()
-            LoggingInitInfo.hasRead = True
-            if LoggingInitInfo.logConfigInfoList is None:
-                raise Exception("Read Failed")
-    
+            LoggingInitInfo.hasRead = true
+            if (jIsNil(LoggingInitInfo.logConfigInfoList)):
+                raise newJException("Exception", "Read Failed")
 
-    def isValid(self) -> bool:
+method isValid*(this: LoggingInitInfo): bool {.base, discardable.} =
         try:
-            return True
-        except Exception as e:
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
-    @staticmethod
-    def set(logConfigInfoVector: BasicArrayList) -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._set_unlocked(logConfigInfoVector)
-
-    @staticmethod
-    def _set_unlocked(logConfigInfoVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc set*(t: typedesc[LoggingInitInfo], logConfigInfoVector: BasicArrayList) =
         LoggingInitInfo.logConfigInfoList = logConfigInfoVector
-    
 
-    # throws Exception
-    @staticmethod
-    def get() -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc get*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.} =
         LoggingInitInfo.updateIfNeeded()
         return LoggingInitInfo.logConfigInfoList
-    
 
-    # throws Exception
-    @staticmethod
-    def getTypeNameList() -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+proc getTypeNameList*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.} =
         LoggingInitInfo.updateIfNeeded()
-        allLogTypeVector: BasicArrayList = BasicArrayListD()
-        size: int = LoggingInitInfo.logConfigInfoList.size()
-        for index in range(0, size):
-            logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList.objectArray[index]
-            logTypeVector: BasicArrayList = logConfigInfo.getTypeVector()
-            if logConfigInfo.isEnabled():
-                allLogTypeVector.addAllList(logTypeVector)
+        var allLogTypeVector: BasicArrayList = newBasicArrayListD()
+        let size: int32 = LoggingInitInfo.logConfigInfoList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                let logConfigInfo: LogConfig = LogConfig(JObject(LoggingInitInfo.logConfigInfoList.objectArray[index]))
+                var logTypeVector: BasicArrayList = logConfigInfo.getTypeVector()
+                if logConfigInfo.isEnabled():
+                    allLogTypeVector.addAllList(logTypeVector)
         return allLogTypeVector
-    
 
-    # throws Exception
-    @staticmethod
-    def getTypeList() -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+proc getTypeList*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.} =
         LoggingInitInfo.updateIfNeeded()
-        allLogTypeVector: BasicArrayList = BasicArrayListD()
-        size: int = LoggingInitInfo.logConfigInfoList.size()
-        for index in range(0, size):
-            logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList.objectArray[index]
-            logTypeVector: BasicArrayList = logConfigInfo.getTypeVector()
-            if logConfigInfo.isEnabled():
-                allLogTypeVector.addAllList(logTypeVector)
+        let allLogTypeVector: BasicArrayList = newBasicArrayListD()
+        let size: int32 = LoggingInitInfo.logConfigInfoList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                let logConfigInfo: LogConfig = LogConfig(JObject(LoggingInitInfo.logConfigInfoList.objectArray[index]))
+                let logTypeVector: BasicArrayList = logConfigInfo.getTypeVector()
+                if logConfigInfo.isEnabled():
+                    allLogTypeVector.addAllList(logTypeVector)
         return allLogTypeVector
-    
 
-    # throws Exception
-    def getNumberOfLogConfigs(self) -> int:
+method getNumberOfLogConfigs*(this: LoggingInitInfo): int32 {.base, discardable.} =
         return LoggingInitInfo.logConfigInfoList.size()
-    
 
-    def toString(self) -> str:
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        from org.w3c.dom.Document import Document
+method toString*(this: LoggingInitInfo): string {.discardable.} =
         try:
-            document: Document = LoggingInitInfo.getDoc()
+            let document: Document = LoggingInitInfo.getDoc()
             return XmlDocumentHelper.toString(document)
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             return "Error"
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.io.AbFileLocalInputStream import AbFileLocalInputStream
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+when defined(jStaticCheck):
+    proc jStaticCheckLoggingInitInfo() {.used.} =
+        discard LoggingInitInfo.getDoc()
+        LoggingInitInfo.write()
+        LoggingInitInfo.read()
+        LoggingInitInfo.setHasRead(default(bool))
+        LoggingInitInfo.updateIfNeeded()
+        LoggingInitInfo.set(default(BasicArrayList))
+        discard LoggingInitInfo.get()
+        discard LoggingInitInfo.getTypeNameList()
+        discard LoggingInitInfo.getTypeList()
+        discard LoggingInitInfo.PACKAGE
+        discard LoggingInitInfo.logConfigInfoList
 
-
-def _LoggingInitInfo_PACKAGE() -> object:
-    from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-    return self.PATH_GLOBALS.getInstance().INIT_PATH
-
-lazy_static(LoggingInitInfo, "PACKAGE", _LoggingInitInfo_PACKAGE)
 

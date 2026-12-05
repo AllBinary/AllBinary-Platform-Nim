@@ -33,6 +33,7 @@ proc initBasicGameResources*(this: BasicGameResources)
 method init*(this: BasicGameResources, ROOT: string, SIZE: JArray[string]) {.base.}
 method append*(this: BasicGameResources, ROOT: string, sizeString: string) {.base.}
 method getString*(this: BasicGameResources): string {.base, discardable.}
+
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
 export GameConfigurationCentralModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -49,6 +50,7 @@ proc stringBuffer*(t: typedesc[BasicGameResources]): StringMaker =
         BasicGameResources_stringBufferSet = true
         BasicGameResources_stringBufferValue = newStringMaker()
     BasicGameResources_stringBufferValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicGameResources(this: BasicGameResources) =
@@ -70,6 +72,7 @@ method init*(this: BasicGameResources, ROOT: string, SIZE: JArray[string]) {.bas
             var scale: int32 = GameConfigurationCentral.getInstance().SCALE.getValue().intValue()
             if scale > 1 and scale -% 1 < SIZE.length:
                 this.append(ROOT, SIZE[scale -% 1])
+                discard
             else:
                 raise newJException("Exception", newStringMaker().append("Invalid Value: ").appendint(scale).toString())
         except CatchableError as jcaught:
@@ -94,4 +97,9 @@ method append*(this: BasicGameResources, ROOT: string, sizeString: string) {.bas
 
 method getString*(this: BasicGameResources): string {.base, discardable.} =
         return GameGraphicsResourceUtil.getInstance().getName()
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicGameResources() {.used.} =
+        discard BasicGameResources.stringBuffer
+
 

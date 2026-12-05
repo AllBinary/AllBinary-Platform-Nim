@@ -35,6 +35,49 @@ cp -R "$source_dir/." "$object_dir/src/"
 order_edges="$object_dir/order-edges.txt"
 cycle_arguments=("$(cygpath -w "$object_dir/src")" "$(cygpath -w "$order_edges")")
 if [ -d "$dependency_dir/src" ]; then
+    # Like javac, the project's own class wins over a dependency's class of the same name (microemu-midp has the real
+    # javax.microedition.midlet.MIDlet, TempMIDP a stand-in): the dependency sources are a copy without those modules, for
+    # NimCycleTypes and the check
+    mkdir -p "$object_dir/dep"
+    cp -R "$dependency_dir/src/." "$object_dir/dep/"
+    while IFS= read -r -d '' own; do
+        rm -f "$object_dir/dep/${own#"$source_dir"/}"
+    done < <(find "$source_dir" -type f -name '*.nim' -print0)
+    # A dependency module that imports one of this project's classes was written against a stand-in (TempMIDP's
+    # EmulatorViewInterface imports javax.microedition.lcdui.Displayable): with the project's class it can be part of a
+    # module cycle of the project (Displayable -> OpenGLESGraphics -> Graphics), which NimCycleTypes only joins inside the
+    # project's sources. Like javac compiling it again against the real class, such modules (and the dependency modules that
+    # import those, to a fixed point) are checked with the project's sources, and written to <output>/src with them (their
+    # types can be in the project's jcycletypes_ modules).
+    # Only a real cycle moves a module: it imports a project module AND a project module (or one moved already) imports it.
+    # A dependency module that only uses a class the project replaces (MicroEmulatorCustom's ChoiceGroupImageFactory used
+    # by midp's ChoiceItem) stays a dependency, like a compiled class for javac.
+    imported_modules="$object_dir/imported-own.txt"
+    find "$object_dir/src" -type f -name '*.nim' | sed -e "s#^$object_dir/src/##" -e 's#\.nim$##' | sort -u > "$imported_modules"
+    own_imports="$object_dir/own-imports.txt"
+    find "$object_dir/src" -type f -name '*.nim' -exec grep -h -E '^import [A-Za-z0-9_/]+ as ' {} + | sed -E 's#^import ([A-Za-z0-9_/]+) as .*#\1#' | sort -u > "$own_imports"
+    moved_dependencies="$object_dir/moved-dependencies.txt"
+    : > "$moved_dependencies"
+    while :; do
+        moved=0
+        while IFS= read -r -d '' dependency; do
+            module="${dependency#"$object_dir/dep/"}"
+            module="${module%.nim}"
+            if grep -qxF "$module" "$own_imports" && grep -E '^import [A-Za-z0-9_/]+ as ' "$dependency" | sed -E 's#^import ([A-Za-z0-9_/]+) as .*#\1#' | grep -qxF -f "$imported_modules"; then
+                mkdir -p "$(dirname "$object_dir/src/$module.nim")"
+                grep -E '^import [A-Za-z0-9_/]+ as ' "$dependency" | sed -E 's#^import ([A-Za-z0-9_/]+) as .*#\1#' >> "$own_imports"
+                mv "$dependency" "$object_dir/src/$module.nim"
+                echo "$module" >> "$imported_modules"
+                echo "$module" >> "$moved_dependencies"
+                moved=1
+            fi
+        done < <(find "$object_dir/dep" -type f -name '*.nim' -print0)
+        [ "$moved" = 1 ] || break
+    done
+    [ -s "$moved_dependencies" ] && echo "Dependency modules checked with the project's sources: $(wc -l < "$moved_dependencies")"
+    dependency_dir="$object_dir/depparent"
+    mkdir -p "$dependency_dir"
+    mv "$object_dir/dep" "$dependency_dir/src"
     cycle_arguments+=("$(cygpath -w "$dependency_dir/src")")
 fi
 if ! java "$cycle_types" "${cycle_arguments[@]}"; then
@@ -76,10 +119,17 @@ aggregate="$short_root/allmodules.nim"
 paths=(--path:"$(cygpath -w "$short_root/r")" --path:"$(cygpath -w "$short_root/s")")
 if [ -d "$dependency_dir/src" ]; then
     cp -R "$dependency_dir/src/." "$short_root/d/"
+    # Like javac, the project's own class wins over a dependency's class of the same name (microemu-midp has the real
+    # javax.microedition.midlet.MIDlet, TempMIDP a stand-in): Nim would otherwise see both modules
+    while IFS= read -r -d '' own; do
+        rm -f "$short_root/d/${own#"$short_root/s/"}"
+    done < <(find "$short_root/s" -type f -name '*.nim' -print0)
     paths+=(--path:"$(cygpath -w "$short_root/d")")
 fi
 
-output="$("$compiler" check --hints:off --warning:UnusedImport:off "${compiler_flags[@]}" "${paths[@]}" "$(cygpath -w "$aggregate")" 2>&1)"
+# Nim s17: -d:jStaticCheck turns on each module's jStaticCheck<Class> proc (converter): it calls every static method and
+# static field getter, so the bodies of these implicitly generic typedesc procs are checked even when nothing calls them
+output="$("$compiler" check --hints:off --warning:UnusedImport:off -d:jStaticCheck "${compiler_flags[@]}" "${paths[@]}" "$(cygpath -w "$aggregate")" 2>&1)"
 status=$?
 echo "$output"
 if [ "$status" = "0" ]; then

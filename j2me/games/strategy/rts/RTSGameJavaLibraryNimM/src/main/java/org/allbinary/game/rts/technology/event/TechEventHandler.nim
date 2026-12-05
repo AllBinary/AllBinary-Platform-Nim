@@ -59,6 +59,12 @@ method process*(this: TechEventHandler, eventObject: AllBinaryEventObject, event
         let techEventListenerInterface: TechEventListenerInterface = (TechEventListenerInterface(JObject(eventListenerInterface)))
         techEventListenerInterface.onTechEvent(eventObject)
 
+when defined(jStaticCheck):
+    proc jStaticCheckTechEventHandler() {.used.} =
+        discard TechEventHandler.getInstance()
+        discard TechEventHandler.eventHandler
+
+
 when declared(newTechEventHandlerHook0):
     newTechEventHandlerHook0 = proc (): BasicEventHandler = newTechEventHandler()
 

@@ -1,50 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
+export ImageModifierUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ModifierBaseProcessor* = ref object of JObject
+
+proc newModifierBaseProcessor*(): ModifierBaseProcessor
+proc getInstance*(t: typedesc[ModifierBaseProcessor]): ModifierBaseProcessor {.discardable.}
+method updateColor*(this: ModifierBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor) {.base.}
+method updateAlpha*(this: ModifierBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, alpha: int32) {.base.}
 
 
-class ModifierBaseProcessor:
-    instance: ModifierBaseProcessor = None
-    
+var ModifierBaseProcessor_instanceValue: ModifierBaseProcessor
+var ModifierBaseProcessor_instanceSet = false
+proc instance*(t: typedesc[ModifierBaseProcessor]): ModifierBaseProcessor =
+    if not ModifierBaseProcessor_instanceSet:
+        ModifierBaseProcessor_instanceSet = true
+        ModifierBaseProcessor_instanceValue = newModifierBaseProcessor()
+    ModifierBaseProcessor_instanceValue
 
-    @staticmethod
-    def getInstance() -> ModifierBaseProcessor:
+
+proc initModifierBaseProcessor*(this: ModifierBaseProcessor) =
+    discard
+
+proc newModifierBaseProcessor*(): ModifierBaseProcessor =
+    result = ModifierBaseProcessor()
+    initModifierBaseProcessor(result)
+
+proc getInstance*(t: typedesc[ModifierBaseProcessor]): ModifierBaseProcessor {.discardable.} =
         return ModifierBaseProcessor.instance
-    
 
-    def updateColor(self, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
-        pass
-    
+method updateColor*(this: ModifierBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor) {.base.} =
+        discard
 
-    def updateAlpha(self, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int, alpha: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
-        pass
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+method updateAlpha*(this: ModifierBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, alpha: int32) {.base.} =
+        discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckModifierBaseProcessor() {.used.} =
+        discard ModifierBaseProcessor.getInstance()
+        discard ModifierBaseProcessor.instance
 
-def _ModifierBaseProcessor_instance() -> object:
-    return ModifierBaseProcessor()
-
-lazy_static(ModifierBaseProcessor, "instance", _ModifierBaseProcessor_instance)
 

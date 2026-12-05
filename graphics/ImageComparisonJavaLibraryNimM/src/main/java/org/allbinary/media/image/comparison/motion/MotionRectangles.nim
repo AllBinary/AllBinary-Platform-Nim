@@ -1,66 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/media/image/comparison/ImageComparisonResult as ImageComparisonResultModule
+export ImageComparisonResultModule
+
+type
+    MotionRectangles* = ref object of JObject
+        name*: string
+        rectangleVector*: BasicArrayList
+        imageComparisonResult*: ImageComparisonResult
+        MAX_PIXEL_DISTANCE_THRESHOLD*: int32
+
+proc newMotionRectangles*(name: string, imageComparisonResult: ImageComparisonResult): MotionRectangles
+proc initMotionRectangles*(this: MotionRectangles, name: string, imageComparisonResult: ImageComparisonResult)
+method getVector*(this: MotionRectangles): BasicArrayList {.base, discardable.}
+method setVector*(this: MotionRectangles, rectangleVector: BasicArrayList) {.base.}
+method getName*(this: MotionRectangles): string {.base, discardable.}
+method getImageComparisonResult*(this: MotionRectangles): ImageComparisonResult {.base, discardable.}
+method setImageComparisonResult*(this: MotionRectangles, imageComparisonResult: ImageComparisonResult) {.base.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-
-class MotionRectangles:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-        self.name: str = None
-        self.rectangleVector: BasicArrayList = None
-        self.imageComparisonResult: ImageComparisonResult = None
-        self.MAX_PIXEL_DISTANCE_THRESHOLD: int = 2
+# Java field initializers run after the base initializer
+proc initFieldsMotionRectangles(this: MotionRectangles) =
     
-
-    def __init__(self, name: str, imageComparisonResult: ImageComparisonResult) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-        self._init_fields()
-        self.name = name
-        self.setImageComparisonResult(imageComparisonResult)
-        self.setVector(BasicArrayListD())
     
-
-    def getVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.rectangleVector
     
+    this.MAX_PIXEL_DISTANCE_THRESHOLD = 2
+    discard
 
-    def setVector(self, rectangleVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.rectangleVector = rectangleVector
-    
+proc initMotionRectangles*(this: MotionRectangles, name: string, imageComparisonResult: ImageComparisonResult) =
+        this.initFieldsMotionRectangles()
+        this.name = name
+        this.setImageComparisonResult(imageComparisonResult)
+        this.setVector(newBasicArrayListD())
 
-    def getName(self) -> str:
-        return self.name
-    
+proc newMotionRectangles*(name: string, imageComparisonResult: ImageComparisonResult): MotionRectangles =
+    result = MotionRectangles()
+    initMotionRectangles(result, name, imageComparisonResult)
 
-    def getImageComparisonResult(self) -> ImageComparisonResult:
-        from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-        return self.imageComparisonResult
-    
+method getVector*(this: MotionRectangles): BasicArrayList {.base, discardable.} =
+        return this.rectangleVector
 
-    def setImageComparisonResult(self, imageComparisonResult: ImageComparisonResult) -> None:
-        from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
-        self.imageComparisonResult = imageComparisonResult
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.media.image.comparison.ImageComparisonResult import ImageComparisonResult
+method setVector*(this: MotionRectangles, rectangleVector: BasicArrayList) {.base.} =
+        this.rectangleVector = rectangleVector
 
+method getName*(this: MotionRectangles): string {.base, discardable.} =
+        return this.name
+
+method getImageComparisonResult*(this: MotionRectangles): ImageComparisonResult {.base, discardable.} =
+        return this.imageComparisonResult
+
+method setImageComparisonResult*(this: MotionRectangles, imageComparisonResult: ImageComparisonResult) {.base.} =
+        this.imageComparisonResult = imageComparisonResult
 

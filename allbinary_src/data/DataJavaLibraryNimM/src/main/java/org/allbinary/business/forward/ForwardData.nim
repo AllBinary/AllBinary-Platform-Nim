@@ -1,43 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.forward
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ForwardData* = ref object of JObject
+        PAGE*: string
+        NAME*: string
+        VALUE*: string
+
+proc newForwardData*(): ForwardData
+proc initForwardData*(this: ForwardData)
+proc getInstance*(t: typedesc[ForwardData]): ForwardData {.discardable.}
 
 
-class ForwardData:
-    instance: ForwardData = None
+var ForwardData_instanceValue: ForwardData
+var ForwardData_instanceSet = false
+proc instance*(t: typedesc[ForwardData]): ForwardData =
+    if not ForwardData_instanceSet:
+        ForwardData_instanceSet = true
+        ForwardData_instanceValue = newForwardData()
+    ForwardData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.PAGE: str = "FORWARD_PAGE"
-        self.NAME: str = "FORWARD_NAME"
-        self.VALUE: str = "FORWARD_VALUE"
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsForwardData(this: ForwardData) =
+    this.PAGE = "FORWARD_PAGE"
+    this.NAME = "FORWARD_NAME"
+    this.VALUE = "FORWARD_VALUE"
+    discard
 
-    @staticmethod
-    def getInstance() -> ForwardData:
+proc initForwardData*(this: ForwardData) =
+        this.initFieldsForwardData()
+        discard
+
+proc newForwardData*(): ForwardData =
+    result = ForwardData()
+    initForwardData(result)
+
+proc getInstance*(t: typedesc[ForwardData]): ForwardData {.discardable.} =
         return ForwardData.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckForwardData() {.used.} =
+        discard ForwardData.getInstance()
+        discard ForwardData.instance
 
-def _ForwardData_instance() -> object:
-    return ForwardData()
-
-lazy_static(ForwardData, "instance", _ForwardData_instance)
 

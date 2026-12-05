@@ -1,281 +1,307 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/FileReader as FileReaderModule
+export FileReaderModule
+import java/io/LineNumberReader as LineNumberReaderModule
+export LineNumberReaderModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/hardware/HardwareInterface as HardwareInterfaceModule
+export HardwareInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/BridgeInterface as BridgeInterfaceModule
+export BridgeInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/CpuInterface as CpuInterfaceModule
+export CpuInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/EthernetInterface as EthernetInterfaceModule
+export EthernetInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/FireWireInterface as FireWireInterfaceModule
+export FireWireInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardDriveControllerInterface as HardDriveControllerInterfaceModule
+export HardDriveControllerInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardDriveInterface as HardDriveInterfaceModule
+export HardDriveInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/MachineAccessControlAddressInterface as MachineAccessControlAddressInterfaceModule
+export MachineAccessControlAddressInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/MediaInterface as MediaInterfaceModule
+export MediaInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/MonitorInterface as MonitorInterfaceModule
+export MonitorInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/UsbInterface as UsbInterfaceModule
+export UsbInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/VideoInterface as VideoInterfaceModule
+export VideoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from org.allbinary.logic.system.hardware.HardwareInterface import HardwareInterface
+type
+    LinuxHardware* = ref object of HardwareInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        componentInterfaceVector*: BasicArrayList
+        videoInterfaceVector*: BasicArrayList
+        hardDriveControllerInterfaceVector*: BasicArrayList
+        cpuInterfaceVector*: BasicArrayList
+        usbInterfaceVector*: BasicArrayList
+        ethernetInterfaceVector*: BasicArrayList
+        multimediaInterfaceVector*: BasicArrayList
+        fireWireInterfaceVector*: BasicArrayList
+        bridgeInterfaceVector*: BasicArrayList
+        hardDriveInterfaceVector*: BasicArrayList
+        macInterfaceVector*: BasicArrayList
+        monitorInterfaceVector*: BasicArrayList
+        NAME*: string
+        MINHARDWARE*: int32
+
+proc newLinuxHardware*(path: string): LinuxHardware
+proc newLinuxHardware*(): LinuxHardware
+proc initLinuxHardware*(this: LinuxHardware, path: string)
+proc initLinuxHardware*(this: LinuxHardware)
+method init*(this: LinuxHardware, filePath: string) {.base.}
+method init*(this: LinuxHardware, lineNumberReader: LineNumberReader, filePath: string) {.base.}
+method getMultimedia*(this: LinuxHardware, index: int32): MediaInterface {.base, discardable.}
+method getBridge*(this: LinuxHardware, index: int32): BridgeInterface {.base, discardable.}
+method getCpu*(this: LinuxHardware, index: int32): CpuInterface {.base, discardable.}
+method getEthernet*(this: LinuxHardware, index: int32): EthernetInterface {.base, discardable.}
+method getFireWire*(this: LinuxHardware, index: int32): FireWireInterface {.base, discardable.}
+method getHardDriveController*(this: LinuxHardware, index: int32): HardDriveControllerInterface {.base, discardable.}
+method getHardDrive*(this: LinuxHardware, index: int32): HardDriveInterface {.base, discardable.}
+method getMachineAccessControlAddress*(this: LinuxHardware, index: int32): MachineAccessControlAddressInterface {.base, discardable.}
+method getMonitor*(this: LinuxHardware, index: int32): MonitorInterface {.base, discardable.}
+method getUsb*(this: LinuxHardware, index: int32): UsbInterface {.base, discardable.}
+method getVideo*(this: LinuxHardware, index: int32): VideoInterface {.base, discardable.}
+method getComponent*(this: LinuxHardware, index: int32): HardwareComponentInterface {.discardable.}
+method toString*(this: LinuxHardware): string {.discardable.}
+method compareTo*(this: LinuxHardware, hardwareInterface: HardwareInterface): bool {.discardable.}
+method difference*(this: LinuxHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.}
+method isNextHardware*(this: LinuxHardware, nextLine: string): bool {.base, discardable.}
+
+var LinuxHardware_PCIFILEValue: string
+var LinuxHardware_PCIFILESet = false
+proc PCIFILE*(t: typedesc[LinuxHardware]): string =
+    if not LinuxHardware_PCIFILESet:
+        LinuxHardware_PCIFILESet = true
+        LinuxHardware_PCIFILEValue = "/proc/pci"
+    LinuxHardware_PCIFILEValue
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/FilePathData as FilePathDataModule
+export FilePathDataModule
+import org/allbinary/logic/io/file/directory/SubDirectory as SubDirectoryModule
+export SubDirectoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/hardware/components/linux/Cpu as CpuModule
+export CpuModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/system/hardware/linux/PCComponentFactory as PCComponentFactoryModule
+export PCComponentFactoryModule
 
 
-class LinuxHardware(HardwareInterface):
-    PCIFILE: str = "/proc/pci"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.componentInterfaceVector: BasicArrayList = None
-        self.videoInterfaceVector: BasicArrayList = None
-        self.hardDriveControllerInterfaceVector: BasicArrayList = None
-        self.cpuInterfaceVector: BasicArrayList = None
-        self.usbInterfaceVector: BasicArrayList = None
-        self.ethernetInterfaceVector: BasicArrayList = None
-        self.multimediaInterfaceVector: BasicArrayList = None
-        self.fireWireInterfaceVector: BasicArrayList = None
-        self.bridgeInterfaceVector: BasicArrayList = None
-        self.hardDriveInterfaceVector: BasicArrayList = None
-        self.macInterfaceVector: BasicArrayList = None
-        self.monitorInterfaceVector: BasicArrayList = None
-        self.NAME: str = "Linux Hardware Profile"
-        self.MINHARDWARE: int = 5
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
+# Java field initializers run after the base initializer
+proc initFieldsLinuxHardware(this: LinuxHardware) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def _constructor1(self, path: str) -> None:
-        self._init_fields()
-        self.init(path)
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    this.NAME = "Linux Hardware Profile"
+    this.MINHARDWARE = 5
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.system.hardware.components.linux.Cpu import Cpu
-        self._init_fields()
-        self.init(LinuxHardware.PCIFILE)
-        if self.componentInterfaceVector.size() < self.MINHARDWARE:
-            raise Exception("Not Enough Data For A Valid License On Linux")
-        cpu: Cpu = Cpu()
-        if cpu is not None:
-            self.cpuInterfaceVector.add(cpu)
-            self.componentInterfaceVector.add(cpu)
+proc initLinuxHardware*(this: LinuxHardware, path: string) =
+        this.initFieldsLinuxHardware()
+        this.init(path)
+
+proc newLinuxHardware*(path: string): LinuxHardware =
+    result = LinuxHardware()
+    initLinuxHardware(result, path)
+
+proc initLinuxHardware*(this: LinuxHardware) =
+        this.initFieldsLinuxHardware()
+        this.init(LinuxHardware.PCIFILE)
+        if this.componentInterfaceVector.size() < this.MINHARDWARE:
+            raise newJException("Exception", "Not Enough Data For A Valid License On Linux")
+        var cpu: Cpu = newCpu()
+        if (not jIsNil(cpu)):
+            this.cpuInterfaceVector.add(cpu)
+            this.componentInterfaceVector.add(cpu)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-            self.logUtil.putF("Hardware Data: " + str(self), self, self.commonStrings.CONSTRUCTOR)
-    
+            this.logUtil.putF(jstr("Hardware Data: ") & jstr(this.toString()), this, this.commonStrings.CONSTRUCTOR)
 
-    # throws Exception
-    def init(self, filePath: str) -> None:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        lineNumberReader: LineNumberReader = None
+proc newLinuxHardware*(): LinuxHardware =
+    result = LinuxHardware()
+    initLinuxHardware(result)
+
+method init*(this: LinuxHardware, filePath: string) {.base.} =
+        var lineNumberReader: LineNumberReader = nil
         try:
-            self.init(lineNumberReader, filePath)
-        except Exception as e:
+            this.init(lineNumberReader, filePath)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                self.logUtil.put("Hardware Data: " + str(self), self, self.commonStrings.CONSTRUCTOR, e)
+                this.logUtil.put(jstr("Hardware Data: ") & jstr(this.toString()), this, this.commonStrings.CONSTRUCTOR, e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def init(self, lineNumberReader: LineNumberReader, filePath: str) -> None:
-        from org.allbinary.logic.system.hardware.linux.PCComponentFactory import PCComponentFactory
-        from org.allbinary.logic.system.hardware.linux.PCComponentFactory import PCComponentFactory
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FilePathData import FilePathData
-        from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method init*(this: LinuxHardware, lineNumberReader: LineNumberReader, filePath: string) {.base.} =
+        var lineNumberReader = lineNumberReader
         try:
-            self.componentInterfaceVector = BasicArrayListD()
-            self.videoInterfaceVector = BasicArrayListD()
-            self.hardDriveControllerInterfaceVector = BasicArrayListD()
-            self.cpuInterfaceVector = BasicArrayListD()
-            self.usbInterfaceVector = BasicArrayListD()
-            self.ethernetInterfaceVector = BasicArrayListD()
-            self.multimediaInterfaceVector = BasicArrayListD()
-            self.fireWireInterfaceVector = BasicArrayListD()
-            self.bridgeInterfaceVector = BasicArrayListD()
-            self.hardDriveInterfaceVector = BasicArrayListD()
-            self.macInterfaceVector = BasicArrayListD()
-            self.monitorInterfaceVector = BasicArrayListD()
-            pciFile: FileReader = FileReader(filePath)
-            lineNumberReader = LineNumberReader(pciFile)
-            if lineNumberReader is None:
-                fileVector: BasicArrayList = SubDirectory.getInstance().search(filePath, AbFile.createAbFile(FilePathData.getInstance().PATH_START))
-                if not fileVector.isEmpty():
-                    file: AbFile = fileVector.get(0)
-                    lineNumberReader = LineNumberReader(FileReader(file.getPath()))
-                if lineNumberReader is None:
-                    raise Exception("No Linux File Data")
-            if lineNumberReader is not None:
+            this.componentInterfaceVector = newBasicArrayListD()
+            this.videoInterfaceVector = newBasicArrayListD()
+            this.hardDriveControllerInterfaceVector = newBasicArrayListD()
+            this.cpuInterfaceVector = newBasicArrayListD()
+            this.usbInterfaceVector = newBasicArrayListD()
+            this.ethernetInterfaceVector = newBasicArrayListD()
+            this.multimediaInterfaceVector = newBasicArrayListD()
+            this.fireWireInterfaceVector = newBasicArrayListD()
+            this.bridgeInterfaceVector = newBasicArrayListD()
+            this.hardDriveInterfaceVector = newBasicArrayListD()
+            this.macInterfaceVector = newBasicArrayListD()
+            this.monitorInterfaceVector = newBasicArrayListD()
+            var pciFile: FileReader = newFileReader(filePath)
+            lineNumberReader = newLineNumberReader(pciFile)
+            if (jIsNil(lineNumberReader)):
+                let fileVector: BasicArrayList = SubDirectory.getInstance().search(filePath, AbFile.createAbFile(FilePathData.getInstance().PATH_START))
+                if (not fileVector.isEmpty()):
+                    let file: AbFile = AbFile(JObject(fileVector.get(0)))
+                    lineNumberReader = newLineNumberReader(newFileReader(file.getPath()))
+                if (jIsNil(lineNumberReader)):
+                    raise newJException("Exception", "No Linux File Data")
+            if (not jIsNil(lineNumberReader)):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                    self.logUtil.putF("PCI File Found", self, self.commonStrings.CONSTRUCTOR)
-                nextLine: str = lineNumberReader.readLine()
-                while nextLine is not None:
-                    if self.isNextHardware(nextLine):
+                    this.logUtil.putF("PCI File Found", this, this.commonStrings.CONSTRUCTOR)
+                var nextLine: string = lineNumberReader.readLine()
+                while (not jIsNil(nextLine)):
+                    if this.isNextHardware(nextLine):
                         break
                     nextLine = lineNumberReader.readLine()
-                while self.isNextHardware(nextLine):
-                    componentData: StringMaker = StringMaker()
+                while this.isNextHardware(nextLine):
+                    var componentData: StringMaker = newStringMaker()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                        self.logUtil.putF("Found Hardware Device: " + str(self.componentInterfaceVector.size()), self, self.commonStrings.CONSTRUCTOR)
+                        this.logUtil.putF(jstr("Found Hardware Device: ") & jstr(this.componentInterfaceVector.size()), this, this.commonStrings.CONSTRUCTOR)
                     componentData.append(nextLine)
                     componentData.append(CommonSeps.getInstance().NEW_LINE)
                     nextLine = lineNumberReader.readLine()
-                    componentType: str = PCComponentFactory.getInstance().getComponentType(nextLine)
-                    while True:
+                    var componentType: string = PCComponentFactory.getInstance().getComponentType(nextLine)
+                    while true:
                         componentData.append(nextLine)
                         componentData.append(CommonSeps.getInstance().NEW_LINE)
                         nextLine = lineNumberReader.readLine()
-                        if nextLine is None or self.isNextHardware(nextLine):
+                        if (jIsNil(nextLine)) or this.isNextHardware(nextLine):
                             break
-                    componentInterface: HardwareComponentInterface = PCComponentFactory.getInstance().getInstance(componentType, str(componentData))
-                    if componentInterface is not None:
-                        self.componentInterfaceVector.add(componentInterface)
+                    var componentInterface: HardwareComponentInterface = PCComponentFactory.getInstance().getInstance(componentType, componentData.toString())
+                    if (not jIsNil(componentInterface)):
+                        this.componentInterfaceVector.add(componentInterface)
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                    self.logUtil.putF("Could not load PCI File", self, self.commonStrings.CONSTRUCTOR)
+                    this.logUtil.putF("Could not load PCI File", this, this.commonStrings.CONSTRUCTOR)
             lineNumberReader.close()
         finally:
-            if lineNumberReader is not None:
+            if (not jIsNil(lineNumberReader)):
                 lineNumberReader.close()
-    
 
-    def getMultimedia(self, index: int) -> MediaInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.MediaInterface import MediaInterface
-        return self.multimediaInterfaceVector.get(index)
-    
+method getMultimedia*(this: LinuxHardware, index: int32): MediaInterface {.base, discardable.} =
+        return MediaInterface(JObject(this.multimediaInterfaceVector.get(index)))
 
-    def getBridge(self, index: int) -> BridgeInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface import BridgeInterface
-        return self.bridgeInterfaceVector.get(index)
-    
+method getBridge*(this: LinuxHardware, index: int32): BridgeInterface {.base, discardable.} =
+        return BridgeInterface(JObject(this.bridgeInterfaceVector.get(index)))
 
-    def getCpu(self, index: int) -> CpuInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.CpuInterface import CpuInterface
-        return self.cpuInterfaceVector.get(index)
-    
+method getCpu*(this: LinuxHardware, index: int32): CpuInterface {.base, discardable.} =
+        return CpuInterface(JObject(this.cpuInterfaceVector.get(index)))
 
-    def getEthernet(self, index: int) -> EthernetInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface import EthernetInterface
-        return self.ethernetInterfaceVector.get(index)
-    
+method getEthernet*(this: LinuxHardware, index: int32): EthernetInterface {.base, discardable.} =
+        return EthernetInterface(JObject(this.ethernetInterfaceVector.get(index)))
 
-    def getFireWire(self, index: int) -> FireWireInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface import FireWireInterface
-        return self.fireWireInterfaceVector.get(index)
-    
+method getFireWire*(this: LinuxHardware, index: int32): FireWireInterface {.base, discardable.} =
+        return FireWireInterface(JObject(this.fireWireInterfaceVector.get(index)))
 
-    def getHardDriveController(self, index: int) -> HardDriveControllerInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface import HardDriveControllerInterface
-        return self.hardDriveControllerInterfaceVector.get(index)
-    
+method getHardDriveController*(this: LinuxHardware, index: int32): HardDriveControllerInterface {.base, discardable.} =
+        return HardDriveControllerInterface(JObject(this.hardDriveControllerInterfaceVector.get(index)))
 
-    def getHardDrive(self, index: int) -> HardDriveInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface import HardDriveInterface
-        return self.hardDriveInterfaceVector.get(index)
-    
+method getHardDrive*(this: LinuxHardware, index: int32): HardDriveInterface {.base, discardable.} =
+        return HardDriveInterface(JObject(this.hardDriveInterfaceVector.get(index)))
 
-    def getMachineAccessControlAddress(self, index: int) -> MachineAccessControlAddressInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface import MachineAccessControlAddressInterface
-        return self.macInterfaceVector.get(index)
-    
+method getMachineAccessControlAddress*(this: LinuxHardware, index: int32): MachineAccessControlAddressInterface {.base, discardable.} =
+        return MachineAccessControlAddressInterface(JObject(this.macInterfaceVector.get(index)))
 
-    def getMonitor(self, index: int) -> MonitorInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface import MonitorInterface
-        return self.monitorInterfaceVector.get(index)
-    
+method getMonitor*(this: LinuxHardware, index: int32): MonitorInterface {.base, discardable.} =
+        return MonitorInterface(JObject(this.monitorInterfaceVector.get(index)))
 
-    def getUsb(self, index: int) -> UsbInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.UsbInterface import UsbInterface
-        return self.usbInterfaceVector.get(index)
-    
+method getUsb*(this: LinuxHardware, index: int32): UsbInterface {.base, discardable.} =
+        return UsbInterface(JObject(this.usbInterfaceVector.get(index)))
 
-    def getVideo(self, index: int) -> VideoInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.VideoInterface import VideoInterface
-        return self.videoInterfaceVector.get(index)
-    
+method getVideo*(this: LinuxHardware, index: int32): VideoInterface {.base, discardable.} =
+        return VideoInterface(JObject(this.videoInterfaceVector.get(index)))
 
-    def getComponent(self, index: int) -> HardwareComponentInterface:
-        from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-        return self.componentInterfaceVector.get(index)
-    
+method getComponent*(this: LinuxHardware, index: int32): HardwareComponentInterface {.discardable.} =
+        return HardwareComponentInterface(JObject(this.componentInterfaceVector.get(index)))
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-        from org.allbinary.string.CommonSeps import CommonSeps
-        hardwareBuffer: StringMaker = StringMaker()
-        size: int = self.componentInterfaceVector.size()
-        for index in range(0, size):
-            componentInterface: HardwareComponentInterface = self.componentInterfaceVector.get(index)
-            hardwareBuffer.append("Component ")
-            hardwareBuffer.appendint(index)
-            hardwareBuffer.append(": \n")
-            hardwareBuffer.append(str(componentInterface))
-            hardwareBuffer.append(CommonSeps.getInstance().NEW_LINE)
-        return str(hardwareBuffer)
+method toString*(this: LinuxHardware): string {.discardable.} =
+        let hardwareBuffer: StringMaker = newStringMaker()
+        let size: int32 = this.componentInterfaceVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var componentInterface: HardwareComponentInterface = HardwareComponentInterface(JObject(this.componentInterfaceVector.get(index)))
+                hardwareBuffer.append("Component ")
+                hardwareBuffer.appendint(index)
+                hardwareBuffer.append(": \n")
+                hardwareBuffer.append(componentInterface.toString())
+                hardwareBuffer.append(CommonSeps.getInstance().NEW_LINE)
+        return hardwareBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method compareTo*(this: LinuxHardware, hardwareInterface: HardwareInterface): bool {.discardable.} =
+        return true
 
-    def compareTo(self, hardwareInterface: HardwareInterface) -> bool:
-        return True
-    
-
-    def difference(self, hardwareInterface: HardwareInterface) -> ABHashtable[object, object]:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
+method difference*(this: LinuxHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.} =
         return StdUtil.getInstance().NULL_TABLE
-    
 
-    def isNextHardware(self, nextLine: str) -> bool:
-        if nextLine is not None:
-            index: int = nextLine.find("Bus")
+method isNextHardware*(this: LinuxHardware, nextLine: string): bool {.base, discardable.} =
+        if (not jIsNil(nextLine)):
+            var index: int32 = jIndexOf(nextLine, "Bus")
             if index >= 0 and index < 4:
-                return True
-        return False
-# from java.io.FileReader import FileReader
-# from java.io.LineNumberReader import LineNumberReader
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FilePathData import FilePathData
-# from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface import BridgeInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.CpuInterface import CpuInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface import EthernetInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface import FireWireInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface import HardDriveControllerInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface import HardDriveInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface import MachineAccessControlAddressInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.MediaInterface import MediaInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface import MonitorInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.UsbInterface import UsbInterface
-# from org.allbinary.logic.system.hardware.components.interfaces.VideoInterface import VideoInterface
-# from org.allbinary.logic.system.hardware.components.linux.Cpu import Cpu
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+                return true
+        return false
 

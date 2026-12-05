@@ -76,3 +76,9 @@ method getAll*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: Bas
             rows = 1
         return this.cellPositionsUtil.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
 
+when defined(jStaticCheck):
+    proc jStaticCheckLayerCoveringCellPositionsUtil() {.used.} =
+        discard LayerCoveringCellPositionsUtil.getInstance()
+        discard LayerCoveringCellPositionsUtil.instance
+
+

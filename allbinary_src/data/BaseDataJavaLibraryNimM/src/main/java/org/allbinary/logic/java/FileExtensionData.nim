@@ -27,6 +27,7 @@ proc newFileExtensionData*(): FileExtensionData
 proc initFileExtensionData*(this: FileExtensionData)
 proc getInstance*(t: typedesc[FileExtensionData]): FileExtensionData {.discardable.}
 
+
 var FileExtensionData_instanceValue: FileExtensionData
 var FileExtensionData_instanceSet = false
 proc instance*(t: typedesc[FileExtensionData]): FileExtensionData =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[FileExtensionData]): FileExtensionData =
         FileExtensionData_instanceSet = true
         FileExtensionData_instanceValue = newFileExtensionData()
     FileExtensionData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFileExtensionData(this: FileExtensionData) =
@@ -51,4 +53,10 @@ proc initFileExtensionData*(this: FileExtensionData) =
 proc newFileExtensionData*(): FileExtensionData =
     result = FileExtensionData()
     initFileExtensionData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckFileExtensionData() {.used.} =
+        discard FileExtensionData.getInstance()
+        discard FileExtensionData.instance
+
 

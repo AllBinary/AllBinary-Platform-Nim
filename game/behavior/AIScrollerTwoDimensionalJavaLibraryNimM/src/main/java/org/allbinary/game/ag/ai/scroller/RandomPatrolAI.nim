@@ -37,6 +37,7 @@ proc initRandomPatrolAI*(this: RandomPatrolAI, hashtable: ABHashtable, ownerLaye
 method updateRandomDistance*(this: RandomPatrolAI) {.base.}
 method processAI*(this: RandomPatrolAI, allBinaryLayerManager: AllBinaryLayerManager)
 method nextDirection*(this: RandomPatrolAI)
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/rand/MyRandomFactory as MyRandomFactoryModule

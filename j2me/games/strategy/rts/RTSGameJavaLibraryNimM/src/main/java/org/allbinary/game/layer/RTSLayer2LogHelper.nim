@@ -86,3 +86,9 @@ method buildingLeft*(this: RTSLayer2LogHelper) {.base.} =
 method buildingRight*(this: RTSLayer2LogHelper) {.base.} =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSLayer2LogHelper() {.used.} =
+        discard RTSLayer2LogHelper.getInstance()
+        discard RTSLayer2LogHelper.instance
+
+

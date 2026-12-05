@@ -35,6 +35,7 @@ method isShowTitleBar*(this: ApplicationConfiguration): bool {.base, discardable
 method setProgressBarView*(this: ApplicationConfiguration, progressBarView: bool) {.base.}
 method isProgressBarView*(this: ApplicationConfiguration): bool {.base, discardable.}
 method toString*(this: ApplicationConfiguration): string {.discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule
@@ -71,6 +72,7 @@ proc `instance=`*(t: typedesc[ApplicationConfiguration], value: JObject) =
     ApplicationConfiguration_instanceSet = true
     ApplicationConfiguration_instanceValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsApplicationConfiguration(this: ApplicationConfiguration) =
     this.logUtil = LogUtil.getInstance()
@@ -90,6 +92,7 @@ proc initApplicationConfiguration*(this: ApplicationConfiguration) =
         try:
             if FileFactory.getInstance().isFile(this.FILE):
                 this.read()
+                discard
             else:
                 this.write()
         except CatchableError as jcaught:
@@ -108,22 +111,28 @@ method read*(this: ApplicationConfiguration) {.base.} =
         var fullScreen: int32 = dataInputStream.readInt()
         if fullScreen == 0:
             this.setFullscreen(false)
+            discard
         elif fullScreen == 1:
             this.setFullscreen(true)
+            discard
         else:
             raise newJException("Exception", "Invalid FullScreen ActivityConfiguration")
         let progressBarView: int32 = dataInputStream.readInt()
         if progressBarView == 0:
             this.setProgressBarView(false)
+            discard
         elif progressBarView == 1:
             this.setProgressBarView(true)
+            discard
         else:
             raise newJException("Exception", "Invalid ProgressBarView ActivityConfiguration")
         let showTitleBar: int32 = dataInputStream.readInt()
         if showTitleBar == 0:
             this.setShowTitleBar(false)
+            discard
         elif showTitleBar == 1:
             this.setShowTitleBar(true)
+            discard
         else:
             raise newJException("Exception", "Invalid ShowTitleBar ActivityConfiguration")
         this.logUtil.putF(jstr("Read Configuration: ") & jstr(this.toString()), this, "read")
@@ -138,14 +147,17 @@ method write*(this: ApplicationConfiguration) {.base.} =
             closeable = dataOutputStream
             if this.isFullscreen():
                 dataOutputStream.writeInt(1)
+                discard
             else:
                 dataOutputStream.writeInt(0)
             if this.isProgressBarView():
                 dataOutputStream.writeInt(1)
+                discard
             else:
                 dataOutputStream.writeInt(0)
             if this.isShowTitleBar():
                 dataOutputStream.writeInt(1)
+                discard
             else:
                 dataOutputStream.writeInt(0)
             dataOutputStream.flush()
@@ -194,4 +206,10 @@ method toString*(this: ApplicationConfiguration): string {.discardable.} =
         stringBuffer.append(" isShowTitleBar: ")
         stringBuffer.appendboolean(this.isShowTitleBar())
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckApplicationConfiguration() {.used.} =
+        discard ApplicationConfiguration.getInstance()
+        discard ApplicationConfiguration.instance
+
 

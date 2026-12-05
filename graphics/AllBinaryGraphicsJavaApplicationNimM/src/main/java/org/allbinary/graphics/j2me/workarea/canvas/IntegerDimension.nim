@@ -1,48 +1,61 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    IntegerDimension* = ref object of JObject
+        width*: int32
+        height*: int32
+
+proc newIntegerDimension*(width: int32, height: int32): IntegerDimension
+proc initIntegerDimension*(this: IntegerDimension, width: int32, height: int32)
+method getWidth*(this: IntegerDimension): int32 {.base, discardable.}
+method setWidth*(this: IntegerDimension, width: int32) {.base.}
+method getHeight*(this: IntegerDimension): int32 {.base, discardable.}
+method setHeight*(this: IntegerDimension, height: int32) {.base.}
 
 
 
-class IntegerDimension:
+# Java field initializers run after the base initializer
+proc initFieldsIntegerDimension(this: IntegerDimension) =
+    this.width = 0
+    this.height = 0
+    discard
 
-    def _init_fields(self) -> None:
-        self.width: int = 0
-        self.height: int = 0
-    
+proc initIntegerDimension*(this: IntegerDimension, width: int32, height: int32) =
+        this.initFieldsIntegerDimension()
+        this.setWidth(width)
+        this.setHeight(height)
 
-    def __init__(self, width: int, height: int) -> None:
-        self._init_fields()
-        self.setWidth(width)
-        self.setHeight(height)
-    
+proc newIntegerDimension*(width: int32, height: int32): IntegerDimension =
+    result = IntegerDimension()
+    initIntegerDimension(result, width, height)
 
-    def getWidth(self) -> int:
-        return self.width
-    
+method getWidth*(this: IntegerDimension): int32 {.base, discardable.} =
+        return this.width
 
-    def setWidth(self, width: int) -> None:
-        self.width = width
-    
+method setWidth*(this: IntegerDimension, width: int32) {.base.} =
+        this.width = width
 
-    def getHeight(self) -> int:
-        return self.height
-    
+method getHeight*(this: IntegerDimension): int32 {.base, discardable.} =
+        return this.height
 
-    def setHeight(self, height: int) -> None:
-        self.height = height
-
+method setHeight*(this: IntegerDimension, height: int32) {.base.} =
+        this.height = height
 

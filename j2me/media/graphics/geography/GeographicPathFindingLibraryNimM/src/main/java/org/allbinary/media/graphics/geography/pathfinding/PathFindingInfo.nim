@@ -96,3 +96,8 @@ method setPathFinder*(this: PathFindingInfo, pathFinder: GeographicPathFinderBas
 method getPathFindingNodeCostInfoFactoryInterface*(this: PathFindingInfo): PathFindingNodeCostInfoFactoryBase {.base, discardable.} =
         return this.pathFindingNodeCostInfoFactoryInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathFindingInfo() {.used.} =
+        discard PathFindingInfo.NULL_PATH_FINDING_INFO
+
+

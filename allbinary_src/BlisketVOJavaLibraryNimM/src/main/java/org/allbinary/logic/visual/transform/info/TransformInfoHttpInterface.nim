@@ -1,41 +1,42 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
 
-from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+type
+    TransformInfoHttpInterface* = ref object of TransformInfoInterface
+
+proc newTransformInfoHttpInterface*(): TransformInfoHttpInterface = TransformInfoHttpInterface()
 
 
-# Java interface
-class TransformInfoHttpInterface(TransformInfoInterface):
-    
 
-    def getWeblisketSession(self) -> WeblisketSessionInterface:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        raise NotImplementedError()
-    
+method getWeblisketSession*(this: TransformInfoHttpInterface): WeblisketSessionInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWeblisketSession")
 
-    def getPageContext(self) -> PageContext:
-        raise NotImplementedError()
-    
+method getPageContext*(this: TransformInfoHttpInterface): PageContext {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPageContext")
 
-    def getPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-
+method getPropertiesHashMap*(this: TransformInfoHttpInterface): HashMap {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPropertiesHashMap")
 

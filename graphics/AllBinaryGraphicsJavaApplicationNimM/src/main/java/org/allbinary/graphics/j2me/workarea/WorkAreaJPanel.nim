@@ -1,488 +1,489 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import java/util/EventListener as EventListenerModule
+export EventListenerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/LinkedList as LinkedListModule
+export LinkedListModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasJPanel as CanvasJPanelModule
+export CanvasJPanelModule
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEvent as MyCanvasEventModule
+export MyCanvasEventModule
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventListener as MyCanvasEventListenerModule
+export MyCanvasEventListenerModule
+import org/allbinary/graphics/j2me/workarea/properties/PropertiesJPanel as PropertiesJPanelModule
+export PropertiesJPanelModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import java/awt/GridBagConstraints as GridBagConstraintsModule
+export GridBagConstraintsModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
+import java/awt/event/KeyAdapter as KeyAdapterModule
+export KeyAdapterModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaJPanel_Anon_initComponents_1 as WorkAreaJPanel_Anon_initComponents_1Module
+export WorkAreaJPanel_Anon_initComponents_1Module
+import org/allbinary/graphics/j2me/workarea/WorkAreaJPanelInterface as WorkAreaJPanelInterfaceModule
+export WorkAreaJPanelInterfaceModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaJTreeJPanel as WorkAreaJTreeJPanelModule
+export WorkAreaJTreeJPanelModule
+import org/allbinary/graphics/j2me/workarea/Dimension as DimensionModule
+export DimensionModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaDom as WorkAreaDomModule
+export WorkAreaDomModule
 
-import time
-import threading
-# from java.util.EventListener import EventListener
-from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventListener import MyCanvasEventListener
-from org.allbinary.graphics.j2me.workarea.JPanel import JPanel
-from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
+type
+    WorkAreaJPanel* = ref object of JPanel
+        logUtil*: LogUtil
+        canvasJPanelList*: LinkedList
+        canvasHolderJPanel*: JPanel
+        name*: string
+        selectedFrame*: int32
+        propertiesJPanel*: PropertiesJPanel
+        workAreaJTreeJPanel*: WorkAreaJTreeJPanel
+        isPlaying*: bool
+        innerJPanel*: JPanel
+
+converter jAsWorkAreaJPanelInterface*(value: WorkAreaJPanel): WorkAreaJPanelInterface = cast[WorkAreaJPanelInterface](value)
+converter jAsKeyListener*(value: WorkAreaJPanel): KeyListener = cast[KeyListener](value)
+converter jAsMyCanvasEventListener*(value: WorkAreaJPanel): MyCanvasEventListener = cast[MyCanvasEventListener](value)
+converter jAsEventListener*(value: WorkAreaJPanel): EventListener = cast[EventListener](value)
+proc newWorkAreaJPanel*(name: string, dimension: Dimension, x: int32, y: int32): WorkAreaJPanel
+proc newWorkAreaJPanel*(workAreaDom: WorkAreaDom, dimension: Dimension): WorkAreaJPanel
+proc initWorkAreaJPanel*(this: WorkAreaJPanel, name: string, dimension: Dimension, x: int32, y: int32)
+proc initWorkAreaJPanel*(this: WorkAreaJPanel, workAreaDom: WorkAreaDom, dimension: Dimension)
+method initMyComponents*(this: WorkAreaJPanel, dimension: Dimension)
+method getCanvasHashMap*(this: WorkAreaJPanel): HashMap {.discardable.}
+method play*(this: WorkAreaJPanel)
+method stop*(this: WorkAreaJPanel)
+method isPlaying*(this: WorkAreaJPanel): bool {.discardable.}
+method getName*(this: WorkAreaJPanel): string {.discardable.}
+method setName*(this: WorkAreaJPanel, value: string)
+method disableCanvas*(this: WorkAreaJPanel)
+method enableCanvas*(this: WorkAreaJPanel)
+method deselect*(this: WorkAreaJPanel)
+method select*(this: WorkAreaJPanel)
+method changeZoom*(this: WorkAreaJPanel, factor: int32)
+method getCurrentFrame*(this: WorkAreaJPanel): CanvasJPanel {.discardable.}
+method initDuplicate*(this: WorkAreaJPanel, newCanvasJPanel: CanvasJPanel)
+method duplicate*(this: WorkAreaJPanel, treeNode: MutableTreeNode)
+method autoRotate*(this: WorkAreaJPanel, increments: int32, totalAngle: int32)
+method explodeAll*(this: WorkAreaJPanel)
+method autoExplode*(this: WorkAreaJPanel, numberOfFrames: int32, explodeType: int32)
+method autoMirror*(this: WorkAreaJPanel)
+method select*(this: WorkAreaJPanel, index: int32)
+method select*(this: WorkAreaJPanel, treeNode: MutableTreeNode)
+proc getDocument*(t: typedesc[WorkAreaJPanel]): Document {.discardable.}
+method toDocument*(this: WorkAreaJPanel): Document {.discardable.}
+method initComponents*(this: WorkAreaJPanel)
+method innerJPanelKeyReleased*(this: WorkAreaJPanel, evt: KeyEvent)
+method innerJPanelKeyPressed*(this: WorkAreaJPanel, evt: KeyEvent)
+method innerJPanelKeyTyped*(this: WorkAreaJPanel, evt: KeyEvent)
+method keyPressed*(this: WorkAreaJPanel, keyEvent: KeyEvent)
+method keyReleased*(this: WorkAreaJPanel, keyEvent: KeyEvent)
+method keyTyped*(this: WorkAreaJPanel, keyEvent: KeyEvent)
+method delete*(this: WorkAreaJPanel, evt: MyCanvasEvent)
+method duplicate*(this: WorkAreaJPanel, evt: MyCanvasEvent)
+method select*(this: WorkAreaJPanel, evt: MyCanvasEvent)
+method rotate*(this: WorkAreaJPanel, evt: MyCanvasEvent)
+method explode*(this: WorkAreaJPanel, evt: MyCanvasEvent)
+method autoExplode*(this: WorkAreaJPanel, evt: MyCanvasEvent)
+method center*(this: WorkAreaJPanel)
+method center*(this: WorkAreaJPanel, evt: MyCanvasEvent)
+method run*(this: WorkAreaJPanel)
+
+import org/allbinary/dom/DomHelper as DomHelperModule
+export DomHelperModule
+import org/allbinary/graphics/j2me/StatusFactory as StatusFactoryModule
+export StatusFactoryModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasDom as CanvasDomModule
+export CanvasDomModule
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventService as MyCanvasEventServiceModule
+export MyCanvasEventServiceModule
+import org/allbinary/graphics/j2me/workarea/tools/ToolJPanel as ToolJPanelModule
+export ToolJPanelModule
+import org/allbinary/log/LOGGING as LOGGINGModule
+export LOGGINGModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/system/hardware/components/Component as ComponentModule
+export ComponentModule
+import org/allbinary/graphics/j2me/workarea/GridBagLayout as GridBagLayoutModule
+export GridBagLayoutModule
+
+var WorkAreaJPanel_documentValue: Document
+var WorkAreaJPanel_documentSet = false
+proc document*(t: typedesc[WorkAreaJPanel]): Document =
+    if not WorkAreaJPanel_documentSet:
+        WorkAreaJPanel_documentSet = true
+        WorkAreaJPanel_documentValue = nil
+    WorkAreaJPanel_documentValue
+proc `document=`*(t: typedesc[WorkAreaJPanel], value: Document) =
+    WorkAreaJPanel_documentSet = true
+    WorkAreaJPanel_documentValue = value
 
 
-class WorkAreaJPanel(JPanel, WorkAreaJPanelInterface, MyCanvasEventListener, EventListener, object):
-    document: Document = None
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel import PropertiesJPanel
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.canvasJPanelList: LinkedList = None
-        self.canvasHolderJPanel: JPanel = None
-        self.name: str = None
-        self.selectedFrame: int = 0
-        self.propertiesJPanel: PropertiesJPanel = None
-        self.workAreaJTreeJPanel: WorkAreaJTreeJPanel = None
-        self.isPlaying: bool = False
-        self.innerJPanel: JPanel = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 4:
-            self._constructor4(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsWorkAreaJPanel(this: WorkAreaJPanel) =
+    this.logUtil = LogUtil.getInstance()
     
+    
+    this.name = ""
+    this.selectedFrame = 0
+    
+    
+    this.isPlaying = false
+    
+    discard
 
-    def _constructor4(self, name: str, dimension: Dimension, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        super().__init__()
-        self._init_fields()
+proc initWorkAreaJPanel*(this: WorkAreaJPanel, name: string, dimension: Dimension, x: int32, y: int32) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsWorkAreaJPanel()
         try:
-            self.initComponents()
-            self.name = name
-            self.initMyComponents(dimension)
-            self.workAreaJTreeJPanel = WorkAreaJTreeJPanel(self.name)
-            canvasJPanel: CanvasJPanel = CanvasJPanel(self.workAreaJTreeJPanel, self.getSize(), x, y)
-            self.canvasJPanelList.add(canvasJPanel)
-            self.selectedFrame = 0
-            self.propertiesJPanel.set(self.workAreaJTreeJPanel)
-            self.canvasHolderJPanel.add(canvasJPanel)
-        except Exception as e:
+            this.initComponents()
+            this.name = name
+            this.initMyComponents(dimension)
+            this.workAreaJTreeJPanel = newWorkAreaJTreeJPanel(this.name)
+            var canvasJPanel: CanvasJPanel = newCanvasJPanel(this.workAreaJTreeJPanel, this.getSize(), x, y)
+            this.canvasJPanelList.add(canvasJPanel)
+            this.selectedFrame = 0
+            this.propertiesJPanel.set(this.workAreaJTreeJPanel)
+            this.canvasHolderJPanel.add(Component(JObject(canvasJPanel)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    def _constructor2(self, workAreaDom: WorkAreaDom, dimension: Dimension) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        from org.allbinary.log.LOGGING import LOGGING
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Node import Node
-        super().__init__()
-        self._init_fields()
+proc newWorkAreaJPanel*(name: string, dimension: Dimension, x: int32, y: int32): WorkAreaJPanel =
+    result = WorkAreaJPanel()
+    initWorkAreaJPanel(result, name, dimension, x, y)
+
+proc initWorkAreaJPanel*(this: WorkAreaJPanel, workAreaDom: WorkAreaDom, dimension: Dimension) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsWorkAreaJPanel()
         try:
-            self.initComponents()
-            self.name = workAreaDom.getName()
-            self.initMyComponents(dimension)
-            canvasNodeList: BasicArrayList = workAreaDom.getCanvasNodes()
-            numberOfFrames: int = canvasNodeList.size()
-            for index in range(0, numberOfFrames):
-                node: Node = canvasNodeList.get(index)
-                canvasJPanel: CanvasJPanel = CanvasJPanel(self.workAreaJTreeJPanel, self.getSize(), CanvasDom(node))
-                self.canvasJPanelList.add(canvasJPanel)
-            self.selectedFrame = 0
-            self.canvasHolderJPanel.add(self.getCurrentFrame())
-            self.propertiesJPanel.set(self.workAreaJTreeJPanel)
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.LOADINGERROR):
-                self.logUtil.put("Constructor Error", self, "WorkAreaJPanel", e)
+            this.initComponents()
+            this.name = workAreaDom.getName()
+            this.initMyComponents(dimension)
+            var canvasNodeList: BasicArrayList = workAreaDom.getCanvasNodes()
+            var numberOfFrames: int32 = canvasNodeList.size()
+            block:
+                var index: int32 = 0
+                while index < numberOfFrames:
+                    defer: index = index +% 1
+                    var node: Node = Node(JObject(canvasNodeList.get(index)))
+                    var canvasJPanel: CanvasJPanel = newCanvasJPanel(this.workAreaJTreeJPanel, this.getSize(), newCanvasDom(node))
+                    this.canvasJPanelList.add(canvasJPanel)
+            this.selectedFrame = 0
+            this.canvasHolderJPanel.add(Component(JObject(this.getCurrentFrame())))
+            this.propertiesJPanel.set(this.workAreaJTreeJPanel)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.LOADINGERROR):
+                this.logUtil.put("Constructor Error", this, "WorkAreaJPanel", e)
             raise e
-    
 
-    def initMyComponents(self, dimension: Dimension) -> None:
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
-        from org.allbinary.graphics.j2me.workarea.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.GridBagLayout import GridBagLayout
-        from org.allbinary.graphics.j2me.workarea.GridBagConstraints import GridBagConstraints
-        from org.allbinary.graphics.j2me.workarea.GridBagConstraints import GridBagConstraints
-        from org.allbinary.graphics.j2me.workarea.GridBagConstraints import GridBagConstraints
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
-        from org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel import PropertiesJPanel
-        from org.allbinary.graphics.j2me.workarea.tools.ToolJPanel import ToolJPanel
-        self.workAreaJTreeJPanel = WorkAreaJTreeJPanel(self.name)
-        self.canvasHolderJPanel = JPanel()
-        self.canvasHolderJPanel.setSize(dimension)
-        self.canvasHolderJPanel.setLayout(GridLayout(1, 1))
-        self.setSize(dimension)
-        self.canvasJPanelList = LinkedList()
-        gridBagLayout: GridBagLayout = GridBagLayout()
-        gridBagConstraints: GridBagConstraints = GridBagConstraints()
-        self.innerJPanel.setLayout(gridBagLayout)
+proc newWorkAreaJPanel*(workAreaDom: WorkAreaDom, dimension: Dimension): WorkAreaJPanel =
+    result = WorkAreaJPanel()
+    initWorkAreaJPanel(result, workAreaDom, dimension)
+
+method initMyComponents*(this: WorkAreaJPanel, dimension: Dimension) =
+        this.workAreaJTreeJPanel = newWorkAreaJTreeJPanel(this.name)
+        this.canvasHolderJPanel = newJPanel()
+        this.canvasHolderJPanel.setSize(dimension)
+        this.canvasHolderJPanel.setLayout(newGridLayout(1, 1))
+        this.setSize(dimension)
+        this.canvasJPanelList = newLinkedList()
+        var gridBagLayout: GridBagLayout = newGridBagLayout()
+        var gridBagConstraints: GridBagConstraints = newGridBagConstraints()
+        this.innerJPanel.setLayout(gridBagLayout)
         gridBagConstraints.gridx = 0
         gridBagConstraints.gridy = 0
         gridBagConstraints.gridwidth = 1
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH
+        gridBagConstraints.fill = GridBagConstraints.BOTH
         gridBagConstraints.weightx = .05
         gridBagConstraints.weighty = .05
-        toolJPanel: ToolJPanel = ToolJPanel()
+        var toolJPanel: ToolJPanel = newToolJPanel()
         gridBagLayout.setConstraints(toolJPanel, gridBagConstraints)
-        self.innerJPanel.add(toolJPanel)
-        gridBagConstraints = GridBagConstraints()
+        this.innerJPanel.add(toolJPanel)
+        gridBagConstraints = newGridBagConstraints()
         gridBagConstraints.gridx = 1
         gridBagConstraints.gridy = 0
         gridBagConstraints.gridwidth = 6
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH
+        gridBagConstraints.fill = GridBagConstraints.BOTH
         gridBagConstraints.weightx = 1
         gridBagConstraints.weighty = 1
-        gridBagLayout.setConstraints(self.canvasHolderJPanel, gridBagConstraints)
-        self.innerJPanel.add(self.canvasHolderJPanel)
-        gridBagConstraints = GridBagConstraints()
+        gridBagLayout.setConstraints(this.canvasHolderJPanel, gridBagConstraints)
+        this.innerJPanel.add(this.canvasHolderJPanel)
+        gridBagConstraints = newGridBagConstraints()
         gridBagConstraints.gridx = 8
         gridBagConstraints.gridy = 0
-        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH
+        gridBagConstraints.gridwidth = GridBagConstraints.REMAINDER
+        gridBagConstraints.fill = GridBagConstraints.BOTH
         gridBagConstraints.weightx = .1
         gridBagConstraints.weighty = .1
-        self.propertiesJPanel = PropertiesJPanel()
-        gridBagLayout.setConstraints(self.propertiesJPanel, gridBagConstraints)
-        self.innerJPanel.add(self.propertiesJPanel)
-        MyCanvasEventService.addListener(self)
-    
+        this.propertiesJPanel = newPropertiesJPanel()
+        gridBagLayout.setConstraints(this.propertiesJPanel, gridBagConstraints)
+        this.innerJPanel.add(this.propertiesJPanel)
+        MyCanvasEventService.addListener(MyCanvasEventListener(JObject(this)))
 
-    def getCanvasHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        from org.allbinary.logic.StdUtil import StdUtil
-        canvasJPanelHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        size: int = self.canvasJPanelList.size()
-        for index in range(0, size):
-            canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(index)
-            canvasJPanelHashMap.put(canvasJPanel.getTreeNode(), int(index))
+method getCanvasHashMap*(this: WorkAreaJPanel): HashMap {.discardable.} =
+        let canvasJPanelHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        let size: int32 = this.canvasJPanelList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                let canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.canvasJPanelList.get(index)))
+                canvasJPanelHashMap.put(canvasJPanel.getTreeNode(), index)
         return canvasJPanelHashMap
-    
 
-    def play(self) -> None:
-        with self._lock:
-            return self._play_unlocked()
+method play*(this: WorkAreaJPanel) =
+        this.isPlaying = true
 
-    def _play_unlocked(self) -> None:
-        self.isPlaying = True
-    
+method stop*(this: WorkAreaJPanel) =
+        this.isPlaying = false
 
-    def stop(self) -> None:
-        with self._lock:
-            return self._stop_unlocked()
+method isPlaying*(this: WorkAreaJPanel): bool {.discardable.} =
+        return this.isPlaying
 
-    def _stop_unlocked(self) -> None:
-        self.isPlaying = False
-    
+method getName*(this: WorkAreaJPanel): string {.discardable.} =
+        return this.name
 
-    def isPlaying(self) -> bool:
-        with self._lock:
-            return self._isPlaying_unlocked()
+method setName*(this: WorkAreaJPanel, value: string) =
+        this.name = value
 
-    def _isPlaying_unlocked(self) -> bool:
-        return self.isPlaying
-    
+method disableCanvas*(this: WorkAreaJPanel) =
+        this.canvasHolderJPanel.removeAll()
 
-    def getName(self) -> str:
-        return self.name
-    
+method enableCanvas*(this: WorkAreaJPanel) =
+        this.canvasHolderJPanel.add(Component(JObject(this.getCurrentFrame())))
 
-    def setName(self, value: str) -> None:
-        self.name = value
-    
+method deselect*(this: WorkAreaJPanel) =
+        jSuperStatement(procCall JPanel(this).setVisible(false))
 
-    def disableCanvas(self) -> None:
-        self.canvasHolderJPanel.removeAll()
-    
-
-    def enableCanvas(self) -> None:
-        self.canvasHolderJPanel.add(self.getCurrentFrame())
-    
-
-    def deselect(self) -> None:
-        super().setVisible(False)
-    
-
-    def select(self) -> None:
-        super().setVisible(True)
-        if self.canvasHolderJPanel.getComponentCount() == 1:
-            component: Component = self.canvasHolderJPanel.getComponent(0)
-            if component is not None:
+method select*(this: WorkAreaJPanel) =
+        jSuperStatement(procCall JPanel(this).setVisible(true))
+        if this.canvasHolderJPanel.getComponentCount() == 1:
+            let component: Component = this.canvasHolderJPanel.getComponent(0)
+            if (not jIsNil(component)):
                 component.repaint()
-    
 
-    def changeZoom(self, factor: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        size: int = self.canvasJPanelList.size()
-        for index in range(0, size):
-            canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(index)
-            canvasJPanel.getGrid().setZoom(canvasJPanel.getGrid().getZoom() + factor)
-    
+method changeZoom*(this: WorkAreaJPanel, factor: int32) =
+        let size: int32 = this.canvasJPanelList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.canvasJPanelList.get(index)))
+                canvasJPanel.getGrid().setZoom(canvasJPanel.getGrid().getZoom() +% factor)
 
-    def getCurrentFrame(self) -> CanvasJPanel:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        return self.canvasJPanelList.get(self.selectedFrame)
-    
+method getCurrentFrame*(this: WorkAreaJPanel): CanvasJPanel {.discardable.} =
+        return CanvasJPanel(JObject(this.canvasJPanelList.get(this.selectedFrame)))
 
-    def initDuplicate(self, newCanvasJPanel: CanvasJPanel) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        if newCanvasJPanel is not None:
-            self.canvasJPanelList.add(newCanvasJPanel)
-            self.select(self.canvasJPanelList.size() - 1)
-    
+method initDuplicate*(this: WorkAreaJPanel, newCanvasJPanel: CanvasJPanel) =
+        if (not jIsNil(newCanvasJPanel)):
+            this.canvasJPanelList.add(newCanvasJPanel)
+            this.select(this.canvasJPanelList.size() -% 1)
 
-    # throws Exception
-    def duplicate(self, treeNode: MutableTreeNode) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        canvasJPanelHashMap: HashMap = self.getCanvasHashMap()
+method duplicate*(this: WorkAreaJPanel, treeNode: MutableTreeNode) =
+        var canvasJPanelHashMap: HashMap = this.getCanvasHashMap()
         if canvasJPanelHashMap.containsKey(treeNode):
-            frameInteger: int = canvasJPanelHashMap.get(treeNode)
-            canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(int(frameInteger))
-            self.initDuplicate(canvasJPanel.duplicate())
-    
+            var frameInteger: int32 = jUnboxInteger(canvasJPanelHashMap.get(treeNode))
+            var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.canvasJPanelList.get(frameInteger.intValue())))
+            this.initDuplicate(canvasJPanel.duplicate())
 
-    # throws Exception
-    def autoRotate(self, increments: int, totalAngle: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        incrementAngle: int = (int(totalAngle / increments))
-        for index in range(1, increments):
-            canvasJPanel: CanvasJPanel = self.getCurrentFrame()
-            newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.setAngle(incrementAngle * index)
-            self.initDuplicate(newCanvasJPanel)
-    
+method autoRotate*(this: WorkAreaJPanel, increments: int32, totalAngle: int32) =
+        var incrementAngle: int32 = (totalAngle div increments)
+        block:
+            var index: int32 = 1
+            while index < increments:
+                defer: index = index +% 1
+                var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.getCurrentFrame()))
+                var newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
+                newCanvasJPanel.setAngle(float64(incrementAngle *% index))
+                this.initDuplicate(newCanvasJPanel)
 
-    def explodeAll(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        canvasJPanel: CanvasJPanel = self.getCurrentFrame()
+method explodeAll*(this: WorkAreaJPanel) =
+        var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.getCurrentFrame()))
         canvasJPanel.explodeAll()
-    
 
-    # throws Exception
-    def autoExplode(self, numberOfFrames: int, explodeType: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        for index in range(1, numberOfFrames):
-            canvasJPanel: CanvasJPanel = self.getCurrentFrame()
-            newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.explode(index + 1, explodeType)
-            self.initDuplicate(newCanvasJPanel)
-    
+method autoExplode*(this: WorkAreaJPanel, numberOfFrames: int32, explodeType: int32) =
+        block:
+            var index: int32 = 1
+            while index < numberOfFrames:
+                defer: index = index +% 1
+                var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.getCurrentFrame()))
+                var newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
+                newCanvasJPanel.explode(index +% 1, explodeType)
+                this.initDuplicate(newCanvasJPanel)
 
-    # throws Exception
-    def autoMirror(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        canvasJPanel: CanvasJPanel = self.getCurrentFrame()
-        newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
+method autoMirror*(this: WorkAreaJPanel) =
+        var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.getCurrentFrame()))
+        var newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
         newCanvasJPanel.mirror()
-        self.initDuplicate(newCanvasJPanel)
-    
+        this.initDuplicate(newCanvasJPanel)
 
-    # Java overloaded method: Python keeps the last definition
-    def select(self, index: int) -> None:
-        with self._lock:
-            return self._select_unlocked(index)
-
-    def _select_unlocked(self, index: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        if index < self.canvasJPanelList.size():
-            canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(index)
-            if canvasJPanel is not None:
-                self.canvasHolderJPanel.removeAll()
-                self.canvasHolderJPanel.add(canvasJPanel)
-                self.selectedFrame = index
+method select*(this: WorkAreaJPanel, index: int32) =
+        if index < this.canvasJPanelList.size():
+            var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.canvasJPanelList.get(index)))
+            if (not jIsNil(canvasJPanel)):
+                this.canvasHolderJPanel.removeAll()
+                this.canvasHolderJPanel.add(canvasJPanel)
+                this.selectedFrame = index
                 canvasJPanel.changed()
-                self.canvasHolderJPanel.repaint()
+                this.canvasHolderJPanel.repaint()
                 canvasJPanel.repaint()
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def select(self, treeNode: MutableTreeNode) -> None:
-        from java.util.HashMap import HashMap
-        canvasJPanelHashMap: HashMap = self.getCanvasHashMap()
-        frameInteger: int = canvasJPanelHashMap.get(treeNode)
-        if frameInteger is not None:
-            self.select(int(frameInteger))
-    
+method select*(this: WorkAreaJPanel, treeNode: MutableTreeNode) =
+        var canvasJPanelHashMap: HashMap = this.getCanvasHashMap()
+        var frameInteger: int32 = jUnboxInteger(canvasJPanelHashMap.get(treeNode))
+        if (not jIsNil(frameInteger)):
+            this.select(frameInteger.intValue())
 
-    @staticmethod
-    def getDocument() -> Document:
-        from org.w3c.dom.Document import Document
+proc getDocument*(t: typedesc[WorkAreaJPanel]): Document {.discardable.} =
         return WorkAreaJPanel.document
-    
 
-    # throws Exception
-    def toDocument(self) -> Document:
-        from org.allbinary.graphics.j2me.workarea.WorkAreaDom import WorkAreaDom
-        from org.allbinary.graphics.j2me.workarea.WorkAreaDom import WorkAreaDom
-        from org.allbinary.graphics.j2me.workarea.WorkAreaDom import WorkAreaDom
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method toDocument*(this: WorkAreaJPanel): Document {.discardable.} =
         WorkAreaJPanel.document = DomHelper.getInstance().createDocument()
-        workAreaNode: Node = WorkAreaJPanel.document.createElement(WorkAreaDom.WORKAREA)
-        nameNode: Node = WorkAreaJPanel.document.createElement(WorkAreaDom.NAME)
-        nameTextNode: Node = WorkAreaJPanel.document.createTextNode(self.name)
+        var workAreaNode: Node = WorkAreaJPanel.document.createElement(WorkAreaDom.WORKAREA)
+        var nameNode: Node = WorkAreaJPanel.document.createElement(WorkAreaDom.NAME)
+        var nameTextNode: Node = WorkAreaJPanel.document.createTextNode(this.name)
         nameNode.appendChild(nameTextNode)
-        framesNode: Node = WorkAreaJPanel.document.createElement(WorkAreaDom.FRAMES)
-        size: int = self.canvasJPanelList.size()
-        for index in range(0, size):
-            canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(index)
-            framesNode.appendChild(canvasJPanel.toDom())
+        var framesNode: Node = WorkAreaJPanel.document.createElement(WorkAreaDom.FRAMES)
+        let size: int32 = this.canvasJPanelList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.canvasJPanelList.get(index)))
+                framesNode.appendChild(canvasJPanel.toDom())
         workAreaNode.appendChild(nameNode)
         workAreaNode.appendChild(framesNode)
         WorkAreaJPanel.document.appendChild(workAreaNode)
         return WorkAreaJPanel.document
-    
 
-    def initComponents(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.JPanel import JPanel
-        from org.allbinary.graphics.j2me.workarea.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.workarea.KeyAdapter import KeyAdapter
-        self.innerJPanel = JPanel()
-        self.setLayout(GridLayout(1, 1))
-        self.innerJPanel.addKeyListener((KeyAdapter()  # Java anonymous class body:
-#             
-# 
-#             def keyTyped(self, evt: KeyEvent) -> None:
-#                 self.innerJPanelKeyTyped(evt)
-#             
-# 
-#             def keyPressed(self, evt: KeyEvent) -> None:
-#                 self.innerJPanelKeyPressed(evt)
-#             
-# 
-#             def keyReleased(self, evt: KeyEvent) -> None:
-#                 self.innerJPanelKeyReleased(evt)
-))
-        self.add(self.innerJPanel)
-    
+method initComponents*(this: WorkAreaJPanel) =
+        this.innerJPanel = newJPanel()
+        this.setLayout(newGridLayout(1, 1))
+        this.innerJPanel.addKeyListener(newWorkAreaJPanel_Anon_initComponents_1(this))
+        this.add(this.innerJPanel)
 
-    def innerJPanelKeyReleased(self, evt: KeyEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
+method innerJPanelKeyReleased*(this: WorkAreaJPanel, evt: KeyEvent) =
         StatusFactory.getInstance().setStatus("Key Pressed1")
-    
 
-    def innerJPanelKeyPressed(self, evt: KeyEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
+method innerJPanelKeyPressed*(this: WorkAreaJPanel, evt: KeyEvent) =
         StatusFactory.getInstance().setStatus("Key Pressed2")
-    
 
-    def innerJPanelKeyTyped(self, evt: KeyEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
+method innerJPanelKeyTyped*(this: WorkAreaJPanel, evt: KeyEvent) =
         StatusFactory.getInstance().setStatus("Key Pressed3")
-    
 
-    def keyPressed(self, keyEvent: KeyEvent) -> None:
-        self.getCurrentFrame().keyPressed(keyEvent)
-    
+method keyPressed*(this: WorkAreaJPanel, keyEvent: KeyEvent) =
+        this.getCurrentFrame().keyPressed(keyEvent)
 
-    def keyReleased(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyReleased*(this: WorkAreaJPanel, keyEvent: KeyEvent) =
+        discard
 
-    def keyTyped(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyTyped*(this: WorkAreaJPanel, keyEvent: KeyEvent) =
+        discard
 
-    def delete(self, evt: MyCanvasEvent) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        canvasJPanelHashMap: HashMap = self.getCanvasHashMap()
+method delete*(this: WorkAreaJPanel, evt: MyCanvasEvent) =
+        var canvasJPanelHashMap: HashMap = this.getCanvasHashMap()
         if canvasJPanelHashMap.containsKey(evt.getTreeNode()):
-            self.canvasHolderJPanel.removeAll()
-            frameInt: int = canvasJPanelHashMap.get(evt.getTreeNode())
-            self.canvasJPanelList.remove(int(frameInt))
-            self.select(int(frameInt))
-    
+            this.canvasHolderJPanel.removeAll()
+            var frameInt: int32 = jUnboxInteger(canvasJPanelHashMap.get(evt.getTreeNode()))
+            this.canvasJPanelList.remove(frameInt.intValue())
+            this.select(frameInt.intValue())
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def duplicate(self, evt: MyCanvasEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        self.duplicate(evt.getTreeNode())
-    
+method duplicate*(this: WorkAreaJPanel, evt: MyCanvasEvent) =
+        this.duplicate(evt.getTreeNode())
 
-    # Java overloaded method: Python keeps the last definition
-    def select(self, evt: MyCanvasEvent) -> None:
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        self.select(evt.getTreeNode())
+method select*(this: WorkAreaJPanel, evt: MyCanvasEvent) =
+        this.select(evt.getTreeNode())
         StatusFactory.getInstance().setStatus("Frame Selected")
-    
 
-    def rotate(self, evt: MyCanvasEvent) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        canvasJPanelHashMap: HashMap = self.getCanvasHashMap()
-        treeNode: MutableTreeNode = evt.getTreeNode()
-        frameInt: int = canvasJPanelHashMap.get(evt.getTreeNode())
-        canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(int(frameInt))
-        if canvasJPanel is not None:
+method rotate*(this: WorkAreaJPanel, evt: MyCanvasEvent) =
+        var canvasJPanelHashMap: HashMap = this.getCanvasHashMap()
+        var treeNode: MutableTreeNode = evt.getTreeNode()
+        var frameInt: int32 = jUnboxInteger(canvasJPanelHashMap.get(evt.getTreeNode()))
+        var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.canvasJPanelList.get(frameInt.intValue())))
+        if (not jIsNil(canvasJPanel)):
             canvasJPanel.addAngle(evt.getAngle())
-            self.select(int(frameInt))
+            this.select(frameInt.intValue())
         StatusFactory.getInstance().setStatus("Canvas Rotated")
-    
 
-    def explode(self, evt: MyCanvasEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        self.explodeAll()
-    
+method explode*(this: WorkAreaJPanel, evt: MyCanvasEvent) =
+        this.explodeAll()
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def autoExplode(self, evt: MyCanvasEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        self.autoExplode(10, 0)
-    
+method autoExplode*(this: WorkAreaJPanel, evt: MyCanvasEvent) =
+        this.autoExplode(10, 0)
 
-    # throws Exception
-    def center(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        canvasJPanel: CanvasJPanel = self.getCurrentFrame()
+method center*(this: WorkAreaJPanel) =
+        var canvasJPanel: CanvasJPanel = CanvasJPanel(JObject(this.getCurrentFrame()))
         canvasJPanel.center()
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def center(self, evt: MyCanvasEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        self.center()
-    
+method center*(this: WorkAreaJPanel, evt: MyCanvasEvent) =
+        this.center()
 
-    def run(self) -> None:
+method run*(this: WorkAreaJPanel) =
         try:
-            while True:
-                if self.isPlaying():
-                    size: int = self.canvasJPanelList.size()
-                    for index in range(0, size):
-                        if not self.isPlaying():
-                            break
-                        self.select(index)
-                        time.sleep((100) / 1000)
+            while true:
+                if this.isPlaying():
+                    let size: int32 = this.canvasJPanelList.size()
+                    block:
+                        var index: int32 = 0
+                        while index < size:
+                            defer: index = index +% 1
+                            if (not this.isPlaying()):
+                                break
+                            this.select(index)
+                            JThread.sleep(100)
                 else:
-                    time.sleep((500) / 1000)
-                time.sleep((250) / 1000)
-        except Exception as e:
-            pass
-# from java.awt import *
-# from java.util.HashMap import HashMap
-# from java.util.LinkedList import LinkedList
-# from javax.swing import *
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
-# from org.allbinary.dom.DomHelper import DomHelper
-# from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
-# from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-# from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-# from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-# from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
-# from org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel import PropertiesJPanel
-# from org.allbinary.graphics.j2me.workarea.tools.ToolJPanel import ToolJPanel
-# from org.allbinary.log.LOGGING import LOGGING
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+                    JThread.sleep(500)
+                JThread.sleep(250)
+        except CatchableError as jcaught:
+            discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckWorkAreaJPanel() {.used.} =
+        discard WorkAreaJPanel.getDocument()
+        discard WorkAreaJPanel.document
+
+
+when declared(newWorkAreaJPanelHook4):
+    newWorkAreaJPanelHook4 = proc (name: string, dimension: Dimension, x: int32, y: int32): JPanel = newWorkAreaJPanel(name, dimension, x, y)
+
+when declared(newWorkAreaJPanelHook2):
+    newWorkAreaJPanelHook2 = proc (workAreaDom: WorkAreaDom, dimension: Dimension): JPanel = newWorkAreaJPanel(workAreaDom, dimension)
 

@@ -1,75 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/FileNotFoundException as FileNotFoundExceptionModule
+export FileNotFoundExceptionModule
+import android/content/Context as ContextModule
+export ContextModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileFactory* = ref object of JObject
+        context*: Context
+
+proc newFileFactory*(context: Context): FileFactory
+proc initFileFactory*(this: FileFactory, context: Context)
+proc getInstance*(t: typedesc[FileFactory]): FileFactory {.discardable.}
+method isFile*(this: FileFactory, path: string): bool {.base, discardable.}
+method getContext*(this: FileFactory): Context {.base, discardable.}
+method getFile*(this: FileFactory, filePath: string): AbFile {.base, discardable.}
+method getInstance*(this: FileFactory, file: AbFile, childFilePath: string): AbFile {.base, discardable.}
+
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+
+var FileFactory_SINGLETONValue: FileFactory
+var FileFactory_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[FileFactory]): FileFactory =
+    if not FileFactory_SINGLETONSet:
+        FileFactory_SINGLETONSet = true
+        FileFactory_SINGLETONValue = newFileFactory(ResourceUtil.getInstance().getContext())
+    FileFactory_SINGLETONValue
 
 
-class FileFactory:
-    SINGLETON: FileFactory = None
-
-    def _init_fields(self) -> None:
-        from android.content.Context import Context
-        self.context: Context = None
+# Java field initializers run after the base initializer
+proc initFieldsFileFactory(this: FileFactory) =
     
+    discard
 
-    def __init__(self, context: Context) -> None:
-        from android.content.Context import Context
-        self._init_fields()
-        self.context = context
-    
+proc initFileFactory*(this: FileFactory, context: Context) =
+        this.initFieldsFileFactory()
+        this.context = context
 
-    @staticmethod
-    def getInstance() -> FileFactory:
+proc newFileFactory*(context: Context): FileFactory =
+    result = FileFactory()
+    initFileFactory(result, context)
+
+proc getInstance*(t: typedesc[FileFactory]): FileFactory {.discardable.} =
         return FileFactory.SINGLETON
-    
 
-    # throws Exception
-    def isFile(self, path: str) -> bool:
+method isFile*(this: FileFactory, path: string): bool {.base, discardable.} =
         try:
-            self.context.openFileInput(path)
-            return True
-        except FileNotFoundException as e:
-            return False
-    
+            this.context.openFileInput(path)
+            return true
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "FileNotFoundException"):
+                let e = jexception
+                return false
+            else:
+                raise jcaught
 
-    def getContext(self) -> Context:
-        from android.content.Context import Context
-        return self.context
-    
+method getContext*(this: FileFactory): Context {.base, discardable.} =
+        return this.context
 
-    # throws Exception
-    def getFile(self, filePath: str) -> AbFile:
-        from org.allbinary.logic.io.file.AbFile import AbFile
+method getFile*(this: FileFactory, filePath: string): AbFile {.base, discardable.} =
         return AbFile.createAbFileFromRawPath(filePath)
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, file: AbFile, childFilePath: str) -> AbFile:
-        from org.allbinary.logic.io.file.AbFile import AbFile
+method getInstance*(this: FileFactory, file: AbFile, childFilePath: string): AbFile {.base, discardable.} =
         return AbFile.createAbFileWithChild(file, childFilePath)
-# from java.io.FileNotFoundException import FileNotFoundException
-# from android.content.Context import Context
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileFactory() {.used.} =
+        discard FileFactory.getInstance()
+        discard FileFactory.SINGLETON
 
-def _FileFactory_SINGLETON() -> object:
-    from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-    return FileFactory(ResourceUtil.getInstance().getContext())
-
-lazy_static(FileFactory, "SINGLETON", _FileFactory_SINGLETON)
 

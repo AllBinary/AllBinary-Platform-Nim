@@ -51,6 +51,7 @@ method setInitialScale*(this: BaseImageAnimationFactory, scaleProperties: ScaleP
 method getAnimationFactoryInitializationVisitorP*(this: BaseImageAnimationFactory): AnimationFactoryInitializationVisitor {.base, discardable.}
 method getScalePropertiesP*(this: BaseImageAnimationFactory): ScaleProperties {.base, discardable.}
 method toString*(this: BaseImageAnimationFactory): string {.discardable.}
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -101,8 +102,9 @@ method getSequenceArray*(this: BaseImageAnimationFactory): JArray[int32] {.base,
 method setInitialScale*(this: BaseImageAnimationFactory, scaleProperties: ScaleProperties) =
         this.scaleProperties = scaleProperties
         if this.scaleProperties.shouldScale:
-            this.scaleProperties.scaleWidth = jToInt32(float64((float32(this.animationFactoryInitializationVisitor.width) * this.scaleProperties.scaleX)))
-            this.scaleProperties.scaleHeight = jToInt32(float64((float32(this.animationFactoryInitializationVisitor.height) * this.scaleProperties.scaleY)))
+            this.scaleProperties.scaleWidth = jToInt32(float64((float32(float32(this.animationFactoryInitializationVisitor.width)) * this.scaleProperties.scaleX)))
+            this.scaleProperties.scaleHeight = jToInt32(float64((float32(float32(this.animationFactoryInitializationVisitor.height)) * this.scaleProperties.scaleY)))
+            discard
         else:
             discard
 
@@ -122,4 +124,9 @@ method toString*(this: BaseImageAnimationFactory): string {.discardable.} =
         stringBuffer.append(commonSeps.SPACE)
         stringBuffer.append(this.animationFactoryInitializationVisitor.toString())
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckBaseImageAnimationFactory() {.used.} =
+        discard BaseImageAnimationFactory.createFactoryBase(default(Image), default(JArray[int32]), default(int32), default(int32), default(AnimationBehaviorFactory))
+
 

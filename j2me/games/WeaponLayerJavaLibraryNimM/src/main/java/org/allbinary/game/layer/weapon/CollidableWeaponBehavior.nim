@@ -46,6 +46,7 @@ method collideInterface*(this: CollidableWeaponBehavior, ownerLayer: CollidableC
 method getCollisionTypeWith*(this: CollidableWeaponBehavior, layerInterface: AllBinaryLayer): CollisionType {.discardable.}
 method isCollided*(this: CollidableWeaponBehavior): bool {.base, discardable.}
 method setCollided*(this: CollidableWeaponBehavior, collided: bool) {.base.}
+
 import org/allbinary/game/collision/CollidableHelperFactory as CollidableHelperFactoryModule
 export CollidableHelperFactoryModule
 import org/allbinary/game/collision/CollisionTypeFactory as CollisionTypeFactoryModule
@@ -65,6 +66,7 @@ proc NULL_COLLIDABLE_WEAPON_BEHAVIOR*(t: typedesc[CollidableWeaponBehavior]): JO
 proc `NULL_COLLIDABLE_WEAPON_BEHAVIOR=`*(t: typedesc[CollidableWeaponBehavior], value: JObject) =
     CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORSet = true
     CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCollidableWeaponBehavior(this: CollidableWeaponBehavior) =
@@ -124,6 +126,12 @@ method isCollided*(this: CollidableWeaponBehavior): bool {.base, discardable.} =
 
 method setCollided*(this: CollidableWeaponBehavior, collided: bool) {.base.} =
         this.collided = collided
+
+when defined(jStaticCheck):
+    proc jStaticCheckCollidableWeaponBehavior() {.used.} =
+        discard CollidableWeaponBehavior.getNullInstance()
+        discard CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR
+
 
 when declared(newCollidableWeaponBehaviorHook1):
     newCollidableWeaponBehaviorHook1 = proc (collidable: bool): CollidableDestroyableDamageableBehavior = newCollidableWeaponBehavior(collidable)

@@ -26,6 +26,7 @@ type
 proc newDemoCanvasProgressUtil*(): DemoCanvasProgressUtil
 proc showProgress*(t: typedesc[DemoCanvasProgressUtil], demoCanvas: DemoCanvas)
 proc showProgressOptionallyInTheBackground*(t: typedesc[DemoCanvasProgressUtil], demoCanvas: DemoCanvas, background: bool)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
@@ -54,4 +55,10 @@ proc showProgressOptionallyInTheBackground*(t: typedesc[DemoCanvasProgressUtil],
         paintableArray[1] = demoCanvas.getDefaultPaintableInterface()
         demoCanvas.setDefaultPaintableInterface(newPaintableComposite(paintableArray))
         demoCanvas.setPaintableInterface(demoCanvas.getDefaultPaintableInterface())
+
+when defined(jStaticCheck):
+    proc jStaticCheckDemoCanvasProgressUtil() {.used.} =
+        DemoCanvasProgressUtil.showProgress(default(DemoCanvas))
+        DemoCanvasProgressUtil.showProgressOptionallyInTheBackground(default(DemoCanvas), default(bool))
+
 

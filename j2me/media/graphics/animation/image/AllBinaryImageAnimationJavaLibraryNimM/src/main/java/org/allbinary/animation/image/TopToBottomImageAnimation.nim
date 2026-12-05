@@ -38,6 +38,7 @@ method previousFrame*(this: TopToBottomImageAnimation)
 method setFrame*(this: TopToBottomImageAnimation, index: int32)
 method update*(this: TopToBottomImageAnimation) {.base.}
 method paintXY*(this: TopToBottomImageAnimation, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -64,6 +65,7 @@ proc newTopToBottomImageAnimation*(image: Image, sequenceArray: JArray[int32], a
 method nextFrame*(this: TopToBottomImageAnimation) =
         if this.getSequence()[0] == -1:
             jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+            discard
         else:
             jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
         this.update()
@@ -71,6 +73,7 @@ method nextFrame*(this: TopToBottomImageAnimation) =
 method previousFrame*(this: TopToBottomImageAnimation) =
         if this.getSequence()[0] == -1:
             jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+            discard
         else:
             jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
         this.update()

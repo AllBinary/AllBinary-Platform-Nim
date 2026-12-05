@@ -27,6 +27,7 @@ proc newErrorData*(): ErrorData
 proc initErrorData*(this: ErrorData)
 proc getInstance*(t: typedesc[ErrorData]): ErrorData {.discardable.}
 
+
 var ErrorData_instanceValue: ErrorData
 var ErrorData_instanceSet = false
 proc instance*(t: typedesc[ErrorData]): ErrorData =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[ErrorData]): ErrorData =
         ErrorData_instanceSet = true
         ErrorData_instanceValue = newErrorData()
     ErrorData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsErrorData(this: ErrorData) =
@@ -51,4 +53,10 @@ proc initErrorData*(this: ErrorData) =
 proc newErrorData*(): ErrorData =
     result = ErrorData()
     initErrorData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckErrorData() {.used.} =
+        discard ErrorData.getInstance()
+        discard ErrorData.instance
+
 

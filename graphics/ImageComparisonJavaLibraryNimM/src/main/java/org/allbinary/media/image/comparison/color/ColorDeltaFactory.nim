@@ -1,71 +1,96 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.color
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/cache/AutomaticCacheInterface as AutomaticCacheInterfaceModule
+export AutomaticCacheInterfaceModule
+import org/allbinary/media/image/comparison/color/ColorDelta as ColorDeltaModule
+export ColorDeltaModule
 
-from java.lang.JavaRuntimeStatic import lazy_static_block
+type
+    ColorDeltaFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newColorDeltaFactory*(): ColorDeltaFactory
+proc initColorDeltaFactory*(this: ColorDeltaFactory)
+proc getInstance*(t: typedesc[ColorDeltaFactory], rgb1: int32, rgb2: int32): ColorDelta {.discardable.}
+
+import org/allbinary/logic/util/cache/CacheInterfaceFactory as CacheInterfaceFactoryModule
+export CacheInterfaceFactoryModule
+import org/allbinary/logic/util/cache/CachePolicyFactory as CachePolicyFactoryModule
+export CachePolicyFactoryModule
+import org/allbinary/logic/util/cache/CacheTypeFactory as CacheTypeFactoryModule
+export CacheTypeFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var ColorDeltaFactory_cacheInterfaceValue: AutomaticCacheInterface
+var ColorDeltaFactory_cacheInterfaceSet = false
+proc cacheInterface*(t: typedesc[ColorDeltaFactory]): AutomaticCacheInterface =
+    if not ColorDeltaFactory_cacheInterfaceSet:
+        ColorDeltaFactory_cacheInterfaceSet = true
+        ColorDeltaFactory_cacheInterfaceValue = nil
+    ColorDeltaFactory_cacheInterfaceValue
+proc `cacheInterface=`*(t: typedesc[ColorDeltaFactory], value: AutomaticCacheInterface) =
+    ColorDeltaFactory_cacheInterfaceSet = true
+    ColorDeltaFactory_cacheInterfaceValue = value
 
 
-class ColorDeltaFactory:
-    cacheInterface: AutomaticCacheInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsColorDeltaFactory(this: ColorDeltaFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def _static_init() -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-        from org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
-        from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-        from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        STATIC_BLOCK: str = "Static Block"
-        instance: str = "ColorDeltaFactory"
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerColorDeltaFactory() =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let STATIC_BLOCK: string = "Static Block"
+        let instance: string = "ColorDeltaFactory"
         try:
             logUtil.putF(commonStrings.START, instance, STATIC_BLOCK)
-            ColorDeltaFactory.cacheInterface = CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)
+            ColorDeltaFactory.cacheInterface = AutomaticCacheInterface(JObject(CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)))
             logUtil.putF(commonStrings.END, instance, STATIC_BLOCK)
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-    
+staticInitializerColorDeltaFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
 
-    # throws Exception
-    @staticmethod
-    def getInstance(rgb1: int, rgb2: int) -> ColorDelta:
-        from org.allbinary.media.image.comparison.color.ColorDelta import ColorDelta
-        from org.allbinary.media.image.comparison.color.ColorDelta import ColorDelta
-        colorDelta: ColorDelta = ColorDeltaFactory.cacheInterface.get(ColorDelta.getKey(rgb1, rgb2))
-        if colorDelta is None:
-            colorDelta = ColorDelta(rgb1, rgb2)
+proc initColorDeltaFactory*(this: ColorDeltaFactory) =
+        this.initFieldsColorDeltaFactory()
+        discard
+
+proc newColorDeltaFactory*(): ColorDeltaFactory =
+    result = ColorDeltaFactory()
+    initColorDeltaFactory(result)
+
+proc getInstance*(t: typedesc[ColorDeltaFactory], rgb1: int32, rgb2: int32): ColorDelta {.discardable.} =
+        var colorDelta: ColorDelta = ColorDelta(JObject(ColorDeltaFactory.cacheInterface.get(ColorDelta.getKey(rgb1, rgb2))))
+        if (jIsNil(colorDelta)):
+            colorDelta = newColorDelta(rgb1, rgb2)
         return colorDelta
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-# from org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
-# from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-# from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckColorDeltaFactory() {.used.} =
+        discard ColorDeltaFactory.getInstance(default(int32), default(int32))
+        discard ColorDeltaFactory.cacheInterface
 
-lazy_static_block(ColorDeltaFactory, ("cacheInterface", ), ColorDeltaFactory._static_init)
 

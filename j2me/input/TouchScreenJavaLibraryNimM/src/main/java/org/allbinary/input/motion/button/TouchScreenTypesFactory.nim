@@ -30,6 +30,7 @@ type
 proc newTouchScreenTypesFactory*(): TouchScreenTypesFactory
 proc getInstance*(t: typedesc[TouchScreenTypesFactory]): TouchScreenTypesFactory {.discardable.}
 
+
 var TouchScreenTypesFactory_instanceValue: TouchScreenTypesFactory
 var TouchScreenTypesFactory_instanceSet = false
 proc instance*(t: typedesc[TouchScreenTypesFactory]): TouchScreenTypesFactory =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[TouchScreenTypesFactory]): TouchScreenTypesFactory =
         TouchScreenTypesFactory_instanceSet = true
         TouchScreenTypesFactory_instanceValue = newTouchScreenTypesFactory()
     TouchScreenTypesFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTouchScreenTypesFactory(this: TouchScreenTypesFactory) =
@@ -55,4 +57,10 @@ proc newTouchScreenTypesFactory*(): TouchScreenTypesFactory =
 
 proc getInstance*(t: typedesc[TouchScreenTypesFactory]): TouchScreenTypesFactory {.discardable.} =
         return TouchScreenTypesFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchScreenTypesFactory() {.used.} =
+        discard TouchScreenTypesFactory.getInstance()
+        discard TouchScreenTypesFactory.instance
+
 

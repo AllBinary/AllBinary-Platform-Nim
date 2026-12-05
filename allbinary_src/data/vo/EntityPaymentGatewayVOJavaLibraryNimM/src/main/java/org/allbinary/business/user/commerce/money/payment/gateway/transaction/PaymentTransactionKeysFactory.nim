@@ -1,121 +1,220 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionKeys as PaymentTransactionKeysModule
+export PaymentTransactionKeysModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PaymentTransactionKeysFactory* = ref object of JObject
+        TRXTYPE*: PaymentTransactionKeys
+        TENDER*: PaymentTransactionKeys
+        ACCT*: PaymentTransactionKeys
+        EXPDATE*: PaymentTransactionKeys
+        AMT*: PaymentTransactionKeys
+        AUTHCODE*: PaymentTransactionKeys
+        MICR*: PaymentTransactionKeys
+        CHECKNUM*: PaymentTransactionKeys
+        NAME*: PaymentTransactionKeys
+        STREET*: PaymentTransactionKeys
+        CITY*: PaymentTransactionKeys
+        STATE*: PaymentTransactionKeys
+        ZIP*: PaymentTransactionKeys
+        DL*: PaymentTransactionKeys
+        EMAIL*: PaymentTransactionKeys
+        COMMENT1*: PaymentTransactionKeys
+        COMMENT2*: PaymentTransactionKeys
+        ORIGID*: PaymentTransactionKeys
+        PONUM*: PaymentTransactionKeys
+        DESC*: PaymentTransactionKeys
+        DESC1TO4*: PaymentTransactionKeys
+        INVNUM*: PaymentTransactionKeys
+        SHIPTOZIP*: PaymentTransactionKeys
+        SWIPE*: PaymentTransactionKeys
+        TAXAMT*: PaymentTransactionKeys
+        COMMCARD*: PaymentTransactionKeys
+        DUTYAMT*: PaymentTransactionKeys
+        FRIEGHTAMT*: PaymentTransactionKeys
+        ORDERDATE*: PaymentTransactionKeys
+        TAXEXEMPT*: PaymentTransactionKeys
+        COUNTRYCODE*: PaymentTransactionKeys
+        CUSTCODE*: PaymentTransactionKeys
+        CVV2*: PaymentTransactionKeys
+        ABA*: PaymentTransactionKeys
+        ACCTTYPE*: PaymentTransactionKeys
+        DISCOUNT*: PaymentTransactionKeys
+        FIRSTNAME*: PaymentTransactionKeys
+        LASTNAME*: PaymentTransactionKeys
+        SHIPFROMZIP*: PaymentTransactionKeys
+        PRENOTE*: PaymentTransactionKeys
+        CHKTYPE*: PaymentTransactionKeys
+        DOB*: PaymentTransactionKeys
+        PHONENUM*: PaymentTransactionKeys
+        SS*: PaymentTransactionKeys
+        COMPANYNAME*: PaymentTransactionKeys
+        COUNTRY*: PaymentTransactionKeys
+        FREIGHTAMT*: PaymentTransactionKeys
+        SHIPTOCITY*: PaymentTransactionKeys
+        SHIPTOFIRSTNAME*: PaymentTransactionKeys
+        SHIPTOLASTNAME*: PaymentTransactionKeys
+        SHIPTOSTATE*: PaymentTransactionKeys
+        SHIPTOSTREET*: PaymentTransactionKeys
+        SPECIAL1*: PaymentTransactionKeys
+        SPECIAL2*: PaymentTransactionKeys
+        SPECIAL3*: PaymentTransactionKeys
+        PARTNER*: PaymentTransactionKeys
+        VENDOR*: PaymentTransactionKeys
+        USER*: PaymentTransactionKeys
+        PWD*: PaymentTransactionKeys
+        CHKNUM*: PaymentTransactionKeys
+        AVSADDR*: PaymentTransactionKeys
+        AVSZIP*: PaymentTransactionKeys
+        PNREF*: PaymentTransactionKeys
+        RESPMSG*: PaymentTransactionKeys
+        RESULT*: PaymentTransactionKeys
+        ORIGRESULT*: PaymentTransactionKeys
+        STATUS*: PaymentTransactionKeys
+        FRAUDCODE*: PaymentTransactionKeys
+        FRAUDMSG*: PaymentTransactionKeys
+        ERRCODE*: PaymentTransactionKeys
+        SCORE*: PaymentTransactionKeys
+        REASON1*: PaymentTransactionKeys
+        REASON2*: PaymentTransactionKeys
+        REASON3*: PaymentTransactionKeys
+        EXCEPTION1*: PaymentTransactionKeys
+        EXCEPTION2*: PaymentTransactionKeys
+        EXCEPTION3*: PaymentTransactionKeys
+        EXCEPTION4*: PaymentTransactionKeys
+        EXCEPTION5*: PaymentTransactionKeys
+        EXCEPTION6*: PaymentTransactionKeys
+        EXCEPTION7*: PaymentTransactionKeys
+
+proc newPaymentTransactionKeysFactory*(): PaymentTransactionKeysFactory
+proc getInstance*(t: typedesc[PaymentTransactionKeysFactory]): PaymentTransactionKeysFactory {.discardable.}
 
 
-class PaymentTransactionKeysFactory:
-    instance: PaymentTransactionKeysFactory = None
+var PaymentTransactionKeysFactory_instanceValue: PaymentTransactionKeysFactory
+var PaymentTransactionKeysFactory_instanceSet = false
+proc instance*(t: typedesc[PaymentTransactionKeysFactory]): PaymentTransactionKeysFactory =
+    if not PaymentTransactionKeysFactory_instanceSet:
+        PaymentTransactionKeysFactory_instanceSet = true
+        PaymentTransactionKeysFactory_instanceValue = newPaymentTransactionKeysFactory()
+    PaymentTransactionKeysFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.TRXTYPE: PaymentTransactionKeys = PaymentTransactionKeys("TRXTYPE")
-        self.TENDER: PaymentTransactionKeys = PaymentTransactionKeys("TENDER")
-        self.ACCT: PaymentTransactionKeys = PaymentTransactionKeys("ACCT")
-        self.EXPDATE: PaymentTransactionKeys = PaymentTransactionKeys("EXPDATE")
-        self.AMT: PaymentTransactionKeys = PaymentTransactionKeys("AMT")
-        self.AUTHCODE: PaymentTransactionKeys = PaymentTransactionKeys("AUTHCODE")
-        self.MICR: PaymentTransactionKeys = PaymentTransactionKeys("MICR")
-        self.CHECKNUM: PaymentTransactionKeys = PaymentTransactionKeys("CHECKNUM")
-        self.NAME: PaymentTransactionKeys = PaymentTransactionKeys("NAME")
-        self.STREET: PaymentTransactionKeys = PaymentTransactionKeys("STREET")
-        self.CITY: PaymentTransactionKeys = PaymentTransactionKeys("CITY")
-        self.STATE: PaymentTransactionKeys = PaymentTransactionKeys("STATE")
-        self.ZIP: PaymentTransactionKeys = PaymentTransactionKeys("ZIP")
-        self.DL: PaymentTransactionKeys = PaymentTransactionKeys("DL")
-        self.EMAIL: PaymentTransactionKeys = PaymentTransactionKeys("EMAIL")
-        self.COMMENT1: PaymentTransactionKeys = PaymentTransactionKeys("COMMENT1")
-        self.COMMENT2: PaymentTransactionKeys = PaymentTransactionKeys("COMMENT2")
-        self.ORIGID: PaymentTransactionKeys = PaymentTransactionKeys("ORIGID")
-        self.PONUM: PaymentTransactionKeys = PaymentTransactionKeys("PONUM")
-        self.DESC: PaymentTransactionKeys = PaymentTransactionKeys("PaymentTransactionDESC")
-        self.DESC1TO4: PaymentTransactionKeys = PaymentTransactionKeys("DESC1TO4")
-        self.INVNUM: PaymentTransactionKeys = PaymentTransactionKeys("INVNUM")
-        self.SHIPTOZIP: PaymentTransactionKeys = PaymentTransactionKeys("SHIPTOZIP")
-        self.SWIPE: PaymentTransactionKeys = PaymentTransactionKeys("SWIPE")
-        self.TAXAMT: PaymentTransactionKeys = PaymentTransactionKeys("TAXAMT")
-        self.COMMCARD: PaymentTransactionKeys = PaymentTransactionKeys("COMMCARD")
-        self.DUTYAMT: PaymentTransactionKeys = PaymentTransactionKeys("DUTYAMT")
-        self.FRIEGHTAMT: PaymentTransactionKeys = PaymentTransactionKeys("FRIEGHTAMT")
-        self.ORDERDATE: PaymentTransactionKeys = PaymentTransactionKeys("ORDERDATE")
-        self.TAXEXEMPT: PaymentTransactionKeys = PaymentTransactionKeys("TAXEXEMPT")
-        self.COUNTRYCODE: PaymentTransactionKeys = PaymentTransactionKeys("COUNTRYCODE")
-        self.CUSTCODE: PaymentTransactionKeys = PaymentTransactionKeys("CUSTCODE")
-        self.CVV2: PaymentTransactionKeys = PaymentTransactionKeys("CVV2")
-        self.ABA: PaymentTransactionKeys = PaymentTransactionKeys("ABA")
-        self.ACCTTYPE: PaymentTransactionKeys = PaymentTransactionKeys("ACCTTYPE")
-        self.DISCOUNT: PaymentTransactionKeys = PaymentTransactionKeys("DISCOUNT")
-        self.FIRSTNAME: PaymentTransactionKeys = PaymentTransactionKeys("FIRSTNAME")
-        self.LASTNAME: PaymentTransactionKeys = PaymentTransactionKeys("LASNAME")
-        self.SHIPFROMZIP: PaymentTransactionKeys = PaymentTransactionKeys("SHIPFROMZIP")
-        self.PRENOTE: PaymentTransactionKeys = PaymentTransactionKeys("PRENOTE")
-        self.CHKTYPE: PaymentTransactionKeys = PaymentTransactionKeys("CHKTYPE")
-        self.DOB: PaymentTransactionKeys = PaymentTransactionKeys("DOB")
-        self.PHONENUM: PaymentTransactionKeys = PaymentTransactionKeys("PHONENUM")
-        self.SS: PaymentTransactionKeys = PaymentTransactionKeys("SS")
-        self.COMPANYNAME: PaymentTransactionKeys = PaymentTransactionKeys("COMPANYNAME")
-        self.COUNTRY: PaymentTransactionKeys = PaymentTransactionKeys("COUNTRY")
-        self.FREIGHTAMT: PaymentTransactionKeys = PaymentTransactionKeys("FREIGHTAMT")
-        self.SHIPTOCITY: PaymentTransactionKeys = PaymentTransactionKeys("SHIPTOCITY")
-        self.SHIPTOFIRSTNAME: PaymentTransactionKeys = PaymentTransactionKeys("SHIPTOFIRSTNAME")
-        self.SHIPTOLASTNAME: PaymentTransactionKeys = PaymentTransactionKeys("SHIPTOLASTNAME")
-        self.SHIPTOSTATE: PaymentTransactionKeys = PaymentTransactionKeys("SHIPTOSTATE")
-        self.SHIPTOSTREET: PaymentTransactionKeys = PaymentTransactionKeys("SHIPTOSTREET")
-        self.SPECIAL1: PaymentTransactionKeys = PaymentTransactionKeys("SPECIAL1")
-        self.SPECIAL2: PaymentTransactionKeys = PaymentTransactionKeys("SPECIAL2")
-        self.SPECIAL3: PaymentTransactionKeys = PaymentTransactionKeys("SPECIAL3")
-        self.PARTNER: PaymentTransactionKeys = PaymentTransactionKeys("PARTNER")
-        self.VENDOR: PaymentTransactionKeys = PaymentTransactionKeys("VENDOR")
-        self.USER: PaymentTransactionKeys = PaymentTransactionKeys("USER")
-        self.PWD: PaymentTransactionKeys = PaymentTransactionKeys("PWD")
-        self.CHKNUM: PaymentTransactionKeys = PaymentTransactionKeys("CHKNUM")
-        self.AVSADDR: PaymentTransactionKeys = PaymentTransactionKeys("AVSADDR")
-        self.AVSZIP: PaymentTransactionKeys = PaymentTransactionKeys("AVSZIP")
-        self.PNREF: PaymentTransactionKeys = PaymentTransactionKeys("PNREF")
-        self.RESPMSG: PaymentTransactionKeys = PaymentTransactionKeys("RESPMSG")
-        self.RESULT: PaymentTransactionKeys = PaymentTransactionKeys("RESULT")
-        self.ORIGRESULT: PaymentTransactionKeys = PaymentTransactionKeys("ORIGRESULT")
-        self.STATUS: PaymentTransactionKeys = PaymentTransactionKeys("STATUS")
-        self.FRAUDCODE: PaymentTransactionKeys = PaymentTransactionKeys("FRAUDCODE")
-        self.FRAUDMSG: PaymentTransactionKeys = PaymentTransactionKeys("FRAUDMSG")
-        self.ERRCODE: PaymentTransactionKeys = PaymentTransactionKeys("ERRCODE")
-        self.SCORE: PaymentTransactionKeys = PaymentTransactionKeys("SCORE")
-        self.REASON1: PaymentTransactionKeys = PaymentTransactionKeys("REASON1")
-        self.REASON2: PaymentTransactionKeys = PaymentTransactionKeys("REASON2")
-        self.REASON3: PaymentTransactionKeys = PaymentTransactionKeys("REASON3")
-        self.EXCEPTION1: PaymentTransactionKeys = PaymentTransactionKeys("EXCEPTION1")
-        self.EXCEPTION2: PaymentTransactionKeys = PaymentTransactionKeys("EXCEPTION2")
-        self.EXCEPTION3: PaymentTransactionKeys = PaymentTransactionKeys("EXCEPTION3")
-        self.EXCEPTION4: PaymentTransactionKeys = PaymentTransactionKeys("EXCEPTION4")
-        self.EXCEPTION5: PaymentTransactionKeys = PaymentTransactionKeys("EXCEPTION5")
-        self.EXCEPTION6: PaymentTransactionKeys = PaymentTransactionKeys("EXCEPTION6")
-        self.EXCEPTION7: PaymentTransactionKeys = PaymentTransactionKeys("EXCEPTION7")
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsPaymentTransactionKeysFactory(this: PaymentTransactionKeysFactory) =
+    this.TRXTYPE = newPaymentTransactionKeys("TRXTYPE")
+    this.TENDER = newPaymentTransactionKeys("TENDER")
+    this.ACCT = newPaymentTransactionKeys("ACCT")
+    this.EXPDATE = newPaymentTransactionKeys("EXPDATE")
+    this.AMT = newPaymentTransactionKeys("AMT")
+    this.AUTHCODE = newPaymentTransactionKeys("AUTHCODE")
+    this.MICR = newPaymentTransactionKeys("MICR")
+    this.CHECKNUM = newPaymentTransactionKeys("CHECKNUM")
+    this.NAME = newPaymentTransactionKeys("NAME")
+    this.STREET = newPaymentTransactionKeys("STREET")
+    this.CITY = newPaymentTransactionKeys("CITY")
+    this.STATE = newPaymentTransactionKeys("STATE")
+    this.ZIP = newPaymentTransactionKeys("ZIP")
+    this.DL = newPaymentTransactionKeys("DL")
+    this.EMAIL = newPaymentTransactionKeys("EMAIL")
+    this.COMMENT1 = newPaymentTransactionKeys("COMMENT1")
+    this.COMMENT2 = newPaymentTransactionKeys("COMMENT2")
+    this.ORIGID = newPaymentTransactionKeys("ORIGID")
+    this.PONUM = newPaymentTransactionKeys("PONUM")
+    this.DESC = newPaymentTransactionKeys("PaymentTransactionDESC")
+    this.DESC1TO4 = newPaymentTransactionKeys("DESC1TO4")
+    this.INVNUM = newPaymentTransactionKeys("INVNUM")
+    this.SHIPTOZIP = newPaymentTransactionKeys("SHIPTOZIP")
+    this.SWIPE = newPaymentTransactionKeys("SWIPE")
+    this.TAXAMT = newPaymentTransactionKeys("TAXAMT")
+    this.COMMCARD = newPaymentTransactionKeys("COMMCARD")
+    this.DUTYAMT = newPaymentTransactionKeys("DUTYAMT")
+    this.FRIEGHTAMT = newPaymentTransactionKeys("FRIEGHTAMT")
+    this.ORDERDATE = newPaymentTransactionKeys("ORDERDATE")
+    this.TAXEXEMPT = newPaymentTransactionKeys("TAXEXEMPT")
+    this.COUNTRYCODE = newPaymentTransactionKeys("COUNTRYCODE")
+    this.CUSTCODE = newPaymentTransactionKeys("CUSTCODE")
+    this.CVV2 = newPaymentTransactionKeys("CVV2")
+    this.ABA = newPaymentTransactionKeys("ABA")
+    this.ACCTTYPE = newPaymentTransactionKeys("ACCTTYPE")
+    this.DISCOUNT = newPaymentTransactionKeys("DISCOUNT")
+    this.FIRSTNAME = newPaymentTransactionKeys("FIRSTNAME")
+    this.LASTNAME = newPaymentTransactionKeys("LASNAME")
+    this.SHIPFROMZIP = newPaymentTransactionKeys("SHIPFROMZIP")
+    this.PRENOTE = newPaymentTransactionKeys("PRENOTE")
+    this.CHKTYPE = newPaymentTransactionKeys("CHKTYPE")
+    this.DOB = newPaymentTransactionKeys("DOB")
+    this.PHONENUM = newPaymentTransactionKeys("PHONENUM")
+    this.SS = newPaymentTransactionKeys("SS")
+    this.COMPANYNAME = newPaymentTransactionKeys("COMPANYNAME")
+    this.COUNTRY = newPaymentTransactionKeys("COUNTRY")
+    this.FREIGHTAMT = newPaymentTransactionKeys("FREIGHTAMT")
+    this.SHIPTOCITY = newPaymentTransactionKeys("SHIPTOCITY")
+    this.SHIPTOFIRSTNAME = newPaymentTransactionKeys("SHIPTOFIRSTNAME")
+    this.SHIPTOLASTNAME = newPaymentTransactionKeys("SHIPTOLASTNAME")
+    this.SHIPTOSTATE = newPaymentTransactionKeys("SHIPTOSTATE")
+    this.SHIPTOSTREET = newPaymentTransactionKeys("SHIPTOSTREET")
+    this.SPECIAL1 = newPaymentTransactionKeys("SPECIAL1")
+    this.SPECIAL2 = newPaymentTransactionKeys("SPECIAL2")
+    this.SPECIAL3 = newPaymentTransactionKeys("SPECIAL3")
+    this.PARTNER = newPaymentTransactionKeys("PARTNER")
+    this.VENDOR = newPaymentTransactionKeys("VENDOR")
+    this.USER = newPaymentTransactionKeys("USER")
+    this.PWD = newPaymentTransactionKeys("PWD")
+    this.CHKNUM = newPaymentTransactionKeys("CHKNUM")
+    this.AVSADDR = newPaymentTransactionKeys("AVSADDR")
+    this.AVSZIP = newPaymentTransactionKeys("AVSZIP")
+    this.PNREF = newPaymentTransactionKeys("PNREF")
+    this.RESPMSG = newPaymentTransactionKeys("RESPMSG")
+    this.RESULT = newPaymentTransactionKeys("RESULT")
+    this.ORIGRESULT = newPaymentTransactionKeys("ORIGRESULT")
+    this.STATUS = newPaymentTransactionKeys("STATUS")
+    this.FRAUDCODE = newPaymentTransactionKeys("FRAUDCODE")
+    this.FRAUDMSG = newPaymentTransactionKeys("FRAUDMSG")
+    this.ERRCODE = newPaymentTransactionKeys("ERRCODE")
+    this.SCORE = newPaymentTransactionKeys("SCORE")
+    this.REASON1 = newPaymentTransactionKeys("REASON1")
+    this.REASON2 = newPaymentTransactionKeys("REASON2")
+    this.REASON3 = newPaymentTransactionKeys("REASON3")
+    this.EXCEPTION1 = newPaymentTransactionKeys("EXCEPTION1")
+    this.EXCEPTION2 = newPaymentTransactionKeys("EXCEPTION2")
+    this.EXCEPTION3 = newPaymentTransactionKeys("EXCEPTION3")
+    this.EXCEPTION4 = newPaymentTransactionKeys("EXCEPTION4")
+    this.EXCEPTION5 = newPaymentTransactionKeys("EXCEPTION5")
+    this.EXCEPTION6 = newPaymentTransactionKeys("EXCEPTION6")
+    this.EXCEPTION7 = newPaymentTransactionKeys("EXCEPTION7")
+    discard
 
-    @staticmethod
-    def getInstance() -> PaymentTransactionKeysFactory:
+proc initPaymentTransactionKeysFactory*(this: PaymentTransactionKeysFactory) =
+    this.initFieldsPaymentTransactionKeysFactory()
+
+proc newPaymentTransactionKeysFactory*(): PaymentTransactionKeysFactory =
+    result = PaymentTransactionKeysFactory()
+    initPaymentTransactionKeysFactory(result)
+
+proc getInstance*(t: typedesc[PaymentTransactionKeysFactory]): PaymentTransactionKeysFactory {.discardable.} =
         return PaymentTransactionKeysFactory.instance
-from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeys import PaymentTransactionKeys
 
+when defined(jStaticCheck):
+    proc jStaticCheckPaymentTransactionKeysFactory() {.used.} =
+        discard PaymentTransactionKeysFactory.getInstance()
+        discard PaymentTransactionKeysFactory.instance
 
-def _PaymentTransactionKeysFactory_instance() -> object:
-    return PaymentTransactionKeysFactory()
-
-lazy_static(PaymentTransactionKeysFactory, "instance", _PaymentTransactionKeysFactory_instance)
 

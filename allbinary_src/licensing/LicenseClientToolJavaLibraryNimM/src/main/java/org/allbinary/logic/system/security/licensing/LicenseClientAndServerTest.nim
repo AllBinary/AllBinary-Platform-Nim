@@ -1,115 +1,140 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/File as FileModule
+export FileModule
+import java/io/FileReader as FileReaderModule
+export FileReaderModule
+import java/io/LineNumberReader as LineNumberReaderModule
+export LineNumberReaderModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-import threading
+type
+    LicenseClientAndServerTest* = ref object of JObject
+        logUtil*: LogUtil
+        vector*: BasicArrayList
+
+proc newLicenseClientAndServerTest*(options: JArray[string]): LicenseClientAndServerTest
+proc initLicenseClientAndServerTest*(this: LicenseClientAndServerTest, options: JArray[string])
+method test*(this: LicenseClientAndServerTest) {.base.}
+proc main*(t: typedesc[LicenseClientAndServerTest], args: JArray[string])
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/business/init/LicenseInitInfo as LicenseInitInfoModule
+export LicenseInitInfoModule
+import org/allbinary/business/init/LicenseInitInfoUtil as LicenseInitInfoUtilModule
+export LicenseInitInfoUtilModule
+import org/allbinary/logic/system/security/licensing/client/XmlRpcAbeLicenseRetrievalClient as XmlRpcAbeLicenseRetrievalClientModule
+export XmlRpcAbeLicenseRetrievalClientModule
+import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule
+export PATH_GLOBALSModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/system/security/licensing/PrintLicenseInitInfo as PrintLicenseInitInfoModule
+export PrintLicenseInitInfoModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterfaceFactory as AbeClientInformationInterfaceFactoryModule
+export AbeClientInformationInterfaceFactoryModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterface as AbeLicenseInterfaceModule
+export AbeLicenseInterfaceModule
 
 
-class LicenseClientAndServerTest:
-    _lock = threading.RLock()
+# Java field initializers run after the base initializer
+proc initFieldsLicenseClientAndServerTest(this: LicenseClientAndServerTest) =
+    this.logUtil = LogUtil.getInstance()
+    this.vector = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.vector: BasicArrayList = BasicArrayListD()
-    
-
-    def __init__(self, options: list[str]) -> None:
-        from org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo import PrintLicenseInitInfo
-        from org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo import PrintLicenseInitInfo
-        from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
-        from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-        self._init_fields()
-        LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo.PATH + self.PATH_GLOBALS.getInstance().INIT_PATH)
-        for index in range(1, len(options)):
-            self.vector.add(options[index])
-        if len(options) < 2:
-            file: File = File(str(PrintLicenseInitInfo.PATH) + "testlicenseservers.txt")
-            reader: FileReader = FileReader(file)
-            lineNumberReader: LineNumberReader = LineNumberReader(reader)
+proc initLicenseClientAndServerTest*(this: LicenseClientAndServerTest, options: JArray[string]) =
+        this.initFieldsLicenseClientAndServerTest()
+        LicenseInitInfoUtil.getInstance().setFilePath(jstr(PrintLicenseInitInfo.PATH) & jstr(PATH_GLOBALS.getInstance().INIT_PATH))
+        block:
+            var index: int32 = 1
+            while index < options.length:
+                defer: index = index +% 1
+                this.vector.add(options[index])
+        if options.length < 2:
+            var file: JFile = newJFile(jstr(PrintLicenseInitInfo.PATH) & jstr("testlicenseservers.txt"))
+            var reader: FileReader = newFileReader(file)
+            var lineNumberReader: LineNumberReader = newLineNumberReader(reader)
             while lineNumberReader.ready():
-                self.vector.add(lineNumberReader.readLine())
-    
+                this.vector.add(lineNumberReader.readLine())
 
-    def test(self) -> None:
-        with self._lock:
-            return self._test_unlocked()
+proc newLicenseClientAndServerTest*(options: JArray[string]): LicenseClientAndServerTest =
+    result = LicenseClientAndServerTest()
+    initLicenseClientAndServerTest(result, options)
 
-    def _test_unlocked(self) -> None:
-        from org.allbinary.logic.system.security.licensing.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterfaceFactory import AbeClientInformationInterfaceFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
-        from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
-        from org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient import XmlRpcAbeLicenseRetrievalClient
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringBuffer: StringMaker = StringMaker()
+method test*(this: LicenseClientAndServerTest) {.base.} =
+        var stringBuffer: StringMaker = newStringMaker()
         try:
-            list_: BasicArrayList = BasicArrayListD()
-            TESTING: str = "Testing with new licence:<br/>"
-            PROCESSING: str = "Processing: <br/>"
-            END: str = "<br/>End<br/>"
-            RESULT: str = "Test Result: "
-            size: int = self.vector.size()
-            for index in range(0, size):
-                stringBuffer.append(TESTING)
-                serverName: str = self.vector.get(index)
-                try:
-                    licenseInitInfo: LicenseInitInfo = LicenseInitInfo()
-                    licenseInitInfo.addServer(serverName)
-                    LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
-                    abeClientInformation: AbeClientInformationInterface = AbeClientInformationInterfaceFactory.getInstance()
-                    xmlRpcAbeLicenseClient: XmlRpcAbeLicenseRetrievalClient = XmlRpcAbeLicenseRetrievalClient(abeClientInformation)
-                    abeLicenseInterface: AbeLicenseInterface = xmlRpcAbeLicenseClient.get(None)
-                    if abeLicenseInterface is not None:
-                        stringBuffer.append(PROCESSING)
-                        stringBuffer.append(str(abeLicenseInterface))
-                    stringBuffer.append(END)
-                    self.logUtil.putF(RESULT + str(stringBuffer), self, "test")
-                    stringBuffer.delete(0, stringBuffer.length())
-                except Exception as e:
-                    list_.add(serverName)
-                    self.logUtil.put("Test Error: " + str(stringBuffer), self, "test", e)
-            self.logUtil.putF("Total Servers Failed: " + str(list_.size()) + " Failed Servers: " + str(list_), self, "test")
-        except Exception as e:
-            self.logUtil.put("Test Error: " + str(stringBuffer), self, "test", e)
-    
+            var list: BasicArrayList = newBasicArrayListD()
+            let TESTING: string = "Testing with new licence:<br/>"
+            let PROCESSING: string = "Processing: <br/>"
+            let END: string = "<br/>End<br/>"
+            let RESULT: string = "Test Result: "
+            let size: int32 = this.vector.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    stringBuffer.append(TESTING)
+                    var serverName: string = jstr(this.vector.get(index))
+                    try:
+                        var licenseInitInfo: LicenseInitInfo = newLicenseInitInfo()
+                        licenseInitInfo.addServer(serverName)
+                        LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
+                        var abeClientInformation: AbeClientInformationInterface = AbeClientInformationInterfaceFactory.getInstance()
+                        var xmlRpcAbeLicenseClient: XmlRpcAbeLicenseRetrievalClient = newXmlRpcAbeLicenseRetrievalClient(abeClientInformation)
+                        var abeLicenseInterface: AbeLicenseInterface = AbeLicenseInterface(JObject(xmlRpcAbeLicenseClient.get(nil)))
+                        if (not jIsNil(abeLicenseInterface)):
+                            stringBuffer.append(PROCESSING)
+                            stringBuffer.append(abeLicenseInterface.toString())
+                        stringBuffer.append(END)
+                        this.logUtil.putF(jstr(RESULT) & jstr(stringBuffer.toString()), this, "test")
+                        stringBuffer.delete(0, stringBuffer.length())
+                    except CatchableError as jcaught:
+                        let e = jToException(jcaught)
+                        list.add(serverName)
+                        this.logUtil.put(jstr("Test Error: ") & jstr(stringBuffer.toString()), this, "test", e)
+            this.logUtil.putF(jstr(jstr(jstr("Total Servers Failed: ") & jstr(list.size())) & jstr(" Failed Servers: ")) & jstr(list.toString()), this, "test")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(jstr("Test Error: ") & jstr(stringBuffer.toString()), this, "test", e)
 
-    @staticmethod
-    def main(args: list[str]) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc main*(t: typedesc[LicenseClientAndServerTest], args: JArray[string]) =
         try:
-            licensingTest: LicenseClientAndServerTest = LicenseClientAndServerTest(args)
+            var licensingTest: LicenseClientAndServerTest = newLicenseClientAndServerTest(args)
             licensingTest.test()
-        except Exception as e:
-            logUtil: LogUtil = LogUtil.getInstance()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let logUtil: LogUtil = LogUtil.getInstance()
             logUtil.put(CommonStrings.getInstance().EXCEPTION, "main()", "main()", e)
-# from java.io.File import File
-# from java.io.FileReader import FileReader
-# from java.io.LineNumberReader import LineNumberReader
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
-# from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient import XmlRpcAbeLicenseRetrievalClient
-# from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.logic.system.security.licensing.BasicArrayListD import BasicArrayListD
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseClientAndServerTest() {.used.} =
+        LicenseClientAndServerTest.main(default(JArray[string]))
 
 

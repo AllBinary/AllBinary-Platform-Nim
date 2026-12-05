@@ -27,6 +27,7 @@ proc newScrollSelectionFormNoneFactory*(): ScrollSelectionFormNoneFactory
 proc getInstance*(t: typedesc[ScrollSelectionFormNoneFactory]): ScrollSelectionForm {.discardable.}
 
 
+
 proc initScrollSelectionFormNoneFactory*(this: ScrollSelectionFormNoneFactory) =
     discard
 
@@ -36,4 +37,9 @@ proc newScrollSelectionFormNoneFactory*(): ScrollSelectionFormNoneFactory =
 
 proc getInstance*(t: typedesc[ScrollSelectionFormNoneFactory]): ScrollSelectionForm {.discardable.} =
         return ScrollSelectionForm.getNullScrollSelectionFormHorizontal()
+
+when defined(jStaticCheck):
+    proc jStaticCheckScrollSelectionFormNoneFactory() {.used.} =
+        discard ScrollSelectionFormNoneFactory.getInstance()
+
 

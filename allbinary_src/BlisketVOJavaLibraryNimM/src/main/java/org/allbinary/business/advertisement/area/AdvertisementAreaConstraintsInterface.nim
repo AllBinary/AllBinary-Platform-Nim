@@ -1,35 +1,37 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.area
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/control/contraints/display/browser/DisplayInBrowserContraintsInterface as DisplayInBrowserContraintsInterfaceModule
+export DisplayInBrowserContraintsInterfaceModule
+import org/allbinary/logic/control/contraints/size/TwoDimensionalConstraintInterface as TwoDimensionalConstraintInterfaceModule
+export TwoDimensionalConstraintInterfaceModule
+
+type
+    AdvertisementAreaConstraintsInterface* = ref object of JObject
+
+proc newAdvertisementAreaConstraintsInterface*(): AdvertisementAreaConstraintsInterface = AdvertisementAreaConstraintsInterface()
 
 
 
-# Java interface
-class AdvertisementAreaConstraintsInterface:
-    
+method getDisplayInBrowserContraints*(this: AdvertisementAreaConstraintsInterface): DisplayInBrowserContraintsInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDisplayInBrowserContraints")
 
-    def getDisplayInBrowserContraints(self) -> DisplayInBrowserContraintsInterface:
-        from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
-        raise NotImplementedError()
-    
-
-    def getTwoDimensionContraints(self) -> TwoDimensionalConstraintInterface:
-        from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-        raise NotImplementedError()
-# from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
-# from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
-
+method getTwoDimensionContraints*(this: AdvertisementAreaConstraintsInterface): TwoDimensionalConstraintInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTwoDimensionContraints")
 

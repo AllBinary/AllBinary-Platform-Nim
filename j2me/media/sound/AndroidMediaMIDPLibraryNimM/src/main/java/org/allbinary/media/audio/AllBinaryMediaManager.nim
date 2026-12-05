@@ -1,161 +1,185 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
-
-import threading
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import javax/microedition/media/Player as PlayerModule
+export PlayerModule
+import org/allbinary/media/audio/SoundsFactoryInterface as SoundsFactoryInterfaceModule
+export SoundsFactoryInterfaceModule
 
 #AndroidMediaMIDPLibrary
-class AllBinaryMediaManager:
-    THIS: str = "AllBinaryMediaManagerAndroid"
-    mostUsedTotal: int = 0
-    _lock = threading.RLock()
-    
+type
+    AllBinaryMediaManager* = ref object of JObject
 
-    def __init__(self) -> None:
-        pass
-    
+proc newAllBinaryMediaManager*(): AllBinaryMediaManager
+proc initAllBinaryMediaManager*(this: AllBinaryMediaManager)
+proc isMuted*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.}
+proc setMuted*(t: typedesc[AllBinaryMediaManager], aMuted: bool)
+proc update*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.}
+proc init*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFactoryInterface)
+proc shutdown*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFactoryInterface)
+proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player {.discardable.}
+proc createPlayerFromInputStream*(t: typedesc[AllBinaryMediaManager], stream: InputStream, `type`: string): Player {.discardable.}
+proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32, volume: int32)
+proc isInitialized*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.}
 
-    @staticmethod
-    def isMuted() -> bool:
-        return False
-    
+var AllBinaryMediaManager_THISValue: string
+var AllBinaryMediaManager_THISSet = false
+proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
+    if not AllBinaryMediaManager_THISSet:
+        AllBinaryMediaManager_THISSet = true
+        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerAndroid"
+    AllBinaryMediaManager_THISValue
 
-    @staticmethod
-    def setMuted(aMuted: bool) -> None:
-        pass
-    
+var AllBinaryMediaManager_mostUsedTotalValue: int32
+var AllBinaryMediaManager_mostUsedTotalSet = false
+proc mostUsedTotal*(t: typedesc[AllBinaryMediaManager]): int32 =
+    if not AllBinaryMediaManager_mostUsedTotalSet:
+        AllBinaryMediaManager_mostUsedTotalSet = true
+        AllBinaryMediaManager_mostUsedTotalValue = 0
+    AllBinaryMediaManager_mostUsedTotalValue
+proc `mostUsedTotal=`*(t: typedesc[AllBinaryMediaManager], value: int32) =
+    AllBinaryMediaManager_mostUsedTotalSet = true
+    AllBinaryMediaManager_mostUsedTotalValue = value
 
-    @staticmethod
-    def update() -> bool:
-        return True
-    
+import javax/microedition/media/MediaException as MediaExceptionModule
+export MediaExceptionModule
+import org/allbinary/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
+export GameFeatureFactoryModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
+export ProgressCanvasFactoryModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/audio/Sounds as SoundsModule
+export SoundsModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
+import org/allbinary/media/audio/AndroidMediaPlayerWrapper as AndroidMediaPlayerWrapperModule
+export AndroidMediaPlayerWrapperModule
+import org/allbinary/media/audio/PlayerComposite as PlayerCompositeModule
+export PlayerCompositeModule
+import org/allbinary/media/audio/MediaPlayerUtil as MediaPlayerUtilModule
+export MediaPlayerUtilModule
+import org/allbinary/media/audio/NoPlayer as NoPlayerModule
+export NoPlayerModule
 
-    # throws Exception
-    @staticmethod
-    def init(soundsFactoryInterface: SoundsFactoryInterface) -> None:
-        from org.allbinary.media.audio.Sounds import Sounds
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonString: CommonStrings = CommonStrings.getInstance()
+
+proc initAllBinaryMediaManager*(this: AllBinaryMediaManager) =
+        discard
+        discard
+
+proc newAllBinaryMediaManager*(): AllBinaryMediaManager =
+    result = AllBinaryMediaManager()
+    initAllBinaryMediaManager(result)
+
+proc isMuted*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.} =
+        return false
+
+proc setMuted*(t: typedesc[AllBinaryMediaManager], aMuted: bool) =
+        discard
+
+proc update*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.} =
+        return true
+
+proc init*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFactoryInterface) =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonString: CommonStrings = CommonStrings.getInstance()
         logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
         AllBinaryMediaManager.shutdown(soundsFactoryInterface)
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
         TsUtil.getInstance().gc()
-        Sounds(soundsFactoryInterface).init()
+        newSounds(soundsFactoryInterface).init()
         logUtil.putF(commonString.END, AllBinaryMediaManager.THIS, commonString.INIT)
-    
 
-    # throws Exception
-    @staticmethod
-    def shutdown(soundsFactoryInterface: SoundsFactoryInterface) -> None:
-        from org.allbinary.media.audio.Sounds import Sounds
-        from org.allbinary.media.audio.MediaPlayerUtil import MediaPlayerUtil
-        from org.allbinary.media.audio.Sounds import Sounds
-        from javax.microedition.media.Player import Player
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonString: CommonStrings = CommonStrings.getInstance()
+proc shutdown*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFactoryInterface) =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonString: CommonStrings = CommonStrings.getInstance()
         logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, "shutdown")
         if soundsFactoryInterface.isInitialized():
-            Sounds(soundsFactoryInterface).stopAll()
-            soundInterfaceArray: list[Sound] = soundsFactoryInterface.getSoundInterfaceArray()
-            player: Player = None
-            player2: Player = None
-            androidMediaPlayerWrapper: AndroidMediaPlayerWrapper = None
-            for i in range(0, len(soundInterfaceArray)):
-                if soundInterfaceArray[i] is not None:
-                    player = soundInterfaceArray[i].getPlayerP()
-                    if player is not None:
-                        player2 = (player).getPlayerP()
-                        if isinstance(player2, AndroidMediaPlayerWrapper):
-                            androidMediaPlayerWrapper = player2
-                            MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer())
-                        else:
-                            raise Exception("Unknown Property Player: " + type(player).__module__ + "." + type(player).__qualname__)
-            Sounds(soundsFactoryInterface).closeAll()
+            newSounds(soundsFactoryInterface).stopAll()
+            var soundInterfaceArray: JArray[Sound] = soundsFactoryInterface.getSoundInterfaceArray()
+            var player: Player = nil
+            var player2: Player = nil
+            var androidMediaPlayerWrapper: AndroidMediaPlayerWrapper = nil
+            block:
+                var i: int32 = 0
+                while i < soundInterfaceArray.length:
+                    defer: i = i +% 1
+                    if (not jIsNil(soundInterfaceArray[i])):
+                        player = soundInterfaceArray[i].getPlayerP()
+                        if (not jIsNil(player)):
+                            player2 = (PlayerComposite(JObject(player))).getPlayerP()
+                            if (player2 of AndroidMediaPlayerWrapper):
+                                androidMediaPlayerWrapper = AndroidMediaPlayerWrapper(JObject(player2))
+                                MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer())
+                                discard
+                            else:
+                                raise newJException("Exception", jstr("Unknown Property Player: ") & jstr(jClassName(player)))
+            newSounds(soundsFactoryInterface).closeAll()
             TsUtil.getInstance().gc()
-            soundsFactoryInterface.setInitialized(False)
+            soundsFactoryInterface.setInitialized(false)
             AllBinaryMediaManager.mostUsedTotal = 0
         logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, "shutdown")
-    
 
-    # throws Exception
-    @staticmethod
-    def createPlayer(resource: str) -> Player:
-        from org.allbinary.media.audio.NoPlayer import NoPlayer
-        from org.allbinary.media.audio.AndroidMediaPlayerWrapper import AndroidMediaPlayerWrapper
-        from org.allbinary.media.audio.NoPlayer import NoPlayer
-        from javax.microedition.media.Player import Player
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        AllBinaryMediaManager.mostUsedTotal += 1
-        logUtil: LogUtil = LogUtil.getInstance()
+proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player {.discardable.} =
+        AllBinaryMediaManager.mostUsedTotal = AllBinaryMediaManager.mostUsedTotal +% 1
+        let logUtil: LogUtil = LogUtil.getInstance()
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
             try:
-                return AndroidMediaPlayerWrapper(resource)
-            except Exception as e:
-                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + str(CommonLabels.getInstance().TOTAL_LABEL) + str(AllBinaryMediaManager.mostUsedTotal), AllBinaryMediaManager.THIS, "createPlayer", e)
-                return NoPlayer.NO_PLAYER
+                return newAndroidMediaPlayerWrapper(resource)
+            except CatchableError as jcaught:
+                let e = jToException(jcaught)
+                logUtil.put(jstr(jstr("Could not create AndroidMediaPlayerWrapper using NoPlayer at ") & jstr(CommonLabels.getInstance().TOTAL_LABEL)) & jstr(AllBinaryMediaManager.mostUsedTotal), AllBinaryMediaManager.THIS, "createPlayer", e)
+                return NoPlayer.NO_PLAYERStatic
         else:
-            return NoPlayer.NO_PLAYER
-    
+            return NoPlayer.NO_PLAYERStatic
 
-    # throws IOException, MediaException
-    @staticmethod
-    def createPlayerFromInputStream(stream: InputStream, type_: str) -> Player:
-        from java.io.InputStream import InputStream
-        from javax.microedition.media.MediaException import MediaException
-        from javax.microedition.media.Player import Player
-        raise MediaException("No Input Stream Player")
-    
+proc createPlayerFromInputStream*(t: typedesc[AllBinaryMediaManager], stream: InputStream, `type`: string): Player {.discardable.} =
+        raise newMediaException("No Input Stream Player")
 
-    # throws MediaException
-    @staticmethod
-    def playTone(frequency: int, time: int, volume: int) -> None:
-        with AllBinaryMediaManager._lock:
-            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
+proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32, volume: int32) =
+        raise newMediaException("No Tone Player")
 
-    @staticmethod
-    def _playTone_unlocked(frequency: int, time: int, volume: int) -> None:
-        from javax.microedition.media.MediaException import MediaException
-        raise MediaException("No Tone Player")
-    
+proc isInitialized*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.} =
+        return true
 
-    @staticmethod
-    def isInitialized() -> bool:
-        return True
-# from java.io.IOException import IOException
-# from java.io.InputStream import InputStream
-# from javax.microedition.media.MediaException import MediaException
-# from javax.microedition.media.Player import Player
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-# from org.allbinary.logic.ABSystemWrapper import ABSystemWrapper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManager() {.used.} =
+        discard AllBinaryMediaManager.isMuted()
+        AllBinaryMediaManager.setMuted(default(bool))
+        discard AllBinaryMediaManager.update()
+        AllBinaryMediaManager.init(default(SoundsFactoryInterface))
+        AllBinaryMediaManager.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManager.createPlayer(default(string))
+        discard AllBinaryMediaManager.createPlayerFromInputStream(default(InputStream), default(string))
+        AllBinaryMediaManager.playTone(default(int32), default(int32), default(int32))
+        discard AllBinaryMediaManager.isInitialized()
 
 

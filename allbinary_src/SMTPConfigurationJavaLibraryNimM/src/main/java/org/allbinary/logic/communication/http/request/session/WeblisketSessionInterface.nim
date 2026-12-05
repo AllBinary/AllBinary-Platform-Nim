@@ -1,127 +1,105 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request.session
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/business/user/commerce/inventory/order/OrderInterface as OrderInterfaceModule
+export OrderInterfaceModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+
+type
+    WeblisketSessionInterface* = ref object of JObject
+
+proc newWeblisketSessionInterface*(): WeblisketSessionInterface = WeblisketSessionInterface()
 
 
 
-# Java interface
-class WeblisketSessionInterface:
-    
+method clear*(this: WeblisketSessionInterface) {.base.} =
+        raise newJException("AbstractMethodError", "clear")
 
-    def clear(self) -> None:
-        raise NotImplementedError()
-    
+method getAttempts*(this: WeblisketSessionInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAttempts")
 
-    def getAttempts(self) -> int:
-        raise NotImplementedError()
-    
+method getAuthentication*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAuthentication")
 
-    def getAuthentication(self) -> str:
-        raise NotImplementedError()
-    
+method getCreationTime*(this: WeblisketSessionInterface): int64 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCreationTime")
 
-    def getCreationTime(self) -> int:
-        raise NotImplementedError()
-    
+method getId*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getId")
 
-    def getId(self) -> str:
-        raise NotImplementedError()
-    
+method getLastAccessedTime*(this: WeblisketSessionInterface): int64 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLastAccessedTime")
 
-    def getLastAccessedTime(self) -> int:
-        raise NotImplementedError()
-    
+method getOrder*(this: WeblisketSessionInterface): OrderInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOrder")
 
-    # throws Exception
-    def getOrder(self) -> OrderInterface:
-        from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-        raise NotImplementedError()
-    
+method getPassword*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPassword")
 
-    def getPassword(self) -> str:
-        raise NotImplementedError()
-    
+method getPaymentMethod*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPaymentMethod")
 
-    def getPaymentMethod(self) -> str:
-        raise NotImplementedError()
-    
+method getRole*(this: WeblisketSessionInterface): UserRole {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRole")
 
-    # throws Exception
-    def getRole(self) -> UserRole:
-        from org.allbinary.business.user.role.UserRole import UserRole
-        raise NotImplementedError()
-    
+method getStoreName*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreName")
 
-    def getStoreName(self) -> str:
-        raise NotImplementedError()
-    
+method getTimeout*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeout")
 
-    def getTimeout(self) -> str:
-        raise NotImplementedError()
-    
+method getUserName*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserName")
 
-    def getUserName(self) -> str:
-        raise NotImplementedError()
-    
+method getWebAppPath*(this: WeblisketSessionInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWebAppPath")
 
-    def getWebAppPath(self) -> str:
-        raise NotImplementedError()
-    
+method removeBasket*(this: WeblisketSessionInterface) {.base.} =
+        raise newJException("AbstractMethodError", "removeBasket")
 
-    def removeBasket(self) -> None:
-        raise NotImplementedError()
-    
+method setAttempts*(this: WeblisketSessionInterface, value: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setAttempts")
 
-    def setAttempts(self, value: int) -> None:
-        raise NotImplementedError()
-    
+method setAuthenticated*(this: WeblisketSessionInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setAuthenticated")
 
-    def setAuthenticated(self) -> None:
-        raise NotImplementedError()
-    
+method setAuthenticated*(this: WeblisketSessionInterface, value: bool) {.base.} =
+        raise newJException("AbstractMethodError", "setAuthenticated")
 
-    # Java overloaded method: Python keeps the last definition
-    def setAuthenticated(self, value: bool) -> None:
-        raise NotImplementedError()
-    
+method setPassword*(this: WeblisketSessionInterface, password: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPassword")
 
-    def setPassword(self, password: str) -> None:
-        raise NotImplementedError()
-    
+method setPaymentMethod*(this: WeblisketSessionInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPaymentMethod")
 
-    def setPaymentMethod(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setRole*(this: WeblisketSessionInterface, aRole: UserRole) {.base.} =
+        raise newJException("AbstractMethodError", "setRole")
 
-    def setRole(self, aRole: UserRole) -> None:
-        from org.allbinary.business.user.role.UserRole import UserRole
-        raise NotImplementedError()
-    
+method setStoreName*(this: WeblisketSessionInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStoreName")
 
-    def setStoreName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTimeout*(this: WeblisketSessionInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTimeout")
 
-    def setTimeout(self, value: str) -> None:
-        raise NotImplementedError()
-    
-
-    def setUserName(self, userName: str) -> None:
-        raise NotImplementedError()
-# from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface
-# from org.allbinary.business.user.role.UserRole import UserRole
-
+method setUserName*(this: WeblisketSessionInterface, userName: string) {.base.} =
+        raise newJException("AbstractMethodError", "setUserName")
 

@@ -17,6 +17,7 @@ type
 proc newABCustomImageItem*(label: string, image: Image, layout: int32, altText: string, basicColor: BasicColor, yOffset: int32): ABCustomImageItem
 proc initABCustomImageItem*(this: ABCustomImageItem, label: string, image: Image, layout: int32, altText: string, basicColor: BasicColor, yOffset: int32)
 method getImage*(this: ABCustomImageItem): Image {.base, discardable.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 

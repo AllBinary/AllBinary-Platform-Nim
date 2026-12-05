@@ -34,6 +34,7 @@ proc initSpecial3GameInputInterfaceProcessor*(this: Special3GameInputInterfacePr
 method processEvent*(this: Special3GameInputInterfaceProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initSpecial3GameInputInterfaceProcessor*(this: Special3GameInputInterfaceProcessor, collidableDestroyableDamageableLayer: SpecialGameInputInterface) =
         initSpecialGameInputInterfaceProcessor(this, collidableDestroyableDamageableLayer)
 

@@ -1,78 +1,100 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/TsUtil as TsUtilModule
+export TsUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/os/GenericOperatingSystem as GenericOperatingSystemModule
+export GenericOperatingSystemModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AndroidOperatingSystemFactory* = ref object of JObject
+        logUtil*: LogUtil
+        tsUtil*: TsUtil
+
+proc newAndroidOperatingSystemFactory*(): AndroidOperatingSystemFactory
+proc initAndroidOperatingSystemFactory*(this: AndroidOperatingSystemFactory)
+proc getInstance*(t: typedesc[AndroidOperatingSystemFactory]): AndroidOperatingSystemFactory {.discardable.}
+method getOperatingSystemInstance*(this: AndroidOperatingSystemFactory): GenericOperatingSystem {.base, discardable.}
+
+import org/allbinary/logic/system/os/NoOperatingSystem as NoOperatingSystemModule
+export NoOperatingSystemModule
+import org/allbinary/logic/system/os/OperatingSystems as OperatingSystemsModule
+export OperatingSystemsModule
+import org/allbinary/logic/system/os/SystemProperties as SystemPropertiesModule
+export SystemPropertiesModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/system/os/android/AndroidOS as AndroidOSModule
+export AndroidOSModule
+
+var AndroidOperatingSystemFactory_instanceValue: AndroidOperatingSystemFactory
+var AndroidOperatingSystemFactory_instanceSet = false
+proc instance*(t: typedesc[AndroidOperatingSystemFactory]): AndroidOperatingSystemFactory =
+    if not AndroidOperatingSystemFactory_instanceSet:
+        AndroidOperatingSystemFactory_instanceSet = true
+        AndroidOperatingSystemFactory_instanceValue = newAndroidOperatingSystemFactory()
+    AndroidOperatingSystemFactory_instanceValue
 
 
-class AndroidOperatingSystemFactory:
-    instance: AndroidOperatingSystemFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsAndroidOperatingSystemFactory(this: AndroidOperatingSystemFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.tsUtil = TsUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.TsUtil import TsUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tsUtil: TsUtil = TsUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> AndroidOperatingSystemFactory:
+proc getInstance*(t: typedesc[AndroidOperatingSystemFactory]): AndroidOperatingSystemFactory {.discardable.} =
         return AndroidOperatingSystemFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAndroidOperatingSystemFactory*(this: AndroidOperatingSystemFactory) =
+        this.initFieldsAndroidOperatingSystemFactory()
+        discard
 
-    # throws Exception
-    def getOperatingSystemInstance(self) -> GenericOperatingSystem:
-        from org.allbinary.logic.system.os.android.AndroidOS import AndroidOS
-        from org.allbinary.logic.system.os.android.AndroidOS import AndroidOS
-        from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-        from org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
-        from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
-        from org.allbinary.logic.system.os.SystemProperties import SystemProperties
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newAndroidOperatingSystemFactory*(): AndroidOperatingSystemFactory =
+    result = AndroidOperatingSystemFactory()
+    initAndroidOperatingSystemFactory(result)
+
+method getOperatingSystemInstance*(this: AndroidOperatingSystemFactory): GenericOperatingSystem {.base, discardable.} =
         try:
-            GenericOperatingSystem: GenericOperatingSystem = None
-            systemProperties: SystemProperties = SystemProperties.getInstance()
-            osName: str = systemProperties.getName()
-            if ((osName > OperatingSystems.getInstance().ANDROID) - (osName < OperatingSystems.getInstance().ANDROID)) == 0:
-                GenericOperatingSystem = AndroidOS()
+            var GenericOperatingSystem: GenericOperatingSystem = nil
+            let systemProperties: SystemProperties = SystemProperties.getInstance()
+            var osName: string = systemProperties.getName()
+            if this.tsUtil.compareTo(osName, OperatingSystems.getInstance().ANDROID) == 0:
+                GenericOperatingSystem = newAndroidOS()
+                discard
             else:
                 if OperatingSystems.getInstance().isUnknownSpecificOSAllowed():
-                    GenericOperatingSystem = AndroidOS()
+                    GenericOperatingSystem = newAndroidOS()
+                    discard
                 else:
-                    raise Exception("Specific Android OS Not Supported: " + osName)
+                    raise newJException("Exception", jstr("Specific Android OS Not Supported: ") & jstr(osName))
             return GenericOperatingSystem
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put("Failed to get OperatingSystem returning NoOperatingSystem", self, commonStrings.GET_INSTANCE, e)
-            return NoOperatingSystem.NO_OPERATING_SYSTEM
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-# from org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
-# from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
-# from org.allbinary.logic.system.os.SystemProperties import SystemProperties
-# from org.allbinary.string.CommonStrings import CommonStrings
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put("Failed to get OperatingSystem returning NoOperatingSystem", this, commonStrings.GET_INSTANCE, e)
+            return NoOperatingSystem.NO_OPERATING_SYSTEMStatic
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidOperatingSystemFactory() {.used.} =
+        discard AndroidOperatingSystemFactory.getInstance()
+        discard AndroidOperatingSystemFactory.instance
 
-def _AndroidOperatingSystemFactory_instance() -> object:
-    return AndroidOperatingSystemFactory()
-
-lazy_static(AndroidOperatingSystemFactory, "instance", _AndroidOperatingSystemFactory_instance)
 

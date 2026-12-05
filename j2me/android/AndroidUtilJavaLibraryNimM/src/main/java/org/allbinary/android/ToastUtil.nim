@@ -1,64 +1,62 @@
 # Generated Code Do Not Modify
 # package org.allbinary.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import android/content/Context as ContextModule
+export ContextModule
+import android/view/View as ViewModule
+export ViewModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/android/MakeToast as MakeToastModule
+export MakeToastModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ToastUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newToastUtil*(): ToastUtil
+proc getInstance*(t: typedesc[ToastUtil]): ToastUtil {.discardable.}
+method makeToast*(this: ToastUtil, view: View, context: Context, message: string, time: int32) {.base.}
+
+import android/widget/Toast as ToastModule
+export ToastModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var ToastUtil_instanceValue: ToastUtil
+var ToastUtil_instanceSet = false
+proc instance*(t: typedesc[ToastUtil]): ToastUtil =
+    if not ToastUtil_instanceSet:
+        ToastUtil_instanceSet = true
+        ToastUtil_instanceValue = newToastUtil()
+    ToastUtil_instanceValue
 
 
-class ToastUtil:
-    instance: ToastUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsToastUtil(this: ToastUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initToastUtil*(this: ToastUtil) =
+    this.initFieldsToastUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newToastUtil*(): ToastUtil =
+    result = ToastUtil()
+    initToastUtil(result)
 
-    @staticmethod
-    def getInstance() -> ToastUtil:
+proc getInstance*(t: typedesc[ToastUtil]): ToastUtil {.discardable.} =
         return ToastUtil.instance
-    
 
-    def makeToast(self, view: View, context: Context, message: str, time: int) -> None:
-        from android.content.Context import Context
-        from android.view.View import View
-        from android.widget.Toast import Toast
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        class MakeToast(object):
+method makeToast*(this: ToastUtil, view: View, context: Context, message: string, time: int32) {.base.} =
+        view.post(newMakeToast(context, message, time))
 
-            def _init_fields(self) -> None:
-                self.string: str = None
-            
+when defined(jStaticCheck):
+    proc jStaticCheckToastUtil() {.used.} =
+        discard ToastUtil.getInstance()
+        discard ToastUtil.instance
 
-            def __init__(self, string: str) -> None:
-                self._init_fields()
-                self.string = string
-            
-
-            def run(self) -> None:
-                from android.widget.Toast import Toast
-                from org.allbinary.logic.communication.log.LogUtil import LogUtil
-                from org.allbinary.string.CommonStrings import CommonStrings
-                logUtil: LogUtil = LogUtil.getInstance()
-                try:
-                    Toast.makeText(self.context, self.string, self.time).show()
-                except Exception as e:
-                    commonStrings: CommonStrings = CommonStrings.getInstance()
-                    logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        view.post(MakeToast(message))
-# from android.content.Context import Context
-# from android.view.View import View
-# from android.widget.Toast import Toast
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
-
-def _ToastUtil_instance() -> object:
-    return ToastUtil()
-
-lazy_static(ToastUtil, "instance", _ToastUtil_instance)
 

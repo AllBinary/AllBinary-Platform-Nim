@@ -46,6 +46,7 @@ method update*(this: MultiKeyPressesAI) {.base.}
 method toggle*(this: MultiKeyPressesAI)
 method disable*(this: MultiKeyPressesAI)
 method enable*(this: MultiKeyPressesAI)
+
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule
 export GameTickTimeDelayHelperFactoryModule
 

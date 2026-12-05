@@ -1,97 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.order
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/commerce/inventory/basket/BasketInterface as BasketInterfaceModule
+export BasketInterfaceModule
+
+type
+    OrderInterface* = ref object of JObject
+
+proc newOrderInterface*(): OrderInterface = OrderInterface()
 
 
 
-# Java interface
-class OrderInterface:
-    
+method setShippingMethod*(this: OrderInterface, shippingType: string) {.base.} =
+        raise newJException("AbstractMethodError", "setShippingMethod")
 
-    def setShippingMethod(self, shippingType: str) -> None:
-        raise NotImplementedError()
-    
+method setPaymentMethod*(this: OrderInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setPaymentMethod")
 
-    def setPaymentMethod(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setSpecial*(this: OrderInterface, special: string) {.base.} =
+        raise newJException("AbstractMethodError", "setSpecial")
 
-    def setSpecial(self, special: str) -> None:
-        raise NotImplementedError()
-    
+method setStoreName*(this: OrderInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStoreName")
 
-    def setStoreName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setUserComments*(this: OrderInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setUserComments")
 
-    def setUserComments(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setUserCancelComments*(this: OrderInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setUserCancelComments")
 
-    def setUserCancelComments(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setStoreComments*(this: OrderInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStoreComments")
 
-    def setStoreComments(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setStoreCancelComments*(this: OrderInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStoreCancelComments")
 
-    def setStoreCancelComments(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method getBasket*(this: OrderInterface): BasketInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getBasket")
 
-    def getBasket(self) -> BasketInterface:
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        raise NotImplementedError()
-    
+method getShippingMethod*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getShippingMethod")
 
-    def getShippingMethod(self) -> str:
-        raise NotImplementedError()
-    
+method getPaymentMethod*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPaymentMethod")
 
-    def getPaymentMethod(self) -> str:
-        raise NotImplementedError()
-    
+method getSpecial*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpecial")
 
-    def getSpecial(self) -> str:
-        raise NotImplementedError()
-    
+method getId*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getId")
 
-    def getId(self) -> str:
-        raise NotImplementedError()
-    
+method getStoreName*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreName")
 
-    def getStoreName(self) -> str:
-        raise NotImplementedError()
-    
+method getUserComments*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserComments")
 
-    def getUserComments(self) -> str:
-        raise NotImplementedError()
-    
+method getUserCancelComments*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserCancelComments")
 
-    def getUserCancelComments(self) -> str:
-        raise NotImplementedError()
-    
+method getStoreComments*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreComments")
 
-    def getStoreComments(self) -> str:
-        raise NotImplementedError()
-    
-
-    def getStoreCancelComments(self) -> str:
-        raise NotImplementedError()
-# from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-
+method getStoreCancelComments*(this: OrderInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreCancelComments")
 

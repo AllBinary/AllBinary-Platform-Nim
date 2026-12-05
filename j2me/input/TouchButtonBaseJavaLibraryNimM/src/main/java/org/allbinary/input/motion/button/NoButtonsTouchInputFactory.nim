@@ -26,6 +26,7 @@ type
 proc newNoButtonsTouchInputFactory*(): NoButtonsTouchInputFactory
 proc getInstance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput {.discardable.}
 
+
 var NoButtonsTouchInputFactory_instanceValue: BaseTouchInput
 var NoButtonsTouchInputFactory_instanceSet = false
 proc instance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput =
         NoButtonsTouchInputFactory_instanceSet = true
         NoButtonsTouchInputFactory_instanceValue = newBaseTouchInput()
     NoButtonsTouchInputFactory_instanceValue
+
 
 proc initNoButtonsTouchInputFactory*(this: NoButtonsTouchInputFactory) =
     discard
@@ -43,4 +45,10 @@ proc newNoButtonsTouchInputFactory*(): NoButtonsTouchInputFactory =
 
 proc getInstance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput {.discardable.} =
         return NoButtonsTouchInputFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoButtonsTouchInputFactory() {.used.} =
+        discard NoButtonsTouchInputFactory.getInstance()
+        discard NoButtonsTouchInputFactory.instance
+
 

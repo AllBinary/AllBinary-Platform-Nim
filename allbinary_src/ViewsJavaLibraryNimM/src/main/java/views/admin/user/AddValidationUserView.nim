@@ -1,102 +1,130 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/HttpContextView as HttpContextViewModule
+export HttpContextViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.business.context.HttpContextView import HttpContextView
+type
+    AddValidationUserView* = ref object of HttpContextView
+        logUtilOfAddValidationUserView*: LogUtil
+        user*: UserInterface
+
+converter jAsValidationComponentInterface*(value: AddValidationUserView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: AddValidationUserView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: AddValidationUserView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: AddValidationUserView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: AddValidationUserView): ValidationInterface = cast[ValidationInterface](value)
+proc newAddValidationUserView*(transformInfoInterface: TransformInfoInterface): AddValidationUserView
+proc initAddValidationUserView*(this: AddValidationUserView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: AddValidationUserView): bool {.base, discardable.}
+method validationInfo*(this: AddValidationUserView): string {.base, discardable.}
+method toValidationInfoDoc*(this: AddValidationUserView): Document {.base, discardable.}
+method toValidationInfoNode*(this: AddValidationUserView, document: Document): Node {.base, discardable.}
+method view*(this: AddValidationUserView): string {.discardable.}
+method getTransformInfoInterface*(this: AddValidationUserView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/user/NewUserFactory as NewUserFactoryModule
+export NewUserFactoryModule
+import org/allbinary/data/tables/user/UserEntityFactory as UserEntityFactoryModule
+export UserEntityFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import views/ValidationOnlyTempUtil as ValidationOnlyTempUtilModule
+export ValidationOnlyTempUtilModule
 
 
-class AddValidationUserView(HttpContextView, ValidationComponentInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.user: UserInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsAddValidationUserView(this: AddValidationUserView) =
+    this.logUtilOfAddValidationUserView = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.business.user.NewUserFactory import NewUserFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-        self.user = NewUserFactory.getInstance(transformInfoInterface)
-    
+proc initAddValidationUserView*(this: AddValidationUserView, transformInfoInterface: TransformInfoInterface) =
+        initHttpContextView(this, transformInfoInterface)
+        this.initFieldsAddValidationUserView()
+        this.user = NewUserFactory.getInstance(transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+proc newAddValidationUserView*(transformInfoInterface: TransformInfoInterface): AddValidationUserView =
+    result = AddValidationUserView()
+    initAddValidationUserView(result, transformInfoInterface)
+
+method isValid*(this: AddValidationUserView): bool {.base, discardable.} =
         try:
-            if UserEntityFactory.getInstance().getUser(self.user.getUserName()) is not None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("User already in existance.", self, self.commonStrings.IS_VALID)
-                return False
-            if self.user.isValid() == False:
-                return False
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+            if (not jIsNil(UserEntityFactory.getInstance().getUser(this.user.getUserName()))):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddValidationUserView.putF("User already in existance.", this, this.commonStrings.IS_VALID)
+                return false
+            if this.user.isValid() == false:
+                return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfAddValidationUserView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: AddValidationUserView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if UserEntityFactory.getInstance().getUser(self.user.getUserName()) is not None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("User already exists", self, "validationInfo()")
+            var stringBuffer: StringMaker = newStringMaker()
+            if (not jIsNil(UserEntityFactory.getInstance().getUser(this.user.getUserName()))):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfAddValidationUserView.putF("User already exists", this, "validationInfo()")
                 stringBuffer.append("The User Name you selected is already in use.<br/>  Please select another User Name.<br />")
-            if self.user.isValid() == False:
-                stringBuffer.append(self.user.validationInfo())
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            if this.user.isValid() == false:
+                stringBuffer.append(this.user.validationInfo())
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfAddValidationUserView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: AddValidationUserView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: AddValidationUserView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def view(self) -> str:
-        return self.views.ValidationOnlyTempUtil.getInstance().view(self)
-    
+method view*(this: AddValidationUserView): string {.discardable.} =
+        return ValidationOnlyTempUtil.getInstance().view(this)
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.business.user.NewUserFactory import NewUserFactory
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: AddValidationUserView): TransformInfoInterface {.discardable.} =
+        return procCall HttpContextView(this).getTransformInfoInterface()
 
+when declared(newAddValidationUserViewHook1):
+    newAddValidationUserViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpContextView = newAddValidationUserView(transformInfoInterface)
 

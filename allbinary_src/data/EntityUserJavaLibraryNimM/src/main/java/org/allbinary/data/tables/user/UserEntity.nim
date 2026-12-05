@@ -1,255 +1,268 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/UserEntityInterface as UserEntityInterfaceModule
+export UserEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
+type
+    UserEntity* = ref object of AbSqlBean
+        logUtilOfUserEntity*: LogUtil
+        tableNameOfUserEntity*: string
+        COMMAND_SUCCESS_FOR_USER*: string
+        PASSWORD_LABEL*: string
+        EQUALS*: string
+        COMMAND_SUCCESS_BUT_LOGIN_FAILED*: string
+        INVALID_PASSWORD_LABEL*: string
+        NOT_EQUAL*: string
+        END_QUOTES*: string
+
+converter jAsUserEntityInterface*(value: UserEntity): UserEntityInterface = cast[UserEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: UserEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newUserEntity*(): UserEntity
+proc initUserEntity*(this: UserEntity)
+method insert*(this: UserEntity, values: BasicArrayList)
+method getAdministrators*(this: UserEntity): BasicArrayList {.base, discardable.}
+method getStoreManagers*(this: UserEntity, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.}
+method getCustomers*(this: UserEntity): BasicArrayList {.base, discardable.}
+method getUsersWithRole*(this: UserEntity, userRole: UserRole): BasicArrayList {.base, discardable.}
+method getUsers*(this: UserEntity, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.}
+method getUser*(this: UserEntity, userName: string): UserInterface {.base, discardable.}
+method deleteWhere*(this: UserEntity, key: string, value: string)
+method login*(this: UserEntity, userName: string, password: string): string {.base, discardable.}
+method update*(this: UserEntity, userName: string, updatedValues: HashMap) {.base.}
+method dropTables*(this: UserEntity): string {.base, discardable.}
+method createTableStatement*(this: UserEntity): string {.base, discardable.}
+method createTable*(this: UserEntity): string {.base, discardable.}
+method dropTable*(this: UserEntity): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/business/user/CreateUserFactory as CreateUserFactoryModule
+export CreateUserFactoryModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/business/user/role/UserRoleData as UserRoleDataModule
+export UserRoleDataModule
+import org/allbinary/business/user/role/UserRoleFactory as UserRoleFactoryModule
+export UserRoleFactoryModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/control/crypt/SuperCrypt as SuperCryptModule
+export SuperCryptModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class UserEntity(AbSqlBean, UserEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsUserEntity(this: UserEntity) =
+    this.logUtilOfUserEntity = LogUtil.getInstance()
+    this.tableNameOfUserEntity = "user"
+    this.COMMAND_SUCCESS_FOR_USER = "Command Success for user: "
+    this.PASSWORD_LABEL = " Password: "
+    this.EQUALS = "=="
+    this.COMMAND_SUCCESS_BUT_LOGIN_FAILED = "Command Success but login failed for user: "
+    this.INVALID_PASSWORD_LABEL = " Password: \n\""
+    this.NOT_EQUAL = "\"!=\""
+    this.END_QUOTES = CommonSeps.getInstance().QUOTE
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "user"
-        self.COMMAND_SUCCESS_FOR_USER: str = "Command Success for user: "
-        self.PASSWORD_LABEL: str = " Password: "
-        self.EQUALS: str = "=="
-        self.COMMAND_SUCCESS_BUT_LOGIN_FAILED: str = "Command Success but login failed for user: "
-        self.INVALID_PASSWORD_LABEL: str = " Password: \n\""
-        self.NOT_EQUAL: str = "\"!=\""
-        self.END_QUOTES: str = CommonSeps.getInstance().QUOTE
-    
+proc initUserEntity*(this: UserEntity) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsUserEntity()
+        this.setTableName(this.tableNameOfUserEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newUserEntity*(): UserEntity =
+    result = UserEntity()
+    initUserEntity(result)
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method insert*(this: UserEntity, values: BasicArrayList) =
         try:
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfUserEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfUserEntity.put(this.commonStrings.FAILURE, this, this.INSERT, e)
 
-    # throws Exception
-    def getAdministrators(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.role.UserRoleFactory import UserRoleFactory
-        return self.getUsersWithRole(UserRoleFactory.getInstance().ADMINISTRATOR)
-    
+method getAdministrators*(this: UserEntity): BasicArrayList {.base, discardable.} =
+        return this.getUsersWithRole(UserRoleFactory.getInstance().ADMINISTRATOR)
 
-    # throws Exception
-    def getStoreManagers(self, storeFrontInterface: StoreFrontInterface) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.modules.User import User
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.business.user.role.UserRoleFactory import UserRoleFactory
-        from org.allbinary.logic.StdUtil import StdUtil
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
-        usersVector: BasicArrayList = BasicArrayListD()
-        keysAndValues.put(str(UserRoleData.NAME), str(UserRoleFactory.getInstance().STOREMANAGER))
+method getStoreManagers*(this: UserEntity, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.} =
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+        var usersVector: BasicArrayList = newBasicArrayListD()
+        keysAndValues.put(UserRoleData.NAME.toString(), UserRoleFactory.getInstance().STOREMANAGER.toString())
         keysAndValues.put(UserData.PERMISSIONS, storeFrontInterface.getName())
-        usersHashMapVector: BasicArrayList = super().getRows(keysAndValues)
-        size: int = usersHashMapVector.size()
-        for i in range(0, size):
-            userHashMap: HashMap = usersHashMapVector.get(i)
-            if userHashMap is not None:
-                usersVector.add(User(userHashMap))
+        var usersHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var size: int32 = usersHashMapVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var userHashMap: HashMap = HashMap(JObject(usersHashMapVector.get(i)))
+                if (not jIsNil(userHashMap)):
+                    usersVector.add(newUser(userHashMap))
         return usersVector
-    
 
-    # throws Exception
-    def getCustomers(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.role.UserRoleFactory import UserRoleFactory
-        return self.getUsersWithRole(UserRoleFactory.getInstance().CUSTOMER)
-    
+method getCustomers*(this: UserEntity): BasicArrayList {.base, discardable.} =
+        return this.getUsersWithRole(UserRoleFactory.getInstance().CUSTOMER)
 
-    # throws Exception
-    def getUsersWithRole(self, userRole: UserRole) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.user.modules.User import User
-        from org.allbinary.business.user.role.UserRole import UserRole
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.logic.StdUtil import StdUtil
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
-        usersVector: BasicArrayList = BasicArrayListD()
-        keysAndValues.put(str(UserRoleData.NAME), str(userRole))
-        usersHashMapVector: BasicArrayList = super().getRows(keysAndValues)
-        size: int = usersHashMapVector.size()
-        for index in range(0, size):
-            userHashMap: HashMap = usersHashMapVector.get(index)
-            if userHashMap is not None:
-                usersVector.add(User(userHashMap))
+method getUsersWithRole*(this: UserEntity, userRole: UserRole): BasicArrayList {.base, discardable.} =
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+        var usersVector: BasicArrayList = newBasicArrayListD()
+        keysAndValues.put(UserRoleData.NAME.toString(), userRole.toString())
+        var usersHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        let size: int32 = usersHashMapVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var userHashMap: HashMap = HashMap(JObject(usersHashMapVector.get(index)))
+                if (not jIsNil(userHashMap)):
+                    usersVector.add(newUser(userHashMap))
         return usersVector
-    
 
-    # throws Exception
-    def getUsers(self, storeFrontInterface: StoreFrontInterface) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.user.modules.User import User
-        from org.allbinary.logic.StdUtil import StdUtil
-        keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
-        usersVector: BasicArrayList = BasicArrayListD()
+method getUsers*(this: UserEntity, storeFrontInterface: StoreFrontInterface): BasicArrayList {.base, discardable.} =
+        var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
+        var usersVector: BasicArrayList = newBasicArrayListD()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeFrontInterface.getName())
-        usersHashMapVector: BasicArrayList = super().getRows(keysAndValues)
-        size: int = usersHashMapVector.size()
-        for index in range(0, size):
-            userHashMap: HashMap = usersHashMapVector.get(index)
-            if userHashMap is not None:
-                usersVector.add(User(userHashMap))
+        var usersHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        let size: int32 = usersHashMapVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var userHashMap: HashMap = HashMap(JObject(usersHashMapVector.get(index)))
+                if (not jIsNil(userHashMap)):
+                    usersVector.add(newUser(userHashMap))
         return usersVector
-    
 
-    # throws Exception
-    def getUser(self, userName: str) -> UserInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.CreateUserFactory import CreateUserFactory
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.logic.StdUtil import StdUtil
-        row: HashMap = StdUtil.getInstance().createHashMap()
+method getUser*(this: UserEntity, userName: string): UserInterface {.base, discardable.} =
+        var row: HashMap = StdUtil.getInstance().createHashMap()
         row.put(UserData.USERNAME, userName)
-        userHashMap: HashMap = super().getRow(row)
-        if userHashMap is not None:
+        var userHashMap: HashMap = procCall AbSqlBean(this).getRow(row)
+        if (not jIsNil(userHashMap)):
             return CreateUserFactory.getInstance(userHashMap)
         else:
-            return None
-    
+            return nil
 
-    def deleteWhere(self, key: str, value: str) -> None:
+method deleteWhere*(this: UserEntity, key: string, value: string) =
         try:
-            super().deleteWhere(key, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "deleteWhere")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "deleteWhere", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfUserEntity.putF(this.commonStrings.SUCCESS, this, "deleteWhere")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfUserEntity.put(this.commonStrings.FAILURE, this, "deleteWhere", e)
 
-    def login(self, userName: str, password: str) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method login*(this: UserEntity, userName: string, password: string): string {.base, discardable.} =
         try:
-            isUserNameAndPasswordCorrect: int = 0
-            result: str = super().getField(UserData.USERNAME, userName, UserData.PASSWORD)
-            encryption: str = super().getField(UserData.USERNAME, userName, EntryData.getInstance().ENCRYPTION)
-            if encryption is not None and ((encryption > self.stringUtil.EMPTY_STRING) - (encryption < self.stringUtil.EMPTY_STRING)) != 0:
-                isUserNameAndPasswordCorrect = ((result > SuperCrypt(int(int(encryption))).encrypt(password)) - (result < SuperCrypt(int(int(encryption))).encrypt(password)))
+            var isUserNameAndPasswordCorrect: int32 = 0
+            var jresult: string = procCall AbSqlBean(this).getField(UserData.USERNAME, userName, UserData.PASSWORD)
+            var encryption: string = procCall AbSqlBean(this).getField(UserData.USERNAME, userName, EntryData.getInstance().ENCRYPTION)
+            if (not jIsNil(encryption)) and jCompareTo(encryption, this.stringUtil.EMPTY_STRING) != 0:
+                isUserNameAndPasswordCorrect = jCompareTo(jresult, newSuperCrypt(jParseInt(encryption).intValue()).encrypt(password))
+                discard
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("Command Success but login failed for user: " + userName + " because user did not exist", self, "login")
-                return self.GLOBALS2.LOGINFAILED
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    this.logUtilOfUserEntity.putF(jstr(jstr("Command Success but login failed for user: ") & jstr(userName)) & jstr(" because user did not exist"), this, "login")
+                return GLOBALS2.LOGINFAILED
             if isUserNameAndPasswordCorrect == 0:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    stringBuffer: StringMaker = StringMaker()
-                    stringBuffer.append(self.COMMAND_SUCCESS_FOR_USER)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    var stringBuffer: StringMaker = newStringMaker()
+                    stringBuffer.append(this.COMMAND_SUCCESS_FOR_USER)
                     stringBuffer.append(userName)
-                    stringBuffer.append(self.PASSWORD_LABEL)
+                    stringBuffer.append(this.PASSWORD_LABEL)
                     stringBuffer.append(password)
-                    stringBuffer.append(self.EQUALS)
-                    stringBuffer.append(result)
-                    self.logUtil.putF(str(stringBuffer), self, "login")
-                return self.GLOBALS2.LOGINSUCCESS
+                    stringBuffer.append(this.EQUALS)
+                    stringBuffer.append(jresult)
+                    this.logUtilOfUserEntity.putF(stringBuffer.toString(), this, "login")
+                return GLOBALS2.LOGINSUCCESS
             else:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    stringBuffer: StringMaker = StringMaker()
-                    stringBuffer.append(self.COMMAND_SUCCESS_BUT_LOGIN_FAILED)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                    var stringBuffer: StringMaker = newStringMaker()
+                    stringBuffer.append(this.COMMAND_SUCCESS_BUT_LOGIN_FAILED)
                     stringBuffer.append(userName)
-                    stringBuffer.append(self.INVALID_PASSWORD_LABEL)
-                    stringBuffer.append(SuperCrypt(int(int(encryption))).encrypt(password))
-                    stringBuffer.append(self.NOT_EQUAL)
-                    stringBuffer.append(result)
-                    stringBuffer.append(self.END_QUOTES)
-                    self.logUtil.putF(str(stringBuffer), self, "login")
-                return self.GLOBALS2.LOGINFAILED
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "login", e)
+                    stringBuffer.append(this.INVALID_PASSWORD_LABEL)
+                    stringBuffer.append(newSuperCrypt(jParseInt(encryption).intValue()).encrypt(password))
+                    stringBuffer.append(this.NOT_EQUAL)
+                    stringBuffer.append(jresult)
+                    stringBuffer.append(this.END_QUOTES)
+                    this.logUtilOfUserEntity.putF(stringBuffer.toString(), this, "login")
+                return GLOBALS2.LOGINFAILED
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfUserEntity.put(this.commonStrings.FAILURE, this, "login", e)
             return "Error"
-    
 
-    def update(self, userName: str, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        super().updateWhere(UserData.USERNAME, userName, updatedValues)
-    
+method update*(this: UserEntity, userName: string, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(UserData.USERNAME, userName, updatedValues))
 
-    def dropTables(self) -> str:
-        return super().dropTable()
-    
+method dropTables*(this: UserEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.role.UserRoleData import UserRoleData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        entryData: EntryData = EntryData.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(str(UserRoleData.NAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: UserEntity): string {.base, discardable.} =
+        let entryData: EntryData = EntryData.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(this.tableNameOfUserEntity).append(this.sqlStrings.START).append(UserData.USERNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserRoleData.NAME.toString()).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(this.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: UserEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.business.user.CreateUserFactory import CreateUserFactory
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.business.user.modules.User import User
-# from org.allbinary.business.user.role.UserRole import UserRole
-# from org.allbinary.business.user.role.UserRoleData import UserRoleData
-# from org.allbinary.business.user.role.UserRoleFactory import UserRoleFactory
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
+method dropTable*(this: UserEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
+when declared(newUserEntityHook0):
+    newUserEntityHook0 = proc (): AbSqlBean = newUserEntity()
 

@@ -32,6 +32,7 @@ proc newCollidableAlwaysPickupNeverCollideBehaviorFactory*(): CollidableAlwaysPi
 proc getInstance*(t: typedesc[CollidableAlwaysPickupNeverCollideBehaviorFactory]): CollidableAlwaysPickupNeverCollideBehaviorFactory {.discardable.}
 method createBehavior*(this: CollidableAlwaysPickupNeverCollideBehaviorFactory): CollidableBaseBehavior {.discardable.}
 
+
 var CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue: CollidableAlwaysPickupNeverCollideBehaviorFactory
 var CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet = false
 proc instanceC*(t: typedesc[CollidableAlwaysPickupNeverCollideBehaviorFactory]): CollidableAlwaysPickupNeverCollideBehaviorFactory =
@@ -39,6 +40,7 @@ proc instanceC*(t: typedesc[CollidableAlwaysPickupNeverCollideBehaviorFactory]):
         CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet = true
         CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue = newCollidableAlwaysPickupNeverCollideBehaviorFactory()
     CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCollidableAlwaysPickupNeverCollideBehaviorFactory(this: CollidableAlwaysPickupNeverCollideBehaviorFactory) =
@@ -58,6 +60,12 @@ proc getInstance*(t: typedesc[CollidableAlwaysPickupNeverCollideBehaviorFactory]
 
 method createBehavior*(this: CollidableAlwaysPickupNeverCollideBehaviorFactory): CollidableBaseBehavior {.discardable.} =
         return this.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCollidableAlwaysPickupNeverCollideBehaviorFactory() {.used.} =
+        discard CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance()
+        discard CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC
+
 
 when declared(newCollidableAlwaysPickupNeverCollideBehaviorFactoryHook0):
     newCollidableAlwaysPickupNeverCollideBehaviorFactoryHook0 = proc (): CollidableBaseBehaviorFactory = newCollidableAlwaysPickupNeverCollideBehaviorFactory()

@@ -27,6 +27,7 @@ proc newGraphicsFeature*(name: string): GraphicsFeature
 proc initGraphicsFeature*(this: GraphicsFeature, name: string)
 
 
+
 proc initGraphicsFeature*(this: GraphicsFeature, name: string) =
         initFeature(this, name)
 

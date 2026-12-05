@@ -1,54 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/security/licensing/LicenseType as LicenseTypeModule
+export LicenseTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LicenseTypeFactory* = ref object of JObject
+        UNKNOWN*: LicenseType
+        DEMO*: LicenseType
+        NORMAL*: LicenseType
+
+proc newLicenseTypeFactory*(): LicenseTypeFactory
+proc getInstance*(t: typedesc[LicenseTypeFactory]): LicenseTypeFactory {.discardable.}
+method getInstance*(this: LicenseTypeFactory, name: string): LicenseType {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var LicenseTypeFactory_instanceValue: LicenseTypeFactory
+var LicenseTypeFactory_instanceSet = false
+proc instance*(t: typedesc[LicenseTypeFactory]): LicenseTypeFactory =
+    if not LicenseTypeFactory_instanceSet:
+        LicenseTypeFactory_instanceSet = true
+        LicenseTypeFactory_instanceValue = newLicenseTypeFactory()
+    LicenseTypeFactory_instanceValue
 
 
-class LicenseTypeFactory:
-    instance: LicenseTypeFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsLicenseTypeFactory(this: LicenseTypeFactory) =
+    this.UNKNOWN = newLicenseType(CommonStrings.getInstance().UNKNOWN)
+    this.DEMO = newLicenseType("Demo")
+    this.NORMAL = newLicenseType("Normal")
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.UNKNOWN: LicenseType = LicenseType(CommonStrings.getInstance().UNKNOWN)
-        self.DEMO: LicenseType = LicenseType("Demo")
-        self.NORMAL: LicenseType = LicenseType("Normal")
+proc initLicenseTypeFactory*(this: LicenseTypeFactory) =
+    this.initFieldsLicenseTypeFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newLicenseTypeFactory*(): LicenseTypeFactory =
+    result = LicenseTypeFactory()
+    initLicenseTypeFactory(result)
 
-    @staticmethod
-    def getInstance() -> LicenseTypeFactory:
+proc getInstance*(t: typedesc[LicenseTypeFactory]): LicenseTypeFactory {.discardable.} =
         return LicenseTypeFactory.instance
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, name: str) -> LicenseType:
-        if self.DEMO.getName().compareTo(name) == 0:
-            return self.DEMO
-        elif self.NORMAL.getName().compareTo(name) == 0:
-            return self.NORMAL
-        return self.UNKNOWN
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.logic.system.security.licensing.LicenseType import LicenseType
+method getInstance*(this: LicenseTypeFactory, name: string): LicenseType {.base, discardable.} =
+        if this.DEMO.getName().compareTo(name) == 0:
+            return this.DEMO
+        elif this.NORMAL.getName().compareTo(name) == 0:
+            return this.NORMAL
+        return this.UNKNOWN
 
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseTypeFactory() {.used.} =
+        discard LicenseTypeFactory.getInstance()
+        discard LicenseTypeFactory.instance
 
-def _LicenseTypeFactory_instance() -> object:
-    return LicenseTypeFactory()
-
-lazy_static(LicenseTypeFactory, "instance", _LicenseTypeFactory_instance)
 

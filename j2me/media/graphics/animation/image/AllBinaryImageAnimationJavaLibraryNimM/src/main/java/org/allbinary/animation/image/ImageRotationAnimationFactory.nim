@@ -34,6 +34,7 @@ proc newImageRotationAnimationFactory*(image: Image, width: int32, height: int32
 proc initImageRotationAnimationFactory*(this: ImageRotationAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: ImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getAngleIncrementP*(this: ImageRotationAnimationFactory): int16 {.base, discardable.}
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 import org/allbinary/math/AngleFactory as AngleFactoryModule

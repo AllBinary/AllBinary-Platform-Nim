@@ -1,85 +1,107 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.basket.mini
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/business/context/modules/storefront/HttpStoreComponentView as HttpStoreComponentViewModule
+export HttpStoreComponentViewModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+type
+    MiniBasketView* = ref object of HttpStoreComponentView
+        logUtilOfMiniBasketView*: LogUtil
+
+converter jAsDomNodeInterface*(value: MiniBasketView): DomNodeInterface = cast[DomNodeInterface](value)
+proc newMiniBasketView*(transformInfoInterface: TransformInfoInterface): MiniBasketView
+proc initMiniBasketView*(this: MiniBasketView, transformInfoInterface: TransformInfoInterface)
+method toXmlNode*(this: MiniBasketView, document: Document): Node {.base, discardable.}
+method addDomNodeInterfaces*(this: MiniBasketView) {.base.}
+method view*(this: MiniBasketView): string {.discardable.}
+
+import org/allbinary/business/user/commerce/inventory/basket/BasketData as BasketDataModule
+export BasketDataModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketInterface as BasketInterfaceModule
+export BasketInterfaceModule
+import org/allbinary/logic/control/search/SearchData as SearchDataModule
+export SearchDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class MiniBasketView(HttpStoreComponentView, DomNodeInterface):
+# Java field initializers run after the base initializer
+proc initFieldsMiniBasketView(this: MiniBasketView) =
+    this.logUtilOfMiniBasketView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initMiniBasketView*(this: MiniBasketView, transformInfoInterface: TransformInfoInterface) =
+        initHttpStoreComponentView(this, transformInfoInterface)
+        this.initFieldsMiniBasketView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newMiniBasketView*(transformInfoInterface: TransformInfoInterface): MiniBasketView =
+    result = MiniBasketView()
+    initMiniBasketView(result, transformInfoInterface)
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-        from org.allbinary.logic.control.search.SearchData import SearchData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
+method toXmlNode*(this: MiniBasketView, document: Document): Node {.base, discardable.} =
         try:
-            basketInterface: BasketInterface = self.getWeblisketSession().getOrder().getBasket()
-            basketNode: Node = document.createElement(BasketData.BASKET)
-            totalNumberNode: Node = document.createElement(SearchData.TOTAL_NUMBER_ITEMS)
-            totalNumberTextNode: Node = document.createTextNode(str(basketInterface.getNumberOfItems()))
+            var basketInterface: BasketInterface = this.getWeblisketSession().getOrder().getBasket()
+            var basketNode: Node = document.createElement(BasketData.BASKET)
+            var totalNumberNode: Node = document.createElement(SearchData.TOTAL_NUMBER_ITEMS)
+            var totalNumberTextNode: Node = document.createTextNode(basketInterface.getNumberOfItems().toString())
             totalNumberNode.appendChild(totalNumberTextNode)
-            totalWeightNode: Node = document.createElement(BasketData.TOTALWEIGHT)
-            totalWeightTextNode: Node = document.createTextNode(str(basketInterface.getTotalWeight()))
+            var totalWeightNode: Node = document.createElement(BasketData.TOTALWEIGHT)
+            var totalWeightTextNode: Node = document.createTextNode(basketInterface.getTotalWeight().toString())
             totalWeightNode.appendChild(totalWeightTextNode)
-            subTotalNode: Node = document.createElement(BasketData.SUBTOTAL)
-            subTotalTextNode: Node = document.createTextNode(str(basketInterface.getSubTotal()))
+            var subTotalNode: Node = document.createElement(BasketData.SUBTOTAL)
+            var subTotalTextNode: Node = document.createTextNode(basketInterface.getSubTotal().toString())
             subTotalNode.appendChild(subTotalTextNode)
             basketNode.appendChild(totalNumberNode)
             basketNode.appendChild(totalWeightNode)
             basketNode.appendChild(subTotalNode)
             return basketNode
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "toXmlNode", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR):
+                this.logUtilOfMiniBasketView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
             raise e
-    
 
-    def addDomNodeInterfaces(self) -> None:
-        self.addDomNodeInterface(self)
-    
+method addDomNodeInterfaces*(this: MiniBasketView) {.base.} =
+        this.addDomNodeInterface(DomNodeInterface(JObject(this)))
 
-    # throws Exception
-    def view(self) -> str:
+method view*(this: MiniBasketView): string {.discardable.} =
         try:
-            self.addDomNodeInterfaces()
-            return super().view()
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
+            this.addDomNodeInterfaces()
+            return procCall HttpStoreComponentView(this).view()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
+                this.logUtilOfMiniBasketView.put(this.commonStrings.EXCEPTION, this, "view()", e)
             raise e
-# from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-# from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.search.SearchData import SearchData
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newMiniBasketViewHook1):
+    newMiniBasketViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newMiniBasketView(transformInfoInterface)
 

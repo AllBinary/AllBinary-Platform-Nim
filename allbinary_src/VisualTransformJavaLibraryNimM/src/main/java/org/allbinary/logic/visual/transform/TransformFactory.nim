@@ -1,140 +1,155 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/visual/transform/TransformInterface as TransformInterfaceModule
+export TransformInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformFactory* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newTransformFactory*(): TransformFactory
+proc initTransformFactory*(this: TransformFactory)
+proc getInstance*(t: typedesc[TransformFactory]): TransformFactory {.discardable.}
+method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInformationInterface, viewName: string, ownerTransformInfoInterface: TransformInfoInterface): TransformInterface {.base, discardable.}
+method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInterface {.base, discardable.}
+method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInterface {.base, discardable.}
+
+import org/allbinary/data/tables/transform/info/TransformInfoEntity as TransformInfoEntityModule
+export TransformInfoEntityModule
+import org/allbinary/data/tables/transform/info/TransformInfoEntityBuilder as TransformInfoEntityBuilderModule
+export TransformInfoEntityBuilderModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpFactory as TransformInfoHttpFactoryModule
+export TransformInfoHttpFactoryModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoObjectFactory as TransformInfoObjectFactoryModule
+export TransformInfoObjectFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var TransformFactory_instanceValue: TransformFactory
+var TransformFactory_instanceSet = false
+proc instance*(t: typedesc[TransformFactory]): TransformFactory =
+    if not TransformFactory_instanceSet:
+        TransformFactory_instanceSet = true
+        TransformFactory_instanceValue = newTransformFactory()
+    TransformFactory_instanceValue
 
 
-class TransformFactory:
-    instance: TransformFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformFactory(this: TransformFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> TransformFactory:
+proc getInstance*(t: typedesc[TransformFactory]): TransformFactory {.discardable.} =
         return TransformFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTransformFactory*(this: TransformFactory) =
+        this.initFieldsTransformFactory()
+        discard
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, viewName: str, ownerTransformInfoInterface: TransformInfoInterface) -> TransformInterface:
-        from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory import TransformInfoObjectFactory
+proc newTransformFactory*(): TransformFactory =
+    result = TransformFactory()
+    initTransformFactory(result)
+
+method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInformationInterface, viewName: string, ownerTransformInfoInterface: TransformInfoInterface): TransformInterface {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Creating Transform: " + viewName, self, self.commonStrings.GET_INSTANCE)
-            ownerTransformInfoHttpInterface: TransformInfoHttpInterface = ownerTransformInfoInterface
-            transformInfoEntity: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-            transformInfoInterface: TransformInfoInterface = transformInfoEntity.get(viewName, ownerTransformInfoHttpInterface.getPropertiesHashMap(), ownerTransformInfoHttpInterface.getPageContext())
-            if transformInfoInterface is None:
-                raise Exception("No Such View In DB: " + viewName)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtil.putF(jstr("Creating Transform: ") & jstr(viewName), this, this.commonStrings.GET_INSTANCE)
+            var ownerTransformInfoHttpInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(ownerTransformInfoInterface))
+            var transformInfoEntity: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+            var transformInfoInterface: TransformInfoInterface = transformInfoEntity.get(viewName, ownerTransformInfoHttpInterface.getPropertiesHashMap(), ownerTransformInfoHttpInterface.getPageContext())
+            if (jIsNil(transformInfoInterface)):
+                raise newJException("Exception", jstr("No Such View In DB: ") & jstr(viewName))
             transformInfoInterface.setChild()
-            anyType: object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Created Transform: " + viewName, self, self.commonStrings.GET_INSTANCE)
-            return anyType
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
+            let anyType: JObject = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtil.putF(jstr("Created Transform: ") & jstr(viewName), this, this.commonStrings.GET_INSTANCE)
+            return TransformInterface(JObject(anyType))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext) -> TransformInterface:
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory import TransformInfoHttpFactory
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory import TransformInfoObjectFactory
+method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInterface {.base, discardable.} =
         try:
-            transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Creating Transform: " + str(propertiesHashMap.get(transformInfoData.NAME)), self, self.commonStrings.GET_INSTANCE)
-            transformInfoEntity: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-            transformInfoInterface: TransformInfoInterface = transformInfoEntity.get(propertiesHashMap.get(transformInfoData.NAME), propertiesHashMap, pageContext)
-            if transformInfoInterface is not None:
+            let transformInfoData: TransformInfoData = TransformInfoData.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtil.putF(jstr("Creating Transform: ") & jstr(propertiesHashMap.get(transformInfoData.NAME)), this, this.commonStrings.GET_INSTANCE)
+            let transformInfoEntity: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+            var transformInfoInterface: TransformInfoInterface = transformInfoEntity.get(jstr(propertiesHashMap.get(transformInfoData.NAME)), propertiesHashMap, pageContext)
+            if (not jIsNil(transformInfoInterface)):
                 transformInfoInterface.override(propertiesHashMap)
+                discard
             else:
-                transformInfoInterface = TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext)
-            anyType: object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Created Transform: " + str(propertiesHashMap.get(transformInfoData.NAME)), self, self.commonStrings.GET_INSTANCE)
-            return anyType
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                stringBuffer: StringMaker = StringMaker()
+                transformInfoInterface = TransformInfoInterface(JObject(TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext)))
+            let anyType: JObject = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtil.putF(jstr("Created Transform: ") & jstr(propertiesHashMap.get(transformInfoData.NAME)), this, this.commonStrings.GET_INSTANCE)
+            return TransformInterface(JObject(anyType))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Failed To Get Instance: ")
-                stringBuffer.append(propertiesHashMap.get(TransformInfoData.getInstance().NAME))
+                stringBuffer.append(jstr(propertiesHashMap.get(TransformInfoData.getInstance().NAME)))
                 stringBuffer.append("->TransformFactory")
-                self.logUtil.put(str(stringBuffer), self, self.commonStrings.GET_INSTANCE, e)
+                this.logUtil.put(stringBuffer.toString(), this, this.commonStrings.GET_INSTANCE, e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> TransformInterface:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory import TransformInfoObjectFactory
+method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInterface {.base, discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Creating Transform: " + transformInfoInterface.getName(), self, "getInstance(TransformInfoInterface)")
-            anyType: object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
-                self.logUtil.putF("Created Transform: " + transformInfoInterface.getName(), self, "getInstance(TransformInfoInterface)")
-            return anyType
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "getInstance(TransformInfoInterface)", e)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtil.putF(jstr("Creating Transform: ") & jstr(transformInfoInterface.getName()), this, "getInstance(TransformInfoInterface)")
+            let anyType: JObject = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
+                this.logUtil.putF(jstr("Created Transform: ") & jstr(transformInfoInterface.getName()), this, "getInstance(TransformInfoInterface)")
+            return TransformInterface(JObject(anyType))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstance(TransformInfoInterface)", e)
             raise e
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
-# from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory import TransformInfoHttpFactory
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory import TransformInfoObjectFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckTransformFactory() {.used.} =
+        discard TransformFactory.getInstance()
+        discard TransformFactory.instance
 
-def _TransformFactory_instance() -> object:
-    return TransformFactory()
-
-lazy_static(TransformFactory, "instance", _TransformFactory_instance)
 

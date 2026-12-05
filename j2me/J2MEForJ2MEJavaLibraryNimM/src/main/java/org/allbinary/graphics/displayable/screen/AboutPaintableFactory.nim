@@ -27,6 +27,7 @@ type
 proc newAboutPaintableFactory*(): AboutPaintableFactory
 proc initAboutPaintableFactory*(this: AboutPaintableFactory)
 proc getInstance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory {.discardable.}
+
 import org/allbinary/game/paint/AboutPaintable as AboutPaintableModule
 export AboutPaintableModule
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory =
         AboutPaintableFactory_instanceSet = true
         AboutPaintableFactory_instanceValue = newAboutPaintableFactory()
     AboutPaintableFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAboutPaintableFactory(this: AboutPaintableFactory) =
@@ -59,4 +61,10 @@ proc initAboutPaintableFactory*(this: AboutPaintableFactory) =
 proc newAboutPaintableFactory*(): AboutPaintableFactory =
     result = AboutPaintableFactory()
     initAboutPaintableFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAboutPaintableFactory() {.used.} =
+        discard AboutPaintableFactory.getInstance()
+        discard AboutPaintableFactory.instance
+
 

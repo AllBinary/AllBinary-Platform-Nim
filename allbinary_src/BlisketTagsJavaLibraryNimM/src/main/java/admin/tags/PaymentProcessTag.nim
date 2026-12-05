@@ -1,75 +1,101 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/StoreValidationTransformTag as StoreValidationTransformTagModule
+export StoreValidationTransformTagModule
 
-from tags.StoreValidationTransformTag import StoreValidationTransformTag
+type
+    PaymentProcessTag* = ref object of StoreValidationTransformTag
+        logUtilOfPaymentProcessTag*: LogUtil
+
+proc newPaymentProcessTag*(): PaymentProcessTag
+proc initPaymentProcessTag*(this: PaymentProcessTag)
+method process*(this: PaymentProcessTag): string {.discardable.}
+method doStartTag*(this: PaymentProcessTag): int32 {.discardable.}
+
+import admin/taghelpers/PaymentProcessHelperFactory as PaymentProcessHelperFactoryModule
+export PaymentProcessHelperFactoryModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PaymentProcessTag(StoreValidationTransformTag):
+# Java field initializers run after the base initializer
+proc initFieldsPaymentProcessTag(this: PaymentProcessTag) =
+    this.logUtilOfPaymentProcessTag = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initPaymentProcessTag*(this: PaymentProcessTag) =
+        initStoreValidationTransformTag(this)
+        this.initFieldsPaymentProcessTag()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newPaymentProcessTag*(): PaymentProcessTag =
+    result = PaymentProcessTag()
+    initPaymentProcessTag(result)
 
-    # throws LicensingException, Exception
-    def process(self) -> str:
-        from admin.taghelpers.PaymentProcessHelperFactory import PaymentProcessHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method process*(this: PaymentProcessTag): string {.discardable.} =
         try:
-            anyType: object = PaymentProcessHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod(self.commonStrings.PROCESS, None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LICENSINGERROR):
-                self.logUtil.put("LicensingException", self, self.commonStrings.PROCESS, e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-            raise e
-    
-
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        try:
-            if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 or self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 or self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
-                self.pageContext.getOut().print_(str(self.process()) + "<br />")
-                if self.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0:
-                    return self.SKIP_BODY
-                else:
-                    return self.EVAL_BODY_INCLUDE
+            var anyType: JObject = newPaymentProcessHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod(this.commonStrings.PROCESS, nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR):
+                    this.logUtilOfPaymentProcessTag.put("LicensingException", this, this.commonStrings.PROCESS, e)
+                raise e
             else:
-                raise Exception("No Such Payment Processing Command")
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.PaymentProcessHelperFactory import PaymentProcessHelperFactory
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR):
+                    this.logUtilOfPaymentProcessTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+                raise e
 
+method doStartTag*(this: PaymentProcessTag): int32 {.discardable.} =
+        try:
+            if this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 or this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 or this.getCommand().compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
+                this.pageContext.getOut().print(jstr(this.process()) & jstr("<br />"))
+                if this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0:
+                    return this.SKIP_BODY
+                else:
+                    return this.EVAL_BODY_INCLUDE
+            else:
+                raise newJException("Exception", "No Such Payment Processing Command")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+            return StoreValidationTransformTag.SKIP_BODY
+
+when declared(newPaymentProcessTagHook0):
+    newPaymentProcessTagHook0 = proc (): StoreValidationTransformTag = newPaymentProcessTag()
 

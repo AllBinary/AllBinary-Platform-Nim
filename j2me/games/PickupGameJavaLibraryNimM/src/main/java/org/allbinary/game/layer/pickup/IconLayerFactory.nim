@@ -29,6 +29,7 @@ proc newIconLayerFactory*(): IconLayerFactory
 proc getInstance*(t: typedesc[IconLayerFactory], animationInterface: Animation, width: int32, height: int32): IconLayer {.discardable.}
 
 
+
 proc initIconLayerFactory*(this: IconLayerFactory) =
     discard
 
@@ -38,4 +39,9 @@ proc newIconLayerFactory*(): IconLayerFactory =
 
 proc getInstance*(t: typedesc[IconLayerFactory], animationInterface: Animation, width: int32, height: int32): IconLayer {.discardable.} =
         return newIconLayer(animationInterface, width, height)
+
+when defined(jStaticCheck):
+    proc jStaticCheckIconLayerFactory() {.used.} =
+        discard IconLayerFactory.getInstance(default(Animation), default(int32), default(int32))
+
 

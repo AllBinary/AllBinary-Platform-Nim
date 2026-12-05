@@ -1,19 +1,19 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    JTreeInterface* = ref object of JObject
+
+proc newJTreeInterface*(): JTreeInterface = JTreeInterface()
 
 
 
-# Java interface
-class JTreeInterface:
-    
+method updateJTree*(this: JTreeInterface) {.base.} =
+        raise newJException("AbstractMethodError", "updateJTree")
 
-    def updateJTree(self) -> None:
-        raise NotImplementedError()
-    
-
-    def getActionScriptJTree(self) -> JTree:
-        raise NotImplementedError()
-
+method getActionScriptJTree*(this: JTreeInterface): JTree {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getActionScriptJTree")
 

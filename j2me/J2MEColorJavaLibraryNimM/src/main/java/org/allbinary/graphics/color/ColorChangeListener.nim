@@ -23,4 +23,7 @@ export EventListenerInterfaceModule
 type
     ColorChangeListener* = ref object of EventListenerInterface
 
+proc newColorChangeListener*(): ColorChangeListener = ColorChangeListener()
+
+
 

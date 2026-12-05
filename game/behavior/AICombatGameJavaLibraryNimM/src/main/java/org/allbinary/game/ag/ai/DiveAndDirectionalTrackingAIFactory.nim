@@ -33,6 +33,7 @@ type
 
 proc newDiveAndDirectionalTrackingAIFactory*(): DiveAndDirectionalTrackingAIFactory
 method getInstance*(this: DiveAndDirectionalTrackingAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/ag/ai/tactical/BasicRandomAIFactory as BasicRandomAIFactoryModule
 export BasicRandomAIFactoryModule
 import org/allbinary/game/ai/BasicAI as BasicAIModule
@@ -57,7 +58,7 @@ proc newDiveAndDirectionalTrackingAIFactory*(): DiveAndDirectionalTrackingAIFact
     initDiveAndDirectionalTrackingAIFactory(result)
 
 method getInstance*(this: DiveAndDirectionalTrackingAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =
-        var visitorCanBeNull: JObject = hashtable.get(JObject(JObject(BasicAI.AI_VISITOR)))
+        var visitorCanBeNull: JObject = JObject(JObject(hashtable.get(JObject(JObject(BasicAI.AI_VISITOR)))))
         if (jIsNil(visitorCanBeNull)):
             visitorCanBeNull = ThrustAIVisitorFactory.getInstance()
         let hashtable2: ABHashtable = newBasicProbabilityAIDataFactory().getInstance()

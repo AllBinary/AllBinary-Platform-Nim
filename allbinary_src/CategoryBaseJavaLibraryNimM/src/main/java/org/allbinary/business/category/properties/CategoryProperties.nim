@@ -1,190 +1,209 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.properties
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/category/hierarchy/CategoryHierarchyInterface as CategoryHierarchyInterfaceModule
+export CategoryHierarchyInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
 
-from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
+type
+    CategoryProperties* = ref object of CategoryPropertiesInterface
+        logUtil*: LogUtil
+        category*: string
+
+proc newCategoryProperties*(name: string): CategoryProperties
+proc newCategoryProperties*(node: Node): CategoryProperties
+proc newCategoryProperties*(categoryPropertiesHashMap: HashMap): CategoryProperties
+proc initCategoryProperties*(this: CategoryProperties, name: string)
+proc initCategoryProperties*(this: CategoryProperties, node: Node)
+proc initCategoryProperties*(this: CategoryProperties, categoryPropertiesHashMap: HashMap)
+method isRealRoot*(this: CategoryProperties): bool {.discardable.}
+method isRoot*(this: CategoryProperties): bool {.discardable.}
+method getKey*(this: CategoryProperties): JObject {.discardable.}
+method getValue*(this: CategoryProperties): string {.discardable.}
+method getPath*(this: CategoryProperties, categoryHierarchyInterface: CategoryHierarchyInterface): AbPath {.discardable.}
+method getFileName*(this: CategoryProperties): string {.discardable.}
+method getWebAppPath*(this: CategoryProperties): AbPath {.discardable.}
+method setValue*(this: CategoryProperties, value: string)
+method isValid*(this: CategoryProperties): bool {.base, discardable.}
+method toHashMap*(this: CategoryProperties): HashMap {.discardable.}
+method toVector*(this: CategoryProperties): BasicArrayList {.discardable.}
+method toValidationInfoDoc*(this: CategoryProperties): Document {.base, discardable.}
+method toValidationInfoNode*(this: CategoryProperties, document: Document): Node {.base, discardable.}
+method validationInfo*(this: CategoryProperties): string {.base, discardable.}
+
+var CategoryProperties_MAXDEPTHValue: int32
+var CategoryProperties_MAXDEPTHSet = false
+proc MAXDEPTH*(t: typedesc[CategoryProperties]): int32 =
+    if not CategoryProperties_MAXDEPTHSet:
+        CategoryProperties_MAXDEPTHSet = true
+        CategoryProperties_MAXDEPTHValue = 100
+    CategoryProperties_MAXDEPTHValue
+
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/allbinary/business/category/CategoryUtil as CategoryUtilModule
+export CategoryUtilModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/sql/AbSqlData as AbSqlDataModule
+export AbSqlDataModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CategoryProperties(CategoryPropertiesInterface):
-    MAXDEPTH: int = 100
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.category: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCategoryProperties(this: CategoryProperties) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def _constructor1(self, name: str) -> None:
-        self._init_fields()
-        self.category = name
-    
+proc initCategoryProperties*(this: CategoryProperties, name: string) =
+        this.initFieldsCategoryProperties()
+        this.category = name
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.business.category.CategoryUtil import CategoryUtil
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.category = CategoryUtil.getNameFromNode(node)
-    
+proc newCategoryProperties*(name: string): CategoryProperties =
+    result = CategoryProperties()
+    initCategoryProperties(result, name)
 
-    def _constructor1(self, categoryPropertiesHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.category.CategoryData import CategoryData
-        self._init_fields()
-        self.category = str(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
-    
+proc initCategoryProperties*(this: CategoryProperties, node: Node) =
+        this.initFieldsCategoryProperties()
+        this.category = CategoryUtil.getNameFromNode(node)
 
-    def isRealRoot(self) -> bool:
-        return False
-    
+proc newCategoryProperties*(node: Node): CategoryProperties =
+    result = CategoryProperties()
+    initCategoryProperties(result, node)
 
-    def isRoot(self) -> bool:
-        return False
-    
+proc initCategoryProperties*(this: CategoryProperties, categoryPropertiesHashMap: HashMap) =
+        this.initFieldsCategoryProperties()
+        this.category = jNewString(jstr(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME)))
 
-    def getKey(self) -> object:
-        return self.getValue()
-    
+proc newCategoryProperties*(categoryPropertiesHashMap: HashMap): CategoryProperties =
+    result = CategoryProperties()
+    initCategoryProperties(result, categoryPropertiesHashMap)
 
-    def getValue(self) -> str:
-        return self.category
-    
+method isRealRoot*(this: CategoryProperties): bool {.discardable.} =
+        return false
 
-    # throws Exception
-    def getPath(self, categoryHierarchyInterface: CategoryHierarchyInterface) -> AbPath:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        abPathData: AbPathData = AbPathData.getInstance()
-        pathStringBuffer: StringMaker = StringMaker()
-        list_: BasicArrayList = BasicArrayListD()
-        nextParentCategoryInterface: CategoryInterface = categoryHierarchyInterface.getParent()
-        if self != nextParentCategoryInterface.getProperties():
-            depthIndex: int = 0
-            while nextParentCategoryInterface is not None:
+method isRoot*(this: CategoryProperties): bool {.discardable.} =
+        return false
+
+method getKey*(this: CategoryProperties): JObject {.discardable.} =
+        return JObject(JObject(this.getValue()))
+
+method getValue*(this: CategoryProperties): string {.discardable.} =
+        return this.category
+
+method getPath*(this: CategoryProperties, categoryHierarchyInterface: CategoryHierarchyInterface): AbPath {.discardable.} =
+        let abPathData: AbPathData = AbPathData.getInstance()
+        let pathStringBuffer: StringMaker = newStringMaker()
+        let list: BasicArrayList = newBasicArrayListD()
+        var nextParentCategoryInterface: CategoryInterface = categoryHierarchyInterface.getParent()
+        if (not jSame(this, nextParentCategoryInterface.getProperties())):
+            var depthIndex: int32 = 0
+            while (not jIsNil(nextParentCategoryInterface)):
                 if nextParentCategoryInterface.getProperties().isRealRoot():
                     break
                 if nextParentCategoryInterface.getProperties().isRoot():
-                    list_.addAt(0, str(nextParentCategoryInterface.getPath()))
+                    list.addAt(0, nextParentCategoryInterface.getPath().toString())
+                    discard
                 else:
                     pathStringBuffer.delete(0, pathStringBuffer.length())
-                    list_.addAt(0, str(pathStringBuffer.append(abPathData.SEPARATOR).append(nextParentCategoryInterface.getProperties().getValue())))
-                if nextParentCategoryInterface == nextParentCategoryInterface.getHierarchy().getParent():
+                    list.addAt(0, pathStringBuffer.append(abPathData.SEPARATOR).append(nextParentCategoryInterface.getProperties().getValue()).toString())
+                if (jSame(nextParentCategoryInterface, nextParentCategoryInterface.getHierarchy().getParent())):
                     break
                 nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy().getParent()
-                depthIndex += 1
+                depthIndex = depthIndex +% 1
                 if depthIndex > CategoryProperties.MAXDEPTH:
-                    raise Exception("Probably Major Error")
+                    raise newJException("Exception", "Probably Major Error")
         pathStringBuffer.delete(0, pathStringBuffer.length())
-        pathStringBuffer.append(abPathData.SEPARATOR).append(self.getValue())
-        size: int = list_.size()
-        for index in range(0, size):
-            pathStringBuffer.append(list_.get(index))
+        pathStringBuffer.append(abPathData.SEPARATOR).append(this.getValue())
+        let size: int32 = list.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                pathStringBuffer.append(jstr(list.get(index)))
         pathStringBuffer.append(abPathData.SEPARATOR)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY):
-            self.logUtil.putF("path = " + str(pathStringBuffer), self, "getPath")
-        return AbPath(str(pathStringBuffer), StringUtil.getInstance().EMPTY_STRING)
-    
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+            this.logUtil.putF(jstr("path = ") & jstr(pathStringBuffer.toString()), this, "getPath")
+        return newAbPath(pathStringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
 
-    def getFileName(self) -> str:
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        return self.getValue() + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
-    
+method getFileName*(this: CategoryProperties): string {.discardable.} =
+        return jstr(jstr(this.getValue()) & jstr(AbPathData.getInstance().EXTENSION_SEP)) & jstr(CategoryData.getInstance().UNCRYPTED_EXTENSION)
 
-    # throws Exception
-    def getWebAppPath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise Exception("Not Root")
-    
+method getWebAppPath*(this: CategoryProperties): AbPath {.discardable.} =
+        raise newJException("Exception", "Not Root")
 
-    def setValue(self, value: str) -> None:
-        self.category = value
-    
+method setValue*(this: CategoryProperties, value: string) =
+        this.category = value
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        returnBoolean: bool = False
-        if StringValidationUtil.getInstance().isValidRequired(self.category, 1, AbSqlData.MAXSTRING):
-            returnBoolean = True
+method isValid*(this: CategoryProperties): bool {.base, discardable.} =
+        var returnBoolean: bool = false
+        if StringValidationUtil.getInstance().isValidRequired(this.category, 1, AbSqlData.MAXSTRING):
+            returnBoolean = true
         return returnBoolean
-    
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.logic.StdUtil import StdUtil
-        categoryHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        categoryHashMap.put(CategoryData.getInstance().NAME, self.category)
+method toHashMap*(this: CategoryProperties): HashMap {.discardable.} =
+        var categoryHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        categoryHashMap.put(CategoryData.getInstance().NAME, this.category)
         return categoryHashMap
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        categoryVector: BasicArrayList = BasicArrayListD()
-        categoryVector.add(self.category)
+method toVector*(this: CategoryProperties): BasicArrayList {.discardable.} =
+        var categoryVector: BasicArrayList = newBasicArrayListD()
+        categoryVector.add(this.category)
         return categoryVector
-    
 
-    # throws Exception
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: CategoryProperties): Document {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: CategoryProperties, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def validationInfo(self) -> str:
-        return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-# from org.allbinary.business.category.CategoryUtil import CategoryUtil
-# from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method validationInfo*(this: CategoryProperties): string {.base, discardable.} =
+        return ""
 

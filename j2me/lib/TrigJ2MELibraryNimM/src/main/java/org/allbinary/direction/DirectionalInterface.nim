@@ -25,6 +25,9 @@ export DirectionModule
 type
     DirectionalInterface* = ref object of JObject
 
+proc newDirectionalInterface*(): DirectionalInterface = DirectionalInterface()
+
+
 
 method setFrameByDirection*(this: DirectionalInterface, direction: Direction) {.base.} =
         raise newJException("AbstractMethodError", "setFrameByDirection")

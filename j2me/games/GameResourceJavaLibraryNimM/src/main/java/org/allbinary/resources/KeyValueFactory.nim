@@ -27,6 +27,7 @@ type
 proc newKeyValueFactory*(): KeyValueFactory
 proc getInstance*(t: typedesc[KeyValueFactory]): KeyValueFactory {.discardable.}
 method get*(this: KeyValueFactory, key: string): string {.base, discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[KeyValueFactory]): KeyValueFactory =
         KeyValueFactory_instanceSet = true
         KeyValueFactory_instanceValue = newKeyValueFactory()
     KeyValueFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsKeyValueFactory(this: KeyValueFactory) =
@@ -57,4 +59,10 @@ method get*(this: KeyValueFactory, key: string): string {.base, discardable.} =
         if (not this.MAP.containsKey(JObject(JObject(key)))):
             return key
         return jstr(this.MAP.get(JObject(JObject(key))))
+
+when defined(jStaticCheck):
+    proc jStaticCheckKeyValueFactory() {.used.} =
+        discard KeyValueFactory.getInstance()
+        discard KeyValueFactory.instance
+
 

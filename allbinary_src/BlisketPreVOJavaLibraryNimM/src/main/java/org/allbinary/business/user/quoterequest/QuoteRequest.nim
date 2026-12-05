@@ -1,227 +1,250 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.quoterequest
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/Calendar as CalendarModule
+export CalendarModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-import datetime
+type
+    QuoteRequest* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        id*: string
+        userName*: string
+        projectInfo*: string
+        userComments*: string
+        budget*: string
+        timeFrame*: string
+        comments*: string
+
+proc newQuoteRequest*(userName: string, request: HttpServletRequest): QuoteRequest
+proc newQuoteRequest*(hashMap: HashMap): QuoteRequest
+proc initQuoteRequest*(this: QuoteRequest, userName: string, request: HttpServletRequest)
+proc initQuoteRequest*(this: QuoteRequest, hashMap: HashMap)
+method isValid*(this: QuoteRequest): bool {.base, discardable.}
+method validationInfo*(this: QuoteRequest): string {.base, discardable.}
+method toVector*(this: QuoteRequest): BasicArrayList {.base, discardable.}
+method toHashMap*(this: QuoteRequest): HashMap {.base, discardable.}
+method setUserName*(this: QuoteRequest, value: string) {.base.}
+method setProjectInfo*(this: QuoteRequest, value: string) {.base.}
+method setUserComments*(this: QuoteRequest, value: string) {.base.}
+method setBudget*(this: QuoteRequest, value: string) {.base.}
+method setTimeFrame*(this: QuoteRequest, value: string) {.base.}
+method setComments*(this: QuoteRequest, value: string) {.base.}
+method getUserName*(this: QuoteRequest): string {.base, discardable.}
+method getProjectInfo*(this: QuoteRequest): string {.base, discardable.}
+method getUserComments*(this: QuoteRequest): string {.base, discardable.}
+method getBudget*(this: QuoteRequest): string {.base, discardable.}
+method getTimeFrame*(this: QuoteRequest): string {.base, discardable.}
+method getComments*(this: QuoteRequest): string {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/quoterequest/QuoteRequestData as QuoteRequestDataModule
+export QuoteRequestDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/data/generator/QuoteRequestIdGenerator as QuoteRequestIdGeneratorModule
+export QuoteRequestIdGeneratorModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/sql/AbSqlData as AbSqlDataModule
+export AbSqlDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class QuoteRequest:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.id: str = None
-        self.userName: str = None
-        self.projectInfo: str = None
-        self.userComments: str = None
-        self.budget: str = None
-        self.timeFrame: str = None
-        self.comments: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsQuoteRequest(this: QuoteRequest) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    this.userName = ""
+    this.projectInfo = ""
+    this.userComments = ""
+    this.budget = ""
+    this.timeFrame = ""
+    this.comments = ""
+    discard
 
-    def _constructor2(self, userName: str, request: HttpServletRequest) -> None:
-        from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-        from org.allbinary.data.generator.QuoteRequestIdGenerator import QuoteRequestIdGenerator
-        self._init_fields()
-        quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
-        self.id = QuoteRequestIdGenerator().getNext()
-        self.setUserName(userName)
-        self.setProjectInfo(request.getParameter(quoteRequestData.PROJECT_INFO))
-        self.setUserComments(request.getParameter(quoteRequestData.CUSTOMER_COMMENTS))
-        self.setBudget(request.getParameter(quoteRequestData.BUDGET))
-        self.setTimeFrame(request.getParameter(quoteRequestData.TIMEFRAME))
-        self.setComments(request.getParameter(quoteRequestData.COMMENTS))
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-            self.logUtil.putF("Created with: " + str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
-    
+proc initQuoteRequest*(this: QuoteRequest, userName: string, request: HttpServletRequest) =
+        this.initFieldsQuoteRequest()
+        var quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
+        this.id = newQuoteRequestIdGenerator().getNext()
+        this.setUserName(userName)
+        this.setProjectInfo(jstr(request.getParameter(quoteRequestData.PROJECT_INFO)))
+        this.setUserComments(jstr(request.getParameter(quoteRequestData.CUSTOMER_COMMENTS)))
+        this.setBudget(jstr(request.getParameter(quoteRequestData.BUDGET)))
+        this.setTimeFrame(jstr(request.getParameter(quoteRequestData.TIMEFRAME)))
+        this.setComments(jstr(request.getParameter(quoteRequestData.COMMENTS)))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+            this.logUtil.putF(jstr("Created with: ") & jstr(this.toHashMap()), this, this.commonStrings.CONSTRUCTOR)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-        from org.allbinary.business.user.UserData import UserData
-        self._init_fields()
-        quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
-        self.id = hashMap.get(quoteRequestData.ID)
-        self.setUserName(hashMap.get(UserData.USERNAME))
-        self.setProjectInfo(hashMap.get(quoteRequestData.PROJECT_INFO))
-        self.setUserComments(hashMap.get(quoteRequestData.CUSTOMER_COMMENTS))
-        self.setBudget(hashMap.get(quoteRequestData.BUDGET))
-        self.setTimeFrame(hashMap.get(quoteRequestData.TIMEFRAME))
-        self.setComments(hashMap.get(quoteRequestData.COMMENTS))
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPER):
-            self.logUtil.putF("Created with: " + str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
-    
+proc newQuoteRequest*(userName: string, request: HttpServletRequest): QuoteRequest =
+    result = QuoteRequest()
+    initQuoteRequest(result, userName, request)
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
+proc initQuoteRequest*(this: QuoteRequest, hashMap: HashMap) =
+        this.initFieldsQuoteRequest()
+        var quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
+        this.id = jstr(hashMap.get(quoteRequestData.ID))
+        this.setUserName(jstr(hashMap.get(UserData.USERNAME)))
+        this.setProjectInfo(jstr(hashMap.get(quoteRequestData.PROJECT_INFO)))
+        this.setUserComments(jstr(hashMap.get(quoteRequestData.CUSTOMER_COMMENTS)))
+        this.setBudget(jstr(hashMap.get(quoteRequestData.BUDGET)))
+        this.setTimeFrame(jstr(hashMap.get(quoteRequestData.TIMEFRAME)))
+        this.setComments(jstr(hashMap.get(quoteRequestData.COMMENTS)))
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
+            this.logUtil.putF(jstr("Created with: ") & jstr(this.toHashMap()), this, this.commonStrings.CONSTRUCTOR)
+
+proc newQuoteRequest*(hashMap: HashMap): QuoteRequest =
+    result = QuoteRequest()
+    initQuoteRequest(result, hashMap)
+
+method isValid*(this: QuoteRequest): bool {.base, discardable.} =
         try:
-            valid: bool = True
-            if self.userName is None or len(self.userName) < 4 or len(self.userName) > 250:
-                valid = False
-            if self.projectInfo is None or len(self.projectInfo) < 0 or len(self.projectInfo) > AbSqlData.MAXBLOB:
-                valid = False
-            if self.userComments is None or len(self.userComments) < 0 or len(self.userComments) > AbSqlData.MAXBLOB:
-                valid = False
-            if self.budget is None or len(self.budget) < 0 or len(self.budget) > AbSqlData.MAXBLOB:
-                valid = False
-            if self.timeFrame is None or len(self.timeFrame) < 0 or len(self.timeFrame) > AbSqlData.MAXBLOB:
-                valid = False
-            if self.comments is None or len(self.comments) < 0 or len(self.comments) > AbSqlData.MAXBLOB:
-                valid = False
+            var valid: bool = true
+            if (jIsNil(this.userName)) or jLength(this.userName) < 4 or jLength(this.userName) > 250:
+                valid = false
+            if (jIsNil(this.projectInfo)) or jLength(this.projectInfo) < 0 or jLength(this.projectInfo) > AbSqlData.MAXBLOB:
+                valid = false
+            if (jIsNil(this.userComments)) or jLength(this.userComments) < 0 or jLength(this.userComments) > AbSqlData.MAXBLOB:
+                valid = false
+            if (jIsNil(this.budget)) or jLength(this.budget) < 0 or jLength(this.budget) > AbSqlData.MAXBLOB:
+                valid = false
+            if (jIsNil(this.timeFrame)) or jLength(this.timeFrame) < 0 or jLength(this.timeFrame) > AbSqlData.MAXBLOB:
+                valid = false
+            if (jIsNil(this.comments)) or jLength(this.comments) < 0 or jLength(this.comments) > AbSqlData.MAXBLOB:
+                valid = false
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: QuoteRequest): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if self.userName is None or len(self.userName) < 4 or len(self.userName) > 250:
+            var stringBuffer: StringMaker = newStringMaker()
+            if (jIsNil(this.userName)) or jLength(this.userName) < 4 or jLength(this.userName) > 250:
                 stringBuffer.append("Please enter a User Name with more than 4 characters.<br>")
-            if self.projectInfo is None or len(self.projectInfo) < 0 or len(self.projectInfo) > AbSqlData.MAXBLOB:
-                stringBuffer.append("Please enter Project Info with less than " + str(AbSqlData.MAXBLOB) + " characters.<br>")
-            if self.userComments is None or len(self.userComments) < 0 or len(self.userComments) > AbSqlData.MAXBLOB:
-                stringBuffer.append("Please enter User Comments with less than " + str(AbSqlData.MAXBLOB) + " characters.<br>")
-            if self.budget is None or len(self.budget) < 0 or len(self.budget) > AbSqlData.MAXBLOB:
-                stringBuffer.append("Please enter Budget with less than " + str(AbSqlData.MAXBLOB) + " characters.<br>")
-            if self.timeFrame is None or len(self.timeFrame) < 0 or len(self.timeFrame) > AbSqlData.MAXBLOB:
-                stringBuffer.append("Please enter time frame with less than " + str(AbSqlData.MAXBLOB) + " characters.<br>")
-            if self.comments is None or len(self.comments) < 0 or len(self.comments) > AbSqlData.MAXBLOB:
-                stringBuffer.append("Please enter comments with less than " + str(AbSqlData.MAXBLOB) + " characters.<br>")
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            if (jIsNil(this.projectInfo)) or jLength(this.projectInfo) < 0 or jLength(this.projectInfo) > AbSqlData.MAXBLOB:
+                stringBuffer.append(jstr(jstr("Please enter Project Info with less than ") & jstr(AbSqlData.MAXBLOB)) & jstr(" characters.<br>"))
+            if (jIsNil(this.userComments)) or jLength(this.userComments) < 0 or jLength(this.userComments) > AbSqlData.MAXBLOB:
+                stringBuffer.append(jstr(jstr("Please enter User Comments with less than ") & jstr(AbSqlData.MAXBLOB)) & jstr(" characters.<br>"))
+            if (jIsNil(this.budget)) or jLength(this.budget) < 0 or jLength(this.budget) > AbSqlData.MAXBLOB:
+                stringBuffer.append(jstr(jstr("Please enter Budget with less than ") & jstr(AbSqlData.MAXBLOB)) & jstr(" characters.<br>"))
+            if (jIsNil(this.timeFrame)) or jLength(this.timeFrame) < 0 or jLength(this.timeFrame) > AbSqlData.MAXBLOB:
+                stringBuffer.append(jstr(jstr("Please enter time frame with less than ") & jstr(AbSqlData.MAXBLOB)) & jstr(" characters.<br>"))
+            if (jIsNil(this.comments)) or jLength(this.comments) < 0 or jLength(this.comments) > AbSqlData.MAXBLOB:
+                stringBuffer.append(jstr(jstr("Please enter comments with less than ") & jstr(AbSqlData.MAXBLOB)) & jstr(" characters.<br>"))
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        values: BasicArrayList = BasicArrayListD()
-        values.add(self.id)
-        values.add(self.userName)
-        values.add(self.projectInfo)
-        values.add(self.userComments)
-        values.add(self.budget)
-        values.add(self.timeFrame)
-        values.add(self.comments)
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+method toVector*(this: QuoteRequest): BasicArrayList {.base, discardable.} =
+        var values: BasicArrayList = newBasicArrayListD()
+        values.add(this.id)
+        values.add(this.userName)
+        values.add(this.projectInfo)
+        values.add(this.userComments)
+        values.add(this.budget)
+        values.add(this.timeFrame)
+        values.add(this.comments)
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         values.add(time)
         values.add(time)
         return values
-    
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.logic.StdUtil import StdUtil
-        quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
-        values: HashMap = StdUtil.getInstance().createHashMap()
-        values.put(UserData.USERNAME, self.userName)
-        values.put(quoteRequestData.PROJECT_INFO, self.projectInfo)
-        values.put(quoteRequestData.CUSTOMER_COMMENTS, self.userComments)
-        values.put(quoteRequestData.BUDGET, self.budget)
-        values.put(quoteRequestData.TIMEFRAME, self.timeFrame)
-        values.put(quoteRequestData.COMMENTS, self.comments)
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+method toHashMap*(this: QuoteRequest): HashMap {.base, discardable.} =
+        var quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
+        var values: HashMap = StdUtil.getInstance().createHashMap()
+        values.put(UserData.USERNAME, this.userName)
+        values.put(quoteRequestData.PROJECT_INFO, this.projectInfo)
+        values.put(quoteRequestData.CUSTOMER_COMMENTS, this.userComments)
+        values.put(quoteRequestData.BUDGET, this.budget)
+        values.put(quoteRequestData.TIMEFRAME, this.timeFrame)
+        values.put(quoteRequestData.COMMENTS, this.comments)
+        var calendar: Calendar = Calendar.getInstance()
+        var time: string = jNewString(calendar.getTimeInMillis().toString())
         values.put(EntryData.getInstance().LASTMODIFIED, time)
         return values
-    
 
-    def setUserName(self, value: str) -> None:
-        self.userName = value
-    
+method setUserName*(this: QuoteRequest, value: string) {.base.} =
+        this.userName = value
 
-    def setProjectInfo(self, value: str) -> None:
-        self.projectInfo = value
-    
+method setProjectInfo*(this: QuoteRequest, value: string) {.base.} =
+        this.projectInfo = value
 
-    def setUserComments(self, value: str) -> None:
-        self.userComments = value
-    
+method setUserComments*(this: QuoteRequest, value: string) {.base.} =
+        this.userComments = value
 
-    def setBudget(self, value: str) -> None:
-        self.budget = value
-    
+method setBudget*(this: QuoteRequest, value: string) {.base.} =
+        this.budget = value
 
-    def setTimeFrame(self, value: str) -> None:
-        self.timeFrame = value
-    
+method setTimeFrame*(this: QuoteRequest, value: string) {.base.} =
+        this.timeFrame = value
 
-    def setComments(self, value: str) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.comments = value
-        stringUtil: StringUtil = StringUtil.getInstance()
-        if self.comments is None:
-            self.comments = stringUtil.EMPTY_STRING
-    
+method setComments*(this: QuoteRequest, value: string) {.base.} =
+        this.comments = value
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        if (jIsNil(this.comments)):
+            this.comments = stringUtil.EMPTY_STRING
 
-    def getUserName(self) -> str:
-        return self.userName
-    
+method getUserName*(this: QuoteRequest): string {.base, discardable.} =
+        return this.userName
 
-    def getProjectInfo(self) -> str:
-        return self.projectInfo
-    
+method getProjectInfo*(this: QuoteRequest): string {.base, discardable.} =
+        return this.projectInfo
 
-    def getUserComments(self) -> str:
-        return self.userComments
-    
+method getUserComments*(this: QuoteRequest): string {.base, discardable.} =
+        return this.userComments
 
-    def getBudget(self) -> str:
-        return self.budget
-    
+method getBudget*(this: QuoteRequest): string {.base, discardable.} =
+        return this.budget
 
-    def getTimeFrame(self) -> str:
-        return self.timeFrame
-    
+method getTimeFrame*(this: QuoteRequest): string {.base, discardable.} =
+        return this.timeFrame
 
-    def getComments(self) -> str:
-        return self.comments
-# from java.util.Calendar import Calendar
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.data.generator.QuoteRequestIdGenerator import QuoteRequestIdGenerator
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlData import AbSqlData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method getComments*(this: QuoteRequest): string {.base, discardable.} =
+        return this.comments
 

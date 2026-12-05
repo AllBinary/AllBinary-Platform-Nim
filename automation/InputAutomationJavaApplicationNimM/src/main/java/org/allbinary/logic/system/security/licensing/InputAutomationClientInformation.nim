@@ -1,27 +1,40 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/security/licensing/AbeClientInformation as AbeClientInformationModule
+export AbeClientInformationModule
 
-from org.allbinary.logic.system.security.licensing.AbeClientInformation import AbeClientInformation
+type
+    InputAutomationClientInformation* = ref object of AbeClientInformation
+
+proc newInputAutomationClientInformation*(): InputAutomationClientInformation
+proc initInputAutomationClientInformation*(this: InputAutomationClientInformation)
 
 
-class InputAutomationClientInformation(AbeClientInformation):
-    
 
-    def __init__(self) -> None:
-        super().__init__("InputAutomationTool", "0.0.1", "InputAutomationTool 0.0.1", "IA")
+proc initInputAutomationClientInformation*(this: InputAutomationClientInformation) =
+        initAbeClientInformation(this, "InputAutomationTool", "0.0.1", "InputAutomationTool 0.0.1", "IA")
 
+proc newInputAutomationClientInformation*(): InputAutomationClientInformation =
+    result = InputAutomationClientInformation()
+    initInputAutomationClientInformation(result)
+
+when declared(newInputAutomationClientInformationHook0):
+    newInputAutomationClientInformationHook0 = proc (): AbeClientInformation = newInputAutomationClientInformation()
 

@@ -27,6 +27,7 @@ proc newTouchButtonUpResource*(): TouchButtonUpResource
 proc initTouchButtonUpResource*(this: TouchButtonUpResource)
 proc getInstance*(t: typedesc[TouchButtonUpResource]): TouchButtonResource {.discardable.}
 
+
 var TouchButtonUpResource_instanceValue: TouchButtonResource
 var TouchButtonUpResource_instanceSet = false
 proc instance*(t: typedesc[TouchButtonUpResource]): TouchButtonResource =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[TouchButtonUpResource]): TouchButtonResource =
         TouchButtonUpResource_instanceSet = true
         TouchButtonUpResource_instanceValue = newTouchButtonUpResource()
     TouchButtonUpResource_instanceValue
+
 
 proc getInstance*(t: typedesc[TouchButtonUpResource]): TouchButtonResource {.discardable.} =
         return TouchButtonUpResource.instance
@@ -44,6 +46,12 @@ proc initTouchButtonUpResource*(this: TouchButtonUpResource) =
 proc newTouchButtonUpResource*(): TouchButtonUpResource =
     result = TouchButtonUpResource()
     initTouchButtonUpResource(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonUpResource() {.used.} =
+        discard TouchButtonUpResource.getInstance()
+        discard TouchButtonUpResource.instance
+
 
 when declared(newTouchButtonUpResourceHook0):
     newTouchButtonUpResourceHook0 = proc (): TouchButtonResource = newTouchButtonUpResource()

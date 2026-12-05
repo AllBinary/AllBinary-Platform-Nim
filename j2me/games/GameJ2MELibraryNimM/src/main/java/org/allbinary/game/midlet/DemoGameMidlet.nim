@@ -41,6 +41,7 @@ method postDemoSetup*(this: DemoGameMidlet) {.base.}
 method setDemo*(this: DemoGameMidlet)
 method createGame*(this: DemoGameMidlet)
 method isReady*(this: DemoGameMidlet): bool {.base, discardable.}
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule

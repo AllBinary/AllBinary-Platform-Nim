@@ -1,106 +1,128 @@
-# 
-# To change this license header, choose License Headers in Project Properties. 
-# To change this template file, choose Tools | Templates 
-# and open the template in the editor.  
+#[
+  
+  To change this license header, choose License Headers in Project Properties. 
+  To change this template file, choose Tools | Templates 
+  and open the template in the editor.  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/io/File as FileModule
+export FileModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/util/Iterator as IteratorModule
+export IteratorModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImagePersistanceUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newImagePersistanceUtil*(): ImagePersistanceUtil
+proc getInstance*(t: typedesc[ImagePersistanceUtil]): ImagePersistanceUtil {.discardable.}
+method saveWithBatik*(this: ImagePersistanceUtil, file: AbFile, bufferedImage: BufferedImage) {.base.}
+method saveWithImageIO*(this: ImagePersistanceUtil, filePath: string, bufferedImage: BufferedImage) {.base.}
+method saveWithImageIO*(this: ImagePersistanceUtil, file: JFile, bufferedImage: BufferedImage) {.base.}
+
+import org/allbinary/logic/io/AbFileOutputStream as AbFileOutputStreamModule
+export AbFileOutputStreamModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/apache/batik/ext/awt/image/codec/png/PNGImageWriter as PNGImageWriterModule
+export PNGImageWriterModule
+
+var ImagePersistanceUtil_instanceValue: ImagePersistanceUtil
+var ImagePersistanceUtil_instanceSet = false
+proc instance*(t: typedesc[ImagePersistanceUtil]): ImagePersistanceUtil =
+    if not ImagePersistanceUtil_instanceSet:
+        ImagePersistanceUtil_instanceSet = true
+        ImagePersistanceUtil_instanceValue = newImagePersistanceUtil()
+    ImagePersistanceUtil_instanceValue
 
 
-class ImagePersistanceUtil:
-    instance: ImagePersistanceUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImagePersistanceUtil(this: ImagePersistanceUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+proc initImagePersistanceUtil*(this: ImagePersistanceUtil) =
+    this.initFieldsImagePersistanceUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newImagePersistanceUtil*(): ImagePersistanceUtil =
+    result = ImagePersistanceUtil()
+    initImagePersistanceUtil(result)
 
-    @staticmethod
-    def getInstance() -> ImagePersistanceUtil:
+proc getInstance*(t: typedesc[ImagePersistanceUtil]): ImagePersistanceUtil {.discardable.} =
         return ImagePersistanceUtil.instance
-    
 
-    # throws Exception
-    def saveWithBatik(self, file: AbFile, bufferedImage: BufferedImage) -> None:
-        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.apache.batik.ext.awt.image.codec.png.PNGImageWriter import PNGImageWriter
-        batikPNGImageWriter: PNGImageWriter = PNGImageWriter()
-        fileOutputStream: AbFileOutputStream = AbFileOutputStream.createFromAbFile(file)
+method saveWithBatik*(this: ImagePersistanceUtil, file: AbFile, bufferedImage: BufferedImage) {.base.} =
+        let batikPNGImageWriter: PNGImageWriter = newPNGImageWriter()
+        let fileOutputStream: AbFileOutputStream = AbFileOutputStream.createFromAbFile(file)
         try:
             batikPNGImageWriter.writeImage(bufferedImage, fileOutputStream)
         finally:
             fileOutputStream.flush()
             StreamUtil.getInstance().close(fileOutputStream)
-        self.logUtil.putF("Wrote Image: " + str(file.getAbsolutePath()), self, self.commonStrings.SAVE)
-    
+        this.logUtil.putF(jstr("Wrote Image: ") & jstr(file.getAbsolutePath()), this, this.commonStrings.SAVE)
 
-    def saveWithImageIO(self, filePath: str, bufferedImage: BufferedImage) -> None:
-        self.saveWithImageIO(File(filePath), bufferedImage)
-    
+method saveWithImageIO*(this: ImagePersistanceUtil, filePath: string, bufferedImage: BufferedImage) {.base.} =
+        this.saveWithImageIO(newJFile(filePath), bufferedImage)
 
-    # Java overloaded method: Python keeps the last definition
-    def saveWithImageIO(self, file: File, bufferedImage: BufferedImage) -> None:
-        from java.util.Iterator import Iterator
-        writer: ImageWriter = None
-        ios: ImageOutputStream = None
+method saveWithImageIO*(this: ImagePersistanceUtil, file: JFile, bufferedImage: BufferedImage) {.base.} =
+        var writer: ImageWriter = nil
+        var ios: ImageOutputStream = nil
         try:
-            iter: Iterator = ImageIO.getImageWritersByFormatName("jpeg")
-            if not iter.hasNext():
-                self.logUtil.putF("Unable to save image to jpeg file type.", self, self.commonStrings.SAVE)
+            let iter: Iterator = ImageIO.getImageWritersByFormatName("jpeg")
+            if (not iter.hasNext()):
+                this.logUtil.putF("Unable to save image to jpeg file type.", this, this.commonStrings.SAVE)
                 return
-            writer = iter.next()
+            writer = ImageWriter(JObject(iter.next()))
             ios = ImageIO.createImageOutputStream(file)
             writer.setOutput(ios)
-            iwp: ImageWriteParam = writer.getDefaultWriteParam()
+            let iwp: ImageWriteParam = writer.getDefaultWriteParam()
             iwp.setCompressionMode(ImageWriteParam.MODE_EXPLICIT)
-            iwp.setCompressionQuality(0.95)
-            writer.write(None, IIOImage(bufferedImage, None, None), iwp)
-            self.logUtil.putF("Wrote Image: " + str(file.getAbsolutePath()), self, self.commonStrings.SAVE)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
+            iwp.setCompressionQuality(0.95'f32)
+            writer.write(nil, newIIOImage(bufferedImage, nil, nil), iwp)
+            this.logUtil.putF(jstr("Wrote Image: ") & jstr(file.getAbsolutePath()), this, this.commonStrings.SAVE)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e)
         finally:
             try:
-                if ios is not None:
+                if (not jIsNil(ios)):
                     ios.flush()
                     try:
-                        if ios is not None:
-                            self.logUtil.putF(str(ios), ios, self.commonStrings.CLOSE)
+                        if (not jIsNil(ios)):
+                            this.logUtil.putF(ios.toString(), ios, this.commonStrings.CLOSE)
                             ios.close()
-                    except Exception as e:
-                        self.logUtil.put(self.commonStrings.EXCEPTION, ios, self.commonStrings.CLOSE, e)
-                if writer is not None:
+                    except CatchableError as jcaught:
+                        let e = jToException(jcaught)
+                        this.logUtil.put(this.commonStrings.EXCEPTION, ios, this.commonStrings.CLOSE, e)
+                if (not jIsNil(writer)):
                     writer.dispose()
-            except OSError as e2:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e2)
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.io.File import File
-# from java.io.IOException import IOException
-# from java.util.Iterator import Iterator
-# from javax.imageio.IIOImage import IIOImage
-# from javax.imageio.ImageIO import ImageIO
-# from javax.imageio.ImageWriteParam import ImageWriteParam
-# from javax.imageio.ImageWriter import ImageWriter
-# from javax.imageio.stream.ImageOutputStream import ImageOutputStream
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.apache.batik.ext.awt.image.codec.png.PNGImageWriter import PNGImageWriter
+            except CatchableError as jcaught:
+                let jexception = jToException(jcaught)
+                if jCatches(jexception, "IOException"):
+                    let e2 = jexception
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e2)
+                else:
+                    raise jcaught
 
+when defined(jStaticCheck):
+    proc jStaticCheckImagePersistanceUtil() {.used.} =
+        discard ImagePersistanceUtil.getInstance()
+        discard ImagePersistanceUtil.instance
 
-def _ImagePersistanceUtil_instance() -> object:
-    return ImagePersistanceUtil()
-
-lazy_static(ImagePersistanceUtil, "instance", _ImagePersistanceUtil_instance)
 

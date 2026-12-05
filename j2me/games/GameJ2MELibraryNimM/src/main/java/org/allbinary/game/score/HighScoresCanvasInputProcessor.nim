@@ -39,6 +39,7 @@ method onDownGameKeyEvent*(this: HighScoresCanvasInputProcessor, gameKeyEvent: G
 method onUpGameKeyEvent*(this: HighScoresCanvasInputProcessor, gameKeyEvent: GameKeyEvent)
 method paint*(this: HighScoresCanvasInputProcessor, graphics: Graphics) {.base.}
 method getHighScoresCanvas*(this: HighScoresCanvasInputProcessor): HighScoresCanvas {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 

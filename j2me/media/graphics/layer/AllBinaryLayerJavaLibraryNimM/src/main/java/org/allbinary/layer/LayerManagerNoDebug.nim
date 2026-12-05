@@ -26,6 +26,7 @@ type
 proc newLayerManagerNoDebug*(): LayerManagerNoDebug
 proc getInstance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug {.discardable.}
 
+
 var LayerManagerNoDebug_instanceValue: LayerManagerNoDebug
 var LayerManagerNoDebug_instanceSet = false
 proc instance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug =
         LayerManagerNoDebug_instanceSet = true
         LayerManagerNoDebug_instanceValue = newLayerManagerNoDebug()
     LayerManagerNoDebug_instanceValue
+
 
 proc initLayerManagerNoDebug*(this: LayerManagerNoDebug) =
     initLayerManagerLoggingBase(this)
@@ -43,6 +45,12 @@ proc newLayerManagerNoDebug*(): LayerManagerNoDebug =
 
 proc getInstance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug {.discardable.} =
         return LayerManagerNoDebug.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayerManagerNoDebug() {.used.} =
+        discard LayerManagerNoDebug.getInstance()
+        discard LayerManagerNoDebug.instance
+
 
 when declared(newLayerManagerNoDebugHook0):
     newLayerManagerNoDebugHook0 = proc (): LayerManagerLoggingBase = newLayerManagerNoDebug()

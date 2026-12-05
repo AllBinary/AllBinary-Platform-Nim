@@ -1,103 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.util
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformTemplateCustomizerUtil* = ref object of JObject
+        logUtil*: LogUtil
+        CUSTOMIZER_NAME*: string
+        BODY_VIEWNAMEKEY*: string
+        TITLE_VIEWNAMEKEY*: string
+        GLOBALS_NEW*: string
+        GLOBALS_INSERT*: string
+        GLOBALS_DELETE*: string
+        GLOBALS_EDIT*: string
+        GLOBALS_UPDATE*: string
+
+proc newTransformTemplateCustomizerUtil*(): TransformTemplateCustomizerUtil
+proc initTransformTemplateCustomizerUtil*(this: TransformTemplateCustomizerUtil)
+proc getInstance*(t: typedesc[TransformTemplateCustomizerUtil]): TransformTemplateCustomizerUtil {.discardable.}
+method getPageNameHack*(this: TransformTemplateCustomizerUtil, viewName: string, storeName: string): string {.base, discardable.}
+
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/regex/replace/Replace as ReplaceModule
+export ReplaceModule
+import org/allbinary/logic/visual/transform/info/CustomizerTransformInfoData as CustomizerTransformInfoDataModule
+export CustomizerTransformInfoDataModule
+import org/allbinary/logic/visual/transform/template/customizer/bodies/BodyData as BodyDataModule
+export BodyDataModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData as TitleDataModule
+export TitleDataModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var TransformTemplateCustomizerUtil_instanceValue: TransformTemplateCustomizerUtil
+var TransformTemplateCustomizerUtil_instanceSet = false
+proc instance*(t: typedesc[TransformTemplateCustomizerUtil]): TransformTemplateCustomizerUtil =
+    if not TransformTemplateCustomizerUtil_instanceSet:
+        TransformTemplateCustomizerUtil_instanceSet = true
+        TransformTemplateCustomizerUtil_instanceValue = newTransformTemplateCustomizerUtil()
+    TransformTemplateCustomizerUtil_instanceValue
 
 
-class TransformTemplateCustomizerUtil:
-    instance: TransformTemplateCustomizerUtil = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.CUSTOMIZER_NAME: str = None
-        self.BODY_VIEWNAMEKEY: str = None
-        self.TITLE_VIEWNAMEKEY: str = None
-        self.GLOBALS_NEW: str = None
-        self.GLOBALS_INSERT: str = None
-        self.GLOBALS_DELETE: str = None
-        self.GLOBALS_EDIT: str = None
-        self.GLOBALS_UPDATE: str = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformTemplateCustomizerUtil(this: TransformTemplateCustomizerUtil) =
+    this.logUtil = LogUtil.getInstance()
     
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    @staticmethod
-    def getInstance() -> TransformTemplateCustomizerUtil:
+proc getInstance*(t: typedesc[TransformTemplateCustomizerUtil]): TransformTemplateCustomizerUtil {.discardable.} =
         return TransformTemplateCustomizerUtil.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData import CustomizerTransformInfoData
-        from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        SPACE: str = CommonSeps.getInstance().SPACE
-        self.CUSTOMIZER_NAME = SPACE + str(CustomizerTransformInfoData.NAME)
-        self.BODY_VIEWNAMEKEY = SPACE + str(BodyData.getInstance().VIEWNAMEKEY)
-        self.TITLE_VIEWNAMEKEY = SPACE + str(TitleData.getInstance().VIEWNAMEKEY)
-        self.GLOBALS_NEW = str(self.GLOBALS2.NEW) + SPACE
-        self.GLOBALS_INSERT = str(commonStrings.INSERT) + SPACE
-        self.GLOBALS_DELETE = str(commonStrings.DELETE) + SPACE
-        self.GLOBALS_EDIT = str(self.GLOBALS2.EDIT) + SPACE
-        self.GLOBALS_UPDATE = str(commonStrings.UPDATE) + SPACE
-    
+proc initTransformTemplateCustomizerUtil*(this: TransformTemplateCustomizerUtil) =
+        this.initFieldsTransformTemplateCustomizerUtil()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let SPACE: string = CommonSeps.getInstance().SPACE
+        this.CUSTOMIZER_NAME = jstr(SPACE) & jstr(CustomizerTransformInfoData.NAME)
+        this.BODY_VIEWNAMEKEY = jstr(SPACE) & jstr(BodyData.getInstance().VIEWNAMEKEY)
+        this.TITLE_VIEWNAMEKEY = jstr(SPACE) & jstr(TitleData.getInstance().VIEWNAMEKEY)
+        this.GLOBALS_NEW = jstr(GLOBALS2.NEW) & jstr(SPACE)
+        this.GLOBALS_INSERT = jstr(commonStrings.INSERT) & jstr(SPACE)
+        this.GLOBALS_DELETE = jstr(commonStrings.DELETE) & jstr(SPACE)
+        this.GLOBALS_EDIT = jstr(GLOBALS2.EDIT) & jstr(SPACE)
+        this.GLOBALS_UPDATE = jstr(commonStrings.UPDATE) & jstr(SPACE)
 
-    def getPageNameHack(self, viewName: str, storeName: str) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.regex.replace.Replace import Replace
-        from org.allbinary.string.CommonSeps import CommonSeps
-        SPACE: str = CommonSeps.getInstance().SPACE
-        ONE_EMPTY_STRING_ARRAY: list[str] = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put([viewName + SPACE], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([storeName + SPACE], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.CUSTOMIZER_NAME], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.BODY_VIEWNAMEKEY], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.TITLE_VIEWNAMEKEY], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.GLOBALS_NEW], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.GLOBALS_INSERT], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.GLOBALS_DELETE], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.GLOBALS_EDIT], ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([self.GLOBALS_UPDATE], ONE_EMPTY_STRING_ARRAY)
-        replace: Replace = None
-        rootViewName: str = replace.all(viewName)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("RootViewName for ObjectConfig: " + rootViewName, self, "getPageNameHack")
+proc newTransformTemplateCustomizerUtil*(): TransformTemplateCustomizerUtil =
+    result = TransformTemplateCustomizerUtil()
+    initTransformTemplateCustomizerUtil(result)
+
+method getPageNameHack*(this: TransformTemplateCustomizerUtil, viewName: string, storeName: string): string {.base, discardable.} =
+        let SPACE: string = CommonSeps.getInstance().SPACE
+        let ONE_EMPTY_STRING_ARRAY: JArray[string] = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(newJArrayFrom[string]([jstr(viewName) & jstr(SPACE)]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([jstr(storeName) & jstr(SPACE)]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.CUSTOMIZER_NAME]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.BODY_VIEWNAMEKEY]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.TITLE_VIEWNAMEKEY]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.GLOBALS_NEW]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.GLOBALS_INSERT]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.GLOBALS_DELETE]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.GLOBALS_EDIT]), ONE_EMPTY_STRING_ARRAY)
+        hashMap.put(newJArrayFrom[string]([this.GLOBALS_UPDATE]), ONE_EMPTY_STRING_ARRAY)
+        var replace: Replace = nil
+        var rootViewName: string = replace.all(viewName)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("RootViewName for ObjectConfig: ") & jstr(rootViewName), this, "getPageNameHack")
         return rootViewName
-# from java.util.HashMap import HashMap
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.regex.replace.Replace import Replace
-# from org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData import CustomizerTransformInfoData
-# from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckTransformTemplateCustomizerUtil() {.used.} =
+        discard TransformTemplateCustomizerUtil.getInstance()
+        discard TransformTemplateCustomizerUtil.instance
 
-def _TransformTemplateCustomizerUtil_instance() -> object:
-    return TransformTemplateCustomizerUtil()
-
-lazy_static(TransformTemplateCustomizerUtil, "instance", _TransformTemplateCustomizerUtil_instance)
 

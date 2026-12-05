@@ -20,6 +20,7 @@ proc initObjectPermutationVisitor*(this: ObjectPermutationVisitor, data: JArray[
 method visit*(this: ObjectPermutationVisitor, anyType: JObject): JObject {.discardable.}
 method print*(this: ObjectPermutationVisitor, data: JArray[JObject]) {.base.}
 method print*(this: ObjectPermutationVisitor, data: JArray[JObject], stringBuilder: StringMaker) {.base.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/NullUtil as NullUtilModule

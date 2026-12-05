@@ -27,6 +27,7 @@ type
 proc newCompleteMotionGestureInputToGameMotionGestureInput*(): CompleteMotionGestureInputToGameMotionGestureInput
 proc getInstance*(t: typedesc[CompleteMotionGestureInputToGameMotionGestureInput]): CompleteMotionGestureInputToGameMotionGestureInput {.discardable.}
 method init*(this: CompleteMotionGestureInputToGameMotionGestureInput) {.base.}
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[CompleteMotionGestureInputToGameMotionGestureInput]):
         CompleteMotionGestureInputToGameMotionGestureInput_instanceSet = true
         CompleteMotionGestureInputToGameMotionGestureInput_instanceValue = newCompleteMotionGestureInputToGameMotionGestureInput()
     CompleteMotionGestureInputToGameMotionGestureInput_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCompleteMotionGestureInputToGameMotionGestureInput(this: CompleteMotionGestureInputToGameMotionGestureInput) =
@@ -55,4 +57,10 @@ proc getInstance*(t: typedesc[CompleteMotionGestureInputToGameMotionGestureInput
 
 method init*(this: CompleteMotionGestureInputToGameMotionGestureInput) {.base.} =
         PreLogUtil.put("No Touch Button = No Compound Motion Gestures", this, this.commonStrings.INIT)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCompleteMotionGestureInputToGameMotionGestureInput() {.used.} =
+        discard CompleteMotionGestureInputToGameMotionGestureInput.getInstance()
+        discard CompleteMotionGestureInputToGameMotionGestureInput.instance
+
 

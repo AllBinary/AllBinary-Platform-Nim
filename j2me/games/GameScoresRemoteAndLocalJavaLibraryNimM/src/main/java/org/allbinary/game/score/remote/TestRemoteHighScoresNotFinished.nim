@@ -33,6 +33,8 @@ proc PATH*(t: typedesc[TestRemoteHighScoresNotFinished]): string =
         TestRemoteHighScoresNotFinished_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
     TestRemoteHighScoresNotFinished_PATHValue
 
+
+
 proc initTestRemoteHighScoresNotFinished*(this: TestRemoteHighScoresNotFinished) =
         discard
         discard
@@ -42,5 +44,10 @@ proc newTestRemoteHighScoresNotFinished*(): TestRemoteHighScoresNotFinished =
     initTestRemoteHighScoresNotFinished(result)
 
 proc main*(t: typedesc[TestRemoteHighScoresNotFinished], args: JArray[string]) =
-        newTestRemoteHighScoresNotFinished()
+        discard newTestRemoteHighScoresNotFinished()
+
+when defined(jStaticCheck):
+    proc jStaticCheckTestRemoteHighScoresNotFinished() {.used.} =
+        TestRemoteHighScoresNotFinished.main(default(JArray[string]))
+
 

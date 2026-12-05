@@ -35,6 +35,7 @@ proc createInstanceAt*(t: typedesc[CircularIndexUtil], index: int32, max: int32)
 method setSize*(this: CircularIndexUtil, size: int32) {.base.}
 method getSize*(this: CircularIndexUtil): int32 {.base, discardable.}
 method toString*(this: CircularIndexUtil): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule
@@ -47,6 +48,7 @@ proc NULL_CIRCULAR_INDEX_UTIL*(t: typedesc[CircularIndexUtil]): CircularIndexUti
         CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILSet = true
         CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILValue = newCircularIndexUtil(0, 0)
     CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCircularIndexUtil(this: CircularIndexUtil) =
@@ -67,6 +69,7 @@ proc newCircularIndexUtil*(index: int32, size: int32): CircularIndexUtil =
 method next*(this: CircularIndexUtil): int32 {.base, discardable.} =
         if this.index >= this.lastIndex:
             this.index = 0
+            discard
         else:
             this.index = this.index +% 1
         return this.index
@@ -74,6 +77,7 @@ method next*(this: CircularIndexUtil): int32 {.base, discardable.} =
 method previous*(this: CircularIndexUtil): int32 {.base, discardable.} =
         if this.index < 1:
             this.index = this.lastIndex
+            discard
         else:
             this.index = this.index -% 1
         return this.index
@@ -102,4 +106,11 @@ method getSize*(this: CircularIndexUtil): int32 {.base, discardable.} =
 
 method toString*(this: CircularIndexUtil): string {.discardable.} =
         return newStringMaker().append(CommonLabels.getInstance().INDEX_LABEL).appendint(this.index).append("lastIndex: ").appendint(this.lastIndex).append("size: ").appendint(this.size).toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCircularIndexUtil() {.used.} =
+        discard CircularIndexUtil.createInstance(default(int32))
+        discard CircularIndexUtil.createInstanceAt(default(int32), default(int32))
+        discard CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL
+
 

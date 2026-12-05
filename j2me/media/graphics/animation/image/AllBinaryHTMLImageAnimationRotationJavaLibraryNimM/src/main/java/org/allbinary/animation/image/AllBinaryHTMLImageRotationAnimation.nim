@@ -1,136 +1,158 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
+export AnimationBehaviorModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
+export ImageModifierUtilModule
+import org/allbinary/media/image/ImageRotationUtil as ImageRotationUtilModule
+export ImageRotationUtilModule
+import playn/core/CanvasSurface as CanvasSurfaceModule
+export CanvasSurfaceModule
+import org/allbinary/animation/image/ImageBaseRotationAnimation as ImageBaseRotationAnimationModule
+export ImageBaseRotationAnimationModule
+import org/allbinary/animation/image/AlphaBaseProcessor as AlphaBaseProcessorModule
+export AlphaBaseProcessorModule
 
-from org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
+type
+    AllBinaryHTMLImageRotationAnimation* = ref object of ImageBaseRotationAnimation
+        imageRotationUtil*: ImageRotationUtil
+        imageModifierUtil*: ImageModifierUtil
+        originalImage*: Image
+        twoImages*: JArray[Image]
+        canvasSurfaceArray*: JArray[CanvasSurface]
+        imageToShow*: Image
+        bufferedImageIndex*: int32
+        alphaProcessor*: AlphaBaseProcessor
+
+proc newAllBinaryHTMLImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation
+proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior)
+method getCanvasSurface*(this: AllBinaryHTMLImageRotationAnimation, image: Image): CanvasSurface {.base, discardable.}
+method setBasicColorP*(this: AllBinaryHTMLImageRotationAnimation, basicColor: BasicColor)
+method setAlpha*(this: AllBinaryHTMLImageRotationAnimation, alpha: int32)
+method nextRotation*(this: AllBinaryHTMLImageRotationAnimation)
+method previousRotation*(this: AllBinaryHTMLImageRotationAnimation)
+method updateImage*(this: AllBinaryHTMLImageRotationAnimation) {.base.}
+method setFrame*(this: AllBinaryHTMLImageRotationAnimation, index: int32)
+method swap*(this: AllBinaryHTMLImageRotationAnimation) {.base.}
+method paintXY*(this: AllBinaryHTMLImageRotationAnimation, graphics: Graphics, x: int32, y: int32)
+
+import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
+export ImageCopyUtilModule
+import org/microemu/device/playn/PlaynMutableImage as PlaynMutableImageModule
+export PlaynMutableImageModule
+import playn/core/CanvasImage as CanvasImageModule
+export CanvasImageModule
+import org/allbinary/animation/image/AlphaProcessor as AlphaProcessorModule
+export AlphaProcessorModule
 
 
-class AllBinaryHTMLImageRotationAnimation(ImageBaseRotationAnimation):
-
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
-        from org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
-        from playn.core.CanvasSurface import CanvasSurface
-        self.imageRotationUtil: ImageRotationUtil = ImageRotationUtil.getInstance()
-        self.imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
-        self.originalImage: Image = None
-        self.twoImages: list[Image] = [None] * (2)
-        self.canvasSurfaceArray: list[CanvasSurface] = [None] * (2)
-        self.imageToShow: Image = None
-        self.bufferedImageIndex: int = 0
-        self.alphaProcessor: AlphaBaseProcessor = AlphaBaseProcessor.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryHTMLImageRotationAnimation(this: AllBinaryHTMLImageRotationAnimation) =
+    this.imageRotationUtil = ImageRotationUtil.getInstance()
+    this.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
     
-
-    def __init__(self, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int, animationBehavior: AnimationBehavior) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-        super().__init__(image, angleInfo, totalAngle, animationBehavior)
-        self._init_fields()
-        self.originalImage = originalImage
-        self.imageToShow = image
-        self.twoImages[0] = image
-        self.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
-        self.canvasSurfaceArray[0] = self.getCanvasSurface(self.twoImages[0])
-        self.canvasSurfaceArray[1] = self.getCanvasSurface(self.twoImages[1])
+    this.twoImages = newJArray[Image](2, default(Image))
+    this.canvasSurfaceArray = newJArray[CanvasSurface](2, default(CanvasSurface))
     
+    this.bufferedImageIndex = 0
+    this.alphaProcessor = AlphaBaseProcessor.getInstance()
+    discard
 
-    def getCanvasSurface(self, image: Image) -> CanvasSurface:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        from playn.core.CanvasImage import CanvasImage
-        from playn.core.CanvasSurface import CanvasSurface
-        htmlImage: PlaynMutableImage = image
-        canvasImage: CanvasImage = htmlImage.getImage()
-        canvasSurface: CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
-        canvasSurface.translate(self.originalImage.getWidth() / 2, self.originalImage.getHeight() / 2)
+proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior) =
+        initImageBaseRotationAnimation(this, image, angleInfo, totalAngle, animationBehavior)
+        this.initFieldsAllBinaryHTMLImageRotationAnimation()
+        this.originalImage = originalImage
+        this.imageToShow = image
+        this.twoImages[0] = image
+        this.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
+        this.canvasSurfaceArray[0] = this.getCanvasSurface(this.twoImages[0])
+        this.canvasSurfaceArray[1] = this.getCanvasSurface(this.twoImages[1])
+
+proc newAllBinaryHTMLImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation =
+    result = AllBinaryHTMLImageRotationAnimation()
+    initAllBinaryHTMLImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, animationBehavior)
+
+method getCanvasSurface*(this: AllBinaryHTMLImageRotationAnimation, image: Image): CanvasSurface {.base, discardable.} =
+        let htmlImage: PlaynMutableImage = PlaynMutableImage(JObject(image))
+        let canvasImage: CanvasImage = CanvasImage(JObject(htmlImage.getImage()))
+        let canvasSurface: CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
+        canvasSurface.translate(this.originalImage.getWidth() div 2, this.originalImage.getHeight() div 2)
         return canvasSurface
-    
 
-    def setBasicColorP(self, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        changed: bool = False
-        if self.getBasicColorP() is None or int(self.getBasicColorP()) != int(basicColor):
-            changed = True
-        super().setBasicColorP(basicColor)
+method setBasicColorP*(this: AllBinaryHTMLImageRotationAnimation, basicColor: BasicColor) =
+        var changed: bool = false
+        if (jIsNil(this.getBasicColorP())) or this.getBasicColorP().intValue() != basicColor.intValue():
+            changed = true
+        jSuperStatement(procCall ImageBaseRotationAnimation(this).setBasicColorP(basicColor))
         if changed:
-            self.updateImage()
-    
+            this.updateImage()
 
-    def setAlpha(self, alpha: int) -> None:
-        from org.allbinary.animation.image.AlphaProcessor import AlphaProcessor
-        changed: bool = False
-        if self.alphaP != alpha:
-            changed = True
-        super().setAlpha(alpha)
+method setAlpha*(this: AllBinaryHTMLImageRotationAnimation, alpha: int32) =
+        var changed: bool = false
+        if this.alphaP != alpha:
+            changed = true
+        jSuperStatement(procCall ImageBaseRotationAnimation(this).setAlpha(alpha))
         if changed:
-            self.alphaProcessor = AlphaProcessor.getInstance()
-            self.updateImage()
-    
+            this.alphaProcessor = AlphaProcessor.getInstance()
+            this.updateImage()
 
-    def nextRotation(self) -> None:
-        super().nextRotation()
-        self.updateImage()
-    
+method nextRotation*(this: AllBinaryHTMLImageRotationAnimation) =
+        jSuperStatement(procCall ImageBaseRotationAnimation(this).nextRotation())
+        this.updateImage()
 
-    def previousRotation(self) -> None:
-        super().previousRotation()
-        self.updateImage()
-    
+method previousRotation*(this: AllBinaryHTMLImageRotationAnimation) =
+        jSuperStatement(procCall ImageBaseRotationAnimation(this).previousRotation())
+        this.updateImage()
 
-    def updateImage(self) -> None:
-        from playn.core.CanvasSurface import CanvasSurface
-        canvasSurface: CanvasSurface = self.canvasSurfaceArray[self.bufferedImageIndex]
+method updateImage*(this: AllBinaryHTMLImageRotationAnimation) {.base.} =
+        let canvasSurface: CanvasSurface = this.canvasSurfaceArray[this.bufferedImageIndex]
         canvasSurface.save()
-        self.imageRotationUtil.rotateImageCanvasSurfaceClear(self.originalImage, self.twoImages[self.bufferedImageIndex], canvasSurface, self.angleInfo.getAngle() + 90)
-        self.alphaProcessor.setAlpha(self.imageModifierUtil, self.originalImage, self.twoImages[self.bufferedImageIndex], self.alphaP)
-        self.imageRotationUtil.drawImage(self.originalImage, self.imageToShow, canvasSurface)
+        this.imageRotationUtil.rotateImageCanvasSurfaceClear(this.originalImage, this.twoImages[this.bufferedImageIndex], canvasSurface, int32(this.angleInfo.getAngle()) +% 90)
+        this.alphaProcessor.setAlpha(this.imageModifierUtil, this.originalImage, this.twoImages[this.bufferedImageIndex], this.alphaP)
+        this.imageRotationUtil.drawImage(this.originalImage, this.imageToShow, canvasSurface)
         canvasSurface.restore()
-        self.swap()
-    
+        this.swap()
 
-    def setFrame(self, index: int) -> None:
-        super().setFrame(index)
-        self.updateImage()
-    
+method setFrame*(this: AllBinaryHTMLImageRotationAnimation, index: int32) =
+        jSuperStatement(procCall ImageBaseRotationAnimation(this).setFrame(index))
+        this.updateImage()
 
-    def swap(self) -> None:
-        self.imageToShow = self.twoImages[self.bufferedImageIndex]
-        if self.bufferedImageIndex == 0:
-            self.bufferedImageIndex = 1
+method swap*(this: AllBinaryHTMLImageRotationAnimation) {.base.} =
+        this.imageToShow = this.twoImages[this.bufferedImageIndex]
+        if this.bufferedImageIndex == 0:
+            this.bufferedImageIndex = 1
+            discard
         else:
-            self.bufferedImageIndex = 0
-    
+            this.bufferedImageIndex = 0
 
-    def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        graphics.drawImage(self.imageToShow, x, y, self.anchor)
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-# from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
-# from org.allbinary.media.image.ImageRotationUtil import ImageRotationUtil
-# from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-# from playn.core.CanvasImage import CanvasImage
-# from playn.core.CanvasSurface import CanvasSurface
-from org.allbinary.animation.image.AlphaBaseProcessor import AlphaBaseProcessor
+method paintXY*(this: AllBinaryHTMLImageRotationAnimation, graphics: Graphics, x: int32, y: int32) =
+        graphics.drawImage(this.imageToShow, x, y, this.anchor)
 
+when declared(newAllBinaryHTMLImageRotationAnimationHook5):
+    newAllBinaryHTMLImageRotationAnimationHook5 = proc (originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAllBinaryHTMLImageRotationAnimation(originalImage, image, angleInfo, totalAngle, animationBehavior)
 

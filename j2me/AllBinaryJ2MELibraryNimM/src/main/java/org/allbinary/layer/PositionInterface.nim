@@ -21,6 +21,9 @@ import allbinary_java
 type
     PositionInterface* = ref object of JObject
 
+proc newPositionInterface*(): PositionInterface = PositionInterface()
+
+
 
 method setPosition*(this: PositionInterface, x: int32, y: int32, z: int32) {.base.} =
         raise newJException("AbstractMethodError", "setPosition")

@@ -31,6 +31,7 @@ proc initNextUnremoveableProcessor*(this: NextUnremoveableProcessor, updateMeasu
 method process*(this: NextUnremoveableProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsNextUnremoveableProcessor(this: NextUnremoveableProcessor) =
     

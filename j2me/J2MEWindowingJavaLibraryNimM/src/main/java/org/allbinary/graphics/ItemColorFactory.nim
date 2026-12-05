@@ -27,6 +27,7 @@ type
 proc newItemColorFactory*(): ItemColorFactory
 proc getInstance*(t: typedesc[ItemColorFactory]): ItemColorFactory {.discardable.}
 
+
 var ItemColorFactory_instanceValue: ItemColorFactory
 var ItemColorFactory_instanceSet = false
 proc instance*(t: typedesc[ItemColorFactory]): ItemColorFactory =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[ItemColorFactory]): ItemColorFactory =
         ItemColorFactory_instanceSet = true
         ItemColorFactory_instanceValue = newItemColorFactory()
     ItemColorFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsItemColorFactory(this: ItemColorFactory) =
@@ -51,4 +53,10 @@ proc newItemColorFactory*(): ItemColorFactory =
 
 proc getInstance*(t: typedesc[ItemColorFactory]): ItemColorFactory {.discardable.} =
         return ItemColorFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckItemColorFactory() {.used.} =
+        discard ItemColorFactory.getInstance()
+        discard ItemColorFactory.instance
+
 

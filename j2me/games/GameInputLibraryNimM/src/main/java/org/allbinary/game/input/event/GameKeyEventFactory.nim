@@ -40,6 +40,7 @@ proc getInstance*(t: typedesc[GameKeyEventFactory]): GameKeyEventFactory {.disca
 method init*(this: GameKeyEventFactory) {.base.}
 method getInstanceForKey*(this: GameKeyEventFactory, anyType: GameKeyEventSourceInterface, key: int32): GameKeyEvent {.base, discardable.}
 method getInstanceForInput*(this: GameKeyEventFactory, anyType: GameKeyEventSourceInterface, input: Input): GameKeyEvent {.base, discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -55,6 +56,7 @@ proc instance*(t: typedesc[GameKeyEventFactory]): JObject =
 proc `instance=`*(t: typedesc[GameKeyEventFactory], value: JObject) =
     GameKeyEventFactory_instanceSet = true
     GameKeyEventFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameKeyEventFactory(this: GameKeyEventFactory) =
@@ -96,4 +98,10 @@ method getInstanceForKey*(this: GameKeyEventFactory, anyType: GameKeyEventSource
 method getInstanceForInput*(this: GameKeyEventFactory, anyType: GameKeyEventSourceInterface, input: Input): GameKeyEvent {.base, discardable.} =
         let gameKeyEvent: GameKeyEvent = this.ARRAY[anyType.getSourceId()][input.getId()]
         return gameKeyEvent
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyEventFactory() {.used.} =
+        discard GameKeyEventFactory.getInstance()
+        discard GameKeyEventFactory.instance
+
 

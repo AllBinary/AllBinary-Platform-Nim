@@ -1,138 +1,157 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.quoterequest
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/quoterequest/QuoteRequest as QuoteRequestModule
+export QuoteRequestModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/data/tables/user/quoterequest/QuoteRequestEntityInterface as QuoteRequestEntityInterfaceModule
+export QuoteRequestEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityInterface import QuoteRequestEntityInterface
+type
+    QuoteRequestEntity* = ref object of AbSqlBean
+        logUtilOfQuoteRequestEntity*: LogUtil
+        tableNameOfQuoteRequestEntity*: string
+
+converter jAsQuoteRequestEntityInterface*(value: QuoteRequestEntity): QuoteRequestEntityInterface = cast[QuoteRequestEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: QuoteRequestEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newQuoteRequestEntity*(): QuoteRequestEntity
+proc initQuoteRequestEntity*(this: QuoteRequestEntity)
+method insert*(this: QuoteRequestEntity, values: BasicArrayList)
+method get*(this: QuoteRequestEntity, userName: string, id: int32): QuoteRequest {.base, discardable.}
+method getIds*(this: QuoteRequestEntity, userName: string): BasicArrayList {.base, discardable.}
+method deleteWhere*(this: QuoteRequestEntity, key: string, value: string)
+method createTableStatement*(this: QuoteRequestEntity): string {.base, discardable.}
+method createTable*(this: QuoteRequestEntity): string {.base, discardable.}
+method dropTable*(this: QuoteRequestEntity): string {.discardable.}
+method update*(this: QuoteRequestEntity, userName: string, updatedValues: HashMap) {.base.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/business/quoterequest/QuoteRequestData as QuoteRequestDataModule
+export QuoteRequestDataModule
+import org/allbinary/business/user/UserData as UserDataModule
+export UserDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class QuoteRequestEntity(AbSqlBean, QuoteRequestEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsQuoteRequestEntity(this: QuoteRequestEntity) =
+    this.logUtilOfQuoteRequestEntity = LogUtil.getInstance()
+    this.tableNameOfQuoteRequestEntity = "quoterequest"
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.tableName: str = "quoterequest"
-    
+proc initQuoteRequestEntity*(this: QuoteRequestEntity) =
+        initAbSqlBean(this, newUserDbInitInfo())
+        this.initFieldsQuoteRequestEntity()
+        this.setTableName(this.tableNameOfQuoteRequestEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        super().__init__(UserDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newQuoteRequestEntity*(): QuoteRequestEntity =
+    result = QuoteRequestEntity()
+    initQuoteRequestEntity(result)
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method insert*(this: QuoteRequestEntity, values: BasicArrayList) =
         try:
-            super().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, self.INSERT)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, self.INSERT, e)
-    
+            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfQuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfQuoteRequestEntity.put(this.commonStrings.FAILURE, this, this.INSERT, e)
 
-    # throws Exception
-    def get(self, userName: str, id: int) -> QuoteRequest:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.business.user.quoterequest.QuoteRequest import QuoteRequest
-        from org.allbinary.logic.StdUtil import StdUtil
-        row: HashMap = StdUtil.getInstance().createHashMap()
+method get*(this: QuoteRequestEntity, userName: string, id: int32): QuoteRequest {.base, discardable.} =
+        var row: HashMap = StdUtil.getInstance().createHashMap()
         row.put(UserData.USERNAME, userName)
-        row.put(QuoteRequestData.getInstance().ID, str(id))
-        quoteRequestHashMap: HashMap = super().getRow(row)
-        if quoteRequestHashMap is not None:
-            return QuoteRequest(quoteRequestHashMap)
+        row.put(QuoteRequestData.getInstance().ID, jstr(id))
+        var quoteRequestHashMap: HashMap = procCall AbSqlBean(this).getRow(row)
+        if (not jIsNil(quoteRequestHashMap)):
+            return newQuoteRequest(quoteRequestHashMap)
         else:
-            return None
-    
+            return nil
 
-    def getIds(self, userName: str) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-        from org.allbinary.business.user.UserData import UserData
-        return super().getColumnWhere(QuoteRequestData.getInstance().ID, UserData.USERNAME, userName)
-    
+method getIds*(this: QuoteRequestEntity, userName: string): BasicArrayList {.base, discardable.} =
+        return procCall AbSqlBean(this).getColumnWhere(QuoteRequestData.getInstance().ID, UserData.USERNAME, userName)
 
-    def deleteWhere(self, key: str, value: str) -> None:
+method deleteWhere*(this: QuoteRequestEntity, key: string, value: string) =
         try:
-            super().deleteWhere(key, value)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.commonStrings.SUCCESS, self, "deleteWhere")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.put(self.commonStrings.FAILURE, self, "deleteWhere", e)
-    
+            jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfQuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, "deleteWhere")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
+                this.logUtilOfQuoteRequestEntity.put(this.commonStrings.FAILURE, this, "deleteWhere", e)
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-        from org.allbinary.business.user.UserData import UserData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START)
-        stringBuffer.append(quoteRequestData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+method createTableStatement*(this: QuoteRequestEntity): string {.base, discardable.} =
+        var quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(this.tableNameOfQuoteRequestEntity).append(this.sqlStrings.START)
+        stringBuffer.append(quoteRequestData.ID).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(UserData.USERNAME)
-        stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(quoteRequestData.PROJECT_INFO)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(quoteRequestData.CUSTOMER_COMMENTS)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(quoteRequestData.BUDGET)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(quoteRequestData.TIMEFRAME)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(quoteRequestData.COMMENTS)
-        stringBuffer.append(self.sqlTypeStrings.BLOB_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.BLOB_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().TIMECREATED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().LASTMODIFIED)
-        stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer.append(self.sqlStrings.PRIMARY_KEY)
+        stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(this.sqlStrings.PRIMARY_KEY)
         stringBuffer.append(quoteRequestData.ID)
-        stringBuffer.append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: QuoteRequestEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def dropTable(self) -> str:
-        result: str = str(super().dropTable())
-        return result
-    
+method dropTable*(this: QuoteRequestEntity): string {.discardable.} =
+        var jresult: string = jNewString(procCall AbSqlBean(this).dropTable())
+        return jresult
 
-    def update(self, userName: str, updatedValues: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserData import UserData
-        super().updateWhere(UserData.USERNAME, userName, updatedValues)
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.business.quoterequest.QuoteRequestData import QuoteRequestData
-# from org.allbinary.business.user.UserData import UserData
-# from org.allbinary.business.user.quoterequest.QuoteRequest import QuoteRequest
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method update*(this: QuoteRequestEntity, userName: string, updatedValues: HashMap) {.base.} =
+        jSuperStatement(procCall AbSqlBean(this).updateWhere(UserData.USERNAME, userName, updatedValues))
 
+when declared(newQuoteRequestEntityHook0):
+    newQuoteRequestEntityHook0 = proc (): AbSqlBean = newQuoteRequestEntity()
 

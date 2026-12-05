@@ -25,6 +25,9 @@ export AllBinaryLayerManagerModule
 type
     ArtificialIntelligenceInterface* = ref object of IdentifierInterface
 
+proc newArtificialIntelligenceInterface*(): ArtificialIntelligenceInterface = ArtificialIntelligenceInterface()
+
+
 
 method processAI*(this: ArtificialIntelligenceInterface, layerManager: AllBinaryLayerManager) {.base.} =
         raise newJException("AbstractMethodError", "processAI")

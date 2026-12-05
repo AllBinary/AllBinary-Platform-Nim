@@ -1,48 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/log/Log as LogModule
+export LogModule
+
+type
+    LogBuffer* = ref object of JObject
+        logUtil*: LogUtil
+        logEntryVector*: BasicArrayList
+
+proc newLogBuffer*(): LogBuffer
+proc initLogBuffer*(this: LogBuffer)
+method add*(this: LogBuffer, log: Log) {.base.}
+method logAll*(this: LogBuffer) {.base.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-
-class LogBuffer:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.logEntryVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsLogBuffer(this: LogBuffer) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.logEntryVector = BasicArrayListD()
-    
+proc initLogBuffer*(this: LogBuffer) =
+        this.initFieldsLogBuffer()
+        this.logEntryVector = newBasicArrayListD()
 
-    def add(self, log: Log) -> None:
-        self.logEntryVector.add(log)
-    
+proc newLogBuffer*(): LogBuffer =
+    result = LogBuffer()
+    initLogBuffer(result)
 
-    def logAll(self) -> None:
-        size: int = self.logEntryVector.size()
-        for index in range(0, size):
-            log: Log = self.logEntryVector.get(index)
-            self.logUtil.putL(log)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method add*(this: LogBuffer, log: Log) {.base.} =
+        this.logEntryVector.add(log)
 
+method logAll*(this: LogBuffer) {.base.} =
+        let size: int32 = this.logEntryVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var log: Log = Log(JObject(this.logEntryVector.get(index)))
+                this.logUtil.putL(log)
 

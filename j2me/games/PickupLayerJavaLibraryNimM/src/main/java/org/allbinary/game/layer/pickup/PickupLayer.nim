@@ -64,6 +64,7 @@ method setDestroyed*(this: PickupLayer, destroyed: bool) {.base.}
 method damage*(this: PickupLayer, damage: int32, damageType: int32)
 method getDamage*(this: PickupLayer, damageType: int32): int32 {.discardable.}
 method set*(this: PickupLayer, gl: GL)
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/game/collision/CollidableAlwaysPickupNeverCollideBehaviorFactory as CollidableAlwaysPickupNeverCollideBehaviorFactoryModule

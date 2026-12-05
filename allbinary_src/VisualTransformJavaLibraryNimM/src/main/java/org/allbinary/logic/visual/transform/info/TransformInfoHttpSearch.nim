@@ -1,74 +1,82 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttp as TransformInfoHttpModule
+export TransformInfoHttpModule
 
-from org.allbinary.logic.visual.transform.info.TransformInfoHttp import TransformInfoHttp
+type
+    TransformInfoHttpSearch* = ref object of TransformInfoHttp
+
+proc newTransformInfoHttpSearch*(searchRequest: SearchRequest): TransformInfoHttpSearch
+proc initTransformInfoHttpSearch*(this: TransformInfoHttpSearch, searchRequest: SearchRequest)
+method getPath*(this: TransformInfoHttpSearch): string {.base, discardable.}
+method getTemplateFilePath*(this: TransformInfoHttpSearch): AbPath {.discardable.}
+method getObjectConfigFilePath*(this: TransformInfoHttpSearch): AbPath {.discardable.}
+method getDataFilePath*(this: TransformInfoHttpSearch): AbPath {.discardable.}
+
+import org/allbinary/globals/FREEBLISKET_PATH_GLOBALS as FREEBLISKET_PATH_GLOBALSModule
+export FREEBLISKET_PATH_GLOBALSModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class TransformInfoHttpSearch(TransformInfoHttp):
-    
-
-    def __init__(self, searchRequest: SearchRequest) -> None:
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        super().__init__(searchRequest.getPropertiesHashMap(), searchRequest.getPageContext())
-        if searchRequest.getStoreFront().getName() is not None:
-            self.setStoreName(searchRequest.getStoreFront().getName())
+proc initTransformInfoHttpSearch*(this: TransformInfoHttpSearch, searchRequest: SearchRequest) =
+        initTransformInfoHttp(this, searchRequest.getPropertiesHashMap(), searchRequest.getPageContext())
+        if (not jIsNil(searchRequest.getStoreFront().getName())):
+            this.setStoreName(searchRequest.getStoreFront().getName())
+            discard
         else:
-            self.setStoreName(StringUtil.getInstance().EMPTY_STRING)
-        dataFileName: str = searchRequest.getXslFile()
-        self.setTemplateFile(dataFileName)
-    
+            this.setStoreName(StringUtil.getInstance().EMPTY_STRING)
+        var dataFileName: string = searchRequest.getXslFile()
+        this.setTemplateFile(dataFileName)
 
-    # throws Exception
-    def getPath(self) -> str:
-        from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.URLGLOBALS.getMainPath())
-        stringBuffer.append(self.FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
-        stringBuffer.append(self.getStoreName())
+proc newTransformInfoHttpSearch*(searchRequest: SearchRequest): TransformInfoHttpSearch =
+    result = TransformInfoHttpSearch()
+    initTransformInfoHttpSearch(result, searchRequest)
+
+method getPath*(this: TransformInfoHttpSearch): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(URLGLOBALS.getMainPath())
+        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
+        stringBuffer.append(this.getStoreName())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    # throws Exception
-    def getTemplateFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getTemplateFile())
-    
+method getTemplateFilePath*(this: TransformInfoHttpSearch): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getTemplateFile())
 
-    # throws Exception
-    def getObjectConfigFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getObjectConfigFile())
-    
+method getObjectConfigFilePath*(this: TransformInfoHttpSearch): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getObjectConfigFile())
 
-    # throws Exception
-    def getDataFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(self.getPath(), self.getDataFile())
-# from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method getDataFilePath*(this: TransformInfoHttpSearch): AbPath {.discardable.} =
+        return newAbPath(this.getPath(), this.getDataFile())
 
+when declared(newTransformInfoHttpSearchHook1):
+    newTransformInfoHttpSearchHook1 = proc (searchRequest: SearchRequest): TransformInfoHttp = newTransformInfoHttpSearch(searchRequest)
 

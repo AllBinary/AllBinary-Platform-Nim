@@ -1,40 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.anyType
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    ParamsUtil* = ref object of JObject
+
+proc newParamsUtil*(): ParamsUtil
+proc initParamsUtil*(this: ParamsUtil)
+proc viewParams*(t: typedesc[ParamsUtil], params: JArray[string]): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
+proc initParamsUtil*(this: ParamsUtil) =
+        discard
+        discard
 
-class ParamsUtil:
-    
+proc newParamsUtil*(): ParamsUtil =
+    result = ParamsUtil()
+    initParamsUtil(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def viewParams(params: list[type]) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if params is not None:
-            stringBuffer: StringMaker = StringMaker()
-            for index in range(0, len(params)):
-                stringBuffer.append(" ")
-                stringBuffer.append(params[index].getName())
-            return str(stringBuffer)
+proc viewParams*(t: typedesc[ParamsUtil], params: JArray[string]): string {.discardable.} =
+        if (not jIsNil(params)):
+            var stringBuffer: StringMaker = newStringMaker()
+            block:
+                var index: int32 = 0
+                while index < params.length:
+                    defer: index = index +% 1
+                    stringBuffer.append(" ")
+                    stringBuffer.append(params[index].getName())
+            return stringBuffer.toString()
         else:
             return "Params Null"
-# from org.allbinary.logic.string.StringMaker import StringMaker
+
+when defined(jStaticCheck):
+    proc jStaticCheckParamsUtil() {.used.} =
+        discard ParamsUtil.viewParams(default(JArray[string]))
 
 

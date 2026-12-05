@@ -646,6 +646,14 @@ method setFrame*(this: RTSLayer, index: int32) {.base.} =
 method setRotationAnimationInterface*(this: RTSLayer, rotationAnimationInterface: RotationAnimation) {.base.} =
         this.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSLayer() {.used.} =
+        discard RTSLayer.createSimulatedInstance(default(RemoteInfo))
+        discard RTSLayer.getMinStaticType()
+        discard RTSLayer.getMaxStaticType()
+        discard RTSLayer.isRTSLayer(default(AllBinaryLayer))
+
+
 when declared(newRTSLayerHook16):
     newRTSLayerHook16 = proc (remoteInfo: RemoteInfo, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): MultiPlayerGameLayer = newRTSLayer(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
 

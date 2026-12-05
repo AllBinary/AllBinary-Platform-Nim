@@ -63,3 +63,9 @@ method getLayerInterface*(this: AdvancedRTSGameLayerPositionFinder, geographicMa
             layerInterface = WaypointCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
         return layerInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckAdvancedRTSGameLayerPositionFinder() {.used.} =
+        discard AdvancedRTSGameLayerPositionFinder.getInstance()
+        discard AdvancedRTSGameLayerPositionFinder.instance
+
+

@@ -1,106 +1,125 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/installer/Portion as PortionModule
+export PortionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/BasicTable as BasicTableModule
+export BasicTableModule
 
-from admin.taghelpers.BasicTable import BasicTable
+type
+    BasicOptionItemsHelper* = ref object of BasicTable
+        logUtil*: LogUtil
+        portion*: Portion
+
+proc newBasicOptionItemsHelper*(hashMap: HashMap, pageContext: PageContext): BasicOptionItemsHelper
+proc initBasicOptionItemsHelper*(this: BasicOptionItemsHelper, hashMap: HashMap, pageContext: PageContext)
+method create*(this: BasicOptionItemsHelper): string {.discardable.}
+method drop*(this: BasicOptionItemsHelper): string {.discardable.}
+method restore*(this: BasicOptionItemsHelper): string {.discardable.}
+method backup*(this: BasicOptionItemsHelper): string {.discardable.}
+
+import org/allbinary/data/tables/user/commerce/inventory/item/options/BasicOptionItemsEntity as BasicOptionItemsEntityModule
+export BasicOptionItemsEntityModule
+import org/allbinary/data/tables/user/commerce/inventory/item/options/BasicOptionItemsEntityFactory as BasicOptionItemsEntityFactoryModule
+export BasicOptionItemsEntityFactoryModule
+import org/allbinary/logic/communication/sql/AbSqlTableUtil as AbSqlTableUtilModule
+export AbSqlTableUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasicOptionItemsHelper(BasicTable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.portion: Portion = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicOptionItemsHelper(this: BasicOptionItemsHelper) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.installer.Portion import Portion
-        super().__init__()
-        self._init_fields()
-        self.portion = Portion(hashMap)
-    
+proc initBasicOptionItemsHelper*(this: BasicOptionItemsHelper, hashMap: HashMap, pageContext: PageContext) =
+        initBasicTable(this)
+        this.initFieldsBasicOptionItemsHelper()
+        this.portion = newPortion(hashMap)
 
-    def create(self) -> str:
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
+proc newBasicOptionItemsHelper*(hashMap: HashMap, pageContext: PageContext): BasicOptionItemsHelper =
+    result = BasicOptionItemsHelper()
+    initBasicOptionItemsHelper(result, hashMap, pageContext)
+
+method create*(this: BasicOptionItemsHelper): string {.discardable.} =
         try:
-            success: str = BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().createTable()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "create()")
+            var success: string = BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().createTable()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "create()")
             return success
-        except Exception as e:
-            error: str = "Failed to create table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "create()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to create table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
             return error
-    
 
-    def drop(self) -> str:
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
+method drop*(this: BasicOptionItemsHelper): string {.discardable.} =
         try:
-            success: str = BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().dropTable()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, self.commonStrings.DROP)
+            var success: string = BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().dropTable()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, this.commonStrings.DROP)
             return success
-        except Exception as e:
-            error: str = "Failed to drop pricing tables"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to drop pricing tables"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
             return error
-    
 
-    def restore(self) -> str:
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntity import BasicOptionItemsEntity
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
-        from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
+method restore*(this: BasicOptionItemsHelper): string {.discardable.} =
         try:
-            success: str = "Restore Successful"
-            basicOptionItemsEntity: BasicOptionItemsEntity = BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance()
-            result: str = AbSqlTableUtil.getInstance().restoreTable(basicOptionItemsEntity, self.portion)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "restore()")
-            return result
-        except Exception as e:
-            error: str = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "restore()", e)
+            let success: string = "Restore Successful"
+            let basicOptionItemsEntity: BasicOptionItemsEntity = BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance()
+            let jresult: string = AbSqlTableUtil.getInstance().restoreTable(basicOptionItemsEntity, this.portion)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "restore()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to restore backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
             return error
-    
 
-    def backup(self) -> str:
-        from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
-        from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
+method backup*(this: BasicOptionItemsHelper): string {.discardable.} =
         try:
-            success: str = "Restore Successful"
-            result: str = AbSqlTableUtil.getInstance().backupTable(BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "backup()")
-            return result
-        except Exception as e:
-            error: str = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
+            let success: string = "Restore Successful"
+            let jresult: string = AbSqlTableUtil.getInstance().backupTable(BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "backup()")
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to make backup"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
             return error
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.installer.Portion import Portion
-# from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntity import BasicOptionItemsEntity
-# from org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory import BasicOptionItemsEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.sql.AbSqlTableUtil import AbSqlTableUtil
 
+when declared(newBasicOptionItemsHelperHook2):
+    newBasicOptionItemsHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): BasicTable = newBasicOptionItemsHelper(hashMap, pageContext)
 

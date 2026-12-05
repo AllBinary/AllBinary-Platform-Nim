@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Canvas as CanvasModule
-export CanvasModule
+import javax/microedition/lcdui/Canvas as JQ_javax_microedition_lcdui_CanvasModule
+export JQ_javax_microedition_lcdui_CanvasModule
 import javax/microedition/lcdui/Command as CommandModule
 export CommandModule
 import javax/microedition/lcdui/CommandListener as CommandListenerModule
@@ -29,7 +29,7 @@ type
 
 proc newAboutCommandProcessor*(): AboutCommandProcessor
 proc getInstance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor {.discardable.}
-method process*(this: AboutCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.}
+method process*(this: AboutCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: JQ_javax_microedition_lcdui_CanvasModule.Canvas) {.base.}
 
 
 var AboutCommandProcessor_instanceValue: AboutCommandProcessor
@@ -51,6 +51,12 @@ proc newAboutCommandProcessor*(): AboutCommandProcessor =
 proc getInstance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor {.discardable.} =
         return AboutCommandProcessor.instance
 
-method process*(this: AboutCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.} =
+method process*(this: AboutCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: JQ_javax_microedition_lcdui_CanvasModule.Canvas) {.base.} =
         midletCommandListener.commandAction(command, canvas)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAboutCommandProcessor() {.used.} =
+        discard AboutCommandProcessor.getInstance()
+        discard AboutCommandProcessor.instance
+
 

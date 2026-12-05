@@ -32,6 +32,7 @@ method createImageUrl*(this: ImageFactory, url: string): Image {.base, discardab
 method createImage*(this: ImageFactory, caller: string, width: int32, height: int32): Image {.base, discardable.}
 method createImageFromInputStream*(this: ImageFactory, key: JObject, inputStream: InputStream): Image {.base, discardable.}
 method createImageFromInputStream*(this: ImageFactory, inputStream: InputStream): Image {.base, discardable.}
+
 import org/allbinary/MIDPUtil as MIDPUtilModule
 export MIDPUtilModule
 
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[ImageFactory]): ImageFactory =
         ImageFactory_instanceSet = true
         ImageFactory_instanceValue = newImageFactory()
     ImageFactory_instanceValue
+
 
 proc initImageFactory*(this: ImageFactory) =
     discard
@@ -65,4 +67,10 @@ method createImageFromInputStream*(this: ImageFactory, key: JObject, inputStream
 
 method createImageFromInputStream*(this: ImageFactory, inputStream: InputStream): Image {.base, discardable.} =
         return MIDPUtil.getInstance().createImageFromInputStream(inputStream)
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageFactory() {.used.} =
+        discard ImageFactory.getInstance()
+        discard ImageFactory.instance
+
 

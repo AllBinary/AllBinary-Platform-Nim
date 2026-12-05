@@ -33,6 +33,7 @@ method setAuthorized*(this: ThirdPartyStore, authorized: bool) {.base.}
 method getName*(this: ThirdPartyStore): string {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsThirdPartyStore(this: ThirdPartyStore) =
     this.authorized = false

@@ -1,108 +1,153 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.html.table
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/visual/dhtml/html/HtmlTag as HtmlTagModule
+export HtmlTagModule
+import org/allbinary/logic/visual/dhtml/html/table/HtmlRow as HtmlRowModule
+export HtmlRowModule
 
-from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
+type
+    HtmlTable* = ref object of HtmlTag
+        END*: string
+        START*: string
+        ENDTAG*: string
+        CLASS*: string
+        DIRECTION*: string
+        ID*: string
+        LANG*: string
+        UNITS*: string
+        BORDER*: string
+        CELLPADDING*: string
+        CELLSPACING*: string
+        COLS*: string
+        FLOAT*: string
+        FRAME*: string
+        RULES*: string
+        STYLE*: string
+        BORDERCOLLAPSE*: string
+        numberOfColumns*: int32
+        before*: string
+        border*: string
+        cellpadding*: string
+        cellspacing*: string
+        style*: string
+        name*: string
+        after*: string
+        htmlRowsVector*: BasicArrayList
+
+proc newHtmlTable*(before: string, cellpadding: string, cellspacing: string, after: string): HtmlTable
+proc initHtmlTable*(this: HtmlTable, before: string, cellpadding: string, cellspacing: string, after: string)
+method addRow*(this: HtmlTable, htmlRow: HtmlRow) {.base.}
+method toString*(this: HtmlTable): string {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
 
 
-class HtmlTable(HtmlTag):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.END: str = ">"
-        self.START: str = "<table "
-        self.ENDTAG: str = "</table>"
-        self.CLASS: str = "class"
-        self.DIRECTION: str = "dir"
-        self.ID: str = "id"
-        self.LANG: str = "lang"
-        self.UNITS: str = "units"
-        self.BORDER: str = "border"
-        self.CELLPADDING: str = "cellpadding"
-        self.CELLSPACING: str = "cellspacing"
-        self.COLS: str = "cols"
-        self.FLOAT: str = "float"
-        self.FRAME: str = "frame"
-        self.RULES: str = "rules"
-        self.STYLE: str = "style"
-        self.BORDERCOLLAPSE: str = "border-collapse: collapse"
-        self.numberOfColumns: int = 0
-        self.before: str = None
-        self.border: str = None
-        self.cellpadding: str = None
-        self.cellspacing: str = None
-        self.style: str = None
-        self.name: str = None
-        self.after: str = None
-        self.htmlRowsVector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsHtmlTable(this: HtmlTable) =
+    this.END = ">"
+    this.START = "<table "
+    this.ENDTAG = "</table>"
+    this.CLASS = "class"
+    this.DIRECTION = "dir"
+    this.ID = "id"
+    this.LANG = "lang"
+    this.UNITS = "units"
+    this.BORDER = "border"
+    this.CELLPADDING = "cellpadding"
+    this.CELLSPACING = "cellspacing"
+    this.COLS = "cols"
+    this.FLOAT = "float"
+    this.FRAME = "frame"
+    this.RULES = "rules"
+    this.STYLE = "style"
+    this.BORDERCOLLAPSE = "border-collapse: collapse"
+    this.numberOfColumns = 0
     
-
-    def __init__(self, before: str, cellpadding: str, cellspacing: str, after: str) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        super().__init__()
-        self._init_fields()
-        self.before = before
-        self.cellpadding = cellpadding
-        self.cellspacing = cellspacing
-        self.after = after
-        self.htmlRowsVector = BasicArrayListD()
-        self.addAttribute(self.BORDER, CommonPhoneStrings.getInstance().ZERO)
-        self.addAttribute(self.CELLPADDING, self.cellpadding)
-        self.addAttribute(self.CELLSPACING, self.cellspacing)
-        self.addAttribute(self.STYLE, self.BORDERCOLLAPSE)
+    this.border = ""
     
-
-    def addRow(self, htmlRow: HtmlRow) -> None:
-        if self.numberOfColumns < htmlRow.getNumberOfColumns():
-            self.numberOfColumns = htmlRow.getNumberOfColumns()
-        self.htmlRowsVector.add(htmlRow)
     
+    this.style = ""
+    this.name = ""
+    
+    
+    discard
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringUtil: StringUtil = StringUtil.getInstance()
-        result: str = stringUtil.EMPTY_STRING
-        attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
-        result = self.before
-        result += self.START
-        result += " "
-        for i in range(0, len(attributeKeys)):
-            key: str = attributeKeys[i]
-            value: str = self.otherAttributes.get(key)
-            if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                result += key
-                result += "=\""
-                result += value
-                result += "\" "
-        result += self.END
-        size: int = self.htmlRowsVector.size()
-        for i in range(0, size):
-            result += str(self.htmlRowsVector.get(i))
-            result += " "
-        result += self.ENDTAG
-        result += self.after
-        return result
+proc initHtmlTable*(this: HtmlTable, before: string, cellpadding: string, cellspacing: string, after: string) =
+        initHtmlTag(this)
+        this.initFieldsHtmlTable()
+        this.before = before
+        this.cellpadding = cellpadding
+        this.cellspacing = cellspacing
+        this.after = after
+        this.htmlRowsVector = newBasicArrayListD()
+        this.addAttribute(this.BORDER, CommonPhoneStrings.getInstance().ZERO)
+        this.addAttribute(this.CELLPADDING, this.cellpadding)
+        this.addAttribute(this.CELLSPACING, this.cellspacing)
+        this.addAttribute(this.STYLE, this.BORDERCOLLAPSE)
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
+proc newHtmlTable*(before: string, cellpadding: string, cellspacing: string, after: string): HtmlTable =
+    result = HtmlTable()
+    initHtmlTable(result, before, cellpadding, cellspacing, after)
 
+method addRow*(this: HtmlTable, htmlRow: HtmlRow) {.base.} =
+        if this.numberOfColumns < htmlRow.getNumberOfColumns():
+            this.numberOfColumns = htmlRow.getNumberOfColumns()
+        this.htmlRowsVector.add(htmlRow)
+
+method toString*(this: HtmlTable): string {.discardable.} =
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        var jresult: string = stringUtil.EMPTY_STRING
+        var attributeKeys: JArray[JObject] = this.otherAttributes.keySet().toArray()
+        jresult = this.before
+        jresult = jresult & jstr(this.START)
+        jresult = jresult & jstr(" ")
+        block:
+            var i: int32 = 0
+            while i < attributeKeys.length:
+                defer: i = i +% 1
+                var key: string = jstr(attributeKeys[i])
+                var value: string = jstr(this.otherAttributes.get(key))
+                if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
+                    jresult = jresult & jstr(key)
+                    jresult = jresult & jstr("=\"")
+                    jresult = jresult & jstr(value)
+                    jresult = jresult & jstr("\" ")
+        jresult = jresult & jstr(this.END)
+        let size: int32 = this.htmlRowsVector.size()
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                jresult = jresult & jstr(this.htmlRowsVector.get(i).toString())
+                jresult = jresult & jstr(" ")
+        jresult = jresult & jstr(this.ENDTAG)
+        jresult = jresult & jstr(this.after)
+        return jresult
+
+when declared(newHtmlTableHook4):
+    newHtmlTableHook4 = proc (before: string, cellpadding: string, cellspacing: string, after: string): HtmlTag = newHtmlTable(before, cellpadding, cellspacing, after)
 

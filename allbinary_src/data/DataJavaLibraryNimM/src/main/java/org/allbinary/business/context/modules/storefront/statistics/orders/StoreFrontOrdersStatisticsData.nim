@@ -1,41 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics.orders
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StoreFrontOrdersStatisticsData* = ref object of JObject
+        NAME*: string
+
+proc newStoreFrontOrdersStatisticsData*(): StoreFrontOrdersStatisticsData
+proc initStoreFrontOrdersStatisticsData*(this: StoreFrontOrdersStatisticsData)
+proc getInstance*(t: typedesc[StoreFrontOrdersStatisticsData]): StoreFrontOrdersStatisticsData {.discardable.}
 
 
-class StoreFrontOrdersStatisticsData:
-    instance: StoreFrontOrdersStatisticsData = None
+var StoreFrontOrdersStatisticsData_instanceValue: StoreFrontOrdersStatisticsData
+var StoreFrontOrdersStatisticsData_instanceSet = false
+proc instance*(t: typedesc[StoreFrontOrdersStatisticsData]): StoreFrontOrdersStatisticsData =
+    if not StoreFrontOrdersStatisticsData_instanceSet:
+        StoreFrontOrdersStatisticsData_instanceSet = true
+        StoreFrontOrdersStatisticsData_instanceValue = newStoreFrontOrdersStatisticsData()
+    StoreFrontOrdersStatisticsData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "STOREFRONT_ORDERS_STATISTICS_NAME"
-    
 
-    @staticmethod
-    def getInstance() -> StoreFrontOrdersStatisticsData:
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontOrdersStatisticsData(this: StoreFrontOrdersStatisticsData) =
+    this.NAME = "STOREFRONT_ORDERS_STATISTICS_NAME"
+    discard
+
+proc getInstance*(t: typedesc[StoreFrontOrdersStatisticsData]): StoreFrontOrdersStatisticsData {.discardable.} =
         return StoreFrontOrdersStatisticsData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initStoreFrontOrdersStatisticsData*(this: StoreFrontOrdersStatisticsData) =
+        this.initFieldsStoreFrontOrdersStatisticsData()
+        discard
 
+proc newStoreFrontOrdersStatisticsData*(): StoreFrontOrdersStatisticsData =
+    result = StoreFrontOrdersStatisticsData()
+    initStoreFrontOrdersStatisticsData(result)
 
-def _StoreFrontOrdersStatisticsData_instance() -> object:
-    return StoreFrontOrdersStatisticsData()
+when defined(jStaticCheck):
+    proc jStaticCheckStoreFrontOrdersStatisticsData() {.used.} =
+        discard StoreFrontOrdersStatisticsData.getInstance()
+        discard StoreFrontOrdersStatisticsData.instance
 
-lazy_static(StoreFrontOrdersStatisticsData, "instance", _StoreFrontOrdersStatisticsData_instance)
 

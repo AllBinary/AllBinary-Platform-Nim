@@ -54,6 +54,7 @@ method getSmallestCanvasGameKeyCode*(this: InputToGameKeyMapping, canvas: Canvas
 method init*(this: InputToGameKeyMapping, canvas: Canvas) {.base.}
 method getInstanceForCanvas*(this: InputToGameKeyMapping, canvas: Canvas, id: int32): GameKey {.base, discardable.}
 method getInstance*(this: InputToGameKeyMapping, id: int32): GameKey {.base, discardable.}
+
 import org/allbinary/game/input/InputFactory as InputFactoryModule
 export InputFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -81,6 +82,7 @@ proc instance*(t: typedesc[InputToGameKeyMapping]): JObject =
 proc `instance=`*(t: typedesc[InputToGameKeyMapping], value: JObject) =
     InputToGameKeyMapping_instanceSet = true
     InputToGameKeyMapping_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInputToGameKeyMapping(this: InputToGameKeyMapping) =
@@ -167,6 +169,7 @@ method initGameKey*(this: InputToGameKeyMapping, canvas: Canvas, gameKey: GameKe
         var key: int32 = canvas.getKeyCode(gameKey.getId())
         if key < 0 and -key < this.negativePlatformToGameKeyMapping.length:
             this.negativePlatformToGameKeyMapping[-key] = gameKey
+            discard
         elif key > 0:
             if this.platformToGameKeyMapping[key] == this.gameKeyFactory.NONE:
                 this.platformToGameKeyMapping[key] = gameKey
@@ -203,8 +206,8 @@ method init*(this: InputToGameKeyMapping, canvas: Canvas) {.base.} =
                 while jPreDecrement(index) >= 0:
                     this.initGameKey(canvas, this.mappedGameKeys[index])
         except CatchableError as jcaught:
-            let t = jToException(jcaught)
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, t)
+            let jt = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, jt)
 
 method getInstanceForCanvas*(this: InputToGameKeyMapping, canvas: Canvas, id: int32): GameKey {.base, discardable.} =
         if id >= 0 and id < this.platformToGameKeyMapping.length:
@@ -221,6 +224,12 @@ method getInstance*(this: InputToGameKeyMapping, id: int32): GameKey {.base, dis
             return this.negativePlatformToGameKeyMapping[-id]
         else:
             return this.gameKeyFactory.NONE
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputToGameKeyMapping() {.used.} =
+        discard InputToGameKeyMapping.getNullInstance()
+        discard InputToGameKeyMapping.instance
+
 
 when declared(newInputToGameKeyMappingHook0):
     newInputToGameKeyMappingHook0 = proc (): InputMapping = newInputToGameKeyMapping()

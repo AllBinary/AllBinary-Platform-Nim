@@ -1,85 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface as UserEmailEventListenerInterfaceModule
+export UserEmailEventListenerInterfaceModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventNameData as UserEmailEventNameDataModule
+export UserEmailEventNameDataModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationInterface as UserEmailEventsConfigurationInterfaceModule
+export UserEmailEventsConfigurationInterfaceModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventConfigurationInterface as UserEmailEventConfigurationInterfaceModule
+export UserEmailEventConfigurationInterfaceModule
 
-from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface import UserEmailEventsConfigurationInterface
+type
+    UserEmailEventsConfiguration* = ref object of UserEmailEventsConfigurationInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        emailEventHashMap*: HashMap
+
+proc newUserEmailEventsConfiguration*(): UserEmailEventsConfiguration
+proc newUserEmailEventsConfiguration*(hashMap: HashMap): UserEmailEventsConfiguration
+proc initUserEmailEventsConfiguration*(this: UserEmailEventsConfiguration)
+proc initUserEmailEventsConfiguration*(this: UserEmailEventsConfiguration, hashMap: HashMap)
+method init*(this: UserEmailEventsConfiguration) {.base.}
+method getEventConfigurationHashMap*(this: UserEmailEventsConfiguration): HashMap {.discardable.}
+method addUserEmailEventConfiguration*(this: UserEmailEventsConfiguration, userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface)
+method getEventListener*(this: UserEmailEventsConfiguration, abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userInterface: UserInterface): UserEmailEventListenerInterface {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventListenerFactory as UserEmailEventListenerFactoryModule
+export UserEmailEventListenerFactoryModule
 
 
-class UserEmailEventsConfiguration(UserEmailEventsConfigurationInterface):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.emailEventHashMap: HashMap = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailEventsConfiguration(this: UserEmailEventsConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-        self.init()
-    
+proc initUserEmailEventsConfiguration*(this: UserEmailEventsConfiguration) =
+        this.initFieldsUserEmailEventsConfiguration()
+        this.init()
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.init()
-    
+proc newUserEmailEventsConfiguration*(): UserEmailEventsConfiguration =
+    result = UserEmailEventsConfiguration()
+    initUserEmailEventsConfiguration(result)
 
-    def init(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        self.emailEventHashMap = StdUtil.getInstance().createHashMap()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, " Constructor")
-    
+proc initUserEmailEventsConfiguration*(this: UserEmailEventsConfiguration, hashMap: HashMap) =
+        this.initFieldsUserEmailEventsConfiguration()
+        this.init()
 
-    def getEventConfigurationHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.emailEventHashMap
-    
+proc newUserEmailEventsConfiguration*(hashMap: HashMap): UserEmailEventsConfiguration =
+    result = UserEmailEventsConfiguration()
+    initUserEmailEventsConfiguration(result, hashMap)
 
-    def addUserEmailEventConfiguration(self, userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface) -> None:
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("Adding: " + str(userEmailEventConfigurationInterface.log()), self, "addUserEmailEventConfiguration")
-        self.emailEventHashMap.put(userEmailEventConfigurationInterface.getName(), userEmailEventConfigurationInterface)
-    
+method init*(this: UserEmailEventsConfiguration) {.base.} =
+        this.emailEventHashMap = StdUtil.getInstance().createHashMap()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, " Constructor")
 
-    # throws Exception
-    def getEventListener(self, abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userInterface: UserInterface) -> UserEmailEventListenerInterface:
-        from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventListenerFactory import UserEmailEventListenerFactory
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface = self.emailEventHashMap.get(str(userEmailEventNameData))
+method getEventConfigurationHashMap*(this: UserEmailEventsConfiguration): HashMap {.discardable.} =
+        return this.emailEventHashMap
+
+method addUserEmailEventConfiguration*(this: UserEmailEventsConfiguration, userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface) =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(jstr("Adding: ") & jstr(userEmailEventConfigurationInterface.log()), this, "addUserEmailEventConfiguration")
+        this.emailEventHashMap.put(userEmailEventConfigurationInterface.getName(), userEmailEventConfigurationInterface)
+
+method getEventListener*(this: UserEmailEventsConfiguration, abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userInterface: UserInterface): UserEmailEventListenerInterface {.discardable.} =
+        let userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface = UserEmailEventConfigurationInterface(JObject(this.emailEventHashMap.get(userEmailEventNameData.toString())))
         return UserEmailEventListenerFactory.getInstance(abeClientInformation, userEmailEventConfigurationInterface, userInterface)
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
-# from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-
 

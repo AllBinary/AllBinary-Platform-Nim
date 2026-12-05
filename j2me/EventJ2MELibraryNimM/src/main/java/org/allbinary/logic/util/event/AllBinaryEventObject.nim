@@ -26,6 +26,7 @@ proc newAllBinaryEventObject*(anyType: JObject): AllBinaryEventObject
 proc initAllBinaryEventObject*(this: AllBinaryEventObject, anyType: JObject)
 method getSource*(this: AllBinaryEventObject): JObject {.base, discardable.}
 method setSource*(this: AllBinaryEventObject, source: JObject) {.base.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -36,6 +37,7 @@ proc NULL_EVENT*(t: typedesc[AllBinaryEventObject]): AllBinaryEventObject =
         AllBinaryEventObject_NULL_EVENTSet = true
         AllBinaryEventObject_NULL_EVENTValue = newAllBinaryEventObject(NullUtil.getInstance().NULL_OBJECT)
     AllBinaryEventObject_NULL_EVENTValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinaryEventObject(this: AllBinaryEventObject) =
@@ -55,4 +57,9 @@ method getSource*(this: AllBinaryEventObject): JObject {.base, discardable.} =
 
 method setSource*(this: AllBinaryEventObject, source: JObject) {.base.} =
         this.source = source
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryEventObject() {.used.} =
+        discard AllBinaryEventObject.NULL_EVENT
+
 

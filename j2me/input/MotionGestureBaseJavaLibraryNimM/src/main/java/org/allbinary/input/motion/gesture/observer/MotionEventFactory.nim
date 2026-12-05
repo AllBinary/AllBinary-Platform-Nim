@@ -30,16 +30,6 @@ type
 proc newMotionEventFactory*(source: JObject, id: int32): MotionEventFactory
 proc initMotionEventFactory*(this: MotionEventFactory, source: JObject, id: int32)
 method getInstance*(this: MotionEventFactory): AllBinaryEventObject {.discardable.}
-import org/allbinary/game/input/Input as InputModule
-export InputModule
-import org/allbinary/game/input/InputFactory as InputFactoryModule
-export InputFactoryModule
-import org/allbinary/input/motion/gesture/MotionGestureInput as MotionGestureInputModule
-export MotionGestureInputModule
-import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
-export TouchMotionGestureFactoryModule
-import org/allbinary/input/motion/gesture/observer/MotionGestureEvent as MotionGestureEventModule
-export MotionGestureEventModule
 
 var MotionEventFactory_indexValue: int32
 var MotionEventFactory_indexSet = false
@@ -51,6 +41,18 @@ proc index*(t: typedesc[MotionEventFactory]): int32 =
 proc `index=`*(t: typedesc[MotionEventFactory], value: int32) =
     MotionEventFactory_indexSet = true
     MotionEventFactory_indexValue = value
+
+import org/allbinary/game/input/Input as InputModule
+export InputModule
+import org/allbinary/game/input/InputFactory as InputFactoryModule
+export InputFactoryModule
+import org/allbinary/input/motion/gesture/MotionGestureInput as MotionGestureInputModule
+export MotionGestureInputModule
+import org/allbinary/input/motion/gesture/TouchMotionGestureFactory as TouchMotionGestureFactoryModule
+export TouchMotionGestureFactoryModule
+import org/allbinary/input/motion/gesture/observer/MotionGestureEvent as MotionGestureEventModule
+export MotionGestureEventModule
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMotionEventFactory(this: MotionEventFactory) =

@@ -9,6 +9,9 @@ export BasicArrayListModule
 type
     XmlRpcHandler* = ref object of JObject
 
+proc newXmlRpcHandler*(): XmlRpcHandler = XmlRpcHandler()
+
+
 
 method execute*(this: XmlRpcHandler, `method`: string, params: BasicArrayList): JObject {.base, discardable.} =
         raise newJException("AbstractMethodError", "execute")

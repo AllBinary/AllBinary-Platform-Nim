@@ -1,70 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.admin.inventory.download
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/admin/inventory/download/DownloadableInventoryItemView as DownloadableInventoryItemViewModule
+export DownloadableInventoryItemViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
+type
+    NewValidationView* = ref object of DownloadableInventoryItemView
+
+converter jAsValidationComponentInterface*(value: NewValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: NewValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: NewValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: NewValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: NewValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newNewValidationView*(transformInfoInterface: TransformInfoInterface): NewValidationView
+proc initNewValidationView*(this: NewValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: NewValidationView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: NewValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: NewValidationView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: NewValidationView): string {.base, discardable.}
+method getTransformInfoInterface*(this: NewValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/user/commerce/inventory/item/BasicItem as BasicItemModule
+export BasicItemModule
+import org/allbinary/business/user/commerce/inventory/item/ItemInterface as ItemInterfaceModule
+export ItemInterfaceModule
+import org/allbinary/business/user/commerce/inventory/item/download/DownloadableItem as DownloadableItemModule
+export DownloadableItemModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class NewValidationView(DownloadableInventoryItemView, ValidationComponentInterface):
-    
+proc initNewValidationView*(this: NewValidationView, transformInfoInterface: TransformInfoInterface) =
+        initDownloadableInventoryItemView(this, transformInfoInterface, StringUtil.getInstance().EMPTY_STRING)
+        this.itemInterface = ItemInterface(JObject(newBasicItem()))
+        this.downloadableItem = newDownloadableItem(this.itemInterface.getId())
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-        from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-        from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface, StringUtil.getInstance().EMPTY_STRING)
-        self.itemInterface = BasicItem()
-        self.downloadableItem = DownloadableItem(self.itemInterface.getId())
-    
+proc newNewValidationView*(transformInfoInterface: TransformInfoInterface): NewValidationView =
+    result = NewValidationView()
+    initNewValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
+method isValid*(this: NewValidationView): bool {.base, discardable.} =
         try:
-            return True
-        except Exception as e:
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: NewValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: NewValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    def validationInfo(self) -> str:
+method validationInfo*(this: NewValidationView): string {.base, discardable.} =
         return "Error Creating New Downloadable Item"
-    
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.business.user.commerce.inventory.item.BasicItem import BasicItem
-# from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
-# from org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem import DownloadableItem
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: NewValidationView): TransformInfoInterface {.discardable.} =
+        return procCall DownloadableInventoryItemView(this).getTransformInfoInterface()
 
+when declared(newNewValidationViewHook1):
+    newNewValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): DownloadableInventoryItemView = newNewValidationView(transformInfoInterface)
 

@@ -1,165 +1,171 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+
+type
+    InputAutomationModuleConfiguration* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        className*: string
+        name*: string
+        inputAutomationModuleInterface*: InputAutomationModuleFactoryInterface
+
+proc newInputAutomationModuleConfiguration*(): InputAutomationModuleConfiguration
+proc newInputAutomationModuleConfiguration*(abeClientInformation: AbeClientInformationInterface, node: Node): InputAutomationModuleConfiguration
+proc newInputAutomationModuleConfiguration*(abeClientInformation: AbeClientInformationInterface, name: string, className: string): InputAutomationModuleConfiguration
+proc newInputAutomationModuleConfiguration*(inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): InputAutomationModuleConfiguration
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration)
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, node: Node)
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, name: string, className: string)
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface)
+method init*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, node: Node) {.base.}
+method init*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface) {.base.}
+method toDomNode*(this: InputAutomationModuleConfiguration, document: Document): Node {.base, discardable.}
+method getName*(this: InputAutomationModuleConfiguration): string {.base, discardable.}
+method setName*(this: InputAutomationModuleConfiguration, name: string) {.base.}
+method getClassName*(this: InputAutomationModuleConfiguration): string {.base, discardable.}
+method setClassName*(this: InputAutomationModuleConfiguration, className: string) {.base.}
+method getInputAutomationModuleInterface*(this: InputAutomationModuleConfiguration): InputAutomationModuleFactoryInterface {.base, discardable.}
+method setInputAutomationModuleInterface*(this: InputAutomationModuleConfiguration, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) {.base.}
+
+import org/allbinary/business/DynamicObjectData as DynamicObjectDataModule
+export DynamicObjectDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/input/automation/InputAutomationData as InputAutomationDataModule
+export InputAutomationDataModule
+import org/allbinary/input/automation/module/InputAutomationModuleData as InputAutomationModuleDataModule
+export InputAutomationModuleDataModule
+import org/allbinary/logic/system/loader/AbeFactory as AbeFactoryModule
+export AbeFactoryModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
 
 
-
-class InputAutomationModuleConfiguration:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.className: str = None
-        self.name: str = None
-        self.inputAutomationModuleInterface: InputAutomationModuleFactoryInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationModuleConfiguration(this: InputAutomationModuleConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.className = ""
+    this.name = ""
     
+    discard
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-    
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration) =
+        this.initFieldsInputAutomationModuleConfiguration()
+        discard
 
-    def _constructor2(self, abeClientInformation: AbeClientInformationInterface, node: Node) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.init(abeClientInformation, node)
-    
+proc newInputAutomationModuleConfiguration*(): InputAutomationModuleConfiguration =
+    result = InputAutomationModuleConfiguration()
+    initInputAutomationModuleConfiguration(result)
 
-    def _constructor3(self, abeClientInformation: AbeClientInformationInterface, name: str, className: str) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        self._init_fields()
-        self.setName(name)
-        self.setClassName(className)
-        self.init(abeClientInformation)
-    
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, node: Node) =
+        this.initFieldsInputAutomationModuleConfiguration()
+        this.init(abeClientInformation, node)
 
-    def _constructor1(self, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self._init_fields()
-        self.setInputAutomationModuleInterface(inputAutomationModuleInterface)
-        self.setClassName(type(self.inputAutomationModuleInterface).__module__ + "." + type(self.inputAutomationModuleInterface).__qualname__)
-    
+proc newInputAutomationModuleConfiguration*(abeClientInformation: AbeClientInformationInterface, node: Node): InputAutomationModuleConfiguration =
+    result = InputAutomationModuleConfiguration()
+    initInputAutomationModuleConfiguration(result, abeClientInformation, node)
 
-    # throws Exception
-    def init(self, abeClientInformation: AbeClientInformationInterface, node: Node) -> None:
-        from org.allbinary.business.DynamicObjectData import DynamicObjectData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.input.automation.InputAutomationData import InputAutomationData
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        nodeList: NodeList = node.getChildNodes()
-        if nodeList is not None:
-            classNameNode: Node = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList)
-            if classNameNode is not None:
-                self.setClassName(DomNodeHelper.getTextNodeValue(classNameNode))
-                self.init(abeClientInformation)
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, name: string, className: string) =
+        this.initFieldsInputAutomationModuleConfiguration()
+        this.setName(name)
+        this.setClassName(className)
+        this.init(abeClientInformation)
+
+proc newInputAutomationModuleConfiguration*(abeClientInformation: AbeClientInformationInterface, name: string, className: string): InputAutomationModuleConfiguration =
+    result = InputAutomationModuleConfiguration()
+    initInputAutomationModuleConfiguration(result, abeClientInformation, name, className)
+
+proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) =
+        this.initFieldsInputAutomationModuleConfiguration()
+        this.setInputAutomationModuleInterface(inputAutomationModuleInterface)
+        this.setClassName(jClassName(this.inputAutomationModuleInterface))
+
+proc newInputAutomationModuleConfiguration*(inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): InputAutomationModuleConfiguration =
+    result = InputAutomationModuleConfiguration()
+    initInputAutomationModuleConfiguration(result, inputAutomationModuleInterface)
+
+method init*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, node: Node) {.base.} =
+        var nodeList: NodeList = node.getChildNodes()
+        if (not jIsNil(nodeList)):
+            var classNameNode: Node = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList)
+            if (not jIsNil(classNameNode)):
+                this.setClassName(DomNodeHelper.getTextNodeValue(classNameNode))
+                this.init(abeClientInformation)
+                discard
             else:
-                self.logUtil.putF("Class Node Null", self, self.commonStrings.INIT)
+                this.logUtil.putF("Class Node Null", this, this.commonStrings.INIT)
         else:
-            self.logUtil.putF(str(InputAutomationData.NAME) + " Node Has No Children", self, "Contructor")
-    
+            this.logUtil.putF(jstr(InputAutomationData.NAME) & jstr(" Node Has No Children"), this, "Contructor")
 
-    # Java overloaded method: Python keeps the last definition
-    def init(self, abeClientInformation: AbeClientInformationInterface) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+method init*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface) {.base.} =
         try:
-            self.logUtil.putF("Name: " + self.getName(), self, self.commonStrings.INIT)
-            self.logUtil.putF("ClassName: " + self.className, self, self.commonStrings.INIT)
-            self.setInputAutomationModuleInterface(AbeFactory.getInstance().getInstance().getInstance(abeClientInformation, self.getClassName()))
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-            raise RuntimeError()
-    
+            this.logUtil.putF(jstr("Name: ") & jstr(this.getName()), this, this.commonStrings.INIT)
+            this.logUtil.putF(jstr("ClassName: ") & jstr(this.className), this, this.commonStrings.INIT)
+            this.setInputAutomationModuleInterface(InputAutomationModuleFactoryInterface(JObject(AbeFactory.getInstance().getInstance().getInstance(abeClientInformation, this.getClassName()))))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
+            raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def toDomNode(self, document: Document) -> Node:
-        from org.allbinary.business.DynamicObjectData import DynamicObjectData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(InputAutomationModuleData.NAME)
-        classNameNode: Node = ModDomHelper.createTextNode(document, DynamicObjectData.NAME, self.getClassName())
+method toDomNode*(this: InputAutomationModuleConfiguration, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(InputAutomationModuleData.NAME)
+        var classNameNode: Node = ModDomHelper.createTextNode(document, DynamicObjectData.NAME, this.getClassName())
         node.appendChild(classNameNode)
         return node
-    
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: InputAutomationModuleConfiguration): string {.base, discardable.} =
+        return this.name
 
-    def setName(self, name: str) -> None:
-        self.logUtil.putF("Name: " + name, self, "setName")
-        self.name = name
-    
+method setName*(this: InputAutomationModuleConfiguration, name: string) {.base.} =
+        this.logUtil.putF(jstr("Name: ") & jstr(name), this, "setName")
+        this.name = name
 
-    def getClassName(self) -> str:
-        return self.className
-    
+method getClassName*(this: InputAutomationModuleConfiguration): string {.base, discardable.} =
+        return this.className
 
-    def setClassName(self, className: str) -> None:
-        self.logUtil.putF("ClassName : " + className, self, "setClassName")
-        self.className = className
-    
+method setClassName*(this: InputAutomationModuleConfiguration, className: string) {.base.} =
+        this.logUtil.putF(jstr("ClassName : ") & jstr(className), this, "setClassName")
+        this.className = className
 
-    def getInputAutomationModuleInterface(self) -> InputAutomationModuleFactoryInterface:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        return self.inputAutomationModuleInterface
-    
+method getInputAutomationModuleInterface*(this: InputAutomationModuleConfiguration): InputAutomationModuleFactoryInterface {.base, discardable.} =
+        return this.inputAutomationModuleInterface
 
-    def setInputAutomationModuleInterface(self, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self.logUtil.putF("InputAutomationModuleFactoryInterface : " + str(inputAutomationModuleInterface), self, "setInputAutomationModuleInterface")
-        self.inputAutomationModuleInterface = inputAutomationModuleInterface
-        self.setName(self.inputAutomationModuleInterface.getName())
-# from javax.xml.bind.annotation.XmlAccessType import XmlAccessType
-# from javax.xml.bind.annotation.XmlAccessorType import XmlAccessorType
-# from javax.xml.bind.annotation.XmlElement import XmlElement
-# from javax.xml.bind.annotation.XmlRootElement import XmlRootElement
-# from javax.xml.bind.annotation.XmlType import XmlType
-# from org.allbinary.business.DynamicObjectData import DynamicObjectData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.input.automation.InputAutomationData import InputAutomationData
-# from org.allbinary.input.automation.module.InputAutomationModuleData import InputAutomationModuleData
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-
+method setInputAutomationModuleInterface*(this: InputAutomationModuleConfiguration, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) {.base.} =
+        this.logUtil.putF(jstr("InputAutomationModuleFactoryInterface : ") & jstr(inputAutomationModuleInterface), this, "setInputAutomationModuleInterface")
+        this.inputAutomationModuleInterface = inputAutomationModuleInterface
+        this.setName(this.inputAutomationModuleInterface.getName())
 

@@ -55,6 +55,7 @@ proc nullReader*(t: typedesc[SimpleFileUtil]): Reader {.discardable.}
 method loadFileAsList*(this: SimpleFileUtil, inputStream: InputStream, max: int32, byteArray1: JArray[int8]): BasicArrayList {.base, discardable.}
 method loadFileAsListReturnLine*(this: SimpleFileUtil, inputStream: InputStream, max: int32, byteArray1: JArray[int8], includeReturnLine: int32): BasicArrayList {.base, discardable.}
 method createStringFromArrayOfStrings*(this: SimpleFileUtil, stringArray: JArray[string]): string {.base, discardable.}
+
 import org/allbinary/logic/io/NullOutputStream as NullOutputStreamModule
 export NullOutputStreamModule
 import org/allbinary/logic/io/NullReader as NullReaderModule
@@ -73,6 +74,7 @@ proc instance*(t: typedesc[SimpleFileUtil]): SimpleFileUtil =
         SimpleFileUtil_instanceSet = true
         SimpleFileUtil_instanceValue = newSimpleFileUtil()
     SimpleFileUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsSimpleFileUtil(this: SimpleFileUtil) =
@@ -132,6 +134,7 @@ method loadFileAsListReturnLine*(this: SimpleFileUtil, inputStream: InputStream,
             if includeReturnLine == 0:
                 if index > 0 and byteArray[index -% 1] == jToInt8(uint16(ord('\r'))):
                     returnLine = 1
+                    discard
                 else:
                     returnLine = 0
             let s: string = jFromChars(byteArray, startIndex, (index +% includeReturnLine -% returnLine -% startIndex))
@@ -148,4 +151,13 @@ method createStringFromArrayOfStrings*(this: SimpleFileUtil, stringArray: JArray
                 defer: index = index +% 1
                 stringMaker.append(stringArray[index])
         return stringMaker.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckSimpleFileUtil() {.used.} =
+        discard SimpleFileUtil.getInstance()
+        discard SimpleFileUtil.nullOutputStream()
+        discard SimpleFileUtil.nullWriter()
+        discard SimpleFileUtil.nullReader()
+        discard SimpleFileUtil.instance
+
 

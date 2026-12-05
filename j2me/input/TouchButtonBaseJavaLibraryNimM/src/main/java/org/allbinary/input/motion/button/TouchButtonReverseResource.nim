@@ -27,6 +27,7 @@ proc newTouchButtonReverseResource*(): TouchButtonReverseResource
 proc initTouchButtonReverseResource*(this: TouchButtonReverseResource)
 proc getInstance*(t: typedesc[TouchButtonReverseResource]): TouchButtonResource {.discardable.}
 
+
 var TouchButtonReverseResource_instanceValue: TouchButtonResource
 var TouchButtonReverseResource_instanceSet = false
 proc instance*(t: typedesc[TouchButtonReverseResource]): TouchButtonResource =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[TouchButtonReverseResource]): TouchButtonResource =
         TouchButtonReverseResource_instanceSet = true
         TouchButtonReverseResource_instanceValue = newTouchButtonReverseResource()
     TouchButtonReverseResource_instanceValue
+
 
 proc getInstance*(t: typedesc[TouchButtonReverseResource]): TouchButtonResource {.discardable.} =
         return TouchButtonReverseResource.instance
@@ -44,6 +46,12 @@ proc initTouchButtonReverseResource*(this: TouchButtonReverseResource) =
 proc newTouchButtonReverseResource*(): TouchButtonReverseResource =
     result = TouchButtonReverseResource()
     initTouchButtonReverseResource(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonReverseResource() {.used.} =
+        discard TouchButtonReverseResource.getInstance()
+        discard TouchButtonReverseResource.instance
+
 
 when declared(newTouchButtonReverseResourceHook0):
     newTouchButtonReverseResourceHook0 = proc (): TouchButtonResource = newTouchButtonReverseResource()

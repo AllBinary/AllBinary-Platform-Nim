@@ -38,6 +38,7 @@ method getZ2*(this: ViewPosition): int32 {.discardable.}
 method setAllbinaryLayer*(this: ViewPosition, allbinaryLayer: JObject)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsViewPosition(this: ViewPosition) =
     this.allbinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER
@@ -74,6 +75,11 @@ method getZ2*(this: ViewPosition): int32 {.discardable.} =
 
 method setAllbinaryLayer*(this: ViewPosition, allbinaryLayer: JObject) =
         this.allbinaryLayer = AllBinaryLayer(JObject(allbinaryLayer))
+
+when defined(jStaticCheck):
+    proc jStaticCheckViewPosition() {.used.} =
+        discard ViewPosition.getInstanceD()
+
 
 when declared(newViewPositionHook3):
     newViewPositionHook3 = proc (x: int32, y: int32, z: int32): ViewPositionBase = newViewPosition(x, y, z)

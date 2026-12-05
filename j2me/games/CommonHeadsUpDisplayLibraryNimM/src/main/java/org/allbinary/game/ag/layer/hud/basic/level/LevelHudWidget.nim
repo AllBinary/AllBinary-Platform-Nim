@@ -48,6 +48,7 @@ method previousLevel*(this: LevelHudWidget) {.base.}
 method isComplete*(this: LevelHudWidget): bool {.base, discardable.}
 method paint*(this: LevelHudWidget, graphics: Graphics)
 method paintThreed*(this: LevelHudWidget, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -120,6 +121,11 @@ method paint*(this: LevelHudWidget, graphics: Graphics) =
 
 method paintThreed*(this: LevelHudWidget, graphics: Graphics) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckLevelHudWidget() {.used.} =
+        discard LevelHudWidget.createHud(default(int32), default(int32), default(int32))
+
 
 when declared(newLevelHudWidgetHook3):
     newLevelHudWidgetHook3 = proc (maxlevel: int32, location: int32, direction: int32): BasicHud = newLevelHudWidget(maxlevel, location, direction)

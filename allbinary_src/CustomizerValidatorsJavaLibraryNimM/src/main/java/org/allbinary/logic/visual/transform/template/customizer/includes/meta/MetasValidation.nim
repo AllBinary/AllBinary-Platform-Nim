@@ -1,126 +1,152 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# II
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  II
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.includes.meta
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    MetasValidation* = ref object of Validation
+        logUtil*: LogUtil
+        storeFrontInterface*: StoreFrontInterface
+        metaValidationVector*: BasicArrayList
+
+converter jAsDomNodeInterface*(value: MetasValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newMetasValidation*(storeName: string): MetasValidation
+proc newMetasValidation*(document: Document): MetasValidation
+proc initMetasValidation*(this: MetasValidation, storeName: string)
+proc initMetasValidation*(this: MetasValidation, document: Document)
+method isValid*(this: MetasValidation): bool {.discardable.}
+method validationInfo*(this: MetasValidation): string {.discardable.}
+method toValidationInfoDoc*(this: MetasValidation): Document {.discardable.}
+method toValidationInfoNode*(this: MetasValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: MetasValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/dhtml/html/head/meta/HtmlMetaAttributeDataFactory as HtmlMetaAttributeDataFactoryModule
+export HtmlMetaAttributeDataFactoryModule
+import org/allbinary/logic/visual/dhtml/html/head/meta/HtmlMetaAttributeValuesData as HtmlMetaAttributeValuesDataModule
+export HtmlMetaAttributeValuesDataModule
+import org/allbinary/logic/visual/dhtml/html/head/meta/HtmlMetasData as HtmlMetasDataModule
+export HtmlMetasDataModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/template/customizer/includes/meta/MetaValidation as MetaValidationModule
+export MetaValidationModule
 
 
-class MetasValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.storeFrontInterface: StoreFrontInterface = None
-        self.metaValidationVector: BasicArrayList = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsMetasValidation(this: MetasValidation) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def _constructor1(self, storeName: str) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetaValidation import MetaValidation
-        from org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetaValidation import MetaValidation
-        from org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetaValidation import MetaValidation
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory import HtmlMetaAttributeDataFactory
-        from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeValuesData import HtmlMetaAttributeValuesData
-        super().__init__()
-        self._init_fields()
-        self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-        self.metaValidationVector = BasicArrayListD()
-        contentValue: str = self.storeFrontInterface.getName() + " E-Commerce Site"
-        keywordsMetaValidation: MetaValidation = MetaValidation(HtmlMetaAttributeDataFactory.getInstance().NAME, "Keywords", HtmlMetaAttributeValuesData.getInstance().KEYWORDS, contentValue)
-        abstractMetaValidation: MetaValidation = MetaValidation(HtmlMetaAttributeDataFactory.getInstance().NAME, "Abstract", HtmlMetaAttributeValuesData.getInstance().ABSTRACT, contentValue)
-        descriptionMetaValidation: MetaValidation = MetaValidation(HtmlMetaAttributeDataFactory.getInstance().NAME, "Description", HtmlMetaAttributeValuesData.getInstance().DESCRIPTION, contentValue)
-        self.metaValidationVector.add(keywordsMetaValidation)
-        self.metaValidationVector.add(abstractMetaValidation)
-        self.metaValidationVector.add(descriptionMetaValidation)
     
+    discard
 
-    def _constructor1(self, document: Document) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.w3c.dom.Document import Document
-        super().__init__()
-        self._init_fields()
-        raise Exception(CommonStrings.getInstance().NOT_IMPLEMENTED)
-    
+proc initMetasValidation*(this: MetasValidation, storeName: string) =
+        initValidation(this)
+        this.initFieldsMetasValidation()
+        this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
+        this.metaValidationVector = newBasicArrayListD()
+        var contentValue: string = jstr(this.storeFrontInterface.getName()) & jstr(" E-Commerce Site")
+        var keywordsMetaValidation: MetaValidation = newMetaValidation(HtmlMetaAttributeDataFactory.getInstance().NAME, "Keywords", HtmlMetaAttributeValuesData.getInstance().KEYWORDS, contentValue)
+        var abstractMetaValidation: MetaValidation = newMetaValidation(HtmlMetaAttributeDataFactory.getInstance().NAME, "Abstract", HtmlMetaAttributeValuesData.getInstance().ABSTRACT, contentValue)
+        var descriptionMetaValidation: MetaValidation = newMetaValidation(HtmlMetaAttributeDataFactory.getInstance().NAME, "Description", HtmlMetaAttributeValuesData.getInstance().DESCRIPTION, contentValue)
+        this.metaValidationVector.add(keywordsMetaValidation)
+        this.metaValidationVector.add(abstractMetaValidation)
+        this.metaValidationVector.add(descriptionMetaValidation)
 
-    def isValid(self) -> bool:
+proc newMetasValidation*(storeName: string): MetasValidation =
+    result = MetasValidation()
+    initMetasValidation(result, storeName)
+
+proc initMetasValidation*(this: MetasValidation, document: Document) =
+        initValidation(this)
+        this.initFieldsMetasValidation()
+        raise newJException("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED)
+
+proc newMetasValidation*(document: Document): MetasValidation =
+    result = MetasValidation()
+    initMetasValidation(result, document)
+
+method isValid*(this: MetasValidation): bool {.discardable.} =
         try:
-            valid: bool = True
+            var valid: bool = true
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: MetasValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: MetasValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: MetasValidation, document: Document): Node {.discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData import HtmlMetasData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(HtmlMetasData.getInstance().NAME)
-        metaArray: list[MetaValidation] = self.metaValidationVector.toArrayType([None] * (self.metaValidationVector.size()))
-        size: int = len(metaArray)
-        for i in range(0, size):
-            metaValidation: MetaValidation = metaArray[i]
-            node.appendChild(metaValidation.toXmlNode(document))
+method toXmlNode*(this: MetasValidation, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(HtmlMetasData.getInstance().NAME)
+        var metaArray: JArray[MetaValidation] = cast[JArray[MetaValidation]](this.metaValidationVector.toArrayType(newJArray[MetaValidation](this.metaValidationVector.size(), default(MetaValidation))))
+        var size: int32 = metaArray.length
+        block:
+            var i: int32 = 0
+            while i < size:
+                defer: i = i +% 1
+                var metaValidation: MetaValidation = metaArray[i]
+                node.appendChild(metaValidation.toXmlNode(document))
         return node
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory import HtmlMetaAttributeDataFactory
-# from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeValuesData import HtmlMetaAttributeValuesData
-# from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData import HtmlMetasData
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newMetasValidationHook1):
+    newMetasValidationHook1 = proc (storeName: string): Validation = newMetasValidation(storeName)
+
+when declared(newMetasValidationHook1):
+    newMetasValidationHook1 = proc (document: Document): Validation = newMetasValidation(document)
 

@@ -1,199 +1,208 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/installer/Portion as PortionModule
+export PortionModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import admin/taghelpers/ModifyTable as ModifyTableModule
+export ModifyTableModule
 
-import threading
-from admin.taghelpers.ModifyTable import ModifyTable
+type
+    StoreFrontsRequestHelper* = ref object of ModifyTable
+        logUtil*: LogUtil
+        abeClientInformation*: AbeClientInformationInterface
+        pageContext*: PageContext
+        request*: HttpServletRequest
+        weblisketSession*: WeblisketSession
+        storeName*: string
+        modifyingStoreFrontInterface*: StoreFrontInterface
+        portion*: Portion
+
+proc newStoreFrontsRequestHelper*(hashMap: HashMap, pageContext: PageContext): StoreFrontsRequestHelper
+proc initStoreFrontsRequestHelper*(this: StoreFrontsRequestHelper, hashMap: HashMap, pageContext: PageContext)
+method getFormData*(this: StoreFrontsRequestHelper) {.base.}
+method update*(this: StoreFrontsRequestHelper): string {.discardable.}
+method sendStoreCreatedEmails*(this: StoreFrontsRequestHelper) {.base.}
+method install*(this: StoreFrontsRequestHelper): string {.base, discardable.}
+method insert*(this: StoreFrontsRequestHelper): string {.discardable.}
+method delete*(this: StoreFrontsRequestHelper): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/context/modules/storefront/StoreFront as StoreFrontModule
+export StoreFrontModule
+import org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntityFactory as StoreFrontsEntityFactoryModule
+export StoreFrontsEntityFactoryModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventNameData as UserEmailEventNameDataModule
+export UserEmailEventNameDataModule
+import org/allbinary/logic/communication/smtp/event/handler/UserEmailEventHandler as UserEmailEventHandlerModule
+export UserEmailEventHandlerModule
+import org/allbinary/logic/communication/smtp/event/handler/factory/AdminUserEmailEventHandlerSingletons as AdminUserEmailEventHandlerSingletonsModule
+export AdminUserEmailEventHandlerSingletonsModule
+import org/allbinary/logic/communication/smtp/event/handler/factory/StoreAdminUserEmailEventHandlerSingletons as StoreAdminUserEmailEventHandlerSingletonsModule
+export StoreAdminUserEmailEventHandlerSingletonsModule
+import org/allbinary/logic/communication/smtp/info/AdminEmailInfo as AdminEmailInfoModule
+export AdminEmailInfoModule
+import org/allbinary/logic/communication/smtp/info/BasicEmailInfo as BasicEmailInfoModule
+export BasicEmailInfoModule
+import org/allbinary/logic/communication/smtp/info/EmailInfo as EmailInfoModule
+export EmailInfoModule
+import org/allbinary/logic/communication/smtp/info/StoreEmailInfo as StoreEmailInfoModule
+export StoreEmailInfoModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory as ServiceClientInformationInterfaceFactoryModule
+export ServiceClientInformationInterfaceFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class StoreFrontsRequestHelper(ModifyTable):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        self.pageContext: PageContext = None
-        self.request: HttpServletRequest = None
-        self.weblisketSession: WeblisketSession = None
-        self.storeName: str = None
-        self.modifyingStoreFrontInterface: StoreFrontInterface = None
-        self.portion: Portion = None
+# Java field initializers run after the base initializer
+proc initFieldsStoreFrontsRequestHelper(this: StoreFrontsRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
     
-
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.installer.Portion import Portion
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        super().__init__()
-        self._init_fields()
-        self.pageContext = pageContext
-        self.request = pageContext.getRequest()
-        self.weblisketSession = WeblisketSession(hashMap, pageContext)
-        self.portion = Portion(hashMap)
-        self.getFormData()
     
-
-    # throws Exception
-    def getFormData(self) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        self.storeName = self.weblisketSession.getStoreName()
-        self.modifyingStoreFrontInterface = StoreFront(self.request)
     
+    this.storeName = ""
+    
+    
+    discard
 
-    def update(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
+proc initStoreFrontsRequestHelper*(this: StoreFrontsRequestHelper, hashMap: HashMap, pageContext: PageContext) =
+        initModifyTable(this)
+        this.initFieldsStoreFrontsRequestHelper()
+        this.pageContext = pageContext
+        this.request = HttpServletRequest(JObject(pageContext.getRequest()))
+        this.weblisketSession = newWeblisketSession(hashMap, pageContext)
+        this.portion = newPortion(hashMap)
+        this.getFormData()
+
+proc newStoreFrontsRequestHelper*(hashMap: HashMap, pageContext: PageContext): StoreFrontsRequestHelper =
+    result = StoreFrontsRequestHelper()
+    initStoreFrontsRequestHelper(result, hashMap, pageContext)
+
+method getFormData*(this: StoreFrontsRequestHelper) {.base.} =
+        this.storeName = this.weblisketSession.getStoreName()
+        this.modifyingStoreFrontInterface = StoreFrontInterface(JObject(newStoreFront(this.request)))
+
+method update*(this: StoreFrontsRequestHelper): string {.discardable.} =
         try:
-            success: str = "Updated Successfully"
-            hashMapData: HashMap = self.modifyingStoreFrontInterface.toHashMap()
+            var success: string = "Updated Successfully"
+            var hashMapData: HashMap = this.modifyingStoreFrontInterface.toHashMap()
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().update(hashMapData)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "update()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to update storefronts table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to update storefronts table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-    
 
-    # throws Exception
-    def sendStoreCreatedEmails(self) -> None:
-        from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-        from org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler import UserEmailEventHandler
-        from org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons import AdminUserEmailEventHandlerSingletons
-        from org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons import StoreAdminUserEmailEventHandlerSingletons
-        from org.allbinary.logic.communication.smtp.info.AdminEmailInfo import AdminEmailInfo
-        from org.allbinary.logic.communication.smtp.info.BasicEmailInfo import BasicEmailInfo
-        from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-        from org.allbinary.logic.communication.smtp.info.StoreEmailInfo import StoreEmailInfo
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        storeManagerEmailSubject: str = "Store Manager Nofification For Store: " + self.modifyingStoreFrontInterface.getName()
-        adminEmailSubject: str = "Admin Notification For Store: " + self.modifyingStoreFrontInterface.getName()
-        stringBuffer: StringMaker = StringMaker()
+method sendStoreCreatedEmails*(this: StoreFrontsRequestHelper) {.base.} =
+        var storeManagerEmailSubject: string = jstr("Store Manager Nofification For Store: ") & jstr(this.modifyingStoreFrontInterface.getName())
+        var adminEmailSubject: string = jstr("Admin Notification For Store: ") & jstr(this.modifyingStoreFrontInterface.getName())
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("Store Created: ")
-        stringBuffer.append(self.modifyingStoreFrontInterface.getName())
+        stringBuffer.append(this.modifyingStoreFrontInterface.getName())
         stringBuffer.append("\n\n")
         stringBuffer.append("Click here for the Admin Interface:\n")
-        stringBuffer.append(self.modifyingStoreFrontInterface.getCurrentHomeHostName())
+        stringBuffer.append(this.modifyingStoreFrontInterface.getCurrentHomeHostName())
         stringBuffer.append("/admin/login.jsp\n\n")
         stringBuffer.append("Goto Your Store:\n")
-        stringBuffer.append(self.modifyingStoreFrontInterface.getCurrentHomeHostName())
-        stringBuffer.append(self.modifyingStoreFrontInterface.getName())
+        stringBuffer.append(this.modifyingStoreFrontInterface.getCurrentHomeHostName())
+        stringBuffer.append(this.modifyingStoreFrontInterface.getName())
         stringBuffer.append("/index.jsp")
         stringBuffer.append("\n\n")
         stringBuffer.append("UserName: ")
-        stringBuffer.append(self.weblisketSession.getUserName())
-        adminEmailTextBody: str = str(stringBuffer)
-        adminBasicEmailInfo: BasicEmailInfo = AdminEmailInfo(adminEmailSubject, adminEmailTextBody)
-        storeAdminBasicEmailInfo: BasicEmailInfo = StoreEmailInfo(self.modifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody)
-        storeAdminEmailInfo: EmailInfo = EmailInfo(storeAdminBasicEmailInfo)
-        adminEmailInfo: EmailInfo = EmailInfo(adminBasicEmailInfo)
-        adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(self.abeClientInformation, UserEmailEventNameData.STORECREATED)
-        storeAdminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.STORECREATED, self.abeClientInformation, self.modifyingStoreFrontInterface)
+        stringBuffer.append(this.weblisketSession.getUserName())
+        var adminEmailTextBody: string = stringBuffer.toString()
+        var adminBasicEmailInfo: BasicEmailInfo = BasicEmailInfo(JObject(newAdminEmailInfo(adminEmailSubject, adminEmailTextBody)))
+        var storeAdminBasicEmailInfo: BasicEmailInfo = BasicEmailInfo(JObject(newStoreEmailInfo(this.modifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody)))
+        var storeAdminEmailInfo: EmailInfo = newEmailInfo(storeAdminBasicEmailInfo)
+        var adminEmailInfo: EmailInfo = newEmailInfo(adminBasicEmailInfo)
+        var adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.STORECREATED)
+        var storeAdminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.STORECREATED, this.abeClientInformation, this.modifyingStoreFrontInterface)
         storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.STORECREATED, storeAdminEmailInfo)
         adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.STORECREATED, adminEmailInfo)
-    
 
-    def install(self) -> str:
-        with self._lock:
-            return self._install_unlocked()
-
-    def _install_unlocked(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method install*(this: StoreFrontsRequestHelper): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Intall StoreFront Successfully: ")
-            stringBuffer.appendint(int(int(self.portion.getCurrent())))
+            stringBuffer.appendint(int32(this.portion.getCurrent().intValue()))
             stringBuffer.append(" of ")
-            stringBuffer.appendint(int(int(self.portion.getTotal())))
-            success: str = str(stringBuffer)
-            self.modifyingStoreFrontInterface.install(int(self.portion.getCurrent()), int(self.portion.getTotal()))
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "install()")
+            stringBuffer.appendint(int32(this.portion.getTotal().intValue()))
+            var success: string = stringBuffer.toString()
+            this.modifyingStoreFrontInterface.install(this.portion.getCurrent().intValue(), this.portion.getTotal().intValue())
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "install()")
             return success
-        except Exception as e:
-            error: str = "Failed to Install storefront"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "install()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to Install storefront"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "install()", e)
             return error
-    
 
-    def insert(self) -> str:
-        with self._lock:
-            return self._insert_unlocked()
-
-    def _insert_unlocked(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
+method insert*(this: StoreFrontsRequestHelper): string {.discardable.} =
         try:
-            success: str = "Added Successfully"
-            values: BasicArrayList = self.modifyingStoreFrontInterface.toVector()
+            var success: string = "Added Successfully"
+            var values: BasicArrayList = this.modifyingStoreFrontInterface.toVector()
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "insert()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "insert()")
             return success
-        except Exception as e:
-            error: str = "Failed to add storefront"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to add storefront"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
             return error
-    
 
-    def delete(self) -> str:
-        from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
+method delete*(this: StoreFrontsRequestHelper): string {.discardable.} =
         try:
-            success: str = "Delete Successfully"
-            StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().delete(self.storeName)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "delete()")
+            var success: string = "Delete Successfully"
+            StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().delete(this.storeName)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "delete()")
             return success
-        except Exception as e:
-            error: str = "Failed to delete storefronts table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to delete storefronts table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFront import StoreFront
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.installer.Portion import Portion
-# from org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory import StoreFrontsEntityFactory
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.event.UserEmailEventNameData import UserEmailEventNameData
-# from org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler import UserEmailEventHandler
-# from org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons import AdminUserEmailEventHandlerSingletons
-# from org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons import StoreAdminUserEmailEventHandlerSingletons
-# from org.allbinary.logic.communication.smtp.info.AdminEmailInfo import AdminEmailInfo
-# from org.allbinary.logic.communication.smtp.info.BasicEmailInfo import BasicEmailInfo
-# from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
-# from org.allbinary.logic.communication.smtp.info.StoreEmailInfo import StoreEmailInfo
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
 
+when declared(newStoreFrontsRequestHelperHook2):
+    newStoreFrontsRequestHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): ModifyTable = newStoreFrontsRequestHelper(hashMap, pageContext)
 

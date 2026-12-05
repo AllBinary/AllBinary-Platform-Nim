@@ -41,6 +41,7 @@ method getLayerManager*(this: LayerProcessor): LayerManager {.discardable.}
 method process*(this: LayerProcessor, allBinaryLayerManager: AllBinaryLayerManager)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLayerProcessor(this: LayerProcessor) =
     this.commonStrings = CommonStrings.getInstance()

@@ -1,79 +1,87 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/advertisements/StoreFrontAdvertisementsStatisticsInterface as StoreFrontAdvertisementsStatisticsInterfaceModule
+export StoreFrontAdvertisementsStatisticsInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatisticsInterface as StoreFrontInventoryStatisticsInterfaceModule
+export StoreFrontInventoryStatisticsInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatisticsInterface as StoreFrontOrdersHistoryStatisticsInterfaceModule
+export StoreFrontOrdersHistoryStatisticsInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatisticsInterface as StoreFrontUsersStatisticsInterfaceModule
+export StoreFrontUsersStatisticsInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/StoreFrontStatisticsInterface as StoreFrontStatisticsInterfaceModule
+export StoreFrontStatisticsInterfaceModule
 
-from org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface import StoreFrontStatisticsInterface
+type
+    RealTimeStoreFrontStatistics* = ref object of StoreFrontStatisticsInterface
+        storeFrontAdvertisementsStatisticsInterface*: StoreFrontAdvertisementsStatisticsInterface
+        storeFrontUsersStatisticsInterface*: StoreFrontUsersStatisticsInterface
+        storeFrontInventoryStatisticsInterface*: StoreFrontInventoryStatisticsInterface
+        storeFrontOrderHistoryStatisticsInterface*: StoreFrontOrdersHistoryStatisticsInterface
+
+proc newRealTimeStoreFrontStatistics*(storeFrontInterface: StoreFrontInterface): RealTimeStoreFrontStatistics
+proc initRealTimeStoreFrontStatistics*(this: RealTimeStoreFrontStatistics, storeFrontInterface: StoreFrontInterface)
+method getAdvertisements*(this: RealTimeStoreFrontStatistics): StoreFrontAdvertisementsStatisticsInterface {.discardable.}
+method getUsers*(this: RealTimeStoreFrontStatistics): StoreFrontUsersStatisticsInterface {.discardable.}
+method getInventory*(this: RealTimeStoreFrontStatistics): StoreFrontInventoryStatisticsInterface {.discardable.}
+method getOrders*(this: RealTimeStoreFrontStatistics): StoreFrontOrdersHistoryStatisticsInterface {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/statistics/advertisements/StoreFrontAdvertisementsStatistics as StoreFrontAdvertisementsStatisticsModule
+export StoreFrontAdvertisementsStatisticsModule
+import org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatistics as StoreFrontInventoryStatisticsModule
+export StoreFrontInventoryStatisticsModule
+import org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatistics as StoreFrontOrdersHistoryStatisticsModule
+export StoreFrontOrdersHistoryStatisticsModule
+import org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatistics as StoreFrontUsersStatisticsModule
+export StoreFrontUsersStatisticsModule
 
 
-class RealTimeStoreFrontStatistics(StoreFrontStatisticsInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
-        from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
-        from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
-        from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
-        self.storeFrontAdvertisementsStatisticsInterface: StoreFrontAdvertisementsStatisticsInterface = None
-        self.storeFrontUsersStatisticsInterface: StoreFrontUsersStatisticsInterface = None
-        self.storeFrontInventoryStatisticsInterface: StoreFrontInventoryStatisticsInterface = None
-        self.storeFrontOrderHistoryStatisticsInterface: StoreFrontOrdersHistoryStatisticsInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsRealTimeStoreFrontStatistics(this: RealTimeStoreFrontStatistics) =
     
-
-    def __init__(self, storeFrontInterface: StoreFrontInterface) -> None:
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatistics import StoreFrontAdvertisementsStatistics
-        from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
-        from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatistics import StoreFrontInventoryStatistics
-        from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
-        from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatistics import StoreFrontOrdersHistoryStatistics
-        from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
-        from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatistics import StoreFrontUsersStatistics
-        from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
-        self._init_fields()
-        self.storeFrontAdvertisementsStatisticsInterface = StoreFrontAdvertisementsStatistics(storeFrontInterface)
-        self.storeFrontUsersStatisticsInterface = StoreFrontUsersStatistics(storeFrontInterface)
-        self.storeFrontInventoryStatisticsInterface = StoreFrontInventoryStatistics(storeFrontInterface)
-        self.storeFrontOrderHistoryStatisticsInterface = StoreFrontOrdersHistoryStatistics(storeFrontInterface)
     
-
-    def getAdvertisements(self) -> StoreFrontAdvertisementsStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
-        return self.storeFrontAdvertisementsStatisticsInterface
     
-
-    def getUsers(self) -> StoreFrontUsersStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
-        return self.storeFrontUsersStatisticsInterface
     
+    discard
 
-    def getInventory(self) -> StoreFrontInventoryStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
-        return self.storeFrontInventoryStatisticsInterface
-    
+proc initRealTimeStoreFrontStatistics*(this: RealTimeStoreFrontStatistics, storeFrontInterface: StoreFrontInterface) =
+        this.initFieldsRealTimeStoreFrontStatistics()
+        this.storeFrontAdvertisementsStatisticsInterface = StoreFrontAdvertisementsStatisticsInterface(JObject(newStoreFrontAdvertisementsStatistics(storeFrontInterface)))
+        this.storeFrontUsersStatisticsInterface = StoreFrontUsersStatisticsInterface(JObject(newStoreFrontUsersStatistics(storeFrontInterface)))
+        this.storeFrontInventoryStatisticsInterface = StoreFrontInventoryStatisticsInterface(JObject(newStoreFrontInventoryStatistics(storeFrontInterface)))
+        this.storeFrontOrderHistoryStatisticsInterface = StoreFrontOrdersHistoryStatisticsInterface(JObject(newStoreFrontOrdersHistoryStatistics(storeFrontInterface)))
 
-    def getOrders(self) -> StoreFrontOrdersHistoryStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
-        return self.storeFrontOrderHistoryStatisticsInterface
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatistics import StoreFrontAdvertisementsStatistics
-# from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
-# from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatistics import StoreFrontInventoryStatistics
-# from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
-# from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatistics import StoreFrontOrdersHistoryStatistics
-# from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
-# from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatistics import StoreFrontUsersStatistics
-# from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
+proc newRealTimeStoreFrontStatistics*(storeFrontInterface: StoreFrontInterface): RealTimeStoreFrontStatistics =
+    result = RealTimeStoreFrontStatistics()
+    initRealTimeStoreFrontStatistics(result, storeFrontInterface)
 
+method getAdvertisements*(this: RealTimeStoreFrontStatistics): StoreFrontAdvertisementsStatisticsInterface {.discardable.} =
+        return this.storeFrontAdvertisementsStatisticsInterface
+
+method getUsers*(this: RealTimeStoreFrontStatistics): StoreFrontUsersStatisticsInterface {.discardable.} =
+        return this.storeFrontUsersStatisticsInterface
+
+method getInventory*(this: RealTimeStoreFrontStatistics): StoreFrontInventoryStatisticsInterface {.discardable.} =
+        return this.storeFrontInventoryStatisticsInterface
+
+method getOrders*(this: RealTimeStoreFrontStatistics): StoreFrontOrdersHistoryStatisticsInterface {.discardable.} =
+        return this.storeFrontOrderHistoryStatisticsInterface
 

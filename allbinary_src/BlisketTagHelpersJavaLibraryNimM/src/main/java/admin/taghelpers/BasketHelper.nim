@@ -1,72 +1,97 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/TagHelper as TagHelperModule
+export TagHelperModule
 
-from admin.taghelpers.TagHelper import TagHelper
+type
+    BasketHelper* = ref object of TagHelper
+        logUtil*: LogUtil
+        weblisketSession*: WeblisketSession
+        storeFrontInterface*: StoreFrontInterface
+        propertiesHashMap*: HashMap
+        pageContext*: PageContext
+        MAX*: int32
+
+proc newBasketHelper*(hashMap: HashMap, pageContext: PageContext): BasketHelper
+proc initBasketHelper*(this: BasketHelper, hashMap: HashMap, pageContext: PageContext)
+method isBasketEmpty*(this: BasketHelper): bool {.base, discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketInterface as BasketInterfaceModule
+export BasketInterfaceModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasketHelper(TagHelper):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.weblisketSession: WeblisketSession = None
-        self.storeFrontInterface: StoreFrontInterface = None
-        self.propertiesHashMap: HashMap = None
-        self.pageContext: PageContext = None
-        self.MAX: int = 200
+# Java field initializers run after the base initializer
+proc initFieldsBasketHelper(this: BasketHelper) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, hashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        super().__init__()
-        self._init_fields()
-        self.propertiesHashMap = hashMap
-        self.pageContext = pageContext
-        storeName: str = self.propertiesHashMap.get(StoreFrontData.getInstance().NAME)
-        if storeName is not None:
-            self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-        self.weblisketSession = WeblisketSession(hashMap, pageContext)
     
+    
+    
+    this.MAX = 200
+    discard
 
-    def isBasketEmpty(self) -> bool:
-        from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
+proc initBasketHelper*(this: BasketHelper, hashMap: HashMap, pageContext: PageContext) =
+        initTagHelper(this)
+        this.initFieldsBasketHelper()
+        this.propertiesHashMap = hashMap
+        this.pageContext = pageContext
+        var storeName: string = jstr(this.propertiesHashMap.get(StoreFrontData.getInstance().NAME))
+        if (not jIsNil(storeName)):
+            this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
+        this.weblisketSession = newWeblisketSession(hashMap, pageContext)
+
+proc newBasketHelper*(hashMap: HashMap, pageContext: PageContext): BasketHelper =
+    result = BasketHelper()
+    initBasketHelper(result, hashMap, pageContext)
+
+method isBasketEmpty*(this: BasketHelper): bool {.base, discardable.} =
         try:
-            basket: BasketInterface = self.weblisketSession.getOrder().getBasket()
-            if int(basket.getNumberOfItems()) <= 0:
-                return True
+            var basket: BasketInterface = this.weblisketSession.getOrder().getBasket()
+            if basket.getNumberOfItems().intValue() <= 0:
+                return true
             else:
-                return False
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "isBasketEmpty()", e)
-            return True
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                return false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "isBasketEmpty()", e)
+            return true
 
+when declared(newBasketHelperHook2):
+    newBasketHelperHook2 = proc (hashMap: HashMap, pageContext: PageContext): TagHelper = newBasketHelper(hashMap, pageContext)
 

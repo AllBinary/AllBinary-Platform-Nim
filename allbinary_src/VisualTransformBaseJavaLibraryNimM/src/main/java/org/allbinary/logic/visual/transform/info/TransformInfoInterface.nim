@@ -1,136 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    TransformInfoInterface* = ref object of TableMappingInterface
+
+proc newTransformInfoInterface*(): TransformInfoInterface = TransformInfoInterface()
 
 
-# Java interface
-class TransformInfoInterface(TableMappingInterface):
-    
 
-    def log(self) -> str:
-        raise NotImplementedError()
-    
+method log*(this: TransformInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "log")
 
-    # throws Exception
-    def override(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-    
+method override*(this: TransformInfoInterface, hashMap: HashMap) {.base.} =
+        raise newJException("AbstractMethodError", "override")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: TransformInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def setStoreName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setStoreName*(this: TransformInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setStoreName")
 
-    def getStoreName(self) -> str:
-        raise NotImplementedError()
-    
+method getStoreName*(this: TransformInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStoreName")
 
-    def getObjectFile(self) -> str:
-        raise NotImplementedError()
-    
+method getObjectFile*(this: TransformInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getObjectFile")
 
-    def getObject(self) -> object:
-        raise NotImplementedError()
-    
+method getObject*(this: TransformInfoInterface): JObject {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getObject")
 
-    # throws Exception
-    def getTemplateFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getTemplateFilePath*(this: TransformInfoInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTemplateFilePath")
 
-    def getTemplateFile(self) -> str:
-        raise NotImplementedError()
-    
+method getTemplateFile*(this: TransformInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTemplateFile")
 
-    def getTemplate(self) -> str:
-        raise NotImplementedError()
-    
+method getTemplate*(this: TransformInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTemplate")
 
-    # throws Exception
-    def getDataFilePath(self) -> AbPath:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        raise NotImplementedError()
-    
+method getDataFilePath*(this: TransformInfoInterface): AbPath {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDataFilePath")
 
-    def getDataFile(self) -> str:
-        raise NotImplementedError()
-    
+method getDataFile*(this: TransformInfoInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDataFile")
 
-    # throws Exception
-    def getDataDocument(self) -> Document:
-        from org.w3c.dom.Document import Document
-        raise NotImplementedError()
-    
+method getDataDocument*(this: TransformInfoInterface): Document {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDataDocument")
 
-    def setName(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setName*(this: TransformInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setName")
 
-    def setObjectFile(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setObjectFile*(this: TransformInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setObjectFile")
 
-    def setObject(self, anyType: object) -> None:
-        raise NotImplementedError()
-    
+method setObject*(this: TransformInfoInterface, anyType: JObject) {.base.} =
+        raise newJException("AbstractMethodError", "setObject")
 
-    # throws Exception
-    def setObjectConfigInterface(self, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        raise NotImplementedError()
-    
+method setObjectConfigInterface*(this: TransformInfoInterface, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setObjectConfigInterface")
 
-    # throws Exception
-    def getObjectConfigInterface(self) -> TransformInfoObjectConfigInterface:
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        raise NotImplementedError()
-    
+method getObjectConfigInterface*(this: TransformInfoInterface): TransformInfoObjectConfigInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getObjectConfigInterface")
 
-    def setTemplateFile(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTemplateFile*(this: TransformInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTemplateFile")
 
-    def setTemplate(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setTemplate*(this: TransformInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setTemplate")
 
-    def setDataFile(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setDataFile*(this: TransformInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setDataFile")
 
-    def setData(self, value: str) -> None:
-        raise NotImplementedError()
-    
+method setData*(this: TransformInfoInterface, value: string) {.base.} =
+        raise newJException("AbstractMethodError", "setData")
 
-    def setChild(self) -> None:
-        raise NotImplementedError()
-    
+method setChild*(this: TransformInfoInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setChild")
 
-    def isChild(self) -> bool:
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-# from org.w3c.dom.Document import Document
-
+method isChild*(this: TransformInfoInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isChild")
 

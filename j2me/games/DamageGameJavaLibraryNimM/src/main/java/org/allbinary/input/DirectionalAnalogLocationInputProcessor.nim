@@ -51,6 +51,7 @@ proc newDirectionalAnalogLocationInputProcessor*(inputProcessorArray: JArray[Gam
 proc initDirectionalAnalogLocationInputProcessor*(this: DirectionalAnalogLocationInputProcessor, inputProcessorArray: JArray[GameInputProcessor])
 method process*(this: DirectionalAnalogLocationInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInput: AnalogLocationInput)
 method getSourceId*(this: DirectionalAnalogLocationInputProcessor): int32 {.discardable.}
+
 import org/allbinary/game/input/event/GameKeyEventFactory as GameKeyEventFactoryModule
 export GameKeyEventFactoryModule
 import org/allbinary/graphics/CustomGPoint as CustomGPointModule
@@ -102,10 +103,12 @@ method process*(this: DirectionalAnalogLocationInputProcessor, allbinaryLayerMan
             var rightTrigger: int32 = analogLocationInput.getRightTrigger()
             if x < 0:
                 this.inputProcessorArray[this.leftGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.leftGameKeyEvent, x)
+                discard
             elif x > 0:
                 this.inputProcessorArray[this.rightGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.rightGameKeyEvent, x)
             if y < 0:
                 this.inputProcessorArray[this.downGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.downGameKeyEvent, y)
+                discard
             elif y > 0:
                 this.inputProcessorArray[this.upGameKeyEvent.getKey()].processAnalog(allbinaryLayerManager, this.upGameKeyEvent, y)
             if leftTrigger > 0:

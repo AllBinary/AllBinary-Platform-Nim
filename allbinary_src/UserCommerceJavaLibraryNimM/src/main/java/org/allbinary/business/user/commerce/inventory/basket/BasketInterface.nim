@@ -1,68 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.basket
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+
+type
+    BasketInterface* = ref object of JObject
+
+proc newBasketInterface*(): BasketInterface = BasketInterface()
+
+import org/allbinary/business/user/commerce/money/MoneyException as MoneyExceptionModule
+export MoneyExceptionModule
 
 
+method addItem*(this: BasketInterface, id: string, num: string) {.base.} =
+        raise newJException("AbstractMethodError", "addItem")
 
-# Java interface
-class BasketInterface:
-    
+method removeItem*(this: BasketInterface, id: string) {.base.} =
+        raise newJException("AbstractMethodError", "removeItem")
 
-    def addItem(self, id: str, num: str) -> None:
-        raise NotImplementedError()
-    
+method adjustItem*(this: BasketInterface, id: string, num: string) {.base.} =
+        raise newJException("AbstractMethodError", "adjustItem")
 
-    def removeItem(self, id: str) -> None:
-        raise NotImplementedError()
-    
+method getTotalWeight*(this: BasketInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTotalWeight")
 
-    def adjustItem(self, id: str, num: str) -> None:
-        raise NotImplementedError()
-    
+method getNumberOfItems*(this: BasketInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNumberOfItems")
 
-    def getTotalWeight(self) -> str:
-        raise NotImplementedError()
-    
+method getIds*(this: BasketInterface): Set {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getIds")
 
-    def getNumberOfItems(self) -> int:
-        raise NotImplementedError()
-    
+method getItems*(this: BasketInterface): HashMap {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getItems")
 
-    def getIds(self) -> Set:
-        from java.util.Set import Set
-        raise NotImplementedError()
-    
+method getNumberOf*(this: BasketInterface, product: string): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNumberOf")
 
-    def getItems(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-    
-
-    def getNumberOf(self, product: str) -> int:
-        raise NotImplementedError()
-    
-
-    # throws MoneyException
-    def getSubTotal(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.business.user.commerce.money.MoneyException import MoneyException
-
+method getSubTotal*(this: BasketInterface): Money {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSubTotal")
 

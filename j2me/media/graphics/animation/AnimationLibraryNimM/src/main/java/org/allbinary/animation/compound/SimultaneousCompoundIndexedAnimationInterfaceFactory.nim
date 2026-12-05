@@ -33,6 +33,7 @@ proc newSimultaneousCompoundIndexedAnimationInterfaceFactory*(basicAnimationInte
 proc initSimultaneousCompoundIndexedAnimationInterfaceFactory*(this: SimultaneousCompoundIndexedAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray: JArray[AnimationInterfaceFactoryInterface], animationBehaviorFactory: AnimationBehaviorFactory)
 method createArray*(this: SimultaneousCompoundIndexedAnimationInterfaceFactory, size: int32): JArray[Animation] {.discardable.}
 method createAnimation*(this: SimultaneousCompoundIndexedAnimationInterfaceFactory, animationArray: JArray[Animation]): Animation {.discardable.}
+
 import org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation as SimultaneousCompoundIndexedAnimationModule
 export SimultaneousCompoundIndexedAnimationModule
 

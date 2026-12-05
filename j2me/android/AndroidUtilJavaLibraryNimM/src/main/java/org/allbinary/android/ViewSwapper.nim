@@ -1,54 +1,92 @@
 # Generated Code Do Not Modify
 # package org.allbinary.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/app/Activity as ActivityModule
+export ActivityModule
+import android/view/View as ViewModule
+export ViewModule
 
-from android.view.View import View
+type
+    ViewSwapper* = ref object of JObject
+        rootViewId*: int32
+        activity*: Activity
+        currentMainViewId*: int32
+        mainViewArray*: JArray[View]
+        topViewArray*: JArray[View]
+
+proc newViewSwapper*(activity: Activity, rootViewId: int32): ViewSwapper
+proc initViewSwapper*(this: ViewSwapper, activity: Activity, rootViewId: int32)
+method setMainViews*(this: ViewSwapper, viewArray: JArray[View]) {.base.}
+method setTopViewArray*(this: ViewSwapper, topViewArray: JArray[View]) {.base.}
+method setMainView*(this: ViewSwapper, id: int32) {.base.}
+
+import android/view/ViewGroup as ViewGroupModule
+export ViewGroupModule
+
+var ViewSwapper_NULL_VIEW_ARRAYValue: JArray[View]
+var ViewSwapper_NULL_VIEW_ARRAYSet = false
+proc NULL_VIEW_ARRAY*(t: typedesc[ViewSwapper]): JArray[View] =
+    if not ViewSwapper_NULL_VIEW_ARRAYSet:
+        ViewSwapper_NULL_VIEW_ARRAYSet = true
+        ViewSwapper_NULL_VIEW_ARRAYValue = newJArray[View](0, default(View))
+    ViewSwapper_NULL_VIEW_ARRAYValue
 
 
-class ViewSwapper:
-    NULL_VIEW_ARRAY: list[View] = [None] * (0)
-
-    def _init_fields(self) -> None:
-        from android.app.Activity import Activity
-        self.rootViewId: int = None
-        self.activity: Activity = None
-        self.currentMainViewId: int = -1
-        self.mainViewArray: list[View] = ViewSwapper.NULL_VIEW_ARRAY
-        self.topViewArray: list[View] = ViewSwapper.NULL_VIEW_ARRAY
+# Java field initializers run after the base initializer
+proc initFieldsViewSwapper(this: ViewSwapper) =
     
-
-    def __init__(self, activity: Activity, rootViewId: int) -> None:
-        from android.app.Activity import Activity
-        self._init_fields()
-        self.activity = activity
-        self.rootViewId = rootViewId
     
+    this.currentMainViewId = -1
+    this.mainViewArray = ViewSwapper.NULL_VIEW_ARRAY
+    this.topViewArray = ViewSwapper.NULL_VIEW_ARRAY
+    discard
 
-    def setMainViews(self, viewArray: list[View]) -> None:
-        self.mainViewArray = viewArray
-    
+proc initViewSwapper*(this: ViewSwapper, activity: Activity, rootViewId: int32) =
+        this.initFieldsViewSwapper()
+        this.activity = activity
+        this.rootViewId = rootViewId
 
-    def setTopViewArray(self, topViewArray: list[View]) -> None:
-        self.topViewArray = topViewArray
-    
+proc newViewSwapper*(activity: Activity, rootViewId: int32): ViewSwapper =
+    result = ViewSwapper()
+    initViewSwapper(result, activity, rootViewId)
 
-    def setMainView(self, id: int) -> None:
-        from android.view.ViewGroup import ViewGroup
-        viewGroup: ViewGroup = self.activity.findViewById(self.rootViewId)
-        if id != self.currentMainViewId:
-            for index in range(0, len(self.topViewArray)):
-                viewGroup.removeView(self.topViewArray[index])
-            for index in range(0, len(self.mainViewArray)):
-                if id != self.mainViewArray[index].getId():
-                    viewGroup.removeView(self.mainViewArray[index])
-            for index in range(0, len(self.mainViewArray)):
-                if id == self.mainViewArray[index].getId():
-                    viewGroup.addView(self.mainViewArray[index])
-                    self.currentMainViewId = id
-            for index in range(0, len(self.topViewArray)):
-                viewGroup.addView(self.topViewArray[index])
-# from android.app.Activity import Activity
-# from android.view.ViewGroup import ViewGroup
+method setMainViews*(this: ViewSwapper, viewArray: JArray[View]) {.base.} =
+        this.mainViewArray = viewArray
+
+method setTopViewArray*(this: ViewSwapper, topViewArray: JArray[View]) {.base.} =
+        this.topViewArray = topViewArray
+
+method setMainView*(this: ViewSwapper, id: int32) {.base.} =
+        let viewGroup: ViewGroup = ViewGroup(JObject(this.activity.findViewById(this.rootViewId)))
+        if id != this.currentMainViewId:
+            block:
+                var index: int32 = 0
+                while index < this.topViewArray.length:
+                    defer: index = index +% 1
+                    viewGroup.removeView(this.topViewArray[index])
+            block:
+                var index: int32 = 0
+                while index < this.mainViewArray.length:
+                    defer: index = index +% 1
+                    if id != this.mainViewArray[index].getId():
+                        viewGroup.removeView(this.mainViewArray[index])
+            block:
+                var index: int32 = 0
+                while index < this.mainViewArray.length:
+                    defer: index = index +% 1
+                    if id == this.mainViewArray[index].getId():
+                        viewGroup.addView(this.mainViewArray[index])
+                        this.currentMainViewId = id
+            block:
+                var index: int32 = 0
+                while index < this.topViewArray.length:
+                    defer: index = index +% 1
+                    viewGroup.addView(this.topViewArray[index])
+
+when defined(jStaticCheck):
+    proc jStaticCheckViewSwapper() {.used.} =
+        discard ViewSwapper.NULL_VIEW_ARRAY
 
 

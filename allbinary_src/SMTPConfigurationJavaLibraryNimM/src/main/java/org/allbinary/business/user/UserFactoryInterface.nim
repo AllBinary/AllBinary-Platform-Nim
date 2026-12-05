@@ -1,31 +1,36 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/Serializable as SerializableModule
+export SerializableModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
 
-# from java.io.Serializable import Serializable
+type
+    UserFactoryInterface* = ref object of Serializable
+
+proc newUserFactoryInterface*(): UserFactoryInterface = UserFactoryInterface()
 
 
-# Java interface
-class UserFactoryInterface(object):
-    
 
-    # throws Exception
-    def getInstance(self, hashMap: HashMap) -> UserInterface:
-        from java.util.HashMap import HashMap
-        raise NotImplementedError()
-# from java.util.HashMap import HashMap
-
+method getInstance*(this: UserFactoryInterface, hashMap: HashMap): UserInterface {.discardable.} =
+        raise newJException("AbstractMethodError", "getInstance")
 

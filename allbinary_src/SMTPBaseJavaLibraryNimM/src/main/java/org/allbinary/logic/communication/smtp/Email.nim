@@ -1,215 +1,275 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/PrintStream as PrintStreamModule
+export PrintStreamModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Properties as PropertiesModule
+export PropertiesModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/smtp/EmailInterface as EmailInterfaceModule
+export EmailInterfaceModule
 
-from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
+type
+    Email* = ref object of EmailInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        msg*: MimeMessage
+        properties*: Properties
+        bs*: ByteArrayOutputStream
+        isDebug*: bool
+
+proc newEmail*(`from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string): Email
+proc newEmail*(`from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: bool): Email
+proc initEmail*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string)
+proc initEmail*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: bool)
+method init*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string) {.base.}
+method init*(this: Email, server: string, authenticator: Authenticator, addresses_from: JArray[InternetAddress], addresses_to: JArray[InternetAddress], addresses_cc: JArray[InternetAddress], addresses_bcc: JArray[InternetAddress], subject: string, mimeBodyParts: JArray[MimeBodyPart]) {.base.}
+method getMimeMessage*(this: Email): MimeMessage {.discardable.}
+method getDebugInfo*(this: Email): string {.discardable.}
+method log*(this: Email): string {.discardable.}
+method toHashMap*(this: Email): HashMap {.base, discardable.}
+method toXmlNode*(this: Email, document: Document): Node {.discardable.}
+method toXmlDoc*(this: Email): Document {.base, discardable.}
+
+var Email_DEBUGValue: string
+var Email_DEBUGSet = false
+proc DEBUG*(t: typedesc[Email]): string =
+    if not Email_DEBUGSet:
+        Email_DEBUGSet = true
+        Email_DEBUGValue = "mail.debug"
+    Email_DEBUGValue
+
+var Email_SMTP_HOSTValue: string
+var Email_SMTP_HOSTSet = false
+proc SMTP_HOSTPrivate*(t: typedesc[Email]): string =
+    if not Email_SMTP_HOSTSet:
+        Email_SMTP_HOSTSet = true
+        Email_SMTP_HOSTValue = "mail.smtp.host"
+    Email_SMTP_HOSTValue
+
+var Email_SMTP_PORTValue: string
+var Email_SMTP_PORTSet = false
+proc SMTP_PORTPrivate*(t: typedesc[Email]): string =
+    if not Email_SMTP_PORTSet:
+        Email_SMTP_PORTSet = true
+        Email_SMTP_PORTValue = "mail.smtp.port"
+    Email_SMTP_PORTValue
+
+var Email_SMTP_USERValue: string
+var Email_SMTP_USERSet = false
+proc SMTP_USERPrivate*(t: typedesc[Email]): string =
+    if not Email_SMTP_USERSet:
+        Email_SMTP_USERSet = true
+        Email_SMTP_USERValue = "mail.smtp.user"
+    Email_SMTP_USERValue
+
+var Email_SMTP_RETURN_ADDRESSValue: string
+var Email_SMTP_RETURN_ADDRESSSet = false
+proc SMTP_RETURN_ADDRESSPrivate*(t: typedesc[Email]): string =
+    if not Email_SMTP_RETURN_ADDRESSSet:
+        Email_SMTP_RETURN_ADDRESSSet = true
+        Email_SMTP_RETURN_ADDRESSValue = "mail.from"
+    Email_SMTP_RETURN_ADDRESSValue
+
+var Email_SMTP_LOCAL_HOSTValue: string
+var Email_SMTP_LOCAL_HOSTSet = false
+proc SMTP_LOCAL_HOSTPrivate*(t: typedesc[Email]): string =
+    if not Email_SMTP_LOCAL_HOSTSet:
+        Email_SMTP_LOCAL_HOSTSet = true
+        Email_SMTP_LOCAL_HOSTValue = "mail.smtp.localhost"
+    Email_SMTP_LOCAL_HOSTValue
+
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/smtp/EmailData as EmailDataModule
+export EmailDataModule
 
 
-class Email(EmailInterface):
-    DEBUG: str = "mail.debug"
-    SMTP_HOST: str = "mail.smtp.host"
-    SMTP_PORT: str = "mail.smtp.port"
-    SMTP_USER: str = "mail.smtp.user"
-    SMTP_RETURN_ADDRESS: str = "mail.from"
-    SMTP_LOCAL_HOST: str = "mail.smtp.localhost"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.msg: MimeMessage = None
-        self.properties: Properties = None
-        self.bs: ByteArrayOutputStream = None
-        self.isDebug: bool = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 7:
-            self._constructor7(*args)
-        elif len(args) == 8:
-            self._constructor8(*args)
+# Java field initializers run after the base initializer
+proc initFieldsEmail(this: Email) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def _constructor7(self, from_: str, to: str, subject: str, server: str, textBody: str, htmlAttachment: str, contentBase: str) -> None:
-        self._init_fields()
-        self.isDebug = False
-        self.init(from_, to, subject, server, textBody, htmlAttachment, contentBase)
     
-
-    def _constructor8(self, from_: str, to: str, subject: str, server: str, textBody: str, htmlAttachment: str, contentBase: str, isDebug: bool) -> None:
-        self._init_fields()
-        self.isDebug = isDebug
-        self.init(from_, to, subject, server, textBody, htmlAttachment, contentBase)
     
+    
+    discard
 
-    # throws Exception
-    def init(self, from_: str, to: str, subject: str, server: str, textBody: str, htmlAttachment: str, contentBase: str) -> None:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc initEmail*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string) =
+        this.initFieldsEmail()
+        this.isDebug = false
+        this.init(`from`, to, subject, server, textBody, htmlAttachment, contentBase)
+
+proc newEmail*(`from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string): Email =
+    result = Email()
+    initEmail(result, `from`, to, subject, server, textBody, htmlAttachment, contentBase)
+
+proc initEmail*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: bool) =
+        this.initFieldsEmail()
+        this.isDebug = isDebug
+        this.init(`from`, to, subject, server, textBody, htmlAttachment, contentBase)
+
+proc newEmail*(`from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: bool): Email =
+    result = Email()
+    initEmail(result, `from`, to, subject, server, textBody, htmlAttachment, contentBase, isDebug)
+
+method init*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string) {.base.} =
         try:
-            stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-            mimeBodyParts: list[MimeBodyPart] = [None] * ((2 if not stringValidationUtil.isEmpty(htmlAttachment) else 1))
-            mimeBodyParts[0] = MimeBodyPart()
+            var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+            var mimeBodyParts: JArray[MimeBodyPart] = newJArray[MimeBodyPart]((if (not stringValidationUtil.isEmpty(htmlAttachment)): 2 else: 1), default(MimeBodyPart))
+            mimeBodyParts[0] = newMimeBodyPart()
             mimeBodyParts[0].setText(textBody)
-            if not stringValidationUtil.isEmpty(htmlAttachment):
-                internetHeaders: InternetHeaders = InternetHeaders()
+            if (not stringValidationUtil.isEmpty(htmlAttachment)):
+                var internetHeaders: InternetHeaders = newInternetHeaders()
                 internetHeaders.addHeader("Content-Type", "text/html")
-                if not stringValidationUtil.isEmpty(contentBase):
+                if (not stringValidationUtil.isEmpty(contentBase)):
                     internetHeaders.addHeader("Content-Base", contentBase)
-                mimeBodyParts[1] = MimeBodyPart(internetHeaders, list(htmlAttachment.encode()))
-            self.init(server, None, [InternetAddress(from_)], [InternetAddress(to)], None, None, subject, mimeBodyParts)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(commonStrings.EXCEPTION, self, "emailConstructor", e)
+                mimeBodyParts[1] = newMimeBodyPart(internetHeaders, jGetBytes(htmlAttachment))
+            this.init(server, Authenticator(JObject(nil)), newJArrayFromRefs[InternetAddress](newInternetAddress(`from`)), newJArrayFromRefs[InternetAddress](newInternetAddress(to)), cast[JArray[InternetAddress]](nil), cast[JArray[InternetAddress]](nil), subject, mimeBodyParts)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put(commonStrings.EXCEPTION, this, "emailConstructor", e)
             raise e
-    
 
-    # throws MessagingException
-    # Java overloaded method: Python keeps the last definition
-    def init(self, server: str, authenticator: Authenticator, addresses_from: list[InternetAddress], addresses_to: list[InternetAddress], addresses_cc: list[InternetAddress], addresses_bcc: list[InternetAddress], subject: str, mimeBodyParts: list[MimeBodyPart]) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        self.properties = Properties()
-        self.properties.put(Email.SMTP_HOST, server)
+method init*(this: Email, server: string, authenticator: Authenticator, addresses_from: JArray[InternetAddress], addresses_to: JArray[InternetAddress], addresses_cc: JArray[InternetAddress], addresses_bcc: JArray[InternetAddress], subject: string, mimeBodyParts: JArray[MimeBodyPart]) {.base.} =
+        this.properties = newProperties()
+        this.properties.put(Email.SMTP_HOSTPrivate, server)
         try:
-            hostName: str = StringUtil.getInstance().EMPTY_STRING
+            var hostName: string = StringUtil.getInstance().EMPTY_STRING
             if StringValidationUtil.getInstance().isEmpty(hostName):
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-                    self.logUtil.putF("Unable to get HostName so using fake", self, "init()")
-                self.properties.put(Email.SMTP_LOCAL_HOST, "FakeHostName")
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-                self.logUtil.put("Continuing on Exception: Unable to get HostName", self, "init()", e)
-            self.properties.put(Email.SMTP_LOCAL_HOST, "FakeHostName")
-        if self.isDebug:
-            self.properties.put(Email.DEBUG, "true")
-        session: Session = Session.getInstance(self.properties, authenticator)
-        if self.isDebug:
-            session.setDebug(True)
-            self.bs = ByteArrayOutputStream()
-            printStream: PrintStream = PrintStream(self.bs)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+                    this.logUtil.putF("Unable to get HostName so using fake", this, "init()")
+                this.properties.put(Email.SMTP_LOCAL_HOSTPrivate, "FakeHostName")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+                this.logUtil.put("Continuing on Exception: Unable to get HostName", this, "init()", e)
+            this.properties.put(Email.SMTP_LOCAL_HOSTPrivate, "FakeHostName")
+        if this.isDebug:
+            this.properties.put(Email.DEBUG, "true")
+        var session: Session = Session.getInstance(this.properties, authenticator)
+        if this.isDebug:
+            session.setDebug(true)
+            this.bs = newByteArrayOutputStream()
+            var printStream: PrintStream = newPrintStream(this.bs)
             session.setDebugOut(printStream)
-        self.msg = MimeMessage(session)
-        self.msg.addFrom(addresses_from)
-        self.msg.setRecipients(Message.RecipientType.TO, addresses_to)
-        self.msg.setRecipients(Message.RecipientType.CC, addresses_cc)
-        self.msg.setRecipients(Message.RecipientType.BCC, addresses_bcc)
-        self.msg.setSubject(subject)
-        mimeMultipart: MimeMultipart = MimeMultipart()
-        for i in range(0, len(mimeBodyParts)):
-            mimeMultipart.addBodyPart(mimeBodyParts[i])
-        self.msg.setContent(mimeMultipart)
-    
+        this.msg = newMimeMessage(session)
+        this.msg.addFrom(addresses_from)
+        this.msg.setRecipients(Message.RecipientType.TO, addresses_to)
+        this.msg.setRecipients(Message.RecipientType.CC, addresses_cc)
+        this.msg.setRecipients(Message.RecipientType.BCC, addresses_bcc)
+        this.msg.setSubject(subject)
+        var mimeMultipart: MimeMultipart = newMimeMultipart()
+        block:
+            var i: int32 = 0
+            while i < mimeBodyParts.length:
+                defer: i = i +% 1
+                mimeMultipart.addBodyPart(mimeBodyParts[i])
+        this.msg.setContent(mimeMultipart)
 
-    def getMimeMessage(self) -> MimeMessage:
-        return self.msg
-    
+method getMimeMessage*(this: Email): MimeMessage {.discardable.} =
+        return this.msg
 
-    def getDebugInfo(self) -> str:
-        if self.isDebug:
-            return "More Logging Before This To Standard Out: " + str(str(str(self.bs)))
+method getDebugInfo*(this: Email): string {.discardable.} =
+        if this.isDebug:
+            return jstr("More Logging Before This To Standard Out: ") & jstr(jNewString(this.bs.toString()))
         else:
             return "Debugging Is Off"
-    
 
-    # throws Exception
-    def log(self) -> str:
-        return "\nHashMap: " + str(self.toHashMap())
-    
+method log*(this: Email): string {.discardable.} =
+        return jstr("\nHashMap: ") & jstr(this.toHashMap().toString())
 
-    # throws Exception
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
+method toHashMap*(this: Email): HashMap {.base, discardable.} =
         try:
-            hashMap: HashMap = StdUtil.getInstance().createHashMap()
-            hashMap.put(EmailData.SERVER, self.properties.get(Email.SMTP_HOST))
-            addresses: list[Address] = self.msg.getFrom()
-            if addresses is not None:
-                for index in range(0, len(addresses)):
-                    hashMap.put(EmailData.FROM, str(addresses[index]))
-            addresses = self.msg.getRecipients(Message.RecipientType.TO)
-            if addresses is not None:
-                for index in range(0, len(addresses)):
-                    hashMap.put(EmailData.TO, str(addresses[index]))
-            addresses = self.msg.getRecipients(Message.RecipientType.CC)
-            if addresses is not None:
-                for index in range(0, len(addresses)):
-                    hashMap.put(EmailData.CC, str(addresses[index]))
-            addresses = self.msg.getRecipients(Message.RecipientType.BCC)
-            if addresses is not None:
-                for index in range(0, len(addresses)):
-                    hashMap.put(EmailData.BCC, str(addresses[index]))
-            hashMap.put(EmailData.SUBJECT, self.msg.getSubject())
-            mimeMultipart: MimeMultipart = self.msg.getContent()
-            if mimeMultipart is not None:
-                for index in range(0, mimeMultipart.getCount()):
-                    content: str = mimeMultipart.getBodyPart(index).getContent()
-                    hashMap.put(EmailData.CONTENT, content)
+            var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+            hashMap.put(EmailData.SERVER, jstr(this.properties.get(Email.SMTP_HOSTPrivate)))
+            var addresses: JArray[Address] = this.msg.getFrom()
+            if (not jIsNil(addresses)):
+                block:
+                    var index: int32 = 0
+                    while index < addresses.length:
+                        defer: index = index +% 1
+                        hashMap.put(EmailData.FROM, addresses[index].toString())
+            addresses = this.msg.getRecipients(Message.RecipientType.TO)
+            if (not jIsNil(addresses)):
+                block:
+                    var index: int32 = 0
+                    while index < addresses.length:
+                        defer: index = index +% 1
+                        hashMap.put(EmailData.TO, addresses[index].toString())
+            addresses = this.msg.getRecipients(Message.RecipientType.CC)
+            if (not jIsNil(addresses)):
+                block:
+                    var index: int32 = 0
+                    while index < addresses.length:
+                        defer: index = index +% 1
+                        hashMap.put(EmailData.CC, addresses[index].toString())
+            addresses = this.msg.getRecipients(Message.RecipientType.BCC)
+            if (not jIsNil(addresses)):
+                block:
+                    var index: int32 = 0
+                    while index < addresses.length:
+                        defer: index = index +% 1
+                        hashMap.put(EmailData.BCC, addresses[index].toString())
+            hashMap.put(EmailData.SUBJECT, this.msg.getSubject())
+            var mimeMultipart: MimeMultipart = MimeMultipart(JObject(this.msg.getContent()))
+            if (not jIsNil(mimeMultipart)):
+                block:
+                    var index: int32 = 0
+                    while index < mimeMultipart.getCount():
+                        defer: index = index +% 1
+                        var content: string = jstr(mimeMultipart.getBodyPart(index).getContent())
+                        hashMap.put(EmailData.CONTENT, content)
             return hashMap
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "toHashMap()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "toHashMap()", e)
             raise e
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.communication.smtp.EmailData import EmailData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = ModDomHelper.createNameValueNodes(document, EmailData.NAME, self.toHashMap())
+method toXmlNode*(this: Email, document: Document): Node {.discardable.} =
+        let node: Node = ModDomHelper.createNameValueNodes(document, EmailData.NAME, this.toHashMap())
         return node
-    
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.w3c.dom.Document import Document
-        raise Exception(CommonStrings.getInstance().NOT_IMPLEMENTED)
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.PrintStream import PrintStream
-# from java.util.HashMap import HashMap
-# from java.util.Properties import Properties
-# from javax.mail.Address import Address
-# from javax.mail.Authenticator import Authenticator
-# from javax.mail.Message import Message
-# from javax.mail.MessagingException import MessagingException
-# from javax.mail.Session import Session
-# from javax.mail.internet.InternetAddress import InternetAddress
-# from javax.mail.internet.InternetHeaders import InternetHeaders
-# from javax.mail.internet.MimeBodyPart import MimeBodyPart
-# from javax.mail.internet.MimeMessage import MimeMessage
-# from javax.mail.internet.MimeMultipart import MimeMultipart
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method toXmlDoc*(this: Email): Document {.base, discardable.} =
+        raise newJException("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED)
 

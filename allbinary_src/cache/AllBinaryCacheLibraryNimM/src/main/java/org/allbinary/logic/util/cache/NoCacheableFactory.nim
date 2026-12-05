@@ -30,6 +30,7 @@ proc initNoCacheableFactory*(this: NoCacheableFactory)
 method getInstance*(this: NoCacheableFactory, key: JObject): CacheableInterface {.discardable.}
 
 
+
 proc initNoCacheableFactory*(this: NoCacheableFactory) =
         discard
         discard

@@ -37,12 +37,6 @@ method getFrameAngle*(this: AngleIncrementInfo, frame: int32): int32 {.base, dis
 method getAngleIncrement*(this: AngleIncrementInfo): int16 {.base, discardable.}
 method toString*(this: AngleIncrementInfo): string {.discardable.}
 method getClosestGeneralDirection*(this: AngleIncrementInfo, angle: int16): int32 {.base, discardable.}
-import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
-export SmallIntegerSingletonFactoryModule
-import org/allbinary/logic/string/StringMaker as StringMakerModule
-export StringMakerModule
-import org/allbinary/math/AngleFactory as AngleFactoryModule
-export AngleFactoryModule
 
 var AngleIncrementInfo_INCREMENTValue: string
 var AngleIncrementInfo_INCREMENTSet = false
@@ -51,6 +45,14 @@ proc INCREMENT*(t: typedesc[AngleIncrementInfo]): string =
         AngleIncrementInfo_INCREMENTSet = true
         AngleIncrementInfo_INCREMENTValue = "Inc: "
     AngleIncrementInfo_INCREMENTValue
+
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/math/AngleFactory as AngleFactoryModule
+export AngleFactoryModule
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAngleIncrementInfo(this: AngleIncrementInfo) =
@@ -86,7 +88,7 @@ method toString*(this: AngleIncrementInfo): string {.discardable.} =
         return newStringMaker().append(AngleIncrementInfo.INCREMENT).appendshort(this.angleIncrement).toString()
 
 method getClosestGeneralDirection*(this: AngleIncrementInfo, angle: int16): int32 {.base, discardable.} =
-        var closestDirection: int32 = SmallIntegerSingletonFactory.getInstance().getAt(360)
+        var closestDirection: int32 = jUnboxInteger(SmallIntegerSingletonFactory.getInstance().getAt(360))
         if this.UP_FRAME.intValue() -% angle < closestDirection.intValue() -% angle:
             closestDirection = this.UP_FRAME
         if this.DOWN_FRAME.intValue() -% angle < closestDirection.intValue() -% angle:

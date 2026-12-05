@@ -1,99 +1,125 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    PaymentTag* = ref object of TableTag
+        logUtilOfPaymentTag*: LogUtil
+        storeName*: string
+        propertiesHashMapOfPaymentTag*: HashMap
+
+proc newPaymentTag*(): PaymentTag
+proc initPaymentTag*(this: PaymentTag)
+method setStoreName*(this: PaymentTag, value: string)
+method select*(this: PaymentTag): string {.discardable.}
+method doStartTag*(this: PaymentTag): int32 {.discardable.}
+
+import admin/taghelpers/PaymentHelperFactory as PaymentHelperFactoryModule
+export PaymentHelperFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/user/commerce/money/payment/PaymentData as PaymentDataModule
+export PaymentDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PaymentTag(TableTag):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.storeName: str = None
-        self.propertiesHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsPaymentTag(this: PaymentTag) =
+    this.logUtilOfPaymentTag = LogUtil.getInstance()
+    this.storeName = ""
     
+    discard
 
-    def __init__(self) -> None:
-        from admin.taghelpers.PaymentHelperFactory import PaymentHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(PaymentHelperFactory())
-        self.setTagRequestHelperFactory(PaymentHelperFactory())
-    
+proc initPaymentTag*(this: PaymentTag) =
+        initTableTag(this)
+        this.initFieldsPaymentTag()
+        this.setTagHelperFactory(newPaymentHelperFactory())
+        this.setTagRequestHelperFactory(newPaymentHelperFactory())
 
-    def setStoreName(self, value: str) -> None:
-        self.storeName = value
-    
+proc newPaymentTag*(): PaymentTag =
+    result = PaymentTag()
+    initPaymentTag(result)
 
-    # throws LicensingException
-    def select(self) -> str:
-        from admin.taghelpers.PaymentHelperFactory import PaymentHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method setStoreName*(this: PaymentTag, value: string) =
+        this.storeName = value
+
+method select*(this: PaymentTag): string {.discardable.} =
         try:
-            anyType: object = PaymentHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            addressHelperClass: type = type(anyType)
-            method: Method = addressHelperClass.getMethod("select", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to select Payment"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "selectPayment()", e)
-            return error
-    
+            var anyType: JObject = newPaymentHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var addressHelperClass: string = jClassName(anyType)
+            var `method`: Method = addressHelperClass.getMethod("select", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to select Payment"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfPaymentTag.put(this.commonStrings.EXCEPTION, this, "selectPayment()", e)
+                return error
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: PaymentTag): int32 {.discardable.} =
         try:
-            if self.isEnabled():
-                self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-                self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
-                if self.getCommand() is not None:
-                    if self.getCommand().compareTo(PaymentData.SELECT) == 0:
-                        output: str = self.select()
-                        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                            self.pageContext.getOut().print_(output + "<br />")
-                        return self.EVAL_BODY_INCLUDE
+            if this.isEnabled():
+                this.propertiesHashMapOfPaymentTag = StdUtil.getInstance().createHashMap()
+                this.propertiesHashMapOfPaymentTag.put(StoreFrontData.getInstance().NAME, this.storeName)
+                if (not jIsNil(this.getCommand())):
+                    if this.getCommand().compareTo(PaymentData.SELECT) == 0:
+                        var output: string = this.select()
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
+                            this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
+                        return this.EVAL_BODY_INCLUDE
                     else:
-                        return super().doStartTag()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.PaymentHelperFactory import PaymentHelperFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                        return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
 
+when declared(newPaymentTagHook0):
+    newPaymentTagHook0 = proc (): TableTag = newPaymentTag()
 

@@ -23,6 +23,9 @@ export ScoreableModule
 type
     ScoreableInterfaceCompositeInterface* = ref object of JObject
 
+proc newScoreableInterfaceCompositeInterface*(): ScoreableInterfaceCompositeInterface = ScoreableInterfaceCompositeInterface()
+
+
 
 method getScoreableInterface*(this: ScoreableInterfaceCompositeInterface): Scoreable {.base, discardable.} =
         raise newJException("AbstractMethodError", "getScoreableInterface")

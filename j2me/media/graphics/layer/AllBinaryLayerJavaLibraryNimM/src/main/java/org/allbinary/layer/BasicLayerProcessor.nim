@@ -36,6 +36,7 @@ proc initBasicLayerProcessor*(this: BasicLayerProcessor)
 method add*(this: BasicLayerProcessor, layerInterface: AllBinaryLayer) {.base.}
 method process*(this: BasicLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager) {.base.}
 method getList*(this: BasicLayerProcessor): BasicArrayList {.base, discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -48,6 +49,7 @@ proc NULL_LAYER_PROCESSOR*(t: typedesc[BasicLayerProcessor]): BasicLayerProcesso
         BasicLayerProcessor_NULL_LAYER_PROCESSORSet = true
         BasicLayerProcessor_NULL_LAYER_PROCESSORValue = newBasicLayerProcessor()
     BasicLayerProcessor_NULL_LAYER_PROCESSORValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicLayerProcessor(this: BasicLayerProcessor) =
@@ -72,4 +74,9 @@ method process*(this: BasicLayerProcessor, allBinaryLayerManager: AllBinaryLayer
 
 method getList*(this: BasicLayerProcessor): BasicArrayList {.base, discardable.} =
         return this.list
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicLayerProcessor() {.used.} =
+        discard BasicLayerProcessor.NULL_LAYER_PROCESSOR
+
 

@@ -126,6 +126,13 @@ method buildPathFindingNodes*(this: PathFindingInfoFactory, geographicMapInterfa
                         defer: row = row +% 1
                         this.buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory.getAt(column, row))
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathFindingInfoFactory() {.used.} =
+        discard PathFindingInfoFactory.getInstance()
+        PathFindingInfoFactory.initMax(default(int32))
+        discard PathFindingInfoFactory.instance
+
+
 when declared(newPathFindingInfoFactoryHook0):
     newPathFindingInfoFactoryHook0 = proc (): BasePathFindingInfoFactory = newPathFindingInfoFactory()
 

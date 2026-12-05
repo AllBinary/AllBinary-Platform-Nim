@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/category/CategoryEntity as CategoryEntityModule
+export CategoryEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CategoryEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newCategoryEntityFactory*(): CategoryEntityFactory
+proc initCategoryEntityFactory*(this: CategoryEntityFactory)
+proc getInstance*(t: typedesc[CategoryEntityFactory]): CategoryEntityFactory {.discardable.}
+method getCategoryEntityInstance*(this: CategoryEntityFactory): CategoryEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var CategoryEntityFactory_instanceValue: CategoryEntityFactory
+var CategoryEntityFactory_instanceSet = false
+proc instance*(t: typedesc[CategoryEntityFactory]): CategoryEntityFactory =
+    if not CategoryEntityFactory_instanceSet:
+        CategoryEntityFactory_instanceSet = true
+        CategoryEntityFactory_instanceValue = newCategoryEntityFactory()
+    CategoryEntityFactory_instanceValue
 
 
-class CategoryEntityFactory:
-    instance: CategoryEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsCategoryEntityFactory(this: CategoryEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> CategoryEntityFactory:
+proc getInstance*(t: typedesc[CategoryEntityFactory]): CategoryEntityFactory {.discardable.} =
         return CategoryEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initCategoryEntityFactory*(this: CategoryEntityFactory) =
+        this.initFieldsCategoryEntityFactory()
+        discard
 
-    def getCategoryEntityInstance(self) -> CategoryEntity:
-        from org.allbinary.data.tables.category.CategoryEntity import CategoryEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newCategoryEntityFactory*(): CategoryEntityFactory =
+    result = CategoryEntityFactory()
+    initCategoryEntityFactory(result)
+
+method getCategoryEntityInstance*(this: CategoryEntityFactory): CategoryEntity {.base, discardable.} =
         try:
-            return CategoryEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, "getCategoryEntityInstance()", e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newCategoryEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, "getCategoryEntityInstance()", e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckCategoryEntityFactory() {.used.} =
+        discard CategoryEntityFactory.getInstance()
+        discard CategoryEntityFactory.instance
 
-def _CategoryEntityFactory_instance() -> object:
-    return CategoryEntityFactory()
-
-lazy_static(CategoryEntityFactory, "instance", _CategoryEntityFactory_instance)
 

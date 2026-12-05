@@ -23,6 +23,9 @@ export HealthListenerInterfaceModule
 type
     HealthInterface* = ref object of JObject
 
+proc newHealthInterface*(): HealthInterface = HealthInterface()
+
+
 
 method isAlive*(this: HealthInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isAlive")

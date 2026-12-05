@@ -25,6 +25,7 @@ proc newThreedResources*(): ThreedResources
 proc getThreedResources*(t: typedesc[ThreedResources]): ThreedResources {.discardable.}
 method add*(this: ThreedResources) {.base.}
 
+
 var ThreedResources_threedResourcesValue: ThreedResources
 var ThreedResources_threedResourcesSet = false
 proc threedResources*(t: typedesc[ThreedResources]): ThreedResources =
@@ -32,6 +33,7 @@ proc threedResources*(t: typedesc[ThreedResources]): ThreedResources =
         ThreedResources_threedResourcesSet = true
         ThreedResources_threedResourcesValue = newThreedResources()
     ThreedResources_threedResourcesValue
+
 
 proc initThreedResources*(this: ThreedResources) =
     discard
@@ -45,4 +47,10 @@ proc getThreedResources*(t: typedesc[ThreedResources]): ThreedResources {.discar
 
 method add*(this: ThreedResources) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckThreedResources() {.used.} =
+        discard ThreedResources.getThreedResources()
+        discard ThreedResources.threedResources
+
 

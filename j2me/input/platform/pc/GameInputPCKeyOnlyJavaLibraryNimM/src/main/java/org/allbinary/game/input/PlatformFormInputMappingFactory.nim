@@ -30,6 +30,7 @@ type
 proc newPlatformFormInputMappingFactory*(): PlatformFormInputMappingFactory
 proc getInstance*(t: typedesc[PlatformFormInputMappingFactory]): PlatformFormInputMappingFactory {.discardable.}
 method getOrCreate*(this: PlatformFormInputMappingFactory): InputToGameKeyMapping {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -49,6 +50,7 @@ proc instance*(t: typedesc[PlatformFormInputMappingFactory]): JObject =
 proc `instance=`*(t: typedesc[PlatformFormInputMappingFactory], value: JObject) =
     PlatformFormInputMappingFactory_instanceSet = true
     PlatformFormInputMappingFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPlatformFormInputMappingFactory(this: PlatformFormInputMappingFactory) =
@@ -85,4 +87,10 @@ method getOrCreate*(this: PlatformFormInputMappingFactory): InputToGameKeyMappin
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
         return this.inputToGameKeyMapping
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformFormInputMappingFactory() {.used.} =
+        discard PlatformFormInputMappingFactory.getInstance()
+        discard PlatformFormInputMappingFactory.instance
+
 

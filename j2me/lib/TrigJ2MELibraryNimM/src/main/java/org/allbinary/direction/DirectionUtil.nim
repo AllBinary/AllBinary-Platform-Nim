@@ -32,6 +32,7 @@ proc initDirectionUtil*(this: DirectionUtil)
 proc getInstance*(t: typedesc[DirectionUtil]): DirectionUtil {.discardable.}
 method getAngle*(this: DirectionUtil, direction: Direction): Angle {.base, discardable.}
 method getFrameAngle*(this: DirectionUtil, direction: Direction): Angle {.base, discardable.}
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[DirectionUtil]): DirectionUtil =
         DirectionUtil_instanceSet = true
         DirectionUtil_instanceValue = newDirectionUtil()
     DirectionUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDirectionUtil(this: DirectionUtil) =
@@ -76,4 +78,10 @@ method getAngle*(this: DirectionUtil, direction: Direction): Angle {.base, disca
 
 method getFrameAngle*(this: DirectionUtil, direction: Direction): Angle {.base, discardable.} =
         return this.directionArray[direction.getValue()]
+
+when defined(jStaticCheck):
+    proc jStaticCheckDirectionUtil() {.used.} =
+        discard DirectionUtil.getInstance()
+        discard DirectionUtil.instance
+
 

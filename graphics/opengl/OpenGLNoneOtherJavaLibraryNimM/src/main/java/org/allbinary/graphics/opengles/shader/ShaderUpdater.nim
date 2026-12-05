@@ -35,6 +35,7 @@ proc newShaderUpdater*(): ShaderUpdater
 proc getInstance*(t: typedesc[ShaderUpdater]): ShaderUpdater {.discardable.}
 method onSurfaceCreated*(this: ShaderUpdater, gl: GL10, eglConfig: EGLConfig) {.base.}
 
+
 var ShaderUpdater_instanceValue: ShaderUpdater
 var ShaderUpdater_instanceSet = false
 proc instance*(t: typedesc[ShaderUpdater]): ShaderUpdater =
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[ShaderUpdater]): ShaderUpdater =
         ShaderUpdater_instanceSet = true
         ShaderUpdater_instanceValue = newShaderUpdater()
     ShaderUpdater_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsShaderUpdater(this: ShaderUpdater) =
@@ -61,4 +63,10 @@ proc getInstance*(t: typedesc[ShaderUpdater]): ShaderUpdater {.discardable.} =
 
 method onSurfaceCreated*(this: ShaderUpdater, gl: GL10, eglConfig: EGLConfig) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckShaderUpdater() {.used.} =
+        discard ShaderUpdater.getInstance()
+        discard ShaderUpdater.instance
+
 

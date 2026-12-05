@@ -29,6 +29,7 @@ proc newScreenRepaintProcessorFactory*(): ScreenRepaintProcessorFactory
 proc initScreenRepaintProcessorFactory*(this: ScreenRepaintProcessorFactory)
 proc getInstance*(t: typedesc[ScreenRepaintProcessorFactory]): ScreenRepaintProcessorFactory {.discardable.}
 method create*(this: ScreenRepaintProcessorFactory, displayable: Displayable): Processor {.base, discardable.}
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor as ScreenRepaintProcessorModule
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[ScreenRepaintProcessorFactory]): ScreenRepaintProcess
         ScreenRepaintProcessorFactory_instanceSet = true
         ScreenRepaintProcessorFactory_instanceValue = newScreenRepaintProcessorFactory()
     ScreenRepaintProcessorFactory_instanceValue
+
 
 proc getInstance*(t: typedesc[ScreenRepaintProcessorFactory]): ScreenRepaintProcessorFactory {.discardable.} =
         return ScreenRepaintProcessorFactory.instance
@@ -58,4 +60,10 @@ method create*(this: ScreenRepaintProcessorFactory, displayable: Displayable): P
             return newScreenRepaintProcessor(displayable)
         else:
             return Processor.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckScreenRepaintProcessorFactory() {.used.} =
+        discard ScreenRepaintProcessorFactory.getInstance()
+        discard ScreenRepaintProcessorFactory.instance
+
 

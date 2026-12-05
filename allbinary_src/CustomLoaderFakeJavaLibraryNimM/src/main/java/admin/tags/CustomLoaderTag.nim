@@ -1,83 +1,107 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/CustomTagSupport as CustomTagSupportModule
+export CustomTagSupportModule
 
-from tags.CustomTagSupport import CustomTagSupport
+type
+    CustomLoaderTag* = ref object of CustomTagSupport
+        logUtil*: LogUtil
+        command*: string
+        webappPath*: string
+
+proc newCustomLoaderTag*(): CustomLoaderTag
+proc initCustomLoaderTag*(this: CustomLoaderTag)
+method setCommand*(this: CustomLoaderTag, command: string)
+method setWebappPath*(this: CustomLoaderTag, value: string)
+method setCustomLoaderWebappPath*(this: CustomLoaderTag)
+method doStartTag*(this: CustomLoaderTag): int32 {.discardable.}
+
+import org/allbinary/globals/AppUrlGlobals as AppUrlGlobalsModule
+export AppUrlGlobalsModule
+import org/allbinary/globals/GLOBALS2 as GLOBALS2Module
+export GLOBALS2Module
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class CustomLoaderTag(CustomTagSupport):
+# Java field initializers run after the base initializer
+proc initFieldsCustomLoaderTag(this: CustomLoaderTag) =
+    this.logUtil = LogUtil.getInstance()
+    this.command = ""
+    this.webappPath = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.command: str = None
-        self.webappPath: str = None
-    
+proc initCustomLoaderTag*(this: CustomLoaderTag) =
+        initCustomTagSupport(this)
+        this.initFieldsCustomLoaderTag()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newCustomLoaderTag*(): CustomLoaderTag =
+    result = CustomLoaderTag()
+    initCustomLoaderTag(result)
 
-    def setCommand(self, command: str) -> None:
-        self.command = command
-    
+method setCommand*(this: CustomLoaderTag, command: string) =
+        this.command = command
 
-    def setWebappPath(self, value: str) -> None:
-        self.webappPath = value
-    
+method setWebappPath*(this: CustomLoaderTag, value: string) =
+        this.webappPath = value
 
-    # throws LicensingException
-    def setCustomLoaderWebappPath(self) -> None:
-        from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method setCustomLoaderWebappPath*(this: CustomLoaderTag) =
         try:
-            urlGlobals: AppUrlGlobals = AppUrlGlobals()
-            urlGlobals.setWebappPath(self.webappPath)
-            self.URLGLOBALS.init(urlGlobals)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "setCustomLoaderWebappPath()", e)
-    
+            var urlGlobals: AppUrlGlobals = newAppUrlGlobals()
+            urlGlobals.setWebappPath(this.webappPath)
+            URLGLOBALS.init(urlGlobals)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "setCustomLoaderWebappPath()", e)
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.globals.GLOBALS2 import GLOBALS2
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: CustomLoaderTag): int32 {.discardable.} =
         try:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-                self.logUtil.putF(self.commonStrings.START, self, self.tagStrings.DO_START_TAG)
-            if self.command is not None:
-                if ((self.command > self.GLOBALS2.SET) - (self.command < self.GLOBALS2.SET)) == 0:
-                    self.setCustomLoaderWebappPath()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from org.allbinary.globals.AppUrlGlobals import AppUrlGlobals
-# from org.allbinary.globals.GLOBALS2 import GLOBALS2
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+                this.logUtil.putF(this.commonStrings.START, this, this.tagStrings.DO_START_TAG)
+            if (not jIsNil(this.command)):
+                if jCompareTo(this.command, GLOBALS2.SET) == 0:
+                    this.setCustomLoaderWebappPath()
+            return CustomTagSupport.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return CustomTagSupport.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return CustomTagSupport.SKIP_BODY
 
+when declared(newCustomLoaderTagHook0):
+    newCustomLoaderTagHook0 = proc (): CustomTagSupport = newCustomLoaderTag()
 

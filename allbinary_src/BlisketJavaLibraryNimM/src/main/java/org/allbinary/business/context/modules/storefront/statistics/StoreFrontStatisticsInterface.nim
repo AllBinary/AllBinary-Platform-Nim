@@ -1,47 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.modules.storefront.statistics
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/context/modules/storefront/statistics/advertisements/StoreFrontAdvertisementsStatisticsInterface as StoreFrontAdvertisementsStatisticsInterfaceModule
+export StoreFrontAdvertisementsStatisticsInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatisticsInterface as StoreFrontInventoryStatisticsInterfaceModule
+export StoreFrontInventoryStatisticsInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatisticsInterface as StoreFrontOrdersHistoryStatisticsInterfaceModule
+export StoreFrontOrdersHistoryStatisticsInterfaceModule
+import org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatisticsInterface as StoreFrontUsersStatisticsInterfaceModule
+export StoreFrontUsersStatisticsInterfaceModule
+
+type
+    StoreFrontStatisticsInterface* = ref object of JObject
+
+proc newStoreFrontStatisticsInterface*(): StoreFrontStatisticsInterface = StoreFrontStatisticsInterface()
 
 
 
-# Java interface
-class StoreFrontStatisticsInterface:
-    
+method getAdvertisements*(this: StoreFrontStatisticsInterface): StoreFrontAdvertisementsStatisticsInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAdvertisements")
 
-    def getAdvertisements(self) -> StoreFrontAdvertisementsStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
-        raise NotImplementedError()
-    
+method getUsers*(this: StoreFrontStatisticsInterface): StoreFrontUsersStatisticsInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUsers")
 
-    def getUsers(self) -> StoreFrontUsersStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
-        raise NotImplementedError()
-    
+method getInventory*(this: StoreFrontStatisticsInterface): StoreFrontInventoryStatisticsInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInventory")
 
-    def getInventory(self) -> StoreFrontInventoryStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
-        raise NotImplementedError()
-    
-
-    def getOrders(self) -> StoreFrontOrdersHistoryStatisticsInterface:
-        from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
-        raise NotImplementedError()
-# from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
-# from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
-# from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
-# from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
-
+method getOrders*(this: StoreFrontStatisticsInterface): StoreFrontOrdersHistoryStatisticsInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOrders")
 

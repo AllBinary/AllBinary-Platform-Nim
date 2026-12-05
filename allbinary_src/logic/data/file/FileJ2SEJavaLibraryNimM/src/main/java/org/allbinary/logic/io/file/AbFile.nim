@@ -89,6 +89,7 @@ method compareTo*(this: AbFile, pathname: JFile): int32 {.base, discardable.}
 method equals*(this: AbFile, obj: JObject): bool {.discardable.}
 method hashCode*(this: AbFile): int32 {.discardable.}
 method toString*(this: AbFile): string {.discardable.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -101,6 +102,7 @@ proc NULL_FILE*(t: typedesc[AbFile]): AbFile =
         AbFile_NULL_FILESet = true
         AbFile_NULL_FILEValue = AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING)
     AbFile_NULL_FILEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAbFile(this: AbFile) =
@@ -267,4 +269,14 @@ method hashCode*(this: AbFile): int32 {.discardable.} =
 
 method toString*(this: AbFile): string {.discardable.} =
         return this.file.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbFile() {.used.} =
+        discard AbFile.createAbFileWithChild(default(AbFile), default(string))
+        discard AbFile.createAbFile(default(string))
+        discard AbFile.createAbFilePathAndName(default(string), default(string))
+        discard AbFile.createAbFileFromAbPath(default(AbPath))
+        discard AbFile.createAbFileFromRawPath(default(string))
+        discard AbFile.NULL_FILE
+
 

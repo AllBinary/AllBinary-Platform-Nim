@@ -41,6 +41,7 @@ proc createFactory*(t: typedesc[OneRowSpriteIndexedAnimationFactory], image: Ima
 method init*(this: OneRowSpriteIndexedAnimationFactory, dx: int32, dy: int32) {.base.}
 method initW*(this: OneRowSpriteIndexedAnimationFactory, dx: int32) {.base.}
 method getInstance*(this: OneRowSpriteIndexedAnimationFactory, instanceId: int32): Animation {.discardable.}
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/graphics/color/BasicColorUtil as BasicColorUtilModule
@@ -96,6 +97,14 @@ method getInstance*(this: OneRowSpriteIndexedAnimationFactory, instanceId: int32
             return newAdjustedSpriteIndexedAnimation(sprite, this.getImage(), BasicColorUtil.getInstance().ZERO_ARRAY, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance())
         else:
             return newSpriteIndexedAnimation(sprite, this.getImage(), BasicColorUtil.getInstance().ZERO_ARRAY, this.animationBehaviorFactory.getOrCreateInstance())
+
+when defined(jStaticCheck):
+    proc jStaticCheckOneRowSpriteIndexedAnimationFactory() {.used.} =
+        discard OneRowSpriteIndexedAnimationFactory.createFactoryDX(default(Image), default(int32), default(AnimationBehaviorFactory))
+        discard OneRowSpriteIndexedAnimationFactory.createFactoryDXY(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard OneRowSpriteIndexedAnimationFactory.createFactoryWH(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard OneRowSpriteIndexedAnimationFactory.createFactory(default(Image), default(AnimationBehaviorFactory))
+
 
 when declared(newOneRowSpriteIndexedAnimationFactoryHook7):
     newOneRowSpriteIndexedAnimationFactoryHook7 = proc (image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newOneRowSpriteIndexedAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)

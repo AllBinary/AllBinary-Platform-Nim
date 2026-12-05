@@ -115,6 +115,15 @@ method removeGameKeyEvent*(this: GameCommandCanvas, keyCode: int32, deviceId: in
 method paint*(this: GameCommandCanvas, graphics: Graphics)
 method setMenuInputProcessor*(this: GameCommandCanvas, menuInputProcessor: BasicMenuInputProcessor) {.base.}
 method getMenuInputProcessor*(this: GameCommandCanvas): BasicMenuInputProcessor {.base, discardable.}
+
+var GameCommandCanvas_idValue: int32
+var GameCommandCanvas_idSet = false
+proc id*(t: typedesc[GameCommandCanvas]): int32 =
+    if not GameCommandCanvas_idSet:
+        GameCommandCanvas_idSet = true
+        GameCommandCanvas_idValue = 0
+    GameCommandCanvas_idValue
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import javax/microedition/lcdui/NullCommandListener as NullCommandListenerModule
@@ -180,13 +189,6 @@ export NoMenuInputProcessorModule
 import org/allbinary/game/displayable/canvas/ImmediateCommandFormInputProcessor as ImmediateCommandFormInputProcessorModule
 export ImmediateCommandFormInputProcessorModule
 
-var GameCommandCanvas_idValue: int32
-var GameCommandCanvas_idSet = false
-proc id*(t: typedesc[GameCommandCanvas]): int32 =
-    if not GameCommandCanvas_idSet:
-        GameCommandCanvas_idSet = true
-        GameCommandCanvas_idValue = 0
-    GameCommandCanvas_idValue
 
 # Java field initializers run after the base initializer
 proc initFieldsGameCommandCanvas(this: GameCommandCanvas) =
@@ -322,6 +324,7 @@ method addGameKeyEvent*(this: GameCommandCanvas, keyCode: int32, deviceId: int32
                 let gameKeyEvent: GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey)
                 this.downGameKeyEventHandler.fireEvent(gameKeyEvent)
                 this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                discard
             else:
                 this.logUtil.putF(newStringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.ADD_KEY_EVENT)
         except CatchableError as jcaught:
@@ -335,6 +338,7 @@ method removeGameKeyEvent*(this: GameCommandCanvas, keyCode: int32, deviceId: in
                 let gameKeyEvent: GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey)
                 this.upGameKeyEventHandler.fireEvent(gameKeyEvent)
                 this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                discard
             else:
                 this.logUtil.putF(newStringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.REMOVE_KEY_EVENT)
         except CatchableError as jcaught:

@@ -1,65 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.event.modules.event.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/event/EmailEvent as EmailEventModule
+export EmailEventModule
+import org/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface as UserEmailEventListenerInterfaceModule
+export UserEmailEventListenerInterfaceModule
 
-from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
+type
+    UserEmailEventListenerModule* = ref object of UserEmailEventListenerInterface
+        logUtil*: LogUtil
+        userInterface*: UserInterface
+
+proc newUserEmailEventListenerModule*(userInterface: UserInterface): UserEmailEventListenerModule
+proc initUserEmailEventListenerModule*(this: UserEmailEventListenerModule, userInterface: UserInterface)
+method onEmailSendFailure*(this: UserEmailEventListenerModule, emailEvent: EmailEvent)
+method onEmailSendRequest*(this: UserEmailEventListenerModule, emailEvent: EmailEvent)
+
+import org/allbinary/logic/communication/smtp/BasicEmail as BasicEmailModule
+export BasicEmailModule
+import org/allbinary/logic/communication/smtp/EmailInterface as EmailInterfaceModule
+export EmailInterfaceModule
+import org/allbinary/logic/communication/smtp/queue/EmailQueueFactory as EmailQueueFactoryModule
+export EmailQueueFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class UserEmailEventListenerModule(UserEmailEventListenerInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.user.UserInterface import UserInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.userInterface: UserInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsUserEmailEventListenerModule(this: UserEmailEventListenerModule) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, userInterface: UserInterface) -> None:
-        from org.allbinary.business.user.UserInterface import UserInterface
-        self._init_fields()
-        self.userInterface = userInterface
-    
+proc initUserEmailEventListenerModule*(this: UserEmailEventListenerModule, userInterface: UserInterface) =
+        this.initFieldsUserEmailEventListenerModule()
+        this.userInterface = userInterface
 
-    # throws Exception
-    def onEmailSendFailure(self, emailEvent: EmailEvent) -> None:
-        from org.allbinary.logic.communication.smtp.BasicEmail import BasicEmail
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
-        from org.allbinary.logic.communication.smtp.queue.EmailQueueFactory import EmailQueueFactory
-        to: str = self.userInterface.getSecondaryEmail()
-        email: BasicEmail = BasicEmail(emailEvent.getEmailInfo(), to)
-        EmailQueueFactory.getInstance().offer(email.getEmail())
-    
+proc newUserEmailEventListenerModule*(userInterface: UserInterface): UserEmailEventListenerModule =
+    result = UserEmailEventListenerModule()
+    initUserEmailEventListenerModule(result, userInterface)
 
-    # throws Exception
-    def onEmailSendRequest(self, emailEvent: EmailEvent) -> None:
-        from org.allbinary.logic.communication.smtp.BasicEmail import BasicEmail
-        from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
-        from org.allbinary.logic.communication.smtp.queue.EmailQueueFactory import EmailQueueFactory
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF("Add Email To Que For Sending: " + str(emailEvent), self, "onEmailSendRequest")
-        to: str = self.userInterface.getMainEmail()
-        email: BasicEmail = BasicEmail(emailEvent.getEmailInfo(), to)
-        EmailQueueFactory.getInstance().offer(email.getEmail())
-# from org.allbinary.business.user.UserInterface import UserInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.smtp.BasicEmail import BasicEmail
-# from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-# from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent
-# from org.allbinary.logic.communication.smtp.queue.EmailQueueFactory import EmailQueueFactory
+method onEmailSendFailure*(this: UserEmailEventListenerModule, emailEvent: EmailEvent) =
+        var to: string = this.userInterface.getSecondaryEmail()
+        var email: BasicEmail = newBasicEmail(emailEvent.getEmailInfo(), to)
+        EmailQueueFactory.getInstance().offer(EmailInterface(JObject(email.getEmail())))
 
+method onEmailSendRequest*(this: UserEmailEventListenerModule, emailEvent: EmailEvent) =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(jstr("Add Email To Que For Sending: ") & jstr(emailEvent.toString()), this, "onEmailSendRequest")
+        var to: string = this.userInterface.getMainEmail()
+        var email: BasicEmail = newBasicEmail(emailEvent.getEmailInfo(), to)
+        EmailQueueFactory.getInstance().offer(EmailInterface(JObject(email.getEmail())))
 

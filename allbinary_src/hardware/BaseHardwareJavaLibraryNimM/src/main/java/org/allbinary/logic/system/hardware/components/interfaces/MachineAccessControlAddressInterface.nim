@@ -21,4 +21,7 @@ import allbinary_java
 type
     MachineAccessControlAddressInterface* = ref object of JObject
 
+proc newMachineAccessControlAddressInterface*(): MachineAccessControlAddressInterface = MachineAccessControlAddressInterface()
+
+
 

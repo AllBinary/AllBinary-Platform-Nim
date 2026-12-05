@@ -47,6 +47,7 @@ method setDefault*(this: GameConfigurationUtil, gauge: GameConfigurationGauge) {
 method updateChallange*(this: GameConfigurationUtil, gameOptionsForm: GameOptionsForm, gameConfiguration: GameConfiguration) {.base.}
 method updateCompetitionValue*(this: GameConfigurationUtil) {.base.}
 method getCompetitionValue*(this: GameConfigurationUtil): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/Item as ItemModule
 export ItemModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -65,6 +66,7 @@ proc instance*(t: typedesc[GameConfigurationUtil]): GameConfigurationUtil =
         GameConfigurationUtil_instanceSet = true
         GameConfigurationUtil_instanceValue = newGameConfigurationUtil()
     GameConfigurationUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameConfigurationUtil(this: GameConfigurationUtil) =
@@ -96,7 +98,7 @@ method update*(this: GameConfigurationUtil, gauge: GameConfigurationGauge) {.bas
         var gameConfigurationSingleton: GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
         var gameConfiguration: GameConfiguration = gameConfigurationSingleton.getInstanceByName(gauge.getLabel())
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        var value: int32 = smallIntegerSingletonFactory.getAt(gauge.getValue() + gameConfiguration.getMinValue().intValue())
+        var value: int32 = jUnboxInteger(smallIntegerSingletonFactory.getAt(gauge.getValue() + gameConfiguration.getMinValue().intValue()))
         var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(this.GAUGE_UPDATE)
         stringBuffer.append(gameConfiguration.getName())
@@ -140,10 +142,13 @@ method updateChallange*(this: GameConfigurationUtil, gameOptionsForm: GameOption
                         var nextGameConfiguration: GameConfiguration = gameConfigurationSingleton.getInstanceByName(name)
                         if (jSame(nextGameConfiguration, gameConfigurationCentral.COLLIDE_DAMAGE)):
                             gauge.setValue(gameConfigurationCentral.COLLIDE_DAMAGE.getValue().intValue() - gameConfiguration.getMinValue().intValue())
+                            discard
                         elif (jSame(nextGameConfiguration, gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL)):
                             gauge.setValue(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue())
+                            discard
                         elif (jSame(nextGameConfiguration, gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL)):
                             gauge.setValue(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue())
+                            discard
                         elif (jSame(nextGameConfiguration, gameConfigurationCentral.SPEED_CHALLENGE_LEVEL)):
                             gauge.setValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue())
 
@@ -155,4 +160,10 @@ method updateCompetitionValue*(this: GameConfigurationUtil) {.base.} =
 
 method getCompetitionValue*(this: GameConfigurationUtil): int32 {.base, discardable.} =
         return this.COMPETITION_VALUE
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameConfigurationUtil() {.used.} =
+        discard GameConfigurationUtil.getInstance()
+        discard GameConfigurationUtil.instance
+
 

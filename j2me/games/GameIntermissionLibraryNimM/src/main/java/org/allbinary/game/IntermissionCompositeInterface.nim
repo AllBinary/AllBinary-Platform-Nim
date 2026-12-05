@@ -23,6 +23,9 @@ export IntermissionInterfaceModule
 type
     IntermissionCompositeInterface* = ref object of JObject
 
+proc newIntermissionCompositeInterface*(): IntermissionCompositeInterface = IntermissionCompositeInterface()
+
+
 
 method getStartIntermissionInterface*(this: IntermissionCompositeInterface): IntermissionInterface {.base, discardable.} =
         raise newJException("AbstractMethodError", "getStartIntermissionInterface")

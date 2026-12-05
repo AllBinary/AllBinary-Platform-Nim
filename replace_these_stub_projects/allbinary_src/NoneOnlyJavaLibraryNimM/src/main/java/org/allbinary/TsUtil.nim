@@ -39,6 +39,7 @@ method isItemListener*(this: TsUtil, owner: JObject): bool {.base, discardable.}
 method printAvailableMethods*(this: TsUtil, anyType: JObject) {.base.}
 method gc*(this: TsUtil) {.base.}
 
+
 var TsUtil_instanceValue: TsUtil
 var TsUtil_instanceSet = false
 proc instance*(t: typedesc[TsUtil]): TsUtil =
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[TsUtil]): TsUtil =
         TsUtil_instanceSet = true
         TsUtil_instanceValue = newTsUtil()
     TsUtil_instanceValue
+
 
 proc initTsUtil*(this: TsUtil) =
     discard
@@ -93,4 +95,10 @@ method printAvailableMethods*(this: TsUtil, anyType: JObject) {.base.} =
 
 method gc*(this: TsUtil) {.base.} =
         System.gc()
+
+when defined(jStaticCheck):
+    proc jStaticCheckTsUtil() {.used.} =
+        discard TsUtil.getInstance()
+        discard TsUtil.instance
+
 

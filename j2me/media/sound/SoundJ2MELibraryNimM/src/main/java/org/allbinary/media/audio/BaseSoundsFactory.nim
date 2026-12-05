@@ -33,6 +33,7 @@ method setInitialized*(this: BaseSoundsFactory, initialized: bool)
 method isInitialized*(this: BaseSoundsFactory): bool {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBaseSoundsFactory(this: BaseSoundsFactory) =
     this.initialized = false

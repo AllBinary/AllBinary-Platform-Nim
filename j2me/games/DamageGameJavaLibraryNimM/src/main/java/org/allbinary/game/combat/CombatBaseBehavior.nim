@@ -35,6 +35,7 @@ method getDestroyableBaseBehavior*(this: CombatBaseBehavior): DestroyableBaseBeh
 method isReadyForExplosion*(this: CombatBaseBehavior): bool {.base, discardable.}
 method setReadyForExplosion*(this: CombatBaseBehavior, readyForExplosion: bool) {.base.}
 
+
 var CombatBaseBehavior_NULL_COMBAT_BEHAVIORValue: CombatBaseBehavior
 var CombatBaseBehavior_NULL_COMBAT_BEHAVIORSet = false
 proc NULL_COMBAT_BEHAVIOR*(t: typedesc[CombatBaseBehavior]): CombatBaseBehavior =
@@ -42,6 +43,7 @@ proc NULL_COMBAT_BEHAVIOR*(t: typedesc[CombatBaseBehavior]): CombatBaseBehavior 
         CombatBaseBehavior_NULL_COMBAT_BEHAVIORSet = true
         CombatBaseBehavior_NULL_COMBAT_BEHAVIORValue = newCombatBaseBehavior(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance())
     CombatBaseBehavior_NULL_COMBAT_BEHAVIORValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCombatBaseBehavior(this: CombatBaseBehavior) =
@@ -70,4 +72,9 @@ method isReadyForExplosion*(this: CombatBaseBehavior): bool {.base, discardable.
 
 method setReadyForExplosion*(this: CombatBaseBehavior, readyForExplosion: bool) {.base.} =
         this.readyForExplosion = readyForExplosion
+
+when defined(jStaticCheck):
+    proc jStaticCheckCombatBaseBehavior() {.used.} =
+        discard CombatBaseBehavior.NULL_COMBAT_BEHAVIOR
+
 

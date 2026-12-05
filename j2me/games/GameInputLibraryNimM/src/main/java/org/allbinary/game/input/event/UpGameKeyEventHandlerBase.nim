@@ -41,6 +41,23 @@ method removeListener*(this: UpGameKeyEventHandlerBase, eventListenerInterface: 
 method fireEvent*(this: UpGameKeyEventHandlerBase, eventObject: AllBinaryEventObject)
 method process*(this: UpGameKeyEventHandlerBase, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
 method toString*(this: UpGameKeyEventHandlerBase): string {.discardable.}
+
+var UpGameKeyEventHandlerBase_TOTAL_LISTENERSValue: string
+var UpGameKeyEventHandlerBase_TOTAL_LISTENERSSet = false
+proc TOTAL_LISTENERSPrivate*(t: typedesc[UpGameKeyEventHandlerBase]): string =
+    if not UpGameKeyEventHandlerBase_TOTAL_LISTENERSSet:
+        UpGameKeyEventHandlerBase_TOTAL_LISTENERSSet = true
+        UpGameKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
+    UpGameKeyEventHandlerBase_TOTAL_LISTENERSValue
+
+var UpGameKeyEventHandlerBase_LISTENER_LABELValue: string
+var UpGameKeyEventHandlerBase_LISTENER_LABELSet = false
+proc LISTENER_LABELPrivate*(t: typedesc[UpGameKeyEventHandlerBase]): string =
+    if not UpGameKeyEventHandlerBase_LISTENER_LABELSet:
+        UpGameKeyEventHandlerBase_LISTENER_LABELSet = true
+        UpGameKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
+    UpGameKeyEventHandlerBase_LISTENER_LABELValue
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
@@ -52,20 +69,6 @@ export GameKeyEventModule
 import org/allbinary/game/input/event/UpGameKeyEventListenerInterface as UpGameKeyEventListenerInterfaceModule
 export UpGameKeyEventListenerInterfaceModule
 
-var UpGameKeyEventHandlerBase_TOTAL_LISTENERSValue: string
-var UpGameKeyEventHandlerBase_TOTAL_LISTENERSSet = false
-proc TOTAL_LISTENERS*(t: typedesc[UpGameKeyEventHandlerBase]): string =
-    if not UpGameKeyEventHandlerBase_TOTAL_LISTENERSSet:
-        UpGameKeyEventHandlerBase_TOTAL_LISTENERSSet = true
-        UpGameKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
-    UpGameKeyEventHandlerBase_TOTAL_LISTENERSValue
-var UpGameKeyEventHandlerBase_LISTENER_LABELValue: string
-var UpGameKeyEventHandlerBase_LISTENER_LABELSet = false
-proc LISTENER_LABEL*(t: typedesc[UpGameKeyEventHandlerBase]): string =
-    if not UpGameKeyEventHandlerBase_LISTENER_LABELSet:
-        UpGameKeyEventHandlerBase_LISTENER_LABELSet = true
-        UpGameKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
-    UpGameKeyEventHandlerBase_LISTENER_LABELValue
 
 # Java field initializers run after the base initializer
 proc initFieldsUpGameKeyEventHandlerBase(this: UpGameKeyEventHandlerBase) =
@@ -117,7 +120,7 @@ method toString*(this: UpGameKeyEventHandlerBase): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
         let size: int32 = this.list.size()
         stringBuffer.append(procCall BasicEventHandler(this).toString())
-        stringBuffer.append(UpGameKeyEventHandlerBase.TOTAL_LISTENERS)
+        stringBuffer.append(UpGameKeyEventHandlerBase.TOTAL_LISTENERSPrivate)
         stringBuffer.appendint(size)
         block:
             var index: int32 = 0
@@ -125,7 +128,7 @@ method toString*(this: UpGameKeyEventHandlerBase): string {.discardable.} =
                 defer: index = index +% 1
                 try:
                     var eventListenerInterface: EventListenerInterface = EventListenerInterface(JObject(this.list.get(index)))
-                    stringBuffer.append(UpGameKeyEventHandlerBase.LISTENER_LABEL)
+                    stringBuffer.append(UpGameKeyEventHandlerBase.LISTENER_LABELPrivate)
                     stringBuffer.append(eventListenerInterface.toString())
                 except CatchableError as jcaught:
                     let e = jToException(jcaught)

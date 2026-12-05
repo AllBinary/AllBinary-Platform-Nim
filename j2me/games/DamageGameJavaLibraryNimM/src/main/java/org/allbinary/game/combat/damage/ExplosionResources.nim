@@ -29,6 +29,7 @@ proc newExplosionResources*(): ExplosionResources
 proc initExplosionResources*(this: ExplosionResources)
 proc getInstance*(t: typedesc[ExplosionResources]): ExplosionResources {.discardable.}
 
+
 var ExplosionResources_instanceValue: ExplosionResources
 var ExplosionResources_instanceSet = false
 proc instance*(t: typedesc[ExplosionResources]): ExplosionResources =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[ExplosionResources]): ExplosionResources =
         ExplosionResources_instanceSet = true
         ExplosionResources_instanceValue = newExplosionResources()
     ExplosionResources_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsExplosionResources(this: ExplosionResources) =
@@ -55,4 +57,10 @@ proc initExplosionResources*(this: ExplosionResources) =
 proc newExplosionResources*(): ExplosionResources =
     result = ExplosionResources()
     initExplosionResources(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckExplosionResources() {.used.} =
+        discard ExplosionResources.getInstance()
+        discard ExplosionResources.instance
+
 

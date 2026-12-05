@@ -1,57 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import android/media/MediaPlayer as MediaPlayerModule
+export MediaPlayerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-import time
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    MediaPlayerUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newMediaPlayerUtil*(): MediaPlayerUtil
+proc getInstance*(t: typedesc[MediaPlayerUtil]): MediaPlayerUtil {.discardable.}
+method waitForMediaPlayer*(this: MediaPlayerUtil, mediaPlayer: MediaPlayer) {.base.}
 
 
-class MediaPlayerUtil:
-    instance: MediaPlayerUtil = None
+var MediaPlayerUtil_instanceValue: MediaPlayerUtil
+var MediaPlayerUtil_instanceSet = false
+proc instance*(t: typedesc[MediaPlayerUtil]): MediaPlayerUtil =
+    if not MediaPlayerUtil_instanceSet:
+        MediaPlayerUtil_instanceSet = true
+        MediaPlayerUtil_instanceValue = newMediaPlayerUtil()
+    MediaPlayerUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsMediaPlayerUtil(this: MediaPlayerUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    @staticmethod
-    def getInstance() -> MediaPlayerUtil:
+proc initMediaPlayerUtil*(this: MediaPlayerUtil) =
+    this.initFieldsMediaPlayerUtil()
+
+proc newMediaPlayerUtil*(): MediaPlayerUtil =
+    result = MediaPlayerUtil()
+    initMediaPlayerUtil(result)
+
+proc getInstance*(t: typedesc[MediaPlayerUtil]): MediaPlayerUtil {.discardable.} =
         return MediaPlayerUtil.instance
-    
 
-    # throws Exception
-    def waitForMediaPlayer(self, mediaPlayer: MediaPlayer) -> None:
-        from android.media.MediaPlayer import MediaPlayer
-        MESSAGE: str = "Not Stopped Waiting"
-        METHOD_NAME: str = "wait"
-        index: int = 0
+method waitForMediaPlayer*(this: MediaPlayerUtil, mediaPlayer: MediaPlayer) {.base.} =
+        let MESSAGE: string = "Not Stopped Waiting"
+        let METHOD_NAME: string = "wait"
+        var index: int32 = 0
         while mediaPlayer.isPlaying() and index < 50:
-            self.logUtil.putF(MESSAGE, self, METHOD_NAME)
-            time.sleep((100) / 1000)
-            index += 1
-# from android.media.MediaPlayer import MediaPlayer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+            this.logUtil.putF(MESSAGE, this, METHOD_NAME)
+            JThread.sleep(100)
+            index = index +% 1
 
+when defined(jStaticCheck):
+    proc jStaticCheckMediaPlayerUtil() {.used.} =
+        discard MediaPlayerUtil.getInstance()
+        discard MediaPlayerUtil.instance
 
-def _MediaPlayerUtil_instance() -> object:
-    return MediaPlayerUtil()
-
-lazy_static(MediaPlayerUtil, "instance", _MediaPlayerUtil_instance)
 

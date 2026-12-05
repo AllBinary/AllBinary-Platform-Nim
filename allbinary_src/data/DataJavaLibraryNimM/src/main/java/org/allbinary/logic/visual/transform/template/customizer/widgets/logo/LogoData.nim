@@ -1,44 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LogoData* = ref object of JObject
+        NAME*: string
+        IMAGEPATH*: string
+        IMAGEFILENAME*: string
+        IMAGE*: string
+
+proc newLogoData*(): LogoData
+proc initLogoData*(this: LogoData)
+proc getInstance*(t: typedesc[LogoData]): LogoData {.discardable.}
 
 
-class LogoData:
-    instance: LogoData = None
+var LogoData_instanceValue: LogoData
+var LogoData_instanceSet = false
+proc instance*(t: typedesc[LogoData]): LogoData =
+    if not LogoData_instanceSet:
+        LogoData_instanceSet = true
+        LogoData_instanceValue = newLogoData()
+    LogoData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "LOGO_NAME"
-        self.IMAGEPATH: str = "LOGO_IMAGE_PATH"
-        self.IMAGEFILENAME: str = "LOGO_IMAGE_FILE_NAME"
-        self.IMAGE: str = "LOGO_IMAGE"
-    
 
-    @staticmethod
-    def getInstance() -> LogoData:
+# Java field initializers run after the base initializer
+proc initFieldsLogoData(this: LogoData) =
+    this.NAME = "LOGO_NAME"
+    this.IMAGEPATH = "LOGO_IMAGE_PATH"
+    this.IMAGEFILENAME = "LOGO_IMAGE_FILE_NAME"
+    this.IMAGE = "LOGO_IMAGE"
+    discard
+
+proc getInstance*(t: typedesc[LogoData]): LogoData {.discardable.} =
         return LogoData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initLogoData*(this: LogoData) =
+        this.initFieldsLogoData()
+        discard
 
+proc newLogoData*(): LogoData =
+    result = LogoData()
+    initLogoData(result)
 
-def _LogoData_instance() -> object:
-    return LogoData()
+when defined(jStaticCheck):
+    proc jStaticCheckLogoData() {.used.} =
+        discard LogoData.getInstance()
+        discard LogoData.instance
 
-lazy_static(LogoData, "instance", _LogoData_instance)
 

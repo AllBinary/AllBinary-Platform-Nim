@@ -56,3 +56,9 @@ method `div`*(this: FixedPoint, a: int32, b: int32): int32 {.base, discardable.}
 method toInt*(this: FixedPoint, fixed: int32): int32 {.base, discardable.} =
         return ashr(fixed, 16)
 
+when defined(jStaticCheck):
+    proc jStaticCheckFixedPoint() {.used.} =
+        discard FixedPoint.getInstance()
+        discard FixedPoint.instance
+
+

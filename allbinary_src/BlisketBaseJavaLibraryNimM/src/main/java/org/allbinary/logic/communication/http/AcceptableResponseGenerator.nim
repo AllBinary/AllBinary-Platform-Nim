@@ -1,70 +1,96 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AcceptableResponseGenerator* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newAcceptableResponseGenerator*(): AcceptableResponseGenerator
+proc initAcceptableResponseGenerator*(this: AcceptableResponseGenerator)
+proc getInstance*(t: typedesc[AcceptableResponseGenerator]): AcceptableResponseGenerator {.discardable.}
+method get*(this: AcceptableResponseGenerator, httpServletRequest: HttpServletRequest): string {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/http/AcceptableResponseUtil as AcceptableResponseUtilModule
+export AcceptableResponseUtilModule
+
+var AcceptableResponseGenerator_instanceValue: AcceptableResponseGenerator
+var AcceptableResponseGenerator_instanceSet = false
+proc instance*(t: typedesc[AcceptableResponseGenerator]): AcceptableResponseGenerator =
+    if not AcceptableResponseGenerator_instanceSet:
+        AcceptableResponseGenerator_instanceSet = true
+        AcceptableResponseGenerator_instanceValue = newAcceptableResponseGenerator()
+    AcceptableResponseGenerator_instanceValue
 
 
-class AcceptableResponseGenerator:
-    instance: AcceptableResponseGenerator = None
+# Java field initializers run after the base initializer
+proc initFieldsAcceptableResponseGenerator(this: AcceptableResponseGenerator) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> AcceptableResponseGenerator:
+proc getInstance*(t: typedesc[AcceptableResponseGenerator]): AcceptableResponseGenerator {.discardable.} =
         return AcceptableResponseGenerator.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAcceptableResponseGenerator*(this: AcceptableResponseGenerator) =
+        this.initFieldsAcceptableResponseGenerator()
+        discard
 
-    # throws Exception
-    def get(self, httpServletRequest: HttpServletRequest) -> str:
-        from org.allbinary.logic.communication.http.AcceptableResponseUtil import AcceptableResponseUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
+proc newAcceptableResponseGenerator*(): AcceptableResponseGenerator =
+    result = AcceptableResponseGenerator()
+    initAcceptableResponseGenerator(result)
+
+method get*(this: AcceptableResponseGenerator, httpServletRequest: HttpServletRequest): string {.base, discardable.} =
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
         try:
-            acceptableResponseUtil: AcceptableResponseUtil = AcceptableResponseUtil.getInstance()
-            acceptable: str = httpServletRequest.getHeader("accept")
-            result: str = acceptableResponseUtil.getTagName(0)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTP):
-                self.logUtil.putF("Request Type: " + acceptable, self, commonStrings.GET)
-            if acceptable is not None:
-                size: int = acceptableResponseUtil.size()
-                for index in range(0, size):
-                    if ((acceptable > acceptableResponseUtil.get(index)) - (acceptable < acceptableResponseUtil.get(index))) == 0:
-                        result = acceptableResponseUtil.getTagName(index)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTP):
-                self.logUtil.putF("Response Type: " + result, self, commonStrings.GET)
-            return result
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().HTTPERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET, e)
+            var acceptableResponseUtil: AcceptableResponseUtil = AcceptableResponseUtil.getInstance()
+            var acceptable: string = httpServletRequest.getHeader("accept")
+            var jresult: string = acceptableResponseUtil.getTagName(0)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP):
+                this.logUtil.putF(jstr("Request Type: ") & jstr(acceptable), this, commonStrings.GET)
+            if (not jIsNil(acceptable)):
+                var size: int32 = acceptableResponseUtil.size()
+                block:
+                    var index: int32 = 0
+                    while index < size:
+                        defer: index = index +% 1
+                        if jCompareTo(acceptable, acceptableResponseUtil.get(index)) == 0:
+                            jresult = acceptableResponseUtil.getTagName(index)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP):
+                this.logUtil.putF(jstr("Response Type: ") & jstr(jresult), this, commonStrings.GET)
+            return jresult
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET, e)
             raise e
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckAcceptableResponseGenerator() {.used.} =
+        discard AcceptableResponseGenerator.getInstance()
+        discard AcceptableResponseGenerator.instance
 
-def _AcceptableResponseGenerator_instance() -> object:
-    return AcceptableResponseGenerator()
-
-lazy_static(AcceptableResponseGenerator, "instance", _AcceptableResponseGenerator_instance)
 

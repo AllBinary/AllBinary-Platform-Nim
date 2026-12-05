@@ -1,94 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package taghelpers.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/taghelpers/ModifyTable as ModifyTableModule
+export ModifyTableModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpInterface as TransformInfoHttpInterfaceModule
+export TransformInfoHttpInterfaceModule
 
-from admin.taghelpers.ModifyTable import ModifyTable
+type
+    TransformInfoRequestHelper* = ref object of ModifyTable
+        logUtil*: LogUtil
+        transformInfoInterface*: TransformInfoHttpInterface
+
+proc newTransformInfoRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoRequestHelper
+proc initTransformInfoRequestHelper*(this: TransformInfoRequestHelper, propertiesHashMap: HashMap, pageContext: PageContext)
+method update*(this: TransformInfoRequestHelper): string {.discardable.}
+method insert*(this: TransformInfoRequestHelper): string {.discardable.}
+method delete*(this: TransformInfoRequestHelper): string {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/transform/info/TransformInfoEntityBuilder as TransformInfoEntityBuilderModule
+export TransformInfoEntityBuilderModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpStoreNoManipulation as TransformInfoHttpStoreNoManipulationModule
+export TransformInfoHttpStoreNoManipulationModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class TransformInfoRequestHelper(ModifyTable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.transformInfoInterface: TransformInfoHttpInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoRequestHelper(this: TransformInfoRequestHelper) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreNoManipulation import TransformInfoHttpStoreNoManipulation
-        super().__init__()
-        self._init_fields()
-        self.transformInfoInterface = TransformInfoHttpStoreNoManipulation(propertiesHashMap, pageContext)
-    
+proc initTransformInfoRequestHelper*(this: TransformInfoRequestHelper, propertiesHashMap: HashMap, pageContext: PageContext) =
+        initModifyTable(this)
+        this.initFieldsTransformInfoRequestHelper()
+        this.transformInfoInterface = newTransformInfoHttpStoreNoManipulation(propertiesHashMap, pageContext)
 
-    def update(self) -> str:
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
+proc newTransformInfoRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoRequestHelper =
+    result = TransformInfoRequestHelper()
+    initTransformInfoRequestHelper(result, propertiesHashMap, pageContext)
+
+method update*(this: TransformInfoRequestHelper): string {.discardable.} =
         try:
-            success: str = "Updated Successfully"
-            hashMapData: HashMap = self.transformInfoInterface.toHashMap()
+            var success: string = "Updated Successfully"
+            var hashMapData: HashMap = this.transformInfoInterface.toHashMap()
             TransformInfoEntityBuilder.getInstance().update(hashMapData)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "update()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "update()")
             return success
-        except Exception as e:
-            error: str = "Failed to update storefronts table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to update storefronts table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
             return error
-    
 
-    def insert(self) -> str:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
+method insert*(this: TransformInfoRequestHelper): string {.discardable.} =
         try:
-            success: str = "Added TransformInfo Successfully"
-            values: BasicArrayList = self.transformInfoInterface.toVector()
+            var success: string = "Added TransformInfo Successfully"
+            var values: BasicArrayList = this.transformInfoInterface.toVector()
             TransformInfoEntityBuilder.getInstance().insert(values)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "insert()")
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "insert()")
             return success
-        except Exception as e:
-            error: str = "Failed to add storefronts table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "insert()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to add storefronts table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
             return error
-    
 
-    def delete(self) -> str:
-        from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
+method delete*(this: TransformInfoRequestHelper): string {.discardable.} =
         try:
-            success: str = "Delete Successfully"
-            TransformInfoEntityBuilder.getInstance().delete(self.transformInfoInterface.getKey())
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS):
-                self.logUtil.putF(success, self, "delete()")
+            var success: string = "Delete Successfully"
+            TransformInfoEntityBuilder.getInstance().delete(jstr(this.transformInfoInterface.getKey()))
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
+                this.logUtil.putF(success, this, "delete()")
             return success
-        except Exception as e:
-            error: str = "Failed to delete storefronts table"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            var error: string = "Failed to delete storefronts table"
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
             return error
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder import TransformInfoEntityBuilder
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreNoManipulation import TransformInfoHttpStoreNoManipulation
 
+when declared(newTransformInfoRequestHelperHook2):
+    newTransformInfoRequestHelperHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): ModifyTable = newTransformInfoRequestHelper(propertiesHashMap, pageContext)
 

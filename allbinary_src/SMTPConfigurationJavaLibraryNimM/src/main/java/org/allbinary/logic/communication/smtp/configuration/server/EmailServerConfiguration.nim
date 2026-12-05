@@ -1,116 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.configuration.server
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationInterface as EmailServerConfigurationInterfaceModule
+export EmailServerConfigurationInterfaceModule
 
-from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface import EmailServerConfigurationInterface
+type
+    EmailServerConfiguration* = ref object of EmailServerConfigurationInterface
+        logUtil*: LogUtil
+        accountName*: string
+        password*: string
+        smtpServer*: string
+
+proc newEmailServerConfiguration*(): EmailServerConfiguration
+proc newEmailServerConfiguration*(hashMap: HashMap): EmailServerConfiguration
+proc newEmailServerConfiguration*(account: string, password: string, server: string): EmailServerConfiguration
+proc initEmailServerConfiguration*(this: EmailServerConfiguration)
+proc initEmailServerConfiguration*(this: EmailServerConfiguration, hashMap: HashMap)
+proc initEmailServerConfiguration*(this: EmailServerConfiguration, account: string, password: string, server: string)
+method setSmtpServer*(this: EmailServerConfiguration, value: string)
+method getSmtpServer*(this: EmailServerConfiguration): string {.discardable.}
+method getAccountName*(this: EmailServerConfiguration): string {.discardable.}
+method setAccountName*(this: EmailServerConfiguration, accountName: string)
+method getPassword*(this: EmailServerConfiguration): string {.discardable.}
+method setPassword*(this: EmailServerConfiguration, password: string)
+method log*(this: EmailServerConfiguration)
+method toString*(this: EmailServerConfiguration): string {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationData as EmailServerConfigurationDataModule
+export EmailServerConfigurationDataModule
 
 
-class EmailServerConfiguration(EmailServerConfigurationInterface):
+# Java field initializers run after the base initializer
+proc initFieldsEmailServerConfiguration(this: EmailServerConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.accountName = ""
+    this.password = ""
+    this.smtpServer = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.accountName: str = None
-        self.password: str = None
-        self.smtpServer: str = None
+proc initEmailServerConfiguration*(this: EmailServerConfiguration) =
+        this.initFieldsEmailServerConfiguration()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
+        this.setSmtpServer(StringUtil.getInstance().EMPTY_STRING)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-    
+proc newEmailServerConfiguration*(): EmailServerConfiguration =
+    result = EmailServerConfiguration()
+    initEmailServerConfiguration(result)
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-        self.setSmtpServer(StringUtil.getInstance().EMPTY_STRING)
-    
+proc initEmailServerConfiguration*(this: EmailServerConfiguration, hashMap: HashMap) =
+        this.initFieldsEmailServerConfiguration()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
+        this.setAccountName(jstr(hashMap.get(EmailServerConfigurationData.ACCOUNT)))
+        this.setPassword(jstr(hashMap.get(EmailServerConfigurationData.PASSWORD)))
+        this.setSmtpServer(jstr(hashMap.get(EmailServerConfigurationData.SERVER)))
+        this.log()
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
-        from org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData import EmailServerConfigurationData
-        from java.util.HashMap import HashMap
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.START, self, "EmailServerConfiguration(HashMap)")
-        self.setAccountName(hashMap.get(EmailServerConfigurationData.ACCOUNT))
-        self.setPassword(hashMap.get(EmailServerConfigurationData.PASSWORD))
-        self.setSmtpServer(hashMap.get(EmailServerConfigurationData.SERVER))
-        self.log()
-    
+proc newEmailServerConfiguration*(hashMap: HashMap): EmailServerConfiguration =
+    result = EmailServerConfiguration()
+    initEmailServerConfiguration(result, hashMap)
 
-    def _constructor3(self, account: str, password: str, server: str) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.START, self, "EmailServerConfiguration(HashMap)")
-        self.setAccountName(account)
-        self.setPassword(password)
-        self.setSmtpServer(server)
-        self.log()
-    
+proc initEmailServerConfiguration*(this: EmailServerConfiguration, account: string, password: string, server: string) =
+        this.initFieldsEmailServerConfiguration()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
+        this.setAccountName(account)
+        this.setPassword(password)
+        this.setSmtpServer(server)
+        this.log()
 
-    def setSmtpServer(self, value: str) -> None:
-        self.smtpServer = value
-    
+proc newEmailServerConfiguration*(account: string, password: string, server: string): EmailServerConfiguration =
+    result = EmailServerConfiguration()
+    initEmailServerConfiguration(result, account, password, server)
 
-    def getSmtpServer(self) -> str:
-        return self.smtpServer
-    
+method setSmtpServer*(this: EmailServerConfiguration, value: string) =
+        this.smtpServer = value
 
-    def getAccountName(self) -> str:
-        return self.accountName
-    
+method getSmtpServer*(this: EmailServerConfiguration): string {.discardable.} =
+        return this.smtpServer
 
-    def setAccountName(self, accountName: str) -> None:
-        self.accountName = accountName
-    
+method getAccountName*(this: EmailServerConfiguration): string {.discardable.} =
+        return this.accountName
 
-    def getPassword(self) -> str:
-        return self.password
-    
+method setAccountName*(this: EmailServerConfiguration, accountName: string) =
+        this.accountName = accountName
 
-    def setPassword(self, password: str) -> None:
-        self.password = password
-    
+method getPassword*(this: EmailServerConfiguration): string {.discardable.} =
+        return this.password
 
-    def log(self) -> None:
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING):
-            self.logUtil.putF(str(self), self, "EmailServerConfiguration")
-    
+method setPassword*(this: EmailServerConfiguration, password: string) =
+        this.password = password
 
-    def toString(self) -> str:
-        return "Email Server Configuration:\n" + "Smtp Server: \n" + str(self.getSmtpServer()) + "\nAccount Name: " + str(self.getAccountName()) + "\nPassword: " + str(self.getPassword())
+method log*(this: EmailServerConfiguration) =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
+            this.logUtil.putF(this.toString(), this, "EmailServerConfiguration")
 
-    def __str__(self) -> str:
-        return self.toString()
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method toString*(this: EmailServerConfiguration): string {.discardable.} =
+        return jstr(jstr(jstr(jstr(jstr(jstr("Email Server Configuration:\n") & jstr("Smtp Server: \n")) & jstr(this.getSmtpServer())) & jstr("\nAccount Name: ")) & jstr(this.getAccountName())) & jstr("\nPassword: ")) & jstr(this.getPassword())
 

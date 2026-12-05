@@ -30,6 +30,7 @@ proc getInstance*(t: typedesc[DisposalUtil]): DisposalUtil {.discardable.}
 method disposeImage*(this: DisposalUtil, image: Image) {.base.}
 method disposeResource*(this: DisposalUtil, resource: Resource) {.base.}
 
+
 var DisposalUtil_instanceValue: DisposalUtil
 var DisposalUtil_instanceSet = false
 proc instance*(t: typedesc[DisposalUtil]): DisposalUtil =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[DisposalUtil]): DisposalUtil =
         DisposalUtil_instanceSet = true
         DisposalUtil_instanceValue = newDisposalUtil()
     DisposalUtil_instanceValue
+
 
 proc initDisposalUtil*(this: DisposalUtil) =
     discard
@@ -54,4 +56,10 @@ method disposeImage*(this: DisposalUtil, image: Image) {.base.} =
 method disposeResource*(this: DisposalUtil, resource: Resource) {.base.} =
         if (not resource.isDisposed()):
             resource.dispose()
+
+when defined(jStaticCheck):
+    proc jStaticCheckDisposalUtil() {.used.} =
+        discard DisposalUtil.getInstance()
+        discard DisposalUtil.instance
+
 

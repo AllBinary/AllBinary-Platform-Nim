@@ -103,3 +103,9 @@ method update*(this: ChoiceGroupImageUtil, graphics: Graphics) {.base.} =
                     preResourceImageUtil.update(graphics, imageArray[index])
         choiceGroupFactory.init(imageArray)
 
+when defined(jStaticCheck):
+    proc jStaticCheckChoiceGroupImageUtil() {.used.} =
+        discard ChoiceGroupImageUtil.getInstance()
+        discard ChoiceGroupImageUtil.instance
+
+

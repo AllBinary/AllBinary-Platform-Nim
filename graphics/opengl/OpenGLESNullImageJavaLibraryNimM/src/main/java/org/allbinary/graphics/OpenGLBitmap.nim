@@ -17,6 +17,7 @@ method setPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stri
 method recycle*(this: OpenGLBitmap) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLBitmap(this: OpenGLBitmap) =
     

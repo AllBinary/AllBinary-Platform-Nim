@@ -38,6 +38,7 @@ method setToggleAds*(this: AdConfiguration, showAds: bool) {.base.}
 method isShowAds*(this: AdConfiguration): bool {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAdConfiguration(this: AdConfiguration) =
     

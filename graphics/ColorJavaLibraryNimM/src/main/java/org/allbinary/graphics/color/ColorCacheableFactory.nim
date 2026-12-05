@@ -1,34 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/cache/CacheableInterface as CacheableInterfaceModule
+export CacheableInterfaceModule
+import org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface as CacheableInterfaceFactoryInterfaceModule
+export CacheableInterfaceFactoryInterfaceModule
 
-from org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface import CacheableInterfaceFactoryInterface
+type
+    ColorCacheableFactory* = ref object of CacheableInterfaceFactoryInterface
+
+proc newColorCacheableFactory*(): ColorCacheableFactory
+proc initColorCacheableFactory*(this: ColorCacheableFactory)
+method getInstance*(this: ColorCacheableFactory, key: JObject): CacheableInterface {.discardable.}
+
+import org/allbinary/graphics/color/ColorCacheable as ColorCacheableModule
+export ColorCacheableModule
 
 
-class ColorCacheableFactory(CacheableInterfaceFactoryInterface):
-    
+proc initColorCacheableFactory*(this: ColorCacheableFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newColorCacheableFactory*(): ColorCacheableFactory =
+    result = ColorCacheableFactory()
+    initColorCacheableFactory(result)
 
-    def getInstance(self, key: object) -> CacheableInterface:
-        from org.allbinary.graphics.color.ColorCacheable import ColorCacheable
-        from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
-        return ColorCacheable(key)
-# from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
-
+method getInstance*(this: ColorCacheableFactory, key: JObject): CacheableInterface {.discardable.} =
+        return newColorCacheable(key)
 

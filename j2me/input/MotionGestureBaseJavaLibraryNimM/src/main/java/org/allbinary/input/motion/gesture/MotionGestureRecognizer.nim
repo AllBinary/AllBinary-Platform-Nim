@@ -53,6 +53,7 @@ method processDraggedMotionEvent*(this: MotionGestureRecognizer, current: GPoint
 method processMovedMotionEvent*(this: MotionGestureRecognizer, current: GPoint, deviceId: int32, button: int32): bool {.base, discardable.}
 method processScrolledMotionEvent*(this: MotionGestureRecognizer, current: GPoint, deviceId: int32, button: int32): bool {.base, discardable.}
 method getMotionGesturesHandler*(this: MotionGestureRecognizer): BasicMotionGesturesHandler {.base, discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration as MotionGestureConfigurationModule
@@ -149,23 +150,27 @@ method processDraggedMotionEvent*(this: MotionGestureRecognizer, current: GPoint
         if absGradient > jtan(jtoRadians(diagonalToleranceHigher)):
             if this.line.getDeltaY() > 0.0:
                 newMotionGesture = touchMotionGestureFactory.UP
+                discard
             else:
                 newMotionGesture = touchMotionGestureFactory.DOWN
         else:
             if absGradient < jtan(jtoRadians(diagonalToleranceLower)):
                 if this.line.getDeltaX() > 0.0:
                     newMotionGesture = touchMotionGestureFactory.LEFT
+                    discard
                 else:
                     newMotionGesture = touchMotionGestureFactory.RIGHT
             else:
                 if gradient > 0.0:
                     if this.line.getDeltaX() > 0.0:
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_UP_LEFT
+                        discard
                     else:
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_DOWN_RIGHT
                 else:
                     if this.line.getDeltaX() > 0.0:
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_DOWN_LEFT
+                        discard
                     else:
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_UP_RIGHT
         this.previous = current
@@ -188,6 +193,7 @@ method processScrolledMotionEvent*(this: MotionGestureRecognizer, current: GPoin
         var newMotionGesture: MotionGestureInput = touchMotionGestureFactory.NO_MOTION
         if button > 0:
             newMotionGesture = touchMotionGestureFactory.SCROLL_UP
+            discard
         elif button < 0:
             newMotionGesture = touchMotionGestureFactory.SCROLL_DOWN
         let event: MotionGestureEvent = this.motionEventCircularPool.getInstance(newMotionGesture)

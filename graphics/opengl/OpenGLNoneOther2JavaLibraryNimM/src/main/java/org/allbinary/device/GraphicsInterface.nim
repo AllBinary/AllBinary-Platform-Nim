@@ -25,6 +25,9 @@ export FontDebugBaseModule
 type
     GraphicsInterface* = ref object of JObject
 
+proc newGraphicsInterface*(): GraphicsInterface = GraphicsInterface()
+
+
 
 method setFontDebug*(this: GraphicsInterface, font: Font, fontDebug: FontDebugBase) {.base.} =
         raise newJException("AbstractMethodError", "setFontDebug")

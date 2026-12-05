@@ -46,3 +46,9 @@ proc newWaypointInfoHudPaintableSingleton*(): WaypointInfoHudPaintableSingleton 
 proc getInstance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoHudPaintable {.discardable.} =
         return WaypointInfoHudPaintableSingleton.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckWaypointInfoHudPaintableSingleton() {.used.} =
+        discard WaypointInfoHudPaintableSingleton.getInstance()
+        discard WaypointInfoHudPaintableSingleton.instance
+
+

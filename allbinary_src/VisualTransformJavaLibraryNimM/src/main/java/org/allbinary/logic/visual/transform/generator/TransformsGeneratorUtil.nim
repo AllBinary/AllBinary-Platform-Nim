@@ -1,99 +1,119 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.generator
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface as TransformInfoObjectConfigInterfaceModule
+export TransformInfoObjectConfigInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformsGeneratorUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newTransformsGeneratorUtil*(): TransformsGeneratorUtil
+proc initTransformsGeneratorUtil*(this: TransformsGeneratorUtil)
+proc getInstance*(t: typedesc[TransformsGeneratorUtil]): TransformsGeneratorUtil {.discardable.}
+method generateComponentsFromObjectConfig*(this: TransformsGeneratorUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, group: string): string {.base, discardable.}
+method generateComponentsFromObjectConfig*(this: TransformsGeneratorUtil, abeClientInformation: AbeClientInformationInterface, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface, transformInfoInterface: TransformInfoInterface, group: string): string {.base, discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/info/TransformInfoDomNode as TransformInfoDomNodeModule
+export TransformInfoDomNodeModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/generator/TransformGeneratorUtil as TransformGeneratorUtilModule
+export TransformGeneratorUtilModule
+
+var TransformsGeneratorUtil_instanceValue: TransformsGeneratorUtil
+var TransformsGeneratorUtil_instanceSet = false
+proc instance*(t: typedesc[TransformsGeneratorUtil]): TransformsGeneratorUtil =
+    if not TransformsGeneratorUtil_instanceSet:
+        TransformsGeneratorUtil_instanceSet = true
+        TransformsGeneratorUtil_instanceValue = newTransformsGeneratorUtil()
+    TransformsGeneratorUtil_instanceValue
 
 
-class TransformsGeneratorUtil:
-    instance: TransformsGeneratorUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformsGeneratorUtil(this: TransformsGeneratorUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> TransformsGeneratorUtil:
+proc getInstance*(t: typedesc[TransformsGeneratorUtil]): TransformsGeneratorUtil {.discardable.} =
         return TransformsGeneratorUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initTransformsGeneratorUtil*(this: TransformsGeneratorUtil) =
+        this.initFieldsTransformsGeneratorUtil()
+        discard
 
-    # throws Exception
-    def generateComponentsFromObjectConfig(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, group: str) -> str:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Started Group: " + group, self, "generateComponentsFromObjectConfig(2)")
-        transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
-        result: str = self.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("End Group: " + group, self, "generateComponentsFromObjectConfig(2)")
-        return result
-    
+proc newTransformsGeneratorUtil*(): TransformsGeneratorUtil =
+    result = TransformsGeneratorUtil()
+    initTransformsGeneratorUtil(result)
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def generateComponentsFromObjectConfig(self, abeClientInformation: AbeClientInformationInterface, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface, transformInfoInterface: TransformInfoInterface, group: str) -> str:
-        from org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil import TransformGeneratorUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoDomNode import TransformInfoDomNode
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Started Group: " + group, self, "generateComponentsFromObjectConfig()")
-        transformInfoObjectConfigComponentVector: BasicArrayList = transformInfoObjectConfigInterface.getTransformsGroup(group)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            stringBuffer: StringMaker = StringMaker()
+method generateComponentsFromObjectConfig*(this: TransformsGeneratorUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, group: string): string {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Started Group: ") & jstr(group), this, "generateComponentsFromObjectConfig(2)")
+        var transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
+        var jresult: string = this.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("End Group: ") & jstr(group), this, "generateComponentsFromObjectConfig(2)")
+        return jresult
+
+method generateComponentsFromObjectConfig*(this: TransformsGeneratorUtil, abeClientInformation: AbeClientInformationInterface, transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface, transformInfoInterface: TransformInfoInterface, group: string): string {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Started Group: ") & jstr(group), this, "generateComponentsFromObjectConfig()")
+        var transformInfoObjectConfigComponentVector: BasicArrayList = transformInfoObjectConfigInterface.getTransformsGroup(group)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Processing ")
             stringBuffer.appendint(transformInfoObjectConfigComponentVector.size())
             stringBuffer.append(" Components Group: ")
             stringBuffer.append(group)
-            self.logUtil.putF(str(stringBuffer), self, "generateComponentsFromObjectConfig()")
+            this.logUtil.putF(stringBuffer.toString(), this, "generateComponentsFromObjectConfig()")
         if transformInfoObjectConfigComponentVector.size() < 1:
-            raise Exception("No Pages Generated For Template.")
-        size: int = transformInfoObjectConfigComponentVector.size()
-        for index in range(0, size):
-            transformInfoObjectConfigComponent: TransformInfoDomNode = transformInfoObjectConfigComponentVector.get(index)
-            TransformGeneratorUtil.getInstance().generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Done Group: " + group, self, "generateComponentsFromObjectConfig()")
-        stringBuffer: StringMaker = StringMaker()
+            raise newJException("Exception", "No Pages Generated For Template.")
+        let size: int32 = transformInfoObjectConfigComponentVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var transformInfoObjectConfigComponent: TransformInfoDomNode = TransformInfoDomNode(JObject(transformInfoObjectConfigComponentVector.get(index)))
+                TransformGeneratorUtil.getInstance().generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface)
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Done Group: ") & jstr(group), this, "generateComponentsFromObjectConfig()")
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("<!-- Generated all template views successfully for View: ")
         stringBuffer.append(transformInfoInterface.getName())
         stringBuffer.append("-->")
-        return str(stringBuffer)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoDomNode import TransformInfoDomNode
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
+        return stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckTransformsGeneratorUtil() {.used.} =
+        discard TransformsGeneratorUtil.getInstance()
+        discard TransformsGeneratorUtil.instance
 
-def _TransformsGeneratorUtil_instance() -> object:
-    return TransformsGeneratorUtil()
-
-lazy_static(TransformsGeneratorUtil, "instance", _TransformsGeneratorUtil_instance)
 

@@ -67,6 +67,7 @@ method getFrame*(this: RotationAnimation): int32 {.discardable.}
 method getSize*(this: RotationAnimation): int32 {.discardable.}
 method getAngleInfoP*(this: RotationAnimation): AngleInfo {.discardable.}
 method toString*(this: RotationAnimation): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

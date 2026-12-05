@@ -41,6 +41,7 @@ type
 proc newCreateGameRunnable*(demoGameMidlet: DemoGameMidlet, hashtable: ABHashtable): CreateGameRunnable
 proc initCreateGameRunnable*(this: CreateGameRunnable, demoGameMidlet: DemoGameMidlet, hashtable: ABHashtable)
 method run*(this: CreateGameRunnable)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule

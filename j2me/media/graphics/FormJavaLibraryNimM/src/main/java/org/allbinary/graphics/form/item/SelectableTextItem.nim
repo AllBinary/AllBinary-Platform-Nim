@@ -31,6 +31,7 @@ proc newSelectableTextItem*(label: string, layout: int32, altText: string, backg
 proc initSelectableTextItem*(this: SelectableTextItem, label: string, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
 method isFocusable*(this: SelectableTextItem): bool {.discardable.}
 method paintXY*(this: SelectableTextItem, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/graphics/form/item/ABStringComponent as ABStringComponentModule
 export ABStringComponentModule
 

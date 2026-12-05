@@ -1,157 +1,197 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/awt/image/ColorModel as ColorModelModule
+export ColorModelModule
+import java/awt/image/WritableRaster as WritableRasterModule
+export WritableRasterModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageModifierUtil* = ref object of JObject
+        imageUtil*: ImageUtil
+        colorArray*: JArray[int32]
+
+proc newImageModifierUtil*(): ImageModifierUtil
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.}
+method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.}
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.}
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
+method reset*(this: ImageModifierUtil) {.base.}
+
+import org/allbinary/graphics/Anchor as AnchorModule
+export AnchorModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/ImageCreationUtil as ImageCreationUtilModule
+export ImageCreationUtilModule
+
+var ImageModifierUtil_instanceValue: ImageModifierUtil
+var ImageModifierUtil_instanceSet = false
+proc instance*(t: typedesc[ImageModifierUtil]): ImageModifierUtil =
+    if not ImageModifierUtil_instanceSet:
+        ImageModifierUtil_instanceSet = true
+        ImageModifierUtil_instanceValue = newImageModifierUtil()
+    ImageModifierUtil_instanceValue
 
 
-class ImageModifierUtil:
-    instance: ImageModifierUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageModifierUtil(this: ImageModifierUtil) =
+    this.imageUtil = ImageUtil.getInstance()
+    this.colorArray = newJArray[int32](1, default(int32))
+    discard
 
-    def _init_fields(self) -> None:
-        self.imageUtil: ImageUtil = ImageUtil.getInstance()
-        self.colorArray: list[int] = [0] * (1)
+proc initImageModifierUtil*(this: ImageModifierUtil) =
+    this.initFieldsImageModifierUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newImageModifierUtil*(): ImageModifierUtil =
+    result = ImageModifierUtil()
+    initImageModifierUtil(result)
 
-    @staticmethod
-    def getInstanceOrCreate() -> ImageModifierUtil:
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.} =
         return ImageModifierUtil.instance
-    
 
-    def setBasicColorP(self, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        pass
-    
+method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.} =
+        discard
 
-    def setColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        newBufferedImage: BufferedImage = self.imageUtil.getBufferedImage(image)
-        r: int = basicColor.red
-        g: int = basicColor.green
-        b: int = basicColor.blue
-        width: int = image.getWidth()
-        height: int = image.getHeight()
-        colorModel: ColorModel = None
-        dataElements: object = None
-        ax: int = 0
-        rx: int = 0
-        gx: int = 0
-        bx: int = 0
-        for index in range(0, width):
-            for index2 in range(0, height):
-                colorModel = newBufferedImage.getColorModel()
-                dataElements = newBufferedImage.getRaster().getDataElements(index, index2, None)
-                ax = colorModel.getAlpha(dataElements)
-                rx = colorModel.getRed(dataElements)
-                gx = colorModel.getGreen(dataElements)
-                bx = colorModel.getBlue(dataElements)
-                if rx != 0 or gx != 0 or bx != 0:
-                    newBufferedImage.setRGB(index, index2, (ax << 24) | (r << 16) | (g << 8) | (b))
-    
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        let newBufferedImage: BufferedImage = this.imageUtil.getBufferedImage(image)
+        let r: int16 = basicColor.red
+        let g: int16 = basicColor.green
+        let b: int16 = basicColor.blue
+        let width: int32 = image.getWidth()
+        let height: int32 = image.getHeight()
+        var colorModel: ColorModel = nil
+        var dataElements: JObject = nil
+        var ax: int32 = 0
+        var rx: int32 = 0
+        var gx: int32 = 0
+        var bx: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < width:
+                defer: index = index +% 1
+                block:
+                    var index2: int32 = 0
+                    while index2 < height:
+                        defer: index2 = index2 +% 1
+                        colorModel = newBufferedImage.getColorModel()
+                        dataElements = newBufferedImage.getRaster().getDataElements(index, index2, nil)
+                        ax = colorModel.getAlpha(dataElements)
+                        rx = colorModel.getRed(dataElements)
+                        gx = colorModel.getGreen(dataElements)
+                        bx = colorModel.getBlue(dataElements)
+                        if rx != 0 or gx != 0 or bx != 0:
+                            newBufferedImage.setRGB(index, index2, (ax shl 24) or ((int32(r) shl 16)) or ((int32(g) shl 8)) or int32((b)))
 
-    def changeColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        newBufferedImage: BufferedImage = self.imageUtil.getBufferedImage(image)
-        MAX: float = 255.0
-        r: float = (float(basicColor.red)) / MAX
-        g: float = (float(basicColor.green)) / MAX
-        b: float = (float(basicColor.blue)) / MAX
-        width: int = image.getWidth()
-        height: int = image.getHeight()
-        colorModel: ColorModel = None
-        dataElements: object = None
-        ax: int = 0
-        rx: int = 0
-        gx: int = 0
-        bx: int = 0
-        for index in range(0, width):
-            for index2 in range(0, height):
-                colorModel = newBufferedImage.getColorModel()
-                dataElements = newBufferedImage.getRaster().getDataElements(index, index2, None)
-                ax = colorModel.getAlpha(dataElements)
-                rx = colorModel.getRed(dataElements)
-                gx = colorModel.getGreen(dataElements)
-                bx = colorModel.getBlue(dataElements)
-                rx = int(rx * r)
-                gx = int(gx * g)
-                bx = int(bx * b)
-                newBufferedImage.setRGB(index, index2, (ax << 24) | (rx << 16) | (gx << 8) | (bx))
-    
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        let newBufferedImage: BufferedImage = this.imageUtil.getBufferedImage(image)
+        let MAX: float32 = 255'f32
+        let r: float32 = (float32(basicColor.red)) / MAX
+        let g: float32 = (float32(basicColor.green)) / MAX
+        let b: float32 = (float32(basicColor.blue)) / MAX
+        let width: int32 = image.getWidth()
+        let height: int32 = image.getHeight()
+        var colorModel: ColorModel = nil
+        var dataElements: JObject = nil
+        var ax: int32 = 0
+        var rx: int32 = 0
+        var gx: int32 = 0
+        var bx: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < width:
+                defer: index = index +% 1
+                block:
+                    var index2: int32 = 0
+                    while index2 < height:
+                        defer: index2 = index2 +% 1
+                        colorModel = newBufferedImage.getColorModel()
+                        dataElements = newBufferedImage.getRaster().getDataElements(index, index2, nil)
+                        ax = colorModel.getAlpha(dataElements)
+                        rx = colorModel.getRed(dataElements)
+                        gx = colorModel.getGreen(dataElements)
+                        bx = colorModel.getBlue(dataElements)
+                        rx = jToInt32(float64(float32(rx) * r))
+                        gx = jToInt32(float64(float32(gx) * g))
+                        bx = jToInt32(float64(float32(bx) * b))
+                        newBufferedImage.setRGB(index, index2, (ax shl 24) or (rx shl 16) or (gx shl 8) or (bx))
 
-    def setAlpha(self, unusedOriginalImage: Image, image: Image, imageIndex: int, alphaInt: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        alpha: int = ((int(alphaInt) + 128) % 256 - 128)
-        newBufferedImage: BufferedImage = self.imageUtil.getBufferedImage(image)
-        width: int = image.getWidth()
-        height: int = image.getHeight()
-        raster: WritableRaster = newBufferedImage.getAlphaRaster()
-        for index in range(0, width):
-            for index2 in range(0, height):
-                raster.getPixel(index, index2, self.colorArray)
-                self.colorArray[0] = alpha & self.colorArray[0]
-                raster.setPixel(index, index2, self.colorArray)
-    
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.} =
+        var alpha: int8 = jToInt8(alphaInt)
+        let newBufferedImage: BufferedImage = this.imageUtil.getBufferedImage(image)
+        let width: int32 = image.getWidth()
+        let height: int32 = image.getHeight()
+        let raster: WritableRaster = newBufferedImage.getAlphaRaster()
+        block:
+            var index: int32 = 0
+            while index < width:
+                defer: index = index +% 1
+                block:
+                    var index2: int32 = 0
+                    while index2 < height:
+                        defer: index2 = index2 +% 1
+                        raster.getPixel(index, index2, this.colorArray)
+                        this.colorArray[0] = int32(alpha) and this.colorArray[0]
+                        raster.setPixel(index, index2, this.colorArray)
 
-    def getImageArray(self, originalImageArray: list[Image]) -> list[Image]:
-        from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.Anchor import Anchor
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.} =
         try:
-            newImageArray: list[Image] = [None] * (len(originalImageArray))
-            size: int = len(newImageArray)
-            originalImage: Image = None
-            for index in range(0, size):
-                originalImage = originalImageArray[index]
-                image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
-                image.getGraphics().drawImage(originalImage, 0, 0, Anchor.TOP_LEFT)
-                newImageArray[index] = image
+            let newImageArray: JArray[Image] = newJArray[Image](originalImageArray.length, default(Image))
+            let size: int32 = newImageArray.length
+            var originalImage: Image = nil
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    originalImage = originalImageArray[index]
+                    let image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+                    image.getGraphics().drawImage(originalImage, 0, 0, Anchor.TOP_LEFT)
+                    newImageArray[index] = image
             return newImageArray
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.EXCEPTION, self, "getImageArray", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings.EXCEPTION, this, "getImageArray", e)
             return originalImageArray
-    
 
-    def handleImage(self, imageArray: list[Image], index: int, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        pass
-    
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.} =
+        discard
 
-    def reset(self) -> None:
-        pass
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.awt.image.ColorModel import ColorModel
-# from java.awt.image.WritableRaster import WritableRaster
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.Anchor import Anchor
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.media.image.ImageUtil import ImageUtil
+method reset*(this: ImageModifierUtil) {.base.} =
+        discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageModifierUtil() {.used.} =
+        discard ImageModifierUtil.getInstanceOrCreate()
+        discard ImageModifierUtil.instance
 
-def _ImageModifierUtil_instance() -> object:
-    return ImageModifierUtil()
-
-lazy_static(ImageModifierUtil, "instance", _ImageModifierUtil_instance)
 

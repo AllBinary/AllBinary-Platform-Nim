@@ -25,6 +25,9 @@ export HighScoresModule
 type
     HighScoresHelperBaseInterface* = ref object of HighScoresResultsListener
 
+proc newHighScoresHelperBaseInterface*(): HighScoresHelperBaseInterface = HighScoresHelperBaseInterface()
+
+
 
 method setSelectedHighScores*(this: HighScoresHelperBaseInterface, selectedHighScores: HighScores) {.base.} =
         raise newJException("AbstractMethodError", "setSelectedHighScores")

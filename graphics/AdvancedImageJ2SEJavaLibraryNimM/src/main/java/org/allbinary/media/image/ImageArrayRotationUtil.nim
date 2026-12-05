@@ -1,66 +1,99 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/ImageProcessorInput as ImageProcessorInputModule
+export ImageProcessorInputModule
+import org/allbinary/media/image/ImageProcessedVisitor as ImageProcessedVisitorModule
+export ImageProcessedVisitorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageArrayRotationUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        TOTAL_ANGLE*: string
+
+proc newImageArrayRotationUtil*(): ImageArrayRotationUtil
+proc getInstance*(t: typedesc[ImageArrayRotationUtil]): ImageArrayRotationUtil {.discardable.}
+method process*(this: ImageArrayRotationUtil, imageProcessorInput: ImageProcessorInput, input: string, visitor: ImageProcessedVisitor) {.base.}
+
+import org/allbinary/media/image/ImageJ2SERotationUtil as ImageJ2SERotationUtilModule
+export ImageJ2SERotationUtilModule
+
+var ImageArrayRotationUtil_instanceValue: ImageArrayRotationUtil
+var ImageArrayRotationUtil_instanceSet = false
+proc instance*(t: typedesc[ImageArrayRotationUtil]): ImageArrayRotationUtil =
+    if not ImageArrayRotationUtil_instanceSet:
+        ImageArrayRotationUtil_instanceSet = true
+        ImageArrayRotationUtil_instanceValue = newImageArrayRotationUtil()
+    ImageArrayRotationUtil_instanceValue
 
 
-class ImageArrayRotationUtil:
-    instance: ImageArrayRotationUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageArrayRotationUtil(this: ImageArrayRotationUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.TOTAL_ANGLE = "totalAngle: "
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.TOTAL_ANGLE: str = "totalAngle: "
+proc initImageArrayRotationUtil*(this: ImageArrayRotationUtil) =
+    this.initFieldsImageArrayRotationUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newImageArrayRotationUtil*(): ImageArrayRotationUtil =
+    result = ImageArrayRotationUtil()
+    initImageArrayRotationUtil(result)
 
-    @staticmethod
-    def getInstance() -> ImageArrayRotationUtil:
+proc getInstance*(t: typedesc[ImageArrayRotationUtil]): ImageArrayRotationUtil {.discardable.} =
         return ImageArrayRotationUtil.instance
-    
 
-    # throws IOException
-    def process(self, imageProcessorInput: ImageProcessorInput, input: str, visitor: ImageProcessedVisitor) -> None:
-        from org.allbinary.media.image.ImageJ2SERotationUtil import ImageJ2SERotationUtil
-        totalAngle: int = None
-        if input == self.commonStrings.UP:
-            totalAngle = str(-90)
-        elif input == self.commonStrings.DOWN:
-            totalAngle = str(90)
+method process*(this: ImageArrayRotationUtil, imageProcessorInput: ImageProcessorInput, input: string, visitor: ImageProcessedVisitor) {.base.} =
+        var totalAngle: int32 = 0
+        if input == this.commonStrings.UP:
+            totalAngle = jValueOfInt(-90)
+            discard
+        elif input == this.commonStrings.DOWN:
+            totalAngle = jValueOfInt(90)
+            discard
         else:
-            totalAngle = str(input)
-        generatedBufferedImage: BufferedImage = None
-        bufferedImageArray: list[BufferedImage] = imageProcessorInput.getBufferedImageArray()
-        for index in range(0, len(bufferedImageArray)):
-            self.logUtil.putF(self.TOTAL_ANGLE + str(totalAngle), self, self.commonStrings.RUN)
-            generatedBufferedImage = ImageJ2SERotationUtil.getInstance().getRotatedImage(bufferedImageArray[index], int(totalAngle))
-            visitor.visit(generatedBufferedImage, input, index)
-# from java.awt.image.BufferedImage import BufferedImage
-# from java.io.IOException import IOException
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            totalAngle = jValueOfInt(input)
+        var generatedBufferedImage: BufferedImage = nil
+        let bufferedImageArray: JArray[BufferedImage] = imageProcessorInput.getBufferedImageArray()
+        block:
+            var index: int32 = 0
+            while index < bufferedImageArray.length:
+                defer: index = index +% 1
+                this.logUtil.putF(jstr(this.TOTAL_ANGLE) & jstr(totalAngle), this, this.commonStrings.RUN)
+                generatedBufferedImage = ImageJ2SERotationUtil.getInstance().getRotatedImage(bufferedImageArray[index], totalAngle.intValue())
+                visitor.visit(generatedBufferedImage, input, index)
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageArrayRotationUtil() {.used.} =
+        discard ImageArrayRotationUtil.getInstance()
+        discard ImageArrayRotationUtil.instance
 
-def _ImageArrayRotationUtil_instance() -> object:
-    return ImageArrayRotationUtil()
-
-lazy_static(ImageArrayRotationUtil, "instance", _ImageArrayRotationUtil_instance)
 

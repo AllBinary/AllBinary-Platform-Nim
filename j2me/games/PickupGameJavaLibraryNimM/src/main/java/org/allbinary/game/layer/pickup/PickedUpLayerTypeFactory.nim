@@ -35,6 +35,7 @@ type
 
 proc newPickedUpLayerTypeFactory*(): PickedUpLayerTypeFactory
 proc getInstance*(t: typedesc[PickedUpLayerTypeFactory]): PickedUpLayerTypeFactory {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -45,6 +46,7 @@ proc instance*(t: typedesc[PickedUpLayerTypeFactory]): PickedUpLayerTypeFactory 
         PickedUpLayerTypeFactory_instanceSet = true
         PickedUpLayerTypeFactory_instanceValue = newPickedUpLayerTypeFactory()
     PickedUpLayerTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPickedUpLayerTypeFactory(this: PickedUpLayerTypeFactory) =
@@ -69,4 +71,10 @@ proc newPickedUpLayerTypeFactory*(): PickedUpLayerTypeFactory =
 
 proc getInstance*(t: typedesc[PickedUpLayerTypeFactory]): PickedUpLayerTypeFactory {.discardable.} =
         return PickedUpLayerTypeFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckPickedUpLayerTypeFactory() {.used.} =
+        discard PickedUpLayerTypeFactory.getInstance()
+        discard PickedUpLayerTypeFactory.instance
+
 

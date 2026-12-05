@@ -41,6 +41,7 @@ proc getInstance*(t: typedesc[LayerInterfaceFactory]): LayerInterfaceFactory {.d
 method init*(this: LayerInterfaceFactory) {.base.}
 method getNexInstance*(this: LayerInterfaceFactory, hashtable: ABHashtable, x: int32, y: int32, z: int32): AllBinaryLayer {.base, discardable.}
 method add*(this: LayerInterfaceFactory, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -61,6 +62,7 @@ proc SINGLETON*(t: typedesc[LayerInterfaceFactory]): LayerInterfaceFactory =
         LayerInterfaceFactory_SINGLETONSet = true
         LayerInterfaceFactory_SINGLETONValue = newLayerInterfaceFactory()
     LayerInterfaceFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLayerInterfaceFactory(this: LayerInterfaceFactory) =
@@ -91,4 +93,10 @@ method getNexInstance*(this: LayerInterfaceFactory, hashtable: ABHashtable, x: i
 
 method add*(this: LayerInterfaceFactory, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) {.base.} =
         this.list.add(layerInterfaceFactoryInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayerInterfaceFactory() {.used.} =
+        discard LayerInterfaceFactory.getInstance()
+        discard LayerInterfaceFactory.SINGLETON
+
 

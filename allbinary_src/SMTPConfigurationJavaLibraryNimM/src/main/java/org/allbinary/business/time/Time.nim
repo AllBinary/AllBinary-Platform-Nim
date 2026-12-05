@@ -1,56 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.time
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+
+type
+    Time* = ref object of JObject
+        timeLong*: int64
+
+proc newTime*(time: string): Time
+proc newTime*(time: int64): Time
+proc initTime*(this: Time, time: string)
+proc initTime*(this: Time, time: int64)
+method getLong*(this: Time): int64 {.base, discardable.}
+method getlong*(this: Time): int64 {.base, discardable.}
+method toString*(this: Time): string {.discardable.}
 
 
 
-class Time:
-
-    def _init_fields(self) -> None:
-        self.timeLong: int = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTime(this: Time) =
     
+    discard
 
-    def _constructor1(self, time: str) -> None:
-        self._init_fields()
-        self.timeLong = int(time)
-    
+proc initTime*(this: Time, time: string) =
+        this.initFieldsTime()
+        this.timeLong = jParseLong(time)
 
-    def _constructor1(self, time: int) -> None:
-        self._init_fields()
-        self.timeLong = int(time)
-    
+proc newTime*(time: string): Time =
+    result = Time()
+    initTime(result, time)
 
-    def getLong(self) -> int:
-        return self.timeLong
-    
+proc initTime*(this: Time, time: int64) =
+        this.initFieldsTime()
+        this.timeLong = time
 
-    def getlong(self) -> int:
-        return int(self.timeLong)
-    
+proc newTime*(time: int64): Time =
+    result = Time()
+    initTime(result, time)
 
-    def toString(self) -> str:
-        return str(self.getLong())
+method getLong*(this: Time): int64 {.base, discardable.} =
+        return this.timeLong
 
-    def __str__(self) -> str:
-        return self.toString()
+method getlong*(this: Time): int64 {.base, discardable.} =
+        return this.timeLong.longValue()
 
+method toString*(this: Time): string {.discardable.} =
+        return this.getLong().toString()
 

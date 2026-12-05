@@ -1,44 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    TransactionType* = ref object of JObject
+        name*: string
+
+proc newTransactionType*(name: string): TransactionType
+proc initTransactionType*(this: TransactionType, name: string)
+method isEqual*(this: TransactionType, transactionType: TransactionType): bool {.base, discardable.}
+method toString*(this: TransactionType): string {.discardable.}
 
 
 
-class TransactionType:
-
-    def _init_fields(self) -> None:
-        self.name: str = None
+# Java field initializers run after the base initializer
+proc initFieldsTransactionType(this: TransactionType) =
     
+    discard
 
-    def __init__(self, name: str) -> None:
-        self._init_fields()
-        self.name = name
-    
+proc initTransactionType*(this: TransactionType, name: string) =
+        this.initFieldsTransactionType()
+        this.name = name
 
-    def isEqual(self, transactionType: TransactionType) -> bool:
-        if ((str(self) > str(transactionType)) - (str(self) < str(transactionType))) == 0:
-            return True
+proc newTransactionType*(name: string): TransactionType =
+    result = TransactionType()
+    initTransactionType(result, name)
+
+method isEqual*(this: TransactionType, transactionType: TransactionType): bool {.base, discardable.} =
+        if jCompareTo(this.toString(), transactionType.toString()) == 0:
+            return true
         else:
-            return False
-    
+            return false
 
-    def toString(self) -> str:
-        return self.name
-
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: TransactionType): string {.discardable.} =
+        return this.name
 

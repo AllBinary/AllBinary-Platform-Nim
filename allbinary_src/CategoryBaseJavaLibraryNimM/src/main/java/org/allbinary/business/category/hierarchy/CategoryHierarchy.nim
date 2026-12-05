@@ -1,101 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.hierarchy
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+import org/allbinary/business/category/hierarchy/CategoryHierarchyInterface as CategoryHierarchyInterfaceModule
+export CategoryHierarchyInterfaceModule
 
-from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
+type
+    CategoryHierarchy* = ref object of CategoryHierarchyInterface
+        rootCategoryInterface*: CategoryInterface
+        parentCategoryInterface*: CategoryInterface
+        level*: int32
+
+proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface): CategoryHierarchy
+proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: int32): CategoryHierarchy
+proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap): CategoryHierarchy
+proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface)
+proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: int32)
+proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap)
+method getLevel*(this: CategoryHierarchy): int32 {.discardable.}
+method getLevelString*(this: CategoryHierarchy): string {.discardable.}
+method setLevel*(this: CategoryHierarchy, level: int32)
+method setParent*(this: CategoryHierarchy, categoryInterface: CategoryInterface)
+method setRoot*(this: CategoryHierarchy, categoryInterface: CategoryInterface)
+method getRoot*(this: CategoryHierarchy): CategoryInterface {.discardable.}
+method getParent*(this: CategoryHierarchy): CategoryInterface {.discardable.}
+
+import org/allbinary/business/category/CategoryData as CategoryDataModule
+export CategoryDataModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class CategoryHierarchy(CategoryHierarchyInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        self.rootCategoryInterface: CategoryInterface = None
-        self.parentCategoryInterface: CategoryInterface = None
-        self.level: int = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCategoryHierarchy(this: CategoryHierarchy) =
     
-
-    def _constructor2(self, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        self._init_fields()
-        self.level = 0
-        self.setRoot(rootCategoryInterface)
-        self.setParent(parentCategoryInterface)
     
-
-    def _constructor3(self, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: int) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        self._init_fields()
-        self.level = level
-        self.setRoot(rootCategoryInterface)
-        self.setParent(parentCategoryInterface)
     
+    discard
 
-    def _constructor3(self, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.category.CategoryData import CategoryData
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self._init_fields()
-        levelString: str = StringUtil.getInstance().getNonNull(categoryPropertiesHashMap.get(CategoryData.getInstance().LEVEL))
-        self.level = int(str(levelString))
-        self.setRoot(rootCategoryInterface)
-        self.setParent(parentCategoryInterface)
-    
+proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface) =
+        this.initFieldsCategoryHierarchy()
+        this.level = 0
+        this.setRoot(rootCategoryInterface)
+        this.setParent(parentCategoryInterface)
 
-    def getLevel(self) -> int:
-        return self.level
-    
+proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface): CategoryHierarchy =
+    result = CategoryHierarchy()
+    initCategoryHierarchy(result, rootCategoryInterface, parentCategoryInterface)
 
-    def getLevelString(self) -> str:
-        return str(self.level)
-    
+proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: int32) =
+        this.initFieldsCategoryHierarchy()
+        this.level = level
+        this.setRoot(rootCategoryInterface)
+        this.setParent(parentCategoryInterface)
 
-    def setLevel(self, level: int) -> None:
-        self.level = level
-    
+proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: int32): CategoryHierarchy =
+    result = CategoryHierarchy()
+    initCategoryHierarchy(result, rootCategoryInterface, parentCategoryInterface, level)
 
-    def setParent(self, categoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        self.parentCategoryInterface = categoryInterface
-    
+proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap) =
+        this.initFieldsCategoryHierarchy()
+        var levelString: string = StringUtil.getInstance().getNonNull(jstr(categoryPropertiesHashMap.get(CategoryData.getInstance().LEVEL)))
+        this.level = jValueOfInt(levelString).intValue()
+        this.setRoot(rootCategoryInterface)
+        this.setParent(parentCategoryInterface)
 
-    def setRoot(self, categoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        self.rootCategoryInterface = categoryInterface
-    
+proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap): CategoryHierarchy =
+    result = CategoryHierarchy()
+    initCategoryHierarchy(result, rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap)
 
-    def getRoot(self) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        return self.rootCategoryInterface
-    
+method getLevel*(this: CategoryHierarchy): int32 {.discardable.} =
+        return this.level
 
-    def getParent(self) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        return self.parentCategoryInterface
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.category.CategoryData import CategoryData
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method getLevelString*(this: CategoryHierarchy): string {.discardable.} =
+        return jstr(this.level)
 
+method setLevel*(this: CategoryHierarchy, level: int32) =
+        this.level = level
+
+method setParent*(this: CategoryHierarchy, categoryInterface: CategoryInterface) =
+        this.parentCategoryInterface = categoryInterface
+
+method setRoot*(this: CategoryHierarchy, categoryInterface: CategoryInterface) =
+        this.rootCategoryInterface = categoryInterface
+
+method getRoot*(this: CategoryHierarchy): CategoryInterface {.discardable.} =
+        return this.rootCategoryInterface
+
+method getParent*(this: CategoryHierarchy): CategoryInterface {.discardable.} =
+        return this.parentCategoryInterface
 

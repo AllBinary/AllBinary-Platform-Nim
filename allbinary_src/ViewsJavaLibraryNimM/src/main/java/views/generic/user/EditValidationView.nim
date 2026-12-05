@@ -1,106 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.user
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/ValidationComponentInterface as ValidationComponentInterfaceModule
+export ValidationComponentInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/generic/user/UserView as UserViewModule
+export UserViewModule
 
-from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
-from views.generic.user.UserView import UserView
+type
+    EditValidationView* = ref object of UserView
+        logUtilOfEditValidationView*: LogUtil
+
+converter jAsValidationComponentInterface*(value: EditValidationView): ValidationComponentInterface = cast[ValidationComponentInterface](value)
+converter jAsTransformInterface*(value: EditValidationView): TransformInterface = cast[TransformInterface](value)
+converter jAsDomDocumentMappingInterface*(value: EditValidationView): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+converter jAsCompositeTransformInfoInterface*(value: EditValidationView): CompositeTransformInfoInterface = cast[CompositeTransformInfoInterface](value)
+converter jAsValidationInterface*(value: EditValidationView): ValidationInterface = cast[ValidationInterface](value)
+proc newEditValidationView*(transformInfoInterface: TransformInfoInterface): EditValidationView
+proc initEditValidationView*(this: EditValidationView, transformInfoInterface: TransformInfoInterface)
+method isValid*(this: EditValidationView): bool {.base, discardable.}
+method validationInfo*(this: EditValidationView): string {.base, discardable.}
+method toValidationInfoDoc*(this: EditValidationView): Document {.base, discardable.}
+method toValidationInfoNode*(this: EditValidationView, document: Document): Node {.base, discardable.}
+method getTransformInfoInterface*(this: EditValidationView): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/user/username/UserName as UserNameModule
+export UserNameModule
+import org/allbinary/data/tables/user/UserEntityFactory as UserEntityFactoryModule
+export UserEntityFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class EditValidationView(UserView, ValidationComponentInterface):
+# Java field initializers run after the base initializer
+proc initFieldsEditValidationView(this: EditValidationView) =
+    this.logUtilOfEditValidationView = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initEditValidationView*(this: EditValidationView, transformInfoInterface: TransformInfoInterface) =
+        initUserView(this, transformInfoInterface)
+        this.initFieldsEditValidationView()
 
-    def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc newEditValidationView*(transformInfoInterface: TransformInfoInterface): EditValidationView =
+    result = EditValidationView()
+    initEditValidationView(result, transformInfoInterface)
 
-    def isValid(self) -> bool:
-        from org.allbinary.business.user.username.UserName import UserName
-        from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+method isValid*(this: EditValidationView): bool {.base, discardable.} =
         try:
-            if UserName.getInstance().isValid(self.getWeblisketSession().getUserName()) == False:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Failed to validate username", self, self.commonStrings.IS_VALID)
-                return False
-            self.user = UserEntityFactory.getInstance().getUser(self.getWeblisketSession().getUserName())
-            if self.user is None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("User does not exist", self, self.commonStrings.IS_VALID)
-                return False
-            if self.user.isValid() == False:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("User exists but is invalid - Probably manually modified", self, self.commonStrings.IS_VALID)
-                return False
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+            if UserName.getInstance().isValid(this.getWeblisketSession().getUserName()) == false:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfEditValidationView.putF("Failed to validate username", this, this.commonStrings.IS_VALID)
+                return false
+            this.user = UserEntityFactory.getInstance().getUser(this.getWeblisketSession().getUserName())
+            if (jIsNil(this.user)):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfEditValidationView.putF("User does not exist", this, this.commonStrings.IS_VALID)
+                return false
+            if this.user.isValid() == false:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfEditValidationView.putF("User exists but is invalid - Probably manually modified", this, this.commonStrings.IS_VALID)
+                return false
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfEditValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.business.user.username.UserName import UserName
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: EditValidationView): string {.base, discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if UserName.getInstance().isValid(self.getWeblisketSession().getUserName()) == False:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Failed to validate username", self, "validationInfo()")
+            var stringBuffer: StringMaker = newStringMaker()
+            if UserName.getInstance().isValid(this.getWeblisketSession().getUserName()) == false:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfEditValidationView.putF("Failed to validate username", this, "validationInfo()")
                 stringBuffer.append("Session User Name is not valid - Your session data has been logged!")
-            if self.user is None:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("User does not exist", self, self.commonStrings.IS_VALID)
+            if (jIsNil(this.user)):
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfEditValidationView.putF("User does not exist", this, this.commonStrings.IS_VALID)
                 stringBuffer.append("User profile does not exist - Your session data has been logged!")
-            if self.user.isValid() == False:
-                if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("User exists but is invalid - Probably manually modified", self, self.commonStrings.IS_VALID)
-                stringBuffer.append(self.user.validationInfo())
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            if this.user.isValid() == false:
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                    this.logUtilOfEditValidationView.putF("User exists but is invalid - Probably manually modified", this, this.commonStrings.IS_VALID)
+                stringBuffer.append(this.user.validationInfo())
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+                this.logUtilOfEditValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Getting Validation Info"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: EditValidationView): Document {.base, discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: EditValidationView, document: Document): Node {.base, discardable.} =
+        return nil
 
-    # throws Exception
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        return super().getTransformInfoInterface()
-# from org.allbinary.business.user.username.UserName import UserName
-# from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method getTransformInfoInterface*(this: EditValidationView): TransformInfoInterface {.discardable.} =
+        return procCall UserView(this).getTransformInfoInterface()
 
+when declared(newEditValidationViewHook1):
+    newEditValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UserView = newEditValidationView(transformInfoInterface)
 

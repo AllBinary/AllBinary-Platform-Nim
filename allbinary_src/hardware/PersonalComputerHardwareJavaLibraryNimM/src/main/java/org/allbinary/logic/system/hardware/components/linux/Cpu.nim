@@ -1,231 +1,211 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/FileReader as FileReaderModule
+export FileReaderModule
+import java/io/LineNumberReader as LineNumberReaderModule
+export LineNumberReaderModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/hardware/components/interfaces/CpuInterface as CpuInterfaceModule
+export CpuInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from org.allbinary.logic.system.hardware.components.interfaces.CpuInterface import CpuInterface
-from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
+type
+    Cpu* = ref object of CpuInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        CPUFILE*: string
+        cpuHashMap*: HashMap
+
+converter jAsHardwareComponentInterface*(value: Cpu): HardwareComponentInterface = cast[HardwareComponentInterface](value)
+proc newCpu*(filePath: string): Cpu
+proc newCpu*(): Cpu
+proc initCpu*(this: Cpu, filePath: string)
+proc initCpu*(this: Cpu)
+method init*(this: Cpu, filePath: string) {.base.}
+method init*(this: Cpu, lineNumberReader: LineNumberReader, filePath: string) {.base.}
+method getProcessor*(this: Cpu): string {.discardable.}
+method getVendorId*(this: Cpu): string {.discardable.}
+method getCpuFamily*(this: Cpu): string {.discardable.}
+method getModel*(this: Cpu): string {.discardable.}
+method getModelName*(this: Cpu): string {.discardable.}
+method getStepping*(this: Cpu): string {.discardable.}
+method getCpuSpeed*(this: Cpu): string {.discardable.}
+method getCacheSize*(this: Cpu): string {.discardable.}
+method compareTo*(this: Cpu, cpuInterface: CpuInterface): bool {.discardable.}
+method compareTo*(this: Cpu, componentInterface: HardwareComponentInterface): bool {.discardable.}
+method toString*(this: Cpu): string {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/file/FilePathData as FilePathDataModule
+export FilePathDataModule
+import org/allbinary/logic/io/file/directory/SubDirectory as SubDirectoryModule
+export SubDirectoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/system/hardware/components/linux/CpuInfo as CpuInfoModule
+export CpuInfoModule
 
 
-class Cpu(CpuInterface, HardwareComponentInterface):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.CPUFILE: str = "/proc/cpuinfo"
-        self.cpuHashMap: HashMap = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCpu(this: Cpu) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.CPUFILE = "/proc/cpuinfo"
     
+    discard
 
-    def _constructor1(self, filePath: str) -> None:
-        self._init_fields()
-        self.init(filePath)
-    
+proc initCpu*(this: Cpu, filePath: string) =
+        this.initFieldsCpu()
+        this.init(filePath)
 
-    def _constructor0(self) -> None:
-        self._init_fields()
-        self.init(self.CPUFILE)
-    
+proc newCpu*(filePath: string): Cpu =
+    result = Cpu()
+    initCpu(result, filePath)
 
-    # throws Exception
-    def init(self, filePath: str) -> None:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        lineNumberReader: LineNumberReader = None
+proc initCpu*(this: Cpu) =
+        this.initFieldsCpu()
+        this.init(this.CPUFILE)
+
+proc newCpu*(): Cpu =
+    result = Cpu()
+    initCpu(result)
+
+method init*(this: Cpu, filePath: string) {.base.} =
+        var lineNumberReader: LineNumberReader = nil
         try:
-            self.init(lineNumberReader, filePath)
-        except Exception as e:
+            this.init(lineNumberReader, filePath)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                self.logUtil.put(str(StringMaker().append("Cpu Data: ").append(str(self))), self, self.commonStrings.CONSTRUCTOR, e)
+                this.logUtil.put(newStringMaker().append("Cpu Data: ").append(this.toString()).toString(), this, this.commonStrings.CONSTRUCTOR, e)
             raise e
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def init(self, lineNumberReader: LineNumberReader, filePath: str) -> None:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FilePathData import FilePathData
-        from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method init*(this: Cpu, lineNumberReader: LineNumberReader, filePath: string) {.base.} =
+        var lineNumberReader = lineNumberReader
         try:
-            fileReader: FileReader = FileReader(filePath)
-            lineNumberReader = LineNumberReader(fileReader)
-            self.cpuHashMap = StdUtil.getInstance().createHashMap()
-            if lineNumberReader is None:
-                fileVector: BasicArrayList = SubDirectory.getInstance().search(filePath, AbFile.createAbFile(FilePathData.getInstance().PATH_START))
+            var fileReader: FileReader = newFileReader(filePath)
+            lineNumberReader = newLineNumberReader(fileReader)
+            this.cpuHashMap = StdUtil.getInstance().createHashMap()
+            if (jIsNil(lineNumberReader)):
+                let fileVector: BasicArrayList = SubDirectory.getInstance().search(filePath, AbFile.createAbFile(FilePathData.getInstance().PATH_START))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                    self.logUtil.putF(str(StringMaker().append("Cpu File BasicArrayList Size: ").appendint(fileVector.size())), self, self.commonStrings.CONSTRUCTOR)
-                if not fileVector.isEmpty():
-                    file: AbFile = fileVector.get(0)
-                    lineNumberReader = LineNumberReader(FileReader(file.getPath()))
-            if lineNumberReader is not None:
-                nextLine: str = lineNumberReader.readLine()
-                while nextLine is not None:
-                    index: int = nextLine.find(':')
+                    this.logUtil.putF(newStringMaker().append("Cpu File BasicArrayList Size: ").appendint(fileVector.size()).toString(), this, this.commonStrings.CONSTRUCTOR)
+                if (not fileVector.isEmpty()):
+                    var file: AbFile = AbFile(JObject(fileVector.get(0)))
+                    lineNumberReader = newLineNumberReader(newFileReader(file.getPath()))
+            if (not jIsNil(lineNumberReader)):
+                var nextLine: string = lineNumberReader.readLine()
+                while (not jIsNil(nextLine)):
+                    var index: int32 = jIndexOf(nextLine, uint16(ord(':')))
                     if index >= 0:
-                        key: str = nextLine[0:index]
-                        valueIndex: int = index + 1
-                        value: str = nextLine[valueIndex:len(nextLine)]
-                        if key.find(str(CpuInfo.PROCESSOR)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.PROCESSOR, value)
-                        if key.find(str(CpuInfo.VENDORID)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.VENDORID, value)
-                        if key.find(str(CpuInfo.CPUFAMILY)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.CPUFAMILY, value)
-                        if key.find(str(CpuInfo.MODEL)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.MODEL, value)
-                        if key.find(str(CpuInfo.MODELNAME)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.MODELNAME, value)
-                        if key.find(str(CpuInfo.STEPPING)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.STEPPING, value)
-                        if key.find(str(CpuInfo.CPUMHZ)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.CPUMHZ, value)
-                        if key.find(str(CpuInfo.CACHESIZE)) >= 0:
-                            self.cpuHashMap.put(CpuInfo.CACHESIZE, value)
+                        var key: string = jSubstring(nextLine, 0, index)
+                        var valueIndex: int32 = index +% 1
+                        var value: string = jSubstring(nextLine, valueIndex, jLength(nextLine))
+                        if jIndexOf(key, CpuInfo.PROCESSOR.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.PROCESSOR, value)
+                        if jIndexOf(key, CpuInfo.VENDORID.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.VENDORID, value)
+                        if jIndexOf(key, CpuInfo.CPUFAMILY.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.CPUFAMILY, value)
+                        if jIndexOf(key, CpuInfo.MODEL.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.MODEL, value)
+                        if jIndexOf(key, CpuInfo.MODELNAME.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.MODELNAME, value)
+                        if jIndexOf(key, CpuInfo.STEPPING.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.STEPPING, value)
+                        if jIndexOf(key, CpuInfo.CPUMHZ.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.CPUMHZ, value)
+                        if jIndexOf(key, CpuInfo.CACHESIZE.toString()) >= 0:
+                            this.cpuHashMap.put(CpuInfo.CACHESIZE, value)
                     nextLine = lineNumberReader.readLine()
         finally:
-            if lineNumberReader is not None:
+            if (not jIsNil(lineNumberReader)):
                 lineNumberReader.close()
-    
 
-    def getProcessor(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.PROCESSOR)
-    
+method getProcessor*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.PROCESSOR))
 
-    def getVendorId(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.VENDORID)
-    
+method getVendorId*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.VENDORID))
 
-    def getCpuFamily(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.CPUFAMILY)
-    
+method getCpuFamily*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.CPUFAMILY))
 
-    def getModel(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.MODEL)
-    
+method getModel*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.MODEL))
 
-    def getModelName(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.MODELNAME)
-    
+method getModelName*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.MODELNAME))
 
-    def getStepping(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.STEPPING)
-    
+method getStepping*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.STEPPING))
 
-    def getCpuSpeed(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.CPUMHZ)
-    
+method getCpuSpeed*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.CPUMHZ))
 
-    def getCacheSize(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        return self.cpuHashMap.get(CpuInfo.CACHESIZE)
-    
+method getCacheSize*(this: Cpu): string {.discardable.} =
+        return jstr(this.cpuHashMap.get(CpuInfo.CACHESIZE))
 
-    def compareTo(self, cpuInterface: CpuInterface) -> bool:
-        return True
-    
+method compareTo*(this: Cpu, cpuInterface: CpuInterface): bool {.discardable.} =
+        return true
 
-    # Java overloaded method: Python keeps the last definition
-    def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
-        return True
-    
+method compareTo*(this: Cpu, componentInterface: HardwareComponentInterface): bool {.discardable.} =
+        return true
 
-    def toString(self) -> str:
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.system.hardware.components.linux.CpuInfo import CpuInfo
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.string.CommonSeps import CommonSeps
-        commonLabels: CommonLabels = CommonLabels.getInstance()
-        commonSeps: CommonSeps = CommonSeps.getInstance()
-        stringMaker: StringMaker = StringMaker()
-        stringMaker.append(str(CpuInfo.PROCESSOR)).append(commonLabels.COLON_SEP).append(self.getProcessor())
+method toString*(this: Cpu): string {.discardable.} =
+        let commonLabels: CommonLabels = CommonLabels.getInstance()
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
+        let stringMaker: StringMaker = newStringMaker()
+        stringMaker.append(CpuInfo.PROCESSOR.toString()).append(commonLabels.COLON_SEP).append(this.getProcessor())
         stringMaker.append(commonSeps.NEW_LINE)
-        stringMaker.append(str(CpuInfo.VENDORID)).append(commonLabels.COLON_SEP).append(self.getVendorId())
+        stringMaker.append(CpuInfo.VENDORID.toString()).append(commonLabels.COLON_SEP).append(this.getVendorId())
         stringMaker.append(commonSeps.NEW_LINE)
-        stringMaker.append(str(CpuInfo.CPUFAMILY)).append(commonLabels.COLON_SEP).append(self.getCpuFamily())
+        stringMaker.append(CpuInfo.CPUFAMILY.toString()).append(commonLabels.COLON_SEP).append(this.getCpuFamily())
         stringMaker.append(commonSeps.NEW_LINE)
-        stringMaker.append(str(CpuInfo.MODEL)).append(commonLabels.COLON_SEP).append(self.getModel())
+        stringMaker.append(CpuInfo.MODEL.toString()).append(commonLabels.COLON_SEP).append(this.getModel())
         stringMaker.append(commonSeps.NEW_LINE)
-        stringMaker.append(str(CpuInfo.MODELNAME)).append(commonLabels.COLON_SEP).append(self.getModelName())
+        stringMaker.append(CpuInfo.MODELNAME.toString()).append(commonLabels.COLON_SEP).append(this.getModelName())
         stringMaker.append(commonSeps.NEW_LINE)
-        stringMaker.append(str(CpuInfo.STEPPING)).append(commonLabels.COLON_SEP).append(self.getStepping())
+        stringMaker.append(CpuInfo.STEPPING.toString()).append(commonLabels.COLON_SEP).append(this.getStepping())
         stringMaker.append(commonSeps.NEW_LINE)
-        stringMaker.append(str(CpuInfo.CPUMHZ)).append(commonLabels.COLON_SEP).append(self.getCpuSpeed())
+        stringMaker.append(CpuInfo.CPUMHZ.toString()).append(commonLabels.COLON_SEP).append(this.getCpuSpeed())
         stringMaker.append(commonSeps.NEW_LINE)
-        stringMaker.append(str(CpuInfo.CACHESIZE)).append(commonLabels.COLON_SEP).append(self.getCacheSize())
-        return str(stringMaker)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from java.io.FileReader import FileReader
-# from java.io.LineNumberReader import LineNumberReader
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-# from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FilePathData import FilePathData
-# from org.allbinary.logic.io.file.directory.SubDirectory import SubDirectory
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+        stringMaker.append(CpuInfo.CACHESIZE.toString()).append(commonLabels.COLON_SEP).append(this.getCacheSize())
+        return stringMaker.toString()
 

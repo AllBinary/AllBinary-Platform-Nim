@@ -56,3 +56,9 @@ proc newPathFindingNodeCostInfoData*(): PathFindingNodeCostInfoData =
     result = PathFindingNodeCostInfoData()
     initPathFindingNodeCostInfoData(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathFindingNodeCostInfoData() {.used.} =
+        discard PathFindingNodeCostInfoData.getInstance()
+        discard PathFindingNodeCostInfoData.instance
+
+

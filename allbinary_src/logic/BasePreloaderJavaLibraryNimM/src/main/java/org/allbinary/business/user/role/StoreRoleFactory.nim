@@ -32,6 +32,7 @@ proc getInstance*(t: typedesc[StoreRoleFactory]): StoreRoleFactory {.discardable
 method getRoles*(this: StoreRoleFactory): BasicArrayList {.base, discardable.}
 method getSubscriberRoles*(this: StoreRoleFactory): BasicArrayList {.base, discardable.}
 method getWholesaleRoles*(this: StoreRoleFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/business/user/role/BasicUserRoleFactory as BasicUserRoleFactoryModule
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[StoreRoleFactory]): StoreRoleFactory =
         StoreRoleFactory_instanceSet = true
         StoreRoleFactory_instanceValue = newStoreRoleFactory()
     StoreRoleFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsStoreRoleFactory(this: StoreRoleFactory) =
@@ -76,4 +78,10 @@ method getSubscriberRoles*(this: StoreRoleFactory): BasicArrayList {.base, disca
 
 method getWholesaleRoles*(this: StoreRoleFactory): BasicArrayList {.base, discardable.} =
         return this.wholesaleRoles
+
+when defined(jStaticCheck):
+    proc jStaticCheckStoreRoleFactory() {.used.} =
+        discard StoreRoleFactory.getInstance()
+        discard StoreRoleFactory.instance
+
 

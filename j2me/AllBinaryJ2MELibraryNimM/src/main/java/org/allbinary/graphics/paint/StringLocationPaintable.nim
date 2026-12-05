@@ -31,6 +31,7 @@ proc initStringLocationPaintable*(this: StringLocationPaintable, value: string)
 method paintXY*(this: StringLocationPaintable, graphics: Graphics, x: int32, y: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsStringLocationPaintable(this: StringLocationPaintable) =
     

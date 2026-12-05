@@ -51,6 +51,12 @@ proc newUpgradeSound*(): UpgradeSound =
 proc getInstance*(t: typedesc[UpgradeSound]): Sound {.discardable.} =
         return UpgradeSound.soundInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckUpgradeSound() {.used.} =
+        discard UpgradeSound.getInstance()
+        discard UpgradeSound.soundInterface
+
+
 when declared(newUpgradeSoundHook0):
     newUpgradeSoundHook0 = proc (): CompositeSound = newUpgradeSound()
 

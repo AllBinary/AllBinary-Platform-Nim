@@ -1,47 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Double as DoubleModule
+export DoubleModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PointsUtil* = ref object of JObject
+
+proc newPointsUtil*(): PointsUtil
+proc getInstance*(t: typedesc[PointsUtil]): PointsUtil {.discardable.}
+method doTransforms*(this: PointsUtil, pointVector: BasicArrayList, angle: float64, fulcrumPoint: GPoint): BasicArrayList {.base, discardable.}
+
+import org/allbinary/animation/VectorRotationGenerator as VectorRotationGeneratorModule
+export VectorRotationGeneratorModule
+import org/allbinary/math/AngleFactory as AngleFactoryModule
+export AngleFactoryModule
+
+var PointsUtil_instanceValue: PointsUtil
+var PointsUtil_instanceSet = false
+proc instance*(t: typedesc[PointsUtil]): PointsUtil =
+    if not PointsUtil_instanceSet:
+        PointsUtil_instanceSet = true
+        PointsUtil_instanceValue = newPointsUtil()
+    PointsUtil_instanceValue
 
 
-class PointsUtil:
-    instance: PointsUtil = None
-    
+proc initPointsUtil*(this: PointsUtil) =
+    discard
 
-    @staticmethod
-    def getInstance() -> PointsUtil:
+proc newPointsUtil*(): PointsUtil =
+    result = PointsUtil()
+    initPointsUtil(result)
+
+proc getInstance*(t: typedesc[PointsUtil]): PointsUtil {.discardable.} =
         return PointsUtil.instance
-    
 
-    # throws Exception
-    def doTransforms(self, pointVector: BasicArrayList, angle: float, fulcrumPoint: GPoint) -> BasicArrayList:
-        from org.allbinary.animation.VectorRotationGenerator import VectorRotationGenerator
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.math.AngleFactory import AngleFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return VectorRotationGenerator.getInstance().getListAtAngle(fulcrumPoint.getX(), fulcrumPoint.getY(), pointVector, AngleFactory.getInstance().getAt(int(angle)))
-# from org.allbinary.animation.VectorRotationGenerator import VectorRotationGenerator
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.math.AngleFactory import AngleFactory
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method doTransforms*(this: PointsUtil, pointVector: BasicArrayList, angle: float64, fulcrumPoint: GPoint): BasicArrayList {.base, discardable.} =
+        return VectorRotationGenerator.getInstance().getListAtAngle(fulcrumPoint.getX(), fulcrumPoint.getY(), pointVector, AngleFactory.getInstance().getAt(angle.intValue()))
 
+when defined(jStaticCheck):
+    proc jStaticCheckPointsUtil() {.used.} =
+        discard PointsUtil.getInstance()
+        discard PointsUtil.instance
 
-def _PointsUtil_instance() -> object:
-    return PointsUtil()
-
-lazy_static(PointsUtil, "instance", _PointsUtil_instance)
 

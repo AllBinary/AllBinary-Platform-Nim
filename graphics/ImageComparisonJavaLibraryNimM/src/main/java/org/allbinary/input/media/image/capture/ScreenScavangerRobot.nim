@@ -1,58 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.media.image.capture
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/Rectangle as RectangleModule
+export RectangleModule
+import java/awt/Toolkit as ToolkitModule
+export ToolkitModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+type
+    ScreenScavangerRobot* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newScreenScavangerRobot*(): ScreenScavangerRobot
+proc initScreenScavangerRobot*(this: ScreenScavangerRobot)
+method getScreenAsBufferedImages*(this: ScreenScavangerRobot): JArray[BufferedImage] {.base, discardable.}
+
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsScreenScavangerRobot(this: ScreenScavangerRobot) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-class ScreenScavangerRobot:
+proc initScreenScavangerRobot*(this: ScreenScavangerRobot) =
+        this.initFieldsScreenScavangerRobot()
+        discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
+proc newScreenScavangerRobot*(): ScreenScavangerRobot =
+    result = ScreenScavangerRobot()
+    initScreenScavangerRobot(result)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    # throws Exception
-    def getScreenAsBufferedImages(self) -> list[BufferedImage]:
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.logUtil.putF(self.commonStrings.START, self, "getScreenAsBufferedImages")
-        dimScreenSize: Dimension = Toolkit.getDefaultToolkit().getScreenSize()
-        rectScreenSize: Rectangle = Rectangle(dimScreenSize)
-        robotHashtable: ABHashtable[object, object] = InputRobotFactory.getInstance().get()
-        bufferedImageArray: list[BufferedImage] = [None] * (1)
-        index: int = 0
-        inputRobotInterface: InputRobotInterface = robotHashtable.get("Java Robot")
+method getScreenAsBufferedImages*(this: ScreenScavangerRobot): JArray[BufferedImage] {.base, discardable.} =
+        this.logUtil.putF(this.commonStrings.START, this, "getScreenAsBufferedImages")
+        let dimScreenSize: Dimension = Toolkit.getDefaultToolkit().getScreenSize()
+        let rectScreenSize: Rectangle = newRectangle(dimScreenSize)
+        let robotHashtable: ABHashtable = InputRobotFactory.getInstance().get()
+        var bufferedImageArray: JArray[BufferedImage] = newJArray[BufferedImage](1, default(BufferedImage))
+        var index: int32 = 0
+        let inputRobotInterface: InputRobotInterface = InputRobotInterface(JObject(robotHashtable.get("Java Robot")))
         bufferedImageArray[index] = inputRobotInterface.createScreenCapture(rectScreenSize)
-        self.logUtil.putF("Finish", self, "getScreenAsBufferedImages")
+        this.logUtil.putF("Finish", this, "getScreenAsBufferedImages")
         return bufferedImageArray
-# from java.awt.Dimension import Dimension
-# from java.awt.Rectangle import Rectangle
-# from java.awt.Toolkit import Toolkit
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
-
 

@@ -34,6 +34,7 @@ method waitFor*(this: OnDemandResources) {.base.}
 method init*(this: OnDemandResources) {.base.}
 method initAt*(this: OnDemandResources, imageCache: ImageCache, resourceAnimationInterfaceFactoryInterfaceFactory: BaseResourceAnimationInterfaceFactoryInterfaceFactory, portion: int32, loadingString: string, index: int32): int32 {.base, discardable.}
 
+
 var OnDemandResources_NULL_ON_DEMAND_RESOURCESValue: OnDemandResources
 var OnDemandResources_NULL_ON_DEMAND_RESOURCESSet = false
 proc NULL_ON_DEMAND_RESOURCES*(t: typedesc[OnDemandResources]): OnDemandResources =
@@ -41,6 +42,7 @@ proc NULL_ON_DEMAND_RESOURCES*(t: typedesc[OnDemandResources]): OnDemandResource
         OnDemandResources_NULL_ON_DEMAND_RESOURCESSet = true
         OnDemandResources_NULL_ON_DEMAND_RESOURCESValue = newOnDemandResources()
     OnDemandResources_NULL_ON_DEMAND_RESOURCESValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOnDemandResources(this: OnDemandResources) =
@@ -63,4 +65,9 @@ method init*(this: OnDemandResources) {.base.} =
 
 method initAt*(this: OnDemandResources, imageCache: ImageCache, resourceAnimationInterfaceFactoryInterfaceFactory: BaseResourceAnimationInterfaceFactoryInterfaceFactory, portion: int32, loadingString: string, index: int32): int32 {.base, discardable.} =
         return 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckOnDemandResources() {.used.} =
+        discard OnDemandResources.NULL_ON_DEMAND_RESOURCES
+
 

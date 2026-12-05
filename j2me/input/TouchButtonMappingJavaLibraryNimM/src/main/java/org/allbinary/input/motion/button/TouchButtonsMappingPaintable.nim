@@ -40,6 +40,7 @@ proc initTouchButtonsMappingPaintable*(this: TouchButtonsMappingPaintable, basic
 method init*(this: TouchButtonsMappingPaintable) {.base.}
 method createPaintableTable*(this: TouchButtonsMappingPaintable): JArray[JArray[Paintable]] {.base, discardable.}
 method paint*(this: TouchButtonsMappingPaintable, graphics: Graphics)
+
 import org/allbinary/graphics/CellPositionFactory as CellPositionFactoryModule
 export CellPositionFactoryModule
 import org/allbinary/string/CommonStrings as CommonStringsModule

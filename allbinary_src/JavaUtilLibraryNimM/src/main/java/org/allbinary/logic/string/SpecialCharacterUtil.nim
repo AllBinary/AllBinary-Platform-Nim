@@ -1,38 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+
+type
+    SpecialCharacterUtil* = ref object of JObject
+
+proc newSpecialCharacterUtil*(): SpecialCharacterUtil
+proc getHashMap*(t: typedesc[SpecialCharacterUtil]): HashMap {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/io/path/AbPathData as AbPathDataModule
+export AbPathDataModule
+import org/allbinary/logic/math/MathData as MathDataModule
+export MathDataModule
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
+proc initSpecialCharacterUtil*(this: SpecialCharacterUtil) =
+    discard
 
-class SpecialCharacterUtil:
-    
+proc newSpecialCharacterUtil*(): SpecialCharacterUtil =
+    result = SpecialCharacterUtil()
+    initSpecialCharacterUtil(result)
 
-    @staticmethod
-    def getHashMap() -> HashMap:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.io.path.AbPathData import AbPathData
-        from org.allbinary.logic.math.MathData import MathData
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        from org.allbinary.string.CommonSeps import CommonSeps
-        commonSeps: CommonSeps = CommonSeps.getInstance()
-        commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()
-        stringUtil: StringUtil = StringUtil.getInstance()
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
+proc getHashMap*(t: typedesc[SpecialCharacterUtil]): HashMap {.discardable.} =
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
+        let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        let hashMap: HashMap = StdUtil.getInstance().createHashMap()
         hashMap.put("!", stringUtil.EMPTY_STRING)
         hashMap.put("@", stringUtil.EMPTY_STRING)
         hashMap.put(commonPhoneStrings.POUND, stringUtil.EMPTY_STRING)
@@ -58,11 +77,9 @@ class SpecialCharacterUtil:
         hashMap.put("~", stringUtil.EMPTY_STRING)
         hashMap.put("`", stringUtil.EMPTY_STRING)
         return hashMap
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.io.path.AbPathData import AbPathData
-# from org.allbinary.logic.math.MathData import MathData
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
+
+when defined(jStaticCheck):
+    proc jStaticCheckSpecialCharacterUtil() {.used.} =
+        discard SpecialCharacterUtil.getHashMap()
 
 

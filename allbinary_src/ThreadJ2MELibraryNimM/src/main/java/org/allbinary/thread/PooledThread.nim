@@ -41,6 +41,7 @@ type
 proc newPooledThread*(threadPool: ThreadPool): PooledThread
 proc initPooledThread*(this: PooledThread, threadPool: ThreadPool)
 method run*(this: PooledThread)
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

@@ -41,6 +41,7 @@ method setDy*(this: AdjustedImageAnimation, dy: int32)
 method getDy*(this: AdjustedImageAnimation): int32 {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAdjustedImageAnimation(this: AdjustedImageAnimation) =
     this.dx = 0

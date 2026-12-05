@@ -46,3 +46,9 @@ proc newNullOpenGLTextureProcessor*(): NullOpenGLTextureProcessor =
 proc getInstance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor {.discardable.} =
         return NullOpenGLTextureProcessor.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckNullOpenGLTextureProcessor() {.used.} =
+        discard NullOpenGLTextureProcessor.getInstance()
+        discard NullOpenGLTextureProcessor.instance
+
+

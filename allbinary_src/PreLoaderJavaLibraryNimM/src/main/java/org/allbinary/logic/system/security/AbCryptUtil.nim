@@ -1,63 +1,82 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-# 
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-# 
-# Created By: Travis Berthelot 
-#  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+  
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+  
+  Created By: Travis Berthelot 
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbCryptUtil* = ref object of JObject
+        streamUtil*: StreamUtil
+
+proc newAbCryptUtil*(): AbCryptUtil
+proc initAbCryptUtil*(this: AbCryptUtil)
+proc getInstance*(t: typedesc[AbCryptUtil]): AbCryptUtil {.discardable.}
+method decrypt*(this: AbCryptUtil, inputStream: InputStream, key: string): JArray[int8] {.base, discardable.}
+
+import org/allbinary/logic/system/security/crypt/jcehelper/AbCrypt as AbCryptModule
+export AbCryptModule
+import org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory as KeySpecFactoryModule
+export KeySpecFactoryModule
+
+var AbCryptUtil_instanceValue: AbCryptUtil
+var AbCryptUtil_instanceSet = false
+proc instance*(t: typedesc[AbCryptUtil]): AbCryptUtil =
+    if not AbCryptUtil_instanceSet:
+        AbCryptUtil_instanceSet = true
+        AbCryptUtil_instanceValue = newAbCryptUtil()
+    AbCryptUtil_instanceValue
 
 
-class AbCryptUtil:
-    instance: AbCryptUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsAbCryptUtil(this: AbCryptUtil) =
+    this.streamUtil = StreamUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        self.streamUtil: StreamUtil = StreamUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> AbCryptUtil:
+proc getInstance*(t: typedesc[AbCryptUtil]): AbCryptUtil {.discardable.} =
         return AbCryptUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAbCryptUtil*(this: AbCryptUtil) =
+        this.initFieldsAbCryptUtil()
+        discard
 
-    # throws Exception
-    def decrypt(self, inputStream: InputStream, key: str) -> list[int]:
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt import AbCrypt
-        from org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory import KeySpecFactory
-        outputStream: ByteArrayOutputStream = None
+proc newAbCryptUtil*(): AbCryptUtil =
+    result = AbCryptUtil()
+    initAbCryptUtil(result)
+
+method decrypt*(this: AbCryptUtil, inputStream: InputStream, key: string): JArray[int8] {.base, discardable.} =
+        var outputStream: ByteArrayOutputStream = nil
         try:
-            outputStream = self.streamUtil.get(inputStream, ByteArrayOutputStream(), [0] * (16384))
-            abCrypt: AbCrypt = AbCrypt(KeySpecFactory.getInstance().DESEDE)
+            outputStream = ByteArrayOutputStream(JObject(this.streamUtil.get(inputStream, newByteArrayOutputStream(), newJArray[int8](16384, default(int8)))))
+            let abCrypt: AbCrypt = newAbCrypt(KeySpecFactory.getInstance().DESEDE)
             abCrypt.init(key)
             return abCrypt.decrypt(outputStream.toByteArray())
         finally:
-            self.streamUtil.close(outputStream)
-            self.streamUtil.close(inputStream)
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from java.io.InputStream import InputStream
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt import AbCrypt
-# from org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory import KeySpecFactory
+            this.streamUtil.close(outputStream)
+            this.streamUtil.close(inputStream)
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbCryptUtil() {.used.} =
+        discard AbCryptUtil.getInstance()
+        discard AbCryptUtil.instance
 
-def _AbCryptUtil_instance() -> object:
-    return AbCryptUtil()
-
-lazy_static(AbCryptUtil, "instance", _AbCryptUtil_instance)
 

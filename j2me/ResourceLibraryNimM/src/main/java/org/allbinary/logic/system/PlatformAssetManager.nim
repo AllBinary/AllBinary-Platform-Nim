@@ -17,6 +17,7 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
 
@@ -26,6 +27,7 @@ type
 proc newPlatformAssetManager*(): PlatformAssetManager
 proc getInstance*(t: typedesc[PlatformAssetManager]): PlatformAssetManager {.discardable.}
 method getResourceAsStream*(this: PlatformAssetManager, resource: string): InputStream {.base, discardable.}
+
 import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
 export ResourceUtilModule
 
@@ -36,6 +38,7 @@ proc instance*(t: typedesc[PlatformAssetManager]): PlatformAssetManager =
         PlatformAssetManager_instanceSet = true
         PlatformAssetManager_instanceValue = newPlatformAssetManager()
     PlatformAssetManager_instanceValue
+
 
 proc initPlatformAssetManager*(this: PlatformAssetManager) =
     discard
@@ -51,4 +54,10 @@ method getResourceAsStream*(this: PlatformAssetManager, resource: string): Input
         let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
         let inputStream: InputStream = resourceUtil.getResourceAsStream(resource)
         return inputStream
+
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformAssetManager() {.used.} =
+        discard PlatformAssetManager.getInstance()
+        discard PlatformAssetManager.instance
+
 

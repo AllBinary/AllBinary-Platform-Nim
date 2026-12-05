@@ -27,6 +27,9 @@ export BasicArrayListModule
 type
     AbeClientInformationInterface* = ref object of JObject
 
+proc newAbeClientInformationInterface*(): AbeClientInformationInterface = AbeClientInformationInterface()
+
+
 
 method init*(this: AbeClientInformationInterface) {.base.} =
         raise newJException("AbstractMethodError", "init")

@@ -1,43 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/VideoInterface as VideoInterfaceModule
+export VideoInterfaceModule
 
-from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
-from org.allbinary.logic.system.hardware.components.interfaces.VideoInterface import VideoInterface
+type
+    PCI* = ref object of HardwareComponentInterface
+        data*: string
+
+converter jAsVideoInterface*(value: PCI): VideoInterface = cast[VideoInterface](value)
+proc newPCI*(data: string): PCI
+proc initPCI*(this: PCI, data: string)
+method compareTo*(this: PCI, componentInterface: HardwareComponentInterface): bool {.discardable.}
+method toString*(this: PCI): string {.discardable.}
 
 
-class PCI(HardwareComponentInterface, VideoInterface):
 
-    def _init_fields(self) -> None:
-        self.data: str = None
+# Java field initializers run after the base initializer
+proc initFieldsPCI(this: PCI) =
     
+    discard
 
-    def __init__(self, data: str) -> None:
-        self._init_fields()
-        self.data = data
-    
+proc initPCI*(this: PCI, data: string) =
+        this.initFieldsPCI()
+        this.data = data
 
-    def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
-        return True
-    
+proc newPCI*(data: string): PCI =
+    result = PCI()
+    initPCI(result, data)
 
-    def toString(self) -> str:
-        return self.data
+method compareTo*(this: PCI, componentInterface: HardwareComponentInterface): bool {.discardable.} =
+        return true
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: PCI): string {.discardable.} =
+        return this.data
 

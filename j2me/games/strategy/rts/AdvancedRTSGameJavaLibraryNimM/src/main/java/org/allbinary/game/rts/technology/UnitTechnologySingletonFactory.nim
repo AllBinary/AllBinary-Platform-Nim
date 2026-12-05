@@ -108,3 +108,9 @@ method getSpeed*(this: UnitTechnologySingletonFactory): int32 {.base, discardabl
 method setSpeed*(this: UnitTechnologySingletonFactory, speed: int32) {.base.} =
         this.speed = speed
 
+when defined(jStaticCheck):
+    proc jStaticCheckUnitTechnologySingletonFactory() {.used.} =
+        discard UnitTechnologySingletonFactory.getInstance()
+        discard UnitTechnologySingletonFactory.instance
+
+

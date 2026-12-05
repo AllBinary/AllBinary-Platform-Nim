@@ -1,35 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/security/licensing/InputAutomationClientInformation as InputAutomationClientInformationModule
+export InputAutomationClientInformationModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InputAutomationClientInformationFactory* = ref object of JObject
+
+proc newInputAutomationClientInformationFactory*(): InputAutomationClientInformationFactory
+proc getInstance*(t: typedesc[InputAutomationClientInformationFactory]): InputAutomationClientInformation {.discardable.}
 
 
-class InputAutomationClientInformationFactory:
-    instance: InputAutomationClientInformation = None
-    
+var InputAutomationClientInformationFactory_instanceValue: InputAutomationClientInformation
+var InputAutomationClientInformationFactory_instanceSet = false
+proc instance*(t: typedesc[InputAutomationClientInformationFactory]): InputAutomationClientInformation =
+    if not InputAutomationClientInformationFactory_instanceSet:
+        InputAutomationClientInformationFactory_instanceSet = true
+        InputAutomationClientInformationFactory_instanceValue = newInputAutomationClientInformation()
+    InputAutomationClientInformationFactory_instanceValue
 
-    @staticmethod
-    def getInstance() -> InputAutomationClientInformation:
+
+proc initInputAutomationClientInformationFactory*(this: InputAutomationClientInformationFactory) =
+    discard
+
+proc newInputAutomationClientInformationFactory*(): InputAutomationClientInformationFactory =
+    result = InputAutomationClientInformationFactory()
+    initInputAutomationClientInformationFactory(result)
+
+proc getInstance*(t: typedesc[InputAutomationClientInformationFactory]): InputAutomationClientInformation {.discardable.} =
         return InputAutomationClientInformationFactory.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationClientInformationFactory() {.used.} =
+        discard InputAutomationClientInformationFactory.getInstance()
+        discard InputAutomationClientInformationFactory.instance
 
-def _InputAutomationClientInformationFactory_instance() -> object:
-    from org.allbinary.logic.system.security.licensing.InputAutomationClientInformation import InputAutomationClientInformation
-    return InputAutomationClientInformation()
-
-lazy_static(InputAutomationClientInformationFactory, "instance", _InputAutomationClientInformationFactory_instance)
 

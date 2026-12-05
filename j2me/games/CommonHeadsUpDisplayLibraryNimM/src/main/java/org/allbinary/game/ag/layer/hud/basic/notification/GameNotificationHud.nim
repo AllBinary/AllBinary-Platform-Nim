@@ -49,6 +49,7 @@ method add*(this: GameNotificationHud, string: string, seconds: int32, basicColo
 method processTick*(this: GameNotificationHud) {.base.}
 method paint*(this: GameNotificationHud, graphics: Graphics) {.base.}
 method clear*(this: GameNotificationHud) {.base.}
+
 import org/allbinary/game/graphics/hud/BasicHudFactory as BasicHudFactoryModule
 export BasicHudFactoryModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
@@ -67,6 +68,7 @@ proc NULL_GAME_NOTIFICATION*(t: typedesc[GameNotificationHud]): GameNotification
         GameNotificationHud_NULL_GAME_NOTIFICATIONSet = true
         GameNotificationHud_NULL_GAME_NOTIFICATIONValue = newGameNotificationHud(BasicHudFactory.getInstance().TOPCENTER, BasicHudFactory.getInstance().HORIZONTAL, 0, BasicColorFactory.getInstance().RED)
     GameNotificationHud_NULL_GAME_NOTIFICATIONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameNotificationHud(this: GameNotificationHud) =
@@ -102,6 +104,11 @@ method paint*(this: GameNotificationHud, graphics: Graphics) {.base.} =
 
 method clear*(this: GameNotificationHud) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameNotificationHud() {.used.} =
+        discard GameNotificationHud.NULL_GAME_NOTIFICATION
+
 
 when declared(newGameNotificationHudHook4):
     newGameNotificationHudHook4 = proc (location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): BasicHud = newGameNotificationHud(location, direction, bufferZone, basicColor)

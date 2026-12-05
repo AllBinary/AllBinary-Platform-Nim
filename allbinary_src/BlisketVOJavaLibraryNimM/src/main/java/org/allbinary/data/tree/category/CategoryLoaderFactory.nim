@@ -1,45 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.category
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/CategoryFactoryInterface as CategoryFactoryInterfaceModule
+export CategoryFactoryInterfaceModule
+import org/allbinary/data/tree/category/CategoryLoaderInterface as CategoryLoaderInterfaceModule
+export CategoryLoaderInterfaceModule
+
+type
+    CategoryLoaderFactory* = ref object of JObject
+
+proc newCategoryLoaderFactory*(): CategoryLoaderFactory
+proc initCategoryLoaderFactory*(this: CategoryLoaderFactory)
+proc getInstance*(t: typedesc[CategoryLoaderFactory], categoryFactoryInterface: CategoryFactoryInterface): CategoryLoaderInterface {.discardable.}
+
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/data/tree/category/CategoryLoader as CategoryLoaderModule
+export CategoryLoaderModule
 
 
+proc initCategoryLoaderFactory*(this: CategoryLoaderFactory) =
+        discard
+        discard
 
-class CategoryLoaderFactory:
-    
+proc newCategoryLoaderFactory*(): CategoryLoaderFactory =
+    result = CategoryLoaderFactory()
+    initCategoryLoaderFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def getInstance(categoryFactoryInterface: CategoryFactoryInterface) -> CategoryLoaderInterface:
-        from org.allbinary.data.tree.category.CategoryLoader import CategoryLoader
-        from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[CategoryLoaderFactory], categoryFactoryInterface: CategoryFactoryInterface): CategoryLoaderInterface {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            return CategoryLoader(categoryFactoryInterface)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+            return newCategoryLoader(categoryFactoryInterface)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
                 logUtil.put(commonStrings.EXCEPTION, "CategoryNodeFactory", commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.business.category.CategoryFactoryInterface import CategoryFactoryInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckCategoryLoaderFactory() {.used.} =
+        discard CategoryLoaderFactory.getInstance(default(CategoryFactoryInterface))
 
 

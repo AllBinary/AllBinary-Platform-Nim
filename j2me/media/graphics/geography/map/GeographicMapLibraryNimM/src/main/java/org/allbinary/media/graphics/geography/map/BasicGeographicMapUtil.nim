@@ -136,3 +136,9 @@ method setPosition*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: J
                 geographicMapInterface = geographicMapInterfaceArray[index]
                 geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicGeographicMapUtil() {.used.} =
+        discard BasicGeographicMapUtil.getInstance()
+        discard BasicGeographicMapUtil.instance
+
+

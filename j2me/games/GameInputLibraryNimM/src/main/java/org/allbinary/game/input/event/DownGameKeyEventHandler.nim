@@ -37,6 +37,7 @@ method removeAllListeners*(this: DownGameKeyEventHandler)
 method removeListenerSingleThreaded*(this: DownGameKeyEventHandler, eventListenerInterface: EventListenerInterface)
 method removeListener*(this: DownGameKeyEventHandler, eventListenerInterface: EventListenerInterface)
 
+
 var DownGameKeyEventHandler_instanceValue: DownGameKeyEventHandler
 var DownGameKeyEventHandler_instanceSet = false
 proc instance*(t: typedesc[DownGameKeyEventHandler]): DownGameKeyEventHandler =
@@ -44,6 +45,7 @@ proc instance*(t: typedesc[DownGameKeyEventHandler]): DownGameKeyEventHandler =
         DownGameKeyEventHandler_instanceSet = true
         DownGameKeyEventHandler_instanceValue = newDownGameKeyEventHandler()
     DownGameKeyEventHandler_instanceValue
+
 var DownGameKeyEventHandler_instanceArrayValue: JArray[DownGameKeyEventHandlerBase]
 var DownGameKeyEventHandler_instanceArraySet = false
 proc instanceArray*(t: typedesc[DownGameKeyEventHandler]): JArray[DownGameKeyEventHandlerBase] =
@@ -51,6 +53,7 @@ proc instanceArray*(t: typedesc[DownGameKeyEventHandler]): JArray[DownGameKeyEve
         DownGameKeyEventHandler_instanceArraySet = true
         DownGameKeyEventHandler_instanceArrayValue = newJArrayFromRefs[DownGameKeyEventHandlerBase](newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase())
     DownGameKeyEventHandler_instanceArrayValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDownGameKeyEventHandler(this: DownGameKeyEventHandler) =
@@ -99,6 +102,13 @@ method removeListener*(this: DownGameKeyEventHandler, eventListenerInterface: Ev
             while index >= 0:
                 defer: index = index -% 1
                 DownGameKeyEventHandler.instanceArray[index].removeListener(eventListenerInterface)
+
+when defined(jStaticCheck):
+    proc jStaticCheckDownGameKeyEventHandler() {.used.} =
+        discard DownGameKeyEventHandler.getInstance()
+        discard DownGameKeyEventHandler.instance
+        discard DownGameKeyEventHandler.instanceArray
+
 
 when declared(newDownGameKeyEventHandlerHook0):
     newDownGameKeyEventHandlerHook0 = proc (): DownGameKeyEventHandlerBase = newDownGameKeyEventHandler()

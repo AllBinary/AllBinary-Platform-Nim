@@ -27,6 +27,7 @@ type
 
 proc newMotionLaptopGameInputMapping*(): MotionLaptopGameInputMapping
 method getDefault*(this: MotionLaptopGameInputMapping): InputToGameKeyMapping {.discardable.}
+
 import org/allbinary/game/input/MotionLaptopDefaultGameInputMapping as MotionLaptopDefaultGameInputMappingModule
 export MotionLaptopDefaultGameInputMappingModule
 

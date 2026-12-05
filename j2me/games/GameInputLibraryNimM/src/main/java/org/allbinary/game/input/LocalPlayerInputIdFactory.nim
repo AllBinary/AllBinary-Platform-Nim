@@ -40,6 +40,7 @@ method isPlayerInPlay*(this: LocalPlayerInputIdFactory, playerInputId: int32): b
 method setPlayerInPlay*(this: LocalPlayerInputIdFactory, playerInputId: int32) {.base.}
 method setPlayerOutOfPlay*(this: LocalPlayerInputIdFactory, playerInputId: int32) {.base.}
 method getPlayersInPlay*(this: LocalPlayerInputIdFactory): JArray[bool] {.base, discardable.}
+
 import org/allbinary/game/input/analog/AnalogLocationInputFactory as AnalogLocationInputFactoryModule
 export AnalogLocationInputFactoryModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -52,6 +53,7 @@ proc instance*(t: typedesc[LocalPlayerInputIdFactory]): LocalPlayerInputIdFactor
         LocalPlayerInputIdFactory_instanceSet = true
         LocalPlayerInputIdFactory_instanceValue = newLocalPlayerInputIdFactory()
     LocalPlayerInputIdFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLocalPlayerInputIdFactory(this: LocalPlayerInputIdFactory) =
@@ -98,6 +100,7 @@ method getPlayerForDevice*(this: LocalPlayerInputIdFactory, deviceId: int32): in
         index = this.totalDevicesMapped
         if deviceId < this.MAX_FAST_DEVICEID:
             this.deviceIdToplayerId[deviceId] = index
+            discard
         else:
             this.logUtil.putF(newStringMaker().append("Added DeviceId: ").appendint(deviceId).append(" beyond fast Id list").toString(), this, "getPlayerForDevice")
         this.playerIdToDeviceId[index] = deviceId
@@ -129,4 +132,10 @@ method setPlayerOutOfPlay*(this: LocalPlayerInputIdFactory, playerInputId: int32
 
 method getPlayersInPlay*(this: LocalPlayerInputIdFactory): JArray[bool] {.base, discardable.} =
         return this.playersInPlay
+
+when defined(jStaticCheck):
+    proc jStaticCheckLocalPlayerInputIdFactory() {.used.} =
+        discard LocalPlayerInputIdFactory.getInstance()
+        discard LocalPlayerInputIdFactory.instance
+
 

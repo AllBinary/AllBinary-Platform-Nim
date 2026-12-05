@@ -1,52 +1,70 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/displayable/MyCanvas as MyCanvasModule
+export MyCanvasModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PostGameCommandFactory* = ref object of JObject
+
+proc newPostGameCommandFactory*(): PostGameCommandFactory
+proc getInstance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory {.discardable.}
+method addCommands*(this: PostGameCommandFactory, canvas: MyCanvas) {.base.}
+
+import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
+export GameCommandsFactoryModule
+import org/allbinary/game/configuration/feature/MultiPlayerGameFeatureFactory as MultiPlayerGameFeatureFactoryModule
+export MultiPlayerGameFeatureFactoryModule
+import org/allbinary/logic/system/os/GenericOperatingSystem as GenericOperatingSystemModule
+export GenericOperatingSystemModule
+import org/allbinary/logic/system/os/OperatingSystemFactory as OperatingSystemFactoryModule
+export OperatingSystemFactoryModule
+
+var PostGameCommandFactory_instanceValue: PostGameCommandFactory
+var PostGameCommandFactory_instanceSet = false
+proc instance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory =
+    if not PostGameCommandFactory_instanceSet:
+        PostGameCommandFactory_instanceSet = true
+        PostGameCommandFactory_instanceValue = newPostGameCommandFactory()
+    PostGameCommandFactory_instanceValue
 
 
-class PostGameCommandFactory:
-    instance: PostGameCommandFactory = None
-    
+proc initPostGameCommandFactory*(this: PostGameCommandFactory) =
+    discard
 
-    @staticmethod
-    def getInstance() -> PostGameCommandFactory:
+proc newPostGameCommandFactory*(): PostGameCommandFactory =
+    result = PostGameCommandFactory()
+    initPostGameCommandFactory(result)
+
+proc getInstance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory {.discardable.} =
         return PostGameCommandFactory.instance
-    
 
-    def addCommands(self, canvas: MyCanvas) -> None:
-        from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
-        from org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory import MultiPlayerGameFeatureFactory
-        from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
-        from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-        from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
-        operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-        gameCommandsFactory: GameCommandsFactory = GameCommandsFactory.getInstance()
-        if not operatingSystemInterface.isOverScan():
+method addCommands*(this: PostGameCommandFactory, canvas: MyCanvas) {.base.} =
+        let operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+        let gameCommandsFactory: GameCommandsFactory = GameCommandsFactory.getInstance()
+        if (not operatingSystemInterface.isOverScan()):
             canvas.addCommand(gameCommandsFactory.TOGGLE_KEYBOARD)
         MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas)
-# from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
-# from org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory import MultiPlayerGameFeatureFactory
-# from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
-# from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
-# from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
 
+when defined(jStaticCheck):
+    proc jStaticCheckPostGameCommandFactory() {.used.} =
+        discard PostGameCommandFactory.getInstance()
+        discard PostGameCommandFactory.instance
 
-def _PostGameCommandFactory_instance() -> object:
-    return PostGameCommandFactory()
-
-lazy_static(PostGameCommandFactory, "instance", _PostGameCommandFactory_instance)
 

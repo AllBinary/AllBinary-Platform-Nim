@@ -213,6 +213,7 @@ type
 proc newCommonDataFileStrings*(): CommonDataFileStrings
 proc getInstance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings {.discardable.}
 
+
 var CommonDataFileStrings_instanceValue: CommonDataFileStrings
 var CommonDataFileStrings_instanceSet = false
 proc instance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings =
@@ -220,6 +221,7 @@ proc instance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings =
         CommonDataFileStrings_instanceSet = true
         CommonDataFileStrings_instanceValue = newCommonDataFileStrings()
     CommonDataFileStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommonDataFileStrings(this: CommonDataFileStrings) =
@@ -423,4 +425,10 @@ proc newCommonDataFileStrings*(): CommonDataFileStrings =
 
 proc getInstance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings {.discardable.} =
         return CommonDataFileStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommonDataFileStrings() {.used.} =
+        discard CommonDataFileStrings.getInstance()
+        discard CommonDataFileStrings.instance
+
 

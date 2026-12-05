@@ -1,39 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    BasicGroupItemsTag* = ref object of TableTag
+        propertiesHashMapOfBasicGroupItemsTag*: HashMap
+
+proc newBasicGroupItemsTag*(): BasicGroupItemsTag
+proc initBasicGroupItemsTag*(this: BasicGroupItemsTag)
+
+import admin/taghelpers/BasicGroupItemsHelperFactory as BasicGroupItemsHelperFactoryModule
+export BasicGroupItemsHelperFactoryModule
+import admin/taghelpers/BasicGroupItemsRequestHelperFactory as BasicGroupItemsRequestHelperFactoryModule
+export BasicGroupItemsRequestHelperFactoryModule
 
 
-class BasicGroupItemsTag(TableTag):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        self.propertiesHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicGroupItemsTag(this: BasicGroupItemsTag) =
     
+    discard
 
-    def __init__(self) -> None:
-        from admin.taghelpers.BasicGroupItemsHelperFactory import BasicGroupItemsHelperFactory
-        from admin.taghelpers.BasicGroupItemsRequestHelperFactory import BasicGroupItemsRequestHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(BasicGroupItemsHelperFactory())
-        self.setTagRequestHelperFactory(BasicGroupItemsRequestHelperFactory())
-# from java.util.HashMap import HashMap
-# from admin.taghelpers.BasicGroupItemsHelperFactory import BasicGroupItemsHelperFactory
-# from admin.taghelpers.BasicGroupItemsRequestHelperFactory import BasicGroupItemsRequestHelperFactory
+proc initBasicGroupItemsTag*(this: BasicGroupItemsTag) =
+        initTableTag(this)
+        this.initFieldsBasicGroupItemsTag()
+        this.setTagHelperFactory(newBasicGroupItemsHelperFactory())
+        this.setTagRequestHelperFactory(newBasicGroupItemsRequestHelperFactory())
 
+proc newBasicGroupItemsTag*(): BasicGroupItemsTag =
+    result = BasicGroupItemsTag()
+    initBasicGroupItemsTag(result)
+
+when declared(newBasicGroupItemsTagHook0):
+    newBasicGroupItemsTagHook0 = proc (): TableTag = newBasicGroupItemsTag()
 

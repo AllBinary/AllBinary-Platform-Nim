@@ -30,6 +30,7 @@ method setId*(this: Input, key: int32) {.base.}
 method getName*(this: Input): string {.base, discardable.}
 method setName*(this: Input, keyName: string) {.base.}
 method toString*(this: Input): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

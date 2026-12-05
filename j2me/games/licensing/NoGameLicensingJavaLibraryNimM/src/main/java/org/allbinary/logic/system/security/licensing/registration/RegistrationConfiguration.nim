@@ -31,6 +31,7 @@ method write*(this: RegistrationConfiguration) {.base.}
 method toString*(this: RegistrationConfiguration): string {.discardable.}
 method setRegistrationCode*(this: RegistrationConfiguration, registrationCode: string) {.base.}
 method getRegistrationCode*(this: RegistrationConfiguration): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
@@ -41,6 +42,7 @@ proc SINGLETON*(t: typedesc[RegistrationConfiguration]): RegistrationConfigurati
         RegistrationConfiguration_SINGLETONSet = true
         RegistrationConfiguration_SINGLETONValue = newRegistrationConfiguration()
     RegistrationConfiguration_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRegistrationConfiguration(this: RegistrationConfiguration) =
@@ -73,4 +75,10 @@ method setRegistrationCode*(this: RegistrationConfiguration, registrationCode: s
 
 method getRegistrationCode*(this: RegistrationConfiguration): string {.base, discardable.} =
         return this.registrationCode
+
+when defined(jStaticCheck):
+    proc jStaticCheckRegistrationConfiguration() {.used.} =
+        discard RegistrationConfiguration.getInstance()
+        discard RegistrationConfiguration.SINGLETON
+
 

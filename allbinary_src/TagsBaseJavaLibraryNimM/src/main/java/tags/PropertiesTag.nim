@@ -1,54 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/CommandTag as CommandTagModule
+export CommandTagModule
 
-from tags.CommandTag import CommandTag
+type
+    PropertiesTag* = ref object of CommandTag
+        logUtil*: LogUtil
+        propertiesHashMap*: HashMap
+
+proc newPropertiesTag*(): PropertiesTag
+proc initPropertiesTag*(this: PropertiesTag)
+method getPropertiesHashMap*(this: PropertiesTag): HashMap {.discardable.}
+method doEndTag*(this: PropertiesTag): int32 {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PropertiesTag(CommandTag):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.propertiesHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsPropertiesTag(this: PropertiesTag) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        super().__init__()
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-    
+proc initPropertiesTag*(this: PropertiesTag) =
+        initCommandTag(this)
+        this.initFieldsPropertiesTag()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        this.propertiesHashMap = StdUtil.getInstance().createHashMap()
 
-    def getPropertiesHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.propertiesHashMap
-    
+proc newPropertiesTag*(): PropertiesTag =
+    result = PropertiesTag()
+    initPropertiesTag(result)
 
-    def doEndTag(self) -> int:
-        from org.allbinary.logic.StdUtil import StdUtil
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG):
-            self.logUtil.putF("Tag Ended", self, "doEndTag")
-        self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-        return self.EVAL_PAGE
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method getPropertiesHashMap*(this: PropertiesTag): HashMap {.discardable.} =
+        return this.propertiesHashMap
 
+method doEndTag*(this: PropertiesTag): int32 {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
+            this.logUtil.putF("Tag Ended", this, "doEndTag")
+        this.propertiesHashMap = StdUtil.getInstance().createHashMap()
+        return CommandTag.EVAL_PAGE
+
+when declared(newPropertiesTagHook0):
+    newPropertiesTagHook0 = proc (): CommandTag = newPropertiesTag()
 

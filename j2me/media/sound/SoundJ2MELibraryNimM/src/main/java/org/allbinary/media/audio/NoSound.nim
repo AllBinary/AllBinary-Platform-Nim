@@ -26,6 +26,7 @@ type
 proc newNoSound*(): NoSound
 proc initNoSound*(this: NoSound)
 proc getInstance*(t: typedesc[NoSound]): NoSound {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/media/audio/NoPlayer as NoPlayerModule
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[NoSound]): NoSound =
         NoSound_instanceValue = newNoSound()
     NoSound_instanceValue
 
+
 proc getInstance*(t: typedesc[NoSound]): NoSound {.discardable.} =
         return NoSound.instance
 
@@ -49,6 +51,12 @@ proc initNoSound*(this: NoSound) =
 proc newNoSound*(): NoSound =
     result = NoSound()
     initNoSound(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoSound() {.used.} =
+        discard NoSound.getInstance()
+        discard NoSound.instance
+
 
 when declared(newNoSoundHook0):
     newNoSoundHook0 = proc (): Sound = newNoSound()

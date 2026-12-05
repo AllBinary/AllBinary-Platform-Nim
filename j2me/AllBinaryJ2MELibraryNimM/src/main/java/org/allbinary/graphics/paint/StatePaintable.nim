@@ -31,8 +31,10 @@ proc initStatePaintable*(this: StatePaintable)
 method setState*(this: StatePaintable, state: int32)
 
 
+
 proc initStatePaintable*(this: StatePaintable) =
         initPaintable(this)
+        discard
         discard
 
 proc newStatePaintable*(): StatePaintable =

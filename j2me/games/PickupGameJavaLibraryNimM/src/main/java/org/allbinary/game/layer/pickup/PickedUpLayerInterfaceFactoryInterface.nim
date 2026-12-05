@@ -27,6 +27,9 @@ export PickedUpLayerTypeModule
 type
     PickedUpLayerInterfaceFactoryInterface* = ref object of JObject
 
+proc newPickedUpLayerInterfaceFactoryInterface*(): PickedUpLayerInterfaceFactoryInterface = PickedUpLayerInterfaceFactoryInterface()
+
+
 
 method getPickedUpLayerType*(this: PickedUpLayerInterfaceFactoryInterface): PickedUpLayerType {.base, discardable.} =
         raise newJException("AbstractMethodError", "getPickedUpLayerType")

@@ -42,6 +42,7 @@ method addTextFields*(this: GameOptionsForm) {.base.}
 method addConfiguration*(this: GameOptionsForm) {.base.}
 method initCommands*(this: GameOptionsForm, cmdListener: CommandListener)
 method save*(this: GameOptionsForm, abeClientInformation: AbeClientInformationInterface) {.base.}
+
 import javax/microedition/lcdui/Choice as ChoiceModule
 export ChoiceModule
 import javax/microedition/lcdui/Command as CommandModule
@@ -123,7 +124,7 @@ method addTextFieldsIfSimulated*(this: GameOptionsForm) {.base.} =
         var key: string = OrientationData.getInstance().ORIENTATION_SENSOR_INPUT
         let hashtable: ABHashtable = GameFeatureChoiceGroups.getExclusiveInstance().get()
         if (not jIsNil(hashtable)):
-            var listCanBeNull: JObject = hashtable.get(key)
+            var listCanBeNull: JObject = JObject(JObject(hashtable.get(key)))
             if (not jIsNil(listCanBeNull)):
                 let list: BasicArrayList = BasicArrayList(JObject(listCanBeNull))
                 if list.contains(SensorFeatureFactory.getInstance().SIMULATED_ORIENTATION_SENSORS):
@@ -181,6 +182,7 @@ method save*(this: GameOptionsForm, abeClientInformation: AbeClientInformationIn
                 item = this.get(index)
                 if (item of GameConfigurationGauge):
                     GameConfigurationUtil.getInstance().update(GameConfigurationGauge(JObject(item)))
+                    discard
                 elif (item of TextField):
                     GameConfigurationTextInput.update(TextField(JObject(item)))
         GameConfigurationUtil.getInstance().updateCompetitionValue()

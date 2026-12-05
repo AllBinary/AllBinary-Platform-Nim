@@ -40,6 +40,7 @@ method minX*(this: ReverseVelocityBoundsVisitor)
 method maxX*(this: ReverseVelocityBoundsVisitor)
 method minY*(this: ReverseVelocityBoundsVisitor)
 method maxY*(this: ReverseVelocityBoundsVisitor)
+
 import org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface as VelocityInterfaceCompositeInterfaceModule
 export VelocityInterfaceCompositeInterfaceModule
 

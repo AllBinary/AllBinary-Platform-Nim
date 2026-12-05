@@ -27,6 +27,7 @@ proc newTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory*():
 proc initTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory*(this: TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)
 method init*(this: TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory, level: int32)
 method isFeature*(this: TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory): bool {.discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule

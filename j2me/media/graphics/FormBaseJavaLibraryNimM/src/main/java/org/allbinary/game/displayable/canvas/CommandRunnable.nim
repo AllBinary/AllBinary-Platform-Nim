@@ -38,6 +38,7 @@ type
 proc newCommandRunnable*(commandFormInputProcessor: CommandFormInputProcessor, command: Command): CommandRunnable
 proc initCommandRunnable*(this: CommandRunnable, commandFormInputProcessor: CommandFormInputProcessor, command: Command)
 method run*(this: CommandRunnable)
+
 import javax/microedition/lcdui/CommandListener as CommandListenerModule
 export CommandListenerModule
 import org/allbinary/graphics/displayable/MyCanvas as MyCanvasModule

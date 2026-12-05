@@ -1,43 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.linux
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/hardware/components/interfaces/HardDriveControllerInterface as HardDriveControllerInterfaceModule
+export HardDriveControllerInterfaceModule
+import org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface as HardwareComponentInterfaceModule
+export HardwareComponentInterfaceModule
 
-from org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface import HardDriveControllerInterface
-from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
+type
+    HardDriveController* = ref object of HardwareComponentInterface
+        data*: string
+
+converter jAsHardDriveControllerInterface*(value: HardDriveController): HardDriveControllerInterface = cast[HardDriveControllerInterface](value)
+proc newHardDriveController*(data: string): HardDriveController
+proc initHardDriveController*(this: HardDriveController, data: string)
+method compareTo*(this: HardDriveController, componentInterface: HardwareComponentInterface): bool {.discardable.}
+method toString*(this: HardDriveController): string {.discardable.}
 
 
-class HardDriveController(HardwareComponentInterface, HardDriveControllerInterface):
 
-    def _init_fields(self) -> None:
-        self.data: str = None
+# Java field initializers run after the base initializer
+proc initFieldsHardDriveController(this: HardDriveController) =
     
+    discard
 
-    def __init__(self, data: str) -> None:
-        self._init_fields()
-        self.data = data
-    
+proc initHardDriveController*(this: HardDriveController, data: string) =
+        this.initFieldsHardDriveController()
+        this.data = data
 
-    def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
-        return True
-    
+proc newHardDriveController*(data: string): HardDriveController =
+    result = HardDriveController()
+    initHardDriveController(result, data)
 
-    def toString(self) -> str:
-        return self.data
+method compareTo*(this: HardDriveController, componentInterface: HardwareComponentInterface): bool {.discardable.} =
+        return true
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: HardDriveController): string {.discardable.} =
+        return this.data
 

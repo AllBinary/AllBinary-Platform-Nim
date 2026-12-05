@@ -1,50 +1,69 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.activity
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import android/view/View as ViewModule
+export ViewModule
+import org/allbinary/android/activity/KeyInputViewCompositeInterface as KeyInputViewCompositeInterfaceModule
+export KeyInputViewCompositeInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.activity.KeyInputViewCompositeInterface import KeyInputViewCompositeInterface
+type
+    NullKeyInputViewComposite* = ref object of KeyInputViewCompositeInterface
 
-
-class NullKeyInputViewComposite(KeyInputViewCompositeInterface):
-    NULL_KEY_INPUT_VIEW_COMPOSITE: NullKeyInputViewComposite = None
-    
-
-    def setKeyInputView(self, keyInputView: View) -> None:
-        from android.view.View import View
-        pass
-    
-
-    def getRootView(self) -> View:
-        from android.view.View import View
-        raise RuntimeError()
-    
-
-    def getView(self) -> View:
-        from android.view.View import View
-        raise RuntimeError()
-    
-
-    def runOnUiThread(self, action: object) -> None:
-        pass
-# from android.view.View import View
+proc newNullKeyInputViewComposite*(): NullKeyInputViewComposite
+method setKeyInputView*(this: NullKeyInputViewComposite, keyInputView: View)
+method getRootView*(this: NullKeyInputViewComposite): View {.discardable.}
+method getView*(this: NullKeyInputViewComposite): View {.discardable.}
+method runOnUiThread*(this: NullKeyInputViewComposite, action: Runnable)
 
 
-def _NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITE() -> object:
-    return NullKeyInputViewComposite()
+var NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITEStaticValue: NullKeyInputViewComposite
+var NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITEStaticSet = false
+proc NULL_KEY_INPUT_VIEW_COMPOSITEStatic*(t: typedesc[NullKeyInputViewComposite]): NullKeyInputViewComposite =
+    if not NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITEStaticSet:
+        NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITEStaticSet = true
+        NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITEStaticValue = newNullKeyInputViewComposite()
+    NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITEStaticValue
 
-lazy_static(NullKeyInputViewComposite, "NULL_KEY_INPUT_VIEW_COMPOSITE", _NullKeyInputViewComposite_NULL_KEY_INPUT_VIEW_COMPOSITE)
+
+proc initNullKeyInputViewComposite*(this: NullKeyInputViewComposite) =
+    discard
+
+proc newNullKeyInputViewComposite*(): NullKeyInputViewComposite =
+    result = NullKeyInputViewComposite()
+    initNullKeyInputViewComposite(result)
+
+method setKeyInputView*(this: NullKeyInputViewComposite, keyInputView: View) =
+        discard
+
+method getRootView*(this: NullKeyInputViewComposite): View {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+method getView*(this: NullKeyInputViewComposite): View {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+method runOnUiThread*(this: NullKeyInputViewComposite, action: Runnable) =
+        discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullKeyInputViewComposite() {.used.} =
+        discard NullKeyInputViewComposite.NULL_KEY_INPUT_VIEW_COMPOSITEStatic
+
 

@@ -41,6 +41,7 @@ method getBasicColorP*(this: GameNotificationEvent): BasicColor {.base, discarda
 method getPermanent*(this: GameNotificationEvent): bool {.base, discardable.}
 method setString*(this: GameNotificationEvent, string: string) {.base.}
 method setBasicColorP*(this: GameNotificationEvent, basicColor: BasicColor) {.base.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

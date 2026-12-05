@@ -28,6 +28,7 @@ type
 proc newTerrainEventFactory*(): TerrainEventFactory
 proc initTerrainEventFactory*(this: TerrainEventFactory)
 method getInstance*(this: TerrainEventFactory): AllBinaryEventObject {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/game/terrain/TerrainEvent as TerrainEventModule

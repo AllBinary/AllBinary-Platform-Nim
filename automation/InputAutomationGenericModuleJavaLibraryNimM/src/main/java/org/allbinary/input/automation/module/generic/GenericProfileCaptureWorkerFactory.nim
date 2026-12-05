@@ -1,54 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/module/generic/configuration/profile/GenericProfile as GenericProfileModule
+export GenericProfileModule
+import org/allbinary/input/media/image/capture/CaptureWorkerInterface as CaptureWorkerInterfaceModule
+export CaptureWorkerInterfaceModule
+
+type
+    GenericProfileCaptureWorkerFactory* = ref object of JObject
+
+proc newGenericProfileCaptureWorkerFactory*(): GenericProfileCaptureWorkerFactory
+proc initGenericProfileCaptureWorkerFactory*(this: GenericProfileCaptureWorkerFactory)
+proc getInstance*(t: typedesc[GenericProfileCaptureWorkerFactory], genericProfile: GenericProfile): CaptureWorkerInterface {.discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerType as GenericProfileDataWorkerTypeModule
+export GenericProfileDataWorkerTypeModule
+import org/allbinary/input/automation/module/generic/configuration/profile/SavedCaptureGenericProfileDataWorkerType as SavedCaptureGenericProfileDataWorkerTypeModule
+export SavedCaptureGenericProfileDataWorkerTypeModule
+import org/allbinary/input/media/image/capture/ScreenCaptureImagesWorker as ScreenCaptureImagesWorkerModule
+export ScreenCaptureImagesWorkerModule
+import org/allbinary/input/automation/module/generic/SavedCaptureImagesWorker as SavedCaptureImagesWorkerModule
+export SavedCaptureImagesWorkerModule
 
 
+proc initGenericProfileCaptureWorkerFactory*(this: GenericProfileCaptureWorkerFactory) =
+        discard
+        discard
 
-class GenericProfileCaptureWorkerFactory:
-    
+proc newGenericProfileCaptureWorkerFactory*(): GenericProfileCaptureWorkerFactory =
+    result = GenericProfileCaptureWorkerFactory()
+    initGenericProfileCaptureWorkerFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
+proc getInstance*(t: typedesc[GenericProfileCaptureWorkerFactory], genericProfile: GenericProfile): CaptureWorkerInterface {.discardable.} =
+        let vector: BasicArrayList = genericProfile.getGenericProfileDataWorkerTypeVector()
+        let size: int32 = vector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var genericProfileDataWorkerType: GenericProfileDataWorkerType = GenericProfileDataWorkerType(JObject(vector.get(index)))
+                if (jSame(genericProfileDataWorkerType, GenericProfileDataWorkerType.SCREEN_CAPTURE)):
+                    return newScreenCaptureImagesWorker()
+                elif (jSame(genericProfileDataWorkerType, GenericProfileDataWorkerType.SAVED_CAPTURE)):
+                    return newSavedCaptureImagesWorker(SavedCaptureGenericProfileDataWorkerType(JObject(genericProfileDataWorkerType)))
+        raise newJException("Exception", "No CaptureWorkerInterface specified in GenericProfile")
 
-    # throws Exception
-    @staticmethod
-    def getInstance(genericProfile: GenericProfile) -> CaptureWorkerInterface:
-        from org.allbinary.input.automation.module.generic.SavedCaptureImagesWorker import SavedCaptureImagesWorker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile import GenericProfile
-        from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
-        from org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType import SavedCaptureGenericProfileDataWorkerType
-        from org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
-        from org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker import ScreenCaptureImagesWorker
-        vector: BasicArrayList = genericProfile.getGenericProfileDataWorkerTypeVector()
-        size: int = vector.size()
-        for index in range(0, size):
-            genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index)
-            if genericProfileDataWorkerType == GenericProfileDataWorkerType.SCREEN_CAPTURE:
-                return ScreenCaptureImagesWorker()
-            elif genericProfileDataWorkerType == GenericProfileDataWorkerType.SAVED_CAPTURE:
-                return SavedCaptureImagesWorker(genericProfileDataWorkerType)
-        raise Exception("No CaptureWorkerInterface specified in GenericProfile")
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile import GenericProfile
-# from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType import GenericProfileDataWorkerType
-# from org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType import SavedCaptureGenericProfileDataWorkerType
-# from org.allbinary.input.media.image.capture.CaptureWorkerInterface import CaptureWorkerInterface
-# from org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker import ScreenCaptureImagesWorker
+when defined(jStaticCheck):
+    proc jStaticCheckGenericProfileCaptureWorkerFactory() {.used.} =
+        discard GenericProfileCaptureWorkerFactory.getInstance(default(GenericProfile))
 
 

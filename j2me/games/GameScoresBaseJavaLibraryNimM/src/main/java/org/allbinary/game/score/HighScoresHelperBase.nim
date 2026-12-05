@@ -37,6 +37,7 @@ method setSelectedHighScores*(this: HighScoresHelperBase, selectedHighScores: Hi
 method getSelectedHighScores*(this: HighScoresHelperBase): HighScores {.discardable.}
 method getHighScoresArray*(this: HighScoresHelperBase): JArray[HighScores] {.discardable.}
 method selectHighScores*(this: HighScoresHelperBase) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -64,6 +65,7 @@ method setHighScoresArray*(this: HighScoresHelperBase, highScoresArrayP: JArray[
         if (not jIsNil(highScoresArrayP)):
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(newStringMaker().append(commonStrings.START).appendint(highScoresArrayP.length).toString(), this, "setHighScoresArray")
+            discard
         else:
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, "setHighScoresArray")

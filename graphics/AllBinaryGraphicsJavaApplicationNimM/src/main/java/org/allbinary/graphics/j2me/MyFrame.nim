@@ -1,744 +1,737 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import java/io/File as FileModule
+export FileModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/XslHelper as XslHelperModule
+export XslHelperModule
+import org/allbinary/graphics/j2me/dialog/RotateJDialog as RotateJDialogModule
+export RotateJDialogModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaJPanelInterface as WorkAreaJPanelInterfaceModule
+export WorkAreaJPanelInterfaceModule
+import org/allbinary/gui/dialog/FileJDialog as FileJDialogModule
+export FileJDialogModule
+import org/allbinary/gui/dialog/FileJDialogListenerInterface as FileJDialogListenerInterfaceModule
+export FileJDialogListenerInterfaceModule
+import org/allbinary/gui/dialog/HashMapJDialogListenerInterface as HashMapJDialogListenerInterfaceModule
+export HashMapJDialogListenerInterfaceModule
+import org/allbinary/logic/communication/log/GuiLog as GuiLogModule
+export GuiLogModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import java/awt/BorderLayout as BorderLayoutModule
+export BorderLayoutModule
+import java/awt/Dimension as DimensionModule
+export DimensionModule
+import java/awt/GridLayout as GridLayoutModule
+export GridLayoutModule
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/awt/event/ActionListener as ActionListenerModule
+export ActionListenerModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import java/awt/event/KeyListener as KeyListenerModule
+export KeyListenerModule
+import java/awt/event/MouseAdapter as MouseAdapterModule
+export MouseAdapterModule
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import java/awt/event/WindowAdapter as WindowAdapterModule
+export WindowAdapterModule
+import java/awt/event/WindowEvent as WindowEventModule
+export WindowEventModule
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_1 as MyFrame_Anon_initComponents_1Module
+export MyFrame_Anon_initComponents_1Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_2 as MyFrame_Anon_initComponents_2Module
+export MyFrame_Anon_initComponents_2Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_3 as MyFrame_Anon_initComponents_3Module
+export MyFrame_Anon_initComponents_3Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_4 as MyFrame_Anon_initComponents_4Module
+export MyFrame_Anon_initComponents_4Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_5 as MyFrame_Anon_initComponents_5Module
+export MyFrame_Anon_initComponents_5Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_6 as MyFrame_Anon_initComponents_6Module
+export MyFrame_Anon_initComponents_6Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_7 as MyFrame_Anon_initComponents_7Module
+export MyFrame_Anon_initComponents_7Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_8 as MyFrame_Anon_initComponents_8Module
+export MyFrame_Anon_initComponents_8Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_9 as MyFrame_Anon_initComponents_9Module
+export MyFrame_Anon_initComponents_9Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_10 as MyFrame_Anon_initComponents_10Module
+export MyFrame_Anon_initComponents_10Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_11 as MyFrame_Anon_initComponents_11Module
+export MyFrame_Anon_initComponents_11Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_12 as MyFrame_Anon_initComponents_12Module
+export MyFrame_Anon_initComponents_12Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_13 as MyFrame_Anon_initComponents_13Module
+export MyFrame_Anon_initComponents_13Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_14 as MyFrame_Anon_initComponents_14Module
+export MyFrame_Anon_initComponents_14Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_15 as MyFrame_Anon_initComponents_15Module
+export MyFrame_Anon_initComponents_15Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_16 as MyFrame_Anon_initComponents_16Module
+export MyFrame_Anon_initComponents_16Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_17 as MyFrame_Anon_initComponents_17Module
+export MyFrame_Anon_initComponents_17Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_18 as MyFrame_Anon_initComponents_18Module
+export MyFrame_Anon_initComponents_18Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_19 as MyFrame_Anon_initComponents_19Module
+export MyFrame_Anon_initComponents_19Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_20 as MyFrame_Anon_initComponents_20Module
+export MyFrame_Anon_initComponents_20Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_21 as MyFrame_Anon_initComponents_21Module
+export MyFrame_Anon_initComponents_21Module
+import org/allbinary/graphics/j2me/MyFrame_Anon_initComponents_22 as MyFrame_Anon_initComponents_22Module
+export MyFrame_Anon_initComponents_22Module
 
-import sys
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.gui.dialog.FileJDialogListenerInterface import FileJDialogListenerInterface
-from org.allbinary.gui.dialog.HashMapJDialogListenerInterface import HashMapJDialogListenerInterface
-from org.allbinary.graphics.j2me.JFrame import JFrame
-from org.allbinary.graphics.j2me.KeyListener import KeyListener
+type
+    MyFrame* = ref object of JFrame
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        guiLog*: GuiLog
+        xslHelper*: XslHelper
+        JAVA_TEMPLATE*: string
+        SAVEEXTENSION*: string
+        JAVAEXTENSION*: string
+        fileJDialog*: FileJDialog
+        rotateJDialog*: RotateJDialog
+        animateJButton*: JButton
+        autoDamageJMenuItem*: JMenuItem
+        autoExplodeJMenuItem*: JMenuItem
+        autoGrowJMenuItem*: JMenuItem
+        autoRotateGenerationJMenuItem*: JMenuItem
+        autoSheildMenuItem*: JMenuItem
+        autoShrinkJMenuItem*: JMenuItem
+        centerJMenuItem*: JMenuItem
+        copyJMenuItem1*: JMenuItem
+        exitJMenuItem*: JMenuItem
+        explodeAllJMenuItem*: JMenuItem
+        exportJMenuItem1*: JMenuItem
+        fileJMenu*: JMenu
+        frameJMenu*: JMenu
+        generateJMenu*: JMenu
+        insertAfterJMenuItem*: JMenuItem
+        insertBeforeJMenuItem*: JMenuItem
+        jButton1*: JButton
+        jButton2*: JButton
+        jButton3*: JButton
+        jButton4*: JButton
+        jButton41*: JButton
+        jButton5*: JButton
+        jMenu1*: JMenu
+        jMenuItem1*: JMenuItem
+        jPanel1*: JPanel
+        jTabbedPane*: JTabbedPane
+        jToolBar1*: JToolBar
+        mainJPanel*: JPanel
+        menuJMenuBar*: JMenuBar
+        newJMenuItem*: JMenuItem
+        nextFrameJMenuItem*: JMenuItem
+        objectJMenu*: JMenu
+        openJButton*: JButton
+        openJMenuItem*: JMenuItem
+        playJButton*: JButton
+        previousFrameJMenuItem*: JMenuItem
+        removeJMenuItem*: JMenuItem
+        saveAsJMenuItem*: JMenuItem
+        saveJButton*: JButton
+        saveJMenuItem*: JMenuItem
+        statusJPanel*: JPanel
+        stopJjButton*: JButton
+        viewJMenu*: JMenu
+        zoomInJMenuItem*: JMenuItem
+        zoomOutJMenuItem*: JMenuItem
+
+converter jAsFileJDialogListenerInterface*(value: MyFrame): FileJDialogListenerInterface = cast[FileJDialogListenerInterface](value)
+converter jAsHashMapJDialogListenerInterface*(value: MyFrame): HashMapJDialogListenerInterface = cast[HashMapJDialogListenerInterface](value)
+converter jAsKeyListener*(value: MyFrame): KeyListener = cast[KeyListener](value)
+proc newMyFrame*(): MyFrame
+proc initMyFrame*(this: MyFrame)
+method initComponents*(this: MyFrame)
+method explodeAllJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent)
+method autoExplodeJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent)
+method stopJjButtonMousePressed*(this: MyFrame, evt: MouseEvent)
+method playJButtonMousePressed*(this: MyFrame, evt: MouseEvent)
+method autoRotateGenerationJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent)
+method zoomOutJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent)
+method zoomInJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent)
+method openJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent)
+method exportJMenuItem1ActionPerformed*(this: MyFrame, evt: ActionEvent)
+method saveJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent)
+method jTabbedPaneStateChanged*(this: MyFrame, evt: ChangeEvent)
+method frameJMenuActionPerformed*(this: MyFrame, evt: ActionEvent)
+method exitJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent)
+method newJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent)
+method fileJMenuActionPerformed*(this: MyFrame, evt: ActionEvent)
+method exitForm*(this: MyFrame, evt: WindowEvent)
+method openJButtonActionPerformed*(this: MyFrame, evt: ActionEvent)
+method jButton2ActionPerformed*(this: MyFrame, evt: ActionEvent)
+method centerJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent)
+method saveJButtonActionPerformed*(this: MyFrame, evt: ActionEvent)
+method jButton1ActionPerformed*(this: MyFrame, evt: ActionEvent)
+method jMenuItem1ActionPerformed*(this: MyFrame, evt: ActionEvent)
+method onFiles*(this: MyFrame, files: JArray[JFile])
+method newGraphics*(this: MyFrame)
+method openGraphics*(this: MyFrame)
+method `export`*(this: MyFrame)
+method save*(this: MyFrame)
+method onHashMap*(this: MyFrame, hashMap: HashMap)
+method getSelectedWorkArea*(this: MyFrame): WorkAreaJPanelInterface {.discardable.}
+method updateSelectedWorkArea*(this: MyFrame)
+method add*(this: MyFrame, newCanvasInterface: WorkAreaJPanelInterface)
+method keyPressed*(this: MyFrame, keyEvent: KeyEvent)
+method keyReleased*(this: MyFrame, keyEvent: KeyEvent)
+method keyTyped*(this: MyFrame, keyEvent: KeyEvent)
+proc main*(t: typedesc[MyFrame], args: JArray[string])
+
+var MyFrame_MAXWORKAREASValue: int32
+var MyFrame_MAXWORKAREASSet = false
+proc MAXWORKAREAS*(t: typedesc[MyFrame]): int32 =
+    if not MyFrame_MAXWORKAREASSet:
+        MyFrame_MAXWORKAREASSet = true
+        MyFrame_MAXWORKAREASValue = 10
+    MyFrame_MAXWORKAREASValue
+
+var MyFrame_numberOfWorkAreasValue: int32
+var MyFrame_numberOfWorkAreasSet = false
+proc numberOfWorkAreas*(t: typedesc[MyFrame]): int32 =
+    if not MyFrame_numberOfWorkAreasSet:
+        MyFrame_numberOfWorkAreasSet = true
+        MyFrame_numberOfWorkAreasValue = 0
+    MyFrame_numberOfWorkAreasValue
+proc `numberOfWorkAreas=`*(t: typedesc[MyFrame], value: int32) =
+    MyFrame_numberOfWorkAreasSet = true
+    MyFrame_numberOfWorkAreasValue = value
+
+var MyFrame_PATHValue: string
+var MyFrame_PATHSet = false
+proc PATH*(t: typedesc[MyFrame]): string =
+    if not MyFrame_PATHSet:
+        MyFrame_PATHSet = true
+        MyFrame_PATHValue = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"
+    MyFrame_PATHValue
+
+import org/allbinary/dom/DomHelper as DomHelperModule
+export DomHelperModule
+import org/allbinary/graphics/j2me/dialog/NewWorkAreaJDialog as NewWorkAreaJDialogModule
+export NewWorkAreaJDialogModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaDom as WorkAreaDomModule
+export WorkAreaDomModule
+import org/allbinary/graphics/j2me/workarea/WorkAreaJPanel as WorkAreaJPanelModule
+export WorkAreaJPanelModule
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEvent as MyCanvasEventModule
+export MyCanvasEventModule
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventService as MyCanvasEventServiceModule
+export MyCanvasEventServiceModule
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventSource as MyCanvasEventSourceModule
+export MyCanvasEventSourceModule
+import org/allbinary/log/LOGGING as LOGGINGModule
+export LOGGINGModule
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/math/AngleFactory as AngleFactoryModule
+export AngleFactoryModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+
+var MyFrame_SAVE_PATHValue: string
+var MyFrame_SAVE_PATHSet = false
+proc SAVE_PATH*(t: typedesc[MyFrame]): string =
+    if not MyFrame_SAVE_PATHSet:
+        MyFrame_SAVE_PATHSet = true
+        MyFrame_SAVE_PATHValue = jstr(MyFrame.PATH) & jstr("/save")
+    MyFrame_SAVE_PATHValue
+
+var MyFrame_TEMPLATE_EXPORT_PATHValue: string
+var MyFrame_TEMPLATE_EXPORT_PATHSet = false
+proc TEMPLATE_EXPORT_PATH*(t: typedesc[MyFrame]): string =
+    if not MyFrame_TEMPLATE_EXPORT_PATHSet:
+        MyFrame_TEMPLATE_EXPORT_PATHSet = true
+        MyFrame_TEMPLATE_EXPORT_PATHValue = jstr(MyFrame.PATH) & jstr("/templates/export")
+    MyFrame_TEMPLATE_EXPORT_PATHValue
+
+var MyFrame_statusJLabelValue: JLabel
+var MyFrame_statusJLabelSet = false
+proc statusJLabel*(t: typedesc[MyFrame]): JLabel =
+    if not MyFrame_statusJLabelSet:
+        MyFrame_statusJLabelSet = true
+        MyFrame_statusJLabelValue = nil
+    MyFrame_statusJLabelValue
+proc `statusJLabel=`*(t: typedesc[MyFrame], value: JLabel) =
+    MyFrame_statusJLabelSet = true
+    MyFrame_statusJLabelValue = value
 
 
-class MyFrame(JFrame, FileJDialogListenerInterface, HashMapJDialogListenerInterface, KeyListener):
-    MAXWORKAREAS: int = 10
-    numberOfWorkAreas: int = 0
-    PATH: str = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"
-    SAVE_PATH: str = None
-    TEMPLATE_EXPORT_PATH: str = None
-    statusJLabel: JLabel = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.data.tree.dom.XslHelper import XslHelper
-        from org.allbinary.graphics.j2me.dialog.RotateJDialog import RotateJDialog
-        from org.allbinary.gui.dialog.FileJDialog import FileJDialog
-        from org.allbinary.logic.communication.log.GuiLog import GuiLog
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.guiLog: GuiLog = GuiLog.getInstance()
-        self.xslHelper: XslHelper = XslHelper.getInstance()
-        self.JAVA_TEMPLATE: str = "svgExport.xsl"
-        self.SAVEEXTENSION: str = ".gxml"
-        self.JAVAEXTENSION: str = ".javax"
-        self.fileJDialog: FileJDialog = None
-        self.rotateJDialog: RotateJDialog = None
-        self.animateJButton: JButton = None
-        self.autoDamageJMenuItem: JMenuItem = None
-        self.autoExplodeJMenuItem: JMenuItem = None
-        self.autoGrowJMenuItem: JMenuItem = None
-        self.autoRotateGenerationJMenuItem: JMenuItem = None
-        self.autoSheildMenuItem: JMenuItem = None
-        self.autoShrinkJMenuItem: JMenuItem = None
-        self.centerJMenuItem: JMenuItem = None
-        self.copyJMenuItem1: JMenuItem = None
-        self.exitJMenuItem: JMenuItem = None
-        self.explodeAllJMenuItem: JMenuItem = None
-        self.exportJMenuItem1: JMenuItem = None
-        self.fileJMenu: JMenu = None
-        self.frameJMenu: JMenu = None
-        self.generateJMenu: JMenu = None
-        self.insertAfterJMenuItem: JMenuItem = None
-        self.insertBeforeJMenuItem: JMenuItem = None
-        self.jButton1: JButton = None
-        self.jButton2: JButton = None
-        self.jButton3: JButton = None
-        self.jButton4: JButton = None
-        self.jButton41: JButton = None
-        self.jButton5: JButton = None
-        self.jMenu1: JMenu = None
-        self.jMenuItem1: JMenuItem = None
-        self.jPanel1: JPanel = None
-        self.jTabbedPane: JTabbedPane = None
-        self.jToolBar1: JToolBar = None
-        self.mainJPanel: JPanel = None
-        self.menuJMenuBar: JMenuBar = None
-        self.newJMenuItem: JMenuItem = None
-        self.nextFrameJMenuItem: JMenuItem = None
-        self.objectJMenu: JMenu = None
-        self.openJButton: JButton = None
-        self.openJMenuItem: JMenuItem = None
-        self.playJButton: JButton = None
-        self.previousFrameJMenuItem: JMenuItem = None
-        self.removeJMenuItem: JMenuItem = None
-        self.saveAsJMenuItem: JMenuItem = None
-        self.saveJButton: JButton = None
-        self.saveJMenuItem: JMenuItem = None
-        self.statusJPanel: JPanel = None
-        self.stopJjButton: JButton = None
-        self.viewJMenu: JMenu = None
-        self.zoomInJMenuItem: JMenuItem = None
-        self.zoomOutJMenuItem: JMenuItem = None
+# Java field initializers run after the base initializer
+proc initFieldsMyFrame(this: MyFrame) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.guiLog = GuiLog.getInstance()
+    this.xslHelper = XslHelper.getInstance()
+    this.JAVA_TEMPLATE = "svgExport.xsl"
+    this.SAVEEXTENSION = ".gxml"
+    this.JAVAEXTENSION = ".javax"
     
-
-    def __init__(self) -> None:
-        from org.allbinary.graphics.j2me.Dimension import Dimension
-        from org.allbinary.graphics.j2me.Dimension import Dimension
-        from org.allbinary.graphics.j2me.Dimension import Dimension
-        from org.allbinary.graphics.j2me.dialog.RotateJDialog import RotateJDialog
-        from org.allbinary.gui.dialog.FileJDialog import FileJDialog
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
-        self.setSize(Dimension(550, 400))
-        self.mainJPanel.setSize(Dimension(550, 400))
-        self.jTabbedPane.setSize(Dimension(550, 400))
-        self.fileJDialog = FileJDialog()
-        self.fileJDialog.addFinishedListener(self)
-        self.rotateJDialog = RotateJDialog(self, False)
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    discard
 
-    def initComponents(self) -> None:
-        from org.allbinary.graphics.j2me.JToolBar import JToolBar
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JButton import JButton
-        from org.allbinary.graphics.j2me.JPanel import JPanel
-        from org.allbinary.graphics.j2me.JPanel import JPanel
-        from org.allbinary.graphics.j2me.JTabbedPane import JTabbedPane
-        from org.allbinary.graphics.j2me.JPanel import JPanel
-        from org.allbinary.graphics.j2me.JLabel import JLabel
-        from org.allbinary.graphics.j2me.JMenuBar import JMenuBar
-        from org.allbinary.graphics.j2me.JMenu import JMenu
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenu import JMenu
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenu import JMenu
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenu import JMenu
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenu import JMenu
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenuItem import JMenuItem
-        from org.allbinary.graphics.j2me.JMenu import JMenu
-        from org.allbinary.graphics.j2me.WindowAdapter import WindowAdapter
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.Dimension import Dimension
-        from org.allbinary.graphics.j2me.ChangeListener import ChangeListener
-        from org.allbinary.graphics.j2me.GridLayout import GridLayout
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.graphics.j2me.ActionListener import ActionListener
-        from org.allbinary.graphics.j2me.MouseAdapter import MouseAdapter
-        from org.allbinary.string.CommonLabels import CommonLabels
-        self.jToolBar1 = JToolBar()
-        self.jButton2 = JButton()
-        self.saveJButton = JButton()
-        self.jButton1 = JButton()
-        self.openJButton = JButton()
-        self.jButton3 = JButton()
-        self.jButton4 = JButton()
-        self.jButton41 = JButton()
-        self.jButton5 = JButton()
-        self.animateJButton = JButton()
-        self.playJButton = JButton()
-        self.stopJjButton = JButton()
-        self.jPanel1 = JPanel()
-        self.mainJPanel = JPanel()
-        self.jTabbedPane = JTabbedPane()
-        self.statusJPanel = JPanel()
-        MyFrame.statusJLabel = JLabel()
-        self.menuJMenuBar = JMenuBar()
-        self.fileJMenu = JMenu()
-        self.newJMenuItem = JMenuItem()
-        self.openJMenuItem = JMenuItem()
-        self.saveJMenuItem = JMenuItem()
-        self.saveAsJMenuItem = JMenuItem()
-        self.exportJMenuItem1 = JMenuItem()
-        self.exitJMenuItem = JMenuItem()
-        self.viewJMenu = JMenu()
-        self.zoomInJMenuItem = JMenuItem()
-        self.zoomOutJMenuItem = JMenuItem()
-        self.objectJMenu = JMenu()
-        self.explodeAllJMenuItem = JMenuItem()
-        self.frameJMenu = JMenu()
-        self.previousFrameJMenuItem = JMenuItem()
-        self.nextFrameJMenuItem = JMenuItem()
-        self.removeJMenuItem = JMenuItem()
-        self.copyJMenuItem1 = JMenuItem()
-        self.insertAfterJMenuItem = JMenuItem()
-        self.insertBeforeJMenuItem = JMenuItem()
-        self.generateJMenu = JMenu()
-        self.centerJMenuItem = JMenuItem()
-        self.autoDamageJMenuItem = JMenuItem()
-        self.autoExplodeJMenuItem = JMenuItem()
-        self.autoGrowJMenuItem = JMenuItem()
-        self.jMenuItem1 = JMenuItem()
-        self.autoRotateGenerationJMenuItem = JMenuItem()
-        self.autoSheildMenuItem = JMenuItem()
-        self.autoShrinkJMenuItem = JMenuItem()
-        self.jMenu1 = JMenu()
-        self.addWindowListener((WindowAdapter()  # Java anonymous class body:
-#             
-# 
-#             def windowClosing(self, evt: WindowEvent) -> None:
-#                 self.exitForm(evt)
-))
-        self.jButton2.setText("New")
-        self.jButton2.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.jButton2ActionPerformed(evt)
-))
-        self.jToolBar1.add(self.jButton2)
-        self.saveJButton.setText("Save")
-        self.saveJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.saveJButtonActionPerformed(evt)
-))
-        self.jToolBar1.add(self.saveJButton)
-        self.jButton1.setText("Export")
-        self.jButton1.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.jButton1ActionPerformed(evt)
-))
-        self.jToolBar1.add(self.jButton1)
-        self.openJButton.setText("Open")
-        self.openJButton.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.openJButtonActionPerformed(evt)
-))
-        self.jToolBar1.add(self.openJButton)
-        self.jButton3.setText("Copy")
-        self.jToolBar1.add(self.jButton3)
-        self.jButton4.setText("Insert Before")
-        self.jToolBar1.add(self.jButton4)
-        self.jButton41.setText("Insert After")
-        self.jToolBar1.add(self.jButton41)
-        self.jButton5.setText("Delete")
-        self.jToolBar1.add(self.jButton5)
-        self.animateJButton.setText("AnimateEdit")
-        self.jToolBar1.add(self.animateJButton)
-        self.playJButton.setText("Play")
-        self.playJButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.playJButtonMousePressed(evt)
-))
-        self.jToolBar1.add(self.playJButton)
-        self.stopJjButton.setText("Stop")
-        self.stopJjButton.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.stopJjButtonMousePressed(evt)
-))
-        self.jToolBar1.add(self.stopJjButton)
-        self.getContentPane().add(self.jToolBar1, java.awt.BorderLayout.NORTH)
-        self.jPanel1.setLayout(GridLayout(1, 0))
-        self.mainJPanel.setLayout(GridLayout(1, 0))
-        self.jTabbedPane.setMinimumSize(Dimension(550, 400))
-        self.jTabbedPane.addChangeListener((ChangeListener()  # Java anonymous class body:
-#             
-# 
-#             def stateChanged(self, evt: ChangeEvent) -> None:
-#                 self.jTabbedPaneStateChanged(evt)
-))
-        self.mainJPanel.add(self.jTabbedPane)
-        self.jPanel1.add(self.mainJPanel)
-        self.getContentPane().add(self.jPanel1, java.awt.BorderLayout.CENTER)
-        self.statusJPanel.setLayout(GridLayout(1, 0))
+proc initMyFrame*(this: MyFrame) =
+        when declared(initJFrame): initJFrame(this)
+        this.initFieldsMyFrame()
+        this.initComponents()
+        this.setSize(newDimension(550, 400))
+        this.mainJPanel.setSize(newDimension(550, 400))
+        this.jTabbedPane.setSize(newDimension(550, 400))
+        this.fileJDialog = newFileJDialog()
+        this.fileJDialog.addFinishedListener(this)
+        this.rotateJDialog = newRotateJDialog(this, false)
+
+proc newMyFrame*(): MyFrame =
+    result = MyFrame()
+    initMyFrame(result)
+
+method initComponents*(this: MyFrame) =
+        this.jToolBar1 = newJToolBar()
+        this.jButton2 = newJButton()
+        this.saveJButton = newJButton()
+        this.jButton1 = newJButton()
+        this.openJButton = newJButton()
+        this.jButton3 = newJButton()
+        this.jButton4 = newJButton()
+        this.jButton41 = newJButton()
+        this.jButton5 = newJButton()
+        this.animateJButton = newJButton()
+        this.playJButton = newJButton()
+        this.stopJjButton = newJButton()
+        this.jPanel1 = newJPanel()
+        this.mainJPanel = newJPanel()
+        this.jTabbedPane = newJTabbedPane()
+        this.statusJPanel = newJPanel()
+        MyFrame.statusJLabel = newJLabel()
+        this.menuJMenuBar = newJMenuBar()
+        this.fileJMenu = newJMenu()
+        this.newJMenuItem = newJMenuItem()
+        this.openJMenuItem = newJMenuItem()
+        this.saveJMenuItem = newJMenuItem()
+        this.saveAsJMenuItem = newJMenuItem()
+        this.exportJMenuItem1 = newJMenuItem()
+        this.exitJMenuItem = newJMenuItem()
+        this.viewJMenu = newJMenu()
+        this.zoomInJMenuItem = newJMenuItem()
+        this.zoomOutJMenuItem = newJMenuItem()
+        this.objectJMenu = newJMenu()
+        this.explodeAllJMenuItem = newJMenuItem()
+        this.frameJMenu = newJMenu()
+        this.previousFrameJMenuItem = newJMenuItem()
+        this.nextFrameJMenuItem = newJMenuItem()
+        this.removeJMenuItem = newJMenuItem()
+        this.copyJMenuItem1 = newJMenuItem()
+        this.insertAfterJMenuItem = newJMenuItem()
+        this.insertBeforeJMenuItem = newJMenuItem()
+        this.generateJMenu = newJMenu()
+        this.centerJMenuItem = newJMenuItem()
+        this.autoDamageJMenuItem = newJMenuItem()
+        this.autoExplodeJMenuItem = newJMenuItem()
+        this.autoGrowJMenuItem = newJMenuItem()
+        this.jMenuItem1 = newJMenuItem()
+        this.autoRotateGenerationJMenuItem = newJMenuItem()
+        this.autoSheildMenuItem = newJMenuItem()
+        this.autoShrinkJMenuItem = newJMenuItem()
+        this.jMenu1 = newJMenu()
+        this.addWindowListener(newMyFrame_Anon_initComponents_1(this))
+        this.jButton2.setText("New")
+        this.jButton2.addActionListener(newMyFrame_Anon_initComponents_2(this))
+        this.jToolBar1.add(this.jButton2)
+        this.saveJButton.setText("Save")
+        this.saveJButton.addActionListener(newMyFrame_Anon_initComponents_3(this))
+        this.jToolBar1.add(this.saveJButton)
+        this.jButton1.setText("Export")
+        this.jButton1.addActionListener(newMyFrame_Anon_initComponents_4(this))
+        this.jToolBar1.add(this.jButton1)
+        this.openJButton.setText("Open")
+        this.openJButton.addActionListener(newMyFrame_Anon_initComponents_5(this))
+        this.jToolBar1.add(this.openJButton)
+        this.jButton3.setText("Copy")
+        this.jToolBar1.add(this.jButton3)
+        this.jButton4.setText("Insert Before")
+        this.jToolBar1.add(this.jButton4)
+        this.jButton41.setText("Insert After")
+        this.jToolBar1.add(this.jButton41)
+        this.jButton5.setText("Delete")
+        this.jToolBar1.add(this.jButton5)
+        this.animateJButton.setText("AnimateEdit")
+        this.jToolBar1.add(this.animateJButton)
+        this.playJButton.setText("Play")
+        this.playJButton.addMouseListener(newMyFrame_Anon_initComponents_6(this))
+        this.jToolBar1.add(this.playJButton)
+        this.stopJjButton.setText("Stop")
+        this.stopJjButton.addMouseListener(newMyFrame_Anon_initComponents_7(this))
+        this.jToolBar1.add(this.stopJjButton)
+        this.getContentPane().add(this.jToolBar1, BorderLayout.NORTH)
+        this.jPanel1.setLayout(newGridLayout(1, 0))
+        this.mainJPanel.setLayout(newGridLayout(1, 0))
+        this.jTabbedPane.setMinimumSize(newDimension(550, 400))
+        this.jTabbedPane.addChangeListener(newMyFrame_Anon_initComponents_8(this))
+        this.mainJPanel.add(this.jTabbedPane)
+        this.jPanel1.add(this.mainJPanel)
+        this.getContentPane().add(this.jPanel1, BorderLayout.CENTER)
+        this.statusJPanel.setLayout(newGridLayout(1, 0))
         MyFrame.statusJLabel.setText("Status Bar")
-        self.statusJPanel.add(MyFrame.statusJLabel)
-        self.getContentPane().add(self.statusJPanel, java.awt.BorderLayout.SOUTH)
-        self.fileJMenu.setText("File")
-        self.fileJMenu.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.fileJMenuActionPerformed(evt)
-))
-        self.newJMenuItem.setText("New")
-        self.newJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.newJMenuItemActionPerformed(evt)
-))
-        self.fileJMenu.add(self.newJMenuItem)
-        self.openJMenuItem.setText("Open")
-        self.openJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.openJMenuItemActionPerformed(evt)
-))
-        self.fileJMenu.add(self.openJMenuItem)
-        self.saveJMenuItem.setText("Save")
-        self.saveJMenuItem.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.saveJMenuItemMousePressed(evt)
-))
-        self.fileJMenu.add(self.saveJMenuItem)
-        self.saveAsJMenuItem.setText("SaveAs")
-        self.fileJMenu.add(self.saveAsJMenuItem)
-        self.exportJMenuItem1.setText("Export")
-        self.exportJMenuItem1.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.exportJMenuItem1ActionPerformed(evt)
-))
-        self.fileJMenu.add(self.exportJMenuItem1)
-        self.exitJMenuItem.setText("Exit")
-        self.exitJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.exitJMenuItemActionPerformed(evt)
-))
-        self.fileJMenu.add(self.exitJMenuItem)
-        self.menuJMenuBar.add(self.fileJMenu)
-        self.viewJMenu.setText("View")
-        self.zoomInJMenuItem.setText("Zoom In")
-        self.zoomInJMenuItem.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.zoomInJMenuItemMousePressed(evt)
-))
-        self.viewJMenu.add(self.zoomInJMenuItem)
-        self.zoomOutJMenuItem.setText("Zoom Out")
-        self.zoomOutJMenuItem.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.zoomOutJMenuItemMousePressed(evt)
-))
-        self.viewJMenu.add(self.zoomOutJMenuItem)
-        self.menuJMenuBar.add(self.viewJMenu)
-        self.objectJMenu.setText("Objects")
-        self.explodeAllJMenuItem.setText("Explode All")
-        self.explodeAllJMenuItem.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.explodeAllJMenuItemMousePressed(evt)
-))
-        self.objectJMenu.add(self.explodeAllJMenuItem)
-        self.menuJMenuBar.add(self.objectJMenu)
-        self.frameJMenu.setText("Frame")
-        self.frameJMenu.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.frameJMenuActionPerformed(evt)
-))
-        self.previousFrameJMenuItem.setText("Previous")
-        self.frameJMenu.add(self.previousFrameJMenuItem)
-        self.nextFrameJMenuItem.setText(CommonLabels.getInstance().NEXT)
-        self.frameJMenu.add(self.nextFrameJMenuItem)
-        self.removeJMenuItem.setText("Remove")
-        self.frameJMenu.add(self.removeJMenuItem)
-        self.copyJMenuItem1.setText("Copy")
-        self.frameJMenu.add(self.copyJMenuItem1)
-        self.insertAfterJMenuItem.setText("Ins After")
-        self.frameJMenu.add(self.insertAfterJMenuItem)
-        self.insertBeforeJMenuItem.setText("Ins Before")
-        self.frameJMenu.add(self.insertBeforeJMenuItem)
-        self.menuJMenuBar.add(self.frameJMenu)
-        self.generateJMenu.setText("Generate")
-        self.centerJMenuItem.setText("Center")
-        self.centerJMenuItem.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.centerJMenuItemActionPerformed(evt)
-))
-        self.generateJMenu.add(self.centerJMenuItem)
-        self.autoDamageJMenuItem.setText("Damage")
-        self.generateJMenu.add(self.autoDamageJMenuItem)
-        self.autoExplodeJMenuItem.setText("Explode")
-        self.autoExplodeJMenuItem.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.autoExplodeJMenuItemMousePressed(evt)
-))
-        self.generateJMenu.add(self.autoExplodeJMenuItem)
-        self.autoGrowJMenuItem.setText("Grow")
-        self.generateJMenu.add(self.autoGrowJMenuItem)
-        self.jMenuItem1.setText("Mirror")
-        self.jMenuItem1.addActionListener((ActionListener()  # Java anonymous class body:
-#             
-# 
-#             def actionPerformed(self, evt: ActionEvent) -> None:
-#                 self.jMenuItem1ActionPerformed(evt)
-))
-        self.generateJMenu.add(self.jMenuItem1)
-        self.autoRotateGenerationJMenuItem.setText("Rotate")
-        self.autoRotateGenerationJMenuItem.addMouseListener((MouseAdapter()  # Java anonymous class body:
-#             
-# 
-#             def mousePressed(self, evt: MouseEvent) -> None:
-#                 self.autoRotateGenerationJMenuItemMousePressed(evt)
-))
-        self.generateJMenu.add(self.autoRotateGenerationJMenuItem)
-        self.autoSheildMenuItem.setText("Shield")
-        self.generateJMenu.add(self.autoSheildMenuItem)
-        self.autoShrinkJMenuItem.setText("Shrink")
-        self.generateJMenu.add(self.autoShrinkJMenuItem)
-        self.menuJMenuBar.add(self.generateJMenu)
-        self.jMenu1.setText("Help")
-        self.menuJMenuBar.add(self.jMenu1)
-        self.setJMenuBar(self.menuJMenuBar)
-        self.pack()
-    
+        this.statusJPanel.add(MyFrame.statusJLabel)
+        this.getContentPane().add(this.statusJPanel, BorderLayout.SOUTH)
+        this.fileJMenu.setText("File")
+        this.fileJMenu.addActionListener(newMyFrame_Anon_initComponents_9(this))
+        this.newJMenuItem.setText("New")
+        this.newJMenuItem.addActionListener(newMyFrame_Anon_initComponents_10(this))
+        this.fileJMenu.add(this.newJMenuItem)
+        this.openJMenuItem.setText("Open")
+        this.openJMenuItem.addActionListener(newMyFrame_Anon_initComponents_11(this))
+        this.fileJMenu.add(this.openJMenuItem)
+        this.saveJMenuItem.setText("Save")
+        this.saveJMenuItem.addMouseListener(newMyFrame_Anon_initComponents_12(this))
+        this.fileJMenu.add(this.saveJMenuItem)
+        this.saveAsJMenuItem.setText("SaveAs")
+        this.fileJMenu.add(this.saveAsJMenuItem)
+        this.exportJMenuItem1.setText("Export")
+        this.exportJMenuItem1.addActionListener(newMyFrame_Anon_initComponents_13(this))
+        this.fileJMenu.add(this.exportJMenuItem1)
+        this.exitJMenuItem.setText("Exit")
+        this.exitJMenuItem.addActionListener(newMyFrame_Anon_initComponents_14(this))
+        this.fileJMenu.add(this.exitJMenuItem)
+        this.menuJMenuBar.add(this.fileJMenu)
+        this.viewJMenu.setText("View")
+        this.zoomInJMenuItem.setText("Zoom In")
+        this.zoomInJMenuItem.addMouseListener(newMyFrame_Anon_initComponents_15(this))
+        this.viewJMenu.add(this.zoomInJMenuItem)
+        this.zoomOutJMenuItem.setText("Zoom Out")
+        this.zoomOutJMenuItem.addMouseListener(newMyFrame_Anon_initComponents_16(this))
+        this.viewJMenu.add(this.zoomOutJMenuItem)
+        this.menuJMenuBar.add(this.viewJMenu)
+        this.objectJMenu.setText("Objects")
+        this.explodeAllJMenuItem.setText("Explode All")
+        this.explodeAllJMenuItem.addMouseListener(newMyFrame_Anon_initComponents_17(this))
+        this.objectJMenu.add(this.explodeAllJMenuItem)
+        this.menuJMenuBar.add(this.objectJMenu)
+        this.frameJMenu.setText("Frame")
+        this.frameJMenu.addActionListener(newMyFrame_Anon_initComponents_18(this))
+        this.previousFrameJMenuItem.setText("Previous")
+        this.frameJMenu.add(this.previousFrameJMenuItem)
+        this.nextFrameJMenuItem.setText(CommonLabels.getInstance().NEXT)
+        this.frameJMenu.add(this.nextFrameJMenuItem)
+        this.removeJMenuItem.setText("Remove")
+        this.frameJMenu.add(this.removeJMenuItem)
+        this.copyJMenuItem1.setText("Copy")
+        this.frameJMenu.add(this.copyJMenuItem1)
+        this.insertAfterJMenuItem.setText("Ins After")
+        this.frameJMenu.add(this.insertAfterJMenuItem)
+        this.insertBeforeJMenuItem.setText("Ins Before")
+        this.frameJMenu.add(this.insertBeforeJMenuItem)
+        this.menuJMenuBar.add(this.frameJMenu)
+        this.generateJMenu.setText("Generate")
+        this.centerJMenuItem.setText("Center")
+        this.centerJMenuItem.addActionListener(newMyFrame_Anon_initComponents_19(this))
+        this.generateJMenu.add(this.centerJMenuItem)
+        this.autoDamageJMenuItem.setText("Damage")
+        this.generateJMenu.add(this.autoDamageJMenuItem)
+        this.autoExplodeJMenuItem.setText("Explode")
+        this.autoExplodeJMenuItem.addMouseListener(newMyFrame_Anon_initComponents_20(this))
+        this.generateJMenu.add(this.autoExplodeJMenuItem)
+        this.autoGrowJMenuItem.setText("Grow")
+        this.generateJMenu.add(this.autoGrowJMenuItem)
+        this.jMenuItem1.setText("Mirror")
+        this.jMenuItem1.addActionListener(newMyFrame_Anon_initComponents_21(this))
+        this.generateJMenu.add(this.jMenuItem1)
+        this.autoRotateGenerationJMenuItem.setText("Rotate")
+        this.autoRotateGenerationJMenuItem.addMouseListener(newMyFrame_Anon_initComponents_22(this))
+        this.generateJMenu.add(this.autoRotateGenerationJMenuItem)
+        this.autoSheildMenuItem.setText("Shield")
+        this.generateJMenu.add(this.autoSheildMenuItem)
+        this.autoShrinkJMenuItem.setText("Shrink")
+        this.generateJMenu.add(this.autoShrinkJMenuItem)
+        this.menuJMenuBar.add(this.generateJMenu)
+        this.jMenu1.setText("Help")
+        this.menuJMenuBar.add(this.jMenu1)
+        this.setJMenuBar(this.menuJMenuBar)
+        this.pack()
 
-    def explodeAllJMenuItemMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource import MyCanvasEventSource
+method explodeAllJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent) =
         try:
-            MyCanvasEventService.fire(MyCanvasEvent(MyCanvasEventSource(MyCanvasEventService.EXPLODE, None)))
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "explodeAllJMenuItemMousePressed", e)
-    
+            MyCanvasEventService.fire(newMyCanvasEvent(JObject(JObject(newMyCanvasEventSource(MyCanvasEventService.EXPLODE, nil)))))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "explodeAllJMenuItemMousePressed", e)
 
-    def autoExplodeJMenuItemMousePressed(self, evt: MouseEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource import MyCanvasEventSource
+method autoExplodeJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent) =
         try:
-            MyCanvasEventService.fire(MyCanvasEvent(MyCanvasEventSource(MyCanvasEventService.AUTOEXPLODE, None)))
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "autoExplodeJMenuItemMousePressed", e)
-    
+            MyCanvasEventService.fire(newMyCanvasEvent(JObject(JObject(newMyCanvasEventSource(MyCanvasEventService.AUTOEXPLODE, nil)))))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "autoExplodeJMenuItemMousePressed", e)
 
-    def stopJjButtonMousePressed(self, evt: MouseEvent) -> None:
-        self.getSelectedWorkArea().stop()
-    
+method stopJjButtonMousePressed*(this: MyFrame, evt: MouseEvent) =
+        this.getSelectedWorkArea().stop()
 
-    def playJButtonMousePressed(self, evt: MouseEvent) -> None:
-        self.getSelectedWorkArea().play()
-    
+method playJButtonMousePressed*(this: MyFrame, evt: MouseEvent) =
+        this.getSelectedWorkArea().play()
 
-    def autoRotateGenerationJMenuItemMousePressed(self, evt: MouseEvent) -> None:
-        self.rotateJDialog.setVisible(True)
-    
+method autoRotateGenerationJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent) =
+        this.rotateJDialog.setVisible(true)
 
-    def zoomOutJMenuItemMousePressed(self, evt: MouseEvent) -> None:
-        self.getSelectedWorkArea().changeZoom(-1)
-    
+method zoomOutJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent) =
+        this.getSelectedWorkArea().changeZoom(-1)
 
-    def zoomInJMenuItemMousePressed(self, evt: MouseEvent) -> None:
-        self.getSelectedWorkArea().changeZoom(1)
-    
+method zoomInJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent) =
+        this.getSelectedWorkArea().changeZoom(1)
 
-    def openJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        self.openGraphics()
-    
+method openJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        this.openGraphics()
 
-    def exportJMenuItem1ActionPerformed(self, evt: ActionEvent) -> None:
-        self.export()
-    
+method exportJMenuItem1ActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        this.`export`()
 
-    def saveJMenuItemMousePressed(self, evt: MouseEvent) -> None:
-        self.save()
-    
+method saveJMenuItemMousePressed*(this: MyFrame, evt: MouseEvent) =
+        this.save()
 
-    def jTabbedPaneStateChanged(self, evt: ChangeEvent) -> None:
-        self.updateSelectedWorkArea()
-    
+method jTabbedPaneStateChanged*(this: MyFrame, evt: ChangeEvent) =
+        this.updateSelectedWorkArea()
 
-    def frameJMenuActionPerformed(self, evt: ActionEvent) -> None:
-        pass
-    
+method frameJMenuActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        discard
 
-    def exitJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        sys.exit(0)
-    
+method exitJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        System.exit(0)
 
-    def newJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        self.newGraphics()
-    
+method newJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        this.newGraphics()
 
-    def fileJMenuActionPerformed(self, evt: ActionEvent) -> None:
-        pass
-    
+method fileJMenuActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        discard
 
-    def exitForm(self, evt: WindowEvent) -> None:
-        sys.exit(0)
-    
+method exitForm*(this: MyFrame, evt: WindowEvent) =
+        System.exit(0)
 
-    def openJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.openGraphics()
-    
+method openJButtonActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        this.openGraphics()
 
-    def jButton2ActionPerformed(self, evt: ActionEvent) -> None:
-        self.newGraphics()
-    
+method jButton2ActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        this.newGraphics()
 
-    def centerJMenuItemActionPerformed(self, evt: ActionEvent) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
-        from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource import MyCanvasEventSource
+method centerJMenuItemActionPerformed*(this: MyFrame, evt: ActionEvent) =
         try:
-            MyCanvasEventService.fire(MyCanvasEvent(MyCanvasEventSource(MyCanvasEventService.CENTER, None)))
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "centerJMenuItemActionPerformed", e)
-    
+            MyCanvasEventService.fire(newMyCanvasEvent(JObject(JObject(newMyCanvasEventSource(MyCanvasEventService.CENTER, nil)))))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "centerJMenuItemActionPerformed", e)
 
-    def saveJButtonActionPerformed(self, evt: ActionEvent) -> None:
-        self.save()
-    
+method saveJButtonActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        this.save()
 
-    def jButton1ActionPerformed(self, evt: ActionEvent) -> None:
-        self.export()
-    
+method jButton1ActionPerformed*(this: MyFrame, evt: ActionEvent) =
+        this.`export`()
 
-    def jMenuItem1ActionPerformed(self, evt: ActionEvent) -> None:
+method jMenuItem1ActionPerformed*(this: MyFrame, evt: ActionEvent) =
         try:
-            self.getSelectedWorkArea().autoMirror()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "centerJMenuItemActionPerformed", e)
-    
+            this.getSelectedWorkArea().autoMirror()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "centerJMenuItemActionPerformed", e)
 
-    def onFiles(self, files: list[File]) -> None:
-        from org.allbinary.graphics.j2me.GridLayout import GridLayout
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.allbinary.graphics.j2me.workarea.WorkAreaDom import WorkAreaDom
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanel import WorkAreaJPanel
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
-        from org.w3c.dom.Document import Document
+method onFiles*(this: MyFrame, files: JArray[JFile]) =
         try:
-            self.logUtil.putF("Reading: " + str(files), self, "onFiles")
-            for index in range(0, len(files)):
-                document: Document = DomHelper.getInstance().createDocument(files[index])
-                workAreaJPanel: WorkAreaJPanel = WorkAreaJPanel(WorkAreaDom(document), self.getSize())
-                workAreaJPanel.setLayout(GridLayout(1, 1))
-                self.add(workAreaJPanel)
-            self.fileJDialog.setVisible(False)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onFiles", e)
-    
+            this.logUtil.putF(jstr("Reading: ") & jstr(files), this, "onFiles")
+            block:
+                var index: int32 = 0
+                while index < files.length:
+                    defer: index = index +% 1
+                    var document: Document = DomHelper.getInstance().createDocument(files[index])
+                    var workAreaJPanel: WorkAreaJPanel = newWorkAreaJPanel(newWorkAreaDom(document), this.getSize())
+                    workAreaJPanel.setLayout(newGridLayout(1, 1))
+                    this.add(WorkAreaJPanelInterface(JObject(workAreaJPanel)))
+            this.fileJDialog.setVisible(false)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onFiles", e)
 
-    def newGraphics(self) -> None:
-        from org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog import NewWorkAreaJDialog
-        from org.allbinary.log.LOGGING import LOGGING
+method newGraphics*(this: MyFrame) =
         try:
-            newName: str = "graphic" + str(MyFrame.numberOfWorkAreas)
-            dim: Dimension = self.getSize()
-            newDialog: NewWorkAreaJDialog = NewWorkAreaJDialog(self, False, dim, newName)
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "newJMenuItemActionPerformed", e)
-    
+            var newName: string = jstr("graphic") & jstr(MyFrame.numberOfWorkAreas)
+            var dim: Dimension = this.getSize()
+            var newDialog: NewWorkAreaJDialog = newNewWorkAreaJDialog(this, false, dim, newName)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.MENUEVENT):
+                this.guiLog.put(this.commonStrings.EXCEPTION, this, "newJMenuItemActionPerformed", e)
 
-    def openGraphics(self) -> None:
-        from org.allbinary.log.LOGGING import LOGGING
+method openGraphics*(this: MyFrame) =
         try:
-            self.logUtil.putF("Starting", self, "openImageJMenuItemActionPerformed")
-            self.fileJDialog.setVisible(True)
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "open", e)
-    
+            this.logUtil.putF("Starting", this, "openImageJMenuItemActionPerformed")
+            this.fileJDialog.setVisible(true)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.MENUEVENT):
+                this.guiLog.put(this.commonStrings.EXCEPTION, this, "open", e)
 
-    def export(self) -> None:
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
-        from org.allbinary.log.LOGGING import LOGGING
-        from org.w3c.dom.Document import Document
+method `export`*(this: MyFrame) =
         try:
-            workAreaJPanel: WorkAreaJPanelInterface = self.jTabbedPane.getSelectedComponent()
-            file: File = File(self.SAVE_PATH + "/" + workAreaJPanel.getName() + self.JAVAEXTENSION)
-            document: Document = workAreaJPanel.toDocument()
-            self.logUtil.putF("Export: " + DomHelper.getInstance().toString(document), self, "exportJMenuItem1ActionPerformed")
-            self.xslHelper.export(file, str(MyFrame.TEMPLATE_EXPORT_PATH) + "/" + self.JAVA_TEMPLATE, document)
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "export", e)
-    
+            var workAreaJPanel: WorkAreaJPanelInterface = WorkAreaJPanelInterface(JObject(this.jTabbedPane.getSelectedComponent()))
+            var file: JFile = newJFile(jstr(jstr(jstr(MyFrame.SAVE_PATH) & jstr("/")) & jstr(workAreaJPanel.getName())) & jstr(this.JAVAEXTENSION))
+            var document: Document = workAreaJPanel.toDocument()
+            this.logUtil.putF(jstr("Export: ") & jstr(DomHelper.getInstance().toString(document)), this, "exportJMenuItem1ActionPerformed")
+            this.xslHelper.`export`(file, jstr(jstr(MyFrame.TEMPLATE_EXPORT_PATH) & jstr("/")) & jstr(this.JAVA_TEMPLATE), document)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.MENUEVENT):
+                this.guiLog.put(this.commonStrings.EXCEPTION, this, "export", e)
 
-    def save(self) -> None:
-        from org.allbinary.dom.DomHelper import DomHelper
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
-        from org.allbinary.log.LOGGING import LOGGING
+method save*(this: MyFrame) =
         try:
-            workAreaJPanel: WorkAreaJPanelInterface = self.jTabbedPane.getSelectedComponent()
-            DomHelper.getInstance().save(File(self.SAVE_PATH + "/" + workAreaJPanel.getName() + self.SAVEEXTENSION), workAreaJPanel.toDocument())
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.MENUEVENT):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
-    
+            var workAreaJPanel: WorkAreaJPanelInterface = WorkAreaJPanelInterface(JObject(this.jTabbedPane.getSelectedComponent()))
+            DomHelper.getInstance().save(newJFile(jstr(jstr(jstr(MyFrame.SAVE_PATH) & jstr("/")) & jstr(workAreaJPanel.getName())) & jstr(this.SAVEEXTENSION)), workAreaJPanel.toDocument())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.MENUEVENT):
+                this.guiLog.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e)
 
-    # throws Exception
-    def onHashMap(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        angleIncrementInteger: int = hashMap.get(str(0))
-        totalRotationInteger: int = hashMap.get(str(1))
-        self.getSelectedWorkArea().autoRotate(int(angleIncrementInteger), int(totalRotationInteger))
-    
+method onHashMap*(this: MyFrame, hashMap: HashMap) =
+        var angleIncrementInteger: int32 = jUnboxInteger(hashMap.get(jValueOfInt(0)))
+        var totalRotationInteger: int32 = jUnboxInteger(hashMap.get(jValueOfInt(1)))
+        this.getSelectedWorkArea().autoRotate(angleIncrementInteger.intValue(), totalRotationInteger.intValue())
 
-    def getSelectedWorkArea(self) -> WorkAreaJPanelInterface:
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
-        return self.jTabbedPane.getSelectedComponent()
-    
+method getSelectedWorkArea*(this: MyFrame): WorkAreaJPanelInterface {.discardable.} =
+        return WorkAreaJPanelInterface(JObject(this.jTabbedPane.getSelectedComponent()))
 
-    def updateSelectedWorkArea(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
-        numberOfTabs: int = self.jTabbedPane.getTabCount()
-        for index in range(0, numberOfTabs):
-            workAreaJPanel: WorkAreaJPanelInterface = self.jTabbedPane.getComponentAt(index)
-            workAreaJPanel.deselect()
-        workAreaJPanel: WorkAreaJPanelInterface = self.jTabbedPane.getSelectedComponent()
-        if workAreaJPanel is not None:
+method updateSelectedWorkArea*(this: MyFrame) =
+        var numberOfTabs: int32 = this.jTabbedPane.getTabCount()
+        block:
+            var index: int32 = 0
+            while index < numberOfTabs:
+                defer: index = index +% 1
+                var workAreaJPanel: WorkAreaJPanelInterface = WorkAreaJPanelInterface(JObject(this.jTabbedPane.getComponentAt(index)))
+                workAreaJPanel.deselect()
+        var workAreaJPanel: WorkAreaJPanelInterface = WorkAreaJPanelInterface(JObject(this.jTabbedPane.getSelectedComponent()))
+        if (not jIsNil(workAreaJPanel)):
             workAreaJPanel.select()
-    
 
-    # throws Exception
-    def add(self, newCanvasInterface: WorkAreaJPanelInterface) -> None:
-        from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
-        from org.allbinary.log.LOGGING import LOGGING
+method add*(this: MyFrame, newCanvasInterface: WorkAreaJPanelInterface) =
         try:
-            self.numberOfWorkAreas += 1
-            if self.numberOfWorkAreas == MyFrame.MAXWORKAREAS:
-                raise Exception()
-            self.jTabbedPane.addTab(newCanvasInterface.getName(), newCanvasInterface)
-            self.jTabbedPane.setSelectedComponent(newCanvasInterface)
-            animationThread: threading.Thread = threading.Thread(target=newCanvasInterface.run)
+            MyFrame.numberOfWorkAreas = MyFrame.numberOfWorkAreas +% 1
+            if MyFrame.numberOfWorkAreas == MyFrame.MAXWORKAREAS:
+                raise newJException("Exception", "")
+            this.jTabbedPane.addTab(newCanvasInterface.getName(), JPanel(JObject(newCanvasInterface)))
+            this.jTabbedPane.setSelectedComponent(JPanel(JObject(newCanvasInterface)))
+            var animationThread: JThread = newJThread(Runnable(JObject(newCanvasInterface)))
             animationThread.start()
-            self.updateSelectedWorkArea()
-        except Exception as e:
-            if self.LOGGING.contains(self.LOGGING.GRAPHICSCREATION):
-                self.guiLog.put(self.commonStrings.EXCEPTION, self, "addNewCanvas", e)
-    
+            this.updateSelectedWorkArea()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LOGGING.contains(LOGGING.GRAPHICSCREATION):
+                this.guiLog.put(this.commonStrings.EXCEPTION, this, "addNewCanvas", e)
 
-    def keyPressed(self, keyEvent: KeyEvent) -> None:
-        self.getSelectedWorkArea().keyPressed(keyEvent)
-    
+method keyPressed*(this: MyFrame, keyEvent: KeyEvent) =
+        this.getSelectedWorkArea().keyPressed(keyEvent)
 
-    def keyReleased(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyReleased*(this: MyFrame, keyEvent: KeyEvent) =
+        discard
 
-    def keyTyped(self, keyEvent: KeyEvent) -> None:
-        pass
-    
+method keyTyped*(this: MyFrame, keyEvent: KeyEvent) =
+        discard
 
-    @staticmethod
-    def main(args: list[str]) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.math.AngleFactory import AngleFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc main*(t: typedesc[MyFrame], args: JArray[string]) =
         try:
             AngleFactory.getInstance()
             SmallIntegerSingletonFactory.getInstance().init()
-            MyFrame().show()
-        except Exception as e:
-            logUtil: LogUtil = LogUtil.getInstance()
-            logUtil.put(CommonStrings.getInstance().EXCEPTION, None, "main", e)
-# from java.awt import *
-# from java.io.File import File
-# from java.util.HashMap import HashMap
-# from javax.swing import *
-# from org.allbinary.data.tree.dom.XslHelper import XslHelper
-# from org.allbinary.dom.DomHelper import DomHelper
-# from org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog import NewWorkAreaJDialog
-# from org.allbinary.graphics.j2me.dialog.RotateJDialog import RotateJDialog
-# from org.allbinary.graphics.j2me.workarea.WorkAreaDom import WorkAreaDom
-# from org.allbinary.graphics.j2me.workarea.WorkAreaJPanel import WorkAreaJPanel
-# from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
-# from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-# from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
-# from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource import MyCanvasEventSource
-# from org.allbinary.gui.dialog.FileJDialog import FileJDialog
-# from org.allbinary.log.LOGGING import LOGGING
-# from org.allbinary.logic.communication.log.GuiLog import GuiLog
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.math.AngleFactory import AngleFactory
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Document import Document
+            newMyFrame().show()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let logUtil: LogUtil = LogUtil.getInstance()
+            logUtil.put(CommonStrings.getInstance().EXCEPTION, nil, "main", e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckMyFrame() {.used.} =
+        MyFrame.main(default(JArray[string]))
+        discard MyFrame.SAVE_PATH
+        discard MyFrame.TEMPLATE_EXPORT_PATH
+        discard MyFrame.statusJLabel
 
 
-def _MyFrame_SAVE_PATH() -> object:
-    return str(MyFrame.PATH) + "/save"
-
-lazy_static(MyFrame, "SAVE_PATH", _MyFrame_SAVE_PATH)
-
-def _MyFrame_TEMPLATE_EXPORT_PATH() -> object:
-    return str(MyFrame.PATH) + "/templates/export"
-
-lazy_static(MyFrame, "TEMPLATE_EXPORT_PATH", _MyFrame_TEMPLATE_EXPORT_PATH)
+when declared(newMyFrameHook0):
+    newMyFrameHook0 = proc (): JFrame = newMyFrame()
 

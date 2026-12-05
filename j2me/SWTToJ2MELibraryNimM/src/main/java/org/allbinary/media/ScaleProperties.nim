@@ -62,3 +62,8 @@ proc newScaleProperties*(): ScaleProperties =
 method toString*(this: ScaleProperties): string {.discardable.} =
         return newStringMaker().append(CommonLabels.getInstance().COLON_SEP).appendboolean(this.shouldScale).append("scaleX: ").appendfloat(this.scaleX).append("scaleY: ").appendfloat(this.scaleY).append("scaleWidth: ").appendint(this.scaleWidth).append("scaleHeight: ").appendint(this.scaleHeight).toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckScaleProperties() {.used.} =
+        discard ScaleProperties.instance
+
+

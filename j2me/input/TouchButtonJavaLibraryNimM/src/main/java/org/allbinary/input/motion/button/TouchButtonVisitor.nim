@@ -27,6 +27,7 @@ proc newTouchButtonVisitor*(): TouchButtonVisitor
 method process*(this: TouchButtonVisitor, touchButtonInput: TouchButtonInput, string: string) {.base.}
 
 
+
 proc initTouchButtonVisitor*(this: TouchButtonVisitor) =
     discard
 

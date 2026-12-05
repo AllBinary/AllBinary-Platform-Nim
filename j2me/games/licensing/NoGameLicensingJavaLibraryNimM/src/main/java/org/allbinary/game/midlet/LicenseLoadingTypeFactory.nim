@@ -30,6 +30,7 @@ type
 proc newLicenseLoadingTypeFactory*(): LicenseLoadingTypeFactory
 proc getIntance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFactory {.discardable.}
 
+
 var LicenseLoadingTypeFactory_instanceValue: LicenseLoadingTypeFactory
 var LicenseLoadingTypeFactory_instanceSet = false
 proc instance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFactory =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFactor
         LicenseLoadingTypeFactory_instanceSet = true
         LicenseLoadingTypeFactory_instanceValue = newLicenseLoadingTypeFactory()
     LicenseLoadingTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLicenseLoadingTypeFactory(this: LicenseLoadingTypeFactory) =
@@ -55,4 +57,10 @@ proc newLicenseLoadingTypeFactory*(): LicenseLoadingTypeFactory =
 
 proc getIntance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFactory {.discardable.} =
         return LicenseLoadingTypeFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseLoadingTypeFactory() {.used.} =
+        discard LicenseLoadingTypeFactory.getIntance()
+        discard LicenseLoadingTypeFactory.instance
+
 

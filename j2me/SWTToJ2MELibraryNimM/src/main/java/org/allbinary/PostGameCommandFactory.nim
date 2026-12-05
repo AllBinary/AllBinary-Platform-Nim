@@ -52,3 +52,9 @@ proc getInstance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory {
 method addCommands*(this: PostGameCommandFactory, canvas: MyCanvas) {.base.} =
         MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas)
 
+when defined(jStaticCheck):
+    proc jStaticCheckPostGameCommandFactory() {.used.} =
+        discard PostGameCommandFactory.getInstance()
+        discard PostGameCommandFactory.instance
+
+

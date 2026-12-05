@@ -1,62 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+
+type
+    CssPropertiesValidationFactory* = ref object of JObject
+
+proc newCssPropertiesValidationFactory*(): CssPropertiesValidationFactory
+proc initCssPropertiesValidationFactory*(this: CssPropertiesValidationFactory)
+proc getInstance*(t: typedesc[CssPropertiesValidationFactory], nodeList: NodeList): BasicArrayList {.discardable.}
+proc getInstance*(t: typedesc[CssPropertiesValidationFactory], hashMap: HashMap): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/control/validate/ValidationInterface as ValidationInterfaceModule
+export ValidationInterfaceModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyData as CssPropertyDataModule
+export CssPropertyDataModule
+import org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyValidationFactory as CssPropertyValidationFactoryModule
+export CssPropertyValidationFactoryModule
 
 
+proc initCssPropertiesValidationFactory*(this: CssPropertiesValidationFactory) =
+        discard
+        discard
 
-class CssPropertiesValidationFactory:
-    
+proc newCssPropertiesValidationFactory*(): CssPropertiesValidationFactory =
+    result = CssPropertiesValidationFactory()
+    initCssPropertiesValidationFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getInstance(nodeList: NodeList) -> BasicArrayList:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValidationFactory import CssPropertyValidationFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        propertiesVector: BasicArrayList = BasicArrayListD()
-        for index in range(0, nodeList.getLength()):
-            node: Node = nodeList.item(index)
-            if node.getNodeName().compareTo(CssPropertyData.getInstance().NAME) == 0:
-                cssPropertyValidationInterface: ValidationInterface = CssPropertyValidationFactory.getInstance(node)
-                propertiesVector.add(cssPropertyValidationInterface)
+proc getInstance*(t: typedesc[CssPropertiesValidationFactory], nodeList: NodeList): BasicArrayList {.discardable.} =
+        var propertiesVector: BasicArrayList = newBasicArrayListD()
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var node: Node = nodeList.item(index)
+                if node.getNodeName().compareTo(CssPropertyData.getInstance().NAME) == 0:
+                    var cssPropertyValidationInterface: ValidationInterface = ValidationInterface(JObject(CssPropertyValidationFactory.getInstance(node)))
+                    propertiesVector.add(cssPropertyValidationInterface)
         return propertiesVector
-    
 
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(hashMap: HashMap) -> BasicArrayList:
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        styles: BasicArrayList = BasicArrayListD()
+proc getInstance*(t: typedesc[CssPropertiesValidationFactory], hashMap: HashMap): BasicArrayList {.discardable.} =
+        var styles: BasicArrayList = newBasicArrayListD()
         return styles
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+
+when defined(jStaticCheck):
+    proc jStaticCheckCssPropertiesValidationFactory() {.used.} =
+        discard CssPropertiesValidationFactory.getInstance(default(NodeList))
+        discard CssPropertiesValidationFactory.getInstance(default(HashMap))
 
 

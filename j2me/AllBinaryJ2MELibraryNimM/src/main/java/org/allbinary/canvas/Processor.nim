@@ -26,6 +26,7 @@ proc getInstance*(t: typedesc[Processor]): Processor {.discardable.}
 method process*(this: Processor) {.base.}
 method processt*(this: Processor, timeDelta: int64) {.base.}
 
+
 var Processor_SINGLETONValue: Processor
 var Processor_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[Processor]): Processor =
@@ -33,6 +34,7 @@ proc SINGLETON*(t: typedesc[Processor]): Processor =
         Processor_SINGLETONSet = true
         Processor_SINGLETONValue = newProcessor()
     Processor_SINGLETONValue
+
 
 proc initProcessor*(this: Processor) =
     discard
@@ -49,4 +51,10 @@ method process*(this: Processor) {.base.} =
 
 method processt*(this: Processor, timeDelta: int64) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckProcessor() {.used.} =
+        discard Processor.getInstance()
+        discard Processor.SINGLETON
+
 

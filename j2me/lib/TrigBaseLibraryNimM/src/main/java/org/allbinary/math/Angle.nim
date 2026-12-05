@@ -27,6 +27,7 @@ proc initAngle*(this: Angle, angle: int16)
 method getValue*(this: Angle): int16 {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAngle(this: Angle) =
     

@@ -114,6 +114,11 @@ method append*(this: FlagGameResources, ROOT: string, sizeString: string) =
         BasicGameResources.stringBuffer.append(this.ICON_SIZE)
         this.RESOURCE_ICON_BUILD = BasicGameResources.stringBuffer.toString()
 
+when defined(jStaticCheck):
+    proc jStaticCheckFlagGameResources() {.used.} =
+        discard FlagGameResources.ICON_BUILDPrivate
+
+
 when declared(newFlagGameResourcesHook0):
     newFlagGameResourcesHook0 = proc (): BasicGameResources = newFlagGameResources()
 

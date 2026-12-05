@@ -46,6 +46,7 @@ proc newAllBinaryVisualDebugVibration*(): AllBinaryVisualDebugVibration
 method updateMeasurement*(this: AllBinaryVisualDebugVibration, graphics: Graphics)
 method vibrate*(this: AllBinaryVisualDebugVibration, duration: int32, `type`: int32, volume: int32)
 method paint*(this: AllBinaryVisualDebugVibration, graphics: Graphics) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule

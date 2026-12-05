@@ -1,27 +1,44 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http.request
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    MultipartRequestParamsData* = ref object of JObject
+
+proc newMultipartRequestParamsData*(): MultipartRequestParamsData
+proc initMultipartRequestParamsData*(this: MultipartRequestParamsData)
+
+var MultipartRequestParamsData_HASHMAPValue: string
+var MultipartRequestParamsData_HASHMAPSet = false
+proc HASHMAP*(t: typedesc[MultipartRequestParamsData]): string =
+    if not MultipartRequestParamsData_HASHMAPSet:
+        MultipartRequestParamsData_HASHMAPSet = true
+        MultipartRequestParamsData_HASHMAPValue = "MULTIPART_REQUEST_HASHMAP"
+    MultipartRequestParamsData_HASHMAPValue
 
 
 
-class MultipartRequestParamsData:
-    HASHMAP: str = "MULTIPART_REQUEST_HASHMAP"
-    
+proc initMultipartRequestParamsData*(this: MultipartRequestParamsData) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-
+proc newMultipartRequestParamsData*(): MultipartRequestParamsData =
+    result = MultipartRequestParamsData()
+    initMultipartRequestParamsData(result)
 

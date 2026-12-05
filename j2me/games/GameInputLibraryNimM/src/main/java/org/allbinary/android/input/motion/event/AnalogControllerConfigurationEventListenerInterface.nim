@@ -25,6 +25,9 @@ export AnalogControllerConfigurationEventModule
 type
     AnalogControllerConfigurationEventListenerInterface* = ref object of EventListenerInterface
 
+proc newAnalogControllerConfigurationEventListenerInterface*(): AnalogControllerConfigurationEventListenerInterface = AnalogControllerConfigurationEventListenerInterface()
+
+
 
 method onAnalogControllerConfigurationEvent*(this: AnalogControllerConfigurationEventListenerInterface, analogControllerConfigurationEvent: AnalogControllerConfigurationEvent) {.base.} =
         raise newJException("AbstractMethodError", "onAnalogControllerConfigurationEvent")

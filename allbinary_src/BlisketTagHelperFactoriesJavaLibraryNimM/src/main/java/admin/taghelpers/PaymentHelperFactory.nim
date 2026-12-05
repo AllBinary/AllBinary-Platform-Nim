@@ -1,49 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/TagHelperFactory as TagHelperFactoryModule
+export TagHelperFactoryModule
 
-from admin.taghelpers.TagHelperFactory import TagHelperFactory
+type
+    PaymentHelperFactory* = ref object of TagHelperFactory
+        logUtil*: LogUtil
+
+proc newPaymentHelperFactory*(): PaymentHelperFactory
+proc initPaymentHelperFactory*(this: PaymentHelperFactory)
+method getInstance*(this: PaymentHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import admin/taghelpers/PaymentHelper as PaymentHelperModule
+export PaymentHelperModule
 
 
-class PaymentHelperFactory(TagHelperFactory):
+# Java field initializers run after the base initializer
+proc initFieldsPaymentHelperFactory(this: PaymentHelperFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initPaymentHelperFactory*(this: PaymentHelperFactory) =
+        initTagHelperFactory(this)
+        this.initFieldsPaymentHelperFactory()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newPaymentHelperFactory*(): PaymentHelperFactory =
+    result = PaymentHelperFactory()
+    initPaymentHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.PaymentHelper import PaymentHelper
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: PaymentHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         try:
-            return PaymentHelper(hashMap, pageContext)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
-            return None
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+            return newPaymentHelper(hashMap, pageContext)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
+            return nil
 
+when declared(newPaymentHelperFactoryHook0):
+    newPaymentHelperFactoryHook0 = proc (): TagHelperFactory = newPaymentHelperFactory()
 

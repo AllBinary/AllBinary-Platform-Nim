@@ -49,6 +49,7 @@ proc newOpenGLFeatureFactory*(): OpenGLFeatureFactory
 proc initOpenGLFeatureFactory*(this: OpenGLFeatureFactory)
 proc getInstance*(t: typedesc[OpenGLFeatureFactory]): OpenGLFeatureFactory {.discardable.}
 
+
 var OpenGLFeatureFactory_instanceValue: OpenGLFeatureFactory
 var OpenGLFeatureFactory_instanceSet = false
 proc instance*(t: typedesc[OpenGLFeatureFactory]): OpenGLFeatureFactory =
@@ -56,6 +57,7 @@ proc instance*(t: typedesc[OpenGLFeatureFactory]): OpenGLFeatureFactory =
         OpenGLFeatureFactory_instanceSet = true
         OpenGLFeatureFactory_instanceValue = newOpenGLFeatureFactory()
     OpenGLFeatureFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLFeatureFactory(this: OpenGLFeatureFactory) =
@@ -93,4 +95,10 @@ proc initOpenGLFeatureFactory*(this: OpenGLFeatureFactory) =
 proc newOpenGLFeatureFactory*(): OpenGLFeatureFactory =
     result = OpenGLFeatureFactory()
     initOpenGLFeatureFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLFeatureFactory() {.used.} =
+        discard OpenGLFeatureFactory.getInstance()
+        discard OpenGLFeatureFactory.instance
+
 

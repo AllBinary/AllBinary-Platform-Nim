@@ -35,6 +35,7 @@ method readLine*(this: BufferedLineReader): string {.base, discardable.}
 method ready*(this: BufferedLineReader): bool {.base, discardable.}
 method getSize*(this: BufferedLineReader): int64 {.base, discardable.}
 method getCurrent*(this: BufferedLineReader): int32 {.base, discardable.}
+
 import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
 export AbFileNativeUtilModule
 

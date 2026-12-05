@@ -1,26 +1,45 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/AndroidKeyFactory as AndroidKeyFactoryModule
+export AndroidKeyFactoryModule
+
+type
+    ActivityFractureControllerUtilFactory* = ref object of JObject
+
+proc newActivityFractureControllerUtilFactory*(): ActivityFractureControllerUtilFactory
+proc getInstance*(t: typedesc[ActivityFractureControllerUtilFactory]): AndroidKeyFactory {.discardable.}
+
+import org/allbinary/android/AndroidInfoFactory as AndroidInfoFactoryModule
+export AndroidInfoFactoryModule
+import org/allbinary/game/input/AndroidAPI12KeyFactory as AndroidAPI12KeyFactoryModule
+export AndroidAPI12KeyFactoryModule
+import org/allbinary/game/input/AndroidAPI9KeyFactory as AndroidAPI9KeyFactoryModule
+export AndroidAPI9KeyFactoryModule
+import org/allbinary/game/input/AndroidAPI1KeyFactory as AndroidAPI1KeyFactoryModule
+export AndroidAPI1KeyFactoryModule
 
 
+proc initActivityFractureControllerUtilFactory*(this: ActivityFractureControllerUtilFactory) =
+    discard
 
-class ActivityFractureControllerUtilFactory:
-    
+proc newActivityFractureControllerUtilFactory*(): ActivityFractureControllerUtilFactory =
+    result = ActivityFractureControllerUtilFactory()
+    initActivityFractureControllerUtilFactory(result)
 
-    @staticmethod
-    def getInstance() -> AndroidKeyFactory:
-        from org.allbinary.game.input.AndroidAPI12KeyFactory import AndroidAPI12KeyFactory
-        from org.allbinary.game.input.AndroidAPI9KeyFactory import AndroidAPI9KeyFactory
-        from org.allbinary.game.input.AndroidAPI1KeyFactory import AndroidAPI1KeyFactory
-        from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
-        SDK_VERSION: int = AndroidInfoFactory.getInstance().getVersion()
+proc getInstance*(t: typedesc[ActivityFractureControllerUtilFactory]): AndroidKeyFactory {.discardable.} =
+        let SDK_VERSION: int32 = AndroidInfoFactory.getInstance().getVersion()
         if SDK_VERSION <= 8:
             return AndroidAPI1KeyFactory.getInstance()
         elif SDK_VERSION <= 11:
             return AndroidAPI9KeyFactory.getInstance()
         else:
             return AndroidAPI12KeyFactory.getAPI12Instance()
-# from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckActivityFractureControllerUtilFactory() {.used.} =
+        discard ActivityFractureControllerUtilFactory.getInstance()
 
 

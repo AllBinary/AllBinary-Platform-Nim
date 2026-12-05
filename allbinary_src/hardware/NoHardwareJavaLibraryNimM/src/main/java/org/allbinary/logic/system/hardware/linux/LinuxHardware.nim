@@ -67,6 +67,7 @@ method toString*(this: LinuxHardware): string {.discardable.}
 method compareTo*(this: LinuxHardware, hardwareInterface: HardwareInterface): bool {.discardable.}
 method difference*(this: LinuxHardware, hardwareInterface: HardwareInterface): ABHashtable {.discardable.}
 method isNextHardware*(this: LinuxHardware, nextLine: string): bool {.base, discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

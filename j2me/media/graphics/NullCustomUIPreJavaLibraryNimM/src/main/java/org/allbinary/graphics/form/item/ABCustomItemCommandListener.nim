@@ -7,4 +7,7 @@ import allbinary_java
 type
     ABCustomItemCommandListener* = ref object of JObject
 
+proc newABCustomItemCommandListener*(): ABCustomItemCommandListener = ABCustomItemCommandListener()
+
+
 

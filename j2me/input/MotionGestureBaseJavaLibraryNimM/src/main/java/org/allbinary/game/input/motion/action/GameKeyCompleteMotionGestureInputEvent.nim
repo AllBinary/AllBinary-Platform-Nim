@@ -49,6 +49,7 @@ method setGameKeyEvent*(this: GameKeyCompleteMotionGestureInputEvent, gameKeyEve
 method getGameKeyEvent*(this: GameKeyCompleteMotionGestureInputEvent): GameKeyEvent {.base, discardable.}
 method setGameKey*(this: GameKeyCompleteMotionGestureInputEvent, gameKey: GameKey) {.base.}
 method getGameKey*(this: GameKeyCompleteMotionGestureInputEvent): GameKey {.base, discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEventFactory as GameKeyCompleteMotionGestureInputEventFactoryModule

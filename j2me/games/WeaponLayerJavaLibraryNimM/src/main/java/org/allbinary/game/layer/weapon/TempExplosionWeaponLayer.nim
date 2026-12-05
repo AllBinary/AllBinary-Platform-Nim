@@ -28,6 +28,7 @@ type
 proc newTempExplosionWeaponLayer*(name: string, movement: Movement, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, timeDelay: int32): TempExplosionWeaponLayer
 proc initTempExplosionWeaponLayer*(this: TempExplosionWeaponLayer, name: string, movement: Movement, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, timeDelay: int32)
 method processTick*(this: TempExplosionWeaponLayer, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/game/multiplayer/layer/RemoteInfo as RemoteInfoModule
 export RemoteInfoModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule

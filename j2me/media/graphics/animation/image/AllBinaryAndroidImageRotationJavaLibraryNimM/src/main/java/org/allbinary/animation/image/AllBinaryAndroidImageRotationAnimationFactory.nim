@@ -1,138 +1,136 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
+export AnimationBehaviorFactoryModule
+import org/allbinary/animation/image/BaseImageAnimationFactory as BaseImageAnimationFactoryModule
+export BaseImageAnimationFactoryModule
 
-from org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
+type
+    AllBinaryAndroidImageRotationAnimationFactory* = ref object of BaseImageAnimationFactory
+        angleIncrement*: int16
+        resizeCanvasForRotation*: bool
+
+proc newAllBinaryAndroidImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryAndroidImageRotationAnimationFactory
+proc initAllBinaryAndroidImageRotationAnimationFactory*(this: AllBinaryAndroidImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool)
+proc createFactory*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.}
+proc createFactoryA*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.}
+proc createFactoryU*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.}
+proc createFactoryDXYU*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.}
+proc createFactoryADXY*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryAndroidImageRotationAnimationFactory {.discardable.}
+method init*(this: AllBinaryAndroidImageRotationAnimationFactory, dx: int32, dy: int32) {.base.}
+method getCanvasImage*(this: AllBinaryAndroidImageRotationAnimationFactory): Image {.base, discardable.}
+method getInstance*(this: AllBinaryAndroidImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
+
+import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
+export GameConfigurationCentralModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
+import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
+export PrimitiveIntUtilModule
+import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
+export ImageCopyUtilModule
+import org/allbinary/math/AngleFactory as AngleFactoryModule
+export AngleFactoryModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/animation/image/AllBinaryFlickerAndroidImageRotationAnimation as AllBinaryFlickerAndroidImageRotationAnimationModule
+export AllBinaryFlickerAndroidImageRotationAnimationModule
+import org/allbinary/animation/image/AllBinaryAdjustedAndroidImageRotationAnimation as AllBinaryAdjustedAndroidImageRotationAnimationModule
+export AllBinaryAdjustedAndroidImageRotationAnimationModule
 
 
-class AllBinaryAndroidImageRotationAnimationFactory(BaseImageAnimationFactory):
-
-    def _init_fields(self) -> None:
-        self.angleIncrement: int = None
-        self.resizeCanvasForRotation: bool = None
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryAndroidImageRotationAnimationFactory(this: AllBinaryAndroidImageRotationAnimationFactory) =
     
-
-    # throws Exception
-    @staticmethod
-    def createFactory(image: Image, width: int, height: int, animationBehaviorFactory: AnimationBehaviorFactory) -> AllBinaryAndroidImageRotationAnimationFactory:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
-        from org.allbinary.math.AngleFactory import AngleFactory
-        return AllBinaryAndroidImageRotationAnimationFactory(image, width, height, ((int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity())) + 32768) % 65536 - 32768), animationBehaviorFactory, False)
     
+    discard
 
-    # throws Exception
-    @staticmethod
-    def createFactoryA(image: Image, width: int, height: int, angleIncrement: int, animationBehaviorFactory: AnimationBehaviorFactory) -> AllBinaryAndroidImageRotationAnimationFactory:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        return AllBinaryAndroidImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, False)
-    
+proc createFactory*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.} =
+        return newAllBinaryAndroidImageRotationAnimationFactory(image, width, height, jToInt16((int32(AngleFactory.getInstance().TOTAL_ANGLE) div GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, false)
 
-    # throws Exception
-    @staticmethod
-    def createFactoryU(image: Image, animationBehaviorFactory: AnimationBehaviorFactory) -> AllBinaryAndroidImageRotationAnimationFactory:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
-        from org.allbinary.math.AngleFactory import AngleFactory
-        androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), ((int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity())) + 32768) % 65536 - 32768), animationBehaviorFactory, False)
-        androidImageRotationAnimationFactory.init(-(image.getWidth() >> 2), -(image.getHeight() >> 2))
+proc createFactoryA*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.} =
+        return newAllBinaryAndroidImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, false)
+
+proc createFactoryU*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.} =
+        let androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = newAllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), jToInt16((int32(AngleFactory.getInstance().TOTAL_ANGLE) div GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, false)
+        androidImageRotationAnimationFactory.init(-(ashr(image.getWidth(), 2)), -(ashr(image.getHeight(), 2)))
         return androidImageRotationAnimationFactory
-    
 
-    # throws Exception
-    @staticmethod
-    def createFactoryDXYU(image: Image, dx: int, dy: int, animationBehaviorFactory: AnimationBehaviorFactory) -> AllBinaryAndroidImageRotationAnimationFactory:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
-        from org.allbinary.math.AngleFactory import AngleFactory
-        androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), ((int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity())) + 32768) % 65536 - 32768), animationBehaviorFactory, False)
+proc createFactoryDXYU*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory {.discardable.} =
+        let androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = newAllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), jToInt16((int32(AngleFactory.getInstance().TOTAL_ANGLE) div GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, false)
         androidImageRotationAnimationFactory.init(dx, dy)
         return androidImageRotationAnimationFactory
-    
 
-    # throws Exception
-    @staticmethod
-    def createFactoryADXY(image: Image, width: int, height: int, dx: int, dy: int, angleIncrement: int, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) -> AllBinaryAndroidImageRotationAnimationFactory:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+proc createFactoryADXY*(t: typedesc[AllBinaryAndroidImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryAndroidImageRotationAnimationFactory {.discardable.} =
+        let androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = newAllBinaryAndroidImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
         androidImageRotationAnimationFactory.init(dx, dy)
         return androidImageRotationAnimationFactory
-    
 
-    def init(self, dx: int, dy: int) -> None:
-        self.animationFactoryInitializationVisitor.dx = dx
-        self.animationFactoryInitializationVisitor.dy = dy
-        self.animationFactoryInitializationVisitor.originalDx = dx
-        self.animationFactoryInitializationVisitor.originalDy = dy
-    
+method init*(this: AllBinaryAndroidImageRotationAnimationFactory, dx: int32, dy: int32) {.base.} =
+        this.animationFactoryInitializationVisitor.dx = dx
+        this.animationFactoryInitializationVisitor.dy = dy
+        this.animationFactoryInitializationVisitor.originalDx = dx
+        this.animationFactoryInitializationVisitor.originalDy = dy
 
-    def __init__(self, image: Image, width: int, height: int, angleIncrement: int, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-        super().__init__(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
-        self._init_fields()
-        self.angleIncrement = angleIncrement
-        self.resizeCanvasForRotation = resizeCanvasForRotation
-    
+proc initAllBinaryAndroidImageRotationAnimationFactory*(this: AllBinaryAndroidImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) =
+        initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        this.initFieldsAllBinaryAndroidImageRotationAnimationFactory()
+        this.angleIncrement = angleIncrement
+        this.resizeCanvasForRotation = resizeCanvasForRotation
 
-    # throws Exception
-    def getCanvasImage(self) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-        features: Features = Features.getInstance()
-        if self.resizeCanvasForRotation and not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
-            return ImageCopyUtil.getInstance().createImageScale(self.getImage(), 1.44, False)
+proc newAllBinaryAndroidImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryAndroidImageRotationAnimationFactory =
+    result = AllBinaryAndroidImageRotationAnimationFactory()
+    initAllBinaryAndroidImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+
+method getCanvasImage*(this: AllBinaryAndroidImageRotationAnimationFactory): Image {.base, discardable.} =
+        let features: Features = Features.getInstance()
+        if this.resizeCanvasForRotation and (not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):
+            return ImageCopyUtil.getInstance().createImageScale(this.getImage(), 1.44'f32, false)
         else:
-            return self.getImage()
-    
+            return this.getImage()
 
-    # throws Exception
-    def getInstance(self, instanceId: int) -> Animation:
-        from org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation import AllBinaryFlickerAndroidImageRotationAnimation
-        from org.allbinary.animation.image.AllBinaryAdjustedAndroidImageRotationAnimation import AllBinaryAdjustedAndroidImageRotationAnimation
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-        from org.allbinary.math.AngleFactory import AngleFactory
-        from org.allbinary.math.AngleInfo import AngleInfo
-        canvasImage: Image = self.getCanvasImage()
-        scaledImage: Image = self.animationFactoryImageScaleUtil.createImage(canvasImage, self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-        copyOfScaledImage: Image = ImageCopyUtil.getInstance().createImage(scaledImage)
-        if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
-            self.animationFactoryImageScaleUtil.processAdjust(self)
-            return AllBinaryAdjustedAndroidImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+method getInstance*(this: AllBinaryAndroidImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =
+        let canvasImage: Image = this.getCanvasImage()
+        let scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(canvasImage, this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let copyOfScaledImage: Image = ImageCopyUtil.getInstance().createImage(scaledImage)
+        if this.animationFactoryInitializationVisitor.dx != 0 or this.animationFactoryInitializationVisitor.dy != 0:
+            this.animationFactoryImageScaleUtil.processAdjust(this)
+            return newAllBinaryAdjustedAndroidImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(this.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance())
         else:
-            return AllBinaryFlickerAndroidImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-# from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-# from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-# from org.allbinary.math.AngleFactory import AngleFactory
-# from org.allbinary.math.AngleInfo import AngleInfo
+            return newAllBinaryFlickerAndroidImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(this.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, this.animationBehaviorFactory.getOrCreateInstance())
 
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryAndroidImageRotationAnimationFactory() {.used.} =
+        discard AllBinaryAndroidImageRotationAnimationFactory.createFactory(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinaryAndroidImageRotationAnimationFactory.createFactoryA(default(Image), default(int32), default(int32), default(int16), default(AnimationBehaviorFactory))
+        discard AllBinaryAndroidImageRotationAnimationFactory.createFactoryU(default(Image), default(AnimationBehaviorFactory))
+        discard AllBinaryAndroidImageRotationAnimationFactory.createFactoryDXYU(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinaryAndroidImageRotationAnimationFactory.createFactoryADXY(default(Image), default(int32), default(int32), default(int32), default(int32), default(int16), default(AnimationBehaviorFactory), default(bool))
+
+
+when declared(newAllBinaryAndroidImageRotationAnimationFactoryHook6):
+    newAllBinaryAndroidImageRotationAnimationFactoryHook6 = proc (image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): BaseImageAnimationFactory = newAllBinaryAndroidImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 

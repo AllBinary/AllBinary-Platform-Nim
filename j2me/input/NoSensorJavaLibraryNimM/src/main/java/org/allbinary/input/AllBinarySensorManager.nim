@@ -38,6 +38,7 @@ proc getInstance*(t: typedesc[AllBinarySensorManager]): AllBinarySensorManager {
 method init*(this: AllBinarySensorManager) {.base.}
 method getSensorNamesList*(this: AllBinarySensorManager): BasicArrayList {.base, discardable.}
 method shutdown*(this: AllBinarySensorManager) {.base.}
+
 import org/allbinary/input/accelerometer/AccelerometerSensorFactory as AccelerometerSensorFactoryModule
 export AccelerometerSensorFactoryModule
 import org/allbinary/input/gyro/GyroSensorFactory as GyroSensorFactoryModule
@@ -57,6 +58,7 @@ proc instance*(t: typedesc[AllBinarySensorManager]): JObject =
 proc `instance=`*(t: typedesc[AllBinarySensorManager], value: JObject) =
     AllBinarySensorManager_instanceSet = true
     AllBinarySensorManager_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinarySensorManager(this: AllBinarySensorManager) =
@@ -93,4 +95,10 @@ method getSensorNamesList*(this: AllBinarySensorManager): BasicArrayList {.base,
 
 method shutdown*(this: AllBinarySensorManager) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinarySensorManager() {.used.} =
+        discard AllBinarySensorManager.getInstance()
+        discard AllBinarySensorManager.instance
+
 

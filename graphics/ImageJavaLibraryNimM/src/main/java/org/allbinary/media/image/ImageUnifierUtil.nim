@@ -1,76 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageUtil as ImageUtilModule
+export ImageUtilModule
+import org/allbinary/media/image/GraphicsConfiguration as GraphicsConfigurationModule
+export GraphicsConfigurationModule
+import org/allbinary/media/image/ImageUnifierProperties as ImageUnifierPropertiesModule
+export ImageUnifierPropertiesModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageUnifierUtil* = ref object of JObject
+        logUtil*: LogUtil
+        imageUtil*: ImageUtil
+
+proc newImageUnifierUtil*(): ImageUnifierUtil
+proc initImageUnifierUtil*(this: ImageUnifierUtil)
+proc getInstance*(t: typedesc[ImageUnifierUtil]): ImageUnifierUtil {.discardable.}
+method getDefaultConfiguration*(this: ImageUnifierUtil): GraphicsConfiguration {.base, discardable.}
+method getImage*(this: ImageUnifierUtil, bufferedImageArray: JArray[BufferedImage], imageUnifierProperties: ImageUnifierProperties): BufferedImage {.base, discardable.}
+
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/media/image/GraphicsEnvironment as GraphicsEnvironmentModule
+export GraphicsEnvironmentModule
+import org/allbinary/media/image/GraphicsDevice as GraphicsDeviceModule
+export GraphicsDeviceModule
+import org/allbinary/media/image/Graphics2D as Graphics2DModule
+export Graphics2DModule
+
+var ImageUnifierUtil_instanceValue: ImageUnifierUtil
+var ImageUnifierUtil_instanceSet = false
+proc instance*(t: typedesc[ImageUnifierUtil]): ImageUnifierUtil =
+    if not ImageUnifierUtil_instanceSet:
+        ImageUnifierUtil_instanceSet = true
+        ImageUnifierUtil_instanceValue = newImageUnifierUtil()
+    ImageUnifierUtil_instanceValue
 
 
-class ImageUnifierUtil:
-    instance: ImageUnifierUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageUnifierUtil(this: ImageUnifierUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.imageUtil = ImageUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.imageUtil: ImageUtil = ImageUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> ImageUnifierUtil:
+proc getInstance*(t: typedesc[ImageUnifierUtil]): ImageUnifierUtil {.discardable.} =
         return ImageUnifierUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageUnifierUtil*(this: ImageUnifierUtil) =
+        this.initFieldsImageUnifierUtil()
+        discard
 
-    def getDefaultConfiguration(self) -> GraphicsConfiguration:
-        from org.allbinary.media.image.GraphicsEnvironment import GraphicsEnvironment
-        ge: GraphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
-        gd: GraphicsDevice = ge.getDefaultScreenDevice()
+proc newImageUnifierUtil*(): ImageUnifierUtil =
+    result = ImageUnifierUtil()
+    initImageUnifierUtil(result)
+
+method getDefaultConfiguration*(this: ImageUnifierUtil): GraphicsConfiguration {.base, discardable.} =
+        var ge: GraphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
+        var gd: GraphicsDevice = ge.getDefaultScreenDevice()
         return gd.getDefaultConfiguration()
-    
 
-    def getImage(self, bufferedImageArray: list[BufferedImage], imageUnifierProperties: ImageUnifierProperties) -> BufferedImage:
-        from org.allbinary.string.CommonLabels import CommonLabels
-        newBufferedImage: BufferedImage = self.imageUtil.create(imageUnifierProperties.getWidth(), imageUnifierProperties.getHeight())
-        commonLabels: CommonLabels = CommonLabels.getInstance()
-        self.logUtil.putF("Setting Image - " + str(commonLabels.WIDTH_LABEL) + str(newBufferedImage.getWidth()) + str(commonLabels.HEIGHT_LABEL) + str(newBufferedImage.getHeight()), self, "getImage")
-        g: Graphics2D = newBufferedImage.createGraphics()
-        columnIndex: int = 0
-        rowIndex: int = 0
-        for index in range(0, len(bufferedImageArray)):
-            x: int = int(imageUnifierProperties.getImageUnifierCell().getWidth()) * ((columnIndex := columnIndex + 1) - 1)
-            y: int = int(imageUnifierProperties.getImageUnifierCell().getHeight()) * rowIndex
-            self.logUtil.putF("Adding Image: " + str(index) + " x: " + str(x) + " y: " + str(y), self, "getImage")
-            g.drawImage(bufferedImageArray[index], x, y, int(imageUnifierProperties.getImageUnifierCell().getWidth()), int(imageUnifierProperties.getImageUnifierCell().getHeight()), None)
-            totalColumnsMinusOne: int = (int(imageUnifierProperties.getColumns()) - 1)
-            if columnIndex > totalColumnsMinusOne:
-                rowIndex += 1
-                columnIndex = 0
+method getImage*(this: ImageUnifierUtil, bufferedImageArray: JArray[BufferedImage], imageUnifierProperties: ImageUnifierProperties): BufferedImage {.base, discardable.} =
+        var newBufferedImage: BufferedImage = this.imageUtil.create(imageUnifierProperties.getWidth(), imageUnifierProperties.getHeight())
+        let commonLabels: CommonLabels = CommonLabels.getInstance()
+        this.logUtil.putF(jstr(jstr(jstr(jstr("Setting Image - ") & jstr(commonLabels.WIDTH_LABEL)) & jstr(newBufferedImage.getWidth())) & jstr(commonLabels.HEIGHT_LABEL)) & jstr(newBufferedImage.getHeight()), this, "getImage")
+        var g: Graphics2D = newBufferedImage.createGraphics()
+        var columnIndex: int32 = 0
+        var rowIndex: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < bufferedImageArray.length:
+                defer: index = index +% 1
+                var x: int32 = imageUnifierProperties.getImageUnifierCell().getWidth().intValue() *% jPostIncrement(columnIndex)
+                var y: int32 = imageUnifierProperties.getImageUnifierCell().getHeight().intValue() *% rowIndex
+                this.logUtil.putF(jstr(jstr(jstr(jstr(jstr("Adding Image: ") & jstr(index)) & jstr(" x: ")) & jstr(x)) & jstr(" y: ")) & jstr(y), this, "getImage")
+                g.drawImage(bufferedImageArray[index], x, y, imageUnifierProperties.getImageUnifierCell().getWidth().intValue(), imageUnifierProperties.getImageUnifierCell().getHeight().intValue(), nil)
+                var totalColumnsMinusOne: int32 = (imageUnifierProperties.getColumns().intValue() -% 1)
+                if columnIndex > totalColumnsMinusOne:
+                    rowIndex = rowIndex +% 1
+                    columnIndex = 0
         g.dispose()
         return newBufferedImage
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-from org.allbinary.media.image.ImageUtil import ImageUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageUnifierUtil() {.used.} =
+        discard ImageUnifierUtil.getInstance()
+        discard ImageUnifierUtil.instance
 
-def _ImageUnifierUtil_instance() -> object:
-    return ImageUnifierUtil()
-
-lazy_static(ImageUnifierUtil, "instance", _ImageUnifierUtil_instance)
 

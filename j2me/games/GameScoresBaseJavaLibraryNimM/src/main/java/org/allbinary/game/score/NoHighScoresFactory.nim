@@ -40,6 +40,7 @@ proc initNoHighScoresFactory*(this: NoHighScoresFactory)
 proc getInstance*(t: typedesc[NoHighScoresFactory]): NoHighScoresFactory {.discardable.}
 method fetchHighScores*(this: NoHighScoresFactory, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener)
 method createHighScoresHelper*(this: NoHighScoresFactory): HighScoresHelperBaseInterface {.discardable.}
+
 import org/allbinary/game/score/HighScoresHelperBase as HighScoresHelperBaseModule
 export HighScoresHelperBaseModule
 
@@ -50,6 +51,7 @@ proc instance*(t: typedesc[NoHighScoresFactory]): NoHighScoresFactory =
         NoHighScoresFactory_instanceSet = true
         NoHighScoresFactory_instanceValue = newNoHighScoresFactory()
     NoHighScoresFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNoHighScoresFactory(this: NoHighScoresFactory) =
@@ -75,6 +77,12 @@ method fetchHighScores*(this: NoHighScoresFactory, gameInfo: GameInfo, highScore
 
 method createHighScoresHelper*(this: NoHighScoresFactory): HighScoresHelperBaseInterface {.discardable.} =
         return newHighScoresHelperBase()
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoHighScoresFactory() {.used.} =
+        discard NoHighScoresFactory.getInstance()
+        discard NoHighScoresFactory.instance
+
 
 when declared(newNoHighScoresFactoryHook0):
     newNoHighScoresFactoryHook0 = proc (): HighScoresBase = newNoHighScoresFactory()

@@ -40,6 +40,7 @@ method removeAllListeners*(this: DestroyedEventHandler)
 method removeListener*(this: DestroyedEventHandler, eventListenerInterface: EventListenerInterface)
 method fireEvent*(this: DestroyedEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: DestroyedEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
 export EventStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -56,6 +57,7 @@ proc instance*(t: typedesc[DestroyedEventHandler]): DestroyedEventHandler =
         DestroyedEventHandler_instanceSet = true
         DestroyedEventHandler_instanceValue = newDestroyedEventHandler()
     DestroyedEventHandler_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsDestroyedEventHandler(this: DestroyedEventHandler) =
@@ -101,6 +103,12 @@ method fireEvent*(this: DestroyedEventHandler, eventObject: AllBinaryEventObject
 method process*(this: DestroyedEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let destroyedEventListenerInterface: DestroyedEventListenerInterface = DestroyedEventListenerInterface(JObject(eventListenerInterface))
         destroyedEventListenerInterface.onDestroyed(DestroyedEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckDestroyedEventHandler() {.used.} =
+        discard DestroyedEventHandler.getInstance()
+        discard DestroyedEventHandler.instance
+
 
 when declared(newDestroyedEventHandlerHook0):
     newDestroyedEventHandlerHook0 = proc (): BasicEventHandler = newDestroyedEventHandler()

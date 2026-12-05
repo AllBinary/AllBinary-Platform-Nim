@@ -1,32 +1,53 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/AndroidKeyFactory as AndroidKeyFactoryModule
+export AndroidKeyFactoryModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.AndroidKeyFactory import AndroidKeyFactory
+type
+    AndroidAPI1KeyFactory* = ref object of AndroidKeyFactory
+
+proc newAndroidAPI1KeyFactory*(): AndroidAPI1KeyFactory
+proc initAndroidAPI1KeyFactory*(this: AndroidAPI1KeyFactory)
+proc getInstance*(t: typedesc[AndroidAPI1KeyFactory]): AndroidAPI1KeyFactory {.discardable.}
+
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+
+var AndroidAPI1KeyFactory_instanceValue: JObject
+var AndroidAPI1KeyFactory_instanceSet = false
+proc instance*(t: typedesc[AndroidAPI1KeyFactory]): JObject =
+    if not AndroidAPI1KeyFactory_instanceSet:
+        AndroidAPI1KeyFactory_instanceSet = true
+        AndroidAPI1KeyFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+    AndroidAPI1KeyFactory_instanceValue
+proc `instance=`*(t: typedesc[AndroidAPI1KeyFactory], value: JObject) =
+    AndroidAPI1KeyFactory_instanceSet = true
+    AndroidAPI1KeyFactory_instanceValue = value
 
 
-class AndroidAPI1KeyFactory(AndroidKeyFactory):
-    instance: object = None
-    
-
-    @staticmethod
-    def getInstance() -> AndroidAPI1KeyFactory:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getInstance*(t: typedesc[AndroidAPI1KeyFactory]): AndroidAPI1KeyFactory {.discardable.} =
         if AndroidAPI1KeyFactory.instance == NullUtil.getInstance().NULL_OBJECT:
-            AndroidAPI1KeyFactory.instance = AndroidAPI1KeyFactory()
-        return AndroidAPI1KeyFactory.instance
-    
+            AndroidAPI1KeyFactory.instance = newAndroidAPI1KeyFactory()
+        return AndroidAPI1KeyFactory(JObject(AndroidAPI1KeyFactory.instance))
 
-    def __init__(self) -> None:
-        super().__init__()
-# from org.allbinary.logic.NullUtil import NullUtil
+proc initAndroidAPI1KeyFactory*(this: AndroidAPI1KeyFactory) =
+        initAndroidKeyFactory(this)
+        discard
+        discard
+
+proc newAndroidAPI1KeyFactory*(): AndroidAPI1KeyFactory =
+    result = AndroidAPI1KeyFactory()
+    initAndroidAPI1KeyFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidAPI1KeyFactory() {.used.} =
+        discard AndroidAPI1KeyFactory.getInstance()
+        discard AndroidAPI1KeyFactory.instance
 
 
-def _AndroidAPI1KeyFactory_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(AndroidAPI1KeyFactory, "instance", _AndroidAPI1KeyFactory_instance)
+when declared(newAndroidAPI1KeyFactoryHook0):
+    newAndroidAPI1KeyFactoryHook0 = proc (): AndroidKeyFactory = newAndroidAPI1KeyFactory()
 

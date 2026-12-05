@@ -21,4 +21,7 @@ import allbinary_java
 type
     HardwareFactoryInterface* = ref object of JObject
 
+proc newHardwareFactoryInterface*(): HardwareFactoryInterface = HardwareFactoryInterface()
+
+
 

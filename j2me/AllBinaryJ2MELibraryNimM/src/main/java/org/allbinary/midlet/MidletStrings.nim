@@ -25,6 +25,7 @@ type
 proc newMidletStrings*(): MidletStrings
 proc getInstance*(t: typedesc[MidletStrings]): MidletStrings {.discardable.}
 
+
 var MidletStrings_instanceValue: MidletStrings
 var MidletStrings_instanceSet = false
 proc instance*(t: typedesc[MidletStrings]): MidletStrings =
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[MidletStrings]): MidletStrings =
         MidletStrings_instanceSet = true
         MidletStrings_instanceValue = newMidletStrings()
     MidletStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMidletStrings(this: MidletStrings) =
@@ -47,4 +49,10 @@ proc newMidletStrings*(): MidletStrings =
 
 proc getInstance*(t: typedesc[MidletStrings]): MidletStrings {.discardable.} =
         return MidletStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckMidletStrings() {.used.} =
+        discard MidletStrings.getInstance()
+        discard MidletStrings.instance
+
 

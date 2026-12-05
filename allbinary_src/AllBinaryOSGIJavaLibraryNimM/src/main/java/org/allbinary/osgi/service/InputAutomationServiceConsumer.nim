@@ -1,101 +1,113 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.osgi.service
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/osgi/framework/ServiceReference as ServiceReferenceModule
+export ServiceReferenceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/osgi/OSGIServiceVisitorInterface as OSGIServiceVisitorInterfaceModule
+export OSGIServiceVisitorInterfaceModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/osgi/service/OSGIServiceUtil as OSGIServiceUtilModule
+export OSGIServiceUtilModule
+
+type
+    InputAutomationServiceConsumer* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        osgiServiceUtil*: OSGIServiceUtil
+        registryName*: string
+        bundleContext*: BundleContext
+        osgiServiceVisitorInterface*: OSGIServiceVisitorInterface
+
+proc newInputAutomationServiceConsumer*(registryName: string, bundleContext: BundleContext, osgiServiceVisitorInterface: OSGIServiceVisitorInterface): InputAutomationServiceConsumer
+proc initInputAutomationServiceConsumer*(this: InputAutomationServiceConsumer, registryName: string, bundleContext: BundleContext, osgiServiceVisitorInterface: OSGIServiceVisitorInterface)
+method process*(this: InputAutomationServiceConsumer) {.base.}
+method getServiceReferences*(this: InputAutomationServiceConsumer): JArray[ServiceReference] {.base, discardable.}
+method getBundleContext*(this: InputAutomationServiceConsumer): BundleContext {.base, discardable.}
+method setBundleContext*(this: InputAutomationServiceConsumer, aBundleContext: BundleContext) {.base.}
+method getRegistryName*(this: InputAutomationServiceConsumer): string {.base, discardable.}
+method setRegistryName*(this: InputAutomationServiceConsumer, registryName: string) {.base.}
+method getOsgiServiceVisitorInterface*(this: InputAutomationServiceConsumer): OSGIServiceVisitorInterface {.base, discardable.}
+method setOsgiServiceVisitorInterface*(this: InputAutomationServiceConsumer, osgiServiceVisitorInterface: OSGIServiceVisitorInterface) {.base.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/osgi/OSGIServiceInterface as OSGIServiceInterfaceModule
+export OSGIServiceInterfaceModule
 
 
-
-class InputAutomationServiceConsumer:
-
-    def _init_fields(self) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.osgiServiceUtil: OSGIServiceUtil = OSGIServiceUtil.getInstance()
-        self.registryName: str = None
-        self.bundleContext: BundleContext = None
-        self.osgiServiceVisitorInterface: OSGIServiceVisitorInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationServiceConsumer(this: InputAutomationServiceConsumer) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.osgiServiceUtil = OSGIServiceUtil.getInstance()
+    this.registryName = ""
     
-
-    def __init__(self, registryName: str, bundleContext: BundleContext, osgiServiceVisitorInterface: OSGIServiceVisitorInterface) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
-        self._init_fields()
-        self.setRegistryName(registryName)
-        self.setBundleContext(bundleContext)
-        self.setOsgiServiceVisitorInterface(osgiServiceVisitorInterface)
     
+    discard
 
-    # throws Exception
-    def process(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.PROCESS)
-        vector: BasicArrayList = self.osgiServiceUtil.getServicesObjectVector(self.getBundleContext(), self.getServiceReferences())
-        self.logUtil.putF("Processing " + str(vector.size()) + " Services", self, self.commonStrings.PROCESS)
-        size: int = vector.size()
-        osgiServiceInterface: OSGIServiceInterface = None
-        for index in range(0, size):
-            osgiServiceInterface = vector.get(index)
-            if not self.getOsgiServiceVisitorInterface().visit(osgiServiceInterface):
-                raise Exception("Unable to process service: " + str(osgiServiceInterface))
-    
+proc initInputAutomationServiceConsumer*(this: InputAutomationServiceConsumer, registryName: string, bundleContext: BundleContext, osgiServiceVisitorInterface: OSGIServiceVisitorInterface) =
+        this.initFieldsInputAutomationServiceConsumer()
+        this.setRegistryName(registryName)
+        this.setBundleContext(bundleContext)
+        this.setOsgiServiceVisitorInterface(osgiServiceVisitorInterface)
 
-    # throws Exception
-    def getServiceReferences(self) -> list[ServiceReference]:
-        from org.osgi.framework.ServiceReference import ServiceReference
-        return self.getBundleContext().getServiceReferences(self.getRegistryName(), None)
-    
+proc newInputAutomationServiceConsumer*(registryName: string, bundleContext: BundleContext, osgiServiceVisitorInterface: OSGIServiceVisitorInterface): InputAutomationServiceConsumer =
+    result = InputAutomationServiceConsumer()
+    initInputAutomationServiceConsumer(result, registryName, bundleContext, osgiServiceVisitorInterface)
 
-    def getBundleContext(self) -> BundleContext:
-        from org.osgi.framework.BundleContext import BundleContext
-        return self.bundleContext
-    
+method process*(this: InputAutomationServiceConsumer) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS)
+        let vector: BasicArrayList = this.osgiServiceUtil.getServicesObjectVector(this.getBundleContext(), this.getServiceReferences())
+        this.logUtil.putF(jstr(jstr("Processing ") & jstr(vector.size())) & jstr(" Services"), this, this.commonStrings.PROCESS)
+        let size: int32 = vector.size()
+        var osgiServiceInterface: OSGIServiceInterface = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                osgiServiceInterface = OSGIServiceInterface(JObject(vector.get(index)))
+                if (not this.getOsgiServiceVisitorInterface().visit(osgiServiceInterface)):
+                    raise newJException("Exception", jstr("Unable to process service: ") & jstr(osgiServiceInterface))
 
-    def setBundleContext(self, aBundleContext: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        self.bundleContext = aBundleContext
-    
+method getServiceReferences*(this: InputAutomationServiceConsumer): JArray[ServiceReference] {.base, discardable.} =
+        return this.getBundleContext().getServiceReferences(this.getRegistryName(), nil)
 
-    def getRegistryName(self) -> str:
-        return self.registryName
-    
+method getBundleContext*(this: InputAutomationServiceConsumer): BundleContext {.base, discardable.} =
+        return this.bundleContext
 
-    def setRegistryName(self, registryName: str) -> None:
-        self.registryName = registryName
-    
+method setBundleContext*(this: InputAutomationServiceConsumer, aBundleContext: BundleContext) {.base.} =
+        this.bundleContext = aBundleContext
 
-    def getOsgiServiceVisitorInterface(self) -> OSGIServiceVisitorInterface:
-        from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
-        return self.osgiServiceVisitorInterface
-    
+method getRegistryName*(this: InputAutomationServiceConsumer): string {.base, discardable.} =
+        return this.registryName
 
-    def setOsgiServiceVisitorInterface(self, osgiServiceVisitorInterface: OSGIServiceVisitorInterface) -> None:
-        from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
-        self.osgiServiceVisitorInterface = osgiServiceVisitorInterface
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.osgi.framework.BundleContext import BundleContext
-# from org.osgi.framework.ServiceReference import ServiceReference
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
-# from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.osgi.service.OSGIServiceUtil import OSGIServiceUtil
+method setRegistryName*(this: InputAutomationServiceConsumer, registryName: string) {.base.} =
+        this.registryName = registryName
 
+method getOsgiServiceVisitorInterface*(this: InputAutomationServiceConsumer): OSGIServiceVisitorInterface {.base, discardable.} =
+        return this.osgiServiceVisitorInterface
+
+method setOsgiServiceVisitorInterface*(this: InputAutomationServiceConsumer, osgiServiceVisitorInterface: OSGIServiceVisitorInterface) {.base.} =
+        this.osgiServiceVisitorInterface = osgiServiceVisitorInterface
 

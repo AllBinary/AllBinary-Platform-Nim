@@ -33,6 +33,7 @@ type
 
 proc newBasicRandomAIFactory*(): BasicRandomAIFactory
 method getInstance*(this: BasicRandomAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/ai/BasicAI as BasicAIModule
 export BasicAIModule
 import org/allbinary/game/ag/ai/InputProbability as InputProbabilityModule

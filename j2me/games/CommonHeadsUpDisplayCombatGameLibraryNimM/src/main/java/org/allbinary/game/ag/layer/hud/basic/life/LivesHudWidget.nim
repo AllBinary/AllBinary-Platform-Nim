@@ -45,6 +45,7 @@ method setX*(this: LivesHudWidget, x: int32)
 method paint*(this: LivesHudWidget, graphics: Graphics)
 method paintThreed*(this: LivesHudWidget, graphics: Graphics)
 method getLifeInterface*(this: LivesHudWidget): Life {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

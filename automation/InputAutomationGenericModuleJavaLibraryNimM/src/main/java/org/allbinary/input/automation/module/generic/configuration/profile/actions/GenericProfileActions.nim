@@ -1,259 +1,278 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/DataOutputStream as DataOutputStreamModule
+export DataOutputStreamModule
+import java/io/File as FileModule
+export FileModule
+import java/io/FileInputStream as FileInputStreamModule
+export FileInputStreamModule
+import java/io/FileOutputStream as FileOutputStreamModule
+export FileOutputStreamModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface as DomDocumentMappingInterfaceModule
+export DomDocumentMappingInterfaceModule
+import org/allbinary/input/automation/module/DefaultListModelHelper as DefaultListModelHelperModule
+export DefaultListModelHelperModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/CommonDataFileStrings as CommonDataFileStringsModule
+export CommonDataFileStringsModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionsJPanel as GenericProfileActionsJPanelModule
+export GenericProfileActionsJPanelModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileAction as GenericProfileActionModule
+export GenericProfileActionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface import DomDocumentMappingInterface
+type
+    GenericProfileActions* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        commonFileStrings*: CommonDataFileStrings
+        name*: string
+        genericProfileActionsJPanel*: GenericProfileActionsJPanel
+        actionsDefaultListModelHelper*: DefaultListModelHelper
+        hashMap*: HashMap
+
+converter jAsDomDocumentMappingInterface*(value: GenericProfileActions): DomDocumentMappingInterface = cast[DomDocumentMappingInterface](value)
+proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string): GenericProfileActions
+proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string): GenericProfileActions
+proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string): GenericProfileActions
+proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string)
+proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string)
+proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string)
+method init*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel) {.base.}
+method save*(this: GenericProfileActions) {.base.}
+method getFile*(this: GenericProfileActions, name: string): JFile {.base, discardable.}
+method load*(this: GenericProfileActions) {.base.}
+method fileInit*(this: GenericProfileActions, fileInputStream: FileInputStream) {.base.}
+method initActions*(this: GenericProfileActions, nodeList: NodeList) {.base.}
+method getDefaultListModelHelper*(this: GenericProfileActions): DefaultListModelHelper {.base, discardable.}
+method getAction*(this: GenericProfileActions, string: string): GenericProfileAction {.base, discardable.}
+method add*(this: GenericProfileActions, name: string) {.base.}
+method remove*(this: GenericProfileActions, name: string) {.base.}
+method toHashMap*(this: GenericProfileActions): HashMap {.base, discardable.}
+method toXmlNode*(this: GenericProfileActions, document: Document): Node {.discardable.}
+method toXmlDoc*(this: GenericProfileActions): Document {.base, discardable.}
+method getGenericProfileActionsJPanel*(this: GenericProfileActions): GenericProfileActionsJPanel {.base, discardable.}
+method setGenericProfileActionsJPanel*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel) {.base.}
+method getHashMap*(this: GenericProfileActions): HashMap {.base, discardable.}
+method setHashMap*(this: GenericProfileActions, hashMap: HashMap) {.base.}
+method getName*(this: GenericProfileActions): string {.base, discardable.}
+method setName*(this: GenericProfileActions, name: string) {.base.}
+
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/allbinary/data/tree/dom/document/XmlDocumentHelper as XmlDocumentHelperModule
+export XmlDocumentHelperModule
+import org/allbinary/input/automation/module/generic/configuration/profile/GenericProfiles as GenericProfilesModule
+export GenericProfilesModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionsData as GenericProfileActionsDataModule
+export GenericProfileActionsDataModule
+import org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionData as GenericProfileActionDataModule
+export GenericProfileActionDataModule
+
+var GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHValue: string
+var GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHSet = false
+proc DEFAULT_PROFILE_ACTIONS_PATH*(t: typedesc[GenericProfileActions]): string =
+    if not GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHSet:
+        GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHSet = true
+        GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHValue = jstr(GenericProfiles.DEFAULT_PROFILES_PATH) & jstr("actions/")
+    GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHValue
 
 
-class GenericProfileActions(DomNodeInterface, DomDocumentMappingInterface):
-    DEFAULT_PROFILE_ACTIONS_PATH: str = None
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.input.automation.module.DefaultListModelHelper import DefaultListModelHelper
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonFileStrings: CommonDataFileStrings = CommonDataFileStrings.getInstance()
-        self.name: str = None
-        self.genericProfileActionsJPanel: GenericProfileActionsJPanel = None
-        self.actionsDefaultListModelHelper: DefaultListModelHelper = None
-        self.hashMap: HashMap = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
+# Java field initializers run after the base initializer
+proc initFieldsGenericProfileActions(this: GenericProfileActions) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonFileStrings = CommonDataFileStrings.getInstance()
+    this.name = ""
     
-
-    def _constructor2(self, genericProfileActionsJPanel: GenericProfileActionsJPanel, name: str) -> None:
-        self._init_fields()
-        self.setName(name)
-        self.init(genericProfileActionsJPanel)
-        self.load()
     
-
-    def _constructor3(self, genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: str) -> None:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        self._init_fields()
-        self.setName(name)
-        self.init(genericProfileActionsJPanel)
-        self.load()
     
+    discard
 
-    def _constructor3(self, genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: str) -> None:
-        from java.io.FileInputStream import FileInputStream
-        self._init_fields()
-        self.setName(name)
-        self.init(genericProfileActionsJPanel)
-        self.fileInit(fileInputStream)
-    
+proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string) =
+        this.initFieldsGenericProfileActions()
+        this.setName(name)
+        this.init(genericProfileActionsJPanel)
+        this.load()
 
-    # throws Exception
-    def init(self, genericProfileActionsJPanel: GenericProfileActionsJPanel) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.input.automation.module.DefaultListModelHelper import DefaultListModelHelper
-        self.setGenericProfileActionsJPanel(genericProfileActionsJPanel)
-        self.actionsDefaultListModelHelper = DefaultListModelHelper()
-        self.setHashMap(HashMap())
-    
+proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string): GenericProfileActions =
+    result = GenericProfileActions()
+    initGenericProfileActions(result, genericProfileActionsJPanel, name)
 
-    # throws Exception
-    def save(self) -> None:
-        from java.io.DataOutputStream import DataOutputStream
-        from java.io.FileOutputStream import FileOutputStream
-        from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-        idFile: FileOutputStream = FileOutputStream(str(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) + self.getName() + str(self.commonFileStrings._XML))
-        idOutData: DataOutputStream = DataOutputStream(idFile)
-        idOutData.writeBytes(XmlDocumentHelper.toString(self.toXmlDoc()))
-    
+proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string) =
+        this.initFieldsGenericProfileActions()
+        this.setName(name)
+        this.init(genericProfileActionsJPanel)
+        this.load()
 
-    def getFile(self, name: str) -> File:
-        fileName: str = GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH + name + str(self.commonFileStrings._XML)
-        return File(fileName)
-    
+proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string): GenericProfileActions =
+    result = GenericProfileActions()
+    initGenericProfileActions(result, genericProfileActionsJPanel, abPath, name)
 
-    # throws Exception
-    def load(self) -> None:
-        from java.io.FileInputStream import FileInputStream
-        file: File = self.getFile(self.getName())
+proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string) =
+        this.initFieldsGenericProfileActions()
+        this.setName(name)
+        this.init(genericProfileActionsJPanel)
+        this.fileInit(fileInputStream)
+
+proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string): GenericProfileActions =
+    result = GenericProfileActions()
+    initGenericProfileActions(result, genericProfileActionsJPanel, fileInputStream, name)
+
+method init*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel) {.base.} =
+        this.setGenericProfileActionsJPanel(genericProfileActionsJPanel)
+        this.actionsDefaultListModelHelper = newDefaultListModelHelper()
+        this.setHashMap(newHashMap())
+
+method save*(this: GenericProfileActions) {.base.} =
+        var idFile: FileOutputStream = newFileOutputStream(jstr(jstr(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) & jstr(this.getName())) & jstr(this.commonFileStrings.U_XML))
+        var idOutData: DataOutputStream = newDataOutputStream(idFile)
+        idOutData.writeBytes(XmlDocumentHelper.toString(this.toXmlDoc()))
+
+method getFile*(this: GenericProfileActions, name: string): JFile {.base, discardable.} =
+        var fileName: string = jstr(jstr(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) & jstr(name)) & jstr(this.commonFileStrings.U_XML)
+        return newJFile(fileName)
+
+method load*(this: GenericProfileActions) {.base.} =
+        var file: JFile = this.getFile(this.getName())
         if file.isFile():
-            idFile: FileInputStream = FileInputStream(file)
-            self.fileInit(idFile)
+            var idFile: FileInputStream = newFileInputStream(file)
+            this.fileInit(idFile)
+            discard
         else:
-            self.logUtil.putF("No Profile: " + str(file.getAbsolutePath()), self, "Contructor")
-    
+            this.logUtil.putF(jstr("No Profile: ") & jstr(file.getAbsolutePath()), this, "Contructor")
 
-    # throws Exception
-    def fileInit(self, fileInputStream: FileInputStream) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsData import GenericProfileActionsData
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-        from java.io.FileInputStream import FileInputStream
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        bytes: list[int] = [0] * (100000)
-        length: int = fileInputStream.read(bytes)
-        data: str = bytes(bytes).decode()
-        endIndex: int = data.rfind('>')
-        document: Document = DomDocumentHelper.create(data[0:endIndex + 1])
-        nameNodeList: NodeList = document.getElementsByTagName(GenericProfileActionsData.NAME)
-        self.logUtil.putF("Number Of Profiles Specified: " + str(nameNodeList.getLength()), self, "Contructor")
-        for index in range(0, nameNodeList.getLength()):
-            node: Node = nameNodeList.item(index)
-            nodeList: NodeList = node.getChildNodes()
-            if nodeList is not None:
-                self.initActions(nodeList)
-            else:
-                raise Exception(str(GenericProfileActionData.NAME) + " Name Node Node Children")
-        self.logUtil.putF("Loaded: " + str(self.getHashMap().size()) + " Configuration Profile Action(s)", self, "Contructor")
-        self.getDefaultListModelHelper().initDefaultModelList()
-    
+method fileInit*(this: GenericProfileActions, fileInputStream: FileInputStream) {.base.} =
+        var bytes: JArray[int8] = newJArray[int8](100000, default(int8))
+        var length: int32 = fileInputStream.read(bytes)
+        var data: string = jNewString(bytes)
+        var endIndex: int32 = jLastIndexOf(data, uint16(ord('>')))
+        var document: Document = DomDocumentHelper.create(jSubstring(data, 0, endIndex +% 1))
+        var nameNodeList: NodeList = document.getElementsByTagName(GenericProfileActionsData.NAME)
+        this.logUtil.putF(jstr("Number Of Profiles Specified: ") & jstr(nameNodeList.getLength()), this, "Contructor")
+        block:
+            var index: int32 = 0
+            while index < nameNodeList.getLength():
+                defer: index = index +% 1
+                var node: Node = nameNodeList.item(index)
+                var nodeList: NodeList = node.getChildNodes()
+                if (not jIsNil(nodeList)):
+                    this.initActions(nodeList)
+                    discard
+                else:
+                    raise newJException("Exception", jstr(GenericProfileActionData.NAME) & jstr(" Name Node Node Children"))
+        this.logUtil.putF(jstr(jstr("Loaded: ") & jstr(this.getHashMap().size())) & jstr(" Configuration Profile Action(s)"), this, "Contructor")
+        this.getDefaultListModelHelper().initDefaultModelList()
 
-    # throws Exception
-    def initActions(self, nodeList: NodeList) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData import GenericProfileActionData
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        for index in range(0, nodeList.getLength()):
-            actionNode: Node = nodeList.item(index)
-            if actionNode is not None:
-                genericConfigurationProfileAction: GenericProfileAction = GenericProfileAction(self.getGenericProfileActionsJPanel().getGenericProfileActionJPanel(), actionNode)
-                self.getHashMap().put(genericConfigurationProfileAction.getName(), genericConfigurationProfileAction)
-                self.getDefaultListModelHelper().add(genericConfigurationProfileAction.getName())
-            else:
-                raise Exception(str(GenericProfileActionData.NAME) + " Node Null")
-    
+method initActions*(this: GenericProfileActions, nodeList: NodeList) {.base.} =
+        block:
+            var index: int32 = 0
+            while index < nodeList.getLength():
+                defer: index = index +% 1
+                var actionNode: Node = nodeList.item(index)
+                if (not jIsNil(actionNode)):
+                    var genericConfigurationProfileAction: GenericProfileAction = newGenericProfileAction(this.getGenericProfileActionsJPanel().getGenericProfileActionJPanel(), actionNode)
+                    this.getHashMap().put(genericConfigurationProfileAction.getName(), genericConfigurationProfileAction)
+                    this.getDefaultListModelHelper().add(genericConfigurationProfileAction.getName())
+                    discard
+                else:
+                    raise newJException("Exception", jstr(GenericProfileActionData.NAME) & jstr(" Node Null"))
 
-    def getDefaultListModelHelper(self) -> DefaultListModelHelper:
-        from org.allbinary.input.automation.module.DefaultListModelHelper import DefaultListModelHelper
-        return self.actionsDefaultListModelHelper
-    
+method getDefaultListModelHelper*(this: GenericProfileActions): DefaultListModelHelper {.base, discardable.} =
+        return this.actionsDefaultListModelHelper
 
-    def getAction(self, string: str) -> GenericProfileAction:
-        return self.getHashMap().get(string)
-    
+method getAction*(this: GenericProfileActions, string: string): GenericProfileAction {.base, discardable.} =
+        return GenericProfileAction(JObject(this.getHashMap().get(string)))
 
-    # throws Exception
-    def add(self, name: str) -> None:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
-        genericProfileAction: GenericProfileAction = GenericProfileAction(name)
-        self.getHashMap().put(genericProfileAction.getName(), genericProfileAction)
-        self.getDefaultListModelHelper().add(genericProfileAction.getName())
-        self.getDefaultListModelHelper().initDefaultModelList()
-        self.save()
-    
+method add*(this: GenericProfileActions, name: string) {.base.} =
+        var genericProfileAction: GenericProfileAction = newGenericProfileAction(name)
+        this.getHashMap().put(genericProfileAction.getName(), genericProfileAction)
+        this.getDefaultListModelHelper().add(genericProfileAction.getName())
+        this.getDefaultListModelHelper().initDefaultModelList()
+        this.save()
 
-    # throws Exception
-    def remove(self, name: str) -> None:
-        self.getHashMap().remove(name)
-        self.getDefaultListModelHelper().remove(name)
-        self.getDefaultListModelHelper().initDefaultModelList()
-        self.save()
-    
+method remove*(this: GenericProfileActions, name: string) {.base.} =
+        this.getHashMap().remove(name)
+        this.getDefaultListModelHelper().remove(name)
+        this.getDefaultListModelHelper().initDefaultModelList()
+        this.save()
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+method toHashMap*(this: GenericProfileActions): HashMap {.base, discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        this.logUtil.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, "toHashMap()")
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsData import GenericProfileActionsData
-        from java.util.Set import Set
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(GenericProfileActionsData.NAME)
-        set: Set = self.getHashMap().keySet()
-        actionNameArray: list[object] = set.toArray()
-        size: int = len(actionNameArray)
-        for index in range(0, size):
-            nextActionName: str = actionNameArray[index]
-            nextGenericProfileAction: GenericProfileAction = self.getAction(nextActionName)
-            node.appendChild(nextGenericProfileAction.toXmlNode(document))
+method toXmlNode*(this: GenericProfileActions, document: Document): Node {.discardable.} =
+        var node: Node = document.createElement(GenericProfileActionsData.NAME)
+        var set: Set = this.getHashMap().keySet()
+        let actionNameArray: JArray[JObject] = set.toArray()
+        let size: int32 = actionNameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var nextActionName: string = jstr(actionNameArray[index])
+                var nextGenericProfileAction: GenericProfileAction = GenericProfileAction(JObject(this.getAction(nextActionName)))
+                node.appendChild(nextGenericProfileAction.toXmlNode(document))
         return node
-    
 
-    # throws Exception
-    def toXmlDoc(self) -> Document:
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        document: Document = DomDocumentHelper.create()
-        node: Node = self.toXmlNode(document)
+method toXmlDoc*(this: GenericProfileActions): Document {.base, discardable.} =
+        var document: Document = DomDocumentHelper.create()
+        var node: Node = this.toXmlNode(document)
         document.appendChild(node)
         return document
-    
 
-    def getGenericProfileActionsJPanel(self) -> GenericProfileActionsJPanel:
-        return self.genericProfileActionsJPanel
-    
+method getGenericProfileActionsJPanel*(this: GenericProfileActions): GenericProfileActionsJPanel {.base, discardable.} =
+        return this.genericProfileActionsJPanel
 
-    def setGenericProfileActionsJPanel(self, genericProfileActionsJPanel: GenericProfileActionsJPanel) -> None:
-        self.genericProfileActionsJPanel = genericProfileActionsJPanel
-    
+method setGenericProfileActionsJPanel*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel) {.base.} =
+        this.genericProfileActionsJPanel = genericProfileActionsJPanel
 
-    def getHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        return self.hashMap
-    
+method getHashMap*(this: GenericProfileActions): HashMap {.base, discardable.} =
+        return this.hashMap
 
-    def setHashMap(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self.hashMap = hashMap
-    
+method setHashMap*(this: GenericProfileActions, hashMap: HashMap) {.base.} =
+        this.hashMap = hashMap
 
-    def getName(self) -> str:
-        return self.name
-    
+method getName*(this: GenericProfileActions): string {.base, discardable.} =
+        return this.name
 
-    def setName(self, name: str) -> None:
-        self.name = name
-# from java.io.DataOutputStream import DataOutputStream
-# from java.io.File import File
-# from java.io.FileInputStream import FileInputStream
-# from java.io.FileOutputStream import FileOutputStream
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.allbinary.data.tree.dom.document.XmlDocumentHelper import XmlDocumentHelper
-# from org.allbinary.input.automation.module.DefaultListModelHelper import DefaultListModelHelper
-# from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles import GenericProfiles
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+method setName*(this: GenericProfileActions, name: string) {.base.} =
+        this.name = name
 
+when defined(jStaticCheck):
+    proc jStaticCheckGenericProfileActions() {.used.} =
+        discard GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH
 
-def _GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH() -> object:
-    from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles import GenericProfiles
-    return str(GenericProfiles.DEFAULT_PROFILES_PATH) + "actions/"
-
-lazy_static(GenericProfileActions, "DEFAULT_PROFILE_ACTIONS_PATH", _GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH)
 

@@ -25,6 +25,7 @@ type
 
 proc newPlatformBitmapBase*(): PlatformBitmapBase
 method getImage*(this: PlatformBitmapBase): Image {.base, discardable.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 

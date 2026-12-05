@@ -17,6 +17,7 @@ method init*(this: BasicGameInfoFactory, total: int32) {.base.}
 method isPeaked*(this: BasicGameInfoFactory): bool {.base, discardable.}
 method howManyLeft*(this: BasicGameInfoFactory): int32 {.base, discardable.}
 
+
 var BasicGameInfoFactory_SINGLETONValue: BasicGameInfoFactory
 var BasicGameInfoFactory_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[BasicGameInfoFactory]): BasicGameInfoFactory =
@@ -24,6 +25,7 @@ proc SINGLETON*(t: typedesc[BasicGameInfoFactory]): BasicGameInfoFactory =
         BasicGameInfoFactory_SINGLETONSet = true
         BasicGameInfoFactory_SINGLETONValue = newBasicGameInfoFactory()
     BasicGameInfoFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicGameInfoFactory(this: BasicGameInfoFactory) =
@@ -56,4 +58,10 @@ method isPeaked*(this: BasicGameInfoFactory): bool {.base, discardable.} =
 
 method howManyLeft*(this: BasicGameInfoFactory): int32 {.base, discardable.} =
         return this.total -% this.currentDestroyIndex
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicGameInfoFactory() {.used.} =
+        discard BasicGameInfoFactory.getInstance()
+        discard BasicGameInfoFactory.SINGLETON
+
 

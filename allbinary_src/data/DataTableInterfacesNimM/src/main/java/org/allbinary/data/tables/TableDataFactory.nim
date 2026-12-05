@@ -1,43 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TableDataFactory* = ref object of JObject
+        INTEGER_MAX_VALUE_STRING*: string
+        ZERO_STRING*: string
+
+proc newTableDataFactory*(): TableDataFactory
+proc getInstance*(t: typedesc[TableDataFactory]): TableDataFactory {.discardable.}
+
+import org/allbinary/string/CommonPhoneStrings as CommonPhoneStringsModule
+export CommonPhoneStringsModule
+
+var TableDataFactory_instanceValue: TableDataFactory
+var TableDataFactory_instanceSet = false
+proc instance*(t: typedesc[TableDataFactory]): TableDataFactory =
+    if not TableDataFactory_instanceSet:
+        TableDataFactory_instanceSet = true
+        TableDataFactory_instanceValue = newTableDataFactory()
+    TableDataFactory_instanceValue
 
 
-class TableDataFactory:
-    instance: TableDataFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsTableDataFactory(this: TableDataFactory) =
+    this.INTEGER_MAX_VALUE_STRING = jstr(Integer.MAX_VALUE)
+    this.ZERO_STRING = CommonPhoneStrings.getInstance().ZERO
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
-        self.INTEGER_MAX_VALUE_STRING: str = str(2147483647)
-        self.ZERO_STRING: str = CommonPhoneStrings.getInstance().ZERO
+proc initTableDataFactory*(this: TableDataFactory) =
+    this.initFieldsTableDataFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newTableDataFactory*(): TableDataFactory =
+    result = TableDataFactory()
+    initTableDataFactory(result)
 
-    @staticmethod
-    def getInstance() -> TableDataFactory:
+proc getInstance*(t: typedesc[TableDataFactory]): TableDataFactory {.discardable.} =
         return TableDataFactory.instance
-# from org.allbinary.string.CommonPhoneStrings import CommonPhoneStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckTableDataFactory() {.used.} =
+        discard TableDataFactory.getInstance()
+        discard TableDataFactory.instance
 
-def _TableDataFactory_instance() -> object:
-    return TableDataFactory()
-
-lazy_static(TableDataFactory, "instance", _TableDataFactory_instance)
 

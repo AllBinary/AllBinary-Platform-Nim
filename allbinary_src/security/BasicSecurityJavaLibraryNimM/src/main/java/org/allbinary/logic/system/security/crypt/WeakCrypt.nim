@@ -31,6 +31,7 @@ proc newWeakCrypt*(key: int32): WeakCrypt
 proc initWeakCrypt*(this: WeakCrypt, key: int32)
 method encrypt*(this: WeakCrypt, value: string): string {.base, discardable.}
 method decrypt*(this: WeakCrypt, value: string): string {.base, discardable.}
+
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
 export PreLogUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -52,6 +53,7 @@ proc keys*(t: typedesc[WeakCrypt]): JArray[string] =
 proc `keys=`*(t: typedesc[WeakCrypt], value: JArray[string]) =
     WeakCrypt_keysSet = true
     WeakCrypt_keysValue = value
+
 var WeakCrypt_KEYMAXValue: int32
 var WeakCrypt_KEYMAXSet = false
 proc KEYMAX*(t: typedesc[WeakCrypt]): int32 =
@@ -62,6 +64,7 @@ proc KEYMAX*(t: typedesc[WeakCrypt]): int32 =
 proc `KEYMAX=`*(t: typedesc[WeakCrypt], value: int32) =
     WeakCrypt_KEYMAXSet = true
     WeakCrypt_KEYMAXValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsWeakCrypt(this: WeakCrypt) =
@@ -99,4 +102,10 @@ method decrypt*(this: WeakCrypt, value: string): string {.base, discardable.} =
             let e = jToException(jcaught)
             PreLogUtil.putOE("decrypt Failed", this, "decrypt", e)
             return StringUtil.getInstance().EMPTY_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckWeakCrypt() {.used.} =
+        discard WeakCrypt.keys
+        discard WeakCrypt.KEYMAX
+
 

@@ -1,78 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.cache
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    BufferedImageInfo* = ref object of JObject
+        width*: int32
+        height*: int32
+        `type`*: int32
+
+proc newBufferedImageInfo*(width: int32, height: int32, `type`: int32): BufferedImageInfo
+proc initBufferedImageInfo*(this: BufferedImageInfo, width: int32, height: int32, `type`: int32)
+method getWidth*(this: BufferedImageInfo): int32 {.base, discardable.}
+method setWidth*(this: BufferedImageInfo, width: int32) {.base.}
+method getHeight*(this: BufferedImageInfo): int32 {.base, discardable.}
+method setHeight*(this: BufferedImageInfo, height: int32) {.base.}
+method getType*(this: BufferedImageInfo): int32 {.base, discardable.}
+method setType*(this: BufferedImageInfo, `type`: int32) {.base.}
+method toString*(this: BufferedImageInfo): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
 
 
-
-class BufferedImageInfo:
-
-    def _init_fields(self) -> None:
-        self.width: int = None
-        self.height: int = None
-        self.type_: int = None
+# Java field initializers run after the base initializer
+proc initFieldsBufferedImageInfo(this: BufferedImageInfo) =
     
-
-    def __init__(self, width: int, height: int, type_: int) -> None:
-        self._init_fields()
-        self.width = width
-        self.height = height
-        self.type_ = type_
     
-
-    def getWidth(self) -> int:
-        return self.width
     
+    discard
 
-    def setWidth(self, width: int) -> None:
-        self.width = width
-    
+proc initBufferedImageInfo*(this: BufferedImageInfo, width: int32, height: int32, `type`: int32) =
+        this.initFieldsBufferedImageInfo()
+        this.width = width
+        this.height = height
+        this.`type` = `type`
 
-    def getHeight(self) -> int:
-        return self.height
-    
+proc newBufferedImageInfo*(width: int32, height: int32, `type`: int32): BufferedImageInfo =
+    result = BufferedImageInfo()
+    initBufferedImageInfo(result, width, height, `type`)
 
-    def setHeight(self, height: int) -> None:
-        self.height = height
-    
+method getWidth*(this: BufferedImageInfo): int32 {.base, discardable.} =
+        return this.width
 
-    def getType(self) -> int:
-        return self.type_
-    
+method setWidth*(this: BufferedImageInfo, width: int32) {.base.} =
+        this.width = width
 
-    def setType(self, type_: int) -> None:
-        self.type_ = type_
-    
+method getHeight*(this: BufferedImageInfo): int32 {.base, discardable.} =
+        return this.height
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
-        commonLabels: CommonLabels = CommonLabels.getInstance()
-        stringBuffer: StringMaker = StringMaker()
+method setHeight*(this: BufferedImageInfo, height: int32) {.base.} =
+        this.height = height
+
+method getType*(this: BufferedImageInfo): int32 {.base, discardable.} =
+        return this.`type`
+
+method setType*(this: BufferedImageInfo, `type`: int32) {.base.} =
+        this.`type` = `type`
+
+method toString*(this: BufferedImageInfo): string {.discardable.} =
+        let commonLabels: CommonLabels = CommonLabels.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("BufferedImageInfo -")
         stringBuffer.append(commonLabels.WIDTH_LABEL)
-        stringBuffer.appendint(self.getWidth())
+        stringBuffer.appendint(this.getWidth())
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(self.getHeight())
+        stringBuffer.appendint(this.getHeight())
         stringBuffer.append(" Type: ")
-        stringBuffer.appendint(self.getType())
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonLabels import CommonLabels
-
+        stringBuffer.appendint(this.getType())
+        return stringBuffer.toString()
 

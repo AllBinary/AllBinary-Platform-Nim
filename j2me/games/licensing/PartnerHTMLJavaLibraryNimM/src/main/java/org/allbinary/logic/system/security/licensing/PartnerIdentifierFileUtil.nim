@@ -28,6 +28,7 @@ type
 proc newPartnerIdentifierFileUtil*(): PartnerIdentifierFileUtil
 proc getInstance*(t: typedesc[PartnerIdentifierFileUtil]): PartnerIdentifierFileUtil {.discardable.}
 method get*(this: PartnerIdentifierFileUtil): string {.base, discardable.}
+
 import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
 export ResourceUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[PartnerIdentifierFileUtil]): PartnerIdentifierFileUti
         PartnerIdentifierFileUtil_instanceSet = true
         PartnerIdentifierFileUtil_instanceValue = newPartnerIdentifierFileUtil()
     PartnerIdentifierFileUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPartnerIdentifierFileUtil(this: PartnerIdentifierFileUtil) =
@@ -69,4 +71,10 @@ method get*(this: PartnerIdentifierFileUtil): string {.base, discardable.} =
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET, e)
             return StringUtil.getInstance().NULL_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckPartnerIdentifierFileUtil() {.used.} =
+        discard PartnerIdentifierFileUtil.getInstance()
+        discard PartnerIdentifierFileUtil.instance
+
 

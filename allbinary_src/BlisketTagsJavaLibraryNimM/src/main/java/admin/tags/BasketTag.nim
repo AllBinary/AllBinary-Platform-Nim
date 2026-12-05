@@ -1,158 +1,195 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import tags/CustomTagSupport as CustomTagSupportModule
+export CustomTagSupportModule
 
-from tags.CustomTagSupport import CustomTagSupport
+type
+    BasketTag* = ref object of CustomTagSupport
+        logUtil*: LogUtil
+        command*: string
+        storeName*: string
+        propertiesHashMap*: HashMap
+
+proc newBasketTag*(): BasketTag
+proc initBasketTag*(this: BasketTag)
+method setCommand*(this: BasketTag, command: string)
+method setStoreName*(this: BasketTag, value: string)
+method isBasketEmpty*(this: BasketTag): bool {.discardable.}
+method addItemToBasket*(this: BasketTag): bool {.discardable.}
+method removeItemFromBasket*(this: BasketTag): bool {.discardable.}
+method adjustBasket*(this: BasketTag): bool {.discardable.}
+method doStartTag*(this: BasketTag): int32 {.discardable.}
+
+import admin/taghelpers/BasketHelperFactory as BasketHelperFactoryModule
+export BasketHelperFactoryModule
+import admin/taghelpers/BasketRequestHelperFactory as BasketRequestHelperFactoryModule
+export BasketRequestHelperFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/business/user/commerce/inventory/basket/BasketData as BasketDataModule
+export BasketDataModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class BasketTag(CustomTagSupport):
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.command: str = None
-        self.storeName: str = None
-        self.propertiesHashMap: HashMap = None
+# Java field initializers run after the base initializer
+proc initFieldsBasketTag(this: BasketTag) =
+    this.logUtil = LogUtil.getInstance()
+    this.command = ""
+    this.storeName = ""
     
+    discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initBasketTag*(this: BasketTag) =
+        initCustomTagSupport(this)
+        this.initFieldsBasketTag()
+        discard
 
-    def setCommand(self, command: str) -> None:
-        self.command = command
-    
+proc newBasketTag*(): BasketTag =
+    result = BasketTag()
+    initBasketTag(result)
 
-    def setStoreName(self, value: str) -> None:
-        self.storeName = value
-    
+method setCommand*(this: BasketTag, command: string) =
+        this.command = command
 
-    # throws LicensingException
-    def isBasketEmpty(self) -> bool:
-        from admin.taghelpers.BasketHelperFactory import BasketHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method setStoreName*(this: BasketTag, value: string) =
+        this.storeName = value
+
+method isBasketEmpty*(this: BasketTag): bool {.discardable.} =
         try:
-            anyType: object = BasketHelperFactory().getInstance(self.propertiesHashMap, self.pageContext)
-            method: Method = type(anyType).getMethod("isBasketEmpty", None)
-            emptyBoolean: bool = method.invoke(anyType, None)
-            return emptyBoolean
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "isBasketEmpty()", e)
-            return True
-    
+            var anyType: JObject = newBasketHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
+            var `method`: Method = jClassName(anyType).getMethod("isBasketEmpty", nil)
+            var emptyBoolean: bool = jUnboxBoolean(`method`.invoke(anyType, nil))
+            return emptyBoolean.booleanValue()
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, "isBasketEmpty()", e)
+                return true
 
-    # throws LicensingException
-    def addItemToBasket(self) -> bool:
-        from admin.taghelpers.BasketRequestHelperFactory import BasketRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method addItemToBasket*(this: BasketTag): bool {.discardable.} =
         try:
-            anyType: object = BasketRequestHelperFactory().getInstance(self.propertiesHashMap, self.pageContext)
-            method: Method = type(anyType).getMethod("addItemToBasket", None)
-            emptyBoolean: bool = method.invoke(anyType, None)
-            return emptyBoolean
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to add item from Basket"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "addItemToBasket()", e)
-            return False
-    
+            var anyType: JObject = newBasketRequestHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
+            var `method`: Method = jClassName(anyType).getMethod("addItemToBasket", nil)
+            var emptyBoolean: bool = jUnboxBoolean(`method`.invoke(anyType, nil))
+            return emptyBoolean.booleanValue()
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to add item from Basket"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, "addItemToBasket()", e)
+                return false
 
-    # throws LicensingException
-    def removeItemFromBasket(self) -> bool:
-        from admin.taghelpers.BasketRequestHelperFactory import BasketRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method removeItemFromBasket*(this: BasketTag): bool {.discardable.} =
         try:
-            anyType: object = BasketRequestHelperFactory().getInstance(self.propertiesHashMap, self.pageContext)
-            method: Method = type(anyType).getMethod("removeItemFromBasket", None)
-            emptyBoolean: bool = method.invoke(anyType, None)
-            return emptyBoolean
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to remove item from Basket"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "removeItemFromBasket()", e)
-            return False
-    
+            var anyType: JObject = newBasketRequestHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
+            var `method`: Method = jClassName(anyType).getMethod("removeItemFromBasket", nil)
+            var emptyBoolean: bool = jUnboxBoolean(`method`.invoke(anyType, nil))
+            return emptyBoolean.booleanValue()
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to remove item from Basket"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeItemFromBasket()", e)
+                return false
 
-    # throws LicensingException
-    def adjustBasket(self) -> bool:
-        from admin.taghelpers.BasketRequestHelperFactory import BasketRequestHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method adjustBasket*(this: BasketTag): bool {.discardable.} =
         try:
-            anyType: object = BasketRequestHelperFactory().getInstance(self.propertiesHashMap, self.pageContext)
-            method: Method = type(anyType).getMethod("adjustBasket", None)
-            emptyBoolean: bool = method.invoke(anyType, None)
-            return emptyBoolean
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to Adjust Basket"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "adjustBasket()", e)
-            return False
-    
+            var anyType: JObject = newBasketRequestHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
+            var `method`: Method = jClassName(anyType).getMethod("adjustBasket", nil)
+            var emptyBoolean: bool = jUnboxBoolean(`method`.invoke(anyType, nil))
+            return emptyBoolean.booleanValue()
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to Adjust Basket"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, "adjustBasket()", e)
+                return false
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: BasketTag): int32 {.discardable.} =
         try:
-            if self.command is not None:
-                self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-                self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
-                if ((self.command > BasketData.INSERT) - (self.command < BasketData.INSERT)) == 0:
-                    if not self.addItemToBasket():
-                        self.pageContext.getOut().println("Item is not currently being sold.<p/>")
-                elif ((self.command > BasketData.DELETE) - (self.command < BasketData.DELETE)) == 0:
-                    self.removeItemFromBasket()
-                elif ((self.command > BasketData.ADJUST) - (self.command < BasketData.ADJUST)) == 0:
-                    self.adjustBasket()
-                elif ((self.command > BasketData.ISEMPTY) - (self.command < BasketData.ISEMPTY)) == 0:
-                    if self.isBasketEmpty():
-                        return self.EVAL_BODY_INCLUDE
+            if (not jIsNil(this.command)):
+                this.propertiesHashMap = StdUtil.getInstance().createHashMap()
+                this.propertiesHashMap.put(StoreFrontData.getInstance().NAME, this.storeName)
+                if jCompareTo(this.command, BasketData.INSERT) == 0:
+                    if (not this.addItemToBasket()):
+                        this.pageContext.getOut().println("Item is not currently being sold.<p/>")
+                elif jCompareTo(this.command, BasketData.DELETE) == 0:
+                    this.removeItemFromBasket()
+                    discard
+                elif jCompareTo(this.command, BasketData.ADJUST) == 0:
+                    this.adjustBasket()
+                    discard
+                elif jCompareTo(this.command, BasketData.ISEMPTY) == 0:
+                    if this.isBasketEmpty():
+                        return this.EVAL_BODY_INCLUDE
                     else:
-                        return self.SKIP_BODY
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.BasketHelperFactory import BasketHelperFactory
-# from admin.taghelpers.BasketRequestHelperFactory import BasketRequestHelperFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                        return CustomTagSupport.SKIP_BODY
+            return CustomTagSupport.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return CustomTagSupport.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return CustomTagSupport.SKIP_BODY
 
+when declared(newBasketTagHook0):
+    newBasketTagHook0 = proc (): CustomTagSupport = newBasketTag()
 

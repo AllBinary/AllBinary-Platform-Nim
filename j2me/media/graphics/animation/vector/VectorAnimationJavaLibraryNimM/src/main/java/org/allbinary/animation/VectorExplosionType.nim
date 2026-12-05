@@ -24,6 +24,7 @@ type
 proc newVectorExplosionType*(): VectorExplosionType
 
 
+
 proc initVectorExplosionType*(this: VectorExplosionType) =
     discard
 

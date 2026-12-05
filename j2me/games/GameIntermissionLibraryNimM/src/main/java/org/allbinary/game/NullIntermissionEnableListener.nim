@@ -28,6 +28,7 @@ proc initNullIntermissionEnableListener*(this: NullIntermissionEnableListener)
 proc getInstance*(t: typedesc[NullIntermissionEnableListener]): IntermissionEnableListenerInterface {.discardable.}
 method notifyIntermission*(this: NullIntermissionEnableListener, enable: bool)
 
+
 var NullIntermissionEnableListener_SINGLETONValue: IntermissionEnableListenerInterface
 var NullIntermissionEnableListener_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NullIntermissionEnableListener]): IntermissionEnableListenerInterface =
@@ -35,6 +36,7 @@ proc SINGLETON*(t: typedesc[NullIntermissionEnableListener]): IntermissionEnable
         NullIntermissionEnableListener_SINGLETONSet = true
         NullIntermissionEnableListener_SINGLETONValue = newNullIntermissionEnableListener()
     NullIntermissionEnableListener_SINGLETONValue
+
 
 proc getInstance*(t: typedesc[NullIntermissionEnableListener]): IntermissionEnableListenerInterface {.discardable.} =
         return NullIntermissionEnableListener.SINGLETON
@@ -49,4 +51,10 @@ proc newNullIntermissionEnableListener*(): NullIntermissionEnableListener =
 
 method notifyIntermission*(this: NullIntermissionEnableListener, enable: bool) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullIntermissionEnableListener() {.used.} =
+        discard NullIntermissionEnableListener.getInstance()
+        discard NullIntermissionEnableListener.SINGLETON
+
 

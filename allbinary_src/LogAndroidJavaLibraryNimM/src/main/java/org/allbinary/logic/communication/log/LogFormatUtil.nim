@@ -1,121 +1,151 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/java/exception/ExceptionUtil as ExceptionUtilModule
+export ExceptionUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/time/TimeStampUtil as TimeStampUtilModule
+export TimeStampUtilModule
 
 #ActualPlatform
-class LogFormatUtil:
-    instance: LogFormatUtil = None
+type
+    LogFormatUtil* = ref object of JObject
+        timeStampUtil*: TimeStampUtil
+        commonSeps*: CommonSeps
+        NONE*: string
+        LOG_ERROR*: string
+        EMPTY*: string
+        STACK_TRACE*: string
+        TIME*: string
+        CLASS_NAME*: string
+        FUNCTION_CALL*: string
+        SPECIAL_MESSAGE*: string
+        stringUtil*: StringUtil
+        exceptionUtil*: ExceptionUtil
+        nullUtil*: NullUtil
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.time.TimeStampUtil import TimeStampUtil
-        self.timeStampUtil: TimeStampUtil = TimeStampUtil.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.NONE: str = "None"
-        self.LOG_ERROR: str = "\nLog-Error: "
-        self.EMPTY: str = "Empty"
-        self.STACK_TRACE: str = "\nStack Trace: "
-        self.TIME: str = "Time: "
-        self.CLASS_NAME: str = self.commonSeps.SPACE
-        self.FUNCTION_CALL: str = CommonLabels.getInstance().COLON_SEP
-        self.SPECIAL_MESSAGE: str = "> "
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.exceptionUtil: ExceptionUtil = ExceptionUtil.getInstance()
-        self.nullUtil: NullUtil = NullUtil.getInstance()
-    
+proc newLogFormatUtil*(): LogFormatUtil
+proc initLogFormatUtil*(this: LogFormatUtil)
+proc getInstance*(t: typedesc[LogFormatUtil]): LogFormatUtil {.discardable.}
+method get*(this: LogFormatUtil, className: string, functionName: string, specialMessage: string, exception: JObject): string {.base, discardable.}
+method getS*(this: LogFormatUtil, className: string, functionName: string, specialMessage: string): string {.base, discardable.}
+method getF*(this: LogFormatUtil, className: string, functionName: string): StringMaker {.base, discardable.}
+method getO*(this: LogFormatUtil, exception: JObject): string {.base, discardable.}
 
-    @staticmethod
-    def getInstance() -> LogFormatUtil:
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+
+var LogFormatUtil_instanceValue: LogFormatUtil
+var LogFormatUtil_instanceSet = false
+proc instance*(t: typedesc[LogFormatUtil]): LogFormatUtil =
+    if not LogFormatUtil_instanceSet:
+        LogFormatUtil_instanceSet = true
+        LogFormatUtil_instanceValue = newLogFormatUtil()
+    LogFormatUtil_instanceValue
+
+
+# Java field initializers run after the base initializer
+proc initFieldsLogFormatUtil(this: LogFormatUtil) =
+    this.timeStampUtil = TimeStampUtil.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.NONE = "None"
+    this.LOG_ERROR = "\nLog-Error: "
+    this.EMPTY = "Empty"
+    this.STACK_TRACE = "\nStack Trace: "
+    this.TIME = "Time: "
+    this.CLASS_NAME = this.commonSeps.SPACE
+    this.FUNCTION_CALL = CommonLabels.getInstance().COLON_SEP
+    this.SPECIAL_MESSAGE = "> "
+    this.stringUtil = StringUtil.getInstance()
+    this.exceptionUtil = ExceptionUtil.getInstance()
+    this.nullUtil = NullUtil.getInstance()
+    discard
+
+proc getInstance*(t: typedesc[LogFormatUtil]): LogFormatUtil {.discardable.} =
         return LogFormatUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initLogFormatUtil*(this: LogFormatUtil) =
+        this.initFieldsLogFormatUtil()
+        discard
 
-    def get(self, className: str, functionName: str, specialMessage: str, exception: object) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = self.getF(className, functionName)
-        stringBuffer.append(self.getO(exception))
-        stringBuffer.append(self.SPECIAL_MESSAGE)
+proc newLogFormatUtil*(): LogFormatUtil =
+    result = LogFormatUtil()
+    initLogFormatUtil(result)
+
+method get*(this: LogFormatUtil, className: string, functionName: string, specialMessage: string, exception: JObject): string {.base, discardable.} =
+        let stringBuffer: StringMaker = this.getF(className, functionName)
+        stringBuffer.append(this.getO(exception))
+        stringBuffer.append(this.SPECIAL_MESSAGE)
         stringBuffer.append(specialMessage)
-        stringBuffer.append(self.commonSeps.NEW_LINE)
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.commonSeps.NEW_LINE)
+        return stringBuffer.toString()
 
-    def getS(self, className: str, functionName: str, specialMessage: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = self.getF(className, functionName)
-        stringBuffer.append(self.SPECIAL_MESSAGE)
+method getS*(this: LogFormatUtil, className: string, functionName: string, specialMessage: string): string {.base, discardable.} =
+        let stringBuffer: StringMaker = this.getF(className, functionName)
+        stringBuffer.append(this.SPECIAL_MESSAGE)
         stringBuffer.append(specialMessage)
-        stringBuffer.append(self.commonSeps.NEW_LINE)
-        return str(stringBuffer)
-    
+        stringBuffer.append(this.commonSeps.NEW_LINE)
+        return stringBuffer.toString()
 
-    def getF(self, className: str, functionName: str) -> StringMaker:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if functionName is None:
-            functionName = self.NONE
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.TIME)
-        stringBuffer.append(self.timeStampUtil.getAsString())
-        stringBuffer.append(self.CLASS_NAME)
+method getF*(this: LogFormatUtil, className: string, functionName: string): StringMaker {.base, discardable.} =
+        var functionName = functionName
+        if (jIsNil(functionName)):
+            functionName = this.NONE
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.TIME)
+        stringBuffer.append(this.timeStampUtil.getAsString())
+        stringBuffer.append(this.CLASS_NAME)
         stringBuffer.append(className)
-        stringBuffer.append(self.FUNCTION_CALL)
+        stringBuffer.append(this.FUNCTION_CALL)
         stringBuffer.append(functionName)
         return stringBuffer
-    
 
-    def getO(self, exception: object) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        if exception != self.nullUtil.NULL_OBJECT:
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(self.LOG_ERROR)
-            exceptionAsString: str = str(exception)
-            if exceptionAsString is not None:
+method getO*(this: LogFormatUtil, exception: JObject): string {.base, discardable.} =
+        if (not jSame(exception, this.nullUtil.NULL_OBJECT)):
+            let stringBuffer: StringMaker = newStringMaker()
+            stringBuffer.append(this.LOG_ERROR)
+            let exceptionAsString: string = exception.toString()
+            if (not jIsNil(exceptionAsString)):
                 stringBuffer.append(exceptionAsString)
+                discard
             else:
-                stringBuffer.append(self.EMPTY)
-            stringBuffer.append(self.STACK_TRACE)
-            if exception != self.nullUtil.NULL_OBJECT:
-                stringBuffer.append(self.exceptionUtil.getStackTrace(exception))
+                stringBuffer.append(this.EMPTY)
+            stringBuffer.append(this.STACK_TRACE)
+            if (not jSame(exception, this.nullUtil.NULL_OBJECT)):
+                stringBuffer.append(this.exceptionUtil.getStackTrace(jAsException(exception)))
+                discard
             else:
-                stringBuffer.append(self.stringUtil.NULL_STRING)
-            return str(stringBuffer)
+                stringBuffer.append(this.stringUtil.NULL_STRING)
+            return stringBuffer.toString()
         else:
             return StringUtil.getInstance().EMPTY_STRING
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.java.exception.ExceptionUtil import ExceptionUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.time.TimeStampUtil import TimeStampUtil
 
+when defined(jStaticCheck):
+    proc jStaticCheckLogFormatUtil() {.used.} =
+        discard LogFormatUtil.getInstance()
+        discard LogFormatUtil.instance
 
-def _LogFormatUtil_instance() -> object:
-    return LogFormatUtil()
-
-lazy_static(LogFormatUtil, "instance", _LogFormatUtil_instance)
 

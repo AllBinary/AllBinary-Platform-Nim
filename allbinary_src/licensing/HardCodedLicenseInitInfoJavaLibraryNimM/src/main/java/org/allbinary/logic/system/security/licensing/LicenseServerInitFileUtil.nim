@@ -26,6 +26,7 @@ method init*(this: LicenseServerInitFileUtil) {.base.}
 method write*(this: LicenseServerInitFileUtil) {.base.}
 
 
+
 proc initLicenseServerInitFileUtil*(this: LicenseServerInitFileUtil) =
     discard
 

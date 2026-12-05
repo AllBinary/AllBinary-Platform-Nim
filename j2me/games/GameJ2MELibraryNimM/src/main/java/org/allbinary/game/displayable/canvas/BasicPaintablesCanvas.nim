@@ -38,6 +38,7 @@ type
 proc newBasicPaintablesCanvas*(cmdListener: CommandListener, name: string, allBinaryGameLayerManager: AllBinaryGameLayerManager, paintableArray: JArray[Paintable]): BasicPaintablesCanvas
 proc initBasicPaintablesCanvas*(this: BasicPaintablesCanvas, cmdListener: CommandListener, name: string, allBinaryGameLayerManager: AllBinaryGameLayerManager, paintableArray: JArray[Paintable])
 method paint*(this: BasicPaintablesCanvas, graphics: Graphics)
+
 import org/allbinary/game/paint/ColorFillPaintableFactory as ColorFillPaintableFactoryModule
 export ColorFillPaintableFactoryModule
 

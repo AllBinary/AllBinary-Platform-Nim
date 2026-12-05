@@ -1,87 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.content
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import javax/microedition/lcdui/Command as CommandModule
+export CommandModule
+import android/app/NotificationManager as NotificationManagerModule
+export NotificationManagerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/content/NotificationBuilder as NotificationBuilderModule
+export NotificationBuilderModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    NotificationUtil* = ref object of JObject
+        logUtil*: LogUtil
+        notificationManager*: NotificationManager
+        notificationBuilder*: NotificationBuilder
+
+proc newNotificationUtil*(): NotificationUtil
+proc initNotificationUtil*(this: NotificationUtil)
+proc getInstance*(t: typedesc[NotificationUtil]): NotificationUtil {.discardable.}
+method notify*(this: NotificationUtil, command: Command, resource: string, message: string) {.base.}
+
+import android/app/PendingIntent as PendingIntentModule
+export PendingIntentModule
+import android/content/Context as ContextModule
+export ContextModule
+import android/content/Intent as IntentModule
+export IntentModule
+import org/allbinary/android/AndroidInfoFactory as AndroidInfoFactoryModule
+export AndroidInfoFactoryModule
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/content/NotificationBuilderAPI23 as NotificationBuilderAPI23Module
+export NotificationBuilderAPI23Module
+import org/allbinary/content/CommandUriAction as CommandUriActionModule
+export CommandUriActionModule
+
+var NotificationUtil_SINGLETONValue: NotificationUtil
+var NotificationUtil_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[NotificationUtil]): NotificationUtil =
+    if not NotificationUtil_SINGLETONSet:
+        NotificationUtil_SINGLETONSet = true
+        NotificationUtil_SINGLETONValue = newNotificationUtil()
+    NotificationUtil_SINGLETONValue
 
 
-class NotificationUtil:
-    SINGLETON: NotificationUtil = None
-
-    def _init_fields(self) -> None:
-        from android.app.NotificationManager import NotificationManager
-        from android.content.Context import Context
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.notificationManager: NotificationManager = ResourceUtil.getInstance().getContext().getSystemService(Context.NOTIFICATION_SERVICE)
-        self.notificationBuilder: NotificationBuilder = None
+# Java field initializers run after the base initializer
+proc initFieldsNotificationUtil(this: NotificationUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.notificationManager = NotificationManager(JObject(ResourceUtil.getInstance().getContext().getSystemService(Context.NOTIFICATION_SERVICE)))
     
+    discard
 
-    @staticmethod
-    def getInstance() -> NotificationUtil:
+proc getInstance*(t: typedesc[NotificationUtil]): NotificationUtil {.discardable.} =
         return NotificationUtil.SINGLETON
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.content.NotificationBuilder import NotificationBuilder
-        from org.allbinary.content.NotificationBuilderAPI23 import NotificationBuilderAPI23
-        from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
-        self._init_fields()
-        SDK_VERSION: int = AndroidInfoFactory.getInstance().getVersion()
+proc initNotificationUtil*(this: NotificationUtil) =
+        this.initFieldsNotificationUtil()
+        let SDK_VERSION: int32 = AndroidInfoFactory.getInstance().getVersion()
         if SDK_VERSION > 22:
-            self.notificationBuilder = NotificationBuilderAPI23()
+            this.notificationBuilder = newNotificationBuilderAPI23()
+            discard
         else:
-            self.notificationBuilder = NotificationBuilder.NULL_NOTIFICATION_BUILDER
-    
+            this.notificationBuilder = NotificationBuilder.NULL_NOTIFICATION_BUILDER
 
-    def notify(self, command: Command, resource: str, message: str) -> None:
-        from org.allbinary.content.CommandUriAction import CommandUriAction
-        from javax.microedition.lcdui.Command import Command
-        from android.app.PendingIntent import PendingIntent
-        from android.content.Context import Context
-        from android.content.Intent import Intent
-        from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        context: Context = ResourceUtil.getInstance().getContext()
-        intent: Intent = CommandUriAction.getInstance().getIntent(command)
-        integer: int = ResourceUtil.getInstance().getResourceId(resource)
-        FLAG_IMMUTABLE: int = 1 << 26
-        SDK_VERSION: int = AndroidInfoFactory.getInstance().getVersion()
-        pendingIntent: PendingIntent = PendingIntent.getActivity(context, 0, intent, (FLAG_IMMUTABLE if SDK_VERSION > 22 else 0))
-        if self.notificationBuilder is None:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.EXCEPTION, self, commonStrings.NOT_IMPLEMENTED)
+proc newNotificationUtil*(): NotificationUtil =
+    result = NotificationUtil()
+    initNotificationUtil(result)
+
+method notify*(this: NotificationUtil, command: Command, resource: string, message: string) {.base.} =
+        let context: Context = ResourceUtil.getInstance().getContext()
+        let intent: Intent = CommandUriAction.getInstance().getIntent(command)
+        let integer: int32 = jUnboxInteger(ResourceUtil.getInstance().getResourceId(resource))
+        let FLAG_IMMUTABLE: int32 = 1'i32 shl 26
+        let SDK_VERSION: int32 = AndroidInfoFactory.getInstance().getVersion()
+        let pendingIntent: PendingIntent = PendingIntent.getActivity(context, 0, intent, (if SDK_VERSION > 22: FLAG_IMMUTABLE else: 0))
+        if (jIsNil(this.notificationBuilder)):
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.NOT_IMPLEMENTED)
             return
-        self.notificationBuilder.build(context, command, message, integer, pendingIntent)
-# from javax.microedition.lcdui.Command import Command
-# from android.app.Notification import Notification
-# from android.app.NotificationManager import NotificationManager
-# from android.app.PendingIntent import PendingIntent
-# from android.content.Context import Context
-# from android.content.Intent import Intent
-# from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+        this.notificationBuilder.build(context, command, message, integer, pendingIntent)
 
+when defined(jStaticCheck):
+    proc jStaticCheckNotificationUtil() {.used.} =
+        discard NotificationUtil.getInstance()
+        discard NotificationUtil.SINGLETON
 
-def _NotificationUtil_SINGLETON() -> object:
-    return NotificationUtil()
-
-lazy_static(NotificationUtil, "SINGLETON", _NotificationUtil_SINGLETON)
 

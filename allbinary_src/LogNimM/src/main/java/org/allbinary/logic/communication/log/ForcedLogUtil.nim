@@ -23,6 +23,7 @@ type
 
 proc newForcedLogUtil*(): ForcedLogUtil
 proc log*(t: typedesc[ForcedLogUtil], message: string, anyType: JObject)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
@@ -42,4 +43,9 @@ proc log*(t: typedesc[ForcedLogUtil], message: string, anyType: JObject) =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             PreLogUtil.putOE(CommonStrings.getInstance().EXCEPTION, anyType, "log", e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckForcedLogUtil() {.used.} =
+        ForcedLogUtil.log(default(string), default(JObject))
+
 

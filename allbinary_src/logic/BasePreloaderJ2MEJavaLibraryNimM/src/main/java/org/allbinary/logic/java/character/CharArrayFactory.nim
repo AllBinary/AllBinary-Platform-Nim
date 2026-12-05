@@ -26,6 +26,7 @@ proc newCharArrayFactory*(): CharArrayFactory
 proc getInstance*(t: typedesc[CharArrayFactory]): CharArrayFactory {.discardable.}
 method getZeroCharArray*(this: CharArrayFactory): JArray[uint16] {.base, discardable.}
 
+
 var CharArrayFactory_instanceValue: CharArrayFactory
 var CharArrayFactory_instanceSet = false
 proc instance*(t: typedesc[CharArrayFactory]): CharArrayFactory =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[CharArrayFactory]): CharArrayFactory =
         CharArrayFactory_instanceSet = true
         CharArrayFactory_instanceValue = newCharArrayFactory()
     CharArrayFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCharArrayFactory(this: CharArrayFactory) =
@@ -51,4 +53,10 @@ proc getInstance*(t: typedesc[CharArrayFactory]): CharArrayFactory {.discardable
 
 method getZeroCharArray*(this: CharArrayFactory): JArray[uint16] {.base, discardable.} =
         return this.zeroCharArray
+
+when defined(jStaticCheck):
+    proc jStaticCheckCharArrayFactory() {.used.} =
+        discard CharArrayFactory.getInstance()
+        discard CharArrayFactory.instance
+
 

@@ -43,6 +43,7 @@ type
 proc newArcedMultiBeamWeaponPart*(animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, total: int32, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): ArcedMultiBeamWeaponPart
 proc initArcedMultiBeamWeaponPart*(this: ArcedMultiBeamWeaponPart, animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, total: int32, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship)
 method processScore*(this: ArcedMultiBeamWeaponPart, allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface)
+
 import org/allbinary/game/layer/weapon/WeaponLayer as WeaponLayerModule
 export WeaponLayerModule
 import org/allbinary/math/AngleFactory as AngleFactoryModule

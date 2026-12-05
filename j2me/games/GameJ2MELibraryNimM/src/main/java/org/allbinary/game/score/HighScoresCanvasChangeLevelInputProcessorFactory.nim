@@ -29,6 +29,7 @@ type
 
 proc newHighScoresCanvasChangeLevelInputProcessorFactory*(): HighScoresCanvasChangeLevelInputProcessorFactory
 method getInstance*(this: HighScoresCanvasChangeLevelInputProcessorFactory, highScoresCanvas: HighScoresCanvas): HighScoresCanvasInputProcessor {.discardable.}
+
 import org/allbinary/game/score/HighScoresCanvasLevelChangeInputProcessor as HighScoresCanvasLevelChangeInputProcessorModule
 export HighScoresCanvasLevelChangeInputProcessorModule
 

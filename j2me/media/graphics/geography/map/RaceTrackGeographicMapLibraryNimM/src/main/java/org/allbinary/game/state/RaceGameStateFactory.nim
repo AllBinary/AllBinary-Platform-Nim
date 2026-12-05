@@ -65,3 +65,9 @@ proc getInstance*(t: typedesc[RaceGameStateFactory]): RaceGameStateFactory {.dis
             RaceGameStateFactory.instance = newRaceGameStateFactory()
         return RaceGameStateFactory(JObject(RaceGameStateFactory.instance))
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceGameStateFactory() {.used.} =
+        discard RaceGameStateFactory.getInstance()
+        discard RaceGameStateFactory.instance
+
+

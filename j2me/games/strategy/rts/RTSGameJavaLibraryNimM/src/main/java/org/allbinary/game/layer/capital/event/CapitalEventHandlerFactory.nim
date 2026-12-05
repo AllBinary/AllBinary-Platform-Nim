@@ -67,3 +67,10 @@ proc removeAll*(t: typedesc[CapitalEventHandlerFactory]) =
                 defer: index = index -% 1
                 CapitalEventHandlerFactory.capitalEventHandlerArray[index].removeAllListeners()
 
+when defined(jStaticCheck):
+    proc jStaticCheckCapitalEventHandlerFactory() {.used.} =
+        discard CapitalEventHandlerFactory.getInstance(default(Group))
+        CapitalEventHandlerFactory.removeAll()
+        discard CapitalEventHandlerFactory.capitalEventHandlerArray
+
+

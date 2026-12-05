@@ -35,6 +35,7 @@ type
 proc newCachePolicyFactory*(): CachePolicyFactory
 proc getInstance*(t: typedesc[CachePolicyFactory]): CachePolicyFactory {.discardable.}
 
+
 var CachePolicyFactory_instanceValue: CachePolicyFactory
 var CachePolicyFactory_instanceSet = false
 proc instance*(t: typedesc[CachePolicyFactory]): CachePolicyFactory =
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[CachePolicyFactory]): CachePolicyFactory =
         CachePolicyFactory_instanceSet = true
         CachePolicyFactory_instanceValue = newCachePolicyFactory()
     CachePolicyFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCachePolicyFactory(this: CachePolicyFactory) =
@@ -63,4 +65,10 @@ proc newCachePolicyFactory*(): CachePolicyFactory =
 
 proc getInstance*(t: typedesc[CachePolicyFactory]): CachePolicyFactory {.discardable.} =
         return CachePolicyFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCachePolicyFactory() {.used.} =
+        discard CachePolicyFactory.getInstance()
+        discard CachePolicyFactory.instance
+
 

@@ -1,56 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Short as ShortModule
+export ShortModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.input.JPanel import JPanel
+type
+    InputAutomationTypeJPanel* = ref object of JPanel
+        inputAutomationTypeJComboBox*: JComboBox
+        jLabel1*: JLabel
+
+proc newInputAutomationTypeJPanel*(): InputAutomationTypeJPanel
+proc initInputAutomationTypeJPanel*(this: InputAutomationTypeJPanel)
+method getInputAutomationTypeJComboBox*(this: InputAutomationTypeJPanel): JComboBox {.discardable.}
+method setInputAutomationTypeJComboBox*(this: InputAutomationTypeJPanel, inputAutomationTypeJComboBox: JComboBox)
+method initComponents*(this: InputAutomationTypeJPanel)
 
 
-class InputAutomationTypeJPanel(JPanel):
 
-    def _init_fields(self) -> None:
-        self.inputAutomationTypeJComboBox: JComboBox = None
-        self.jLabel1: JLabel = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationTypeJPanel(this: InputAutomationTypeJPanel) =
     
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-        self.initComponents()
     
+    discard
 
-    def getInputAutomationTypeJComboBox(self) -> JComboBox:
-        return self.inputAutomationTypeJComboBox
-    
+proc initInputAutomationTypeJPanel*(this: InputAutomationTypeJPanel) =
+        when declared(initJPanel): initJPanel(this)
+        this.initFieldsInputAutomationTypeJPanel()
+        this.initComponents()
 
-    def setInputAutomationTypeJComboBox(self, inputAutomationTypeJComboBox: JComboBox) -> None:
-        self.inputAutomationTypeJComboBox = inputAutomationTypeJComboBox
-    
+proc newInputAutomationTypeJPanel*(): InputAutomationTypeJPanel =
+    result = InputAutomationTypeJPanel()
+    initInputAutomationTypeJPanel(result)
 
-    def initComponents(self) -> None:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JComboBox import JComboBox
-        from org.allbinary.input.automation.actions.script.condition.processors.input.JLabel import JLabel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.DefaultComboBoxModel import DefaultComboBoxModel
-        from org.allbinary.input.automation.actions.script.condition.processors.input.GroupLayout import GroupLayout
-        self.inputAutomationTypeJComboBox = JComboBox()
-        self.jLabel1 = JLabel()
-        self.inputAutomationTypeJComboBox.setModel(DefaultComboBoxModel(["DirectX", "DirectX 8", "Low Level", "Java Robot"]))
-        self.jLabel1.setText("Input Type:")
-        layout: GroupLayout = GroupLayout(self)
-        self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(self.jLabel1).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(self.inputAutomationTypeJComboBox, 0, 98, Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.inputAutomationTypeJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+method getInputAutomationTypeJComboBox*(this: InputAutomationTypeJPanel): JComboBox {.discardable.} =
+        return this.inputAutomationTypeJComboBox
 
+method setInputAutomationTypeJComboBox*(this: InputAutomationTypeJPanel, inputAutomationTypeJComboBox: JComboBox) =
+        this.inputAutomationTypeJComboBox = inputAutomationTypeJComboBox
+
+method initComponents*(this: InputAutomationTypeJPanel) =
+        this.inputAutomationTypeJComboBox = newJComboBox()
+        this.jLabel1 = newJLabel()
+        this.inputAutomationTypeJComboBox.setModel(newDefaultComboBoxModel(newJArrayFrom[string](["DirectX", "DirectX 8", "Low Level", "Java Robot"])))
+        this.jLabel1.setText("Input Type:")
+        var layout: GroupLayout = newGroupLayout(this)
+        this.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.inputAutomationTypeJComboBox, 0, 98, Short.MAX_VALUE)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(this.jLabel1).addComponent(this.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
+
+when declared(newInputAutomationTypeJPanelHook0):
+    newInputAutomationTypeJPanelHook0 = proc (): JPanel = newInputAutomationTypeJPanel()
 

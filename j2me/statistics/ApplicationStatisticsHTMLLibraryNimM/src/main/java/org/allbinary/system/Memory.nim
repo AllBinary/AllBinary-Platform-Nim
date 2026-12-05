@@ -24,6 +24,7 @@ type
 
 proc newMemory*(): Memory
 proc getInfo*(t: typedesc[Memory]): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 
@@ -37,4 +38,9 @@ proc newMemory*(): Memory =
 
 proc getInfo*(t: typedesc[Memory]): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
+
+when defined(jStaticCheck):
+    proc jStaticCheckMemory() {.used.} =
+        discard Memory.getInfo()
+
 

@@ -21,6 +21,9 @@ import allbinary_java
 type
     LongArrayIdentifierInterface* = ref object of JObject
 
+proc newLongArrayIdentifierInterface*(): LongArrayIdentifierInterface = LongArrayIdentifierInterface()
+
+
 
 method getLongArrayIdentifier*(this: LongArrayIdentifierInterface): JArray[int64] {.base, discardable.} =
         raise newJException("AbstractMethodError", "getLongArrayIdentifier")

@@ -1,34 +1,48 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package dynamic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+
+type
+    NativeLibraryHelper* = ref object of JObject
+        library*: string
+
+proc newNativeLibraryHelper*(library: string): NativeLibraryHelper
+proc initNativeLibraryHelper*(this: NativeLibraryHelper, library: string)
+method load*(this: NativeLibraryHelper) {.base.}
 
 
 
-class NativeLibraryHelper:
-
-    def _init_fields(self) -> None:
-        self.library: str = None
+# Java field initializers run after the base initializer
+proc initFieldsNativeLibraryHelper(this: NativeLibraryHelper) =
     
+    discard
 
-    def __init__(self, library: str) -> None:
-        self._init_fields()
-        self.library = library
-    
+proc initNativeLibraryHelper*(this: NativeLibraryHelper, library: string) =
+        this.initFieldsNativeLibraryHelper()
+        this.library = library
 
-    def load(self) -> None:
-        System.loadLibrary(self.library)
+proc newNativeLibraryHelper*(library: string): NativeLibraryHelper =
+    result = NativeLibraryHelper()
+    initNativeLibraryHelper(result, library)
 
+method load*(this: NativeLibraryHelper) {.base.} =
+        System.loadLibrary(this.library)
 

@@ -1,29 +1,32 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/actions/script/condition/JPopupMenu as JPopupMenuModule
+export JPopupMenuModule
 
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
+type
+    CustomTreeNodeInterface* = ref object of MutableTreeNode
+
+proc newCustomTreeNodeInterface*(): CustomTreeNodeInterface = CustomTreeNodeInterface()
 
 
-# Java interface
-class CustomTreeNodeInterface(MutableTreeNode):
-    
 
-    def getJPopupMenu(self) -> JPopupMenu:
-        raise NotImplementedError()
-# from javax.swing import *
-
+method getJPopupMenu*(this: CustomTreeNodeInterface): JPopupMenu {.discardable.} =
+        raise newJException("AbstractMethodError", "getJPopupMenu")
 

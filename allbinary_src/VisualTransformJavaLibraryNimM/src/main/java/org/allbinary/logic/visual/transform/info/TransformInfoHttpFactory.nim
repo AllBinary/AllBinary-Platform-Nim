@@ -1,64 +1,85 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+
+type
+    TransformInfoHttpFactory* = ref object of JObject
+
+proc newTransformInfoHttpFactory*(): TransformInfoHttpFactory
+proc initTransformInfoHttpFactory*(this: TransformInfoHttpFactory)
+proc getInstance*(t: typedesc[TransformInfoHttpFactory], propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.discardable.}
+
+import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
+export StoreFrontFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontInterface as StoreFrontInterfaceModule
+export StoreFrontInterfaceModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSession as WeblisketSessionModule
+export WeblisketSessionModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpContext as TransformInfoHttpContextModule
+export TransformInfoHttpContextModule
+import org/allbinary/logic/visual/transform/info/TransformInfoHttpStore as TransformInfoHttpStoreModule
+export TransformInfoHttpStoreModule
 
 
+proc initTransformInfoHttpFactory*(this: TransformInfoHttpFactory) =
+        discard
+        discard
 
-class TransformInfoHttpFactory:
-    
+proc newTransformInfoHttpFactory*(): TransformInfoHttpFactory =
+    result = TransformInfoHttpFactory()
+    initTransformInfoHttpFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getInstance(propertiesHashMap: HashMap, pageContext: PageContext) -> TransformInfoInterface:
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpContext import TransformInfoHttpContext
-        from org.allbinary.logic.visual.transform.info.TransformInfoHttpStore import TransformInfoHttpStore
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-        from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-        from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[TransformInfoHttpFactory], propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            weblisketSession: WeblisketSession = WeblisketSession(propertiesHashMap, pageContext)
-            if not StringValidationUtil.getInstance().isEmpty(weblisketSession.getStoreName()):
-                storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
-                if storeFrontInterface is not None:
-                    return TransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext)
+            var weblisketSession: WeblisketSession = newWeblisketSession(propertiesHashMap, pageContext)
+            if (not StringValidationUtil.getInstance().isEmpty(weblisketSession.getStoreName())):
+                var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
+                if (not jIsNil(storeFrontInterface)):
+                    return TransformInfoInterface(JObject(newTransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext)))
                 else:
-                    raise Exception("No StoreFront with: " + str(weblisketSession.getStoreName()))
+                    raise newJException("Exception", jstr("No StoreFront with: ") & jstr(weblisketSession.getStoreName()))
             else:
-                return TransformInfoHttpContext(propertiesHashMap, pageContext)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
+                return TransformInfoInterface(JObject(newTransformInfoHttpContext(propertiesHashMap, pageContext)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
                 logUtil.put(commonStrings.EXCEPTION, "TransformInfoFactory", commonStrings.GET_INSTANCE, e)
             raise e
-# from java.util.HashMap import HashMap
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
-# from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoHttpFactory() {.used.} =
+        discard TransformInfoHttpFactory.getInstance(default(HashMap), default(PageContext))
 
 

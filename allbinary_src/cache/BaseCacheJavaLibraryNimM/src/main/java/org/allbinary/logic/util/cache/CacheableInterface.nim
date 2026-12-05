@@ -21,6 +21,9 @@ import allbinary_java
 type
     CacheableInterface* = ref object of JObject
 
+proc newCacheableInterface*(): CacheableInterface = CacheableInterface()
+
+
 
 method getKey*(this: CacheableInterface): JObject {.base, discardable.} =
         raise newJException("AbstractMethodError", "getKey")

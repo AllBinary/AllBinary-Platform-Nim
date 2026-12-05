@@ -17,6 +17,7 @@ proc newARectangleFilledAnimation*(): ARectangleFilledAnimation
 proc initARectangleFilledAnimation*(this: ARectangleFilledAnimation)
 method nextFrame*(this: ARectangleFilledAnimation)
 method paintXY*(this: ARectangleFilledAnimation, graphics: Graphics, unusedX: int32, unusedY: int32)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

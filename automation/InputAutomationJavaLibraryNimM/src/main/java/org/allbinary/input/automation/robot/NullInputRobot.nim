@@ -1,132 +1,164 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.robot
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/awt/image/BufferedImage as BufferedImageModule
+export BufferedImageModule
+import org/allbinary/input/automation/AbstractInputRobot as AbstractInputRobotModule
+export AbstractInputRobotModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/input/automation/robot/Point as PointModule
+export PointModule
+import org/allbinary/input/automation/robot/Rectangle as RectangleModule
+export RectangleModule
+import org/allbinary/input/automation/robot/Color as ColorModule
+export ColorModule
 
-from org.allbinary.input.automation.AbstractInputRobot import AbstractInputRobot
-from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
+type
+    NullInputRobot* = ref object of AbstractInputRobot
+        logUtilOfNullInputRobot*: LogUtil
+
+converter jAsInputRobotInterface*(value: NullInputRobot): InputRobotInterface = cast[InputRobotInterface](value)
+proc newNullInputRobot*(): NullInputRobot
+proc initNullInputRobot*(this: NullInputRobot)
+method getName*(this: NullInputRobot): string {.base, discardable.}
+method getHelpSet*(this: NullInputRobot): HelpSet {.discardable.}
+method getMousePoint*(this: NullInputRobot): Point {.base, discardable.}
+method keyPress*(this: NullInputRobot, keycode: int32) {.base.}
+method keyRelease*(this: NullInputRobot, keycode: int32) {.base.}
+method mouseMove*(this: NullInputRobot, x: int32, y: int32)
+method mousePress*(this: NullInputRobot, buttons: int32) {.base.}
+method mouseRelease*(this: NullInputRobot, buttons: int32) {.base.}
+method createScreenCapture*(this: NullInputRobot, screenRect: Rectangle): BufferedImage {.base, discardable.}
+method delay*(this: NullInputRobot, ms: int32) {.base.}
+method getAutoDelay*(this: NullInputRobot): int32 {.base, discardable.}
+method getPixelColor*(this: NullInputRobot, x: int32, y: int32): Color {.base, discardable.}
+method isAutoWaitForIdle*(this: NullInputRobot): bool {.base, discardable.}
+method mouseWheel*(this: NullInputRobot, wheelAmt: int32) {.base.}
+method setAutoDelay*(this: NullInputRobot, ms: int32) {.base.}
+method setAutoWaitForIdle*(this: NullInputRobot, isOn: bool) {.base.}
+method toString*(this: NullInputRobot): string {.discardable.}
+method waitForIdle*(this: NullInputRobot) {.base.}
+method mouseMove*(this: NullInputRobot, point: Point)
+method mouseMoveToTarget*(this: NullInputRobot, rectangle: Rectangle)
+method mouseMoveToTarget*(this: NullInputRobot, rectangle: Rectangle, x: int32, y: int32)
+
+var NullInputRobot_LIBRARY_NAMEValue: string
+var NullInputRobot_LIBRARY_NAMESet = false
+proc LIBRARY_NAME*(t: typedesc[NullInputRobot]): string =
+    if not NullInputRobot_LIBRARY_NAMESet:
+        NullInputRobot_LIBRARY_NAMESet = true
+        NullInputRobot_LIBRARY_NAMEValue = "null"
+    NullInputRobot_LIBRARY_NAMEValue
+
+var NullInputRobot_NAMEValue: string
+var NullInputRobot_NAMESet = false
+proc NAME*(t: typedesc[NullInputRobot]): string =
+    if not NullInputRobot_NAMESet:
+        NullInputRobot_NAMESet = true
+        NullInputRobot_NAMEValue = "NULL"
+    NullInputRobot_NAMEValue
+
+import org/allbinary/input/automation/PointFactory as PointFactoryModule
+export PointFactoryModule
 
 
-class NullInputRobot(AbstractInputRobot, InputRobotInterface):
-    LIBRARY_NAME: str = "null"
-    NAME: str = "NULL"
+# Java field initializers run after the base initializer
+proc initFieldsNullInputRobot(this: NullInputRobot) =
+    this.logUtilOfNullInputRobot = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initNullInputRobot*(this: NullInputRobot) =
+        initAbstractInputRobot(this, nil)
+        this.initFieldsNullInputRobot()
 
-    def __init__(self) -> None:
-        super().__init__(None)
-        self._init_fields()
-    
+proc newNullInputRobot*(): NullInputRobot =
+    result = NullInputRobot()
+    initNullInputRobot(result)
 
-    def getName(self) -> str:
+method getName*(this: NullInputRobot): string {.base, discardable.} =
         return NullInputRobot.NAME
-    
 
-    def getHelpSet(self) -> HelpSet:
-        return None
-    
+method getHelpSet*(this: NullInputRobot): HelpSet {.discardable.} =
+        return nil
 
-    def getMousePoint(self) -> Point:
-        from org.allbinary.input.automation.PointFactory import PointFactory
+method getMousePoint*(this: NullInputRobot): Point {.base, discardable.} =
         return PointFactory.getInstance(0, 0)
-    
 
-    def keyPress(self, keycode: int) -> None:
-        self.logUtil.putF("KeyCode: " + str(keycode), self, "keyPress")
-    
+method keyPress*(this: NullInputRobot, keycode: int32) {.base.} =
+        this.logUtilOfNullInputRobot.putF(jstr("KeyCode: ") & jstr(keycode), this, "keyPress")
 
-    def keyRelease(self, keycode: int) -> None:
-        self.logUtil.putF("KeyCode: " + str(keycode), self, "keyRelease")
-    
+method keyRelease*(this: NullInputRobot, keycode: int32) {.base.} =
+        this.logUtilOfNullInputRobot.putF(jstr("KeyCode: ") & jstr(keycode), this, "keyRelease")
 
-    def mouseMove(self, x: int, y: int) -> None:
-        self.logUtil.putF("X: " + str(x) + " Y: " + str(y), self, "mouseMove")
-    
+method mouseMove*(this: NullInputRobot, x: int32, y: int32) =
+        this.logUtilOfNullInputRobot.putF(jstr(jstr(jstr("X: ") & jstr(x)) & jstr(" Y: ")) & jstr(y), this, "mouseMove")
 
-    def mousePress(self, buttons: int) -> None:
-        self.logUtil.putF("Buttons: " + str(buttons), self, "mousePress")
-    
+method mousePress*(this: NullInputRobot, buttons: int32) {.base.} =
+        this.logUtilOfNullInputRobot.putF(jstr("Buttons: ") & jstr(buttons), this, "mousePress")
 
-    def mouseRelease(self, buttons: int) -> None:
-        self.logUtil.putF("Buttons: " + str(buttons), self, "mouseRelease")
-    
+method mouseRelease*(this: NullInputRobot, buttons: int32) {.base.} =
+        this.logUtilOfNullInputRobot.putF(jstr("Buttons: ") & jstr(buttons), this, "mouseRelease")
 
-    def createScreenCapture(self, screenRect: Rectangle) -> BufferedImage:
-        return None
-    
+method createScreenCapture*(this: NullInputRobot, screenRect: Rectangle): BufferedImage {.base, discardable.} =
+        return nil
 
-    def delay(self, ms: int) -> None:
-        pass
-    
+method delay*(this: NullInputRobot, ms: int32) {.base.} =
+        discard
 
-    def getAutoDelay(self) -> int:
+method getAutoDelay*(this: NullInputRobot): int32 {.base, discardable.} =
         return -1
-    
 
-    def getPixelColor(self, x: int, y: int) -> Color:
-        return None
-    
+method getPixelColor*(this: NullInputRobot, x: int32, y: int32): Color {.base, discardable.} =
+        return nil
 
-    def isAutoWaitForIdle(self) -> bool:
-        return False
-    
+method isAutoWaitForIdle*(this: NullInputRobot): bool {.base, discardable.} =
+        return false
 
-    def mouseWheel(self, wheelAmt: int) -> None:
-        pass
-    
+method mouseWheel*(this: NullInputRobot, wheelAmt: int32) {.base.} =
+        discard
 
-    def setAutoDelay(self, ms: int) -> None:
-        pass
-    
+method setAutoDelay*(this: NullInputRobot, ms: int32) {.base.} =
+        discard
 
-    def setAutoWaitForIdle(self, isOn: bool) -> None:
-        pass
-    
+method setAutoWaitForIdle*(this: NullInputRobot, isOn: bool) {.base.} =
+        discard
 
-    def toString(self) -> str:
+method toString*(this: NullInputRobot): string {.discardable.} =
         return "DirectXWindowsInputRobot"
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method waitForIdle*(this: NullInputRobot) {.base.} =
+        discard
 
-    def waitForIdle(self) -> None:
-        pass
-    
+method mouseMove*(this: NullInputRobot, point: Point) =
+        jSuperStatement(procCall AbstractInputRobot(this).mouseMove(point))
 
-    # Java overloaded method: Python keeps the last definition
-    def mouseMove(self, point: Point) -> None:
-        super().mouseMove(point)
-    
+method mouseMoveToTarget*(this: NullInputRobot, rectangle: Rectangle) =
+        jSuperStatement(procCall AbstractInputRobot(this).mouseMoveToTarget(rectangle))
 
-    # throws Exception
-    def mouseMoveToTarget(self, rectangle: Rectangle) -> None:
-        super().mouseMoveToTarget(rectangle)
-    
+method mouseMoveToTarget*(this: NullInputRobot, rectangle: Rectangle, x: int32, y: int32) =
+        jSuperStatement(procCall AbstractInputRobot(this).mouseMoveToTarget(rectangle, x, y))
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def mouseMoveToTarget(self, rectangle: Rectangle, x: int, y: int) -> None:
-        super().mouseMoveToTarget(rectangle, x, y)
-# from java.awt import *
-# from java.awt.image.BufferedImage import BufferedImage
-# from javax.help.HelpSet import HelpSet
-# from org.allbinary.input.automation.PointFactory import PointFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-
+when declared(newNullInputRobotHook0):
+    newNullInputRobotHook0 = proc (): AbstractInputRobot = newNullInputRobot()
 

@@ -29,6 +29,7 @@ type
 
 proc newABToGBUtil*(): ABToGBUtil
 proc getInstance*(t: typedesc[ABToGBUtil]): ABToGBUtil {.discardable.}
+
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
 export NullCanvasModule
 
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[ABToGBUtil]): ABToGBUtil =
         ABToGBUtil_instanceSet = true
         ABToGBUtil_instanceValue = newABToGBUtil()
     ABToGBUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsABToGBUtil(this: ABToGBUtil) =
@@ -55,4 +57,10 @@ proc newABToGBUtil*(): ABToGBUtil =
 
 proc getInstance*(t: typedesc[ABToGBUtil]): ABToGBUtil {.discardable.} =
         return ABToGBUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckABToGBUtil() {.used.} =
+        discard ABToGBUtil.getInstance()
+        discard ABToGBUtil.instance
+
 

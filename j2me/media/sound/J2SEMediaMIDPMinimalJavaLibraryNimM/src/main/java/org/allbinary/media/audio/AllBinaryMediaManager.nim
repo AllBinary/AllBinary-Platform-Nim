@@ -17,6 +17,7 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
 import java/io/BufferedInputStream as BufferedInputStreamModule
 export BufferedInputStreamModule
 import java/io/ByteArrayInputStream as ByteArrayInputStreamModule
@@ -146,4 +147,17 @@ proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32
 
 proc isInitialized*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.} =
         return true
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManager() {.used.} =
+        discard AllBinaryMediaManager.isMuted()
+        AllBinaryMediaManager.setMuted(default(bool))
+        discard AllBinaryMediaManager.update()
+        AllBinaryMediaManager.init(default(SoundsFactoryInterface))
+        AllBinaryMediaManager.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManager.createPlayer(default(string))
+        discard AllBinaryMediaManager.createPlayerFromInputStream(default(InputStream), default(string))
+        AllBinaryMediaManager.playTone(default(int32), default(int32), default(int32))
+        discard AllBinaryMediaManager.isInitialized()
+
 

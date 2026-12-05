@@ -26,6 +26,7 @@ type
 
 proc newLastFetchHighScoresFactory*(): LastFetchHighScoresFactory
 proc getInstance*(t: typedesc[LastFetchHighScoresFactory]): LastFetchHighScoresFactory {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/game/score/NoHighScoresFactory as NoHighScoresFactoryModule
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[LastFetchHighScoresFactory]): JObject =
 proc `instance=`*(t: typedesc[LastFetchHighScoresFactory], value: JObject) =
     LastFetchHighScoresFactory_instanceSet = true
     LastFetchHighScoresFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLastFetchHighScoresFactory(this: LastFetchHighScoresFactory) =
@@ -58,4 +60,10 @@ proc getInstance*(t: typedesc[LastFetchHighScoresFactory]): LastFetchHighScoresF
         if LastFetchHighScoresFactory.instance == NullUtil.getInstance().NULL_OBJECT:
             LastFetchHighScoresFactory.instance = newLastFetchHighScoresFactory()
         return LastFetchHighScoresFactory(JObject(LastFetchHighScoresFactory.instance))
+
+when defined(jStaticCheck):
+    proc jStaticCheckLastFetchHighScoresFactory() {.used.} =
+        discard LastFetchHighScoresFactory.getInstance()
+        discard LastFetchHighScoresFactory.instance
+
 

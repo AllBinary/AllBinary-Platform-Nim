@@ -45,6 +45,7 @@ method paintThreedXYZ*(this: SimultaneousCompoundIndexAnimation, graphics: Graph
 method set*(this: SimultaneousCompoundIndexAnimation, gl: GL)
 method getAnimationInterfaceArray*(this: SimultaneousCompoundIndexAnimation): JArray[IndexedAnimation] {.base, discardable.}
 method setAnimationInterfaceArray*(this: SimultaneousCompoundIndexAnimation, animationInterfaceArray: JArray[IndexedAnimation]) {.base.}
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 

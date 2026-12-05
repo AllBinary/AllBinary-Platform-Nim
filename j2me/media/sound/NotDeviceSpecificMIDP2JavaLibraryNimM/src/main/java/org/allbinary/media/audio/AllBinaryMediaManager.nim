@@ -17,6 +17,7 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
 import javax/microedition/media/Player as PlayerModule
@@ -37,6 +38,15 @@ proc init*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFac
 proc shutdown*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFactoryInterface)
 proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player {.discardable.}
 proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32, volume: int32)
+
+var AllBinaryMediaManager_THISValue: string
+var AllBinaryMediaManager_THISSet = false
+proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
+    if not AllBinaryMediaManager_THISSet:
+        AllBinaryMediaManager_THISSet = true
+        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerNoMIPD2"
+    AllBinaryMediaManager_THISValue
+
 import javax/microedition/media/Manager as ManagerModule
 export ManagerModule
 import javax/microedition/media/MediaException as MediaExceptionModule
@@ -64,13 +74,6 @@ export SoundsModule
 import org/allbinary/media/audio/NoPlayer as NoPlayerModule
 export NoPlayerModule
 
-var AllBinaryMediaManager_THISValue: string
-var AllBinaryMediaManager_THISSet = false
-proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
-    if not AllBinaryMediaManager_THISSet:
-        AllBinaryMediaManager_THISSet = true
-        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerNoMIPD2"
-    AllBinaryMediaManager_THISValue
 
 proc initAllBinaryMediaManager*(this: AllBinaryMediaManager) =
         discard
@@ -114,4 +117,15 @@ proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player
 proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32, volume: int32) =
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
             Manager.playTone(frequency, time, volume)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryMediaManager() {.used.} =
+        discard AllBinaryMediaManager.isMuted()
+        AllBinaryMediaManager.setMuted(default(bool))
+        discard AllBinaryMediaManager.update()
+        AllBinaryMediaManager.init(default(SoundsFactoryInterface))
+        AllBinaryMediaManager.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManager.createPlayer(default(string))
+        AllBinaryMediaManager.playTone(default(int32), default(int32), default(int32))
+
 

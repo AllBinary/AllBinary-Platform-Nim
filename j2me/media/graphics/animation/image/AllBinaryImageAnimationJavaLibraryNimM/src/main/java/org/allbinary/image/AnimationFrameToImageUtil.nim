@@ -29,6 +29,7 @@ proc newAnimationFrameToImageUtil*(): AnimationFrameToImageUtil
 proc getInstance*(t: typedesc[AnimationFrameToImageUtil]): AnimationFrameToImageUtil {.discardable.}
 method getInstanceTranslate*(this: AnimationFrameToImageUtil, width: int32, height: int32, animationInterface: Animation): Image {.base, discardable.}
 method getInstanceWH*(this: AnimationFrameToImageUtil, width: int32, height: int32, animationInterface: Animation): Image {.base, discardable.}
+
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
@@ -41,6 +42,7 @@ proc instance*(t: typedesc[AnimationFrameToImageUtil]): AnimationFrameToImageUti
         AnimationFrameToImageUtil_instanceSet = true
         AnimationFrameToImageUtil_instanceValue = newAnimationFrameToImageUtil()
     AnimationFrameToImageUtil_instanceValue
+
 
 proc initAnimationFrameToImageUtil*(this: AnimationFrameToImageUtil) =
     discard
@@ -67,4 +69,10 @@ method getInstanceWH*(this: AnimationFrameToImageUtil, width: int32, height: int
         var graphics: Graphics = image.getGraphics()
         animationInterface.paintXY(graphics, 0, 0)
         return image
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnimationFrameToImageUtil() {.used.} =
+        discard AnimationFrameToImageUtil.getInstance()
+        discard AnimationFrameToImageUtil.instance
+
 

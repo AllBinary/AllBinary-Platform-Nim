@@ -25,6 +25,7 @@ type
 
 proc newRandomTranslation*(): RandomTranslation
 proc getInstance*(t: typedesc[RandomTranslation], vector: BasicArrayList, howMuch: int32): BasicArrayList {.discardable.}
+
 import org/allbinary/game/rand/MyRandomFactory as MyRandomFactoryModule
 export MyRandomFactoryModule
 import org/allbinary/graphics/pipeline/BasicGraphicsPipeline as BasicGraphicsPipelineModule
@@ -46,4 +47,9 @@ proc getInstance*(t: typedesc[RandomTranslation], vector: BasicArrayList, howMuc
         graphicsPipe.createMatrix()
         graphicsPipe.translate(x, y)
         return graphicsPipe.getMatrix()
+
+when defined(jStaticCheck):
+    proc jStaticCheckRandomTranslation() {.used.} =
+        discard RandomTranslation.getInstance(default(BasicArrayList), default(int32))
+
 

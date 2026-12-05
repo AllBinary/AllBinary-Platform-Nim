@@ -31,6 +31,7 @@ proc newScrollMapEventHandler*(): ScrollMapEventHandler
 proc initScrollMapEventHandler*(this: ScrollMapEventHandler)
 proc getInstance*(t: typedesc[ScrollMapEventHandler]): ScrollMapEventHandler {.discardable.}
 method process*(this: ScrollMapEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/layer/event/ScrollMapEventListenerInterface as ScrollMapEventListenerInterfaceModule
 export ScrollMapEventListenerInterfaceModule
 import org/allbinary/layer/event/ScrollMapEvent as ScrollMapEventModule
@@ -47,8 +48,10 @@ proc `SINGLETON=`*(t: typedesc[ScrollMapEventHandler], value: ScrollMapEventHand
     ScrollMapEventHandler_SINGLETONSet = true
     ScrollMapEventHandler_SINGLETONValue = value
 
+
 proc initScrollMapEventHandler*(this: ScrollMapEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newScrollMapEventHandler*(): ScrollMapEventHandler =
@@ -61,6 +64,12 @@ proc getInstance*(t: typedesc[ScrollMapEventHandler]): ScrollMapEventHandler {.d
 method process*(this: ScrollMapEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let scrollMapEventListenerInterface: ScrollMapEventListenerInterface = (ScrollMapEventListenerInterface(JObject(eventListenerInterface)))
         scrollMapEventListenerInterface.onMoveEvent(ScrollMapEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckScrollMapEventHandler() {.used.} =
+        discard ScrollMapEventHandler.getInstance()
+        discard ScrollMapEventHandler.SINGLETON
+
 
 when declared(newScrollMapEventHandlerHook0):
     newScrollMapEventHandlerHook0 = proc (): BasicEventHandler = newScrollMapEventHandler()

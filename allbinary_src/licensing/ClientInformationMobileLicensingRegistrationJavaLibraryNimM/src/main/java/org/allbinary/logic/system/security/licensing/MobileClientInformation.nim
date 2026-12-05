@@ -1,62 +1,92 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformation as AbeClientInformationModule
+export AbeClientInformationModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.system.security.licensing.AbeClientInformation import AbeClientInformation
+type
+    MobileClientInformation* = ref object of AbeClientInformation
+
+proc newMobileClientInformation*(name: string, version: string, specialName: string, shortName: string): MobileClientInformation
+proc initMobileClientInformation*(this: MobileClientInformation, name: string, version: string, specialName: string, shortName: string)
+method toHashtable*(this: MobileClientInformation): ABHashtable {.discardable.}
+
+var MobileClientInformation_DESCValue: string
+var MobileClientInformation_DESCSet = false
+proc DESC*(t: typedesc[MobileClientInformation]): string =
+    if not MobileClientInformation_DESCSet:
+        MobileClientInformation_DESCSet = true
+        MobileClientInformation_DESCValue = "Mobile"
+    MobileClientInformation_DESCValue
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/system/security/licensing/registration/RegistrationConfiguration as RegistrationConfigurationModule
+export RegistrationConfigurationModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/system/security/licensing/PartnerIdentifierFileUtil as PartnerIdentifierFileUtilModule
+export PartnerIdentifierFileUtilModule
+
+var MobileClientInformation_ANDROID_DESCValue: string
+var MobileClientInformation_ANDROID_DESCSet = false
+proc ANDROID_DESC*(t: typedesc[MobileClientInformation]): string =
+    if not MobileClientInformation_ANDROID_DESCSet:
+        MobileClientInformation_ANDROID_DESCSet = true
+        MobileClientInformation_ANDROID_DESCValue = jstr("Android") & jstr(MobileClientInformation.DESC)
+    MobileClientInformation_ANDROID_DESCValue
 
 
-class MobileClientInformation(AbeClientInformation):
-    DESC: str = "Mobile"
-    ANDROID_DESC: str = None
-    
-
-    def __init__(self, name: str, version: str, specialName: str, shortName: str) -> None:
-        from org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil import PartnerIdentifierFileUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        super().__init__(name, version, str(StringMaker().append(specialName).append(CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get())), shortName)
-        string: str = self.getSpecialName()
-        number: str = string[len(string) - 1:]
-        if Integer.getInteger(number) is None:
-            self.setHardSale(False)
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        if self.isHardSale():
-            self.logUtil.putF("Use Hard Coded Selling", self, commonStrings.CONSTRUCTOR)
+proc initMobileClientInformation*(this: MobileClientInformation, name: string, version: string, specialName: string, shortName: string) =
+        initAbeClientInformation(this, name, version, newStringMaker().append(specialName).append(CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get()).toString(), shortName)
+        let string: string = this.getSpecialName()
+        let number: string = jSubstring(string, jLength(string) -% 1)
+        if (jIsNil(Integer.getInteger(number))):
+            this.setHardSale(false)
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        if this.isHardSale():
+            this.logUtil.putF("Use Hard Coded Selling", this, commonStrings.CONSTRUCTOR)
+            discard
         else:
-            self.logUtil.putF("Don't Use Hard Coded Selling", self, commonStrings.CONSTRUCTOR)
-    
+            this.logUtil.putF("Don't Use Hard Coded Selling", this, commonStrings.CONSTRUCTOR)
 
-    def toHashtable(self) -> ABHashtable[object, object]:
-        from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
-        from org.allbinary.util.ABHashtable import ABHashtable
-        hashtable: ABHashtable[object, object] = super().toHashtable()
-        registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
+proc newMobileClientInformation*(name: string, version: string, specialName: string, shortName: string): MobileClientInformation =
+    result = MobileClientInformation()
+    initMobileClientInformation(result, name, version, specialName, shortName)
+
+method toHashtable*(this: MobileClientInformation): ABHashtable {.discardable.} =
+        let hashtable: ABHashtable = procCall AbeClientInformation(this).toHashtable()
+        let registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
         hashtable.put(registrationConfiguration.NAME, registrationConfiguration.getRegistrationCode())
         return hashtable
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
+
+when defined(jStaticCheck):
+    proc jStaticCheckMobileClientInformation() {.used.} =
+        discard MobileClientInformation.ANDROID_DESC
 
 
-def _MobileClientInformation_ANDROID_DESC() -> object:
-    return "Android" + str(MobileClientInformation.DESC)
-
-lazy_static(MobileClientInformation, "ANDROID_DESC", _MobileClientInformation_ANDROID_DESC)
+when declared(newMobileClientInformationHook4):
+    newMobileClientInformationHook4 = proc (name: string, version: string, specialName: string, shortName: string): AbeClientInformation = newMobileClientInformation(name, version, specialName, shortName)
 

@@ -25,6 +25,9 @@ export EventListenerInterfaceModule
 type
     GameMidletEventListener* = ref object of EventListenerInterface
 
+proc newGameMidletEventListener*(): GameMidletEventListener = GameMidletEventListener()
+
+
 
 method onGameEnd*(this: GameMidletEventListener, eventObject: AllBinaryEventObject) {.base.} =
         raise newJException("AbstractMethodError", "onGameEnd")

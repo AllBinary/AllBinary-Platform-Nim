@@ -20,6 +20,7 @@ proc initNullRotationAnimation*(this: NullRotationAnimation, angleInfo: AngleInf
 proc createTotalAngle*(t: typedesc[NullRotationAnimation], angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): NullRotationAnimation {.discardable.}
 proc createQuarter*(t: typedesc[NullRotationAnimation], animationBehavior: AnimationBehavior): NullRotationAnimation {.discardable.}
 method getAnimationSize*(this: NullRotationAnimation): int32 {.discardable.}
+
 import org/allbinary/math/AngleFactory as AngleFactoryModule
 export AngleFactoryModule
 
@@ -39,6 +40,12 @@ proc newNullRotationAnimation*(angleInfo: AngleInfo, circularIndexUtil: Circular
 
 method getAnimationSize*(this: NullRotationAnimation): int32 {.discardable.} =
         return 0
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullRotationAnimation() {.used.} =
+        discard NullRotationAnimation.createTotalAngle(default(AngleInfo), default(int16), default(AnimationBehavior))
+        discard NullRotationAnimation.createQuarter(default(AnimationBehavior))
+
 
 when declared(newNullRotationAnimationHook3):
     newNullRotationAnimationHook3 = proc (angleInfo: AngleInfo, circularIndexUtil: CircularIndexUtil, animationBehavior: AnimationBehavior): RotationAnimation = newNullRotationAnimation(angleInfo, circularIndexUtil, animationBehavior)

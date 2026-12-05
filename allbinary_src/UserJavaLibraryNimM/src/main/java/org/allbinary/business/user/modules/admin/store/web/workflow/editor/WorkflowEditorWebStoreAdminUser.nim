@@ -1,51 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin.store.web.workflow.editor
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/modules/User as UserModule
+export UserModule
+import org/allbinary/logic/communication/http/request/session/WeblisketSessionInterface as WeblisketSessionInterfaceModule
+export WeblisketSessionInterfaceModule
 
-from org.allbinary.business.user.modules.User import User
+type
+    WorkflowEditorWebStoreAdminUser* = ref object of User
+
+proc newWorkflowEditorWebStoreAdminUser*(): WorkflowEditorWebStoreAdminUser
+proc newWorkflowEditorWebStoreAdminUser*(userHashMap: HashMap): WorkflowEditorWebStoreAdminUser
+proc initWorkflowEditorWebStoreAdminUser*(this: WorkflowEditorWebStoreAdminUser)
+proc initWorkflowEditorWebStoreAdminUser*(this: WorkflowEditorWebStoreAdminUser, userHashMap: HashMap)
+method validateSession*(this: WorkflowEditorWebStoreAdminUser, weblisketSession: WeblisketSessionInterface)
+method updateSession*(this: WorkflowEditorWebStoreAdminUser, weblisketSession: WeblisketSessionInterface)
 
 
-class WorkflowEditorWebStoreAdminUser(User):
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initWorkflowEditorWebStoreAdminUser*(this: WorkflowEditorWebStoreAdminUser) =
+        initUser(this)
 
-    def _constructor0(self) -> None:
-        super().__init__()
-    
+proc newWorkflowEditorWebStoreAdminUser*(): WorkflowEditorWebStoreAdminUser =
+    result = WorkflowEditorWebStoreAdminUser()
+    initWorkflowEditorWebStoreAdminUser(result)
 
-    def _constructor1(self, userHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__(userHashMap)
-    
+proc initWorkflowEditorWebStoreAdminUser*(this: WorkflowEditorWebStoreAdminUser, userHashMap: HashMap) =
+        initUser(this, userHashMap)
 
-    def validateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        super().validateSession(weblisketSession)
-        self.updateSession(weblisketSession)
-    
+proc newWorkflowEditorWebStoreAdminUser*(userHashMap: HashMap): WorkflowEditorWebStoreAdminUser =
+    result = WorkflowEditorWebStoreAdminUser()
+    initWorkflowEditorWebStoreAdminUser(result, userHashMap)
 
-    def updateSession(self, weblisketSession: WeblisketSessionInterface) -> None:
-        from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
-        weblisketSession.setStoreName(self.getPermissions())
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
+method validateSession*(this: WorkflowEditorWebStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
+        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        this.updateSession(weblisketSession)
 
+method updateSession*(this: WorkflowEditorWebStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
+        weblisketSession.setStoreName(this.getPermissions())
+
+when declared(newWorkflowEditorWebStoreAdminUserHook0):
+    newWorkflowEditorWebStoreAdminUserHook0 = proc (): User = newWorkflowEditorWebStoreAdminUser()
+
+when declared(newWorkflowEditorWebStoreAdminUserHook1):
+    newWorkflowEditorWebStoreAdminUserHook1 = proc (userHashMap: HashMap): User = newWorkflowEditorWebStoreAdminUser(userHashMap)
 

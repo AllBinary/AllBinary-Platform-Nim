@@ -23,6 +23,9 @@ export GraphicsModule
 type
     UpdateMyFontInterface* = ref object of JObject
 
+proc newUpdateMyFontInterface*(): UpdateMyFontInterface = UpdateMyFontInterface()
+
+
 
 method updateMeasurement*(this: UpdateMyFontInterface, graphics: Graphics) {.base.} =
         raise newJException("AbstractMethodError", "updateMeasurement")

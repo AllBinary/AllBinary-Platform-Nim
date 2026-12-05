@@ -23,6 +23,9 @@ export CharacterSetModule
 type
     OperatingSystemInterface* = ref object of JObject
 
+proc newOperatingSystemInterface*(): OperatingSystemInterface = OperatingSystemInterface()
+
+
 
 method getName*(this: OperatingSystemInterface): string {.base, discardable.} =
         raise newJException("AbstractMethodError", "getName")

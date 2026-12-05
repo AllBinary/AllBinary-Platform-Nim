@@ -1,54 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.cache
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/media/image/cache/BufferedImageInfo as BufferedImageInfoModule
+export BufferedImageInfoModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BufferedImageInfoFactory* = ref object of JObject
+
+proc newBufferedImageInfoFactory*(): BufferedImageInfoFactory
+proc initBufferedImageInfoFactory*(this: BufferedImageInfoFactory)
+proc getInstance*(t: typedesc[BufferedImageInfoFactory], width: int32, height: int32, `type`: int32): BufferedImageInfo {.discardable.}
+
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+
+var BufferedImageInfoFactory_hashMapValue: HashMap
+var BufferedImageInfoFactory_hashMapSet = false
+proc hashMap*(t: typedesc[BufferedImageInfoFactory]): HashMap =
+    if not BufferedImageInfoFactory_hashMapSet:
+        BufferedImageInfoFactory_hashMapSet = true
+        BufferedImageInfoFactory_hashMapValue = StdUtil.getInstance().createHashMap()
+    BufferedImageInfoFactory_hashMapValue
+proc `hashMap=`*(t: typedesc[BufferedImageInfoFactory], value: HashMap) =
+    BufferedImageInfoFactory_hashMapSet = true
+    BufferedImageInfoFactory_hashMapValue = value
 
 
-class BufferedImageInfoFactory:
-    hashMap: HashMap = None
-    
+proc initBufferedImageInfoFactory*(this: BufferedImageInfoFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newBufferedImageInfoFactory*(): BufferedImageInfoFactory =
+    result = BufferedImageInfoFactory()
+    initBufferedImageInfoFactory(result)
 
-    @staticmethod
-    def getInstance(width: int, height: int, type_: int) -> BufferedImageInfo:
-        from org.allbinary.media.image.cache.BufferedImageInfo import BufferedImageInfo
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringbuffer: StringMaker = StringMaker()
+proc getInstance*(t: typedesc[BufferedImageInfoFactory], width: int32, height: int32, `type`: int32): BufferedImageInfo {.discardable.} =
+        var stringbuffer: StringMaker = newStringMaker()
         stringbuffer.appendint(width)
         stringbuffer.appendint(height)
-        stringbuffer.appendint(type_)
-        key: str = str(stringbuffer)
-        bufferedImageInfo: BufferedImageInfo = BufferedImageInfoFactory.hashMap.get(key)
-        if bufferedImageInfo is None:
-            bufferedImageInfo = BufferedImageInfo(width, height, type_)
+        stringbuffer.appendint(`type`)
+        var key: string = stringbuffer.toString()
+        var bufferedImageInfo: BufferedImageInfo = BufferedImageInfo(JObject(BufferedImageInfoFactory.hashMap.get(key)))
+        if (jIsNil(bufferedImageInfo)):
+            bufferedImageInfo = newBufferedImageInfo(width, height, `type`)
             BufferedImageInfoFactory.hashMap.put(key, bufferedImageInfo)
         return bufferedImageInfo
-# from java.util.HashMap import HashMap
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
 
+when defined(jStaticCheck):
+    proc jStaticCheckBufferedImageInfoFactory() {.used.} =
+        discard BufferedImageInfoFactory.getInstance(default(int32), default(int32), default(int32))
+        discard BufferedImageInfoFactory.hashMap
 
-def _BufferedImageInfoFactory_hashMap() -> object:
-    from java.util.HashMap import HashMap
-    from org.allbinary.logic.StdUtil import StdUtil
-    return StdUtil.getInstance().createHashMap()
-
-lazy_static(BufferedImageInfoFactory, "hashMap", _BufferedImageInfoFactory_hashMap)
 

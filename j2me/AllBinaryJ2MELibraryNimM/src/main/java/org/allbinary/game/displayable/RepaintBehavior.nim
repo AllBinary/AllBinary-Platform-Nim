@@ -33,6 +33,7 @@ proc newRepaintBehavior*(): RepaintBehavior
 proc getInstance*(t: typedesc[RepaintBehavior]): RepaintBehavior {.discardable.}
 method repaint*(this: RepaintBehavior, canvas: Canvas) {.base.}
 method onChangeRepaint*(this: RepaintBehavior, canvas: Canvas) {.base.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
@@ -49,6 +50,7 @@ proc instance*(t: typedesc[RepaintBehavior]): RepaintBehavior =
         RepaintBehavior_instanceSet = true
         RepaintBehavior_instanceValue = newRepaintBehavior()
     RepaintBehavior_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRepaintBehavior(this: RepaintBehavior) =
@@ -74,7 +76,14 @@ method onChangeRepaint*(this: RepaintBehavior, canvas: Canvas) {.base.} =
         let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
         if features.isFeature(openGLFeatureFactory.OPENGL):
             DisplayInfoSingleton.getInstance().process()
+            discard
         else:
             let thread: JThread = newJThread(newRepaintRunnable(canvas), this.NAME)
             thread.start()
+
+when defined(jStaticCheck):
+    proc jStaticCheckRepaintBehavior() {.used.} =
+        discard RepaintBehavior.getInstance()
+        discard RepaintBehavior.instance
+
 

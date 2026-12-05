@@ -46,6 +46,7 @@ method paint*(this: SpecialGameInput, graphics: Graphics)
 method paintThreed*(this: SpecialGameInput, graphics: Graphics)
 
 
+
 proc initSpecialGameInput*(this: SpecialGameInput) =
     discard
 

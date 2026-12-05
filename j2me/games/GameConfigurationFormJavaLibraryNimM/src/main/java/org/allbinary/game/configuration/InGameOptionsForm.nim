@@ -32,6 +32,7 @@ type
 proc newInGameOptionsForm*(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): InGameOptionsForm
 proc initInGameOptionsForm*(this: InGameOptionsForm, commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor)
 method initCommands*(this: InGameOptionsForm, cmdListener: CommandListener)
+
 import javax/microedition/lcdui/Choice as ChoiceModule
 export ChoiceModule
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
@@ -50,6 +51,7 @@ proc DISPLAY*(t: typedesc[InGameOptionsForm]): Command =
         InGameOptionsForm_DISPLAYSet = true
         InGameOptionsForm_DISPLAYValue = newCommand("Options In Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
     InGameOptionsForm_DISPLAYValue
+
 var InGameOptionsForm_SAVEValue: Command
 var InGameOptionsForm_SAVESet = false
 proc SAVE*(t: typedesc[InGameOptionsForm]): Command =
@@ -57,6 +59,7 @@ proc SAVE*(t: typedesc[InGameOptionsForm]): Command =
         InGameOptionsForm_SAVESet = true
         InGameOptionsForm_SAVEValue = newCommand("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
     InGameOptionsForm_SAVEValue
+
 var InGameOptionsForm_DEFAULTValue: Command
 var InGameOptionsForm_DEFAULTSet = false
 proc DEFAULT*(t: typedesc[InGameOptionsForm]): Command =
@@ -64,6 +67,7 @@ proc DEFAULT*(t: typedesc[InGameOptionsForm]): Command =
         InGameOptionsForm_DEFAULTSet = true
         InGameOptionsForm_DEFAULTValue = newCommand("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
     InGameOptionsForm_DEFAULTValue
+
 
 proc initInGameOptionsForm*(this: InGameOptionsForm, commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor) =
         initCommandForm(this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
@@ -82,6 +86,13 @@ method initCommands*(this: InGameOptionsForm, cmdListener: CommandListener) =
         this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         this.addCommand(InGameOptionsForm.DEFAULT)
         this.setCommandListener(cmdListener)
+
+when defined(jStaticCheck):
+    proc jStaticCheckInGameOptionsForm() {.used.} =
+        discard InGameOptionsForm.DISPLAY
+        discard InGameOptionsForm.SAVE
+        discard InGameOptionsForm.DEFAULT
+
 
 when declared(newInGameOptionsFormHook4):
     newInGameOptionsFormHook4 = proc (commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): CommandForm = newInGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)

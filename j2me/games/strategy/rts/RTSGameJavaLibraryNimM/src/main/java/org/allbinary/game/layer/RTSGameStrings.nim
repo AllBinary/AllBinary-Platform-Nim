@@ -80,3 +80,9 @@ proc newRTSGameStrings*(): RTSGameStrings =
 proc getInstance*(t: typedesc[RTSGameStrings]): RTSGameStrings {.discardable.} =
         return RTSGameStrings.instance
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSGameStrings() {.used.} =
+        discard RTSGameStrings.getInstance()
+        discard RTSGameStrings.instance
+
+

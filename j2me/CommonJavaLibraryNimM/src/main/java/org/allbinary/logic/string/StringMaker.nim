@@ -35,6 +35,7 @@ method length*(this: StringMaker): int32 {.base, discardable.}
 method toString*(this: StringMaker): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsStringMaker(this: StringMaker) =
     
@@ -97,6 +98,7 @@ method appendboolean*(this: StringMaker, bool: bool): StringMaker {.base, discar
             this.charArray[jPostIncrement(this.currentLength)] = uint16(ord('r'))
             this.charArray[jPostIncrement(this.currentLength)] = uint16(ord('u'))
             this.charArray[jPostIncrement(this.currentLength)] = uint16(ord('e'))
+            discard
         else:
             this.ensureCapacity(this.currentLength +% 5)
             this.charArray[jPostIncrement(this.currentLength)] = uint16(ord('f'))

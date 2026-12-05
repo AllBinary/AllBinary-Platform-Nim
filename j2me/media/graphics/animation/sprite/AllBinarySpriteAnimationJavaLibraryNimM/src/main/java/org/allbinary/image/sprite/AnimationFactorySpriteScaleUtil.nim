@@ -43,6 +43,7 @@ type
 proc newAnimationFactorySpriteScaleUtil*(): AnimationFactorySpriteScaleUtil
 proc getInstance*(t: typedesc[AnimationFactorySpriteScaleUtil]): AnimationFactorySpriteScaleUtil {.discardable.}
 method createImage*(this: AnimationFactorySpriteScaleUtil, image: Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Sprite {.base, discardable.}
+
 import org/allbinary/game/layer/SpriteFactory as SpriteFactoryModule
 export SpriteFactoryModule
 import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
@@ -55,6 +56,7 @@ proc instance*(t: typedesc[AnimationFactorySpriteScaleUtil]): AnimationFactorySp
         AnimationFactorySpriteScaleUtil_instanceSet = true
         AnimationFactorySpriteScaleUtil_instanceValue = newAnimationFactorySpriteScaleUtil()
     AnimationFactorySpriteScaleUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAnimationFactorySpriteScaleUtil(this: AnimationFactorySpriteScaleUtil) =
@@ -85,24 +87,31 @@ method createImage*(this: AnimationFactorySpriteScaleUtil, image: Image, width: 
             if (scaleX == 1.0'f32 and scaleY == 1.0'f32) or (scaleX == 0.0'f32 or scaleY == 0.0'f32):
                 scaledImage = this.openGLUtil.addImage(image)
                 sprite = spriteFactory.createSprite(scaledImage, width, height)
+                discard
             else:
                 if this.openGLESImageExclusionUtil.isCustomScaling(image):
-                    let width2: int32 = this.j2seMath.round(float32((scaleWidth)) - 0.5'f32)
-                    let height2: int32 = this.j2seMath.round(float32((scaleHeight)) - 0.5'f32)
+                    let width2: int32 = this.j2seMath.round(float32(float32((scaleWidth))) - 0.5'f32)
+                    let height2: int32 = this.j2seMath.round(float32(float32((scaleHeight))) - 0.5'f32)
                     let multiplesOf16Width: int32 = width2 div 16
                     let by16Width: int32 = multiplesOf16Width *% 16
-                    scaleX = (float32(by16Width)) / float32(width)
+                    scaleX = (float32(by16Width)) / float32(float32(width))
                     let multiplesOf16Height: int32 = height2 div 16
                     let by16Height: int32 = multiplesOf16Height *% 16
-                    scaleY = (float32(by16Height)) / float32(height)
+                    scaleY = (float32(by16Height)) / float32(float32(height))
                     if scaleWidth < width:
                         scaleX = scaleX * 2.35'f32
                     if scaleHeight < height:
                         scaleY = scaleY * 2.35'f32
                 scaledImage = this.imageScaleUtil.createImage2(this.imageCache, image, scaleX, 1.0'f32, scaleY, 1.0'f32, true)
-                sprite = spriteFactory.createSprite(scaledImage, jToInt32(float64((float32(width) * scaleX))), jToInt32(float64((float32(height) * scaleY))))
+                sprite = spriteFactory.createSprite(scaledImage, jToInt32(float64((float32(float32(width)) * scaleX))), jToInt32(float64((float32(float32(height)) * scaleY))))
         else:
             scaledImage = this.openGLUtil.addImage(image)
             sprite = spriteFactory.createSprite(scaledImage, width, height)
         return sprite
+
+when defined(jStaticCheck):
+    proc jStaticCheckAnimationFactorySpriteScaleUtil() {.used.} =
+        discard AnimationFactorySpriteScaleUtil.getInstance()
+        discard AnimationFactorySpriteScaleUtil.instance
+
 

@@ -59,6 +59,7 @@ method update*(this: HighScoreTextBox)
 method paint*(this: HighScoreTextBox, graphics: Graphics)
 method saveHighScore*(this: HighScoreTextBox) {.base.}
 method submit*(this: HighScoreTextBox)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import javax/microedition/lcdui/TextField as TextFieldModule
@@ -121,6 +122,7 @@ method close*(this: HighScoreTextBox) =
         this.update()
         if this.submitted:
             this.highScoreUtil.saveHighScore()
+            discard
         else:
             discard
         this.paintable = NullPaintable.getInstance()

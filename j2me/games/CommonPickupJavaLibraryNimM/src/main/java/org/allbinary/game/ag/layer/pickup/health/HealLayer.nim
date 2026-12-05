@@ -34,6 +34,7 @@ proc newHealLayer*(): HealLayer
 proc initHealLayer*(this: HealLayer)
 method paint*(this: HealLayer, graphics: Graphics)
 method visit*(this: HealLayer, healthInterface: HealthInterface)
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/Rectangle as RectangleModule
@@ -57,6 +58,7 @@ method paint*(this: HealLayer, graphics: Graphics) =
 method visit*(this: HealLayer, healthInterface: HealthInterface) =
         if healthInterface.isAlive():
             healthInterface.healMax()
+            discard
         else:
             this.logUtil.putF("Heal attempt on dead: Does not currently occur", this, "visit")
 

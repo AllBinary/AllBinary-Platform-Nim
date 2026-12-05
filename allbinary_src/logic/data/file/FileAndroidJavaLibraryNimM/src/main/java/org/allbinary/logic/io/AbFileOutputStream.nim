@@ -1,97 +1,104 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/FileNotFoundException as FileNotFoundExceptionModule
+export FileNotFoundExceptionModule
+import java/io/FileOutputStream as FileOutputStreamModule
+export FileOutputStreamModule
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import java/io/OutputStream as OutputStreamModule
+export OutputStreamModule
+import java/nio/channels/FileChannel as FileChannelModule
+export FileChannelModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
 
-from java.io.OutputStream import OutputStream
+type
+    AbFileOutputStream* = ref object of OutputStream
+        fileOutputStream*: FileOutputStream
+
+proc newAbFileOutputStream*(fileOutputStream: FileOutputStream): AbFileOutputStream
+proc initAbFileOutputStream*(this: AbFileOutputStream, fileOutputStream: FileOutputStream)
+proc createFromAbFile*(t: typedesc[AbFileOutputStream], file: AbFile): AbFileOutputStream {.discardable.}
+proc createFromAbFileAppend*(t: typedesc[AbFileOutputStream], file: AbFile, append: bool): AbFileOutputStream {.discardable.}
+proc createFromFilePath*(t: typedesc[AbFileOutputStream], name: string): AbFileOutputStream {.discardable.}
+proc createFromFilePathAppend*(t: typedesc[AbFileOutputStream], name: string, append: bool): AbFileOutputStream {.discardable.}
+method close*(this: AbFileOutputStream)
+method getChannel*(this: AbFileOutputStream): FileChannel {.discardable.}
+method write*(this: AbFileOutputStream, buffer: JArray[int8])
+method write*(this: AbFileOutputStream, buffer: JArray[int8], offset: int32, count: int32)
+method write*(this: AbFileOutputStream, b: int32)
+
+import org/allbinary/logic/io/file/AbFileNativeUtil as AbFileNativeUtilModule
+export AbFileNativeUtilModule
 
 
-class AbFileOutputStream(OutputStream):
-
-    def _init_fields(self) -> None:
-        from java.io.FileOutputStream import FileOutputStream
-        self.fileOutputStream: FileOutputStream = None
+# Java field initializers run after the base initializer
+proc initFieldsAbFileOutputStream(this: AbFileOutputStream) =
     
+    discard
 
-    # throws FileNotFoundException
-    @staticmethod
-    def createFromAbFile(file: AbFile) -> AbFileOutputStream:
-        from java.io.FileOutputStream import FileOutputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
-        return AbFileOutputStream(FileOutputStream(AbFileNativeUtil.get(file)))
-    
+proc createFromAbFile*(t: typedesc[AbFileOutputStream], file: AbFile): AbFileOutputStream {.discardable.} =
+        return newAbFileOutputStream(newFileOutputStream(AbFileNativeUtil.get(file)))
 
-    # throws FileNotFoundException
-    @staticmethod
-    def createFromAbFileAppend(file: AbFile, append: bool) -> AbFileOutputStream:
-        from java.io.FileOutputStream import FileOutputStream
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        return AbFileOutputStream(FileOutputStream(file.getPath()))
-    
+proc createFromAbFileAppend*(t: typedesc[AbFileOutputStream], file: AbFile, append: bool): AbFileOutputStream {.discardable.} =
+        return newAbFileOutputStream(newFileOutputStream(file.getPath()))
 
-    # throws FileNotFoundException
-    @staticmethod
-    def createFromFilePath(name: str) -> AbFileOutputStream:
-        from java.io.FileOutputStream import FileOutputStream
-        return AbFileOutputStream(FileOutputStream(name))
-    
+proc createFromFilePath*(t: typedesc[AbFileOutputStream], name: string): AbFileOutputStream {.discardable.} =
+        return newAbFileOutputStream(newFileOutputStream(name))
 
-    # throws FileNotFoundException
-    @staticmethod
-    def createFromFilePathAppend(name: str, append: bool) -> AbFileOutputStream:
-        from java.io.FileOutputStream import FileOutputStream
-        return AbFileOutputStream(FileOutputStream(name))
-    
+proc createFromFilePathAppend*(t: typedesc[AbFileOutputStream], name: string, append: bool): AbFileOutputStream {.discardable.} =
+        return newAbFileOutputStream(newFileOutputStream(name))
 
-    def __init__(self, fileOutputStream: FileOutputStream) -> None:
-        from java.io.FileOutputStream import FileOutputStream
-        super().__init__()
-        self._init_fields()
-        self.fileOutputStream = fileOutputStream
-    
+proc initAbFileOutputStream*(this: AbFileOutputStream, fileOutputStream: FileOutputStream) =
+        when declared(initOutputStream): initOutputStream(this)
+        this.initFieldsAbFileOutputStream()
+        this.fileOutputStream = fileOutputStream
 
-    # throws IOException
-    def close(self) -> None:
-        self.fileOutputStream.close()
-    
+proc newAbFileOutputStream*(fileOutputStream: FileOutputStream): AbFileOutputStream =
+    result = AbFileOutputStream()
+    initAbFileOutputStream(result, fileOutputStream)
 
-    def getChannel(self) -> FileChannel:
-        return self.fileOutputStream.getChannel()
-    
+method close*(this: AbFileOutputStream) =
+        this.fileOutputStream.close()
 
-    # throws IOException
-    def write(self, buffer: list[int]) -> None:
-        self.fileOutputStream.write(buffer)
-    
+method getChannel*(this: AbFileOutputStream): FileChannel {.discardable.} =
+        return this.fileOutputStream.getChannel()
 
-    # throws IOException
-    # Java overloaded method: Python keeps the last definition
-    def write(self, buffer: list[int], offset: int, count: int) -> None:
-        self.fileOutputStream.write(buffer, offset, count)
-    
+method write*(this: AbFileOutputStream, buffer: JArray[int8]) =
+        this.fileOutputStream.write(buffer)
 
-    # throws IOException
-    # Java overloaded method: Python keeps the last definition
-    def write(self, b: int) -> None:
-        self.fileOutputStream.write(b)
-# from java.io.FileNotFoundException import FileNotFoundException
-# from java.io.FileOutputStream import FileOutputStream
-# from java.io.IOException import IOException
-# from java.nio.channels.FileChannel import FileChannel
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
+method write*(this: AbFileOutputStream, buffer: JArray[int8], offset: int32, count: int32) =
+        this.fileOutputStream.write(buffer, offset, count)
 
+method write*(this: AbFileOutputStream, b: int32) =
+        this.fileOutputStream.write(b)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbFileOutputStream() {.used.} =
+        discard AbFileOutputStream.createFromAbFile(default(AbFile))
+        discard AbFileOutputStream.createFromAbFileAppend(default(AbFile), default(bool))
+        discard AbFileOutputStream.createFromFilePath(default(string))
+        discard AbFileOutputStream.createFromFilePathAppend(default(string), default(bool))
+
+
+when declared(newAbFileOutputStreamHook1):
+    newAbFileOutputStreamHook1 = proc (fileOutputStream: FileOutputStream): OutputStream = newAbFileOutputStream(fileOutputStream)
 

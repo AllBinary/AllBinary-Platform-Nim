@@ -24,6 +24,7 @@ type
 proc newGameKeyUtil*(): GameKeyUtil
 method isDirectionKey*(this: GameKeyUtil, key: int32): bool {.base, discardable.}
 proc getInstance*(t: typedesc[GameKeyUtil]): GameKeyUtil {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[GameKeyUtil]): GameKeyUtil =
         GameKeyUtil_instanceSet = true
         GameKeyUtil_instanceValue = newGameKeyUtil()
     GameKeyUtil_instanceValue
+
 
 proc initGameKeyUtil*(this: GameKeyUtil) =
     discard
@@ -50,4 +52,10 @@ method isDirectionKey*(this: GameKeyUtil, key: int32): bool {.base, discardable.
 
 proc getInstance*(t: typedesc[GameKeyUtil]): GameKeyUtil {.discardable.} =
         return GameKeyUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameKeyUtil() {.used.} =
+        discard GameKeyUtil.getInstance()
+        discard GameKeyUtil.instance
+
 

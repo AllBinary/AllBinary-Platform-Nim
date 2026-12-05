@@ -48,6 +48,7 @@ proc createHealthIncludingLifeBar*(t: typedesc[HealthIncludingLifeBar], layerInt
 method onHealthChange*(this: HealthIncludingLifeBar)
 method paint*(this: HealthIncludingLifeBar, graphics: Graphics)
 method paintThreed*(this: HealthIncludingLifeBar, graphics: Graphics)
+
 import org/allbinary/game/health/HealthBarTwodAnimation as HealthBarTwodAnimationModule
 export HealthBarTwodAnimationModule
 
@@ -85,6 +86,11 @@ method paint*(this: HealthIncludingLifeBar, graphics: Graphics) =
 
 method paintThreed*(this: HealthIncludingLifeBar, graphics: Graphics) =
         this.animationInterface.paintThreedXYZ(graphics, 0, 0, 0)
+
+when defined(jStaticCheck):
+    proc jStaticCheckHealthIncludingLifeBar() {.used.} =
+        discard HealthIncludingLifeBar.createHealthIncludingLifeBar(default(AllBinaryLayer), default(Life), default(Health), default(int32), default(int32))
+
 
 when declared(newHealthIncludingLifeBarHook5):
     newHealthIncludingLifeBarHook5 = proc (layerInterface: AllBinaryLayer, life: Life, healthInterface: Health, animationInterface: HealthBarAnimation, direction: int32): Paintable = newHealthIncludingLifeBar(layerInterface, life, healthInterface, animationInterface, direction)

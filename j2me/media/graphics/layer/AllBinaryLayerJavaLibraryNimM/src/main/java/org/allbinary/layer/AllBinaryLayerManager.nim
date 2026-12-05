@@ -46,6 +46,7 @@ method appendProcessors*(this: AllBinaryLayerManager, layerInterface: AllBinaryL
 method remove*(this: AllBinaryLayerManager, layerInterface: AllBinaryLayer)
 method process*(this: AllBinaryLayerManager) {.base.}
 method cleanup*(this: AllBinaryLayerManager)
+
 import org/allbinary/layer/LayerManagerNoDebug as LayerManagerNoDebugModule
 export LayerManagerNoDebugModule
 

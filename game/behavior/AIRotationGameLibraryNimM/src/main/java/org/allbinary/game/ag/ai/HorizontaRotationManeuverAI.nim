@@ -55,6 +55,7 @@ method reverse*(this: HorizontaRotationManeuverAI) {.base.}
 method accelerate*(this: HorizontaRotationManeuverAI) {.base.}
 method drop*(this: HorizontaRotationManeuverAI) {.base.}
 method getId*(this: HorizontaRotationManeuverAI): int32 {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/ai/ArtificialIntelligence as ArtificialIntelligenceModule
@@ -124,6 +125,7 @@ method processAI*(this: HorizontaRotationManeuverAI, allBinaryLayerManager: AllB
         this.circularIndexUtil.next()
         if frame == angleIncrementInfo.LEFT_FRAME.intValue():
             jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM0))
+            discard
         elif frame == angleIncrementInfo.RIGHT_FRAME.intValue():
             jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_POUND))
 
@@ -135,6 +137,7 @@ method reverse*(this: HorizontaRotationManeuverAI) {.base.} =
             let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = RotationAnimationInterfaceCompositeInterface(JObject(this.getOwnerLayerInterface()))
             rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue())
             this.baseVelocityInterface.zero()
+            discard
         elif frame == angleIncrementInfo.RIGHT_FRAME.intValue():
             let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = RotationAnimationInterfaceCompositeInterface(JObject(this.getOwnerLayerInterface()))
             rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.LEFT_FRAME.intValue())
@@ -150,8 +153,9 @@ method drop*(this: HorizontaRotationManeuverAI) {.base.} =
         var y: int32 = ownerLayerInterface.getYP()
         if ownerLayerInterface.getY2() +% ownerLayerInterface.getHeight() > displayInfo.getLastHeight():
             y = 0
+            discard
         else:
-            y = y +% ownerLayerInterface.getHeight() +% 1
+            y = y +% (ownerLayerInterface.getHeight() +% 1)
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
 
 method getId*(this: HorizontaRotationManeuverAI): int32 {.discardable.} =

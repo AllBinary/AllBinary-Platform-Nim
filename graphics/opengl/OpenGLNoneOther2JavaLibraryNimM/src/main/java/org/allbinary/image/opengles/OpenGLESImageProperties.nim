@@ -34,6 +34,7 @@ type
 proc newOpenGLESImageProperties*(): OpenGLESImageProperties
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESImageProperties(this: OpenGLESImageProperties) =
     this.textureID = -1

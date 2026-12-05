@@ -30,6 +30,7 @@ proc newLayerCollisionUtil*(): LayerCollisionUtil
 proc initLayerCollisionUtil*(this: LayerCollisionUtil)
 proc getInstance*(t: typedesc[LayerCollisionUtil]): LayerCollisionUtil {.discardable.}
 method isCollision*(this: LayerCollisionUtil, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
@@ -49,6 +50,7 @@ proc instance*(t: typedesc[LayerCollisionUtil]): LayerCollisionUtil =
         LayerCollisionUtil_instanceValue = newLayerCollisionUtil()
     LayerCollisionUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLayerCollisionUtil(this: LayerCollisionUtil) =
     
@@ -63,6 +65,7 @@ proc initLayerCollisionUtil*(this: LayerCollisionUtil) =
         var gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()
         if OpenGLFeatureUtil.getInstance().isAnyThreed() and (not features.isFeature(gameFeatureFactory.COLLISIONS_FORCED_TWO_DIMENSIONAL)):
             this.collisionProcessor = newCollisionThreedProcessor()
+            discard
         else:
             this.collisionProcessor = newCollision2DProcessor()
 
@@ -72,4 +75,10 @@ proc newLayerCollisionUtil*(): LayerCollisionUtil =
 
 method isCollision*(this: LayerCollisionUtil, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.base, discardable.} =
         return this.collisionProcessor.isCollision(myLayer, myLayer2)
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayerCollisionUtil() {.used.} =
+        discard LayerCollisionUtil.getInstance()
+        discard LayerCollisionUtil.instance
+
 

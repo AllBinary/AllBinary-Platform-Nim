@@ -25,6 +25,7 @@ type
 
 proc newTouchButtonsBuilderFactory*(): TouchButtonsBuilderFactory
 method getInstance*(this: TouchButtonsBuilderFactory): BaseTouchInput {.base, discardable.}
+
 import org/allbinary/input/motion/button/NoButtonsTouchInputFactory as NoButtonsTouchInputFactoryModule
 export NoButtonsTouchInputFactoryModule
 
@@ -36,6 +37,7 @@ proc NO_TOUCH_BUTTON_BUILDER_FACTORY*(t: typedesc[TouchButtonsBuilderFactory]): 
         TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue = newTouchButtonsBuilderFactory()
     TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue
 
+
 proc initTouchButtonsBuilderFactory*(this: TouchButtonsBuilderFactory) =
     discard
 
@@ -45,4 +47,9 @@ proc newTouchButtonsBuilderFactory*(): TouchButtonsBuilderFactory =
 
 method getInstance*(this: TouchButtonsBuilderFactory): BaseTouchInput {.base, discardable.} =
         return NoButtonsTouchInputFactory.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonsBuilderFactory() {.used.} =
+        discard TouchButtonsBuilderFactory.NO_TOUCH_BUTTON_BUILDER_FACTORY
+
 

@@ -1,70 +1,81 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/platform/graphics/PlatformBitmapBase as PlatformBitmapBaseModule
+export PlatformBitmapBaseModule
 
-from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
+type
+    OpenGLBitmap* = ref object of PlatformBitmapBase
+        image*: Image
+
+proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap
+proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject)
+method getImage*(this: OpenGLBitmap): Image {.discardable.}
+method getDepth*(this: OpenGLBitmap): int32 {.base, discardable.}
+method getPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.}
+method setPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.}
+method getWidth*(this: OpenGLBitmap): int32 {.discardable.}
+method getHeight*(this: OpenGLBitmap): int32 {.discardable.}
+method recycle*(this: OpenGLBitmap) {.base.}
+
+import org/allbinary/DisposalUtil as DisposalUtilModule
+export DisposalUtilModule
+import org/microemu/device/swt/SwtImmutableImage as SwtImmutableImageModule
+export SwtImmutableImageModule
+import org/microemu/device/swt/SwtMutableImage as SwtMutableImageModule
+export SwtMutableImageModule
 
 
-class OpenGLBitmap(PlatformBitmapBase):
-
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.image: Image = None
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLBitmap(this: OpenGLBitmap) =
     
+    discard
 
-    def __init__(self, bitmap: object) -> None:
-        from javax.microedition.lcdui.Image import Image
-        super().__init__()
-        self._init_fields()
-        self.image = bitmap
-    
+proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject) =
+        initPlatformBitmapBase(this)
+        this.initFieldsOpenGLBitmap()
+        this.image = Image(JObject(bitmap))
 
-    def getImage(self) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        return self.image
-    
+proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap =
+    result = OpenGLBitmap()
+    initOpenGLBitmap(result, bitmap)
 
-    def getDepth(self) -> int:
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        if self.image.isMutable():
-            mutableImage: SwtMutableImage = self.image
+method getImage*(this: OpenGLBitmap): Image {.discardable.} =
+        return this.image
+
+method getDepth*(this: OpenGLBitmap): int32 {.base, discardable.} =
+        if this.image.isMutable():
+            let mutableImage: SwtMutableImage = SwtMutableImage(JObject(this.image))
             return mutableImage.getDepth()
         else:
-            immutableImage: SwtImmutableImage = self.image
+            let immutableImage: SwtImmutableImage = SwtImmutableImage(JObject(this.image))
             return immutableImage.getDepth()
-    
 
-    def getPixels(self, pixels: list[int], offset: int, stride: int, x: int, y: int, width: int, height: int) -> None:
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        if self.image.isMutable():
-            mutableImage: SwtMutableImage = self.image
+method getPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.} =
+        if this.image.isMutable():
+            let mutableImage: SwtMutableImage = SwtMutableImage(JObject(this.image))
             mutableImage.getRGB(pixels, offset, stride, x, y, width, height)
+            discard
         else:
-            immutableImage: SwtImmutableImage = self.image
+            let immutableImage: SwtImmutableImage = SwtImmutableImage(JObject(this.image))
             immutableImage.getRGB(pixels, offset, stride, x, y, width, height)
-    
 
-    def setPixels(self, pixels: list[int], offset: int, stride: int, x: int, y: int, width: int, height: int) -> None:
-        self.image.setRGB2(pixels, offset, height, x, y, width, height)
-    
+method setPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.} =
+        this.image.setRGB2(pixels, offset, height, x, y, width, height)
 
-    def getWidth(self) -> int:
-        return self.image.getWidth()
-    
+method getWidth*(this: OpenGLBitmap): int32 {.discardable.} =
+        return this.image.getWidth()
 
-    def getHeight(self) -> int:
-        return self.image.getHeight()
-    
+method getHeight*(this: OpenGLBitmap): int32 {.discardable.} =
+        return this.image.getHeight()
 
-    def recycle(self) -> None:
-        from org.allbinary.DisposalUtil import DisposalUtil
-        DisposalUtil.getInstance().disposeImage(self.image)
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.DisposalUtil import DisposalUtil
-# from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-# from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
+method recycle*(this: OpenGLBitmap) {.base.} =
+        DisposalUtil.getInstance().disposeImage(this.image)
 
+when declared(newOpenGLBitmapHook1):
+    newOpenGLBitmapHook1 = proc (bitmap: JObject): PlatformBitmapBase = newOpenGLBitmap(bitmap)
 

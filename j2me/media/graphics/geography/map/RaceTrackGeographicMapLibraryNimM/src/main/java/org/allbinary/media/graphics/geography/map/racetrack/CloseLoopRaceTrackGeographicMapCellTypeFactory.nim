@@ -52,6 +52,12 @@ proc newCloseLoopRaceTrackGeographicMapCellTypeFactory*(): CloseLoopRaceTrackGeo
     result = CloseLoopRaceTrackGeographicMapCellTypeFactory()
     initCloseLoopRaceTrackGeographicMapCellTypeFactory(result)
 
+when defined(jStaticCheck):
+    proc jStaticCheckCloseLoopRaceTrackGeographicMapCellTypeFactory() {.used.} =
+        discard CloseLoopRaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard CloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC
+
+
 when declared(newCloseLoopRaceTrackGeographicMapCellTypeFactoryHook0):
     newCloseLoopRaceTrackGeographicMapCellTypeFactoryHook0 = proc (): RaceTrackGeographicMapCellTypeFactory = newCloseLoopRaceTrackGeographicMapCellTypeFactory()
 

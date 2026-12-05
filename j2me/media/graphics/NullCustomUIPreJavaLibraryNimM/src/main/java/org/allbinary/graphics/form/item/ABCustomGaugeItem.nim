@@ -13,6 +13,7 @@ type
 
 proc newABCustomGaugeItem*(label: string, maxValue: int32, initialValue: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomGaugeItem
 proc initABCustomGaugeItem*(this: ABCustomGaugeItem, label: string, maxValue: int32, initialValue: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -26,12 +27,18 @@ proc NULL_GAUGE_ITEM*(t: typedesc[ABCustomGaugeItem]): ABCustomGaugeItem =
         ABCustomGaugeItem_NULL_GAUGE_ITEMValue = newABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, 1, 0, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE)
     ABCustomGaugeItem_NULL_GAUGE_ITEMValue
 
+
 proc initABCustomGaugeItem*(this: ABCustomGaugeItem, label: string, maxValue: int32, initialValue: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) =
         initABCustomItem(this, label, backgroundBasicColor, foregroundBasicColor)
 
 proc newABCustomGaugeItem*(label: string, maxValue: int32, initialValue: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomGaugeItem =
     result = ABCustomGaugeItem()
     initABCustomGaugeItem(result, label, maxValue, initialValue, backgroundBasicColor, foregroundBasicColor)
+
+when defined(jStaticCheck):
+    proc jStaticCheckABCustomGaugeItem() {.used.} =
+        discard ABCustomGaugeItem.NULL_GAUGE_ITEM
+
 
 when declared(newABCustomGaugeItemHook5):
     newABCustomGaugeItemHook5 = proc (label: string, maxValue: int32, initialValue: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomItem = newABCustomGaugeItem(label, maxValue, initialValue, backgroundBasicColor, foregroundBasicColor)

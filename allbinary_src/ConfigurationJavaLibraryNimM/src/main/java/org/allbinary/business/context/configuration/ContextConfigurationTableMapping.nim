@@ -1,56 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.context.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
+import org/allbinary/business/context/configuration/ContextConfigurationInterface as ContextConfigurationInterfaceModule
+export ContextConfigurationInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    ContextConfigurationTableMapping* = ref object of TableMappingInterface
+        contextConfigurationInterface*: ContextConfigurationInterface
+
+proc newContextConfigurationTableMapping*(contextConfigurationInterface: ContextConfigurationInterface): ContextConfigurationTableMapping
+proc initContextConfigurationTableMapping*(this: ContextConfigurationTableMapping, contextConfigurationInterface: ContextConfigurationInterface)
+method toHashMap*(this: ContextConfigurationTableMapping): HashMap {.discardable.}
+method getKey*(this: ContextConfigurationTableMapping): JObject {.discardable.}
+method toVector*(this: ContextConfigurationTableMapping): BasicArrayList {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/business/context/configuration/ContextConfigurationData as ContextConfigurationDataModule
+export ContextConfigurationDataModule
 
 
-class ContextConfigurationTableMapping(TableMappingInterface):
-
-    def _init_fields(self) -> None:
-        self.contextConfigurationInterface: ContextConfigurationInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsContextConfigurationTableMapping(this: ContextConfigurationTableMapping) =
     
+    discard
 
-    def __init__(self, contextConfigurationInterface: ContextConfigurationInterface) -> None:
-        self._init_fields()
-        self.contextConfigurationInterface = contextConfigurationInterface
-    
+proc initContextConfigurationTableMapping*(this: ContextConfigurationTableMapping, contextConfigurationInterface: ContextConfigurationInterface) =
+        this.initFieldsContextConfigurationTableMapping()
+        this.contextConfigurationInterface = contextConfigurationInterface
 
-    def toHashMap(self) -> HashMap:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
+proc newContextConfigurationTableMapping*(contextConfigurationInterface: ContextConfigurationInterface): ContextConfigurationTableMapping =
+    result = ContextConfigurationTableMapping()
+    initContextConfigurationTableMapping(result, contextConfigurationInterface)
+
+method toHashMap*(this: ContextConfigurationTableMapping): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
         return hashMap
-    
 
-    # throws Exception
-    def getKey(self) -> object:
-        from org.allbinary.business.context.configuration.ContextConfigurationData import ContextConfigurationData
+method getKey*(this: ContextConfigurationTableMapping): JObject {.discardable.} =
         return ContextConfigurationData.getInstance().NAME
-    
 
-    # throws Exception
-    def toVector(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        vector: BasicArrayList = BasicArrayListD()
+method toVector*(this: ContextConfigurationTableMapping): BasicArrayList {.discardable.} =
+        var vector: BasicArrayList = newBasicArrayListD()
         return vector
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-
 

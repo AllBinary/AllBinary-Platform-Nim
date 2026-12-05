@@ -177,6 +177,12 @@ method drop*(this: RaceTrackAdjacentDropCellPositionGenerator, allBinaryLayerMan
             dropCellPositionHistory.addAll(list, layerInterface)
             allBinaryLayerManager.append(layerInterface)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackAdjacentDropCellPositionGenerator() {.used.} =
+        discard RaceTrackAdjacentDropCellPositionGenerator.getInstance()
+        discard RaceTrackAdjacentDropCellPositionGenerator.SINGLETON
+
+
 when declared(newRaceTrackAdjacentDropCellPositionGeneratorHook0):
     newRaceTrackAdjacentDropCellPositionGeneratorHook0 = proc (): RaceTrackDropCellPositionGenerator = newRaceTrackAdjacentDropCellPositionGenerator()
 

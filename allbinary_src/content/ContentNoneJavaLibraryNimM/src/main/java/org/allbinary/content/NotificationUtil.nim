@@ -27,6 +27,7 @@ proc newNotificationUtil*(): NotificationUtil
 proc getInstance*(t: typedesc[NotificationUtil]): NotificationUtil {.discardable.}
 method notify*(this: NotificationUtil, command: Command, resource: string, message: string) {.base.}
 
+
 var NotificationUtil_SINGLETONValue: NotificationUtil
 var NotificationUtil_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NotificationUtil]): NotificationUtil =
@@ -34,6 +35,7 @@ proc SINGLETON*(t: typedesc[NotificationUtil]): NotificationUtil =
         NotificationUtil_SINGLETONSet = true
         NotificationUtil_SINGLETONValue = newNotificationUtil()
     NotificationUtil_SINGLETONValue
+
 
 proc initNotificationUtil*(this: NotificationUtil) =
     discard
@@ -47,4 +49,10 @@ proc getInstance*(t: typedesc[NotificationUtil]): NotificationUtil {.discardable
 
 method notify*(this: NotificationUtil, command: Command, resource: string, message: string) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNotificationUtil() {.used.} =
+        discard NotificationUtil.getInstance()
+        discard NotificationUtil.SINGLETON
+
 

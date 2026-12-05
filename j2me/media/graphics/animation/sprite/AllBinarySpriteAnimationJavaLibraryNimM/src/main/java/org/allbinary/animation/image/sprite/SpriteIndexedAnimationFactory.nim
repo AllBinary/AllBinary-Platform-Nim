@@ -47,6 +47,7 @@ proc createWH*(t: typedesc[SpriteIndexedAnimationFactory], image: Image, width: 
 method initHWH*(this: SpriteIndexedAnimationFactory) {.base.}
 method getInstance*(this: SpriteIndexedAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: SpriteIndexedAnimationFactory, animationInterface: Animation): Animation {.discardable.}
+
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/AndroidUtil as AndroidUtilModule
@@ -102,6 +103,13 @@ method getInstance*(this: SpriteIndexedAnimationFactory, instanceId: int32): Ani
 
 method getInstanceAnimation*(this: SpriteIndexedAnimationFactory, animationInterface: Animation): Animation {.discardable.} =
         return this.getInstance(0)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSpriteIndexedAnimationFactory() {.used.} =
+        discard SpriteIndexedAnimationFactory.createCWHDXY(default(Image), default(JArray[BasicColor]), default(int32), default(int32), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard SpriteIndexedAnimationFactory.createCWH(default(Image), default(JArray[BasicColor]), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard SpriteIndexedAnimationFactory.createWH(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+
 
 when declared(newSpriteIndexedAnimationFactoryHook8):
     newSpriteIndexedAnimationFactoryHook8 = proc (image: Image, basicColorArray: JArray[BasicColor], sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newSpriteIndexedAnimationFactory(image, basicColorArray, sequenceArray, width, height, dx, dy, animationBehaviorFactory)

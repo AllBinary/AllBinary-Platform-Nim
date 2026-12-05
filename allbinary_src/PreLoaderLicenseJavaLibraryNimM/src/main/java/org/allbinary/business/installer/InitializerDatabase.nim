@@ -1,247 +1,300 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.installer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Map as MapModule
+export MapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/business/installer/DynamicInitDb as DynamicInitDbModule
+export DynamicInitDbModule
+
+type
+    InitializerDatabase* = ref object of JObject
+        logUtil*: LogUtil
+        adminDbUserName*: string
+        adminDbPassword*: string
+        adminJdbcDriver*: string
+        adminSchema*: string
+        adminServer*: string
+        adminPort*: string
+        initDb*: DynamicInitDb
+
+proc newInitializerDatabase*(abeClientInformation: AbeClientInformationInterface, map: Map): InitializerDatabase
+proc newInitializerDatabase*(abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap): InitializerDatabase
+proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, map: Map)
+proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap)
+method getFormData*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, hashMap: HashMap) {.base.}
+method isJdbcDriverValid*(this: InitializerDatabase, jdbcDriverClassPathString: string): bool {.base, discardable.}
+method isValid*(this: InitializerDatabase): bool {.base, discardable.}
+method getJdbcDriverValidationInfo*(this: InitializerDatabase, jdbcDriver: string): string {.base, discardable.}
+method getInvalidInfo*(this: InitializerDatabase): string {.base, discardable.}
+method createUsers*(this: InitializerDatabase): bool {.base, discardable.}
+method createDatabases*(this: InitializerDatabase): bool {.base, discardable.}
+method createTables*(this: InitializerDatabase): bool {.base, discardable.}
+method getAdminDbUserName*(this: InitializerDatabase): string {.base, discardable.}
+method setAdminDbUserName*(this: InitializerDatabase, adminDbUserName: string) {.base.}
+method getAdminDbPassword*(this: InitializerDatabase): string {.base, discardable.}
+method setAdminDbPassword*(this: InitializerDatabase, adminDbPassword: string) {.base.}
+method getAdminJdbcDriver*(this: InitializerDatabase): string {.base, discardable.}
+method setAdminJdbcDriver*(this: InitializerDatabase, adminJdbcDriver: string) {.base.}
+method getAdminSchema*(this: InitializerDatabase): string {.base, discardable.}
+method setAdminSchema*(this: InitializerDatabase, adminSchema: string) {.base.}
+method getAdminServer*(this: InitializerDatabase): string {.base, discardable.}
+method setAdminServer*(this: InitializerDatabase, adminServer: string) {.base.}
+method getAdminPort*(this: InitializerDatabase): string {.base, discardable.}
+method setAdminPort*(this: InitializerDatabase, adminPort: string) {.base.}
+
+var InitializerDatabase_MAXDBValue: int32
+var InitializerDatabase_MAXDBSet = false
+proc MAXDB*(t: typedesc[InitializerDatabase]): int32 =
+    if not InitializerDatabase_MAXDBSet:
+        InitializerDatabase_MAXDBSet = true
+        InitializerDatabase_MAXDBValue = 30
+    InitializerDatabase_MAXDBValue
+
+var InitializerDatabase_MAXValue: int32
+var InitializerDatabase_MAXSet = false
+proc MAX*(t: typedesc[InitializerDatabase]): int32 =
+    if not InitializerDatabase_MAXSet:
+        InitializerDatabase_MAXSet = true
+        InitializerDatabase_MAXValue = 16
+    InitializerDatabase_MAXValue
+
+var InitializerDatabase_MINValue: int32
+var InitializerDatabase_MINSet = false
+proc MIN*(t: typedesc[InitializerDatabase]): int32 =
+    if not InitializerDatabase_MINSet:
+        InitializerDatabase_MINSet = true
+        InitializerDatabase_MINValue = 4
+    InitializerDatabase_MINValue
+
+var InitializerDatabase_MINPASSWORDValue: int32
+var InitializerDatabase_MINPASSWORDSet = false
+proc MINPASSWORD*(t: typedesc[InitializerDatabase]): int32 =
+    if not InitializerDatabase_MINPASSWORDSet:
+        InitializerDatabase_MINPASSWORDSet = true
+        InitializerDatabase_MINPASSWORDValue = 0
+    InitializerDatabase_MINPASSWORDValue
+
+import org/allbinary/business/init/db/DatabaseConnectionInfoInterface as DatabaseConnectionInfoInterfaceModule
+export DatabaseConnectionInfoInterfaceModule
+import org/allbinary/business/init/db/DbConnectionInfo as DbConnectionInfoModule
+export DbConnectionInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/installer/InitializerData as InitializerDataModule
+export InitializerDataModule
 
 
-
-class InitializerDatabase:
-    MAXDB: int = 30
-    MAX: int = 16
-    MIN: int = 4
-    MINPASSWORD: int = 0
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.adminDbUserName: str = None
-        self.adminDbPassword: str = None
-        self.adminJdbcDriver: str = None
-        self.adminSchema: str = None
-        self.adminServer: str = None
-        self.adminPort: str = None
-        self.initDb: DynamicInitDb = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsInitializerDatabase(this: InitializerDatabase) =
+    this.logUtil = LogUtil.getInstance()
+    this.adminDbUserName = ""
+    this.adminDbPassword = ""
+    this.adminJdbcDriver = ""
+    this.adminSchema = ""
+    this.adminServer = ""
+    this.adminPort = ""
     
+    discard
 
-    def _constructor2(self, abeClientInformation: AbeClientInformationInterface, map: Map) -> None:
-        from java.util.HashMap import HashMap
-        from java.util.Map import Map
-        from java.util.Set import Set
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        self._init_fields()
-        stringBuffer: StringMaker = StringMaker()
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        keys: Set = map.keySet()
-        keyArray: list[object] = keys.toArray()
-        size: int = len(keyArray)
-        for index in range(0, size):
-            key: str = keyArray[index]
-            values: list[str] = map.get(key)
-            hashMap.put(str(key), str(values[0]))
-            stringBuffer.delete(0, stringBuffer.length())
-            stringBuffer.append("key: ")
-            stringBuffer.append(key)
-            stringBuffer.append(" Value: ")
-            stringBuffer.append(values[0])
-            self.logUtil.putF(str(stringBuffer), self, "getFormData()")
-        self.getFormData(abeClientInformation, hashMap)
-    
+proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, map: Map) =
+        this.initFieldsInitializerDatabase()
+        let stringBuffer: StringMaker = newStringMaker()
+        let hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        let keys: Set = map.keySet()
+        let keyArray: JArray[JObject] = keys.toArray()
+        let size: int32 = keyArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                let key: string = jstr(keyArray[index])
+                let values: JArray[string] = jObjectsToStrings(map.get(key))
+                hashMap.put(jNewString(key), jNewString(values[0]))
+                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.append("key: ")
+                stringBuffer.append(key)
+                stringBuffer.append(" Value: ")
+                stringBuffer.append(values[0])
+                this.logUtil.putF(stringBuffer.toString(), this, "getFormData()")
+        this.getFormData(abeClientInformation, hashMap)
 
-    def _constructor2(self, abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        self._init_fields()
-        self.getFormData(abeClientInformation, initHashMap)
-    
+proc newInitializerDatabase*(abeClientInformation: AbeClientInformationInterface, map: Map): InitializerDatabase =
+    result = InitializerDatabase()
+    initInitializerDatabase(result, abeClientInformation, map)
 
-    def getFormData(self, abeClientInformation: AbeClientInformationInterface, hashMap: HashMap) -> None:
-        from org.allbinary.business.installer.InitializerData import InitializerData
-        from org.allbinary.business.installer.DynamicInitDb import DynamicInitDb
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-        from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap) =
+        this.initFieldsInitializerDatabase()
+        this.getFormData(abeClientInformation, initHashMap)
+
+proc newInitializerDatabase*(abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap): InitializerDatabase =
+    result = InitializerDatabase()
+    initInitializerDatabase(result, abeClientInformation, initHashMap)
+
+method getFormData*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, hashMap: HashMap) {.base.} =
         try:
-            initializerData: InitializerData = InitializerData.getInstance()
-            self.setAdminDbUserName(hashMap.get(initializerData.DBUSER))
-            self.setAdminDbPassword(hashMap.get(initializerData.DBPASSWORD))
-            self.setAdminJdbcDriver(hashMap.get(initializerData.ADMINJDBCDRIVER))
-            self.setAdminSchema(hashMap.get(initializerData.ADMINSCHEMA))
-            self.setAdminServer(hashMap.get(initializerData.ADMINSERVER))
-            self.setAdminPort(hashMap.get(initializerData.ADMINPORT))
-            dbConnectionInfo: DbConnectionInfo = DbConnectionInfo()
-            adminDbName: str = StringUtil.getInstance().EMPTY_STRING
-            dbConnectionInfo.setJdbcDriver(self.getAdminJdbcDriver())
+            var initializerData: InitializerData = InitializerData.getInstance()
+            this.setAdminDbUserName(jstr(hashMap.get(initializerData.DBUSER)))
+            this.setAdminDbPassword(jstr(hashMap.get(initializerData.DBPASSWORD)))
+            this.setAdminJdbcDriver(jstr(hashMap.get(initializerData.ADMINJDBCDRIVER)))
+            this.setAdminSchema(jstr(hashMap.get(initializerData.ADMINSCHEMA)))
+            this.setAdminServer(jstr(hashMap.get(initializerData.ADMINSERVER)))
+            this.setAdminPort(jstr(hashMap.get(initializerData.ADMINPORT)))
+            var dbConnectionInfo: DbConnectionInfo = newDbConnectionInfo()
+            var adminDbName: string = StringUtil.getInstance().EMPTY_STRING
+            dbConnectionInfo.setJdbcDriver(this.getAdminJdbcDriver())
             dbConnectionInfo.setName(adminDbName)
-            dbConnectionInfo.setUserName(self.getAdminDbUserName())
-            dbConnectionInfo.setPassword(self.getAdminDbPassword())
-            dbConnectionInfo.setSchema(self.getAdminSchema())
-            dbConnectionInfo.setServer(self.getAdminServer())
-            dbConnectionInfo.setPort(self.getAdminPort())
-            self.initDb = DynamicInitDb(abeClientInformation, dbConnectionInfo)
-        except Exception as e:
-            self.logUtil.put("Unable to get form data", self, "getFormData()", e)
-    
+            dbConnectionInfo.setUserName(this.getAdminDbUserName())
+            dbConnectionInfo.setPassword(this.getAdminDbPassword())
+            dbConnectionInfo.setSchema(this.getAdminSchema())
+            dbConnectionInfo.setServer(this.getAdminServer())
+            dbConnectionInfo.setPort(this.getAdminPort())
+            this.initDb = newDynamicInitDb(abeClientInformation, DatabaseConnectionInfoInterface(JObject(dbConnectionInfo)))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Unable to get form data", this, "getFormData()", e)
 
-    def isJdbcDriverValid(self, jdbcDriverClassPathString: str) -> bool:
-        from org.allbinary.string.CommonStrings import CommonStrings
+method isJdbcDriverValid*(this: InitializerDatabase, jdbcDriverClassPathString: string): bool {.base, discardable.} =
         try:
-            Class.forName(jdbcDriverClassPathString).newInstance()
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.IS_VALID, e)
-            return False
-    
+            jClassForName(jdbcDriverClassPathString).newInstance()
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e)
+            return false
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        isValid: bool = True
-        if not self.isJdbcDriverValid(self.adminJdbcDriver):
-            isValid = False
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil.isValidRequired(self.adminDbUserName, InitializerDatabase.MIN, InitializerDatabase.MAX):
-            isValid = False
-        if not stringValidationUtil.isValidNotRequired(self.adminDbPassword, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX):
-            isValid = False
+method isValid*(this: InitializerDatabase): bool {.base, discardable.} =
+        var isValid: bool = true
+        if (not this.isJdbcDriverValid(this.adminJdbcDriver)):
+            isValid = false
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if (not stringValidationUtil.isValidRequired(this.adminDbUserName, InitializerDatabase.MIN, InitializerDatabase.MAX)):
+            isValid = false
+        if (not stringValidationUtil.isValidNotRequired(this.adminDbPassword, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX)):
+            isValid = false
         return isValid
-    
 
-    def getJdbcDriverValidationInfo(self, jdbcDriver: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method getJdbcDriverValidationInfo*(this: InitializerDatabase, jdbcDriver: string): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("The JDBC driver (")
         stringBuffer.append(jdbcDriver)
         stringBuffer.append(") you have provided is not valid.<br/>")
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    def getInvalidInfo(self) -> str:
-        from org.allbinary.business.installer.InitializerData import InitializerData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        isValid: bool = True
-        isJdbcDriversValid: bool = True
-        stringBuffer: StringMaker = StringMaker()
-        if not self.isJdbcDriverValid(self.adminJdbcDriver):
-            isJdbcDriversValid = False
-            stringBuffer.append(self.getJdbcDriverValidationInfo(self.getAdminJdbcDriver()))
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil.isValidRequired(self.adminDbUserName, InitializerDatabase.MIN, InitializerDatabase.MAX):
-            stringBuffer.append("Admin username should be < " + str(InitializerDatabase.MAX) + " and > " + str(InitializerDatabase.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidNotRequired(self.adminDbPassword, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX):
-            stringBuffer.append("Admin password should be < " + str(InitializerDatabase.MAX) + " and > " + str(InitializerDatabase.MINPASSWORD) + " characters in length.<br />")
-        if not isJdbcDriversValid:
+method getInvalidInfo*(this: InitializerDatabase): string {.base, discardable.} =
+        var isValid: bool = true
+        var isJdbcDriversValid: bool = true
+        var stringBuffer: StringMaker = newStringMaker()
+        if (not this.isJdbcDriverValid(this.adminJdbcDriver)):
+            isJdbcDriversValid = false
+            stringBuffer.append(this.getJdbcDriverValidationInfo(this.getAdminJdbcDriver()))
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if (not stringValidationUtil.isValidRequired(this.adminDbUserName, InitializerDatabase.MIN, InitializerDatabase.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Admin username should be < ") & jstr(InitializerDatabase.MAX)) & jstr(" and > ")) & jstr(InitializerDatabase.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidNotRequired(this.adminDbPassword, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Admin password should be < ") & jstr(InitializerDatabase.MAX)) & jstr(" and > ")) & jstr(InitializerDatabase.MINPASSWORD)) & jstr(" characters in length.<br />"))
+        if (not isJdbcDriversValid):
             stringBuffer.append(InitializerData.getInstance().getJdbcDriverSolutionInfo())
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    def createUsers(self) -> bool:
+method createUsers*(this: InitializerDatabase): bool {.base, discardable.} =
         try:
-            self.initDb.addUsers()
-            return True
-        except Exception as e:
-            self.logUtil.put("Unable to Create Users", self, "createUsers()", e)
-            return False
-    
+            this.initDb.addUsers()
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Unable to Create Users", this, "createUsers()", e)
+            return false
 
-    def createDatabases(self) -> bool:
+method createDatabases*(this: InitializerDatabase): bool {.base, discardable.} =
         try:
-            self.initDb.addDatabases()
-            return True
-        except Exception as e:
-            self.logUtil.put("Unable to Create Databases", self, "createDatabases()", e)
-            return False
-    
+            this.initDb.addDatabases()
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Unable to Create Databases", this, "createDatabases()", e)
+            return false
 
-    def createTables(self) -> bool:
+method createTables*(this: InitializerDatabase): bool {.base, discardable.} =
         try:
-            self.initDb.addTables()
-            return True
-        except Exception as e:
-            self.logUtil.put("Unable to Create Tables", self, "createTables()", e)
-            return False
-    
+            this.initDb.addTables()
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Unable to Create Tables", this, "createTables()", e)
+            return false
 
-    def getAdminDbUserName(self) -> str:
-        return self.adminDbUserName
-    
+method getAdminDbUserName*(this: InitializerDatabase): string {.base, discardable.} =
+        return this.adminDbUserName
 
-    def setAdminDbUserName(self, adminDbUserName: str) -> None:
-        self.adminDbUserName = adminDbUserName
-    
+method setAdminDbUserName*(this: InitializerDatabase, adminDbUserName: string) {.base.} =
+        this.adminDbUserName = adminDbUserName
 
-    def getAdminDbPassword(self) -> str:
-        return self.adminDbPassword
-    
+method getAdminDbPassword*(this: InitializerDatabase): string {.base, discardable.} =
+        return this.adminDbPassword
 
-    def setAdminDbPassword(self, adminDbPassword: str) -> None:
-        self.adminDbPassword = adminDbPassword
-    
+method setAdminDbPassword*(this: InitializerDatabase, adminDbPassword: string) {.base.} =
+        this.adminDbPassword = adminDbPassword
 
-    def getAdminJdbcDriver(self) -> str:
-        return self.adminJdbcDriver
-    
+method getAdminJdbcDriver*(this: InitializerDatabase): string {.base, discardable.} =
+        return this.adminJdbcDriver
 
-    def setAdminJdbcDriver(self, adminJdbcDriver: str) -> None:
-        self.adminJdbcDriver = adminJdbcDriver
-    
+method setAdminJdbcDriver*(this: InitializerDatabase, adminJdbcDriver: string) {.base.} =
+        this.adminJdbcDriver = adminJdbcDriver
 
-    def getAdminSchema(self) -> str:
-        return self.adminSchema
-    
+method getAdminSchema*(this: InitializerDatabase): string {.base, discardable.} =
+        return this.adminSchema
 
-    def setAdminSchema(self, adminSchema: str) -> None:
-        self.adminSchema = adminSchema
-    
+method setAdminSchema*(this: InitializerDatabase, adminSchema: string) {.base.} =
+        this.adminSchema = adminSchema
 
-    def getAdminServer(self) -> str:
-        return self.adminServer
-    
+method getAdminServer*(this: InitializerDatabase): string {.base, discardable.} =
+        return this.adminServer
 
-    def setAdminServer(self, adminServer: str) -> None:
-        self.adminServer = adminServer
-    
+method setAdminServer*(this: InitializerDatabase, adminServer: string) {.base.} =
+        this.adminServer = adminServer
 
-    def getAdminPort(self) -> str:
-        return self.adminPort
-    
+method getAdminPort*(this: InitializerDatabase): string {.base, discardable.} =
+        return this.adminPort
 
-    def setAdminPort(self, adminPort: str) -> None:
-        self.adminPort = adminPort
-# from java.util.HashMap import HashMap
-# from java.util.Map import Map
-# from java.util.Set import Set
-# from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
-# from org.allbinary.business.init.db.DbConnectionInfo import DbConnectionInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method setAdminPort*(this: InitializerDatabase, adminPort: string) {.base.} =
+        this.adminPort = adminPort
 

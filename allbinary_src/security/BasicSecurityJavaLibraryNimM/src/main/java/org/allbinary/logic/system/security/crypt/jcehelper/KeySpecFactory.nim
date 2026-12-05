@@ -34,6 +34,7 @@ proc newKeySpecFactory*(): KeySpecFactory
 proc initKeySpecFactory*(this: KeySpecFactory)
 proc getInstance*(t: typedesc[KeySpecFactory]): KeySpecFactory {.discardable.}
 method getInstance*(this: KeySpecFactory, algorithm: string, keyData: JArray[int8]): KeySpec {.base, discardable.}
+
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
@@ -48,6 +49,7 @@ proc instance*(t: typedesc[KeySpecFactory]): KeySpecFactory =
         KeySpecFactory_instanceSet = true
         KeySpecFactory_instanceValue = newKeySpecFactory()
     KeySpecFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsKeySpecFactory(this: KeySpecFactory) =
@@ -81,4 +83,10 @@ method getInstance*(this: KeySpecFactory, algorithm: string, keyData: JArray[int
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckKeySpecFactory() {.used.} =
+        discard KeySpecFactory.getInstance()
+        discard KeySpecFactory.instance
+
 

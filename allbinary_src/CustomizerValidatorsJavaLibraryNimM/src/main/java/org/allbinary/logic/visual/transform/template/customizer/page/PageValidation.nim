@@ -1,130 +1,154 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.template.customizer.page
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/control/validate/Validation as ValidationModule
+export ValidationModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleValidation as TitleValidationModule
+export TitleValidationModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
-from org.allbinary.logic.control.validate.Validation import Validation
+type
+    PageValidation* = ref object of Validation
+        logUtil*: LogUtil
+        title*: TitleValidation
+
+converter jAsDomNodeInterface*(value: PageValidation): DomNodeInterface = cast[DomNodeInterface](value)
+proc newPageValidation*(): PageValidation
+proc newPageValidation*(document: Document): PageValidation
+proc newPageValidation*(hashMap: HashMap): PageValidation
+proc initPageValidation*(this: PageValidation)
+proc initPageValidation*(this: PageValidation, document: Document)
+proc initPageValidation*(this: PageValidation, hashMap: HashMap)
+method getFormData*(this: PageValidation, hashMap: HashMap) {.base.}
+method isValid*(this: PageValidation): bool {.discardable.}
+method validationInfo*(this: PageValidation): string {.discardable.}
+method toValidationInfoDoc*(this: PageValidation): Document {.discardable.}
+method toValidationInfoNode*(this: PageValidation, document: Document): Node {.discardable.}
+method toXmlNode*(this: PageValidation, document: Document): Node {.base, discardable.}
+
+import org/allbinary/business/page/PageData as PageDataModule
+export PageDataModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData as TitleDataModule
+export TitleDataModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class PageValidation(Validation, DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.title: TitleValidation = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsPageValidation(this: PageValidation) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        super().__init__()
-        self._init_fields()
-        self.title = TitleValidation()
-    
+proc initPageValidation*(this: PageValidation) =
+        initValidation(this)
+        this.initFieldsPageValidation()
+        this.title = newTitleValidation()
 
-    def _constructor1(self, document: Document) -> None:
-        from org.allbinary.business.page.PageData import PageData
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        super().__init__()
-        self._init_fields()
-        node: Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, document.getElementsByTagName(PageData.getInstance().NAME))
-        self.title = TitleValidation(node)
-    
+proc newPageValidation*(): PageValidation =
+    result = PageValidation()
+    initPageValidation(result)
 
-    def _constructor1(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        super().__init__()
-        self._init_fields()
-        self.getFormData(hashMap)
-    
+proc initPageValidation*(this: PageValidation, document: Document) =
+        initValidation(this)
+        this.initFieldsPageValidation()
+        var node: Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, document.getElementsByTagName(PageData.getInstance().NAME))
+        this.title = newTitleValidation(node)
 
-    def getFormData(self, hashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-        self.title = TitleValidation(hashMap)
-    
+proc newPageValidation*(document: Document): PageValidation =
+    result = PageValidation()
+    initPageValidation(result, document)
 
-    def isValid(self) -> bool:
+proc initPageValidation*(this: PageValidation, hashMap: HashMap) =
+        initValidation(this)
+        this.initFieldsPageValidation()
+        this.getFormData(hashMap)
+
+proc newPageValidation*(hashMap: HashMap): PageValidation =
+    result = PageValidation()
+    initPageValidation(result, hashMap)
+
+method getFormData*(this: PageValidation, hashMap: HashMap) {.base.} =
+        this.title = newTitleValidation(hashMap)
+
+method isValid*(this: PageValidation): bool {.discardable.} =
         try:
-            valid: bool = True
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("PageValidation", self, self.commonStrings.IS_VALID)
-            if not self.title.isValid():
-                valid = False
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("PageValidation: " + str(valid), self, self.commonStrings.IS_VALID)
+            var valid: bool = true
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF("PageValidation", this, this.commonStrings.IS_VALID)
+            if (not this.title.isValid().booleanValue()):
+                valid = false
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("PageValidation: ") & jstr(valid), this, this.commonStrings.IS_VALID)
             return valid
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            return False
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
+            return false
 
-    def validationInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
+method validationInfo*(this: PageValidation): string {.discardable.} =
         try:
-            stringBuffer: StringMaker = StringMaker()
-            if not self.title.isValid():
-                stringBuffer.append(self.title.validationInfo())
-            return str(stringBuffer)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put("Failed to generate validation error info", self, "validationInfo()", e)
+            var stringBuffer: StringMaker = newStringMaker()
+            if (not this.title.isValid().booleanValue()):
+                stringBuffer.append(this.title.validationInfo())
+            return stringBuffer.toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
             return "Error Validating Form"
-    
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method toValidationInfoDoc*(this: PageValidation): Document {.discardable.} =
+        return nil
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoNode*(this: PageValidation, document: Document): Node {.discardable.} =
+        return nil
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.page.PageData import PageData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = document.createElement(PageData.getInstance().NAME)
-        node.appendChild(self.title.toXmlNode(document))
+method toXmlNode*(this: PageValidation, document: Document): Node {.base, discardable.} =
+        var node: Node = document.createElement(PageData.getInstance().NAME)
+        node.appendChild(this.title.toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.page.PageData import PageData
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData import TitleData
-# from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation import TitleValidation
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
 
+when declared(newPageValidationHook0):
+    newPageValidationHook0 = proc (): Validation = newPageValidation()
+
+when declared(newPageValidationHook1):
+    newPageValidationHook1 = proc (document: Document): Validation = newPageValidation(document)
+
+when declared(newPageValidationHook1):
+    newPageValidationHook1 = proc (hashMap: HashMap): Validation = newPageValidation(hashMap)
 

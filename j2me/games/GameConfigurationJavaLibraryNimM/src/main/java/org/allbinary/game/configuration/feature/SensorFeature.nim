@@ -27,6 +27,7 @@ proc newSensorFeature*(name: string): SensorFeature
 proc initSensorFeature*(this: SensorFeature, name: string)
 
 
+
 proc initSensorFeature*(this: SensorFeature, name: string) =
         initFeature(this, name)
 

@@ -25,6 +25,9 @@ export MotionGestureEventModule
 type
     BaseMotionGestureEventListener* = ref object of EventListenerInterface
 
+proc newBaseMotionGestureEventListener*(): BaseMotionGestureEventListener = BaseMotionGestureEventListener()
+
+
 
 method onMotionGestureEvent*(this: BaseMotionGestureEventListener, motionGestureEvent: MotionGestureEvent) {.base.} =
         raise newJException("AbstractMethodError", "onMotionGestureEvent")

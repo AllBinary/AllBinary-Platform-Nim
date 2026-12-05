@@ -25,6 +25,7 @@ type
 
 proc newGPointCircularPool*(size: int32): GPointCircularPool
 proc initGPointCircularPool*(this: GPointCircularPool, size: int32)
+
 import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule
 export CircularIndexUtilModule
 import org/allbinary/graphics/CustomGPoint as CustomGPointModule

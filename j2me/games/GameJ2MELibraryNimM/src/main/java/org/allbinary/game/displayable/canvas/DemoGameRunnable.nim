@@ -36,6 +36,7 @@ proc newDemoGameRunnable*(demoCanvas: DemoCanvas): DemoGameRunnable
 proc initDemoGameRunnable*(this: DemoGameRunnable, demoCanvas: DemoCanvas)
 method run*(this: DemoGameRunnable)
 method processLoopSleep*(this: DemoGameRunnable)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/time/GameTickTimeDelayHelperFactory as GameTickTimeDelayHelperFactoryModule

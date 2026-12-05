@@ -29,6 +29,7 @@ method runOnSurfaceChanged*(this: GLHolder, renderer: JObject, width: int32, hei
 method run*(this: GLHolder, renderer: JObject) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGLHolder(this: GLHolder) =
     this.isCreated = true

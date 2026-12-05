@@ -1,23 +1,42 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item.custom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    CustomItemData* = ref object of JObject
+
+proc newCustomItemData*(): CustomItemData
+
+var CustomItemData_PACKAGEValue: string
+var CustomItemData_PACKAGESet = false
+proc PACKAGE*(t: typedesc[CustomItemData]): string =
+    if not CustomItemData_PACKAGESet:
+        CustomItemData_PACKAGESet = true
+        CustomItemData_PACKAGEValue = "CUSTOMITEM_PACKAGE"
+    CustomItemData_PACKAGEValue
 
 
 
-class CustomItemData:
-    PACKAGE: str = "CUSTOMITEM_PACKAGE"
+proc initCustomItemData*(this: CustomItemData) =
+    discard
 
+proc newCustomItemData*(): CustomItemData =
+    result = CustomItemData()
+    initCustomItemData(result)
 

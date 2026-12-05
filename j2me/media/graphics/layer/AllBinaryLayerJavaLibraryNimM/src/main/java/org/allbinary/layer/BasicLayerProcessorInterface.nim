@@ -23,6 +23,9 @@ export AllBinaryLayerManagerModule
 type
     BasicLayerProcessorInterface* = ref object of JObject
 
+proc newBasicLayerProcessorInterface*(): BasicLayerProcessorInterface = BasicLayerProcessorInterface()
+
+
 
 method process*(this: BasicLayerProcessorInterface, allBinaryLayerManager: AllBinaryLayerManager) {.base.} =
         raise newJException("AbstractMethodError", "process")

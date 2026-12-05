@@ -1,46 +1,66 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AndroidInfoFactory* = ref object of JObject
+        version*: int32
+
+proc newAndroidInfoFactory*(): AndroidInfoFactory
+proc getInstance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory {.discardable.}
+method getVersion*(this: AndroidInfoFactory): int32 {.base, discardable.}
+
+import android/os/Build as BuildModule
+export BuildModule
+
+var AndroidInfoFactory_instanceValue: AndroidInfoFactory
+var AndroidInfoFactory_instanceSet = false
+proc instance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory =
+    if not AndroidInfoFactory_instanceSet:
+        AndroidInfoFactory_instanceSet = true
+        AndroidInfoFactory_instanceValue = newAndroidInfoFactory()
+    AndroidInfoFactory_instanceValue
 
 
-class AndroidInfoFactory:
-    instance: AndroidInfoFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsAndroidInfoFactory(this: AndroidInfoFactory) =
+    this.version = jParseInt(Build.VERSION.SDK)
+    discard
 
-    def _init_fields(self) -> None:
-        from android.os.Build import Build
-        self.version: int = int(Build.VERSION.SDK)
+proc initAndroidInfoFactory*(this: AndroidInfoFactory) =
+    this.initFieldsAndroidInfoFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAndroidInfoFactory*(): AndroidInfoFactory =
+    result = AndroidInfoFactory()
+    initAndroidInfoFactory(result)
 
-    @staticmethod
-    def getInstance() -> AndroidInfoFactory:
+proc getInstance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory {.discardable.} =
         return AndroidInfoFactory.instance
-    
 
-    def getVersion(self) -> int:
-        return self.version
-# from android.os.Build import Build
+method getVersion*(this: AndroidInfoFactory): int32 {.base, discardable.} =
+        return this.version
 
+when defined(jStaticCheck):
+    proc jStaticCheckAndroidInfoFactory() {.used.} =
+        discard AndroidInfoFactory.getInstance()
+        discard AndroidInfoFactory.instance
 
-def _AndroidInfoFactory_instance() -> object:
-    return AndroidInfoFactory()
-
-lazy_static(AndroidInfoFactory, "instance", _AndroidInfoFactory_instance)
 

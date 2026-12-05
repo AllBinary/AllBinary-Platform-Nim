@@ -1,38 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init.db
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/init/db/DbInitInfo as DbInitInfoModule
+export DbInitInfoModule
 
-from org.allbinary.business.init.db.DbInitInfo import DbInitInfo
+type
+    HistoryDbInitInfo* = ref object of DbInitInfo
+
+proc newHistoryDbInitInfo*(): HistoryDbInitInfo
+proc newHistoryDbInitInfo*(read: bool): HistoryDbInitInfo
+proc initHistoryDbInitInfo*(this: HistoryDbInitInfo)
+proc initHistoryDbInitInfo*(this: HistoryDbInitInfo, read: bool)
+
+var HistoryDbInitInfo_INITFILEValue: string
+var HistoryDbInitInfo_INITFILESet = false
+proc INITFILE*(t: typedesc[HistoryDbInitInfo]): string =
+    if not HistoryDbInitInfo_INITFILESet:
+        HistoryDbInitInfo_INITFILESet = true
+        HistoryDbInitInfo_INITFILEValue = "historydbinitdata.dat"
+    HistoryDbInitInfo_INITFILEValue
 
 
-class HistoryDbInitInfo(DbInitInfo):
-    INITFILE: str = "historydbinitdata.dat"
 
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initHistoryDbInitInfo*(this: HistoryDbInitInfo) =
+        initDbInitInfo(this, HistoryDbInitInfo.INITFILE, true)
 
-    def _constructor0(self) -> None:
-        super().__init__(HistoryDbInitInfo.INITFILE, True)
-    
+proc newHistoryDbInitInfo*(): HistoryDbInitInfo =
+    result = HistoryDbInitInfo()
+    initHistoryDbInitInfo(result)
 
-    def _constructor1(self, read: bool) -> None:
-        super().__init__(HistoryDbInitInfo.INITFILE, read)
+proc initHistoryDbInitInfo*(this: HistoryDbInitInfo, read: bool) =
+        initDbInitInfo(this, HistoryDbInitInfo.INITFILE, read)
 
+proc newHistoryDbInitInfo*(read: bool): HistoryDbInitInfo =
+    result = HistoryDbInitInfo()
+    initHistoryDbInitInfo(result, read)
+
+when declared(newHistoryDbInitInfoHook0):
+    newHistoryDbInitInfoHook0 = proc (): DbInitInfo = newHistoryDbInitInfo()
+
+when declared(newHistoryDbInitInfoHook1):
+    newHistoryDbInitInfoHook1 = proc (read: bool): DbInitInfo = newHistoryDbInitInfo(read)
 

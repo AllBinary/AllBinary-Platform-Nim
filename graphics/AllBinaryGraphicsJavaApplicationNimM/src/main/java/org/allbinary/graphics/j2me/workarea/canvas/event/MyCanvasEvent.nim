@@ -1,54 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.canvas.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/EventObject as EventObjectModule
+export EventObjectModule
 
-from org.allbinary.graphics.j2me.workarea.canvas.event.EventObject import EventObject
+type
+    MyCanvasEvent* = ref object of EventObject
+
+proc newMyCanvasEvent*(source: JObject): MyCanvasEvent
+proc initMyCanvasEvent*(this: MyCanvasEvent, source: JObject)
+method getSource*(this: MyCanvasEvent): JObject {.discardable.}
+method toString*(this: MyCanvasEvent): string {.discardable.}
+method getCommand*(this: MyCanvasEvent): string {.discardable.}
+method getTreeNode*(this: MyCanvasEvent): MutableTreeNode {.discardable.}
+method getAngle*(this: MyCanvasEvent): float64 {.discardable.}
+
+import org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventSource as MyCanvasEventSourceModule
+export MyCanvasEventSourceModule
 
 
-class MyCanvasEvent(EventObject):
-    
+proc initMyCanvasEvent*(this: MyCanvasEvent, source: JObject) =
+        initEventObject(this, source)
 
-    def __init__(self, source: object) -> None:
-        super().__init__(source)
-    
+proc newMyCanvasEvent*(source: JObject): MyCanvasEvent =
+    result = MyCanvasEvent()
+    initMyCanvasEvent(result, source)
 
-    def getSource(self) -> object:
-        return super().getSource()
-    
+method getSource*(this: MyCanvasEvent): JObject {.discardable.} =
+        return procCall EventObject(this).getSource()
 
-    def toString(self) -> str:
-        return str(super())
+method toString*(this: MyCanvasEvent): string {.discardable.} =
+        return procCall EventObject(this).toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
-
-    def getCommand(self) -> str:
-        myEventSource: MyCanvasEventSource = self.getSource()
+method getCommand*(this: MyCanvasEvent): string {.discardable.} =
+        var myEventSource: MyCanvasEventSource = MyCanvasEventSource(JObject(this.getSource()))
         return myEventSource.getCommand()
-    
 
-    def getTreeNode(self) -> MutableTreeNode:
-        myEventSource: MyCanvasEventSource = self.getSource()
+method getTreeNode*(this: MyCanvasEvent): MutableTreeNode {.discardable.} =
+        var myEventSource: MyCanvasEventSource = MyCanvasEventSource(JObject(this.getSource()))
         return myEventSource.getTreeNode()
-    
 
-    def getAngle(self) -> float:
-        myEventSource: MyCanvasEventSource = self.getSource()
+method getAngle*(this: MyCanvasEvent): float64 {.discardable.} =
+        var myEventSource: MyCanvasEventSource = MyCanvasEventSource(JObject(this.getSource()))
         return myEventSource.getAngle()
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
 
+when declared(newMyCanvasEventHook1):
+    newMyCanvasEventHook1 = proc (source: JObject): EventObject = newMyCanvasEvent(source)
 

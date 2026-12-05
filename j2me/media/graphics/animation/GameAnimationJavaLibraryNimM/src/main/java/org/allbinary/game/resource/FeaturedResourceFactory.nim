@@ -47,6 +47,7 @@ method init*(this: FeaturedResourceFactory, level: int32) {.base.}
 method clear*(this: FeaturedResourceFactory) {.base.}
 method add*(this: FeaturedResourceFactory, featureInterface: GameFeatureControlledInterface) {.base.}
 method getList*(this: FeaturedResourceFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GraphicsFeatureFactory as GraphicsFeatureFactoryModule

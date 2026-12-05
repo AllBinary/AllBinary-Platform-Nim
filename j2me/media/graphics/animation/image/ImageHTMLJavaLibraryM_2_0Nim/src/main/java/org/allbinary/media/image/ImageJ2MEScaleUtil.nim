@@ -1,88 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2023 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2023 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageJ2MEScaleUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newImageJ2MEScaleUtil*(): ImageJ2MEScaleUtil
+proc initImageJ2MEScaleUtil*(this: ImageJ2MEScaleUtil)
+proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discardable.}
+method scaleArray*(this: ImageJ2MEScaleUtil, images: JArray[Image], width: int32, height: int32): JArray[Image] {.base, discardable.}
+method scale*(this: ImageJ2MEScaleUtil, image: Image, width: int32, height: int32): Image {.base, discardable.}
+
+import org/microemu/device/playn/PlaynImmutableImage as PlaynImmutableImageModule
+export PlaynImmutableImageModule
+import org/microemu/device/playn/PlaynMutableImage as PlaynMutableImageModule
+export PlaynMutableImageModule
+import playn/core/Canvas as CanvasModule
+export CanvasModule
+import playn/core/CoreImage as CoreImageModule
+export CoreImageModule
+import playn/core/ImageImpl as ImageImplModule
+export ImageImplModule
+import playn/core/PlayN as PlayNModule
+export PlayNModule
+import playn/html/HtmlGraphics as HtmlGraphicsModule
+export HtmlGraphicsModule
+import playn/html/HtmlImage as HtmlImageModule
+export HtmlImageModule
+
+var ImageJ2MEScaleUtil_instanceValue: ImageJ2MEScaleUtil
+var ImageJ2MEScaleUtil_instanceSet = false
+proc instance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil =
+    if not ImageJ2MEScaleUtil_instanceSet:
+        ImageJ2MEScaleUtil_instanceSet = true
+        ImageJ2MEScaleUtil_instanceValue = newImageJ2MEScaleUtil()
+    ImageJ2MEScaleUtil_instanceValue
 
 
-class ImageJ2MEScaleUtil:
-    instance: ImageJ2MEScaleUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageJ2MEScaleUtil(this: ImageJ2MEScaleUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> ImageJ2MEScaleUtil:
+proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discardable.} =
         return ImageJ2MEScaleUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageJ2MEScaleUtil*(this: ImageJ2MEScaleUtil) =
+        this.initFieldsImageJ2MEScaleUtil()
+        discard
 
-    # throws Exception
-    def scaleArray(self, images: list[Image], width: int, height: int) -> list[Image]:
-        from javax.microedition.lcdui.Image import Image
-        scaledImages: list[Image] = [None] * (len(images))
-        index = len(images)
-        while (index := index - 1) >= 0:
-            scaledImages[index] = self.scale(images[index], width, height)
+proc newImageJ2MEScaleUtil*(): ImageJ2MEScaleUtil =
+    result = ImageJ2MEScaleUtil()
+    initImageJ2MEScaleUtil(result)
+
+method scaleArray*(this: ImageJ2MEScaleUtil, images: JArray[Image], width: int32, height: int32): JArray[Image] {.base, discardable.} =
+        var scaledImages: JArray[Image] = newJArray[Image](images.length, default(Image))
+        block:
+            var index: int32 = images.length
+            while jPreDecrement(index) >= 0:
+                scaledImages[index] = this.scale(images[index], width, height)
         return scaledImages
-    
 
-    # throws Exception
-    def scale(self, image: Image, width: int, height: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
-        from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        from playn.core.Canvas import Canvas
-        from playn.core.CoreImage import CoreImage
-        from playn.core.ImageImpl import ImageImpl
-        from playn.core.PlayN import PlayN
-        from playn.html.HtmlGraphics import HtmlGraphics
-        from playn.html.HtmlImage import HtmlImage
-        originalPlayNImage: CoreImage = None
+method scale*(this: ImageJ2MEScaleUtil, image: Image, width: int32, height: int32): Image {.base, discardable.} =
+        var originalPlayNImage: CoreImage = nil
         if image.isMutable():
-            originalHTMLImage: PlaynMutableImage = image
-            originalPlayNImage = originalHTMLImage.getImage()
+            let originalHTMLImage: PlaynMutableImage = PlaynMutableImage(JObject(image))
+            originalPlayNImage = CoreImage(JObject(originalHTMLImage.getImage()))
+            discard
         else:
-            originalHTMLImage: PlaynImmutableImage = image
-            originalPlayNImage = originalHTMLImage.getImage()
-        scaledImage: Image = Image.createImageWH(width, height)
-        htmlImage: PlaynMutableImage = scaledImage
-        scaledPlayNImage: ImageImpl = htmlImage.getImage()
-        canvas: Canvas = (PlayN.getInstance().graphics()).get(scaledPlayNImage)
+            let originalHTMLImage: PlaynImmutableImage = PlaynImmutableImage(JObject(image))
+            originalPlayNImage = CoreImage(JObject(originalHTMLImage.getImage()))
+        let scaledImage: Image = Image.createImageWH(width, height)
+        let htmlImage: PlaynMutableImage = PlaynMutableImage(JObject(scaledImage))
+        let scaledPlayNImage: ImageImpl = ImageImpl(JObject(htmlImage.getImage()))
+        let canvas: Canvas = (HtmlGraphics(JObject(PlayN.getInstance().graphics()))).get(HtmlImage(JObject(scaledPlayNImage)))
         canvas.drawScale(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight())
         return scaledImage
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
-# from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-# from playn.core.Canvas import Canvas
-# from playn.core.CoreImage import CoreImage
-# from playn.core.ImageImpl import ImageImpl
-# from playn.core.PlayN import PlayN
-# from playn.html.HtmlGraphics import HtmlGraphics
-# from playn.html.HtmlImage import HtmlImage
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageJ2MEScaleUtil() {.used.} =
+        discard ImageJ2MEScaleUtil.getInstance()
+        discard ImageJ2MEScaleUtil.instance
 
-def _ImageJ2MEScaleUtil_instance() -> object:
-    return ImageJ2MEScaleUtil()
-
-lazy_static(ImageJ2MEScaleUtil, "instance", _ImageJ2MEScaleUtil_instance)
 

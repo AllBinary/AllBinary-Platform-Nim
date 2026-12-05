@@ -33,6 +33,7 @@ type
 
 proc newKeyPressesAIFactory*(): KeyPressesAIFactory
 method getInstance*(this: KeyPressesAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.}
+
 import org/allbinary/game/configuration/feature/InputFeatureFactory as InputFeatureFactoryModule
 export InputFeatureFactoryModule
 import org/allbinary/game/ag/ai/MultiKeyPressesAI as MultiKeyPressesAIModule

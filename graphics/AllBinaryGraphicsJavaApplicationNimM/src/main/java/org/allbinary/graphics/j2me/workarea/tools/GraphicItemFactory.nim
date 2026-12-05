@@ -1,81 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicsItemInterfaceFactoryInterface as GraphicsItemInterfaceFactoryInterfaceModule
+export GraphicsItemInterfaceFactoryInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GraphicItemFactory* = ref object of JObject
+        graphicItems*: HashMap
+        DEFAULT*: GraphicsItemInterfaceFactoryInterface
+
+proc newGraphicItemFactory*(): GraphicItemFactory
+proc initGraphicItemFactory*(this: GraphicItemFactory)
+proc getInstance*(t: typedesc[GraphicItemFactory]): GraphicItemFactory {.discardable.}
+method getInstance*(this: GraphicItemFactory, itemName: string): GraphicsItemInterfaceFactoryInterface {.base, discardable.}
+method getInstance*(this: GraphicItemFactory, graphicItemNodeList: BasicArrayList): HashMap {.base, discardable.}
+
+import org/allbinary/log/LOGGING as LOGGINGModule
+export LOGGINGModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/graphics/j2me/workarea/tools/SelectionToolFactory as SelectionToolFactoryModule
+export SelectionToolFactoryModule
+import org/allbinary/graphics/j2me/workarea/tools/LinesGraphicItem as LinesGraphicItemModule
+export LinesGraphicItemModule
+import org/allbinary/graphics/j2me/workarea/tools/LinesGraphicItemFactory as LinesGraphicItemFactoryModule
+export LinesGraphicItemFactoryModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemBuilder as GraphicItemBuilderModule
+export GraphicItemBuilderModule
+import org/allbinary/graphics/j2me/workarea/tools/GraphicItemInterface as GraphicItemInterfaceModule
+export GraphicItemInterfaceModule
+
+var GraphicItemFactory_instanceValue: GraphicItemFactory
+var GraphicItemFactory_instanceSet = false
+proc instance*(t: typedesc[GraphicItemFactory]): GraphicItemFactory =
+    if not GraphicItemFactory_instanceSet:
+        GraphicItemFactory_instanceSet = true
+        GraphicItemFactory_instanceValue = newGraphicItemFactory()
+    GraphicItemFactory_instanceValue
 
 
-class GraphicItemFactory:
-    instance: GraphicItemFactory = None
-
-    def _init_fields(self) -> None:
-        from java.util.HashMap import HashMap
-        self.graphicItems: HashMap = None
-        self.DEFAULT: GraphicsItemInterfaceFactoryInterface = SelectionToolFactory()
+# Java field initializers run after the base initializer
+proc initFieldsGraphicItemFactory(this: GraphicItemFactory) =
     
+    this.DEFAULT = newSelectionToolFactory()
+    discard
 
-    @staticmethod
-    def getInstance() -> GraphicItemFactory:
+proc getInstance*(t: typedesc[GraphicItemFactory]): GraphicItemFactory {.discardable.} =
         return GraphicItemFactory.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
-        from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItemFactory import LinesGraphicItemFactory
-        from org.allbinary.logic.StdUtil import StdUtil
-        self._init_fields()
-        self.graphicItems = StdUtil.getInstance().createHashMap()
-        self.graphicItems.put(LinesGraphicItem.getStaticName(), LinesGraphicItemFactory())
-    
+proc initGraphicItemFactory*(this: GraphicItemFactory) =
+        this.initFieldsGraphicItemFactory()
+        this.graphicItems = StdUtil.getInstance().createHashMap()
+        this.graphicItems.put(LinesGraphicItem.getStaticName(), newLinesGraphicItemFactory())
 
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, itemName: str) -> GraphicsItemInterfaceFactoryInterface:
-        graphicsItemInterfaceFactoryInterface: GraphicsItemInterfaceFactoryInterface = self.graphicItems.get(itemName)
-        if graphicsItemInterfaceFactoryInterface is None:
-            graphicsItemInterfaceFactoryInterface = self.DEFAULT
+proc newGraphicItemFactory*(): GraphicItemFactory =
+    result = GraphicItemFactory()
+    initGraphicItemFactory(result)
+
+method getInstance*(this: GraphicItemFactory, itemName: string): GraphicsItemInterfaceFactoryInterface {.base, discardable.} =
+        var graphicsItemInterfaceFactoryInterface: GraphicsItemInterfaceFactoryInterface = GraphicsItemInterfaceFactoryInterface(JObject(this.graphicItems.get(itemName)))
+        if (jIsNil(graphicsItemInterfaceFactoryInterface)):
+            graphicsItemInterfaceFactoryInterface = this.DEFAULT
         return graphicsItemInterfaceFactoryInterface
-    
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, graphicItemNodeList: BasicArrayList) -> HashMap:
-        from org.allbinary.graphics.j2me.workarea.tools.GraphicItemBuilder import GraphicItemBuilder
-        from java.util.HashMap import HashMap
-        from org.allbinary.log.LOGGING import LOGGING
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Node import Node
-        numberOfItems: int = graphicItemNodeList.size()
-        graphicItemHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        if self.LOGGING.contains(self.LOGGING.MENUEVENT):
-            pass
-        for index in range(0, numberOfItems):
-            graphicItem: GraphicItemInterface = GraphicItemBuilder.getInstance(graphicItemNodeList.get(index))
-            graphicItemHashMap.put(graphicItem.getTreeNode(), graphicItem)
+method getInstance*(this: GraphicItemFactory, graphicItemNodeList: BasicArrayList): HashMap {.base, discardable.} =
+        var numberOfItems: int32 = graphicItemNodeList.size()
+        var graphicItemHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        if LOGGING.contains(LOGGING.MENUEVENT):
+            discard
+        block:
+            var index: int32 = 0
+            while index < numberOfItems:
+                defer: index = index +% 1
+                var graphicItem: GraphicItemInterface = GraphicItemBuilder.getInstance(Node(JObject(graphicItemNodeList.get(index))))
+                graphicItemHashMap.put(graphicItem.getTreeNode(), graphicItem)
         return graphicItemHashMap
-# from java.util.HashMap import HashMap
-# from org.allbinary.log.LOGGING import LOGGING
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.w3c.dom.Node import Node
-from org.allbinary.graphics.j2me.workarea.tools.SelectionToolFactory import SelectionToolFactory
 
+when defined(jStaticCheck):
+    proc jStaticCheckGraphicItemFactory() {.used.} =
+        discard GraphicItemFactory.getInstance()
+        discard GraphicItemFactory.instance
 
-def _GraphicItemFactory_instance() -> object:
-    return GraphicItemFactory()
-
-lazy_static(GraphicItemFactory, "instance", _GraphicItemFactory_instance)
 

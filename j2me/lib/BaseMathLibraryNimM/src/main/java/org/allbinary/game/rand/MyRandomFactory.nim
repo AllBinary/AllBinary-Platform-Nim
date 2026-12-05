@@ -44,6 +44,7 @@ method shuffleTotal*(this: MyRandomFactory, intArray: JArray[int32], shuffleTota
 method shuffle2*(this: MyRandomFactory, intArray: JArray[int32], intArray2: JArray[int32]) {.base.}
 method shuffle2Total*(this: MyRandomFactory, intArray: JArray[int32], intArray2: JArray[int32], shuffleTotal: int32) {.base.}
 proc main*(t: typedesc[MyRandomFactory], args: JArray[string])
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonSeps as CommonSepsModule
@@ -56,6 +57,7 @@ proc instance*(t: typedesc[MyRandomFactory]): MyRandomFactory =
         MyRandomFactory_instanceSet = true
         MyRandomFactory_instanceValue = newMyRandomFactory()
     MyRandomFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsMyRandomFactory(this: MyRandomFactory) =
@@ -179,4 +181,11 @@ proc main*(t: typedesc[MyRandomFactory], args: JArray[string]) =
                             found = true
                 if (not found):
                     raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckMyRandomFactory() {.used.} =
+        discard MyRandomFactory.getInstance()
+        MyRandomFactory.main(default(JArray[string]))
+        discard MyRandomFactory.instance
+
 

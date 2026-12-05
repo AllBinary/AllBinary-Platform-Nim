@@ -1,61 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.anyType
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Constructor as ConstructorModule
+export ConstructorModule
+
+type
+    ConstructorUtil* = ref object of JObject
+
+proc newConstructorUtil*(): ConstructorUtil
+proc initConstructorUtil*(this: ConstructorUtil)
+proc viewAll*(t: typedesc[ConstructorUtil], myClass: string, lineBreak: string): string {.discardable.}
+proc view*(t: typedesc[ConstructorUtil], constructor: Constructor, lineBreak: string): string {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
 
 
+proc initConstructorUtil*(this: ConstructorUtil) =
+        discard
+        discard
 
-class ConstructorUtil:
-    
+proc newConstructorUtil*(): ConstructorUtil =
+    result = ConstructorUtil()
+    initConstructorUtil(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def viewAll(myClass: type, lineBreak: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        constructor: list[Constructor] = myClass.getConstructors()
+proc viewAll*(t: typedesc[ConstructorUtil], myClass: string, lineBreak: string): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        let constructor: JArray[Constructor] = myClass.getConstructors()
         stringBuffer.append("Constructors: ")
         stringBuffer.append(lineBreak)
-        for index in range(0, len(constructor)):
-            stringBuffer.append(ConstructorUtil.view(constructor[index], lineBreak))
-        return str(stringBuffer)
-    
+        block:
+            var index: int32 = 0
+            while index < constructor.length:
+                defer: index = index +% 1
+                stringBuffer.append(ConstructorUtil.view(constructor[index], lineBreak))
+        return stringBuffer.toString()
 
-    @staticmethod
-    def view(constructor: Constructor, lineBreak: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        if constructor is not None:
-            commonSeps: CommonSeps = CommonSeps.getInstance()
-            stringBuffer: StringMaker = StringMaker()
+proc view*(t: typedesc[ConstructorUtil], constructor: Constructor, lineBreak: string): string {.discardable.} =
+        if (not jIsNil(constructor)):
+            let commonSeps: CommonSeps = CommonSeps.getInstance()
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append(constructor.getName())
-            classes: list[type] = constructor.getParameterTypes()
-            for index in range(0, len(classes)):
-                stringBuffer.append(commonSeps.SPACE)
-                stringBuffer.append(classes[index].getName())
-                stringBuffer.append(commonSeps.COLON)
-                stringBuffer.appendint(index)
+            let classes: JArray[string] = constructor.getParameterTypes()
+            block:
+                var index: int32 = 0
+                while index < classes.length:
+                    defer: index = index +% 1
+                    stringBuffer.append(commonSeps.SPACE)
+                    stringBuffer.append(classes[index].getName())
+                    stringBuffer.append(commonSeps.COLON)
+                    stringBuffer.appendint(index)
             stringBuffer.append(lineBreak)
-            return str(stringBuffer)
+            return stringBuffer.toString()
         else:
             return "Constructor Null"
-# from java.lang.reflect.Constructor import Constructor
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
+
+when defined(jStaticCheck):
+    proc jStaticCheckConstructorUtil() {.used.} =
+        discard ConstructorUtil.viewAll(default(string), default(string))
+        discard ConstructorUtil.view(default(Constructor), default(string))
 
 

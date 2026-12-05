@@ -174,3 +174,9 @@ method getEightDirectionFromCellPositionToCellPosition*(this: GeographicMapDirec
         stringBuffer.append(CellPosition.toStringCellPosition(toGeographicMapCellPosition))
         raise newJException("Exception", stringBuffer.toString())
 
+when defined(jStaticCheck):
+    proc jStaticCheckGeographicMapDirectionUtil() {.used.} =
+        discard GeographicMapDirectionUtil.getInstance()
+        discard GeographicMapDirectionUtil.instance
+
+

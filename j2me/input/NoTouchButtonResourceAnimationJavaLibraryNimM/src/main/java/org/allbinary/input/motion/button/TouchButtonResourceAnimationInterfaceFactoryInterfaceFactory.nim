@@ -32,6 +32,7 @@ method init*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory,
 method initImageCache*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, imageCache: ImageCache, level: int32)
 method isLoadingLevel*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, level: int32): bool {.discardable.}
 method isFeature*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory): bool {.discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/resource/ResourceLoadingLevelFactory as ResourceLoadingLevelFactoryModule
@@ -74,6 +75,11 @@ method isFeature*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFac
             return true
         else:
             return false
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory() {.used.} =
+        discard TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.createFactory()
+
 
 when declared(newTouchButtonResourceAnimationInterfaceFactoryInterfaceFactoryHook1):
     newTouchButtonResourceAnimationInterfaceFactoryInterfaceFactoryHook1 = proc (name: string): BaseResourceAnimationInterfaceFactoryInterfaceFactory = newTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(name)

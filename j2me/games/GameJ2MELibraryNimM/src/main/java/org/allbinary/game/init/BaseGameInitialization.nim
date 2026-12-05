@@ -51,6 +51,7 @@ method isGameInitialized*(this: BaseGameInitialization): bool {.base, discardabl
 method getPortion*(this: BaseGameInitialization): int32 {.base, discardable.}
 method setInitialized*(this: BaseGameInitialization, initialized: bool) {.base.}
 method isInitialized*(this: BaseGameInitialization): bool {.base, discardable.}
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
@@ -89,6 +90,7 @@ proc NULL_BASE_GAME_INITIALIZATION*(t: typedesc[BaseGameInitialization]): BaseGa
         BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONSet = true
         BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue = newBaseGameInitialization(newJArray[ResourceInitialization](0, default(ResourceInitialization)), 0)
     BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBaseGameInitialization(this: BaseGameInitialization) =
@@ -185,4 +187,9 @@ method setInitialized*(this: BaseGameInitialization, initialized: bool) {.base.}
 
 method isInitialized*(this: BaseGameInitialization): bool {.base, discardable.} =
         return this.initialized
+
+when defined(jStaticCheck):
+    proc jStaticCheckBaseGameInitialization() {.used.} =
+        discard BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION
+
 

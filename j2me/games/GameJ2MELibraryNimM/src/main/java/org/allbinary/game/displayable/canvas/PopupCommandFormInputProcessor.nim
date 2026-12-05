@@ -39,6 +39,7 @@ method processInput*(this: PopupCommandFormInputProcessor, key: int32): int32 {.
 method processMotionInput*(this: PopupCommandFormInputProcessor, motionGestureEvent: MotionGestureEvent)
 
 
+
 proc initPopupCommandFormInputProcessor*(this: PopupCommandFormInputProcessor, gameKeyEventList: BasicArrayList, playerInputId: int32, gameCanvas: MyCanvas, form: ScrollSelectionForm, popupMenuInputProcessor: PopupMenuInputProcessor) =
         initCommandFormInputProcessor(this, gameKeyEventList, playerInputId, gameCanvas, form)
 

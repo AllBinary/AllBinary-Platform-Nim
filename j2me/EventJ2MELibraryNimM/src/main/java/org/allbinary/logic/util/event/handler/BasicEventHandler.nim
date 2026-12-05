@@ -52,6 +52,7 @@ method fireEvent*(this: BasicEventHandler, eventObject: AllBinaryEventObject)
 method process*(this: BasicEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) {.base.}
 method getEventListenerInterfaceListP*(this: BasicEventHandler): BasicArrayList {.base, discardable.}
 method toString*(this: BasicEventHandler): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

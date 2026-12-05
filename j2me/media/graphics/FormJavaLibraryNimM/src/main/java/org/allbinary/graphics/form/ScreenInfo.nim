@@ -14,6 +14,7 @@ type
 proc newScreenInfo*(): ScreenInfo
 proc getInstance*(t: typedesc[ScreenInfo]): ScreenInfo {.discardable.}
 
+
 var ScreenInfo_instanceValue: ScreenInfo
 var ScreenInfo_instanceSet = false
 proc instance*(t: typedesc[ScreenInfo]): ScreenInfo =
@@ -21,6 +22,7 @@ proc instance*(t: typedesc[ScreenInfo]): ScreenInfo =
         ScreenInfo_instanceSet = true
         ScreenInfo_instanceValue = newScreenInfo()
     ScreenInfo_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsScreenInfo(this: ScreenInfo) =
@@ -39,4 +41,10 @@ proc newScreenInfo*(): ScreenInfo =
 
 proc getInstance*(t: typedesc[ScreenInfo]): ScreenInfo {.discardable.} =
         return ScreenInfo.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckScreenInfo() {.used.} =
+        discard ScreenInfo.getInstance()
+        discard ScreenInfo.instance
+
 

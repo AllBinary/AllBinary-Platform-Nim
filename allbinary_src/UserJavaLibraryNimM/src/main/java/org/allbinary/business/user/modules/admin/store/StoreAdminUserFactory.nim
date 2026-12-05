@@ -1,45 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin.store
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/user/UserFactoryInterface as UserFactoryInterfaceModule
+export UserFactoryInterfaceModule
+import org/allbinary/business/user/UserInterface as UserInterfaceModule
+export UserInterfaceModule
 
-from org.allbinary.business.user.UserFactoryInterface import UserFactoryInterface
+type
+    StoreAdminUserFactory* = ref object of UserFactoryInterface
+
+proc newStoreAdminUserFactory*(): StoreAdminUserFactory
+proc initStoreAdminUserFactory*(this: StoreAdminUserFactory)
+method getInstance*(this: StoreAdminUserFactory): UserInterface {.discardable.}
+method getInstance*(this: StoreAdminUserFactory, hashMap: HashMap): UserInterface {.discardable.}
+
+import org/allbinary/business/user/modules/admin/store/StoreAdminUser as StoreAdminUserModule
+export StoreAdminUserModule
 
 
-class StoreAdminUserFactory(UserFactoryInterface):
-    
+proc initStoreAdminUserFactory*(this: StoreAdminUserFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newStoreAdminUserFactory*(): StoreAdminUserFactory =
+    result = StoreAdminUserFactory()
+    initStoreAdminUserFactory(result)
 
-    # throws Exception
-    def getInstance(self) -> UserInterface:
-        from org.allbinary.business.user.modules.admin.store.StoreAdminUser import StoreAdminUser
-        from org.allbinary.business.user.UserInterface import UserInterface
-        return StoreAdminUser()
-    
+method getInstance*(this: StoreAdminUserFactory): UserInterface {.discardable.} =
+        return newStoreAdminUser()
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, hashMap: HashMap) -> UserInterface:
-        from org.allbinary.business.user.modules.admin.store.StoreAdminUser import StoreAdminUser
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.user.UserInterface import UserInterface
-        return StoreAdminUser(hashMap)
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.user.UserInterface import UserInterface
-
+method getInstance*(this: StoreAdminUserFactory, hashMap: HashMap): UserInterface {.discardable.} =
+        return newStoreAdminUser(hashMap)
 

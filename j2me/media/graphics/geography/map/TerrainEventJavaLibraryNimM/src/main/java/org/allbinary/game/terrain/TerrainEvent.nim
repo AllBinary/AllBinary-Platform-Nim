@@ -32,6 +32,7 @@ method toString*(this: TerrainEvent): string {.discardable.}
 method getBasicTerrainInfo*(this: TerrainEvent): BasicTerrainInfo {.base, discardable.}
 method setBasicTerrainInfo*(this: TerrainEvent, basicTerrainInfo: BasicTerrainInfo) {.base.}
 method setBasicTerrainInfoForCircularStaticPool*(this: TerrainEvent, basicTerrainInfo: BasicTerrainInfo) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

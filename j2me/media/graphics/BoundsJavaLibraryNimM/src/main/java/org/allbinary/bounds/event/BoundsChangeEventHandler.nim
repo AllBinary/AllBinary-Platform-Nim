@@ -31,6 +31,7 @@ proc newBoundsChangeEventHandler*(): BoundsChangeEventHandler
 proc initBoundsChangeEventHandler*(this: BoundsChangeEventHandler)
 proc getInstance*(t: typedesc[BoundsChangeEventHandler]): BasicEventHandler {.discardable.}
 method process*(this: BoundsChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/bounds/event/BoundsChangeEventListener as BoundsChangeEventListenerModule
 export BoundsChangeEventListenerModule
 import org/allbinary/bounds/event/BoundsChangeEvent as BoundsChangeEventModule
@@ -47,8 +48,10 @@ proc `SINGLETON=`*(t: typedesc[BoundsChangeEventHandler], value: BasicEventHandl
     BoundsChangeEventHandler_SINGLETONSet = true
     BoundsChangeEventHandler_SINGLETONValue = value
 
+
 proc initBoundsChangeEventHandler*(this: BoundsChangeEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newBoundsChangeEventHandler*(): BoundsChangeEventHandler =
@@ -61,6 +64,12 @@ proc getInstance*(t: typedesc[BoundsChangeEventHandler]): BasicEventHandler {.di
 method process*(this: BoundsChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let boundsChangeEventListener: BoundsChangeEventListener = BoundsChangeEventListener(JObject(eventListenerInterface))
         boundsChangeEventListener.onBoundsChangeEvent(BoundsChangeEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckBoundsChangeEventHandler() {.used.} =
+        discard BoundsChangeEventHandler.getInstance()
+        discard BoundsChangeEventHandler.SINGLETON
+
 
 when declared(newBoundsChangeEventHandlerHook0):
     newBoundsChangeEventHandlerHook0 = proc (): BasicEventHandler = newBoundsChangeEventHandler()

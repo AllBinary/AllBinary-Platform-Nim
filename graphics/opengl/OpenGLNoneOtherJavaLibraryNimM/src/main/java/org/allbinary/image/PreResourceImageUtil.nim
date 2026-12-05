@@ -33,6 +33,7 @@ method encapsulate*(this: PreResourceImageUtil, image: Image): Image {.base, dis
 method updateGL*(this: PreResourceImageUtil, gl: GL, image: Image) {.base.}
 method update*(this: PreResourceImageUtil, graphics: Graphics, image: Image) {.base.}
 
+
 var PreResourceImageUtil_instanceValue: PreResourceImageUtil
 var PreResourceImageUtil_instanceSet = false
 proc instance*(t: typedesc[PreResourceImageUtil]): PreResourceImageUtil =
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[PreResourceImageUtil]): PreResourceImageUtil =
         PreResourceImageUtil_instanceSet = true
         PreResourceImageUtil_instanceValue = newPreResourceImageUtil()
     PreResourceImageUtil_instanceValue
+
 
 proc initPreResourceImageUtil*(this: PreResourceImageUtil) =
     discard
@@ -59,4 +61,10 @@ method updateGL*(this: PreResourceImageUtil, gl: GL, image: Image) {.base.} =
 
 method update*(this: PreResourceImageUtil, graphics: Graphics, image: Image) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckPreResourceImageUtil() {.used.} =
+        discard PreResourceImageUtil.getInstance()
+        discard PreResourceImageUtil.instance
+
 

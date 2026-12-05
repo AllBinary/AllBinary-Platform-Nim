@@ -23,6 +23,9 @@ export RectangleModule
 type
     RectangleResourceFactoryInterface* = ref object of JObject
 
+proc newRectangleResourceFactoryInterface*(): RectangleResourceFactoryInterface = RectangleResourceFactoryInterface()
+
+
 
 method getRectangle*(this: RectangleResourceFactoryInterface, resource: string): Rectangle {.base, discardable.} =
         raise newJException("AbstractMethodError", "getRectangle")

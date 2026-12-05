@@ -14,6 +14,7 @@ proc initABStringComponent*(this: ABStringComponent, backgroundBasicColor: Basic
 method getBackgroundBasicColor*(this: ABStringComponent): BasicColor {.base, discardable.}
 method getForegroundBasicColor*(this: ABStringComponent): BasicColor {.base, discardable.}
 method setForegroundBasicColor*(this: ABStringComponent, foregroundBasicColor: BasicColor) {.base.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 
@@ -24,6 +25,7 @@ proc NULL_STRING_COMPONENT*(t: typedesc[ABStringComponent]): ABStringComponent =
         ABStringComponent_NULL_STRING_COMPONENTSet = true
         ABStringComponent_NULL_STRING_COMPONENTValue = newABStringComponent(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE)
     ABStringComponent_NULL_STRING_COMPONENTValue
+
 
 method getBackgroundBasicColor*(this: ABStringComponent): BasicColor {.base, discardable.} =
         return BasicColorFactory.getInstance().WHITE
@@ -41,4 +43,9 @@ method getForegroundBasicColor*(this: ABStringComponent): BasicColor {.base, dis
 
 method setForegroundBasicColor*(this: ABStringComponent, foregroundBasicColor: BasicColor) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckABStringComponent() {.used.} =
+        discard ABStringComponent.NULL_STRING_COMPONENT
+
 

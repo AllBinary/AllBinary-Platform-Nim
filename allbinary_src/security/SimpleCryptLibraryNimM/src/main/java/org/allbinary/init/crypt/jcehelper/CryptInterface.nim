@@ -21,6 +21,9 @@ import allbinary_java
 type
     CryptInterface* = ref object of JObject
 
+proc newCryptInterface*(): CryptInterface = CryptInterface()
+
+
 
 method encrypt*(this: CryptInterface, array: JArray[int8]): JArray[int8] {.base, discardable.} =
         raise newJException("AbstractMethodError", "encrypt")

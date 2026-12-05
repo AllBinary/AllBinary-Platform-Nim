@@ -53,6 +53,7 @@ type
 proc newGameCommandsFactory*(): GameCommandsFactory
 proc initGameCommandsFactory*(this: GameCommandsFactory)
 proc getInstance*(t: typedesc[GameCommandsFactory]): GameCommandsFactory {.discardable.}
+
 import org/allbinary/graphics/displayable/CanvasStrings as CanvasStringsModule
 export CanvasStringsModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -72,6 +73,7 @@ proc instance*(t: typedesc[GameCommandsFactory]): JObject =
 proc `instance=`*(t: typedesc[GameCommandsFactory], value: JObject) =
     GameCommandsFactory_instanceSet = true
     GameCommandsFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameCommandsFactory(this: GameCommandsFactory) =
@@ -116,4 +118,10 @@ proc initGameCommandsFactory*(this: GameCommandsFactory) =
 proc newGameCommandsFactory*(): GameCommandsFactory =
     result = GameCommandsFactory()
     initGameCommandsFactory(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameCommandsFactory() {.used.} =
+        discard GameCommandsFactory.getInstance()
+        discard GameCommandsFactory.instance
+
 

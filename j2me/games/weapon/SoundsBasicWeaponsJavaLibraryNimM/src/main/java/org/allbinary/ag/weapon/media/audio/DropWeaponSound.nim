@@ -29,6 +29,7 @@ proc newDropWeaponSound*(): DropWeaponSound
 proc initDropWeaponSound*(this: DropWeaponSound)
 proc getInstance*(t: typedesc[DropWeaponSound]): Sound {.discardable.}
 
+
 var DropWeaponSound_soundInterfaceValue: Sound
 var DropWeaponSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[DropWeaponSound]): Sound =
@@ -40,6 +41,7 @@ proc `soundInterface=`*(t: typedesc[DropWeaponSound], value: Sound) =
     DropWeaponSound_soundInterfaceSet = true
     DropWeaponSound_soundInterfaceValue = value
 
+
 proc initDropWeaponSound*(this: DropWeaponSound) =
         initCompositeSound(this, "resource:/wav/mine.wav")
 
@@ -49,6 +51,12 @@ proc newDropWeaponSound*(): DropWeaponSound =
 
 proc getInstance*(t: typedesc[DropWeaponSound]): Sound {.discardable.} =
         return DropWeaponSound.soundInterface
+
+when defined(jStaticCheck):
+    proc jStaticCheckDropWeaponSound() {.used.} =
+        discard DropWeaponSound.getInstance()
+        discard DropWeaponSound.soundInterface
+
 
 when declared(newDropWeaponSoundHook0):
     newDropWeaponSoundHook0 = proc (): CompositeSound = newDropWeaponSound()

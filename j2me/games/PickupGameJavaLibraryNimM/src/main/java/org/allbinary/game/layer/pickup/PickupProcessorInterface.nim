@@ -23,6 +23,9 @@ export AllBinaryLayerModule
 type
     PickupProcessorInterface* = ref object of JObject
 
+proc newPickupProcessorInterface*(): PickupProcessorInterface = PickupProcessorInterface()
+
+
 
 method process*(this: PickupProcessorInterface, sourceLayerInterface: AllBinaryLayer) {.base.} =
         raise newJException("AbstractMethodError", "process")

@@ -1,220 +1,322 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.installer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/ClassLoader as ClassLoaderModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Map as MapModule
+export MapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+
+type
+    Initializer* = ref object of JObject
+        logUtil*: LogUtil
+        userJdbcDriver*: string
+        userName*: string
+        userUserName*: string
+        userPassword*: string
+        userSchema*: string
+        userServer*: string
+        userPort*: string
+        historyJdbcDriver*: string
+        historyName*: string
+        historyUserName*: string
+        historyPassword*: string
+        historySchema*: string
+        historyServer*: string
+        historyPort*: string
+        logJdbcDriver*: string
+        logName*: string
+        logUserName*: string
+        logPassword*: string
+        logSchema*: string
+        logServer*: string
+        logPort*: string
+        inventoryJdbcDriver*: string
+        inventoryName*: string
+        inventoryUserName*: string
+        inventoryPassword*: string
+        inventorySchema*: string
+        inventoryServer*: string
+        inventoryPort*: string
+        staticPagesJdbcDriver*: string
+        staticPagesName*: string
+        staticPagesUserName*: string
+        staticPagesPassword*: string
+        staticPagesSchema*: string
+        staticPagesServer*: string
+        staticPagesPort*: string
+
+proc newInitializer*(map: Map): Initializer
+proc newInitializer*(initHashMap: HashMap): Initializer
+proc initInitializer*(this: Initializer, map: Map)
+proc initInitializer*(this: Initializer, initHashMap: HashMap)
+method getFormData*(this: Initializer, hashMap: HashMap) {.base.}
+method isJdbcDriverValid*(this: Initializer, jdbcDriverClassPathString: string): bool {.base, discardable.}
+method isValid*(this: Initializer): bool {.base, discardable.}
+method getJdbcDriverValidationInfo*(this: Initializer, jdbcDriver: string): string {.base, discardable.}
+method getJdbcDriverSolutionInfo*(this: Initializer): string {.base, discardable.}
+method getInvalidInfo*(this: Initializer): string {.base, discardable.}
+method set*(this: Initializer) {.base.}
+
+var Initializer_MAXDBValue: int32
+var Initializer_MAXDBSet = false
+proc MAXDB*(t: typedesc[Initializer]): int32 =
+    if not Initializer_MAXDBSet:
+        Initializer_MAXDBSet = true
+        Initializer_MAXDBValue = 30
+    Initializer_MAXDBValue
+
+var Initializer_MAXValue: int32
+var Initializer_MAXSet = false
+proc MAX*(t: typedesc[Initializer]): int32 =
+    if not Initializer_MAXSet:
+        Initializer_MAXSet = true
+        Initializer_MAXValue = 16
+    Initializer_MAXValue
+
+var Initializer_MINValue: int32
+var Initializer_MINSet = false
+proc MIN*(t: typedesc[Initializer]): int32 =
+    if not Initializer_MINSet:
+        Initializer_MINSet = true
+        Initializer_MINValue = 4
+    Initializer_MINValue
+
+var Initializer_MINPASSWORDValue: int32
+var Initializer_MINPASSWORDSet = false
+proc MINPASSWORD*(t: typedesc[Initializer]): int32 =
+    if not Initializer_MINPASSWORDSet:
+        Initializer_MINPASSWORDSet = true
+        Initializer_MINPASSWORDValue = 0
+    Initializer_MINPASSWORDValue
+
+import org/allbinary/business/init/db/HistoryDbInitInfo as HistoryDbInitInfoModule
+export HistoryDbInitInfoModule
+import org/allbinary/business/init/db/InventoryDbInitInfo as InventoryDbInitInfoModule
+export InventoryDbInitInfoModule
+import org/allbinary/business/init/db/LogDbInitInfo as LogDbInitInfoModule
+export LogDbInitInfoModule
+import org/allbinary/business/init/db/StaticPagesDbInitInfo as StaticPagesDbInitInfoModule
+export StaticPagesDbInitInfoModule
+import org/allbinary/business/init/db/UserDbInitInfo as UserDbInitInfoModule
+export UserDbInitInfoModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
+export StringValidationUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/installer/InitializerData as InitializerDataModule
+export InitializerDataModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsInitializer(this: Initializer) =
+    this.logUtil = LogUtil.getInstance()
+    this.userJdbcDriver = ""
+    this.userName = ""
+    this.userUserName = ""
+    this.userPassword = ""
+    this.userSchema = ""
+    this.userServer = ""
+    this.userPort = ""
+    this.historyJdbcDriver = ""
+    this.historyName = ""
+    this.historyUserName = ""
+    this.historyPassword = ""
+    this.historySchema = ""
+    this.historyServer = ""
+    this.historyPort = ""
+    this.logJdbcDriver = ""
+    this.logName = ""
+    this.logUserName = ""
+    this.logPassword = ""
+    this.logSchema = ""
+    this.logServer = ""
+    this.logPort = ""
+    this.inventoryJdbcDriver = ""
+    this.inventoryName = ""
+    this.inventoryUserName = ""
+    this.inventoryPassword = ""
+    this.inventorySchema = ""
+    this.inventoryServer = ""
+    this.inventoryPort = ""
+    this.staticPagesJdbcDriver = ""
+    this.staticPagesName = ""
+    this.staticPagesUserName = ""
+    this.staticPagesPassword = ""
+    this.staticPagesSchema = ""
+    this.staticPagesServer = ""
+    this.staticPagesPort = ""
+    discard
 
-class Initializer:
-    MAXDB: int = 30
-    MAX: int = 16
-    MIN: int = 4
-    MINPASSWORD: int = 0
+proc initInitializer*(this: Initializer, map: Map) =
+        this.initFieldsInitializer()
+        let stringBuffer: StringMaker = newStringMaker()
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        var keys: Set = map.keySet()
+        let keyArray: JArray[JObject] = keys.toArray()
+        let size: int32 = keyArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var key: string = jstr(keyArray[index])
+                var values: JArray[string] = jObjectsToStrings(map.get(key))
+                hashMap.put(jNewString(key), jNewString(values[0]))
+                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.append("key: ")
+                stringBuffer.append(key)
+                stringBuffer.append(" Value: ")
+                stringBuffer.append(values[0])
+                this.logUtil.putF(stringBuffer.toString(), this, "getFormData()")
+        this.getFormData(hashMap)
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.userJdbcDriver: str = None
-        self.userName: str = None
-        self.userUserName: str = None
-        self.userPassword: str = None
-        self.userSchema: str = None
-        self.userServer: str = None
-        self.userPort: str = None
-        self.historyJdbcDriver: str = None
-        self.historyName: str = None
-        self.historyUserName: str = None
-        self.historyPassword: str = None
-        self.historySchema: str = None
-        self.historyServer: str = None
-        self.historyPort: str = None
-        self.logJdbcDriver: str = None
-        self.logName: str = None
-        self.logUserName: str = None
-        self.logPassword: str = None
-        self.logSchema: str = None
-        self.logServer: str = None
-        self.logPort: str = None
-        self.inventoryJdbcDriver: str = None
-        self.inventoryName: str = None
-        self.inventoryUserName: str = None
-        self.inventoryPassword: str = None
-        self.inventorySchema: str = None
-        self.inventoryServer: str = None
-        self.inventoryPort: str = None
-        self.staticPagesJdbcDriver: str = None
-        self.staticPagesName: str = None
-        self.staticPagesUserName: str = None
-        self.staticPagesPassword: str = None
-        self.staticPagesSchema: str = None
-        self.staticPagesServer: str = None
-        self.staticPagesPort: str = None
+proc newInitializer*(map: Map): Initializer =
+    result = Initializer()
+    initInitializer(result, map)
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-    
+proc initInitializer*(this: Initializer, initHashMap: HashMap) =
+        this.initFieldsInitializer()
+        this.getFormData(initHashMap)
 
-    def _constructor1(self, map: Map) -> None:
-        from java.util.HashMap import HashMap
-        from java.util.Map import Map
-        from java.util.Set import Set
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self._init_fields()
-        stringBuffer: StringMaker = StringMaker()
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        keys: Set = map.keySet()
-        keyArray: list[object] = keys.toArray()
-        size: int = len(keyArray)
-        for index in range(0, size):
-            key: str = keyArray[index]
-            values: list[str] = map.get(key)
-            hashMap.put(str(key), str(values[0]))
-            stringBuffer.delete(0, stringBuffer.length())
-            stringBuffer.append("key: ")
-            stringBuffer.append(key)
-            stringBuffer.append(" Value: ")
-            stringBuffer.append(values[0])
-            self.logUtil.putF(str(stringBuffer), self, "getFormData()")
-        self.getFormData(hashMap)
-    
+proc newInitializer*(initHashMap: HashMap): Initializer =
+    result = Initializer()
+    initInitializer(result, initHashMap)
 
-    def _constructor1(self, initHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.getFormData(initHashMap)
-    
-
-    def getFormData(self, hashMap: HashMap) -> None:
-        from org.allbinary.business.installer.InitializerData import InitializerData
-        from java.util.HashMap import HashMap
+method getFormData*(this: Initializer, hashMap: HashMap) {.base.} =
         try:
-            initializerData: InitializerData = InitializerData.getInstance()
-            self.userJdbcDriver = hashMap.get(initializerData.CUSTOMERJDBCDRIVER)
-            self.userName = hashMap.get(initializerData.CUSTOMERNAME)
-            self.userUserName = hashMap.get(initializerData.CUSTOMERUSERNAME)
-            self.userPassword = hashMap.get(initializerData.CUSTOMERPASSWORD)
-            self.userSchema = hashMap.get(initializerData.CUSTOMERSCHEMA)
-            self.userServer = hashMap.get(initializerData.CUSTOMERSERVER)
-            self.userPort = hashMap.get(initializerData.CUSTOMERPORT)
-            self.historyJdbcDriver = hashMap.get(initializerData.HISTORYJDBCDRIVER)
-            self.historyName = hashMap.get(initializerData.HISTORYNAME)
-            self.historyUserName = hashMap.get(initializerData.HISTORYUSERNAME)
-            self.historyPassword = hashMap.get(initializerData.HISTORYPASSWORD)
-            self.historySchema = hashMap.get(initializerData.HISTORYSCHEMA)
-            self.historyServer = hashMap.get(initializerData.HISTORYSERVER)
-            self.historyPort = hashMap.get(initializerData.HISTORYPORT)
-            self.logJdbcDriver = hashMap.get(initializerData.LOGJDBCDRIVER)
-            self.logName = hashMap.get(initializerData.LOGNAME)
-            self.logUserName = hashMap.get(initializerData.LOGUSERNAME)
-            self.logPassword = hashMap.get(initializerData.LOGPASSWORD)
-            self.logSchema = hashMap.get(initializerData.LOGSCHEMA)
-            self.logServer = hashMap.get(initializerData.LOGSERVER)
-            self.logPort = hashMap.get(initializerData.LOGPORT)
-            self.inventoryJdbcDriver = hashMap.get(initializerData.INVENTORYJDBCDRIVER)
-            self.inventoryName = hashMap.get(initializerData.INVENTORYNAME)
-            self.inventoryUserName = hashMap.get(initializerData.INVENTORYUSERNAME)
-            self.inventoryPassword = hashMap.get(initializerData.INVENTORYPASSWORD)
-            self.inventorySchema = hashMap.get(initializerData.INVENTORYSCHEMA)
-            self.inventoryServer = hashMap.get(initializerData.INVENTORYSERVER)
-            self.inventoryPort = hashMap.get(initializerData.INVENTORYPORT)
-            self.staticPagesJdbcDriver = hashMap.get(initializerData.STATICPAGESJDBCDRIVER)
-            self.staticPagesName = hashMap.get(initializerData.STATICPAGESNAME)
-            self.staticPagesUserName = hashMap.get(initializerData.STATICPAGESUSERNAME)
-            self.staticPagesPassword = hashMap.get(initializerData.STATICPAGESPASSWORD)
-            self.staticPagesSchema = hashMap.get(initializerData.STATICPAGESSCHEMA)
-            self.staticPagesServer = hashMap.get(initializerData.STATICPAGESSERVER)
-            self.staticPagesPort = hashMap.get(initializerData.STATICPAGESPORT)
-        except Exception as e:
-            self.logUtil.put("Unable to get form data", self, "getFormData()", e)
-    
+            var initializerData: InitializerData = InitializerData.getInstance()
+            this.userJdbcDriver = jstr(hashMap.get(initializerData.CUSTOMERJDBCDRIVER))
+            this.userName = jstr(hashMap.get(initializerData.CUSTOMERNAME))
+            this.userUserName = jstr(hashMap.get(initializerData.CUSTOMERUSERNAME))
+            this.userPassword = jstr(hashMap.get(initializerData.CUSTOMERPASSWORD))
+            this.userSchema = jstr(hashMap.get(initializerData.CUSTOMERSCHEMA))
+            this.userServer = jstr(hashMap.get(initializerData.CUSTOMERSERVER))
+            this.userPort = jstr(hashMap.get(initializerData.CUSTOMERPORT))
+            this.historyJdbcDriver = jstr(hashMap.get(initializerData.HISTORYJDBCDRIVER))
+            this.historyName = jstr(hashMap.get(initializerData.HISTORYNAME))
+            this.historyUserName = jstr(hashMap.get(initializerData.HISTORYUSERNAME))
+            this.historyPassword = jstr(hashMap.get(initializerData.HISTORYPASSWORD))
+            this.historySchema = jstr(hashMap.get(initializerData.HISTORYSCHEMA))
+            this.historyServer = jstr(hashMap.get(initializerData.HISTORYSERVER))
+            this.historyPort = jstr(hashMap.get(initializerData.HISTORYPORT))
+            this.logJdbcDriver = jstr(hashMap.get(initializerData.LOGJDBCDRIVER))
+            this.logName = jstr(hashMap.get(initializerData.LOGNAME))
+            this.logUserName = jstr(hashMap.get(initializerData.LOGUSERNAME))
+            this.logPassword = jstr(hashMap.get(initializerData.LOGPASSWORD))
+            this.logSchema = jstr(hashMap.get(initializerData.LOGSCHEMA))
+            this.logServer = jstr(hashMap.get(initializerData.LOGSERVER))
+            this.logPort = jstr(hashMap.get(initializerData.LOGPORT))
+            this.inventoryJdbcDriver = jstr(hashMap.get(initializerData.INVENTORYJDBCDRIVER))
+            this.inventoryName = jstr(hashMap.get(initializerData.INVENTORYNAME))
+            this.inventoryUserName = jstr(hashMap.get(initializerData.INVENTORYUSERNAME))
+            this.inventoryPassword = jstr(hashMap.get(initializerData.INVENTORYPASSWORD))
+            this.inventorySchema = jstr(hashMap.get(initializerData.INVENTORYSCHEMA))
+            this.inventoryServer = jstr(hashMap.get(initializerData.INVENTORYSERVER))
+            this.inventoryPort = jstr(hashMap.get(initializerData.INVENTORYPORT))
+            this.staticPagesJdbcDriver = jstr(hashMap.get(initializerData.STATICPAGESJDBCDRIVER))
+            this.staticPagesName = jstr(hashMap.get(initializerData.STATICPAGESNAME))
+            this.staticPagesUserName = jstr(hashMap.get(initializerData.STATICPAGESUSERNAME))
+            this.staticPagesPassword = jstr(hashMap.get(initializerData.STATICPAGESPASSWORD))
+            this.staticPagesSchema = jstr(hashMap.get(initializerData.STATICPAGESSCHEMA))
+            this.staticPagesServer = jstr(hashMap.get(initializerData.STATICPAGESSERVER))
+            this.staticPagesPort = jstr(hashMap.get(initializerData.STATICPAGESPORT))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put("Unable to get form data", this, "getFormData()", e)
 
-    def isJdbcDriverValid(self, jdbcDriverClassPathString: str) -> bool:
-        from org.allbinary.string.CommonStrings import CommonStrings
+method isJdbcDriverValid*(this: Initializer, jdbcDriverClassPathString: string): bool {.base, discardable.} =
         try:
-            Class.forName(jdbcDriverClassPathString).newInstance()
-            return True
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADERERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.IS_VALID, e)
-            return False
-    
+            jClassForName(jdbcDriverClassPathString).newInstance()
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
+                let commonStrings: CommonStrings = CommonStrings.getInstance()
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e)
+            return false
 
-    def isValid(self) -> bool:
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        isValid: bool = True
-        if not self.isJdbcDriverValid(self.userJdbcDriver):
-            isValid = False
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil.isValidRequired(self.userName, Initializer.MIN, Initializer.MAXDB):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.userUserName, Initializer.MIN, Initializer.MAX):
-            isValid = False
-        if not stringValidationUtil.isValidNotRequired(self.userPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            isValid = False
-        if not self.isJdbcDriverValid(self.historyJdbcDriver):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.historyName, Initializer.MIN, Initializer.MAXDB):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.historyUserName, Initializer.MIN, Initializer.MAX):
-            isValid = False
-        if not stringValidationUtil.isValidNotRequired(self.historyPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            isValid = False
-        if not self.isJdbcDriverValid(self.logJdbcDriver):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.logName, Initializer.MIN, Initializer.MAXDB):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.logUserName, Initializer.MIN, Initializer.MAX):
-            isValid = False
-        if not stringValidationUtil.isValidNotRequired(self.logPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            isValid = False
-        if not self.isJdbcDriverValid(self.inventoryJdbcDriver):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.inventoryName, Initializer.MIN, Initializer.MAXDB):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.inventoryUserName, Initializer.MIN, Initializer.MAX):
-            isValid = False
-        if not stringValidationUtil.isValidNotRequired(self.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            isValid = False
-        if not self.isJdbcDriverValid(self.staticPagesJdbcDriver):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.staticPagesName, Initializer.MIN, Initializer.MAXDB):
-            isValid = False
-        if not stringValidationUtil.isValidRequired(self.staticPagesUserName, Initializer.MIN, Initializer.MAX):
-            isValid = False
-        if not stringValidationUtil.isValidNotRequired(self.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            isValid = False
+method isValid*(this: Initializer): bool {.base, discardable.} =
+        var isValid: bool = true
+        if (not this.isJdbcDriverValid(this.userJdbcDriver)):
+            isValid = false
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if (not stringValidationUtil.isValidRequired(this.userName, Initializer.MIN, Initializer.MAXDB)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.userUserName, Initializer.MIN, Initializer.MAX)):
+            isValid = false
+        if (not stringValidationUtil.isValidNotRequired(this.userPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            isValid = false
+        if (not this.isJdbcDriverValid(this.historyJdbcDriver)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.historyName, Initializer.MIN, Initializer.MAXDB)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.historyUserName, Initializer.MIN, Initializer.MAX)):
+            isValid = false
+        if (not stringValidationUtil.isValidNotRequired(this.historyPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            isValid = false
+        if (not this.isJdbcDriverValid(this.logJdbcDriver)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.logName, Initializer.MIN, Initializer.MAXDB)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.logUserName, Initializer.MIN, Initializer.MAX)):
+            isValid = false
+        if (not stringValidationUtil.isValidNotRequired(this.logPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            isValid = false
+        if (not this.isJdbcDriverValid(this.inventoryJdbcDriver)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.inventoryName, Initializer.MIN, Initializer.MAXDB)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.inventoryUserName, Initializer.MIN, Initializer.MAX)):
+            isValid = false
+        if (not stringValidationUtil.isValidNotRequired(this.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            isValid = false
+        if (not this.isJdbcDriverValid(this.staticPagesJdbcDriver)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.staticPagesName, Initializer.MIN, Initializer.MAXDB)):
+            isValid = false
+        if (not stringValidationUtil.isValidRequired(this.staticPagesUserName, Initializer.MIN, Initializer.MAX)):
+            isValid = false
+        if (not stringValidationUtil.isValidNotRequired(this.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            isValid = false
         return isValid
-    
 
-    def getJdbcDriverValidationInfo(self, jdbcDriver: str) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method getJdbcDriverValidationInfo*(this: Initializer, jdbcDriver: string): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("The JDBC driver (")
         stringBuffer.append(jdbcDriver)
         stringBuffer.append(") you have provided is not valid.<br/>")
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    def getJdbcDriverSolutionInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method getJdbcDriverSolutionInfo*(this: Initializer): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>")
         stringBuffer.append("1. A JDBC driver you specified is not in your classpath.<br/>")
         stringBuffer.append("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>")
@@ -224,136 +326,112 @@ class Initializer:
         stringBuffer.append("Solution: Get a JDBC driver. <br/>")
         stringBuffer.append("3. The JDBC driver you specified is not valid.<br/>")
         stringBuffer.append("Solution: Use a valid JDBC driver.<p/>")
-        return str(stringBuffer)
-    
+        return stringBuffer.toString()
 
-    def getInvalidInfo(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-        isJdbcDriversValid: bool = True
-        stringBuffer: StringMaker = StringMaker()
-        if not self.isJdbcDriverValid(self.userJdbcDriver):
-            isJdbcDriversValid = False
-            stringBuffer.append(self.getJdbcDriverValidationInfo(self.userJdbcDriver))
-        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil.isValidRequired(self.userName, Initializer.MIN, Initializer.MAXDB):
-            stringBuffer.append("User db name should be < " + str(Initializer.MAXDB) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidRequired(self.userUserName, Initializer.MIN, Initializer.MAX):
-            stringBuffer.append("User db username should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidNotRequired(self.userPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            stringBuffer.append("User DB password should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MINPASSWORD) + " characters in length.<br />")
-        if not self.isJdbcDriverValid(self.historyJdbcDriver):
-            isJdbcDriversValid = False
-            stringBuffer.append(self.getJdbcDriverValidationInfo(self.historyJdbcDriver))
-        if not stringValidationUtil.isValidRequired(self.historyName, Initializer.MIN, Initializer.MAXDB):
-            stringBuffer.append("History db should be < " + str(Initializer.MAXDB) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidRequired(self.historyUserName, Initializer.MIN, Initializer.MAX):
-            stringBuffer.append("History db username should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidNotRequired(self.historyPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            stringBuffer.append("History db password should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MINPASSWORD) + " characters in length.<br />")
-        if not self.isJdbcDriverValid(self.logJdbcDriver):
-            isJdbcDriversValid = False
-            stringBuffer.append(self.getJdbcDriverValidationInfo(self.logJdbcDriver))
-        if not stringValidationUtil.isValidRequired(self.logName, Initializer.MIN, Initializer.MAXDB):
-            stringBuffer.append("Log db should be < " + str(Initializer.MAXDB) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidRequired(self.logUserName, Initializer.MIN, Initializer.MAX):
-            stringBuffer.append("Log db username should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidNotRequired(self.logPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            stringBuffer.append("Log db password should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MINPASSWORD) + " characters in length.<br />")
-        if not self.isJdbcDriverValid(self.inventoryJdbcDriver):
-            isJdbcDriversValid = False
-            stringBuffer.append(self.getJdbcDriverValidationInfo(self.inventoryJdbcDriver))
-        if not stringValidationUtil.isValidRequired(self.inventoryName, Initializer.MIN, Initializer.MAXDB):
-            stringBuffer.append("Inventory db should be < " + str(Initializer.MAXDB) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidRequired(self.inventoryUserName, Initializer.MIN, Initializer.MAX):
-            stringBuffer.append("Inventory db username should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidNotRequired(self.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            stringBuffer.append("Inventory DB password should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MINPASSWORD) + " characters in length.<br />")
-        if not self.isJdbcDriverValid(self.staticPagesJdbcDriver):
-            isJdbcDriversValid = False
-            stringBuffer.append(self.getJdbcDriverValidationInfo(self.staticPagesJdbcDriver))
-        if not stringValidationUtil.isValidRequired(self.staticPagesName, Initializer.MIN, Initializer.MAXDB):
-            stringBuffer.append("Static Pages db should be < " + str(Initializer.MAXDB) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidRequired(self.staticPagesUserName, Initializer.MIN, Initializer.MAX):
-            stringBuffer.append("Static Pages db username should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MIN) + " characters in length.<br />")
-        if not stringValidationUtil.isValidNotRequired(self.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX):
-            stringBuffer.append("Static Pages DB password should be < " + str(Initializer.MAX) + " and > " + str(Initializer.MINPASSWORD) + " characters in length.<br />")
-        if not isJdbcDriversValid:
-            stringBuffer.append(self.getJdbcDriverSolutionInfo())
-        return str(stringBuffer)
-    
+method getInvalidInfo*(this: Initializer): string {.base, discardable.} =
+        var isJdbcDriversValid: bool = true
+        var stringBuffer: StringMaker = newStringMaker()
+        if (not this.isJdbcDriverValid(this.userJdbcDriver)):
+            isJdbcDriversValid = false
+            stringBuffer.append(this.getJdbcDriverValidationInfo(this.userJdbcDriver))
+        var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+        if (not stringValidationUtil.isValidRequired(this.userName, Initializer.MIN, Initializer.MAXDB)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("User db name should be < ") & jstr(Initializer.MAXDB)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidRequired(this.userUserName, Initializer.MIN, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("User db username should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidNotRequired(this.userPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("User DB password should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MINPASSWORD)) & jstr(" characters in length.<br />"))
+        if (not this.isJdbcDriverValid(this.historyJdbcDriver)):
+            isJdbcDriversValid = false
+            stringBuffer.append(this.getJdbcDriverValidationInfo(this.historyJdbcDriver))
+        if (not stringValidationUtil.isValidRequired(this.historyName, Initializer.MIN, Initializer.MAXDB)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("History db should be < ") & jstr(Initializer.MAXDB)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidRequired(this.historyUserName, Initializer.MIN, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("History db username should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidNotRequired(this.historyPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("History db password should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MINPASSWORD)) & jstr(" characters in length.<br />"))
+        if (not this.isJdbcDriverValid(this.logJdbcDriver)):
+            isJdbcDriversValid = false
+            stringBuffer.append(this.getJdbcDriverValidationInfo(this.logJdbcDriver))
+        if (not stringValidationUtil.isValidRequired(this.logName, Initializer.MIN, Initializer.MAXDB)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Log db should be < ") & jstr(Initializer.MAXDB)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidRequired(this.logUserName, Initializer.MIN, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Log db username should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidNotRequired(this.logPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Log db password should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MINPASSWORD)) & jstr(" characters in length.<br />"))
+        if (not this.isJdbcDriverValid(this.inventoryJdbcDriver)):
+            isJdbcDriversValid = false
+            stringBuffer.append(this.getJdbcDriverValidationInfo(this.inventoryJdbcDriver))
+        if (not stringValidationUtil.isValidRequired(this.inventoryName, Initializer.MIN, Initializer.MAXDB)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Inventory db should be < ") & jstr(Initializer.MAXDB)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidRequired(this.inventoryUserName, Initializer.MIN, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Inventory db username should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidNotRequired(this.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Inventory DB password should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MINPASSWORD)) & jstr(" characters in length.<br />"))
+        if (not this.isJdbcDriverValid(this.staticPagesJdbcDriver)):
+            isJdbcDriversValid = false
+            stringBuffer.append(this.getJdbcDriverValidationInfo(this.staticPagesJdbcDriver))
+        if (not stringValidationUtil.isValidRequired(this.staticPagesName, Initializer.MIN, Initializer.MAXDB)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Static Pages db should be < ") & jstr(Initializer.MAXDB)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidRequired(this.staticPagesUserName, Initializer.MIN, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Static Pages db username should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MIN)) & jstr(" characters in length.<br />"))
+        if (not stringValidationUtil.isValidNotRequired(this.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX)):
+            stringBuffer.append(jstr(jstr(jstr(jstr("Static Pages DB password should be < ") & jstr(Initializer.MAX)) & jstr(" and > ")) & jstr(Initializer.MINPASSWORD)) & jstr(" characters in length.<br />"))
+        if (not isJdbcDriversValid):
+            stringBuffer.append(this.getJdbcDriverSolutionInfo())
+        return stringBuffer.toString()
 
-    # throws Exception
-    def set(self) -> None:
-        from org.allbinary.business.init.db.HistoryDbInitInfo import HistoryDbInitInfo
-        from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-        from org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
-        from org.allbinary.business.init.db.StaticPagesDbInitInfo import StaticPagesDbInitInfo
-        from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-        self.logUtil.putF("Creating DB connection files", self, "set()")
-        userDbInitInfo: UserDbInitInfo = UserDbInitInfo(False)
-        userDbInitInfo.setJdbcDriver(self.userJdbcDriver)
-        userDbInitInfo.setName(self.userName)
-        userDbInitInfo.setUserName(self.userUserName)
-        userDbInitInfo.setPassword(self.userPassword)
-        userDbInitInfo.setSchema(self.userSchema)
-        userDbInitInfo.setServer(self.userServer)
-        userDbInitInfo.setPort(self.userPort)
-        userDbInitInfo.setHasRead(True)
+method set*(this: Initializer) {.base.} =
+        this.logUtil.putF("Creating DB connection files", this, "set()")
+        var userDbInitInfo: UserDbInitInfo = newUserDbInitInfo(false)
+        userDbInitInfo.setJdbcDriver(this.userJdbcDriver)
+        userDbInitInfo.setName(this.userName)
+        userDbInitInfo.setUserName(this.userUserName)
+        userDbInitInfo.setPassword(this.userPassword)
+        userDbInitInfo.setSchema(this.userSchema)
+        userDbInitInfo.setServer(this.userServer)
+        userDbInitInfo.setPort(this.userPort)
+        userDbInitInfo.setHasRead(true)
         userDbInitInfo.write()
-        historyDbInitInfo: HistoryDbInitInfo = HistoryDbInitInfo(False)
-        historyDbInitInfo.setJdbcDriver(self.historyJdbcDriver)
-        historyDbInitInfo.setName(self.historyName)
-        historyDbInitInfo.setUserName(self.historyUserName)
-        historyDbInitInfo.setPassword(self.historyPassword)
-        historyDbInitInfo.setSchema(self.historySchema)
-        historyDbInitInfo.setServer(self.historyServer)
-        historyDbInitInfo.setPort(self.historyPort)
-        historyDbInitInfo.setHasRead(True)
+        var historyDbInitInfo: HistoryDbInitInfo = newHistoryDbInitInfo(false)
+        historyDbInitInfo.setJdbcDriver(this.historyJdbcDriver)
+        historyDbInitInfo.setName(this.historyName)
+        historyDbInitInfo.setUserName(this.historyUserName)
+        historyDbInitInfo.setPassword(this.historyPassword)
+        historyDbInitInfo.setSchema(this.historySchema)
+        historyDbInitInfo.setServer(this.historyServer)
+        historyDbInitInfo.setPort(this.historyPort)
+        historyDbInitInfo.setHasRead(true)
         historyDbInitInfo.write()
-        logDbInitInfo: LogDbInitInfo = LogDbInitInfo(False)
-        logDbInitInfo.setJdbcDriver(self.logJdbcDriver)
-        logDbInitInfo.setName(self.logName)
-        logDbInitInfo.setUserName(self.logUserName)
-        logDbInitInfo.setPassword(self.logPassword)
-        logDbInitInfo.setSchema(self.logSchema)
-        logDbInitInfo.setServer(self.logServer)
-        logDbInitInfo.setPort(self.logPort)
-        logDbInitInfo.setHasRead(True)
+        var logDbInitInfo: LogDbInitInfo = newLogDbInitInfo(false)
+        logDbInitInfo.setJdbcDriver(this.logJdbcDriver)
+        logDbInitInfo.setName(this.logName)
+        logDbInitInfo.setUserName(this.logUserName)
+        logDbInitInfo.setPassword(this.logPassword)
+        logDbInitInfo.setSchema(this.logSchema)
+        logDbInitInfo.setServer(this.logServer)
+        logDbInitInfo.setPort(this.logPort)
+        logDbInitInfo.setHasRead(true)
         logDbInitInfo.write()
-        staticPagesDbInitInfo: StaticPagesDbInitInfo = StaticPagesDbInitInfo(False)
-        staticPagesDbInitInfo.setJdbcDriver(self.staticPagesJdbcDriver)
-        staticPagesDbInitInfo.setName(self.staticPagesName)
-        staticPagesDbInitInfo.setUserName(self.staticPagesUserName)
-        staticPagesDbInitInfo.setPassword(self.staticPagesPassword)
-        staticPagesDbInitInfo.setSchema(self.staticPagesSchema)
-        staticPagesDbInitInfo.setServer(self.staticPagesServer)
-        staticPagesDbInitInfo.setPort(self.staticPagesPort)
-        staticPagesDbInitInfo.setHasRead(True)
+        var staticPagesDbInitInfo: StaticPagesDbInitInfo = newStaticPagesDbInitInfo(false)
+        staticPagesDbInitInfo.setJdbcDriver(this.staticPagesJdbcDriver)
+        staticPagesDbInitInfo.setName(this.staticPagesName)
+        staticPagesDbInitInfo.setUserName(this.staticPagesUserName)
+        staticPagesDbInitInfo.setPassword(this.staticPagesPassword)
+        staticPagesDbInitInfo.setSchema(this.staticPagesSchema)
+        staticPagesDbInitInfo.setServer(this.staticPagesServer)
+        staticPagesDbInitInfo.setPort(this.staticPagesPort)
+        staticPagesDbInitInfo.setHasRead(true)
         staticPagesDbInitInfo.write()
-        inventoryDbInitInfo: InventoryDbInitInfo = InventoryDbInitInfo(False)
-        inventoryDbInitInfo.setJdbcDriver(self.inventoryJdbcDriver)
-        inventoryDbInitInfo.setName(self.inventoryName)
-        inventoryDbInitInfo.setUserName(self.inventoryUserName)
-        inventoryDbInitInfo.setPassword(self.inventoryPassword)
-        inventoryDbInitInfo.setSchema(self.inventorySchema)
-        inventoryDbInitInfo.setServer(self.inventoryServer)
-        inventoryDbInitInfo.setPort(self.inventoryPort)
-        inventoryDbInitInfo.setHasRead(True)
+        var inventoryDbInitInfo: InventoryDbInitInfo = newInventoryDbInitInfo(false)
+        inventoryDbInitInfo.setJdbcDriver(this.inventoryJdbcDriver)
+        inventoryDbInitInfo.setName(this.inventoryName)
+        inventoryDbInitInfo.setUserName(this.inventoryUserName)
+        inventoryDbInitInfo.setPassword(this.inventoryPassword)
+        inventoryDbInitInfo.setSchema(this.inventorySchema)
+        inventoryDbInitInfo.setServer(this.inventoryServer)
+        inventoryDbInitInfo.setPort(this.inventoryPort)
+        inventoryDbInitInfo.setHasRead(true)
         inventoryDbInitInfo.write()
-        self.logUtil.putF("Created DB connection files", self, "set()")
-# from java.util.HashMap import HashMap
-# from java.util.Map import Map
-# from java.util.Set import Set
-# from org.allbinary.business.init.db.HistoryDbInitInfo import HistoryDbInitInfo
-# from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
-# from org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
-# from org.allbinary.business.init.db.StaticPagesDbInitInfo import StaticPagesDbInitInfo
-# from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+        this.logUtil.putF("Created DB connection files", this, "set()")
 

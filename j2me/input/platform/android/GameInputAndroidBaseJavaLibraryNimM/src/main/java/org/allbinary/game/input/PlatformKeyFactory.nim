@@ -1,71 +1,95 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/AndroidKeyFactory as AndroidKeyFactoryModule
+export AndroidKeyFactoryModule
+import org/allbinary/game/input/Input as InputModule
+export InputModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PlatformKeyFactory* = ref object of JObject
+        androidKeyFactory*: AndroidKeyFactory
+
+proc newPlatformKeyFactory*(): PlatformKeyFactory
+proc getInstance*(t: typedesc[PlatformKeyFactory]): PlatformKeyFactory {.discardable.}
+method getString*(this: PlatformKeyFactory, keyCode: int32): string {.base, discardable.}
+method isSubmission*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+method isDelete*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+method isBackSpace*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+method isLeft*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+method isRight*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+method isUp*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+method isDown*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+method isEnter*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.}
+
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/game/input/ActivityFractureControllerUtilFactory as ActivityFractureControllerUtilFactoryModule
+export ActivityFractureControllerUtilFactoryModule
+import org/allbinary/game/input/AndroidGameKey as AndroidGameKeyModule
+export AndroidGameKeyModule
+
+var PlatformKeyFactory_instanceValue: JObject
+var PlatformKeyFactory_instanceSet = false
+proc instance*(t: typedesc[PlatformKeyFactory]): JObject =
+    if not PlatformKeyFactory_instanceSet:
+        PlatformKeyFactory_instanceSet = true
+        PlatformKeyFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+    PlatformKeyFactory_instanceValue
+proc `instance=`*(t: typedesc[PlatformKeyFactory], value: JObject) =
+    PlatformKeyFactory_instanceSet = true
+    PlatformKeyFactory_instanceValue = value
 
 
-class PlatformKeyFactory:
-    instance: object = None
+# Java field initializers run after the base initializer
+proc initFieldsPlatformKeyFactory(this: PlatformKeyFactory) =
+    this.androidKeyFactory = ActivityFractureControllerUtilFactory.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        self.androidKeyFactory: AndroidKeyFactory = ActivityFractureControllerUtilFactory.getInstance()
+proc initPlatformKeyFactory*(this: PlatformKeyFactory) =
+    this.initFieldsPlatformKeyFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newPlatformKeyFactory*(): PlatformKeyFactory =
+    result = PlatformKeyFactory()
+    initPlatformKeyFactory(result)
 
-    @staticmethod
-    def getInstance() -> PlatformKeyFactory:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getInstance*(t: typedesc[PlatformKeyFactory]): PlatformKeyFactory {.discardable.} =
         if PlatformKeyFactory.instance == NullUtil.getInstance().NULL_OBJECT:
-            PlatformKeyFactory.instance = PlatformKeyFactory()
-        return PlatformKeyFactory.instance
-    
+            PlatformKeyFactory.instance = newPlatformKeyFactory()
+        return PlatformKeyFactory(JObject(PlatformKeyFactory.instance))
 
-    def getString(self, keyCode: int) -> str:
-        from org.allbinary.game.input.AndroidGameKey import AndroidGameKey
+method getString*(this: PlatformKeyFactory, keyCode: int32): string {.base, discardable.} =
         return AndroidGameKey.getString(keyCode)
-    
 
-    def isSubmission(self, input: Input) -> bool:
-        return self.androidKeyFactory.isSubmission(input)
-    
+method isSubmission*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isSubmission(input)
 
-    def isDelete(self, input: Input) -> bool:
-        return self.androidKeyFactory.isDelete(input)
-    
+method isDelete*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isDelete(input)
 
-    def isBackSpace(self, input: Input) -> bool:
-        return self.androidKeyFactory.isBackSpace(input)
-    
+method isBackSpace*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isBackSpace(input)
 
-    def isLeft(self, input: Input) -> bool:
-        return self.androidKeyFactory.isLeft(input)
-    
+method isLeft*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isLeft(input)
 
-    def isRight(self, input: Input) -> bool:
-        return self.androidKeyFactory.isRight(input)
-    
+method isRight*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isRight(input)
 
-    def isUp(self, input: Input) -> bool:
-        return self.androidKeyFactory.isUp(input)
-    
+method isUp*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isUp(input)
 
-    def isDown(self, input: Input) -> bool:
-        return self.androidKeyFactory.isDown(input)
-    
+method isDown*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isDown(input)
 
-    def isEnter(self, input: Input) -> bool:
-        return self.androidKeyFactory.isEnter(input)
-# from org.allbinary.logic.NullUtil import NullUtil
-from org.allbinary.game.input.ActivityFractureControllerUtilFactory import ActivityFractureControllerUtilFactory
+method isEnter*(this: PlatformKeyFactory, input: Input): bool {.base, discardable.} =
+        return this.androidKeyFactory.isEnter(input)
 
+when defined(jStaticCheck):
+    proc jStaticCheckPlatformKeyFactory() {.used.} =
+        discard PlatformKeyFactory.getInstance()
+        discard PlatformKeyFactory.instance
 
-def _PlatformKeyFactory_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(PlatformKeyFactory, "instance", _PlatformKeyFactory_instance)
 

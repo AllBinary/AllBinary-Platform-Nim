@@ -62,3 +62,8 @@ proc getInstance*(t: typedesc[RTSScrollSelectionFormFactory], formLabel: string,
         let menuRectangle: Rectangle = newRectangle(PointFactory.getInstance().createXY(menuX, 16), width, CommonButtons.getInstance().STANDARD_BUTTON_SIZE)
         return MultipleScrollSelectionHorizontalForm.createForm(formLabel, items, menuRectangle, FormTypeFactory.getInstance().HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE)
 
+when defined(jStaticCheck):
+    proc jStaticCheckRTSScrollSelectionFormFactory() {.used.} =
+        discard RTSScrollSelectionFormFactory.getInstance(default(string), default(JArray[ABCustomItem]))
+
+

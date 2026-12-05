@@ -18,6 +18,7 @@ proc initGameMidletStateFactory*(this: GameMidletStateFactory)
 proc getInstance*(t: typedesc[GameMidletStateFactory]): GameMidletStateFactory {.discardable.}
 method getCurrentGameState*(this: GameMidletStateFactory): GameState {.base, discardable.}
 method setCurrentGameState*(this: GameMidletStateFactory, currentGameState: GameState) {.base.}
+
 import org/allbinary/game/state/GameStateFactory as GameStateFactoryModule
 export GameStateFactoryModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -34,6 +35,7 @@ proc INSTANCE*(t: typedesc[GameMidletStateFactory]): GameMidletStateFactory =
         GameMidletStateFactory_INSTANCESet = true
         GameMidletStateFactory_INSTANCEValue = newGameMidletStateFactory()
     GameMidletStateFactory_INSTANCEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameMidletStateFactory(this: GameMidletStateFactory) =
@@ -58,4 +60,10 @@ method getCurrentGameState*(this: GameMidletStateFactory): GameState {.base, dis
 method setCurrentGameState*(this: GameMidletStateFactory, currentGameState: GameState) {.base.} =
         this.logUtil.putF(newStringMaker().append(CommonLabels.getInstance().CURRENT).append(" GameState: ").append(StringUtil.getInstance().toString(currentGameState)).toString(), this, "setCurrentGameState")
         this.currentGameState = currentGameState
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameMidletStateFactory() {.used.} =
+        discard GameMidletStateFactory.getInstance()
+        discard GameMidletStateFactory.INSTANCE
+
 

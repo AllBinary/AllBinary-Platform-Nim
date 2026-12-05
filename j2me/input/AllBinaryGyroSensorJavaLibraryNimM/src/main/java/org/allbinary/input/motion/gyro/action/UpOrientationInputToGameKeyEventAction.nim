@@ -26,6 +26,7 @@ type
 proc newUpOrientationInputToGameKeyEventAction*(): UpOrientationInputToGameKeyEventAction
 proc initUpOrientationInputToGameKeyEventAction*(this: UpOrientationInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[UpOrientationInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/gyro/OrientationMotionGestureFactory as OrientationMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[UpOrientationInputToGameKeyEventAction], value: JO
     UpOrientationInputToGameKeyEventAction_instanceSet = true
     UpOrientationInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[UpOrientationInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if UpOrientationInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             UpOrientationInputToGameKeyEventAction.instance = newUpOrientationInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initUpOrientationInputToGameKeyEventAction*(this: UpOrientationInputToGameK
 proc newUpOrientationInputToGameKeyEventAction*(): UpOrientationInputToGameKeyEventAction =
     result = UpOrientationInputToGameKeyEventAction()
     initUpOrientationInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckUpOrientationInputToGameKeyEventAction() {.used.} =
+        discard UpOrientationInputToGameKeyEventAction.getInstance()
+        discard UpOrientationInputToGameKeyEventAction.instance
+
 
 when declared(newUpOrientationInputToGameKeyEventActionHook0):
     newUpOrientationInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newUpOrientationInputToGameKeyEventAction()

@@ -25,6 +25,9 @@ export AllBinaryLayerModule
 type
     LayerInterfaceFactoryInterface* = ref object of JObject
 
+proc newLayerInterfaceFactoryInterface*(): LayerInterfaceFactoryInterface = LayerInterfaceFactoryInterface()
+
+
 
 method getNextInstance*(this: LayerInterfaceFactoryInterface, hashtable: ABHashtable, x: int32, y: int32, z: int32): AllBinaryLayer {.base, discardable.} =
         raise newJException("AbstractMethodError", "getNextInstance")

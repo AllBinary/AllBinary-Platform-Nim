@@ -29,6 +29,9 @@ export AllBinaryLayerModule
 type
     LayerProcessorInterface* = ref object of BasicLayerProcessorInterface
 
+proc newLayerProcessorInterface*(): LayerProcessorInterface = LayerProcessorInterface()
+
+
 
 method getLayerManager*(this: LayerProcessorInterface): LayerManager {.base, discardable.} =
         raise newJException("AbstractMethodError", "getLayerManager")

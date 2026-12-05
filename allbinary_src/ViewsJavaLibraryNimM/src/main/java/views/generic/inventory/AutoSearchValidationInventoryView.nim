@@ -1,50 +1,64 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.generic.inventory
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import org/allbinary/logic/control/search/SearchRequest as SearchRequestModule
+export SearchRequestModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import views/generic/inventory/InventorySearch as InventorySearchModule
+export InventorySearchModule
 
-from views.generic.inventory.InventorySearch import InventorySearch
+type
+    AutoSearchValidationInventoryView* = ref object of InventorySearch
+
+proc newAutoSearchValidationInventoryView*(searchRequest: SearchRequest): AutoSearchValidationInventoryView
+proc initAutoSearchValidationInventoryView*(this: AutoSearchValidationInventoryView, searchRequest: SearchRequest)
+method isValid*(this: AutoSearchValidationInventoryView): bool {.base, discardable.}
+method toValidationInfoDoc*(this: AutoSearchValidationInventoryView): Document {.base, discardable.}
+method toValidationInfoNode*(this: AutoSearchValidationInventoryView, document: Document): Node {.base, discardable.}
+method validationInfo*(this: AutoSearchValidationInventoryView): string {.base, discardable.}
 
 
-class AutoSearchValidationInventoryView(InventorySearch):
-    
 
-    def __init__(self, searchRequest: SearchRequest) -> None:
-        from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-        super().__init__(searchRequest)
-    
+proc initAutoSearchValidationInventoryView*(this: AutoSearchValidationInventoryView, searchRequest: SearchRequest) =
+        initInventorySearch(this, searchRequest)
 
-    def isValid(self) -> bool:
-        return True
-    
+proc newAutoSearchValidationInventoryView*(searchRequest: SearchRequest): AutoSearchValidationInventoryView =
+    result = AutoSearchValidationInventoryView()
+    initAutoSearchValidationInventoryView(result, searchRequest)
 
-    def toValidationInfoDoc(self) -> Document:
-        from org.w3c.dom.Document import Document
-        return None
-    
+method isValid*(this: AutoSearchValidationInventoryView): bool {.base, discardable.} =
+        return true
 
-    def toValidationInfoNode(self, document: Document) -> Node:
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        return None
-    
+method toValidationInfoDoc*(this: AutoSearchValidationInventoryView): Document {.base, discardable.} =
+        return nil
 
-    def validationInfo(self) -> str:
-        return None
-# from org.allbinary.logic.control.search.SearchRequest import SearchRequest
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
+method toValidationInfoNode*(this: AutoSearchValidationInventoryView, document: Document): Node {.base, discardable.} =
+        return nil
 
+method validationInfo*(this: AutoSearchValidationInventoryView): string {.base, discardable.} =
+        return ""
+
+when declared(newAutoSearchValidationInventoryViewHook1):
+    newAutoSearchValidationInventoryViewHook1 = proc (searchRequest: SearchRequest): InventorySearch = newAutoSearchValidationInventoryView(searchRequest)
 

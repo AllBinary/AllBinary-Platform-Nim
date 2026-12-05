@@ -31,6 +31,7 @@ proc getInstance*(t: typedesc[BasicColorSetUtil]): BasicColorSetUtil {.discardab
 method setBasicColorP*(this: BasicColorSetUtil, graphics: Graphics, basicColor: BasicColor) {.base.}
 method setBasicColorP3*(this: BasicColorSetUtil, graphics: Graphics, basicColor: BasicColor, value: int32) {.base.}
 
+
 var BasicColorSetUtil_instanceValue: BasicColorSetUtil
 var BasicColorSetUtil_instanceSet = false
 proc instance*(t: typedesc[BasicColorSetUtil]): BasicColorSetUtil =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[BasicColorSetUtil]): BasicColorSetUtil =
         BasicColorSetUtil_instanceSet = true
         BasicColorSetUtil_instanceValue = newBasicColorSetUtil()
     BasicColorSetUtil_instanceValue
+
 
 proc getInstance*(t: typedesc[BasicColorSetUtil]): BasicColorSetUtil {.discardable.} =
         return BasicColorSetUtil.instance
@@ -55,4 +57,10 @@ method setBasicColorP*(this: BasicColorSetUtil, graphics: Graphics, basicColor: 
 
 method setBasicColorP3*(this: BasicColorSetUtil, graphics: Graphics, basicColor: BasicColor, value: int32) {.base.} =
         graphics.setColor(value)
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicColorSetUtil() {.used.} =
+        discard BasicColorSetUtil.getInstance()
+        discard BasicColorSetUtil.instance
+
 

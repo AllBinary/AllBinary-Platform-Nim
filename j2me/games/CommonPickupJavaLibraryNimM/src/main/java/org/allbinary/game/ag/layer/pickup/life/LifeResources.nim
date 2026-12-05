@@ -26,6 +26,7 @@ proc newLifeResources*(): LifeResources
 proc initLifeResources*(this: LifeResources)
 proc getInstance*(t: typedesc[LifeResources]): LifeResources {.discardable.}
 
+
 var LifeResources_SINGLETONValue: LifeResources
 var LifeResources_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[LifeResources]): LifeResources =
@@ -33,6 +34,7 @@ proc SINGLETON*(t: typedesc[LifeResources]): LifeResources =
         LifeResources_SINGLETONSet = true
         LifeResources_SINGLETONValue = newLifeResources()
     LifeResources_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLifeResources(this: LifeResources) =
@@ -49,4 +51,10 @@ proc newLifeResources*(): LifeResources =
 
 proc getInstance*(t: typedesc[LifeResources]): LifeResources {.discardable.} =
         return LifeResources.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckLifeResources() {.used.} =
+        discard LifeResources.getInstance()
+        discard LifeResources.SINGLETON
+
 

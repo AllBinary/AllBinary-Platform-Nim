@@ -1,82 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.bundle.logic.preloader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/BundleActivator as BundleActivatorModule
+export BundleActivatorModule
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from org.osgi.framework.BundleActivator import BundleActivator
+type
+    AllBinaryPreloaderActivator* = ref object of BundleActivator
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newAllBinaryPreloaderActivator*(): AllBinaryPreloaderActivator
+proc initAllBinaryPreloaderActivator*(this: AllBinaryPreloaderActivator)
+proc getBundleContext*(t: typedesc[AllBinaryPreloaderActivator]): BundleContext {.discardable.}
+method start*(this: AllBinaryPreloaderActivator, context: BundleContext) {.base.}
+method registerAsService*(this: AllBinaryPreloaderActivator) {.base.}
+method stop*(this: AllBinaryPreloaderActivator, context: BundleContext) {.base.}
+
+var AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEValue: string
+var AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMESet = false
+proc CRYPT_REGISTRY_NAMEPrivate*(t: typedesc[AllBinaryPreloaderActivator]): string =
+    if not AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMESet:
+        AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMESet = true
+        AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEValue = "bundle.abcs.logic.system.loader.CryptService"
+    AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEValue
+
+import org/osgi/framework/ServiceReference as ServiceReferenceModule
+export ServiceReferenceModule
+import org/osgi/framework/ServiceRegistration as ServiceRegistrationModule
+export ServiceRegistrationModule
+import org/allbinary/bundle/logic/system/loader/CryptServiceFactory as CryptServiceFactoryModule
+export CryptServiceFactoryModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+
+var AllBinaryPreloaderActivator_contextValue: BundleContext
+var AllBinaryPreloaderActivator_contextSet = false
+proc context*(t: typedesc[AllBinaryPreloaderActivator]): BundleContext =
+    if not AllBinaryPreloaderActivator_contextSet:
+        AllBinaryPreloaderActivator_contextSet = true
+        AllBinaryPreloaderActivator_contextValue = nil
+    AllBinaryPreloaderActivator_contextValue
+proc `context=`*(t: typedesc[AllBinaryPreloaderActivator], value: BundleContext) =
+    AllBinaryPreloaderActivator_contextSet = true
+    AllBinaryPreloaderActivator_contextValue = value
 
 
-class AllBinaryPreloaderActivator(BundleActivator):
-    context: BundleContext = None
-    CRYPT_REGISTRY_NAME: str = "bundle.abcs.logic.system.loader.CryptService"
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryPreloaderActivator(this: AllBinaryPreloaderActivator) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
+proc initAllBinaryPreloaderActivator*(this: AllBinaryPreloaderActivator) =
+        this.initFieldsAllBinaryPreloaderActivator()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAllBinaryPreloaderActivator*(): AllBinaryPreloaderActivator =
+    result = AllBinaryPreloaderActivator()
+    initAllBinaryPreloaderActivator(result)
 
-    @staticmethod
-    def getBundleContext() -> BundleContext:
-        from org.osgi.framework.BundleContext import BundleContext
+proc getBundleContext*(t: typedesc[AllBinaryPreloaderActivator]): BundleContext {.discardable.} =
         return AllBinaryPreloaderActivator.context
-    
 
-    # throws Exception
-    def start(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
+method start*(this: AllBinaryPreloaderActivator, context: BundleContext) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "start")
+            this.logUtil.putF(this.commonStrings.START, this, "start")
             AllBinaryPreloaderActivator.context = context
-            self.registerAsService()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "start", e)
+            this.registerAsService()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "start", e)
             raise e
-    
 
-    # throws Exception
-    def registerAsService(self) -> None:
-        from org.osgi.framework.ServiceReference import ServiceReference
-        from org.osgi.framework.ServiceRegistration import ServiceRegistration
-        from org.allbinary.bundle.logic.system.loader.CryptServiceFactory import CryptServiceFactory
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
-        properties: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-        serviceRegistration: ServiceRegistration = AllBinaryPreloaderActivator.context.registerService(AllBinaryPreloaderActivator.CRYPT_REGISTRY_NAME, CryptServiceFactory(), properties)
-        serviceReference: ServiceReference = serviceRegistration.getReference()
-        serviceReference = AllBinaryPreloaderActivator.context.getServiceReference(AllBinaryPreloaderActivator.CRYPT_REGISTRY_NAME)
-        if serviceReference is None:
-            raise Exception("No Such Service Reference")
-    
+method registerAsService*(this: AllBinaryPreloaderActivator) {.base.} =
+        let properties: ABHashtable = StdUtil.getInstance().createHashtable()
+        let serviceRegistration: ServiceRegistration = AllBinaryPreloaderActivator.context.registerService(AllBinaryPreloaderActivator.CRYPT_REGISTRY_NAMEPrivate, newCryptServiceFactory(), properties)
+        var serviceReference: ServiceReference = serviceRegistration.getReference()
+        serviceReference = AllBinaryPreloaderActivator.context.getServiceReference(AllBinaryPreloaderActivator.CRYPT_REGISTRY_NAMEPrivate)
+        if (jIsNil(serviceReference)):
+            raise newJException("Exception", "No Such Service Reference")
 
-    # throws Exception
-    def stop(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        self.logUtil.putF(self.commonStrings.START, self, "stop")
-# from org.osgi.framework.BundleContext import BundleContext
-# from org.osgi.framework.ServiceReference import ServiceReference
-# from org.osgi.framework.ServiceRegistration import ServiceRegistration
-# from org.allbinary.bundle.logic.system.loader.CryptServiceFactory import CryptServiceFactory
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
+method stop*(this: AllBinaryPreloaderActivator, context: BundleContext) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, "stop")
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryPreloaderActivator() {.used.} =
+        discard AllBinaryPreloaderActivator.getBundleContext()
+        discard AllBinaryPreloaderActivator.context
 
 

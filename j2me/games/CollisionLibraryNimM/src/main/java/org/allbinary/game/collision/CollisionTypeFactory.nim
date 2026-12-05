@@ -30,6 +30,7 @@ type
 proc newCollisionTypeFactory*(): CollisionTypeFactory
 proc getInstance*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory {.discardable.}
 
+
 var CollisionTypeFactory_SINGLETONValue: CollisionTypeFactory
 var CollisionTypeFactory_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory =
@@ -40,6 +41,7 @@ proc SINGLETON*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory =
 proc `SINGLETON=`*(t: typedesc[CollisionTypeFactory], value: CollisionTypeFactory) =
     CollisionTypeFactory_SINGLETONSet = true
     CollisionTypeFactory_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCollisionTypeFactory(this: CollisionTypeFactory) =
@@ -58,4 +60,10 @@ proc newCollisionTypeFactory*(): CollisionTypeFactory =
 
 proc getInstance*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory {.discardable.} =
         return CollisionTypeFactory.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckCollisionTypeFactory() {.used.} =
+        discard CollisionTypeFactory.getInstance()
+        discard CollisionTypeFactory.SINGLETON
+
 

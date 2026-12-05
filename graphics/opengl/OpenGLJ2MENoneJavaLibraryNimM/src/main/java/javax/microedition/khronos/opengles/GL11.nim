@@ -9,4 +9,7 @@ export GL10Module
 type
     GL11* = ref object of GL10
 
+proc newGL11*(): GL11 = GL11()
+
+
 

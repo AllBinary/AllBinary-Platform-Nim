@@ -30,6 +30,7 @@ proc newColorTemperatureUtil*(): ColorTemperatureUtil
 proc getInstance*(t: typedesc[ColorTemperatureUtil]): ColorTemperatureUtil {.discardable.}
 method getBasicColor*(this: ColorTemperatureUtil, thirdTemp: int32): BasicColor {.base, discardable.}
 
+
 var ColorTemperatureUtil_instanceValue: ColorTemperatureUtil
 var ColorTemperatureUtil_instanceSet = false
 proc instance*(t: typedesc[ColorTemperatureUtil]): ColorTemperatureUtil =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[ColorTemperatureUtil]): ColorTemperatureUtil =
         ColorTemperatureUtil_instanceSet = true
         ColorTemperatureUtil_instanceValue = newColorTemperatureUtil()
     ColorTemperatureUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsColorTemperatureUtil(this: ColorTemperatureUtil) =
@@ -57,17 +59,29 @@ method getBasicColor*(this: ColorTemperatureUtil, thirdTemp: int32): BasicColor 
         var basicColor: BasicColor = this.basicColorFactory.RED
         if thirdTemp > 3700:
             basicColor = this.basicColorFactory.PURPLE
+            discard
         elif thirdTemp > 3200:
             basicColor = this.basicColorFactory.BLUE
+            discard
         elif thirdTemp > 2700:
             basicColor = this.basicColorFactory.PUCE
+            discard
         elif thirdTemp > 2200:
             basicColor = this.basicColorFactory.WHITE
+            discard
         elif thirdTemp > 1700:
             basicColor = this.basicColorFactory.GREEN
+            discard
         elif thirdTemp > 1200:
             basicColor = this.basicColorFactory.YELLOW
+            discard
         elif thirdTemp > 700:
             basicColor = this.basicColorFactory.ORANGE
         return basicColor
+
+when defined(jStaticCheck):
+    proc jStaticCheckColorTemperatureUtil() {.used.} =
+        discard ColorTemperatureUtil.getInstance()
+        discard ColorTemperatureUtil.instance
+
 

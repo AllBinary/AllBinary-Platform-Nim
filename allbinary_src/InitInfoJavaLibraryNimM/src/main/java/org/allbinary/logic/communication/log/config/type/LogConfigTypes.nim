@@ -1,102 +1,122 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config.type
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/communication/log/config/type/LogConfigType as LogConfigTypeModule
+export LogConfigTypeModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LogConfigTypes* = ref object of JObject
+
+proc newLogConfigTypes*(): LogConfigTypes
+proc initLogConfigTypes*(this: LogConfigTypes)
+proc init*(t: typedesc[LogConfigTypes])
+proc getInstance*(t: typedesc[LogConfigTypes], node: Node): LogConfigType {.discardable.}
+
+var LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue: string
+var LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet = false
+proc JSP_ERROR_NO_FUNCTION*(t: typedesc[LogConfigTypes]): string =
+    if not LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet:
+        LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet = true
+        LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue = "in JSP Not In Function"
+    LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/communication/log/config/LoggingInitInfo as LoggingInitInfoModule
+export LoggingInitInfoModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeData as LogConfigTypeDataModule
+export LogConfigTypeDataModule
+
+var LogConfigTypes_LOGGINGValue: BasicArrayList
+var LogConfigTypes_LOGGINGSet = false
+proc LOGGING*(t: typedesc[LogConfigTypes]): BasicArrayList =
+    if not LogConfigTypes_LOGGINGSet:
+        LogConfigTypes_LOGGINGSet = true
+        LogConfigTypes_LOGGINGValue = newBasicArrayListD()
+    LogConfigTypes_LOGGINGValue
+proc `LOGGING=`*(t: typedesc[LogConfigTypes], value: BasicArrayList) =
+    LogConfigTypes_LOGGINGSet = true
+    LogConfigTypes_LOGGINGValue = value
 
 
-class LogConfigTypes:
-    JSP_ERROR_NO_FUNCTION: str = "in JSP Not In Function"
-    LOGGING: BasicArrayList = None
-    _lock = threading.RLock()
-    
-
-    @staticmethod
-    def _static_init() -> None:
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerLogConfigTypes() =
         LogConfigTypes.init()
-    
+staticInitializerLogConfigTypes()
 
-    def __init__(self) -> None:
-        pass
-    
 
-    @staticmethod
-    def init() -> None:
-        with LogConfigTypes._lock:
-            return LogConfigTypes._init_unlocked()
+proc initLogConfigTypes*(this: LogConfigTypes) =
+        discard
+        discard
 
-    @staticmethod
-    def _init_unlocked() -> None:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.communication.log.config.LoggingInitInfo import LoggingInitInfo
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc newLogConfigTypes*(): LogConfigTypes =
+    result = LogConfigTypes()
+    initLogConfigTypes(result)
+
+proc init*(t: typedesc[LogConfigTypes]) =
         try:
             PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
             LogConfigTypeFactory.getInstance()
-            loggingInitInfo: LoggingInitInfo = LoggingInitInfo()
-            logConfigTypeVector: BasicArrayList = loggingInitInfo.getTypeList()
-            PreLogUtil.put("Number Of Log Configs: " + str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
-            PreLogUtil.put("Number Of Log Config Type Names: " + str(logConfigTypeVector.size()), "LogConfigTypes", "init()")
+            let loggingInitInfo: LoggingInitInfo = newLoggingInitInfo()
+            let logConfigTypeVector: BasicArrayList = loggingInitInfo.getTypeList()
+            PreLogUtil.put(jstr("Number Of Log Configs: ") & jstr(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
+            PreLogUtil.put(jstr("Number Of Log Config Type Names: ") & jstr(logConfigTypeVector.size()), "LogConfigTypes", "init()")
             LogConfigTypes.LOGGING.addAllList(logConfigTypeVector)
             LogConfigTypes.LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
-    
 
-    # throws Exception
-    @staticmethod
-    def getInstance(node: Node) -> LogConfigType:
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeData import LogConfigTypeData
-        from org.allbinary.logic.communication.log.config.type.LogConfigTypeData import LogConfigTypeData
-        from org.allbinary.logic.communication.log.config.type.LogConfigType import LogConfigType
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.w3c.dom.Node import Node
-        nameValueNode: Node = DomSearchHelper.getNode(LogConfigTypeData.getInstance().NAME, node.getChildNodes())
-        name: str = DomNodeHelper.getTextNodeValue(nameValueNode)
-        descriptionValueNode: Node = DomSearchHelper.getNodeNoThrow(LogConfigTypeData.getInstance().DESCRIPTION, node.getChildNodes())
-        if descriptionValueNode is not None:
-            description: str = DomNodeHelper.getTextNodeValue(descriptionValueNode)
-        availableLogConfigTypes: BasicArrayList = LogConfigType.availableLogConfigTypes
-        size: int = availableLogConfigTypes.size()
-        logConfigType: LogConfigType = None
-        for index in range(0, size):
-            logConfigType = availableLogConfigTypes.get(index)
-            if logConfigType.getName().compareTo(name) == 0:
-                return logConfigType
-        raise Exception("No Such LogConfigType: " + name)
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.communication.log.config.LoggingInitInfo import LoggingInitInfo
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.w3c.dom.Node import Node
+proc getInstance*(t: typedesc[LogConfigTypes], node: Node): LogConfigType {.discardable.} =
+        let nameValueNode: Node = DomSearchHelper.getNode(LogConfigTypeData.getInstance().NAME, node.getChildNodes())
+        let name: string = DomNodeHelper.getTextNodeValue(nameValueNode)
+        let descriptionValueNode: Node = DomSearchHelper.getNodeNoThrow(LogConfigTypeData.getInstance().DESCRIPTION, node.getChildNodes())
+        if (not jIsNil(descriptionValueNode)):
+            let description: string = DomNodeHelper.getTextNodeValue(descriptionValueNode)
+        let availableLogConfigTypes: BasicArrayList = LogConfigType.availableLogConfigTypes
+        let size: int32 = availableLogConfigTypes.size()
+        var logConfigType: LogConfigType = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                logConfigType = LogConfigType(JObject(availableLogConfigTypes.get(index)))
+                if logConfigType.getName().compareTo(name) == 0:
+                    return logConfigType
+        raise newJException("Exception", jstr("No Such LogConfigType: ") & jstr(name))
 
+when defined(jStaticCheck):
+    proc jStaticCheckLogConfigTypes() {.used.} =
+        LogConfigTypes.init()
+        discard LogConfigTypes.getInstance(default(Node))
+        discard LogConfigTypes.LOGGING
 
-def _LogConfigTypes_LOGGING() -> object:
-    from org.allbinary.util.BasicArrayList import BasicArrayList
-    from org.allbinary.util.BasicArrayListD import BasicArrayListD
-    return BasicArrayListD()
-
-lazy_static(LogConfigTypes, "LOGGING", _LogConfigTypes_LOGGING)
-
-LogConfigTypes._static_init()
 

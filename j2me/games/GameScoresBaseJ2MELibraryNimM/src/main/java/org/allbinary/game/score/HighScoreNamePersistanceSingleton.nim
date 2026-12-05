@@ -61,6 +61,7 @@ method delete*(this: HighScoreNamePersistanceSingleton, abeClientInformation: Ab
 method getIds*(this: HighScoreNamePersistanceSingleton): BasicArrayList {.base, discardable.}
 method load*(this: HighScoreNamePersistanceSingleton, abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo): string {.base, discardable.}
 method save*(this: HighScoreNamePersistanceSingleton, abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo, name: string) {.base.}
+
 import javax/microedition/rms/RecordEnumeration as RecordEnumerationModule
 export RecordEnumerationModule
 import javax/microedition/rms/RecordStore as RecordStoreModule
@@ -96,6 +97,7 @@ proc SINGLETON*(t: typedesc[HighScoreNamePersistanceSingleton]): HighScoreNamePe
 proc `SINGLETON=`*(t: typedesc[HighScoreNamePersistanceSingleton], value: HighScoreNamePersistanceSingleton) =
     HighScoreNamePersistanceSingleton_SINGLETONSet = true
     HighScoreNamePersistanceSingleton_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsHighScoreNamePersistanceSingleton(this: HighScoreNamePersistanceSingleton) =
@@ -215,4 +217,10 @@ method save*(this: HighScoreNamePersistanceSingleton, abeClientInformation: AbeC
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e)
                 else:
                     raise jcaught
+
+when defined(jStaticCheck):
+    proc jStaticCheckHighScoreNamePersistanceSingleton() {.used.} =
+        discard HighScoreNamePersistanceSingleton.getInstance()
+        discard HighScoreNamePersistanceSingleton.SINGLETON
+
 

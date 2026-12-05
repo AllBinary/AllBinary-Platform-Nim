@@ -11,6 +11,9 @@ export MIDletModule
 type
     EmulatorViewInterface* = ref object of JObject
 
+proc newEmulatorViewInterface*(): EmulatorViewInterface = EmulatorViewInterface()
+
+
 
 method setMidlet*(this: EmulatorViewInterface, midlet: MIDlet) {.base.} =
         raise newJException("AbstractMethodError", "setMidlet")

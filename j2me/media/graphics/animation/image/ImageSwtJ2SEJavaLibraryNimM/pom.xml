@@ -163,21 +163,20 @@
         </dependency>
 -->
 
-        <!-- The SWT jar has no Nim sources so the NoSWT org.eclipse.swt.widgets.Display stub is used like Lua and Go (PlannedLanguageSwtPomFixer) -->
-        <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>NoSWTJavaLibraryNim</artifactId>
-            <!-- AllBinary Platform Version Start -->
-            <version>1.0.0-SNAPSHOT</version>
-            <!-- AllBinary Platform Version End -->
-        </dependency>
-<!-- PlannedLanguageSwtPomFixer: the SWT jar has no planned language version
+        <!-- Nim s16: the SWT Nim jar exists now (AllBinary-Platform-Integrationnim swt module), so the real swt dependency
+             of the Java pom is used again instead of the NoSWT stub (PlannedLanguageSwtPomFixer, kept below commented out) -->
         <dependency>
             <groupId>org.eclipse.swt</groupId>
             <artifactId>org.eclipse.swt.win32.win32.x86_64Nim</artifactId>
             <version>4.4.2.0</version>
         </dependency>
-        -->
+<!--
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSWTJavaLibraryNim</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+-->
 
 <!--    
         <dependency>

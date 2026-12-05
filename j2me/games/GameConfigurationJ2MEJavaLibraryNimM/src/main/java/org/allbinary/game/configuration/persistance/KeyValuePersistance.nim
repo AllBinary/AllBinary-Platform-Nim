@@ -44,6 +44,7 @@ method loadAll*(this: KeyValuePersistance, abeClientInformation: AbeClientInform
 method loadAllSize*(this: KeyValuePersistance, abeClientInformation: AbeClientInformationInterface, size: int32) {.base.}
 method save*(this: KeyValuePersistance, abeClientInformation: AbeClientInformationInterface, hashtable: ABHashtable) {.base.}
 method get*(this: KeyValuePersistance, index: int32): ABHashtable {.base, discardable.}
+
 import javax/microedition/rms/RecordEnumeration as RecordEnumerationModule
 export RecordEnumerationModule
 import javax/microedition/rms/RecordStore as RecordStoreModule

@@ -28,6 +28,7 @@ type
 proc newMineLayerCircularStaticPool*(): MineLayerCircularStaticPool
 proc init*(t: typedesc[MineLayerCircularStaticPool], viewPositionFactoryInterface: ViewPositionFactoryInterface)
 proc getInstance*(t: typedesc[MineLayerCircularStaticPool]): WeaponLayerCircularPool {.discardable.}
+
 import org/allbinary/game/ag/layer/weapon/mine/MineCountedPickedUpLayerInterfaceFactory as MineCountedPickedUpLayerInterfaceFactoryModule
 export MineCountedPickedUpLayerInterfaceFactoryModule
 import org/allbinary/game/ag/layer/weapon/mine/MineLayerFactory as MineLayerFactoryModule
@@ -44,6 +45,7 @@ proc `WEAPON_LAYER_CIRCULAR_STATIC_POOL=`*(t: typedesc[MineLayerCircularStaticPo
     MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet = true
     MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue = value
 
+
 proc initMineLayerCircularStaticPool*(this: MineLayerCircularStaticPool) =
     discard
 
@@ -57,4 +59,11 @@ proc init*(t: typedesc[MineLayerCircularStaticPool], viewPositionFactoryInterfac
 
 proc getInstance*(t: typedesc[MineLayerCircularStaticPool]): WeaponLayerCircularPool {.discardable.} =
         return MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL
+
+when defined(jStaticCheck):
+    proc jStaticCheckMineLayerCircularStaticPool() {.used.} =
+        MineLayerCircularStaticPool.init(default(ViewPositionFactoryInterface))
+        discard MineLayerCircularStaticPool.getInstance()
+        discard MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL
+
 

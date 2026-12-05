@@ -24,6 +24,7 @@ type
 proc newBaseSecretComposite*(): BaseSecretComposite
 method encrypt*(this: BaseSecretComposite, array: JArray[int8]): JArray[int8] {.base, discardable.}
 method decrypt*(this: BaseSecretComposite, array: JArray[int8]): JArray[int8] {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -34,6 +35,7 @@ proc NULL_SECRET_COMPOSITE*(t: typedesc[BaseSecretComposite]): BaseSecretComposi
         BaseSecretComposite_NULL_SECRET_COMPOSITESet = true
         BaseSecretComposite_NULL_SECRET_COMPOSITEValue = newBaseSecretComposite()
     BaseSecretComposite_NULL_SECRET_COMPOSITEValue
+
 
 proc initBaseSecretComposite*(this: BaseSecretComposite) =
     discard
@@ -47,4 +49,9 @@ method encrypt*(this: BaseSecretComposite, array: JArray[int8]): JArray[int8] {.
 
 method decrypt*(this: BaseSecretComposite, array: JArray[int8]): JArray[int8] {.base, discardable.} =
         return NullUtil.getInstance().NULL_BYTE_ARRAY
+
+when defined(jStaticCheck):
+    proc jStaticCheckBaseSecretComposite() {.used.} =
+        discard BaseSecretComposite.NULL_SECRET_COMPOSITE
+
 

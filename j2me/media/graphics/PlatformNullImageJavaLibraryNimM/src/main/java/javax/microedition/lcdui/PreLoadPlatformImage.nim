@@ -27,6 +27,7 @@ type
 proc newPreLoadPlatformImage*(): PreLoadPlatformImage
 proc getInstance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage {.discardable.}
 
+
 var PreLoadPlatformImage_instanceValue: PreLoadPlatformImage
 var PreLoadPlatformImage_instanceSet = false
 proc instance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage =
         PreLoadPlatformImage_instanceSet = true
         PreLoadPlatformImage_instanceValue = newPreLoadPlatformImage()
     PreLoadPlatformImage_instanceValue
+
 
 proc initPreLoadPlatformImage*(this: PreLoadPlatformImage) =
     initPlatformImage(this)
@@ -44,6 +46,12 @@ proc newPreLoadPlatformImage*(): PreLoadPlatformImage =
 
 proc getInstance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage {.discardable.} =
         return PreLoadPlatformImage.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckPreLoadPlatformImage() {.used.} =
+        discard PreLoadPlatformImage.getInstance()
+        discard PreLoadPlatformImage.instance
+
 
 when declared(newPreLoadPlatformImageHook0):
     newPreLoadPlatformImageHook0 = proc (): PlatformImage = newPreLoadPlatformImage()

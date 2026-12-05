@@ -21,6 +21,9 @@ import allbinary_java
 type
     StateControlledInterface* = ref object of JObject
 
+proc newStateControlledInterface*(): StateControlledInterface = StateControlledInterface()
+
+
 
 method setState*(this: StateControlledInterface, state: int32) {.base.} =
         raise newJException("AbstractMethodError", "setState")

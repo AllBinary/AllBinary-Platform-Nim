@@ -1,42 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    StyleData* = ref object of JObject
+        NAME*: string
+        NAMEMAXLEN*: int32
+
+proc newStyleData*(): StyleData
+proc initStyleData*(this: StyleData)
+proc getInstance*(t: typedesc[StyleData]): StyleData {.discardable.}
 
 
-class StyleData:
-    instance: StyleData = None
+var StyleData_instanceValue: StyleData
+var StyleData_instanceSet = false
+proc instance*(t: typedesc[StyleData]): StyleData =
+    if not StyleData_instanceSet:
+        StyleData_instanceSet = true
+        StyleData_instanceValue = newStyleData()
+    StyleData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.NAME: str = "STYLE_NAME"
-        self.NAMEMAXLEN: int = 255
-    
 
-    @staticmethod
-    def getInstance() -> StyleData:
+# Java field initializers run after the base initializer
+proc initFieldsStyleData(this: StyleData) =
+    this.NAME = "STYLE_NAME"
+    this.NAMEMAXLEN = 255
+    discard
+
+proc getInstance*(t: typedesc[StyleData]): StyleData {.discardable.} =
         return StyleData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initStyleData*(this: StyleData) =
+        this.initFieldsStyleData()
+        discard
 
+proc newStyleData*(): StyleData =
+    result = StyleData()
+    initStyleData(result)
 
-def _StyleData_instance() -> object:
-    return StyleData()
+when defined(jStaticCheck):
+    proc jStaticCheckStyleData() {.used.} =
+        discard StyleData.getInstance()
+        discard StyleData.instance
 
-lazy_static(StyleData, "instance", _StyleData_instance)
 

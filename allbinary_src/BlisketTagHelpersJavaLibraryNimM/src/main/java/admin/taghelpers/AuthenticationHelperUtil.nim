@@ -1,81 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/AuthenticationHelper as AuthenticationHelperModule
+export AuthenticationHelperModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AuthenticationHelperUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newAuthenticationHelperUtil*(): AuthenticationHelperUtil
+proc getInstance*(t: typedesc[AuthenticationHelperUtil]): AuthenticationHelperUtil {.discardable.}
+method isAuthorized*(this: AuthenticationHelperUtil, authenticationHelper: AuthenticationHelper, filePath: string): bool {.base, discardable.}
+
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/business/user/role/BasicUserRole as BasicUserRoleModule
+export BasicUserRoleModule
+import org/allbinary/business/user/role/UserRole as UserRoleModule
+export UserRoleModule
+import org/allbinary/globals/URLGLOBALS as URLGLOBALSModule
+export URLGLOBALSModule
+import org/allbinary/logic/communication/http/file/upload/HttpFilePermissions as HttpFilePermissionsModule
+export HttpFilePermissionsModule
+import org/allbinary/logic/communication/http/request/HttpRequestUtil as HttpRequestUtilModule
+export HttpRequestUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var AuthenticationHelperUtil_instanceValue: AuthenticationHelperUtil
+var AuthenticationHelperUtil_instanceSet = false
+proc instance*(t: typedesc[AuthenticationHelperUtil]): AuthenticationHelperUtil =
+    if not AuthenticationHelperUtil_instanceSet:
+        AuthenticationHelperUtil_instanceSet = true
+        AuthenticationHelperUtil_instanceValue = newAuthenticationHelperUtil()
+    AuthenticationHelperUtil_instanceValue
 
 
-class AuthenticationHelperUtil:
-    instance: AuthenticationHelperUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsAuthenticationHelperUtil(this: AuthenticationHelperUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initAuthenticationHelperUtil*(this: AuthenticationHelperUtil) =
+    this.initFieldsAuthenticationHelperUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAuthenticationHelperUtil*(): AuthenticationHelperUtil =
+    result = AuthenticationHelperUtil()
+    initAuthenticationHelperUtil(result)
 
-    @staticmethod
-    def getInstance() -> AuthenticationHelperUtil:
+proc getInstance*(t: typedesc[AuthenticationHelperUtil]): AuthenticationHelperUtil {.discardable.} =
         return AuthenticationHelperUtil.instance
-    
 
-    # throws Exception
-    def isAuthorized(self, authenticationHelper: AuthenticationHelper, filePath: str) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
-        from org.allbinary.business.user.role.UserRole import UserRole
-        from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-        from org.allbinary.logic.communication.http.file.upload.HttpFilePermissions import HttpFilePermissions
-        from org.allbinary.logic.communication.http.request.HttpRequestUtil import HttpRequestUtil
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR):
-            self.logUtil.putF(str(CommonLabels.getInstance().START) + filePath, self, "isAuthorized()")
-        endIndex: int = HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath)
-        fullPath: AbPath = AbPath(str(self.URLGLOBALS.getWebappPath()) + filePath[0:endIndex], StringUtil.getInstance().EMPTY_STRING)
-        downloadFilePermissions: HttpFilePermissions = HttpFilePermissions(fullPath)
-        userRoles: BasicArrayList = downloadFilePermissions.getUserRoles()
-        userRole: UserRole = authenticationHelper.getRole()
-        basicUserRole: BasicUserRole = userRole.getBasicUserRole()
+method isAuthorized*(this: AuthenticationHelperUtil, authenticationHelper: AuthenticationHelper, filePath: string): bool {.base, discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
+            this.logUtil.putF(jstr(CommonLabels.getInstance().START) & jstr(filePath), this, "isAuthorized()")
+        var endIndex: int32 = HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath)
+        var fullPath: AbPath = newAbPath(jstr(URLGLOBALS.getWebappPath()) & jstr(jSubstring(filePath, 0, endIndex)), StringUtil.getInstance().EMPTY_STRING)
+        var downloadFilePermissions: HttpFilePermissions = newHttpFilePermissions(fullPath)
+        var userRoles: BasicArrayList = downloadFilePermissions.getUserRoles()
+        var userRole: UserRole = authenticationHelper.getRole()
+        var basicUserRole: BasicUserRole = userRole.getBasicUserRole()
         if userRoles.contains(basicUserRole):
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Authorized", self, "isAuthorized()")
-            return True
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF("Authorized", this, "isAuthorized()")
+            return true
         else:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Not Authorized: " + str(basicUserRole), self, "isAuthorized()")
-            return False
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
-# from org.allbinary.business.user.role.UserRole import UserRole
-# from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-# from org.allbinary.logic.communication.http.file.upload.HttpFilePermissions import HttpFilePermissions
-# from org.allbinary.logic.communication.http.request.HttpRequestUtil import HttpRequestUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtil.putF(jstr("Not Authorized: ") & jstr(basicUserRole.toString()), this, "isAuthorized()")
+            return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckAuthenticationHelperUtil() {.used.} =
+        discard AuthenticationHelperUtil.getInstance()
+        discard AuthenticationHelperUtil.instance
 
-def _AuthenticationHelperUtil_instance() -> object:
-    return AuthenticationHelperUtil()
-
-lazy_static(AuthenticationHelperUtil, "instance", _AuthenticationHelperUtil_instance)
 

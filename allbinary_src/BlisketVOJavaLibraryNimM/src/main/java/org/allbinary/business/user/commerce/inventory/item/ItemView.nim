@@ -1,72 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.inventory.item
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/business/user/commerce/inventory/item/OrderItemInterface as OrderItemInterfaceModule
+export OrderItemInterfaceModule
+
+type
+    ItemView* = ref object of JObject
+        itemInterface*: OrderItemInterface
+        vector*: BasicArrayList
+
+proc newItemView*(itemInterface: OrderItemInterface, vector: BasicArrayList): ItemView
+proc initItemView*(this: ItemView, itemInterface: OrderItemInterface, vector: BasicArrayList)
+method toXmlNode*(this: ItemView, document: Document): Node {.base, discardable.}
+
+import org/allbinary/business/user/address/StreetAddressData as StreetAddressDataModule
+export StreetAddressDataModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/business/user/commerce/inventory/item/ItemData as ItemDataModule
+export ItemDataModule
+import org/allbinary/business/user/commerce/inventory/item/BasicItemView as BasicItemViewModule
+export BasicItemViewModule
 
 
-
-class ItemView:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.itemInterface: OrderItemInterface = None
-        self.vector: BasicArrayList = None
+# Java field initializers run after the base initializer
+proc initFieldsItemView(this: ItemView) =
     
-
-    def __init__(self, itemInterface: OrderItemInterface, vector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        self.itemInterface = itemInterface
-        self.vector = vector
     
+    discard
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.business.user.commerce.inventory.item.ItemData import ItemData
-        from org.allbinary.business.user.commerce.inventory.item.BasicItemView import BasicItemView
-        from java.util.HashMap import HashMap
-        from java.util.Set import Set
-        from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        hashMap: HashMap = self.itemInterface.toHashMap()
-        keySet: Set = hashMap.keySet()
-        node: Node = document.createElement(ItemData.ITEM)
-        basicItemView: BasicItemView = BasicItemView(self.itemInterface, self.vector)
+proc initItemView*(this: ItemView, itemInterface: OrderItemInterface, vector: BasicArrayList) =
+        this.initFieldsItemView()
+        this.itemInterface = itemInterface
+        this.vector = vector
+
+proc newItemView*(itemInterface: OrderItemInterface, vector: BasicArrayList): ItemView =
+    result = ItemView()
+    initItemView(result, itemInterface, vector)
+
+method toXmlNode*(this: ItemView, document: Document): Node {.base, discardable.} =
+        var hashMap: HashMap = this.itemInterface.toHashMap()
+        var keySet: Set = hashMap.keySet()
+        var node: Node = document.createElement(ItemData.ITEM)
+        var basicItemView: BasicItemView = newBasicItemView(this.itemInterface, this.vector)
         node.appendChild(basicItemView.toXmlNode(document))
-        stringUtil: StringUtil = StringUtil.getInstance()
-        nameArray: list[object] = keySet.toArray()
-        size: int = len(nameArray)
-        for index in range(0, size):
-            name: str = nameArray[index]
-            value: str = hashMap.get(name)
-            value = stringUtil.getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
-        shippingAddressNode: Node = document.createElement(StreetAddressData.NAME)
-        shippingAddressNode.appendChild(self.itemInterface.getShippingAddress().toXmlNode(document))
+        let stringUtil: StringUtil = StringUtil.getInstance()
+        let nameArray: JArray[JObject] = keySet.toArray()
+        let size: int32 = nameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var name: string = jstr(nameArray[index])
+                var value: string = jstr(hashMap.get(name))
+                value = stringUtil.getNonNull(value)
+                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+        var shippingAddressNode: Node = document.createElement(StreetAddressData.NAME)
+        shippingAddressNode.appendChild(this.itemInterface.getShippingAddress().toXmlNode(document))
         return node
-# from java.util.HashMap import HashMap
-# from java.util.Set import Set
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.business.user.address.StreetAddressData import StreetAddressData
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
 

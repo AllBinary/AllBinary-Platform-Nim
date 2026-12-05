@@ -33,6 +33,7 @@ proc initAnimationInterfaceFactoryInterfaceComposite*(this: AnimationInterfaceFa
 method getInstance*(this: AnimationInterfaceFactoryInterfaceComposite, instanceId: int32): Animation {.discardable.}
 method getAnimationInterfaceFactoryInterfaceArray*(this: AnimationInterfaceFactoryInterfaceComposite): JArray[AnimationInterfaceFactoryInterface] {.base, discardable.}
 method setInitialScale*(this: AnimationInterfaceFactoryInterfaceComposite, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 

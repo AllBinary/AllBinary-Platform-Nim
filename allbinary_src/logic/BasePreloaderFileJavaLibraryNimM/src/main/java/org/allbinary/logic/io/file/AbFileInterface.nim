@@ -27,6 +27,9 @@ export URIModule
 type
     AbFileInterface* = ref object of JObject
 
+proc newAbFileInterface*(): AbFileInterface = AbFileInterface()
+
+
 
 method canRead*(this: AbFileInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "canRead")

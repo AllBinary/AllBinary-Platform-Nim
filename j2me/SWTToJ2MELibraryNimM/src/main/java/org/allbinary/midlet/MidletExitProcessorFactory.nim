@@ -61,3 +61,9 @@ method getExitInstance*(this: MidletExitProcessorFactory, midlet: MIDlet): Proce
         else:
             return newMidletExitProcessor(midlet)
 
+when defined(jStaticCheck):
+    proc jStaticCheckMidletExitProcessorFactory() {.used.} =
+        discard MidletExitProcessorFactory.getInstance()
+        discard MidletExitProcessorFactory.instance
+
+

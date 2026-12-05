@@ -1,95 +1,114 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement.area
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/advertisement/area/AdvertisementAreaInterface as AdvertisementAreaInterfaceModule
+export AdvertisementAreaInterfaceModule
+import org/allbinary/business/advertisement/area/AdvertisementAreaConstraintsInterface as AdvertisementAreaConstraintsInterfaceModule
+export AdvertisementAreaConstraintsInterfaceModule
 
-from org.allbinary.business.advertisement.area.AdvertisementAreaInterface import AdvertisementAreaInterface
+type
+    AdvertisementArea* = ref object of AdvertisementAreaInterface
+        name*: string
+        storeName*: string
+        description*: string
+        advertisementAreaConstraintsInterface*: AdvertisementAreaConstraintsInterface
+        campaign*: string
+
+proc newAdvertisementArea*(hashMap: HashMap): AdvertisementArea
+proc initAdvertisementArea*(this: AdvertisementArea, hashMap: HashMap)
+method getName*(this: AdvertisementArea): string {.discardable.}
+method getStoreName*(this: AdvertisementArea): string {.discardable.}
+method getDescription*(this: AdvertisementArea): string {.discardable.}
+method getConstraints*(this: AdvertisementArea): AdvertisementAreaConstraintsInterface {.discardable.}
+method getCampaign*(this: AdvertisementArea): string {.discardable.}
+method setName*(this: AdvertisementArea, name: string)
+method setStoreName*(this: AdvertisementArea, storeName: string)
+method setDescription*(this: AdvertisementArea, description: string)
+method setConstraints*(this: AdvertisementArea, advertisementConstraintsInterface: AdvertisementAreaConstraintsInterface)
+method setCampaign*(this: AdvertisementArea, campaign: string)
+
+import org/allbinary/business/advertisement/campaign/AdvertisementCampaignData as AdvertisementCampaignDataModule
+export AdvertisementCampaignDataModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
+export DomDocumentHelperModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/business/advertisement/area/AdvertisementAreaData as AdvertisementAreaDataModule
+export AdvertisementAreaDataModule
+import org/allbinary/business/advertisement/area/AdvertisementAreaConstraints as AdvertisementAreaConstraintsModule
+export AdvertisementAreaConstraintsModule
 
 
-class AdvertisementArea(AdvertisementAreaInterface):
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.storeName: str = None
-        self.description: str = None
-        self.advertisementAreaConstraintsInterface: AdvertisementAreaConstraintsInterface = None
-        self.campaign: str = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisementArea(this: AdvertisementArea) =
     
-
-    def __init__(self, hashMap: HashMap) -> None:
-        from org.allbinary.business.advertisement.area.AdvertisementAreaData import AdvertisementAreaData
-        from org.allbinary.business.advertisement.area.AdvertisementAreaData import AdvertisementAreaData
-        from org.allbinary.business.advertisement.area.AdvertisementAreaData import AdvertisementAreaData
-        from org.allbinary.business.advertisement.area.AdvertisementAreaConstraints import AdvertisementAreaConstraints
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.advertisement.campaign.AdvertisementCampaignData import AdvertisementCampaignData
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-        from org.w3c.dom.Document import Document
-        self._init_fields()
-        self.name = hashMap.get(AdvertisementAreaData.getInstance().NAME)
-        self.storeName = hashMap.get(StoreFrontData.getInstance().NAME)
-        self.description = hashMap.get(AdvertisementAreaData.getInstance().DESCRIPTION)
-        constraintsDomString: str = hashMap.get(AdvertisementAreaData.getInstance().CONSTRAINTS)
-        document: Document = DomDocumentHelper.create(constraintsDomString)
-        self.advertisementAreaConstraintsInterface = AdvertisementAreaConstraints(document)
-        self.campaign = hashMap.get(AdvertisementCampaignData.getInstance().NAME)
     
-
-    def getName(self) -> str:
-        return self.name
     
-
-    def getStoreName(self) -> str:
-        return self.storeName
     
-
-    def getDescription(self) -> str:
-        return self.description
     
+    discard
 
-    def getConstraints(self) -> AdvertisementAreaConstraintsInterface:
-        return self.advertisementAreaConstraintsInterface
-    
+proc initAdvertisementArea*(this: AdvertisementArea, hashMap: HashMap) =
+        this.initFieldsAdvertisementArea()
+        this.name = jstr(hashMap.get(AdvertisementAreaData.getInstance().NAME))
+        this.storeName = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        this.description = jstr(hashMap.get(AdvertisementAreaData.getInstance().DESCRIPTION))
+        var constraintsDomString: string = jstr(hashMap.get(AdvertisementAreaData.getInstance().CONSTRAINTS))
+        var document: Document = DomDocumentHelper.create(constraintsDomString)
+        this.advertisementAreaConstraintsInterface = newAdvertisementAreaConstraints(document)
+        this.campaign = jstr(hashMap.get(AdvertisementCampaignData.getInstance().NAME))
 
-    def getCampaign(self) -> str:
-        return self.campaign
-    
+proc newAdvertisementArea*(hashMap: HashMap): AdvertisementArea =
+    result = AdvertisementArea()
+    initAdvertisementArea(result, hashMap)
 
-    def setName(self, name: str) -> None:
-        self.name = name
-    
+method getName*(this: AdvertisementArea): string {.discardable.} =
+        return this.name
 
-    def setStoreName(self, storeName: str) -> None:
-        self.storeName = storeName
-    
+method getStoreName*(this: AdvertisementArea): string {.discardable.} =
+        return this.storeName
 
-    def setDescription(self, description: str) -> None:
-        self.description = description
-    
+method getDescription*(this: AdvertisementArea): string {.discardable.} =
+        return this.description
 
-    def setConstraints(self, advertisementConstraintsInterface: AdvertisementAreaConstraintsInterface) -> None:
-        self.advertisementAreaConstraintsInterface = self.advertisementAreaConstraintsInterface
-    
+method getConstraints*(this: AdvertisementArea): AdvertisementAreaConstraintsInterface {.discardable.} =
+        return this.advertisementAreaConstraintsInterface
 
-    def setCampaign(self, campaign: str) -> None:
-        self.campaign = campaign
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.advertisement.campaign.AdvertisementCampaignData import AdvertisementCampaignData
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
-# from org.w3c.dom.Document import Document
+method getCampaign*(this: AdvertisementArea): string {.discardable.} =
+        return this.campaign
 
+method setName*(this: AdvertisementArea, name: string) =
+        this.name = name
+
+method setStoreName*(this: AdvertisementArea, storeName: string) =
+        this.storeName = storeName
+
+method setDescription*(this: AdvertisementArea, description: string) =
+        this.description = description
+
+method setConstraints*(this: AdvertisementArea, advertisementConstraintsInterface: AdvertisementAreaConstraintsInterface) =
+        this.advertisementAreaConstraintsInterface = this.advertisementAreaConstraintsInterface
+
+method setCampaign*(this: AdvertisementArea, campaign: string) =
+        this.campaign = campaign
 

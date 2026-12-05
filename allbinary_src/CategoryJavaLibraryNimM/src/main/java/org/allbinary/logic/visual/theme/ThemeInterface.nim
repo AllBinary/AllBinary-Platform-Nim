@@ -1,40 +1,41 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.theme
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/TableMappingInterface as TableMappingInterfaceModule
+export TableMappingInterfaceModule
 
-from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+type
+    ThemeInterface* = ref object of TableMappingInterface
+
+proc newThemeInterface*(): ThemeInterface = ThemeInterface()
 
 
-# Java interface
-class ThemeInterface(TableMappingInterface):
-    
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method getName*(this: ThemeInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getPath(self) -> str:
-        raise NotImplementedError()
-    
+method getPath*(this: ThemeInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPath")
 
-    def getPreviewImageName(self) -> str:
-        raise NotImplementedError()
-    
+method getPreviewImageName*(this: ThemeInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPreviewImageName")
 
-    def getPreviewImagePath(self) -> str:
-        raise NotImplementedError()
-
+method getPreviewImagePath*(this: ThemeInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPreviewImagePath")
 

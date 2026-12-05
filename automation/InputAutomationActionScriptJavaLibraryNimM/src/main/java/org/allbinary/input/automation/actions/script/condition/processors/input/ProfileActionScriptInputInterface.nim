@@ -1,43 +1,43 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/automation/actions/script/condition/processors/ProfileActionScriptProcessorInterface as ProfileActionScriptProcessorInterfaceModule
+export ProfileActionScriptProcessorInterfaceModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
 
-from org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface import ProfileActionScriptProcessorInterface
+type
+    ProfileActionScriptInputInterface* = ref object of ProfileActionScriptProcessorInterface
+
+proc newProfileActionScriptInputInterface*(): ProfileActionScriptInputInterface = ProfileActionScriptInputInterface()
 
 
-# Java interface
-class ProfileActionScriptInputInterface(ProfileActionScriptProcessorInterface):
-    
 
-    def setInputRobotInterface(self, inputRobotInterface: InputRobotInterface) -> None:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        raise NotImplementedError()
-    
+method setInputRobotInterface*(this: ProfileActionScriptInputInterface, inputRobotInterface: InputRobotInterface) =
+        raise newJException("AbstractMethodError", "setInputRobotInterface")
 
-    def getInputRobotInterface(self) -> InputRobotInterface:
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        raise NotImplementedError()
-    
+method getInputRobotInterface*(this: ProfileActionScriptInputInterface): InputRobotInterface {.discardable.} =
+        raise newJException("AbstractMethodError", "getInputRobotInterface")
 
-    def getTime(self) -> int:
-        raise NotImplementedError()
-    
+method getTime*(this: ProfileActionScriptInputInterface): int32 {.discardable.} =
+        raise newJException("AbstractMethodError", "getTime")
 
-    def setTime(self, time: int) -> None:
-        raise NotImplementedError()
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-
+method setTime*(this: ProfileActionScriptInputInterface, time: int32) =
+        raise newJException("AbstractMethodError", "setTime")
 

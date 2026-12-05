@@ -26,6 +26,7 @@ type
 proc newSoundThreadPool*(): SoundThreadPool
 proc getInstance*(t: typedesc[SoundThreadPool]): ThreadPool {.discardable.}
 
+
 var SoundThreadPool_instanceValue: ThreadPool
 var SoundThreadPool_instanceSet = false
 proc instance*(t: typedesc[SoundThreadPool]): ThreadPool =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[SoundThreadPool]): ThreadPool =
         SoundThreadPool_instanceSet = true
         SoundThreadPool_instanceValue = newThreadPool("Sound", 1, ThreadPool.NORMAL_PRIORITY)
     SoundThreadPool_instanceValue
+
 
 proc initSoundThreadPool*(this: SoundThreadPool) =
     discard
@@ -43,4 +45,10 @@ proc newSoundThreadPool*(): SoundThreadPool =
 
 proc getInstance*(t: typedesc[SoundThreadPool]): ThreadPool {.discardable.} =
         return SoundThreadPool.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckSoundThreadPool() {.used.} =
+        discard SoundThreadPool.getInstance()
+        discard SoundThreadPool.instance
+
 

@@ -38,6 +38,7 @@ proc createFactory*(t: typedesc[RotationAnimationFactory]): RotationAnimationFac
 method getInstance*(this: RotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getInstanceAnimation*(this: RotationAnimationFactory, animationInterface: Animation): Animation {.discardable.}
 method setInitialScale*(this: RotationAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
 export GameConfigurationCentralModule
 import org/allbinary/math/AngleFactory as AngleFactoryModule
@@ -77,4 +78,9 @@ method getInstanceAnimation*(this: RotationAnimationFactory, animationInterface:
 
 method setInitialScale*(this: RotationAnimationFactory, scaleProperties: ScaleProperties) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckRotationAnimationFactory() {.used.} =
+        discard RotationAnimationFactory.createFactory()
+
 

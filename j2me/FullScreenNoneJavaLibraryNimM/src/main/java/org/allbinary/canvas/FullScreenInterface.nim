@@ -21,4 +21,7 @@ import allbinary_java
 type
     FullScreenInterface* = ref object of JObject
 
+proc newFullScreenInterface*(): FullScreenInterface = FullScreenInterface()
+
+
 

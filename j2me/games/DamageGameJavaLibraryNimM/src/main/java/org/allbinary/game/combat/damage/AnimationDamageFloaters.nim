@@ -43,6 +43,7 @@ proc newAnimationDamageFloaters*(layerInterface: AllBinaryLayer, animationInterf
 proc initAnimationDamageFloaters*(this: AnimationDamageFloaters, layerInterface: AllBinaryLayer, animationInterfaceArray: JArray[IndexedAnimation], dx: int32, dy: int32)
 method add*(this: AnimationDamageFloaters, damage: int32)
 method paint*(this: AnimationDamageFloaters, graphics: Graphics)
+
 import org/allbinary/graphics/displayable/CanvasStrings as CanvasStringsModule
 export CanvasStringsModule
 import org/allbinary/string/CommonStrings as CommonStringsModule

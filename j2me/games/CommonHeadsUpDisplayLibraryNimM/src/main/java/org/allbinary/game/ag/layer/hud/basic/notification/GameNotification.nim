@@ -36,6 +36,7 @@ proc newGameNotification*(): GameNotification
 method add*(this: GameNotification, string: string, seconds: int32, basicColor: BasicColor) {.base.}
 method clear*(this: GameNotification) {.base.}
 method getSize*(this: GameNotification): int32 {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -54,6 +55,7 @@ proc NULL_GAME_NOTIFICATION_EVENT*(t: typedesc[GameNotification]): GameNotificat
         GameNotification_NULL_GAME_NOTIFICATION_EVENTSet = true
         GameNotification_NULL_GAME_NOTIFICATION_EVENTValue = newGameNotificationEvent(NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE)
     GameNotification_NULL_GAME_NOTIFICATION_EVENTValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameNotification(this: GameNotification) =
@@ -82,4 +84,9 @@ method clear*(this: GameNotification) {.base.} =
 
 method getSize*(this: GameNotification): int32 {.base, discardable.} =
         return this.stringList.size()
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameNotification() {.used.} =
+        discard GameNotification.NULL_GAME_NOTIFICATION_EVENT
+
 

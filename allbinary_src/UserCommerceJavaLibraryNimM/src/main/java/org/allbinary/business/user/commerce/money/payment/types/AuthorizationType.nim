@@ -1,37 +1,46 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.commerce.money.payment.types
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    AuthorizationType* = ref object of JObject
+        name*: string
+
+proc newAuthorizationType*(name: string): AuthorizationType
+proc initAuthorizationType*(this: AuthorizationType, name: string)
+method toString*(this: AuthorizationType): string {.discardable.}
 
 
 
-class AuthorizationType:
-
-    def _init_fields(self) -> None:
-        self.name: str = None
+# Java field initializers run after the base initializer
+proc initFieldsAuthorizationType(this: AuthorizationType) =
     
+    discard
 
-    def __init__(self, name: str) -> None:
-        self._init_fields()
-        self.name = name
-    
+proc initAuthorizationType*(this: AuthorizationType, name: string) =
+        this.initFieldsAuthorizationType()
+        this.name = name
 
-    def toString(self) -> str:
-        return self.name
+proc newAuthorizationType*(name: string): AuthorizationType =
+    result = AuthorizationType()
+    initAuthorizationType(result, name)
 
-    def __str__(self) -> str:
-        return self.toString()
-
+method toString*(this: AuthorizationType): string {.discardable.} =
+        return this.name
 

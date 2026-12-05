@@ -25,6 +25,7 @@ type
 
 proc newCustomGameMenuUtil*(): CustomGameMenuUtil
 proc add*(t: typedesc[CustomGameMenuUtil], canvas: MyCanvas)
+
 import org/allbinary/AppletUtil as AppletUtilModule
 export AppletUtilModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -48,4 +49,9 @@ proc add*(t: typedesc[CustomGameMenuUtil], canvas: MyCanvas) =
             discard
         else:
             canvas.addCommand(gameCommandsFactory.EXIT_COMMAND)
+
+when defined(jStaticCheck):
+    proc jStaticCheckCustomGameMenuUtil() {.used.} =
+        CustomGameMenuUtil.add(default(MyCanvas))
+
 

@@ -1,56 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.hierarchy
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/category/CategoryInterface as CategoryInterfaceModule
+export CategoryInterfaceModule
+
+type
+    CategoryHierarchyInterface* = ref object of JObject
+
+proc newCategoryHierarchyInterface*(): CategoryHierarchyInterface = CategoryHierarchyInterface()
 
 
 
-# Java interface
-class CategoryHierarchyInterface:
-    
+method getLevel*(this: CategoryHierarchyInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLevel")
 
-    def getLevel(self) -> int:
-        raise NotImplementedError()
-    
+method getLevelString*(this: CategoryHierarchyInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLevelString")
 
-    def getLevelString(self) -> str:
-        raise NotImplementedError()
-    
+method getRoot*(this: CategoryHierarchyInterface): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRoot")
 
-    def getRoot(self) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        raise NotImplementedError()
-    
+method getParent*(this: CategoryHierarchyInterface): CategoryInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getParent")
 
-    def getParent(self) -> CategoryInterface:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        raise NotImplementedError()
-    
+method setLevel*(this: CategoryHierarchyInterface, level: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setLevel")
 
-    def setLevel(self, level: int) -> None:
-        raise NotImplementedError()
-    
+method setRoot*(this: CategoryHierarchyInterface, categoryInterface: CategoryInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setRoot")
 
-    def setRoot(self, categoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        raise NotImplementedError()
-    
-
-    def setParent(self, categoryInterface: CategoryInterface) -> None:
-        from org.allbinary.business.category.CategoryInterface import CategoryInterface
-        raise NotImplementedError()
-# from org.allbinary.business.category.CategoryInterface import CategoryInterface
-
+method setParent*(this: CategoryHierarchyInterface, categoryInterface: CategoryInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setParent")
 

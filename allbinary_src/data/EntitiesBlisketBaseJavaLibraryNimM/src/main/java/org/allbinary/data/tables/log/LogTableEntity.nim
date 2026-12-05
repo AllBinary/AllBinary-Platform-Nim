@@ -1,66 +1,85 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.log
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/sql/AbSqlBean as AbSqlBeanModule
+export AbSqlBeanModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tables/log/LogTableEntityInterface as LogTableEntityInterfaceModule
+export LogTableEntityInterfaceModule
 
-from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
-from org.allbinary.data.tables.log.LogTableEntityInterface import LogTableEntityInterface
+type
+    LogTableEntity* = ref object of AbSqlBean
+        tableNameOfLogTableEntity*: string
+
+converter jAsLogTableEntityInterface*(value: LogTableEntity): LogTableEntityInterface = cast[LogTableEntityInterface](value)
+converter jAsBasicDataTableInterface*(value: LogTableEntity): BasicDataTableInterface = cast[BasicDataTableInterface](value)
+proc newLogTableEntity*(): LogTableEntity
+proc initLogTableEntity*(this: LogTableEntity)
+method createTableStatement*(this: LogTableEntity): string {.base, discardable.}
+method createTable*(this: LogTableEntity): string {.base, discardable.}
+method deleteWhere*(this: LogTableEntity, key: string, value: string)
+method insert*(this: LogTableEntity, values: BasicArrayList)
+method dropTable*(this: LogTableEntity): string {.discardable.}
+
+import org/allbinary/business/entry/EntryData as EntryDataModule
+export EntryDataModule
+import org/allbinary/business/init/db/LogDbInitInfo as LogDbInitInfoModule
+export LogDbInitInfoModule
+import org/allbinary/logic/communication/http/request/AbeHttpRequestInfoData as AbeHttpRequestInfoDataModule
+export AbeHttpRequestInfoDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class LogTableEntity(AbSqlBean, LogTableEntityInterface):
+# Java field initializers run after the base initializer
+proc initFieldsLogTableEntity(this: LogTableEntity) =
+    this.tableNameOfLogTableEntity = "log"
+    discard
 
-    def _init_fields(self) -> None:
-        self.tableName: str = "log"
-    
+proc initLogTableEntity*(this: LogTableEntity) =
+        initAbSqlBean(this, newLogDbInitInfo())
+        this.initFieldsLogTableEntity()
+        this.setTableName(this.tableNameOfLogTableEntity)
 
-    def __init__(self) -> None:
-        from org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
-        super().__init__(LogDbInitInfo())
-        self._init_fields()
-        self.setTableName(self.tableName)
-    
+proc newLogTableEntity*(): LogTableEntity =
+    result = LogTableEntity()
+    initLogTableEntity(result)
 
-    def createTableStatement(self) -> str:
-        from org.allbinary.business.entry.EntryData import EntryData
-        from org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData import AbeHttpRequestInfoData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        abeHttpRequestInfoData: AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(self.sqlStrings.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.HTTP_USER_AGENT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_HOST).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(abeHttpRequestInfoData.REMOTE_ADDRESS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REQUEST_FILE_PATH).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_PORT).append(self.sqlTypeStrings.MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.sqlStrings.ID).append(self.sqlStrings.END)
-        return str(stringBuffer)
-    
+method createTableStatement*(this: LogTableEntity): string {.base, discardable.} =
+        let abeHttpRequestInfoData: AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance()
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(this.tableNameOfLogTableEntity).append(this.sqlStrings.START).append(this.sqlStrings.ID).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.HTTP_USER_AGENT).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_HOST).append(this.sqlTypeStrings.MAX_CHAR_COLUMN).append(abeHttpRequestInfoData.REMOTE_ADDRESS).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REQUEST_FILE_PATH).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_PORT).append(this.sqlTypeStrings.MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(this.sqlStrings.ID).append(this.sqlStrings.END)
+        return stringBuffer.toString()
 
-    def createTable(self) -> str:
-        return super().createTable(self.createTableStatement())
-    
+method createTable*(this: LogTableEntity): string {.base, discardable.} =
+        return procCall AbSqlBean(this).createTable(this.createTableStatement())
 
-    def deleteWhere(self, key: str, value: str) -> None:
-        super().deleteWhere(key, value)
-    
+method deleteWhere*(this: LogTableEntity, key: string, value: string) =
+        jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
 
-    def insert(self, values: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().insert(values)
-    
+method insert*(this: LogTableEntity, values: BasicArrayList) =
+        jSuperStatement(procCall AbSqlBean(this).insert(values))
 
-    def dropTable(self) -> str:
-        return super().dropTable()
-# from org.allbinary.business.entry.EntryData import EntryData
-# from org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
-# from org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData import AbeHttpRequestInfoData
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method dropTable*(this: LogTableEntity): string {.discardable.} =
+        return procCall AbSqlBean(this).dropTable()
 
+when declared(newLogTableEntityHook0):
+    newLogTableEntityHook0 = proc (): AbSqlBean = newLogTableEntity()
 

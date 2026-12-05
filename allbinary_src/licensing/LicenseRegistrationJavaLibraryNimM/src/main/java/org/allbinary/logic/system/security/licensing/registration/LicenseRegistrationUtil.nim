@@ -1,64 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing.registration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
 
-import threading
+type
+    LicenseRegistrationUtil* = ref object of JObject
+
+proc newLicenseRegistrationUtil*(): LicenseRegistrationUtil
+proc initLicenseRegistrationUtil*(this: LicenseRegistrationUtil)
+proc process*(t: typedesc[LicenseRegistrationUtil], abeClientInformation: AbeClientInformationInterface, registrationId: string)
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/canvas/SpecialMessageUtil as SpecialMessageUtilModule
+export SpecialMessageUtilModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/logic/system/security/licensing/registration/RegistrationConfiguration as RegistrationConfigurationModule
+export RegistrationConfigurationModule
+import org/allbinary/logic/system/security/licensing/registration/XmlRpcRemoteLicenseRegistrationClient as XmlRpcRemoteLicenseRegistrationClientModule
+export XmlRpcRemoteLicenseRegistrationClientModule
 
 
-class LicenseRegistrationUtil:
-    _lock = threading.RLock()
-    
+proc initLicenseRegistrationUtil*(this: LicenseRegistrationUtil) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newLicenseRegistrationUtil*(): LicenseRegistrationUtil =
+    result = LicenseRegistrationUtil()
+    initLicenseRegistrationUtil(result)
 
-    @staticmethod
-    def process(abeClientInformation: AbeClientInformationInterface, registrationId: str) -> None:
-        with LicenseRegistrationUtil._lock:
-            return LicenseRegistrationUtil._process_unlocked(abeClientInformation, registrationId)
-
-    @staticmethod
-    def _process_unlocked(abeClientInformation: AbeClientInformationInterface, registrationId: str) -> None:
-        from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
-        from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
-        from org.allbinary.logic.system.security.licensing.registration.XmlRpcRemoteLicenseRegistrationClient import XmlRpcRemoteLicenseRegistrationClient
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.canvas.SpecialMessageUtil import SpecialMessageUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.util.ABHashtable import ABHashtable
+proc process*(t: typedesc[LicenseRegistrationUtil], abeClientInformation: AbeClientInformationInterface, registrationId: string) =
         try:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.put(str(CommonLabels.getInstance().START_LABEL) + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS)
-            registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.put(jstr(CommonLabels.getInstance().START_LABEL) & jstr("License Registration"), "LicenseRegistrationUtil", commonStrings.PROCESS)
+            let registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
             registrationConfiguration.setRegistrationCode(registrationId)
             registrationConfiguration.write()
-            hashtable: ABHashtable[object, object] = abeClientInformation.toHashtable()
+            let hashtable: ABHashtable = abeClientInformation.toHashtable()
             hashtable.put(RegistrationConfiguration.getInstance().NAME, registrationId)
             hashtable.put("message", SpecialMessageUtil.getInstance().get())
-            XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).get(hashtable)
-        except Exception as e:
+            newXmlRpcRemoteLicenseRegistrationClient(abeClientInformation).get(hashtable)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             PreLogUtil.putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", e)
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.canvas.SpecialMessageUtil import SpecialMessageUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.util.ABHashtable import ABHashtable
+
+when defined(jStaticCheck):
+    proc jStaticCheckLicenseRegistrationUtil() {.used.} =
+        LicenseRegistrationUtil.process(default(AbeClientInformationInterface), default(string))
 
 

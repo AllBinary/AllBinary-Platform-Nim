@@ -25,6 +25,7 @@ proc newLicenseLoadingType*(name: string): LicenseLoadingType
 proc initLicenseLoadingType*(this: LicenseLoadingType, name: string)
 
 
+
 proc initLicenseLoadingType*(this: LicenseLoadingType, name: string) =
         discard
         discard

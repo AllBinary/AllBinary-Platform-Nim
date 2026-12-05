@@ -19,6 +19,9 @@ converter jAsEmulatorViewInterface*(value: AllBinaryMidletViewInterface): Emulat
 converter jAsDemoGameMidletEventListener*(value: AllBinaryMidletViewInterface): DemoGameMidletEventListener = cast[DemoGameMidletEventListener](value)
 converter jAsEventListenerInterface*(value: AllBinaryMidletViewInterface): EventListenerInterface = cast[EventListenerInterface](value)
 converter jAsGameInitializedListenerInterface*(value: AllBinaryMidletViewInterface): GameInitializedListenerInterface = cast[GameInitializedListenerInterface](value)
+proc newAllBinaryMidletViewInterface*(): AllBinaryMidletViewInterface = AllBinaryMidletViewInterface()
+
+
 
 method onResume*(this: AllBinaryMidletViewInterface) {.base.} =
         raise newJException("AbstractMethodError", "onResume")

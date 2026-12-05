@@ -1,14 +1,26 @@
 # Generated Code Do Not Modify
 # package org.allbinary.device
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/device/OpenGLESGraphics as OpenGLESGraphicsModule
+export OpenGLESGraphicsModule
+
+type
+    OpenGLESGraphicsFactory* = ref object of JObject
+
+proc newOpenGLESGraphicsFactory*(): OpenGLESGraphicsFactory
+method getOpenGLESGraphicsInstance*(this: OpenGLESGraphicsFactory): OpenGLESGraphics {.base, discardable.}
 
 
 
-class OpenGLESGraphicsFactory:
-    
+proc initOpenGLESGraphicsFactory*(this: OpenGLESGraphicsFactory) =
+    discard
 
-    def getOpenGLESGraphicsInstance(self) -> OpenGLESGraphics:
-        return None
+proc newOpenGLESGraphicsFactory*(): OpenGLESGraphicsFactory =
+    result = OpenGLESGraphicsFactory()
+    initOpenGLESGraphicsFactory(result)
 
+method getOpenGLESGraphicsInstance*(this: OpenGLESGraphicsFactory): OpenGLESGraphics {.base, discardable.} =
+        return nil
 

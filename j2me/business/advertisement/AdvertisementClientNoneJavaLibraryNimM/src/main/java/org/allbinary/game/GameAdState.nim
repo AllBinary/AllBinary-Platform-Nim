@@ -37,6 +37,7 @@ proc newGameAdState*(adConfiguration: AdConfiguration): GameAdState
 proc initGameAdState*(this: GameAdState, adConfiguration: AdConfiguration)
 method onVirtualKeyboardEvent*(this: GameAdState, virtualKeyboardEvent: VirtualKeyboardEvent)
 method onEvent*(this: GameAdState, eventObject: AllBinaryEventObject)
+
 import org/allbinary/input/event/VirtualKeyboardEventHandler as VirtualKeyboardEventHandlerModule
 export VirtualKeyboardEventHandlerModule
 

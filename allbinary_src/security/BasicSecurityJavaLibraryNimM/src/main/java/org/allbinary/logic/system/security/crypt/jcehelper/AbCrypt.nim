@@ -45,6 +45,7 @@ proc initAbCrypt*(this: AbCrypt, algorithm: string)
 method init*(this: AbCrypt, keyAsString: string) {.base.}
 method encrypt*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.discardable.}
 method decrypt*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule

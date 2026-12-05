@@ -44,6 +44,7 @@ method setFiring*(this: MultiPlayerGameLayer, firing: int16) {.base.}
 method getFiring*(this: MultiPlayerGameLayer): int16 {.base, discardable.}
 
 
+
 proc initMultiPlayerGameLayer*(this: MultiPlayerGameLayer, remoteInfo: RemoteInfo, groupInterface: JArray[Group], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase) =
         initCollidableDestroyableDamageableLayer(this, groupInterface, name, layerInfo, viewPosition)
 

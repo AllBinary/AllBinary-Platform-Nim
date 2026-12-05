@@ -27,6 +27,7 @@ proc initPreLogUtil*(this: PreLogUtil)
 proc put*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string)
 proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string, exception: JObject)
 proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject)
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
@@ -47,4 +48,11 @@ proc putOE*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, f
 
 proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, functionName: string, exception: JObject) =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckPreLogUtil() {.used.} =
+        PreLogUtil.put(default(string), default(JObject), default(string))
+        PreLogUtil.putOE(default(string), default(JObject), default(string), default(JObject))
+        PreLogUtil.putSE(default(string), default(string), default(string), default(JObject))
+
 

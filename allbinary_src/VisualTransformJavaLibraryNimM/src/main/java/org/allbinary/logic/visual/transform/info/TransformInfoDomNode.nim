@@ -1,139 +1,165 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+
+type
+    TransformInfoDomNode* = ref object of JObject
+        logUtil*: LogUtil
+        transformInfoInterface*: TransformInfoInterface
+        mappedName*: string
+
+proc newTransformInfoDomNode*(node: Node): TransformInfoDomNode
+proc newTransformInfoDomNode*(transformInfoInterface: TransformInfoInterface): TransformInfoDomNode
+proc newTransformInfoDomNode*(transformInfoInterface: TransformInfoInterface, mappedName: string): TransformInfoDomNode
+proc newTransformInfoDomNode*(name: string, mappedName: string): TransformInfoDomNode
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, node: Node)
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterface: TransformInfoInterface)
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterface: TransformInfoInterface, mappedName: string)
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, name: string, mappedName: string)
+method getTransformInfoInterface*(this: TransformInfoDomNode): TransformInfoInterface {.base, discardable.}
+method getMappedName*(this: TransformInfoDomNode): string {.base, discardable.}
+method getReplaceKey*(this: TransformInfoDomNode): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/w3c/dom/Attr as AttrModule
+export AttrModule
+import org/w3c/dom/NamedNodeMap as NamedNodeMapModule
+export NamedNodeMapModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/transform/info/TransformInfoData as TransformInfoDataModule
+export TransformInfoDataModule
+import org/allbinary/logic/visual/transform/info/TransformInfo as TransformInfoModule
+export TransformInfoModule
 
 
-
-class TransformInfoDomNode:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.transformInfoInterface: TransformInfoInterface = None
-        self.mappedName: str = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoDomNode(this: TransformInfoDomNode) =
+    this.logUtil = LogUtil.getInstance()
     
+    
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoData import TransformInfoData
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.w3c.dom.Attr import Attr
-        from org.w3c.dom.NamedNodeMap import NamedNodeMap
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        self._init_fields()
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + str(node.getNodeName()), self, "TransformInfoDomNode(Node node)")
-        transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-        attributes: NamedNodeMap = node.getAttributes()
-        attrNode: Attr = attributes.getNamedItem(transformInfoData.NAME)
-        name: str = attrNode.getValue()
-        nodeList: NodeList = node.getChildNodes()
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, node: Node) =
+        this.initFieldsTransformInfoDomNode()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Constructing TransformInfo From TransformInfoDomNode: ") & jstr(node.getNodeName()), this, "TransformInfoDomNode(Node node)")
+        var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
+        var attributes: NamedNodeMap = node.getAttributes()
+        var attrNode: Attr = Attr(JObject(attributes.getNamedItem(transformInfoData.NAME)))
+        var name: string = attrNode.getValue()
+        var nodeList: NodeList = node.getChildNodes()
         if nodeList.getLength() > 1:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Constructing Complete TransformInfo Node For: ")
                 stringBuffer.append(name)
                 stringBuffer.append(" with ")
-                stringBuffer.appendint(int(nodeList.getLength()))
+                stringBuffer.appendint(int32(nodeList.getLength()))
                 stringBuffer.append(" children")
-                self.logUtil.putF(str(stringBuffer), self, "TransformInfoObjectConfigComponent(Node node)")
-            objectFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTFILENAME, nodeList)
-            objectFileName: str = DomNodeHelper.getTextNodeValue(objectFileNameNode)
-            objectConfigFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTCONFIGFILENAME, nodeList)
-            objectConfigFileName: str = DomNodeHelper.getTextNodeValue(objectConfigFileNameNode)
-            templateFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.TEMPLATEFILENAME, nodeList)
-            templateFileName: str = DomNodeHelper.getTextNodeValue(templateFileNameNode)
-            dataFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.DATAFILENAME, nodeList)
-            dataFileName: str = DomNodeHelper.getTextNodeValue(dataFileNameNode)
-            self.transformInfoInterface = TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
+                this.logUtil.putF(stringBuffer.toString(), this, "TransformInfoObjectConfigComponent(Node node)")
+            var objectFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTFILENAME, nodeList)
+            var objectFileName: string = DomNodeHelper.getTextNodeValue(objectFileNameNode)
+            var objectConfigFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.OBJECTCONFIGFILENAME, nodeList)
+            var objectConfigFileName: string = DomNodeHelper.getTextNodeValue(objectConfigFileNameNode)
+            var templateFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.TEMPLATEFILENAME, nodeList)
+            var templateFileName: string = DomNodeHelper.getTextNodeValue(templateFileNameNode)
+            var dataFileNameNode: Node = DomSearchHelper.getNode(transformInfoData.DATAFILENAME, nodeList)
+            var dataFileName: string = DomNodeHelper.getTextNodeValue(dataFileNameNode)
+            this.transformInfoInterface = TransformInfoInterface(JObject(newTransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)))
+            discard
         else:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                stringBuffer: StringMaker = StringMaker()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Constructing Partial TransformInfo Node For: ")
                 stringBuffer.append(name)
                 stringBuffer.append(" with ")
-                stringBuffer.appendint(int(nodeList.getLength()))
+                stringBuffer.appendint(int32(nodeList.getLength()))
                 stringBuffer.append(" children")
-                self.logUtil.putF(str(stringBuffer), self, "TransformInfoObjectConfigComponent(Node node)")
-            self.transformInfoInterface = TransformInfo(name)
-        templateAttrNode: Attr = attributes.getNamedItem(transformInfoData.MAPPED)
-        if templateAttrNode is not None:
-            self.mappedName = templateAttrNode.getValue()
+                this.logUtil.putF(stringBuffer.toString(), this, "TransformInfoObjectConfigComponent(Node node)")
+            this.transformInfoInterface = TransformInfoInterface(JObject(newTransformInfo(name)))
+        var templateAttrNode: Attr = Attr(JObject(attributes.getNamedItem(transformInfoData.MAPPED)))
+        if (not jIsNil(templateAttrNode)):
+            this.mappedName = templateAttrNode.getValue()
+            discard
         else:
-            self.mappedName = self.getTransformInfoInterface().getName()
-    
+            this.mappedName = this.getTransformInfoInterface().getName()
 
-    def _constructor1(self, transformInfoInterface: TransformInfoInterface) -> None:
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        self.mappedName = transformInfoInterface.getName()
-    
+proc newTransformInfoDomNode*(node: Node): TransformInfoDomNode =
+    result = TransformInfoDomNode()
+    initTransformInfoDomNode(result, node)
 
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, mappedName: str) -> None:
-        self._init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        self.mappedName = mappedName
-    
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterface: TransformInfoInterface) =
+        this.initFieldsTransformInfoDomNode()
+        this.transformInfoInterface = transformInfoInterface
+        this.mappedName = transformInfoInterface.getName()
 
-    def _constructor2(self, name: str, mappedName: str) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
-        self._init_fields()
-        self.transformInfoInterface = TransformInfo(name)
-        self.mappedName = mappedName
-    
+proc newTransformInfoDomNode*(transformInfoInterface: TransformInfoInterface): TransformInfoDomNode =
+    result = TransformInfoDomNode()
+    initTransformInfoDomNode(result, transformInfoInterface)
 
-    def getTransformInfoInterface(self) -> TransformInfoInterface:
-        return self.transformInfoInterface
-    
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterface: TransformInfoInterface, mappedName: string) =
+        this.initFieldsTransformInfoDomNode()
+        this.transformInfoInterface = transformInfoInterface
+        this.mappedName = mappedName
 
-    def getMappedName(self) -> str:
-        return self.mappedName
-    
+proc newTransformInfoDomNode*(transformInfoInterface: TransformInfoInterface, mappedName: string): TransformInfoDomNode =
+    result = TransformInfoDomNode()
+    initTransformInfoDomNode(result, transformInfoInterface, mappedName)
 
-    def getReplaceKey(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+proc initTransformInfoDomNode*(this: TransformInfoDomNode, name: string, mappedName: string) =
+        this.initFieldsTransformInfoDomNode()
+        this.transformInfoInterface = newTransformInfo(name)
+        this.mappedName = mappedName
+
+proc newTransformInfoDomNode*(name: string, mappedName: string): TransformInfoDomNode =
+    result = TransformInfoDomNode()
+    initTransformInfoDomNode(result, name, mappedName)
+
+method getTransformInfoInterface*(this: TransformInfoDomNode): TransformInfoInterface {.base, discardable.} =
+        return this.transformInfoInterface
+
+method getMappedName*(this: TransformInfoDomNode): string {.base, discardable.} =
+        return this.mappedName
+
+method getReplaceKey*(this: TransformInfoDomNode): string {.base, discardable.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("<transform:component name=\"")
         stringBuffer.append("body")
         stringBuffer.append("\"/>")
-        key: str = str(stringBuffer)
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Component Key: " + key, self, "getReplaceKey()")
+        var key: string = stringBuffer.toString()
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtil.putF(jstr("Component Key: ") & jstr(key), this, "getReplaceKey()")
         return key
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.w3c.dom.Attr import Attr
-# from org.w3c.dom.NamedNodeMap import NamedNodeMap
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
-
 

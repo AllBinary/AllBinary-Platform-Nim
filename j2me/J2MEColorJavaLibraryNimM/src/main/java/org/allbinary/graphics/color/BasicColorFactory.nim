@@ -58,6 +58,7 @@ method createInstance*(this: BasicColorFactory, value: int32): BasicColor {.base
 method createInstanceA*(this: BasicColorFactory, alphaValue: int32, value: int32): BasicColor {.base, discardable.}
 method createInstanceAN*(this: BasicColorFactory, alphaValue: int32, value: int32, name: string): BasicColor {.base, discardable.}
 method createInstanceARGB*(this: BasicColorFactory, alphaValue: int32, r: int32, g: int32, b: int32, name: string): BasicColor {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/graphics/color/BasicColorUtil as BasicColorUtilModule
@@ -70,6 +71,7 @@ proc instance*(t: typedesc[BasicColorFactory]): BasicColorFactory =
         BasicColorFactory_instanceSet = true
         BasicColorFactory_instanceValue = newBasicColorFactory()
     BasicColorFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsBasicColorFactory(this: BasicColorFactory) =
@@ -126,4 +128,10 @@ method createInstanceAN*(this: BasicColorFactory, alphaValue: int32, value: int3
 method createInstanceARGB*(this: BasicColorFactory, alphaValue: int32, r: int32, g: int32, b: int32, name: string): BasicColor {.base, discardable.} =
         let ALPHA_MASK: int32 = cast[int32](0xFF000000'u32)
         return newBasicColor(alphaValue, ((alphaValue shl 24) and ALPHA_MASK) +% ((r shl 16) and 0x00FF0000) +% ((g shl 8) and 0x0000FF00) +% (b and 0x000000FF), StringUtil.getInstance().EMPTY_STRING)
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicColorFactory() {.used.} =
+        discard BasicColorFactory.getInstance()
+        discard BasicColorFactory.instance
+
 

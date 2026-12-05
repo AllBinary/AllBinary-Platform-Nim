@@ -1,62 +1,108 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.sql
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    SqlTypeStrings* = ref object of JObject
+        CHAR_COLUMN*: string
+        INT_COLUMN*: string
+        MAX_SIZE*: string
+        SIXTY_SIZE*: string
+        NOT_NULL*: string
+        ONE_SIZE*: string
+        TWO_SIZE*: string
+        THREE_SIZE*: string
+        SIX_SIZE*: string
+        ELEVEN_SIZE*: string
+        TWELVE_SIZE*: string
+        ONE_KB_CHAR_COLUMN*: string
+        MAX_CHAR_COLUMN*: string
+        MAX_CHAR_COLUMN_NOT_NULL*: string
+        SIXTY_CHAR_COLUMN_NOT_NULL*: string
+        ONE_CHAR_COLUMN_NOT_NULL*: string
+        SIX_CHAR_COLUMN_NOT_NULL*: string
+        TWELVE_CHAR_COLUMN_NOT_NULL*: string
+        TWO_INT_NOT_NULL*: string
+        THREE_INT_NOT_NULL*: string
+        FOUR_INT_NOT_NULL*: string
+        MAX_INT_NOT_NULL*: string
+        MAX_INT_UNSIGNED*: string
+        MAX_INT_UNSIGNED_NOT_NULL*: string
+        MAX_BIG_INT_NOT_NULL*: string
+        MAX_BIG_INT_UNSIGNED*: string
+        MAX_BIG_INT_UNSIGNED_NOT_NULL*: string
+        MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL*: string
+        LONG_BLOB*: string
+        BLOB*: string
+        BLOB_NOT_NULL*: string
+
+proc newSqlTypeStrings*(): SqlTypeStrings
+proc getInstance*(t: typedesc[SqlTypeStrings]): SqlTypeStrings {.discardable.}
+
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+
+var SqlTypeStrings_instanceValue: SqlTypeStrings
+var SqlTypeStrings_instanceSet = false
+proc instance*(t: typedesc[SqlTypeStrings]): SqlTypeStrings =
+    if not SqlTypeStrings_instanceSet:
+        SqlTypeStrings_instanceSet = true
+        SqlTypeStrings_instanceValue = newSqlTypeStrings()
+    SqlTypeStrings_instanceValue
 
 
-class SqlTypeStrings:
-    instance: SqlTypeStrings = None
+# Java field initializers run after the base initializer
+proc initFieldsSqlTypeStrings(this: SqlTypeStrings) =
+    this.CHAR_COLUMN = "VARCHAR"
+    this.INT_COLUMN = "VARCHAR"
+    this.MAX_SIZE = "(255)"
+    this.SIXTY_SIZE = "(60)"
+    this.NOT_NULL = "NOT NULL"
+    this.ONE_SIZE = "(1)"
+    this.TWO_SIZE = "(2)"
+    this.THREE_SIZE = "(3)"
+    this.SIX_SIZE = "(6)"
+    this.ELEVEN_SIZE = "(11)"
+    this.TWELVE_SIZE = "(12)"
+    this.ONE_KB_CHAR_COLUMN = newStringMaker().append(CommonSeps.getInstance().SPACE).append(this.CHAR_COLUMN).append("(1024)").append(CommonSeps.getInstance().COMMA_SEP).toString()
+    this.MAX_CHAR_COLUMN = newStringMaker().append(CommonSeps.getInstance().SPACE).append(this.CHAR_COLUMN).append(this.MAX_SIZE).append(CommonSeps.getInstance().COMMA_SEP).toString()
+    this.MAX_CHAR_COLUMN_NOT_NULL = newStringMaker().append(CommonSeps.getInstance().SPACE).append(this.CHAR_COLUMN).append(this.MAX_SIZE).append(CommonSeps.getInstance().SPACE).append(this.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP).toString()
+    this.SIXTY_CHAR_COLUMN_NOT_NULL = newStringMaker().append(CommonSeps.getInstance().SPACE).append(this.CHAR_COLUMN).append(this.SIXTY_SIZE).append(this.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP).toString()
+    this.ONE_CHAR_COLUMN_NOT_NULL = newStringMaker().append(CommonSeps.getInstance().SPACE).append(this.CHAR_COLUMN).append(this.ONE_SIZE).append(this.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP).toString()
+    this.SIX_CHAR_COLUMN_NOT_NULL = newStringMaker().append(CommonSeps.getInstance().SPACE).append(this.CHAR_COLUMN).append(this.SIX_SIZE).append(this.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP).toString()
+    this.TWELVE_CHAR_COLUMN_NOT_NULL = newStringMaker().append(CommonSeps.getInstance().SPACE).append(this.CHAR_COLUMN).append(this.TWELVE_SIZE).append(this.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP).toString()
+    this.TWO_INT_NOT_NULL = " INT(2) NOT NULL, "
+    this.THREE_INT_NOT_NULL = " INT(3) NOT NULL, "
+    this.FOUR_INT_NOT_NULL = " INT(4) NOT NULL, "
+    this.MAX_INT_NOT_NULL = " INT(11) NOT NULL, "
+    this.MAX_INT_UNSIGNED = " INT(11) UNSIGNED, "
+    this.MAX_INT_UNSIGNED_NOT_NULL = " INT(11) UNSIGNED NOT NULL, "
+    this.MAX_BIG_INT_NOT_NULL = " BIGINT(19) NOT NULL, "
+    this.MAX_BIG_INT_UNSIGNED = " BIGINT(19) UNSIGNED, "
+    this.MAX_BIG_INT_UNSIGNED_NOT_NULL = " BIGINT(19) UNSIGNED NOT NULL, "
+    this.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL = " BIGINT(19) UNSIGNED AUTO_INCREMENT NOT NULL,"
+    this.LONG_BLOB = " LONGBLOB, "
+    this.BLOB = " BLOB, "
+    this.BLOB_NOT_NULL = " BLOB NOT NULL, "
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.CHAR_COLUMN: str = "VARCHAR"
-        self.INT_COLUMN: str = "VARCHAR"
-        self.MAX_SIZE: str = "(255)"
-        self.SIXTY_SIZE: str = "(60)"
-        self.NOT_NULL: str = "NOT NULL"
-        self.ONE_SIZE: str = "(1)"
-        self.TWO_SIZE: str = "(2)"
-        self.THREE_SIZE: str = "(3)"
-        self.SIX_SIZE: str = "(6)"
-        self.ELEVEN_SIZE: str = "(11)"
-        self.TWELVE_SIZE: str = "(12)"
-        self.ONE_KB_CHAR_COLUMN: str = str(StringMaker().append(CommonSeps.getInstance().SPACE).append(self.CHAR_COLUMN).append("(1024)").append(CommonSeps.getInstance().COMMA_SEP))
-        self.MAX_CHAR_COLUMN: str = str(StringMaker().append(CommonSeps.getInstance().SPACE).append(self.CHAR_COLUMN).append(self.MAX_SIZE).append(CommonSeps.getInstance().COMMA_SEP))
-        self.MAX_CHAR_COLUMN_NOT_NULL: str = str(StringMaker().append(CommonSeps.getInstance().SPACE).append(self.CHAR_COLUMN).append(self.MAX_SIZE).append(CommonSeps.getInstance().SPACE).append(self.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP))
-        self.SIXTY_CHAR_COLUMN_NOT_NULL: str = str(StringMaker().append(CommonSeps.getInstance().SPACE).append(self.CHAR_COLUMN).append(self.SIXTY_SIZE).append(self.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP))
-        self.ONE_CHAR_COLUMN_NOT_NULL: str = str(StringMaker().append(CommonSeps.getInstance().SPACE).append(self.CHAR_COLUMN).append(self.ONE_SIZE).append(self.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP))
-        self.SIX_CHAR_COLUMN_NOT_NULL: str = str(StringMaker().append(CommonSeps.getInstance().SPACE).append(self.CHAR_COLUMN).append(self.SIX_SIZE).append(self.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP))
-        self.TWELVE_CHAR_COLUMN_NOT_NULL: str = str(StringMaker().append(CommonSeps.getInstance().SPACE).append(self.CHAR_COLUMN).append(self.TWELVE_SIZE).append(self.NOT_NULL).append(CommonSeps.getInstance().COMMA_SEP))
-        self.TWO_INT_NOT_NULL: str = " INT(2) NOT NULL, "
-        self.THREE_INT_NOT_NULL: str = " INT(3) NOT NULL, "
-        self.FOUR_INT_NOT_NULL: str = " INT(4) NOT NULL, "
-        self.MAX_INT_NOT_NULL: str = " INT(11) NOT NULL, "
-        self.MAX_INT_UNSIGNED: str = " INT(11) UNSIGNED, "
-        self.MAX_INT_UNSIGNED_NOT_NULL: str = " INT(11) UNSIGNED NOT NULL, "
-        self.MAX_BIG_INT_NOT_NULL: str = " BIGINT(19) NOT NULL, "
-        self.MAX_BIG_INT_UNSIGNED: str = " BIGINT(19) UNSIGNED, "
-        self.MAX_BIG_INT_UNSIGNED_NOT_NULL: str = " BIGINT(19) UNSIGNED NOT NULL, "
-        self.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL: str = " BIGINT(19) UNSIGNED AUTO_INCREMENT NOT NULL,"
-        self.LONG_BLOB: str = " LONGBLOB, "
-        self.BLOB: str = " BLOB, "
-        self.BLOB_NOT_NULL: str = " BLOB NOT NULL, "
+proc initSqlTypeStrings*(this: SqlTypeStrings) =
+    this.initFieldsSqlTypeStrings()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newSqlTypeStrings*(): SqlTypeStrings =
+    result = SqlTypeStrings()
+    initSqlTypeStrings(result)
 
-    @staticmethod
-    def getInstance() -> SqlTypeStrings:
+proc getInstance*(t: typedesc[SqlTypeStrings]): SqlTypeStrings {.discardable.} =
         return SqlTypeStrings.instance
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
 
+when defined(jStaticCheck):
+    proc jStaticCheckSqlTypeStrings() {.used.} =
+        discard SqlTypeStrings.getInstance()
+        discard SqlTypeStrings.instance
 
-def _SqlTypeStrings_instance() -> object:
-    return SqlTypeStrings()
-
-lazy_static(SqlTypeStrings, "instance", _SqlTypeStrings_instance)
 

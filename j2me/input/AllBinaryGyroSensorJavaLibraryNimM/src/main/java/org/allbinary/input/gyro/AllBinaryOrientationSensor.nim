@@ -33,6 +33,7 @@ proc newAllBinaryOrientationSensor*(): AllBinaryOrientationSensor
 proc initAllBinaryOrientationSensor*(this: AllBinaryOrientationSensor)
 method setCompleteMotionGestureInputEventListener*(this: AllBinaryOrientationSensor, completeMotionGestureInputEventListenerInterface: CompleteMotionGestureInputEventListenerInterface) {.base.}
 method getOrientation*(this: AllBinaryOrientationSensor): Orientation {.base, discardable.}
+
 import org/allbinary/game/input/motion/action/NoCompleteMotionGestureInputEventListener as NoCompleteMotionGestureInputEventListenerModule
 export NoCompleteMotionGestureInputEventListenerModule
 import org/allbinary/logic/math/PrimitiveFloatUtil as PrimitiveFloatUtilModule
@@ -45,6 +46,7 @@ proc NULL_ALLBINARY_ORIENTATION_SENSOR*(t: typedesc[AllBinaryOrientationSensor])
         AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORSet = true
         AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue = newAllBinaryOrientationSensor()
     AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAllBinaryOrientationSensor(this: AllBinaryOrientationSensor) =
@@ -66,6 +68,11 @@ proc newAllBinaryOrientationSensor*(): AllBinaryOrientationSensor =
 
 method getOrientation*(this: AllBinaryOrientationSensor): Orientation {.base, discardable.} =
         raise newJException("Exception", this.commonStrings.NOT_IMPLEMENTED)
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryOrientationSensor() {.used.} =
+        discard AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR
+
 
 when declared(newAllBinaryOrientationSensorHook0):
     newAllBinaryOrientationSensorHook0 = proc (): AllBinarySensor = newAllBinaryOrientationSensor()

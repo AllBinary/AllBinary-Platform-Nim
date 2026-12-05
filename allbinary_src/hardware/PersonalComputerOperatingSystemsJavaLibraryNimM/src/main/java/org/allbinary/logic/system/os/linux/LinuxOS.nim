@@ -28,6 +28,7 @@ proc initLinuxOS*(this: LinuxOS)
 method isAutoHide*(this: LinuxOS): bool {.discardable.}
 
 
+
 proc initLinuxOS*(this: LinuxOS) =
         initGenericOperatingSystem(this)
         this.scalable = true

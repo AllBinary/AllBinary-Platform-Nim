@@ -31,6 +31,7 @@ proc getInstance*(t: typedesc[NullTickable]): NullTickable {.discardable.}
 method processTick*(this: NullTickable, allBinaryLayerManager: AllBinaryLayerManager)
 method getName*(this: NullTickable): string {.discardable.}
 
+
 var NullTickable_SINGLETONValue: NullTickable
 var NullTickable_SINGLETONSet = false
 proc SINGLETON*(t: typedesc[NullTickable]): NullTickable =
@@ -38,6 +39,7 @@ proc SINGLETON*(t: typedesc[NullTickable]): NullTickable =
         NullTickable_SINGLETONSet = true
         NullTickable_SINGLETONValue = newNullTickable()
     NullTickable_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsNullTickable(this: NullTickable) =
@@ -59,4 +61,10 @@ method processTick*(this: NullTickable, allBinaryLayerManager: AllBinaryLayerMan
 
 method getName*(this: NullTickable): string {.discardable.} =
         return this.NAME
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullTickable() {.used.} =
+        discard NullTickable.getInstance()
+        discard NullTickable.SINGLETON
+
 

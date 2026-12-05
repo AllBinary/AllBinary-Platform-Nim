@@ -27,6 +27,9 @@ export HighScoresHelperBaseInterfaceModule
 type
     HighScoresFactoryInterface* = ref object of JObject
 
+proc newHighScoresFactoryInterface*(): HighScoresFactoryInterface = HighScoresFactoryInterface()
+
+
 
 method fetchHighScores*(this: HighScoresFactoryInterface, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener) {.base.} =
         raise newJException("AbstractMethodError", "fetchHighScores")

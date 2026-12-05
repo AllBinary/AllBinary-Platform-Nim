@@ -38,6 +38,7 @@ proc initKeyValueDrawCharArray*(this: KeyValueDrawCharArray, label: string, x: i
 method updateMeasurement*(this: KeyValueDrawCharArray, graphics: Graphics)
 method paint*(this: KeyValueDrawCharArray, graphics: Graphics, y: int32) {.base.}
 method update*(this: KeyValueDrawCharArray, value: JArray[uint16], len: int32) {.base.}
+
 import org/allbinary/logic/java/character/CharArrayFactory as CharArrayFactoryModule
 export CharArrayFactoryModule
 import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule

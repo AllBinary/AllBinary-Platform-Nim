@@ -156,6 +156,12 @@ method setRtsLayer*(this: UpgradableRTSLayerHudPaintable, rtsLayer: RTSLayer) {.
 method getRtsLayer*(this: UpgradableRTSLayerHudPaintable): CollidableDestroyableDamageableLayer {.base, discardable.} =
         return this.rtsLayer
 
+when defined(jStaticCheck):
+    proc jStaticCheckUpgradableRTSLayerHudPaintable() {.used.} =
+        discard UpgradableRTSLayerHudPaintable.getInstance()
+        discard UpgradableRTSLayerHudPaintable.instance
+
+
 when declared(newUpgradableRTSLayerHudPaintableHook0):
     newUpgradableRTSLayerHudPaintableHook0 = proc (): SelectionHudPaintable = newUpgradableRTSLayerHudPaintable()
 

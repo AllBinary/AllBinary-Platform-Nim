@@ -34,6 +34,7 @@ method defaultList*(this: TouchButtonFactory) {.base.}
 method toggle*(this: TouchButtonFactory, save: bool, list: BasicArrayList) {.base.}
 method setList*(this: TouchButtonFactory, list: BasicArrayList) {.base.}
 method getList*(this: TouchButtonFactory): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
 export BasicArrayListUtilModule
 
@@ -44,6 +45,7 @@ proc SINGLETON*(t: typedesc[TouchButtonFactory]): TouchButtonFactory =
         TouchButtonFactory_SINGLETONSet = true
         TouchButtonFactory_SINGLETONValue = newTouchButtonFactory()
     TouchButtonFactory_SINGLETONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTouchButtonFactory(this: TouchButtonFactory) =
@@ -79,6 +81,7 @@ method toggle*(this: TouchButtonFactory, save: bool, list: BasicArrayList) {.bas
                     this.saved = true
                     this.savedList = this.list
                     this.list = this.LIST
+                    discard
                 else:
                     discard
             else:
@@ -92,4 +95,10 @@ method setList*(this: TouchButtonFactory, list: BasicArrayList) {.base.} =
 
 method getList*(this: TouchButtonFactory): BasicArrayList {.base, discardable.} =
         return this.list
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonFactory() {.used.} =
+        discard TouchButtonFactory.getInstance()
+        discard TouchButtonFactory.SINGLETON
+
 

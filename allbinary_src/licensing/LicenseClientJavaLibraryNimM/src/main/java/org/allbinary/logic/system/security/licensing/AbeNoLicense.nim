@@ -1,80 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/system/security/licensing/AbeLicenseInterface as AbeLicenseInterfaceModule
+export AbeLicenseInterfaceModule
+import org/allbinary/logic/system/security/licensing/LicenseType as LicenseTypeModule
+export LicenseTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
+type
+    AbeNoLicense* = ref object of AbeLicenseInterface
+        serverVector*: BasicArrayList
+
+proc newAbeNoLicense*(): AbeNoLicense
+proc initAbeNoLicense*(this: AbeNoLicense)
+proc getInstance*(t: typedesc[AbeNoLicense]): AbeNoLicense {.discardable.}
+method hasKey*(this: AbeNoLicense): bool {.discardable.}
+method getKey*(this: AbeNoLicense, keyName: string): string {.discardable.}
+method getLicenseId*(this: AbeNoLicense): string {.discardable.}
+method getSpecial*(this: AbeNoLicense): string {.discardable.}
+method getServers*(this: AbeNoLicense): BasicArrayList {.discardable.}
+method isValid*(this: AbeNoLicense): bool {.discardable.}
+method getLicenseType*(this: AbeNoLicense): LicenseType {.discardable.}
+
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/system/security/licensing/LicenseTypeFactory as LicenseTypeFactoryModule
+export LicenseTypeFactoryModule
+
+var AbeNoLicense_abeNoLicenseValue: AbeNoLicense
+var AbeNoLicense_abeNoLicenseSet = false
+proc abeNoLicense*(t: typedesc[AbeNoLicense]): AbeNoLicense =
+    if not AbeNoLicense_abeNoLicenseSet:
+        AbeNoLicense_abeNoLicenseSet = true
+        AbeNoLicense_abeNoLicenseValue = newAbeNoLicense()
+    AbeNoLicense_abeNoLicenseValue
+proc `abeNoLicense=`*(t: typedesc[AbeNoLicense], value: AbeNoLicense) =
+    AbeNoLicense_abeNoLicenseSet = true
+    AbeNoLicense_abeNoLicenseValue = value
 
 
-class AbeNoLicense(AbeLicenseInterface):
-    abeNoLicense: AbeNoLicense = None
+# Java field initializers run after the base initializer
+proc initFieldsAbeNoLicense(this: AbeNoLicense) =
+    this.serverVector = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.serverVector: BasicArrayList = BasicArrayListD()
-    
+proc initAbeNoLicense*(this: AbeNoLicense) =
+        this.initFieldsAbeNoLicense()
+        discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newAbeNoLicense*(): AbeNoLicense =
+    result = AbeNoLicense()
+    initAbeNoLicense(result)
 
-    @staticmethod
-    def getInstance() -> AbeNoLicense:
+proc getInstance*(t: typedesc[AbeNoLicense]): AbeNoLicense {.discardable.} =
         return AbeNoLicense.abeNoLicense
-    
 
-    def hasKey(self) -> bool:
-        return False
-    
+method hasKey*(this: AbeNoLicense): bool {.discardable.} =
+        return false
 
-    def getKey(self, keyName: str) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method getKey*(this: AbeNoLicense, keyName: string): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
-    
 
-    def getLicenseId(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method getLicenseId*(this: AbeNoLicense): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
-    
 
-    def getSpecial(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method getSpecial*(this: AbeNoLicense): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
-    
 
-    def getServers(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.serverVector
-    
+method getServers*(this: AbeNoLicense): BasicArrayList {.discardable.} =
+        return this.serverVector
 
-    def isValid(self) -> bool:
-        return False
-    
+method isValid*(this: AbeNoLicense): bool {.discardable.} =
+        return false
 
-    def getLicenseType(self) -> LicenseType:
-        from org.allbinary.logic.system.security.licensing.LicenseTypeFactory import LicenseTypeFactory
+method getLicenseType*(this: AbeNoLicense): LicenseType {.discardable.} =
         return LicenseTypeFactory.getInstance().UNKNOWN
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbeNoLicense() {.used.} =
+        discard AbeNoLicense.getInstance()
+        discard AbeNoLicense.abeNoLicense
 
-def _AbeNoLicense_abeNoLicense() -> object:
-    return AbeNoLicense()
-
-lazy_static(AbeNoLicense, "abeNoLicense", _AbeNoLicense_abeNoLicense)
 

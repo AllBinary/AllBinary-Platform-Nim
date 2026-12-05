@@ -54,3 +54,8 @@ proc get*(t: typedesc[RaceTrackStartPointUtil], geographicMapInterface: BasicGeo
         let point: GPoint = geographicMapCellPosition.getPoint()
         return PointFactory.getInstance().createXY(point.getX(), point.getY() +% geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight())
 
+when defined(jStaticCheck):
+    proc jStaticCheckRaceTrackStartPointUtil() {.used.} =
+        discard RaceTrackStartPointUtil.get(default(BasicGeographicMap), default(PathFindingInfo), default(int32))
+
+

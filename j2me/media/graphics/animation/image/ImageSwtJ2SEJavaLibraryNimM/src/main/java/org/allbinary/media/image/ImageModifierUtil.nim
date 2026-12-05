@@ -17,14 +17,16 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
+import org/eclipse/swt/graphics/Image as JQ_org_eclipse_swt_graphics_ImageModule
+export JQ_org_eclipse_swt_graphics_ImageModule
 import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
 export ImageCopyUtilModule
 
@@ -37,12 +39,12 @@ type
 proc newImageModifierUtil*(): ImageModifierUtil
 proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.}
 method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.}
-method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
-method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
-method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.}
-method setAlphaSWT*(this: ImageModifierUtil, image: Image, alphaInt: int32) {.base.}
-method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
-method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, alphaInt: int32) {.base.}
+method setAlphaSWT*(this: ImageModifierUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, alphaInt: int32) {.base.}
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.}
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 method reset*(this: ImageModifierUtil) {.base.}
 
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
@@ -93,15 +95,15 @@ proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.d
 method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.} =
         discard
 
-method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
-        var newBufferedImage: Image = nil
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        var newBufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = nil
         if image.isMutable():
             let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
-            newBufferedImage = Image(JObject(swtImage.getImage()))
+            newBufferedImage = JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(swtImage.getImage()))
             discard
         else:
             let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
-            newBufferedImage = Image(JObject(swtImage.getImage()))
+            newBufferedImage = JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(swtImage.getImage()))
         let r: int16 = basicColor.red
         let g: int16 = basicColor.green
         let b: int16 = basicColor.blue
@@ -122,15 +124,15 @@ method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Ima
                         while index2 < height:
                             defer: index2 = index2 +% 1
                             index3 = (index2 *% imageData.bytesPerLine) +% (index *% 4)
-                            rx = (imageData.data[index3] and 0xFF) shl 16
-                            gx = (imageData.data[index3 +% 1] and 0xFF) shl 8
-                            bx = (imageData.data[index3 +% 2] and 0xFF)
+                            rx = ((int32(imageData.data[index3]) and 0xFF)) shl 16
+                            gx = ((int32(imageData.data[index3 +% 1]) and 0xFF)) shl 8
+                            bx = ((int32(imageData.data[index3 +% 2]) and 0xFF))
                             if rx != 0 or gx != 0 or bx != 0:
                                 imageData.data[index3] = jToInt8(r)
                                 imageData.data[index3 +% 1] = jToInt8(g)
                                 imageData.data[index3 +% 2] = jToInt8(b)
 
-method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
         if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
             if image.getType() >= OpenGLESImage.TYPE:
                 let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
@@ -139,14 +141,14 @@ method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: 
                 openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent()
                 openGLESImage.openGLESImageProperties.bluef = basicColor.getBlueComponent()
                 return
-        var newBufferedImage: Image = nil
+        var newBufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = nil
         if image.isMutable():
             let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
-            newBufferedImage = Image(JObject(swtImage.getImage()))
+            newBufferedImage = JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(swtImage.getImage()))
             discard
         else:
             let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
-            newBufferedImage = Image(JObject(swtImage.getImage()))
+            newBufferedImage = JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(swtImage.getImage()))
         let MAX: float32 = 255'f32
         let r: float32 = (float32(basicColor.red)) / MAX
         let g: float32 = (float32(basicColor.green)) / MAX
@@ -161,9 +163,9 @@ method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: 
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 4
-                    rx = (imageData.data[index] and 0xFF) shl 16
-                    gx = (imageData.data[index +% 1] and 0xFF) shl 8
-                    bx = (imageData.data[index +% 2] and 0xFF)
+                    rx = ((int32(imageData.data[index]) and 0xFF)) shl 16
+                    gx = ((int32(imageData.data[index +% 1]) and 0xFF)) shl 8
+                    bx = ((int32(imageData.data[index +% 2]) and 0xFF))
                     rx = jToInt32(float64(float32(rx) * r))
                     gx = jToInt32(float64(float32(gx) * g))
                     bx = jToInt32(float64(float32(bx) * b))
@@ -171,7 +173,7 @@ method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: 
                     imageData.data[index +% 1] = jToInt8(gx)
                     imageData.data[index +% 2] = jToInt8(bx)
 
-method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.} =
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, alphaInt: int32) {.base.} =
         if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
             if image.getType() >= OpenGLESImage.TYPE:
                 let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
@@ -180,29 +182,29 @@ method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Ima
                 return
         this.setAlphaSWT(image, alphaInt)
 
-method setAlphaSWT*(this: ImageModifierUtil, image: Image, alphaInt: int32) {.base.} =
+method setAlphaSWT*(this: ImageModifierUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, alphaInt: int32) {.base.} =
         var alpha: int8 = jToInt8(alphaInt)
-        var newBufferedImage: Image = nil
+        var newBufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image = nil
         if image.isMutable():
             let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
-            newBufferedImage = Image(JObject(swtImage.getImage()))
+            newBufferedImage = JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(swtImage.getImage()))
             discard
         else:
             let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
-            newBufferedImage = Image(JObject(swtImage.getImage()))
+            newBufferedImage = JQ_org_eclipse_swt_graphics_ImageModule.Image(JObject(swtImage.getImage()))
         newBufferedImage.getImageData().alpha = alpha
 
-method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.} =
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =
         try:
-            let newImageArray: JArray[Image] = newJArray[Image](originalImageArray.length, default(Image))
+            let newImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](originalImageArray.length, default(JQ_javax_microedition_lcdui_ImageModule.Image))
             let size: int32 = newImageArray.length
-            var originalImage: Image = nil
+            var originalImage: JQ_javax_microedition_lcdui_ImageModule.Image = nil
             block:
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
                     originalImage = originalImageArray[index]
-                    let image: Image = this.imageCopyUtil.createImage(originalImage)
+                    let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCopyUtil.createImage(originalImage)
                     newImageArray[index] = image
             return newImageArray
         except CatchableError as jcaught:
@@ -211,9 +213,15 @@ method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "getImageArray", e)
             return originalImageArray
 
-method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.} =
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         discard
 
 method reset*(this: ImageModifierUtil) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageModifierUtil() {.used.} =
+        discard ImageModifierUtil.getInstanceOrCreate()
+        discard ImageModifierUtil.instance
+
 

@@ -30,6 +30,7 @@ type
 
 proc newGameGlobalsFactory*(): GameGlobalsFactory
 proc getInstance*(t: typedesc[GameGlobalsFactory]): GameGlobalsFactory {.discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 
@@ -40,6 +41,7 @@ proc instance*(t: typedesc[GameGlobalsFactory]): GameGlobalsFactory =
         GameGlobalsFactory_instanceSet = true
         GameGlobalsFactory_instanceValue = newGameGlobalsFactory()
     GameGlobalsFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameGlobalsFactory(this: GameGlobalsFactory) =
@@ -57,4 +59,10 @@ proc newGameGlobalsFactory*(): GameGlobalsFactory =
 
 proc getInstance*(t: typedesc[GameGlobalsFactory]): GameGlobalsFactory {.discardable.} =
         return GameGlobalsFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameGlobalsFactory() {.used.} =
+        discard GameGlobalsFactory.getInstance()
+        discard GameGlobalsFactory.instance
+
 

@@ -26,6 +26,7 @@ type
 proc newUpTrackballInputToGameKeyEventAction*(): UpTrackballInputToGameKeyEventAction
 proc initUpTrackballInputToGameKeyEventAction*(this: UpTrackballInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[UpTrackballInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
+
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
 export PlatformInputMappingFactoryModule
 import org/allbinary/input/motion/gesture/TrackballMotionGestureFactory as TrackballMotionGestureFactoryModule
@@ -44,6 +45,7 @@ proc `instance=`*(t: typedesc[UpTrackballInputToGameKeyEventAction], value: JObj
     UpTrackballInputToGameKeyEventAction_instanceSet = true
     UpTrackballInputToGameKeyEventAction_instanceValue = value
 
+
 proc getInstance*(t: typedesc[UpTrackballInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.} =
         if UpTrackballInputToGameKeyEventAction.instance == NullUtil.getInstance().NULL_OBJECT:
             UpTrackballInputToGameKeyEventAction.instance = newUpTrackballInputToGameKeyEventAction()
@@ -55,6 +57,12 @@ proc initUpTrackballInputToGameKeyEventAction*(this: UpTrackballInputToGameKeyEv
 proc newUpTrackballInputToGameKeyEventAction*(): UpTrackballInputToGameKeyEventAction =
     result = UpTrackballInputToGameKeyEventAction()
     initUpTrackballInputToGameKeyEventAction(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckUpTrackballInputToGameKeyEventAction() {.used.} =
+        discard UpTrackballInputToGameKeyEventAction.getInstance()
+        discard UpTrackballInputToGameKeyEventAction.instance
+
 
 when declared(newUpTrackballInputToGameKeyEventActionHook0):
     newUpTrackballInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newUpTrackballInputToGameKeyEventAction()

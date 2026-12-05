@@ -1,44 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/input/automation/actions/script/condition/processors/input/DefaultComboBoxModel as DefaultComboBoxModelModule
+export DefaultComboBoxModelModule
+
+type
+    InputAutomationTypeDefaultComboBoxModelFactory* = ref object of JObject
+
+proc newInputAutomationTypeDefaultComboBoxModelFactory*(): InputAutomationTypeDefaultComboBoxModelFactory
+proc initInputAutomationTypeDefaultComboBoxModelFactory*(this: InputAutomationTypeDefaultComboBoxModelFactory)
+proc getInstance*(t: typedesc[InputAutomationTypeDefaultComboBoxModelFactory]): DefaultComboBoxModel {.discardable.}
+
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
 
 
+proc initInputAutomationTypeDefaultComboBoxModelFactory*(this: InputAutomationTypeDefaultComboBoxModelFactory) =
+        discard
+        discard
 
-class InputAutomationTypeDefaultComboBoxModelFactory:
-    
+proc newInputAutomationTypeDefaultComboBoxModelFactory*(): InputAutomationTypeDefaultComboBoxModelFactory =
+    result = InputAutomationTypeDefaultComboBoxModelFactory()
+    initInputAutomationTypeDefaultComboBoxModelFactory(result)
 
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    @staticmethod
-    def getInstance() -> DefaultComboBoxModel:
-        from org.allbinary.input.automation.actions.script.condition.processors.input.DefaultComboBoxModel import DefaultComboBoxModel
-        from java.util.Set import Set
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        defaultComboBoxModel: DefaultComboBoxModel = DefaultComboBoxModel()
-        set: Set = InputRobotFactory.getInstance().get().keySet()
-        nameArray: list[object] = set.toArray()
-        size: int = len(nameArray)
-        for index in range(0, size):
-            defaultComboBoxModel.addElement(nameArray[index])
+proc getInstance*(t: typedesc[InputAutomationTypeDefaultComboBoxModelFactory]): DefaultComboBoxModel {.discardable.} =
+        var defaultComboBoxModel: DefaultComboBoxModel = newDefaultComboBoxModel()
+        var set: Set = InputRobotFactory.getInstance().get().keySet()
+        let nameArray: JArray[JObject] = set.toArray()
+        let size: int32 = nameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                defaultComboBoxModel.addElement(jstr(nameArray[index]))
         return defaultComboBoxModel
-# from java.util.Set import Set
-# from javax.swing import *
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckInputAutomationTypeDefaultComboBoxModelFactory() {.used.} =
+        discard InputAutomationTypeDefaultComboBoxModelFactory.getInstance()
 
 

@@ -1,93 +1,118 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package views.business.context.modules.storefront.customizer.template.objectConfig
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import views/business/context/modules/storefront/customizer/template/objectConfig/NoTemplateTransformInfoObjectConfig as NoTemplateTransformInfoObjectConfigModule
+export NoTemplateTransformInfoObjectConfigModule
 
-from views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig import NoTemplateTransformInfoObjectConfig
+type
+    InsertTemplateCustomizerTransformInfoObjectConfig* = ref object of NoTemplateTransformInfoObjectConfig
+        logUtilOfInsertTemplateCustomizerTransformInfoObjectConfig*: LogUtil
+
+proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface): InsertTemplateCustomizerTransformInfoObjectConfig
+proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, document: Document): InsertTemplateCustomizerTransformInfoObjectConfig
+proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, name: string, `type`: string): InsertTemplateCustomizerTransformInfoObjectConfig
+proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface)
+proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, document: Document)
+proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, name: string, `type`: string)
+method set*(this: InsertTemplateCustomizerTransformInfoObjectConfig, aParentViewName: string) {.base.}
+
+import org/allbinary/logic/visual/transform/info/TransformInfoDomNodeView as TransformInfoDomNodeViewModule
+export TransformInfoDomNodeViewModule
+import org/allbinary/logic/visual/transform/info/TransformInfosData as TransformInfosDataModule
+export TransformInfosDataModule
+import org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData as TransformInfoObjectConfigDataModule
+export TransformInfoObjectConfigDataModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class InsertTemplateCustomizerTransformInfoObjectConfig(NoTemplateTransformInfoObjectConfig):
+# Java field initializers run after the base initializer
+proc initFieldsInsertTemplateCustomizerTransformInfoObjectConfig(this: InsertTemplateCustomizerTransformInfoObjectConfig) =
+    this.logUtilOfInsertTemplateCustomizerTransformInfoObjectConfig = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface) =
+        initNoTemplateTransformInfoObjectConfig(this, transformInfoInterface)
+        this.initFieldsInsertTemplateCustomizerTransformInfoObjectConfig()
 
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-    
+proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface): InsertTemplateCustomizerTransformInfoObjectConfig =
+    result = InsertTemplateCustomizerTransformInfoObjectConfig()
+    initInsertTemplateCustomizerTransformInfoObjectConfig(result, transformInfoInterface)
 
-    def _constructor1(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface)
-        self._init_fields()
-    
+proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, document: Document) =
+        initNoTemplateTransformInfoObjectConfig(this, transformInfoInterface, document)
+        this.initFieldsInsertTemplateCustomizerTransformInfoObjectConfig()
+        this.setDocument(this.generate(this.toXmlDoc()))
 
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, document: Document) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Document import Document
-        super().__init__(transformInfoInterface, document)
-        self._init_fields()
-        self.setDocument(self.generate(self.toXmlDoc()))
-    
+proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, document: Document): InsertTemplateCustomizerTransformInfoObjectConfig =
+    result = InsertTemplateCustomizerTransformInfoObjectConfig()
+    initInsertTemplateCustomizerTransformInfoObjectConfig(result, transformInfoInterface, document)
 
-    def _constructor3(self, transformInfoInterface: TransformInfoInterface, name: str, type_: str) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(transformInfoInterface, name, type_)
-        self._init_fields()
-        self.setDocument(self.generate(self.toXmlDoc()))
-    
+proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
+        initNoTemplateTransformInfoObjectConfig(this, transformInfoInterface, name, `type`)
+        this.initFieldsInsertTemplateCustomizerTransformInfoObjectConfig()
+        this.setDocument(this.generate(this.toXmlDoc()))
 
-    # throws Exception
-    def set(self, aParentViewName: str) -> None:
-        from org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView import TransformInfoDomNodeView
-        from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-        from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Setting: " + aParentViewName, self, "set()")
-        document: Document = self.toXmlDoc()
-        parentComponentsNodeList: NodeList = document.getElementsByTagName(TransformInfosData.getInstance().NAME)
-        if parentComponentsNodeList is not None and parentComponentsNodeList.getLength() > 0:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Replacing", self, "set()")
-            componentNode: Node = parentComponentsNodeList.item(0).getChildNodes().item(0)
-            if componentNode is not None:
+proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, name: string, `type`: string): InsertTemplateCustomizerTransformInfoObjectConfig =
+    result = InsertTemplateCustomizerTransformInfoObjectConfig()
+    initInsertTemplateCustomizerTransformInfoObjectConfig(result, transformInfoInterface, name, `type`)
+
+method set*(this: InsertTemplateCustomizerTransformInfoObjectConfig, aParentViewName: string) {.base.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            this.logUtilOfInsertTemplateCustomizerTransformInfoObjectConfig.putF(jstr("Setting: ") & jstr(aParentViewName), this, "set()")
+        var document: Document = this.toXmlDoc()
+        var parentComponentsNodeList: NodeList = document.getElementsByTagName(TransformInfosData.getInstance().NAME)
+        if (not jIsNil(parentComponentsNodeList)) and parentComponentsNodeList.getLength() > 0:
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfInsertTemplateCustomizerTransformInfoObjectConfig.putF("Replacing", this, "set()")
+            var componentNode: Node = parentComponentsNodeList.item(0).getChildNodes().item(0)
+            if (not jIsNil(componentNode)):
                 document.removeChild(componentNode)
-            parentComponentsNodeList.item(0).appendChild(TransformInfoDomNodeView(aParentViewName).toXmlNode(document))
+            parentComponentsNodeList.item(0).appendChild(newTransformInfoDomNodeView(aParentViewName).toXmlNode(document))
+            discard
         else:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("Setting", self, "set()")
-            objectConfigNode: Node = document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
-            parentComponentsNode: Node = document.createElement(TransformInfosData.getInstance().NAME)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+                this.logUtilOfInsertTemplateCustomizerTransformInfoObjectConfig.putF("Setting", this, "set()")
+            var objectConfigNode: Node = document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
+            var parentComponentsNode: Node = document.createElement(TransformInfosData.getInstance().NAME)
             objectConfigNode.appendChild(parentComponentsNode)
-            transformInfoDomNodeView: TransformInfoDomNodeView = TransformInfoDomNodeView(aParentViewName)
+            var transformInfoDomNodeView: TransformInfoDomNodeView = newTransformInfoDomNodeView(aParentViewName)
             parentComponentsNode.appendChild(transformInfoDomNodeView.toXmlNode(document))
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView import TransformInfoDomNodeView
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfosData import TransformInfosData
-# from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData import TransformInfoObjectConfigData
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
 
+when declared(newInsertTemplateCustomizerTransformInfoObjectConfigHook1):
+    newInsertTemplateCustomizerTransformInfoObjectConfigHook1 = proc (transformInfoInterface: TransformInfoInterface): NoTemplateTransformInfoObjectConfig = newInsertTemplateCustomizerTransformInfoObjectConfig(transformInfoInterface)
+
+when declared(newInsertTemplateCustomizerTransformInfoObjectConfigHook2):
+    newInsertTemplateCustomizerTransformInfoObjectConfigHook2 = proc (transformInfoInterface: TransformInfoInterface, document: Document): NoTemplateTransformInfoObjectConfig = newInsertTemplateCustomizerTransformInfoObjectConfig(transformInfoInterface, document)
+
+when declared(newInsertTemplateCustomizerTransformInfoObjectConfigHook3):
+    newInsertTemplateCustomizerTransformInfoObjectConfigHook3 = proc (transformInfoInterface: TransformInfoInterface, name: string, `type`: string): NoTemplateTransformInfoObjectConfig = newInsertTemplateCustomizerTransformInfoObjectConfig(transformInfoInterface, name, `type`)
 

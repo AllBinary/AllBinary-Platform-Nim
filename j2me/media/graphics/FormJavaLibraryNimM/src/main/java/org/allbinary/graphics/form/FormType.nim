@@ -27,6 +27,7 @@ proc initFormType*(this: FormType, name: string)
 method toString*(this: FormType): string {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsFormType(this: FormType) =
     

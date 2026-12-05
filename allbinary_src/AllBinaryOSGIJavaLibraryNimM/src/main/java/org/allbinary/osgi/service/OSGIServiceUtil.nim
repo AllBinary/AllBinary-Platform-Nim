@@ -1,70 +1,90 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.osgi.service
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/osgi/framework/ServiceReference as ServiceReferenceModule
+export ServiceReferenceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OSGIServiceUtil* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newOSGIServiceUtil*(): OSGIServiceUtil
+proc initOSGIServiceUtil*(this: OSGIServiceUtil)
+proc getInstance*(t: typedesc[OSGIServiceUtil]): OSGIServiceUtil {.discardable.}
+method getServicesObjectVector*(this: OSGIServiceUtil, bundleContext: BundleContext, serviceReferences: JArray[ServiceReference]): BasicArrayList {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/osgi/OSGIServiceInterface as OSGIServiceInterfaceModule
+export OSGIServiceInterfaceModule
+
+var OSGIServiceUtil_instanceValue: OSGIServiceUtil
+var OSGIServiceUtil_instanceSet = false
+proc instance*(t: typedesc[OSGIServiceUtil]): OSGIServiceUtil =
+    if not OSGIServiceUtil_instanceSet:
+        OSGIServiceUtil_instanceSet = true
+        OSGIServiceUtil_instanceValue = newOSGIServiceUtil()
+    OSGIServiceUtil_instanceValue
 
 
-class OSGIServiceUtil:
-    instance: OSGIServiceUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsOSGIServiceUtil(this: OSGIServiceUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> OSGIServiceUtil:
+proc getInstance*(t: typedesc[OSGIServiceUtil]): OSGIServiceUtil {.discardable.} =
         return OSGIServiceUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initOSGIServiceUtil*(this: OSGIServiceUtil) =
+        this.initFieldsOSGIServiceUtil()
+        discard
 
-    # throws Exception
-    def getServicesObjectVector(self, bundleContext: BundleContext, serviceReferences: list[ServiceReference]) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.osgi.framework.BundleContext import BundleContext
-        from org.osgi.framework.ServiceReference import ServiceReference
-        from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
-        vector: BasicArrayList = BasicArrayListD()
-        if serviceReferences is not None:
-            size: int = len(serviceReferences)
-            self.logUtil.putF("Service References: " + str(size), self, "getServicesObjectVector")
-            for index in range(0, size):
-                serviceReference: ServiceReference = serviceReferences[index]
-                if serviceReference is not None:
-                    osgiServiceInterface: OSGIServiceInterface = bundleContext.getService(serviceReference)
-                    if osgiServiceInterface is None:
-                        raise Exception("No Service For Reference")
-                    vector.add(osgiServiceInterface)
+proc newOSGIServiceUtil*(): OSGIServiceUtil =
+    result = OSGIServiceUtil()
+    initOSGIServiceUtil(result)
+
+method getServicesObjectVector*(this: OSGIServiceUtil, bundleContext: BundleContext, serviceReferences: JArray[ServiceReference]): BasicArrayList {.base, discardable.} =
+        let vector: BasicArrayList = newBasicArrayListD()
+        if (not jIsNil(serviceReferences)):
+            let size: int32 = serviceReferences.length
+            this.logUtil.putF(jstr("Service References: ") & jstr(size), this, "getServicesObjectVector")
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var serviceReference: ServiceReference = serviceReferences[index]
+                    if (not jIsNil(serviceReference)):
+                        let osgiServiceInterface: OSGIServiceInterface = OSGIServiceInterface(JObject(bundleContext.getService(serviceReference)))
+                        if (jIsNil(osgiServiceInterface)):
+                            raise newJException("Exception", "No Service For Reference")
+                        vector.add(osgiServiceInterface)
         return vector
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.osgi.framework.BundleContext import BundleContext
-# from org.osgi.framework.ServiceReference import ServiceReference
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckOSGIServiceUtil() {.used.} =
+        discard OSGIServiceUtil.getInstance()
+        discard OSGIServiceUtil.instance
 
-def _OSGIServiceUtil_instance() -> object:
-    return OSGIServiceUtil()
-
-lazy_static(OSGIServiceUtil, "instance", _OSGIServiceUtil_instance)
 

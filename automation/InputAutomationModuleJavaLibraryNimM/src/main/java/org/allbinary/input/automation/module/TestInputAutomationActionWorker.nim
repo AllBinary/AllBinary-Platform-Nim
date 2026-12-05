@@ -1,69 +1,89 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import java/util/Set as SetModule
+export SetModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/comparison/ImageComparatorConstraintsInterface as ImageComparatorConstraintsInterfaceModule
+export ImageComparatorConstraintsInterfaceModule
+import org/allbinary/media/image/comparison/motion/MotionRectangleConstraintsInterface as MotionRectangleConstraintsInterfaceModule
+export MotionRectangleConstraintsInterfaceModule
+import org/allbinary/input/automation/module/AbstractInputAutomationWorker as AbstractInputAutomationWorkerModule
+export AbstractInputAutomationWorkerModule
+import org/allbinary/input/automation/module/InputAutomationActionInterface as InputAutomationActionInterfaceModule
+export InputAutomationActionInterfaceModule
 
-import time
-import threading
-from org.allbinary.input.automation.module.AbstractInputAutomationWorker import AbstractInputAutomationWorker
+type
+    TestInputAutomationActionWorker* = ref object of AbstractInputAutomationWorker
+        logUtilOfTestInputAutomationActionWorker*: LogUtil
+        sleep*: int32
+
+proc newTestInputAutomationActionWorker*(sleep: int32, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): TestInputAutomationActionWorker
+proc initTestInputAutomationActionWorker*(this: TestInputAutomationActionWorker, sleep: int32, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface)
+method processBetweenWorkers*(this: TestInputAutomationActionWorker)
+method process*(this: TestInputAutomationActionWorker)
+
+import org/allbinary/input/automation/robot/InputRobotFactory as InputRobotFactoryModule
+export InputRobotFactoryModule
+import org/allbinary/input/automation/robot/InputRobotInterface as InputRobotInterfaceModule
+export InputRobotInterfaceModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
 
 
-class TestInputAutomationActionWorker(AbstractInputAutomationWorker):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.sleep: int = None
+# Java field initializers run after the base initializer
+proc initFieldsTestInputAutomationActionWorker(this: TestInputAutomationActionWorker) =
+    this.logUtilOfTestInputAutomationActionWorker = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, sleep: int, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) -> None:
-        from org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface import ImageComparatorConstraintsInterface
-        from org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface import MotionRectangleConstraintsInterface
-        super().__init__(inputAutomationActionInterface)
-        self._init_fields()
-        self.logUtil.putF("BasicTestAttackWorder", self, self.commonStrings.CONSTRUCTOR)
-        self.sleep = sleep
-    
+proc initTestInputAutomationActionWorker*(this: TestInputAutomationActionWorker, sleep: int32, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface) =
+        initAbstractInputAutomationWorker(this, inputAutomationActionInterface)
+        this.initFieldsTestInputAutomationActionWorker()
+        this.logUtilOfTestInputAutomationActionWorker.putF("BasicTestAttackWorder", this, this.commonStrings.CONSTRUCTOR)
+        this.sleep = sleep
 
-    # throws Exception
-    def processBetweenWorkers(self) -> None:
-        time.sleep((2000) / 1000)
-    
+proc newTestInputAutomationActionWorker*(sleep: int32, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): TestInputAutomationActionWorker =
+    result = TestInputAutomationActionWorker()
+    initTestInputAutomationActionWorker(result, sleep, inputAutomationActionInterface, imageComparatorConstraintsInterface, motionRectangleConstraintsInterface)
 
-    # throws Exception
-    def process(self) -> None:
-        from java.util.Set import Set
-        from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-        from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.PROCESS)
-        hashtable: ABHashtable[object, object] = InputRobotFactory.getInstance().get()
-        set: Set = hashtable.keySet()
-        inputTypeNameArray: list[object] = set.toArray()
-        size: int = len(inputTypeNameArray)
-        for index in range(0, size):
-            inputTypeNameString: str = inputTypeNameArray[index]
-            robot: InputRobotInterface = hashtable.get(inputTypeNameString)
-            if self.sleep > 0:
-                time.sleep((self.sleep) / 1000)
-# from java.util.Set import Set
-# from org.allbinary.input.automation.robot.InputRobotFactory import InputRobotFactory
-# from org.allbinary.input.automation.robot.InputRobotInterface import InputRobotInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface import ImageComparatorConstraintsInterface
-# from org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface import MotionRectangleConstraintsInterface
-# from org.allbinary.util.ABHashtable import ABHashtable
+method processBetweenWorkers*(this: TestInputAutomationActionWorker) =
+        JThread.sleep(2000)
 
+method process*(this: TestInputAutomationActionWorker) =
+        this.logUtilOfTestInputAutomationActionWorker.putF(this.commonStrings.START, this, this.commonStrings.PROCESS)
+        let hashtable: ABHashtable = InputRobotFactory.getInstance().get()
+        let set: Set = hashtable.keySet()
+        let inputTypeNameArray: JArray[JObject] = set.toArray()
+        let size: int32 = inputTypeNameArray.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var inputTypeNameString: string = jstr(inputTypeNameArray[index])
+                var robot: InputRobotInterface = InputRobotInterface(JObject(hashtable.get(inputTypeNameString)))
+                if this.sleep > 0:
+                    JThread.sleep(this.sleep)
+
+when declared(newTestInputAutomationActionWorkerHook4):
+    newTestInputAutomationActionWorkerHook4 = proc (sleep: int32, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): AbstractInputAutomationWorker = newTestInputAutomationActionWorker(sleep, inputAutomationActionInterface, imageComparatorConstraintsInterface, motionRectangleConstraintsInterface)
 

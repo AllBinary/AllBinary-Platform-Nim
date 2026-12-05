@@ -23,6 +23,9 @@ export ABCustomItemModule
 type
     ItemArraySingletonFactoryInterface* = ref object of JObject
 
+proc newItemArraySingletonFactoryInterface*(): ItemArraySingletonFactoryInterface = ItemArraySingletonFactoryInterface()
+
+
 
 method getItems*(this: ItemArraySingletonFactoryInterface): JArray[ABCustomItem] {.base, discardable.} =
         raise newJException("AbstractMethodError", "getItems")

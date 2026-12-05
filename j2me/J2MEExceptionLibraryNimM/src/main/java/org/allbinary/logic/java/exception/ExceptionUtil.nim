@@ -31,6 +31,7 @@ proc initExceptionUtil*(this: ExceptionUtil)
 proc getInstance*(t: typedesc[ExceptionUtil]): ExceptionUtil {.discardable.}
 method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discardable.}
 
+
 var ExceptionUtil_instanceValue: ExceptionUtil
 var ExceptionUtil_instanceSet = false
 proc instance*(t: typedesc[ExceptionUtil]): ExceptionUtil =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[ExceptionUtil]): ExceptionUtil =
         ExceptionUtil_instanceSet = true
         ExceptionUtil_instanceValue = newExceptionUtil()
     ExceptionUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsExceptionUtil(this: ExceptionUtil) =
@@ -61,4 +63,10 @@ method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discar
         e.printStackTrace()
         let output: string = bs.toString()
         return jNewString(output)
+
+when defined(jStaticCheck):
+    proc jStaticCheckExceptionUtil() {.used.} =
+        discard ExceptionUtil.getInstance()
+        discard ExceptionUtil.instance
+
 

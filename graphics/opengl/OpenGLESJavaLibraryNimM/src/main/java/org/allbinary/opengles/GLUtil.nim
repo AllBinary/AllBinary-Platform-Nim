@@ -119,3 +119,9 @@ method rotateUVs*(this: GLUtil, uvs: JArray[float32], angleDegrees: float32, piv
                 uvs[i] = ru
                 uvs[i +% 1] = rv
 
+when defined(jStaticCheck):
+    proc jStaticCheckGLUtil() {.used.} =
+        discard GLUtil.getInstance()
+        discard GLUtil.instance
+
+

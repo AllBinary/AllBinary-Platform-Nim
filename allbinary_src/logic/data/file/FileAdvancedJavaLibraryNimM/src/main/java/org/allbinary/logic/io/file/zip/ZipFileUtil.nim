@@ -1,106 +1,142 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file.zip
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/zip/ZipEntry as ZipEntryModule
+export ZipEntryModule
+import java/util/zip/ZipInputStream as ZipInputStreamModule
+export ZipInputStreamModule
+import java/util/zip/ZipOutputStream as ZipOutputStreamModule
+export ZipOutputStreamModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ZipFileUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+
+proc newZipFileUtil*(): ZipFileUtil
+proc getInstance*(t: typedesc[ZipFileUtil]): ZipFileUtil {.discardable.}
+method create*(this: ZipFileUtil, outFilename: string, fileBasicArrayList: BasicArrayList) {.base.}
+method unzip*(this: ZipFileUtil, path: string, zipFile: AbFile, fileName: string) {.base.}
+
+import org/allbinary/logic/io/AbDataOutputStream as AbDataOutputStreamModule
+export AbDataOutputStreamModule
+import org/allbinary/logic/io/AbFileInputStream as AbFileInputStreamModule
+export AbFileInputStreamModule
+import org/allbinary/logic/io/AbFileOutputStream as AbFileOutputStreamModule
+export AbFileOutputStreamModule
+import org/allbinary/logic/io/DataOutputStreamFactory as DataOutputStreamFactoryModule
+export DataOutputStreamFactoryModule
+import org/allbinary/logic/io/StreamUtil as StreamUtilModule
+export StreamUtilModule
+import org/allbinary/logic/io/file/FileUtil as FileUtilModule
+export FileUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+
+var ZipFileUtil_instanceValue: ZipFileUtil
+var ZipFileUtil_instanceSet = false
+proc instance*(t: typedesc[ZipFileUtil]): ZipFileUtil =
+    if not ZipFileUtil_instanceSet:
+        ZipFileUtil_instanceSet = true
+        ZipFileUtil_instanceValue = newZipFileUtil()
+    ZipFileUtil_instanceValue
 
 
-class ZipFileUtil:
-    instance: ZipFileUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsZipFileUtil(this: ZipFileUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+proc initZipFileUtil*(this: ZipFileUtil) =
+    this.initFieldsZipFileUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newZipFileUtil*(): ZipFileUtil =
+    result = ZipFileUtil()
+    initZipFileUtil(result)
 
-    @staticmethod
-    def getInstance() -> ZipFileUtil:
+proc getInstance*(t: typedesc[ZipFileUtil]): ZipFileUtil {.discardable.} =
         return ZipFileUtil.instance
-    
 
-    def create(self, outFilename: str, fileBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method create*(this: ZipFileUtil, outFilename: string, fileBasicArrayList: BasicArrayList) {.base.} =
         try:
-            zipFile: AbFile = AbFile.createAbFile(outFilename)
+            let zipFile: AbFile = AbFile.createAbFile(outFilename)
             if zipFile.exists():
                 zipFile.delete()
             zipFile.createNewFile()
-            outputStream: ZipOutputStream = ZipOutputStream(AbFileOutputStream.createFromAbFile(zipFile))
-            streamUtil: StreamUtil = StreamUtil.getInstance()
-            stringBuffer: StringMaker = StringMaker()
-            byteArray: list[int] = [0] * (16384)
-            fileInputStream: AbFileInputStream = None
-            size: int = fileBasicArrayList.size()
-            current: int = 0
-            for i in range(0, size):
-                file: AbFile = fileBasicArrayList.get(i)
-                if file.isDirectory():
-                    pass
-                elif file.isFile():
-                    stringBuffer.delete(0, stringBuffer.length())
-                    stringBuffer.appendint(current)
-                    stringBuffer.append(" Creating Zip File Entry: ")
-                    stringBuffer.append(file.getPath())
-                    self.logUtil.putF(str(stringBuffer), self, "create()")
-                    try:
-                        fileInputStream = AbFileInputStream.createFromAbFile(file)
-                        outputStream.putNextEntry(ZipEntry(file.getPath()))
-                        streamUtil.get(fileInputStream, outputStream, byteArray)
-                        outputStream.closeEntry()
-                        streamUtil.close(fileInputStream)
-                    except Exception as e:
-                        self.logUtil.putF("Skipping File (Probably Local): " + str(file.getPath()), self, "create()")
-                current += 1
+            let outputStream: ZipOutputStream = newZipOutputStream(AbFileOutputStream.createFromAbFile(zipFile))
+            let streamUtil: StreamUtil = StreamUtil.getInstance()
+            let stringBuffer: StringMaker = newStringMaker()
+            let byteArray: JArray[int8] = newJArray[int8](16384, default(int8))
+            var fileInputStream: AbFileInputStream = nil
+            let size: int32 = fileBasicArrayList.size()
+            var current: int32 = 0
+            block:
+                var i: int32 = 0
+                while i < size:
+                    defer: i = i +% 1
+                    var file: AbFile = AbFile(JObject(fileBasicArrayList.get(i)))
+                    if file.isDirectory():
+                        discard
+                    elif file.isFile():
+                        stringBuffer.delete(0, stringBuffer.length())
+                        stringBuffer.appendint(current)
+                        stringBuffer.append(" Creating Zip File Entry: ")
+                        stringBuffer.append(file.getPath())
+                        this.logUtil.putF(stringBuffer.toString(), this, "create()")
+                        try:
+                            fileInputStream = AbFileInputStream.createFromAbFile(file)
+                            outputStream.putNextEntry(newZipEntry(file.getPath()))
+                            streamUtil.get(fileInputStream, outputStream, byteArray)
+                            outputStream.closeEntry()
+                            streamUtil.close(fileInputStream)
+                        except CatchableError as jcaught:
+                            let e = jToException(jcaught)
+                            this.logUtil.putF(jstr("Skipping File (Probably Local): ") & jstr(file.getPath()), this, "create()")
+                    current = current +% 1
             streamUtil.close(outputStream)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "create", e)
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "create", e)
 
-    # throws Exception
-    def unzip(self, path: str, zipFile: AbFile, fileName: str) -> None:
-        from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-        from org.allbinary.logic.io.StreamUtil import StreamUtil
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        from org.allbinary.logic.io.file.FileUtil import FileUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        buffer: list[int] = [0] * (16384)
-        inputStream: ZipInputStream = None
+method unzip*(this: ZipFileUtil, path: string, zipFile: AbFile, fileName: string) {.base.} =
+        var buffer: JArray[int8] = newJArray[int8](16384, default(int8))
+        var inputStream: ZipInputStream = nil
         try:
-            inputStream = ZipInputStream(AbFileInputStream.createFromAbFile(zipFile))
-            zipEntry: ZipEntry = None
-            stringBuffer: StringMaker = StringMaker()
-            fileUtil: FileUtil = FileUtil.getInstance()
-            while ((zipEntry := inputStream.getNextEntry())) is not None:
-                entryName: str = zipEntry.getName()
+            inputStream = newZipInputStream(AbFileInputStream.createFromAbFile(zipFile))
+            var zipEntry: ZipEntry = nil
+            let stringBuffer: StringMaker = newStringMaker()
+            let fileUtil: FileUtil = FileUtil.getInstance()
+            while (not jIsNil((jAssign(zipEntry, inputStream.getNextEntry())))):
+                var entryName: string = zipEntry.getName()
                 if zipEntry.isDirectory():
-                    pass
+                    discard
                 else:
-                    entryFile: AbFile = AbFile.createAbFile(path + entryName)
+                    var entryFile: AbFile = AbFile.createAbFile(jstr(path) & jstr(entryName))
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("ZipEntry Name: ")
                     stringBuffer.append(entryName)
@@ -110,30 +146,16 @@ class ZipFileUtil:
                     stringBuffer.appendboolean(entryFile.isDirectory())
                     stringBuffer.append(" getParent: ")
                     stringBuffer.append(entryFile.getParent())
-                    self.logUtil.putF(str(stringBuffer), self, "unzip")
-                    dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(entryFile)
+                    this.logUtil.putF(stringBuffer.toString(), this, "unzip")
+                    var dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(entryFile)
                     fileUtil.write(inputStream, dataOutputStream, buffer)
                 inputStream.closeEntry()
         finally:
             StreamUtil.getInstance().close(inputStream)
-# from java.util.zip.ZipEntry import ZipEntry
-# from java.util.zip.ZipInputStream import ZipInputStream
-# from java.util.zip.ZipOutputStream import ZipOutputStream
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
-# from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-# from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-# from org.allbinary.logic.io.DataOutputStreamFactory import DataOutputStreamFactory
-# from org.allbinary.logic.io.StreamUtil import StreamUtil
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.file.FileUtil import FileUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
 
+when defined(jStaticCheck):
+    proc jStaticCheckZipFileUtil() {.used.} =
+        discard ZipFileUtil.getInstance()
+        discard ZipFileUtil.instance
 
-def _ZipFileUtil_instance() -> object:
-    return ZipFileUtil()
-
-lazy_static(ZipFileUtil, "instance", _ZipFileUtil_instance)
 

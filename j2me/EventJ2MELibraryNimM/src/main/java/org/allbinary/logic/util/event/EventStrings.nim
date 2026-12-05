@@ -28,6 +28,7 @@ type
 proc newEventStrings*(): EventStrings
 proc getInstance*(t: typedesc[EventStrings]): EventStrings {.discardable.}
 
+
 var EventStrings_instanceValue: EventStrings
 var EventStrings_instanceSet = false
 proc instance*(t: typedesc[EventStrings]): EventStrings =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[EventStrings]): EventStrings =
         EventStrings_instanceSet = true
         EventStrings_instanceValue = newEventStrings()
     EventStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsEventStrings(this: EventStrings) =
@@ -53,4 +55,10 @@ proc newEventStrings*(): EventStrings =
 
 proc getInstance*(t: typedesc[EventStrings]): EventStrings {.discardable.} =
         return EventStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckEventStrings() {.used.} =
+        discard EventStrings.getInstance()
+        discard EventStrings.instance
+
 

@@ -27,6 +27,7 @@ type
 proc newAbPathUtil*(): AbPathUtil
 proc getInstance*(t: typedesc[AbPathUtil]): AbPathUtil {.discardable.}
 
+
 var AbPathUtil_instanceValue: AbPathUtil
 var AbPathUtil_instanceSet = false
 proc instance*(t: typedesc[AbPathUtil]): AbPathUtil =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[AbPathUtil]): AbPathUtil =
         AbPathUtil_instanceSet = true
         AbPathUtil_instanceValue = newAbPathUtil()
     AbPathUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAbPathUtil(this: AbPathUtil) =
@@ -49,4 +51,10 @@ proc newAbPathUtil*(): AbPathUtil =
 
 proc getInstance*(t: typedesc[AbPathUtil]): AbPathUtil {.discardable.} =
         return AbPathUtil.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbPathUtil() {.used.} =
+        discard AbPathUtil.getInstance()
+        discard AbPathUtil.instance
+
 

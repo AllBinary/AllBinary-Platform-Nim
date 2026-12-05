@@ -30,8 +30,10 @@ proc initNullAI*(this: NullAI)
 method processAI*(this: NullAI, allBinaryLayerManager: AllBinaryLayerManager)
 
 
+
 proc initNullAI*(this: NullAI) =
         initArtificialIntelligence(this)
+        discard
         discard
 
 proc newNullAI*(): NullAI =

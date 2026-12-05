@@ -1,162 +1,140 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me.workarea.tools
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Double as DoubleModule
+export DoubleModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/graphics/j2me/workarea/canvas/CanvasDom as CanvasDomModule
+export CanvasDomModule
+import org/allbinary/graphics/j2me/workarea/canvas/IntegerDimension as IntegerDimensionModule
+export IntegerDimensionModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import java/awt/event/KeyEvent as KeyEventModule
+export KeyEventModule
+import java/awt/event/MouseEvent as MouseEventModule
+export MouseEventModule
+import org/allbinary/graphics/j2me/workarea/tools/Color as ColorModule
+export ColorModule
+import org/allbinary/graphics/j2me/workarea/tools/Points as PointsModule
+export PointsModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+
+type
+    GraphicItemInterface* = ref object of JObject
+
+proc newGraphicItemInterface*(): GraphicItemInterface = GraphicItemInterface()
 
 
 
-# Java interface
-class GraphicItemInterface:
-    
+method getName*(this: GraphicItemInterface): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getName")
 
-    def getName(self) -> str:
-        raise NotImplementedError()
-    
+method setColor*(this: GraphicItemInterface, color: Color) {.base.} =
+        raise newJException("AbstractMethodError", "setColor")
 
-    def setColor(self, color: Color) -> None:
-        raise NotImplementedError()
-    
+method getTreeNode*(this: GraphicItemInterface): MutableTreeNode {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTreeNode")
 
-    def getTreeNode(self) -> MutableTreeNode:
-        raise NotImplementedError()
-    
+method getPointsInterface*(this: GraphicItemInterface): Points {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPointsInterface")
 
-    def getPointsInterface(self) -> Points:
-        raise NotImplementedError()
-    
+method setPointsInterface*(this: GraphicItemInterface, points: Points) {.base.} =
+        raise newJException("AbstractMethodError", "setPointsInterface")
 
-    def setPointsInterface(self, points: Points) -> None:
-        raise NotImplementedError()
-    
+method isValid*(this: GraphicItemInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isValid")
 
-    def isValid(self) -> bool:
-        raise NotImplementedError()
-    
+method isActive*(this: GraphicItemInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isActive")
 
-    def isActive(self) -> bool:
-        raise NotImplementedError()
-    
+method deactivate*(this: GraphicItemInterface) {.base.} =
+        raise newJException("AbstractMethodError", "deactivate")
 
-    def deactivate(self) -> None:
-        raise NotImplementedError()
-    
+method activate*(this: GraphicItemInterface) {.base.} =
+        raise newJException("AbstractMethodError", "activate")
 
-    def activate(self) -> None:
-        raise NotImplementedError()
-    
+method setFulcrumPoint*(this: GraphicItemInterface, point: GPoint) {.base.} =
+        raise newJException("AbstractMethodError", "setFulcrumPoint")
 
-    def setFulcrumPoint(self, point: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        raise NotImplementedError()
-    
+method translate*(this: GraphicItemInterface, x: int32, y: int32) {.base.} =
+        raise newJException("AbstractMethodError", "translate")
 
-    # throws Exception
-    def translate(self, x: int, y: int) -> None:
-        raise NotImplementedError()
-    
+method setRotate*(this: GraphicItemInterface, theta: float64) {.base.} =
+        raise newJException("AbstractMethodError", "setRotate")
 
-    def setRotate(self, theta: float) -> None:
-        raise NotImplementedError()
-    
+method addRotate*(this: GraphicItemInterface, theta: float64) {.base.} =
+        raise newJException("AbstractMethodError", "addRotate")
 
-    def addRotate(self, theta: float) -> None:
-        raise NotImplementedError()
-    
+method setAngle*(this: GraphicItemInterface, angle: float64) {.base.} =
+        raise newJException("AbstractMethodError", "setAngle")
 
-    def setAngle(self, angle: float) -> None:
-        raise NotImplementedError()
-    
+method addAngle*(this: GraphicItemInterface, angle: float64) {.base.} =
+        raise newJException("AbstractMethodError", "addAngle")
 
-    def addAngle(self, angle: float) -> None:
-        raise NotImplementedError()
-    
+method getAngle*(this: GraphicItemInterface): float64 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAngle")
 
-    def getAngle(self) -> float:
-        raise NotImplementedError()
-    
+method paint*(this: GraphicItemInterface, g: Graphics, canvasAngle: float64, dimension: IntegerDimension, x: int32, y: int32) {.base.} =
+        raise newJException("AbstractMethodError", "paint")
 
-    def paint(self, g: Graphics, canvasAngle: float, dimension: IntegerDimension, x: int, y: int) -> None:
-        from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-        raise NotImplementedError()
-    
+method toDom*(this: GraphicItemInterface, canvasDom: CanvasDom): Node {.base, discardable.} =
+        raise newJException("AbstractMethodError", "toDom")
 
-    # throws Exception
-    def toDom(self, canvasDom: CanvasDom) -> Node:
-        from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-        from org.w3c.dom.Node import Node
-        raise NotImplementedError()
-    
+method removePoint*(this: GraphicItemInterface): GPoint {.base, discardable.} =
+        raise newJException("AbstractMethodError", "removePoint")
 
-    def removePoint(self) -> GPoint:
-        from org.allbinary.graphics.GPoint import GPoint
-        raise NotImplementedError()
-    
+method addPoint*(this: GraphicItemInterface, point: GPoint) {.base.} =
+        raise newJException("AbstractMethodError", "addPoint")
 
-    def addPoint(self, point: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        raise NotImplementedError()
-    
+method mouseClicked*(this: GraphicItemInterface, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseClicked")
 
-    def mouseClicked(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        raise NotImplementedError()
-    
+method mouseEntered*(this: GraphicItemInterface, mouseEvent: MouseEvent) {.base.} =
+        raise newJException("AbstractMethodError", "mouseEntered")
 
-    def mouseEntered(self, mouseEvent: MouseEvent) -> None:
-        raise NotImplementedError()
-    
+method mouseExited*(this: GraphicItemInterface, mouseEvent: MouseEvent) {.base.} =
+        raise newJException("AbstractMethodError", "mouseExited")
 
-    def mouseExited(self, mouseEvent: MouseEvent) -> None:
-        raise NotImplementedError()
-    
+method mousePressed*(this: GraphicItemInterface, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mousePressed")
 
-    def mousePressed(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        raise NotImplementedError()
-    
+method mouseReleased*(this: GraphicItemInterface, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseReleased")
 
-    def mouseReleased(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        raise NotImplementedError()
-    
+method mouseDragged*(this: GraphicItemInterface, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseDragged")
 
-    def mouseDragged(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        raise NotImplementedError()
-    
+method mouseMoved*(this: GraphicItemInterface, mouseEvent: MouseEvent, xPixelsPerCell: int32, yPixelsPerCell: int32) {.base.} =
+        raise newJException("AbstractMethodError", "mouseMoved")
 
-    def mouseMoved(self, mouseEvent: MouseEvent, xPixelsPerCell: int, yPixelsPerCell: int) -> None:
-        raise NotImplementedError()
-    
+method keyPressed*(this: GraphicItemInterface, keyEvent: KeyEvent) {.base.} =
+        raise newJException("AbstractMethodError", "keyPressed")
 
-    def keyPressed(self, keyEvent: KeyEvent) -> None:
-        raise NotImplementedError()
-    
+method keyReleased*(this: GraphicItemInterface, keyEvent: KeyEvent) {.base.} =
+        raise newJException("AbstractMethodError", "keyReleased")
 
-    def keyReleased(self, keyEvent: KeyEvent) -> None:
-        raise NotImplementedError()
-    
+method keyTyped*(this: GraphicItemInterface, keyEvent: KeyEvent) {.base.} =
+        raise newJException("AbstractMethodError", "keyTyped")
 
-    def keyTyped(self, keyEvent: KeyEvent) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def duplicate(self) -> GraphicItemInterface:
-        raise NotImplementedError()
-# from java.awt import *
-# from javax.swing.tree.MutableTreeNode import MutableTreeNode
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.j2me.workarea.canvas.CanvasDom import CanvasDom
-# from org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension import IntegerDimension
-# from org.w3c.dom.Node import Node
-
+method duplicate*(this: GraphicItemInterface): GraphicItemInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "duplicate")
 

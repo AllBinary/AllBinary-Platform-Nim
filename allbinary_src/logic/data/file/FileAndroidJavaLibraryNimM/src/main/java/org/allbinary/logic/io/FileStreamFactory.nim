@@ -1,76 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/content/Context as ContextModule
+export ContextModule
+import org/allbinary/logic/io/AbFileInputStream as AbFileInputStreamModule
+export AbFileInputStreamModule
+import org/allbinary/logic/io/AbFileOutputStream as AbFileOutputStreamModule
+export AbFileOutputStreamModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FileStreamFactory* = ref object of JObject
+        context*: JObject
+
+proc newFileStreamFactory*(context: Context): FileStreamFactory
+proc initFileStreamFactory*(this: FileStreamFactory, context: Context)
+proc getInstance*(t: typedesc[FileStreamFactory]): FileStreamFactory {.discardable.}
+method getFileInputStreamInstance*(this: FileStreamFactory, path: string, fileName: string): AbFileInputStream {.base, discardable.}
+method getFileOutputStreamInstance*(this: FileStreamFactory, path: string, fileName: string): AbFileOutputStream {.base, discardable.}
+method delete*(this: FileStreamFactory, path: string, fileName: string) {.base.}
+method getContext*(this: FileStreamFactory): Context {.base, discardable.}
+
+import org/allbinary/data/resource/ResourceUtil as ResourceUtilModule
+export ResourceUtilModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+
+var FileStreamFactory_SINGLETONValue: JObject
+var FileStreamFactory_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[FileStreamFactory]): JObject =
+    if not FileStreamFactory_SINGLETONSet:
+        FileStreamFactory_SINGLETONSet = true
+        FileStreamFactory_SINGLETONValue = NullUtil.getInstance().NULL_OBJECT
+    FileStreamFactory_SINGLETONValue
+proc `SINGLETON=`*(t: typedesc[FileStreamFactory], value: JObject) =
+    FileStreamFactory_SINGLETONSet = true
+    FileStreamFactory_SINGLETONValue = value
 
 
-class FileStreamFactory:
-    SINGLETON: object = None
-
-    def _init_fields(self) -> None:
-        self.context: object = None
+# Java field initializers run after the base initializer
+proc initFieldsFileStreamFactory(this: FileStreamFactory) =
     
+    discard
 
-    @staticmethod
-    def getInstance() -> FileStreamFactory:
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getInstance*(t: typedesc[FileStreamFactory]): FileStreamFactory {.discardable.} =
         if FileStreamFactory.SINGLETON == NullUtil.getInstance().NULL_OBJECT:
-            FileStreamFactory.SINGLETON = FileStreamFactory(ResourceUtil.getInstance().getContext())
-        return FileStreamFactory.SINGLETON
-    
+            FileStreamFactory.SINGLETON = newFileStreamFactory(ResourceUtil.getInstance().getContext())
+        return FileStreamFactory(JObject(FileStreamFactory.SINGLETON))
 
-    def __init__(self, context: Context) -> None:
-        from android.content.Context import Context
-        self._init_fields()
-        self.context = context
-    
+proc initFileStreamFactory*(this: FileStreamFactory, context: Context) =
+        this.initFieldsFileStreamFactory()
+        this.context = context
 
-    # throws Exception
-    def getFileInputStreamInstance(self, path: str, fileName: str) -> AbFileInputStream:
-        from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
-        return AbFileInputStream(self.getContext().openFileInput(fileName))
-    
+proc newFileStreamFactory*(context: Context): FileStreamFactory =
+    result = FileStreamFactory()
+    initFileStreamFactory(result, context)
 
-    # throws Exception
-    def getFileOutputStreamInstance(self, path: str, fileName: str) -> AbFileOutputStream:
-        from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
-        from android.content.Context import Context
-        context: Context = self.getContext()
+method getFileInputStreamInstance*(this: FileStreamFactory, path: string, fileName: string): AbFileInputStream {.base, discardable.} =
+        return newAbFileInputStream(this.getContext().openFileInput(fileName))
+
+method getFileOutputStreamInstance*(this: FileStreamFactory, path: string, fileName: string): AbFileOutputStream {.base, discardable.} =
+        let context: Context = this.getContext()
         context.deleteFile(fileName)
-        return AbFileOutputStream(context.openFileOutput(fileName, 0))
-    
+        return newAbFileOutputStream(context.openFileOutput(fileName, 0))
 
-    # throws Exception
-    def delete(self, path: str, fileName: str) -> None:
-        self.getContext().deleteFile(fileName)
-    
+method delete*(this: FileStreamFactory, path: string, fileName: string) {.base.} =
+        this.getContext().deleteFile(fileName)
 
-    def getContext(self) -> Context:
-        from android.content.Context import Context
-        return self.context
-# from android.content.Context import Context
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.logic.NullUtil import NullUtil
+method getContext*(this: FileStreamFactory): Context {.base, discardable.} =
+        return Context(JObject(this.context))
 
+when defined(jStaticCheck):
+    proc jStaticCheckFileStreamFactory() {.used.} =
+        discard FileStreamFactory.getInstance()
+        discard FileStreamFactory.SINGLETON
 
-def _FileStreamFactory_SINGLETON() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(FileStreamFactory, "SINGLETON", _FileStreamFactory_SINGLETON)
 

@@ -1,142 +1,148 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-import threading
+type
+    LoggingInitInfo* = ref object of JObject
+
+proc newLoggingInitInfo*(): LoggingInitInfo
+proc initLoggingInitInfo*(this: LoggingInitInfo)
+proc write*(t: typedesc[LoggingInitInfo])
+proc read*(t: typedesc[LoggingInitInfo])
+proc setHasRead*(t: typedesc[LoggingInitInfo], value: bool)
+proc updateIfNeeded*(t: typedesc[LoggingInitInfo])
+method isValid*(this: LoggingInitInfo): bool {.base, discardable.}
+proc set*(t: typedesc[LoggingInitInfo], logConfigInfoList: BasicArrayList)
+proc get*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.}
+proc getTypeList*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.}
+method getNumberOfLogConfigs*(this: LoggingInitInfo): int32 {.base, discardable.}
+method toString*(this: LoggingInitInfo): string {.discardable.}
+
+var LoggingInitInfo_hasReadValue: bool
+var LoggingInitInfo_hasReadSet = false
+proc hasRead*(t: typedesc[LoggingInitInfo]): bool =
+    if not LoggingInitInfo_hasReadSet:
+        LoggingInitInfo_hasReadSet = true
+        LoggingInitInfo_hasReadValue = false
+    LoggingInitInfo_hasReadValue
+proc `hasRead=`*(t: typedesc[LoggingInitInfo], value: bool) =
+    LoggingInitInfo_hasReadSet = true
+    LoggingInitInfo_hasReadValue = value
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/communication/log/config/LogConfig as LogConfigModule
+export LogConfigModule
+
+var LoggingInitInfo_logConfigInfoListValue: BasicArrayList
+var LoggingInitInfo_logConfigInfoListSet = false
+proc logConfigInfoList*(t: typedesc[LoggingInitInfo]): BasicArrayList =
+    if not LoggingInitInfo_logConfigInfoListSet:
+        LoggingInitInfo_logConfigInfoListSet = true
+        LoggingInitInfo_logConfigInfoListValue = nil
+    LoggingInitInfo_logConfigInfoListValue
+proc `logConfigInfoList=`*(t: typedesc[LoggingInitInfo], value: BasicArrayList) =
+    LoggingInitInfo_logConfigInfoListSet = true
+    LoggingInitInfo_logConfigInfoListValue = value
 
 
-class LoggingInitInfo:
-    logConfigInfoList: BasicArrayList = None
-    hasRead: bool = False
-    _lock = threading.RLock()
-    
+proc initLoggingInitInfo*(this: LoggingInitInfo) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newLoggingInitInfo*(): LoggingInitInfo =
+    result = LoggingInitInfo()
+    initLoggingInitInfo(result)
 
-    # throws Exception
-    @staticmethod
-    def write() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._write_unlocked()
-
-    @staticmethod
-    def _write_unlocked() -> None:
+proc write*(t: typedesc[LoggingInitInfo]) =
         try:
-            LoggingInitInfo.hasRead = False
-        except Exception as e:
+            LoggingInitInfo.hasRead = false
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    # throws Exception
-    @staticmethod
-    def read() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._read_unlocked()
-
-    @staticmethod
-    def _read_unlocked() -> None:
+proc read*(t: typedesc[LoggingInitInfo]) =
         try:
-            pass
-        except Exception as e:
+            discard
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-    
 
-    @staticmethod
-    def setHasRead(value: bool) -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._setHasRead_unlocked(value)
-
-    @staticmethod
-    def _setHasRead_unlocked(value: bool) -> None:
+proc setHasRead*(t: typedesc[LoggingInitInfo], value: bool) =
         LoggingInitInfo.hasRead = value
-    
 
-    # throws Exception
-    @staticmethod
-    def updateIfNeeded() -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._updateIfNeeded_unlocked()
-
-    @staticmethod
-    def _updateIfNeeded_unlocked() -> None:
-        if not LoggingInitInfo.hasRead:
+proc updateIfNeeded*(t: typedesc[LoggingInitInfo]) =
+        if (not LoggingInitInfo.hasRead):
             LoggingInitInfo.read()
-            LoggingInitInfo.hasRead = True
-            if LoggingInitInfo.logConfigInfoList is None:
-                raise Exception("Read Failed")
-    
+            LoggingInitInfo.hasRead = true
+            if (jIsNil(LoggingInitInfo.logConfigInfoList)):
+                raise newJException("Exception", "Read Failed")
 
-    def isValid(self) -> bool:
+method isValid*(this: LoggingInitInfo): bool {.base, discardable.} =
         try:
-            return True
-        except Exception as e:
-            return False
-    
+            return true
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            return false
 
-    @staticmethod
-    def set(logConfigInfoList: BasicArrayList) -> None:
-        with LoggingInitInfo._lock:
-            return LoggingInitInfo._set_unlocked(logConfigInfoList)
-
-    @staticmethod
-    def _set_unlocked(logConfigInfoList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc set*(t: typedesc[LoggingInitInfo], logConfigInfoList: BasicArrayList) =
         LoggingInitInfo.logConfigInfoList = logConfigInfoList
-    
 
-    # throws Exception
-    @staticmethod
-    def get() -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+proc get*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.} =
         LoggingInitInfo.updateIfNeeded()
         return LoggingInitInfo.logConfigInfoList
-    
 
-    # throws Exception
-    @staticmethod
-    def getTypeList() -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
+proc getTypeList*(t: typedesc[LoggingInitInfo]): BasicArrayList {.discardable.} =
         LoggingInitInfo.updateIfNeeded()
-        allLogTypeVector: BasicArrayList = BasicArrayListD()
-        size: int = LoggingInitInfo.logConfigInfoList.size()
-        for index in range(0, size):
-            logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList.objectArray[index]
-            logTypeVector: BasicArrayList = logConfigInfo.getTypeVector()
-            if logConfigInfo.isEnabled():
-                allLogTypeVector.addAllList(logTypeVector)
+        let allLogTypeVector: BasicArrayList = newBasicArrayListD()
+        let size: int32 = LoggingInitInfo.logConfigInfoList.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                let logConfigInfo: LogConfig = LogConfig(JObject(LoggingInitInfo.logConfigInfoList.objectArray[index]))
+                let logTypeVector: BasicArrayList = logConfigInfo.getTypeVector()
+                if logConfigInfo.isEnabled():
+                    allLogTypeVector.addAllList(logTypeVector)
         return allLogTypeVector
-    
 
-    # throws Exception
-    def getNumberOfLogConfigs(self) -> int:
+method getNumberOfLogConfigs*(this: LoggingInitInfo): int32 {.base, discardable.} =
         return LoggingInitInfo.logConfigInfoList.size()
-    
 
-    def toString(self) -> str:
+method toString*(this: LoggingInitInfo): string {.discardable.} =
         try:
-            return None
-        except Exception as e:
+            return ""
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             return "Error"
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+when defined(jStaticCheck):
+    proc jStaticCheckLoggingInitInfo() {.used.} =
+        LoggingInitInfo.write()
+        LoggingInitInfo.read()
+        LoggingInitInfo.setHasRead(default(bool))
+        LoggingInitInfo.updateIfNeeded()
+        LoggingInitInfo.set(default(BasicArrayList))
+        discard LoggingInitInfo.get()
+        discard LoggingInitInfo.getTypeList()
+        discard LoggingInitInfo.logConfigInfoList
 
 

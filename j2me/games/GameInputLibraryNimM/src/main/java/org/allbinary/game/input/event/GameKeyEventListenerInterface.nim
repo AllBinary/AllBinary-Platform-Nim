@@ -29,4 +29,7 @@ type
 
 converter jAsUpGameKeyEventListenerInterface*(value: GameKeyEventListenerInterface): UpGameKeyEventListenerInterface = cast[UpGameKeyEventListenerInterface](value)
 converter jAsPressGameKeyEventListenerInterface*(value: GameKeyEventListenerInterface): PressGameKeyEventListenerInterface = cast[PressGameKeyEventListenerInterface](value)
+proc newGameKeyEventListenerInterface*(): GameKeyEventListenerInterface = GameKeyEventListenerInterface()
+
+
 

@@ -23,6 +23,9 @@ export NamedInterfaceModule
 type
     DestroyableInterface* = ref object of NamedInterface
 
+proc newDestroyableInterface*(): DestroyableInterface = DestroyableInterface()
+
+
 
 method isDestroyed*(this: DestroyableInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isDestroyed")

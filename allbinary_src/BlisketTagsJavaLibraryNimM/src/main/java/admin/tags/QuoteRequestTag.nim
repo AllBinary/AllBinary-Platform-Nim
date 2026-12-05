@@ -1,90 +1,115 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.tags
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/reflect/Method as MethodModule
+export MethodModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/tags/TableTag as TableTagModule
+export TableTagModule
 
-from admin.tags.TableTag import TableTag
+type
+    QuoteRequestTag* = ref object of TableTag
+        logUtilOfQuoteRequestTag*: LogUtil
+        storeName*: string
+
+proc newQuoteRequestTag*(): QuoteRequestTag
+proc initQuoteRequestTag*(this: QuoteRequestTag)
+method setStoreName*(this: QuoteRequestTag, storeName: string)
+method email*(this: QuoteRequestTag): string {.discardable.}
+method doStartTag*(this: QuoteRequestTag): int32 {.discardable.}
+
+import admin/taghelpers/QuoteHelperFactory as QuoteHelperFactoryModule
+export QuoteHelperFactoryModule
+import admin/taghelpers/QuoteRequestHelperFactory as QuoteRequestHelperFactoryModule
+export QuoteRequestHelperFactoryModule
+import org/allbinary/business/context/modules/storefront/StoreFrontData as StoreFrontDataModule
+export StoreFrontDataModule
+import org/allbinary/logic/communication/http/request/AbResponseHandler as AbResponseHandlerModule
+export AbResponseHandlerModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
-class QuoteRequestTag(TableTag):
+# Java field initializers run after the base initializer
+proc initFieldsQuoteRequestTag(this: QuoteRequestTag) =
+    this.logUtilOfQuoteRequestTag = LogUtil.getInstance()
+    this.storeName = ""
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.storeName: str = None
-    
+proc initQuoteRequestTag*(this: QuoteRequestTag) =
+        initTableTag(this)
+        this.initFieldsQuoteRequestTag()
+        this.setTagHelperFactory(newQuoteHelperFactory())
+        this.setTagRequestHelperFactory(newQuoteRequestHelperFactory())
 
-    def __init__(self) -> None:
-        from admin.taghelpers.QuoteHelperFactory import QuoteHelperFactory
-        from admin.taghelpers.QuoteRequestHelperFactory import QuoteRequestHelperFactory
-        super().__init__()
-        self._init_fields()
-        self.setTagHelperFactory(QuoteHelperFactory())
-        self.setTagRequestHelperFactory(QuoteRequestHelperFactory())
-    
+proc newQuoteRequestTag*(): QuoteRequestTag =
+    result = QuoteRequestTag()
+    initQuoteRequestTag(result)
 
-    def setStoreName(self, storeName: str) -> None:
-        self.storeName = storeName
-    
+method setStoreName*(this: QuoteRequestTag, storeName: string) =
+        this.storeName = storeName
 
-    # throws LicensingException
-    def email(self) -> str:
-        from admin.taghelpers.QuoteHelperFactory import QuoteHelperFactory
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method email*(this: QuoteRequestTag): string {.discardable.} =
         try:
-            anyType: object = QuoteHelperFactory().getInstance(self.getPropertiesHashMap(), self.pageContext)
-            helperClass: type = type(anyType)
-            method: Method = helperClass.getMethod("email", None)
-            result: str = method.invoke(anyType, None)
-            return result
-        except LicensingException as e:
-            raise e
-        except Exception as e:
-            error: str = "Failed to send QuoteRequest emails"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, "sendEmail()", e)
-            return error
-    
+            var anyType: JObject = newQuoteHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var helperClass: string = jClassName(anyType)
+            var `method`: Method = helperClass.getMethod("email", nil)
+            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            return jresult
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed to send QuoteRequest emails"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
+                    this.logUtilOfQuoteRequestTag.put(this.commonStrings.EXCEPTION, this, "sendEmail()", e)
+                return error
 
-    # throws JspTagException
-    def doStartTag(self) -> int:
-        from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-        from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method doStartTag*(this: QuoteRequestTag): int32 {.discardable.} =
         try:
-            if self.getCommand() is not None:
-                self.getPropertiesHashMap().put(StoreFrontData.getInstance().NAME, self.storeName)
-                if self.getCommand().compareTo("EMAIL") == 0:
-                    self.email()
-                    return self.EVAL_BODY_INCLUDE
+            if (not jIsNil(this.getCommand())):
+                this.getPropertiesHashMap().put(StoreFrontData.getInstance().NAME, this.storeName)
+                if this.getCommand().compareTo("EMAIL") == 0:
+                    this.email()
+                    return this.EVAL_BODY_INCLUDE
                 else:
-                    return super().doStartTag()
-            return self.SKIP_BODY
-        except LicensingException as e:
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        except Exception as e:
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-# from java.lang.reflect.Method import Method
-# from javax.servlet.jsp.JspTagException import JspTagException
-# from admin.taghelpers.QuoteHelperFactory import QuoteHelperFactory
-# from admin.taghelpers.QuoteRequestHelperFactory import QuoteRequestHelperFactory
-# from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-# from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+                    return procCall TableTag(this).doStartTag()
+            return TableTag.SKIP_BODY
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
+            else:
+                let e = jexception
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
+                return TableTag.SKIP_BODY
 
+when declared(newQuoteRequestTagHook0):
+    newQuoteRequestTagHook0 = proc (): TableTag = newQuoteRequestTag()
 

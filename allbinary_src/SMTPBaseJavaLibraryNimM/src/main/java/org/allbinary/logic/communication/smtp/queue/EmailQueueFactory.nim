@@ -1,39 +1,61 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.smtp.queue
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/smtp/queue/EmailQueueInterface as EmailQueueInterfaceModule
+export EmailQueueInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    EmailQueueFactory* = ref object of JObject
+
+proc newEmailQueueFactory*(): EmailQueueFactory
+proc initEmailQueueFactory*(this: EmailQueueFactory)
+proc getInstance*(t: typedesc[EmailQueueFactory]): EmailQueueInterface {.discardable.}
+
+import org/allbinary/logic/communication/smtp/queue/BasicEmailQueue as BasicEmailQueueModule
+export BasicEmailQueueModule
+
+var EmailQueueFactory_emailQueueInterfaceValue: EmailQueueInterface
+var EmailQueueFactory_emailQueueInterfaceSet = false
+proc emailQueueInterface*(t: typedesc[EmailQueueFactory]): EmailQueueInterface =
+    if not EmailQueueFactory_emailQueueInterfaceSet:
+        EmailQueueFactory_emailQueueInterfaceSet = true
+        EmailQueueFactory_emailQueueInterfaceValue = EmailQueueInterface(JObject(BasicEmailQueue.getInstance()))
+    EmailQueueFactory_emailQueueInterfaceValue
+proc `emailQueueInterface=`*(t: typedesc[EmailQueueFactory], value: EmailQueueInterface) =
+    EmailQueueFactory_emailQueueInterfaceSet = true
+    EmailQueueFactory_emailQueueInterfaceValue = value
 
 
-class EmailQueueFactory:
-    emailQueueInterface: EmailQueueInterface = None
-    
+proc initEmailQueueFactory*(this: EmailQueueFactory) =
+        discard
+        discard
 
-    def __init__(self) -> None:
-        pass
-    
+proc newEmailQueueFactory*(): EmailQueueFactory =
+    result = EmailQueueFactory()
+    initEmailQueueFactory(result)
 
-    @staticmethod
-    def getInstance() -> EmailQueueInterface:
+proc getInstance*(t: typedesc[EmailQueueFactory]): EmailQueueInterface {.discardable.} =
         return EmailQueueFactory.emailQueueInterface
 
+when defined(jStaticCheck):
+    proc jStaticCheckEmailQueueFactory() {.used.} =
+        discard EmailQueueFactory.getInstance()
+        discard EmailQueueFactory.emailQueueInterface
 
-def _EmailQueueFactory_emailQueueInterface() -> object:
-    from org.allbinary.logic.communication.smtp.queue.BasicEmailQueue import BasicEmailQueue
-    return BasicEmailQueue.getInstance()
-
-lazy_static(EmailQueueFactory, "emailQueueInterface", _EmailQueueFactory_emailQueueInterface)
 

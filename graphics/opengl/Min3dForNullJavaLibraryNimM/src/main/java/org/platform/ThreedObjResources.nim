@@ -61,3 +61,9 @@ method get*(this: ThreedObjResources, resourceName: string): string {.base, disc
             return resourceName2
         return resourceName
 
+when defined(jStaticCheck):
+    proc jStaticCheckThreedObjResources() {.used.} =
+        discard ThreedObjResources.getInstance()
+        discard ThreedObjResources.instance
+
+

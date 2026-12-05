@@ -27,6 +27,7 @@ proc newBasicColorUtilFactory*(): BasicColorUtilFactory
 proc getInstance*(t: typedesc[BasicColorUtilFactory]): BasicColorUtil {.discardable.}
 
 
+
 proc initBasicColorUtilFactory*(this: BasicColorUtilFactory) =
     discard
 
@@ -36,4 +37,9 @@ proc newBasicColorUtilFactory*(): BasicColorUtilFactory =
 
 proc getInstance*(t: typedesc[BasicColorUtilFactory]): BasicColorUtil {.discardable.} =
         return BasicColorUtil.getInstance()
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicColorUtilFactory() {.used.} =
+        discard BasicColorUtilFactory.getInstance()
+
 

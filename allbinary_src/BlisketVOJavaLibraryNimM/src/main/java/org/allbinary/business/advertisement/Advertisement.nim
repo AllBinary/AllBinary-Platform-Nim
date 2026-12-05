@@ -1,164 +1,178 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/advertisement/image/AdvertisementImageInterface as AdvertisementImageInterfaceModule
+export AdvertisementImageInterfaceModule
+import org/allbinary/business/advertisement/product/AdvertisementProductInterface as AdvertisementProductInterfaceModule
+export AdvertisementProductInterfaceModule
+import org/allbinary/business/advertisement/thumbnail/AdvertisementThumbnailInterface as AdvertisementThumbnailInterfaceModule
+export AdvertisementThumbnailInterfaceModule
+import org/allbinary/business/user/commerce/money/Money as MoneyModule
+export MoneyModule
+import org/allbinary/logic/control/contraints/display/browser/DisplayInBrowserContraintsInterface as DisplayInBrowserContraintsInterfaceModule
+export DisplayInBrowserContraintsInterfaceModule
+import org/allbinary/business/advertisement/AdvertisementInterface as AdvertisementInterfaceModule
+export AdvertisementInterfaceModule
 
-from org.allbinary.business.advertisement.AdvertisementInterface import AdvertisementInterface
+type
+    Advertisement* = ref object of AdvertisementInterface
+        artist*: string
+        artistLink*: string
+        title*: string
+        dateAdded*: string
+        directory*: string
+        framedLink*: string
+        rank*: int32
+        listPrice*: Money
+        ourPrice*: Money
+        image*: AdvertisementImageInterface
+        product*: AdvertisementProductInterface
+        thumbnail*: AdvertisementThumbnailInterface
+        displayInBrowserContraintsInterface*: DisplayInBrowserContraintsInterface
+
+proc newAdvertisement*(): Advertisement
+proc initAdvertisement*(this: Advertisement)
+method getArtist*(this: Advertisement): string {.discardable.}
+method setArtist*(this: Advertisement, artist: string)
+method getArtistLink*(this: Advertisement): string {.discardable.}
+method setArtistLink*(this: Advertisement, artistLink: string)
+method getTitle*(this: Advertisement): string {.discardable.}
+method setTitle*(this: Advertisement, title: string)
+method getDateAdded*(this: Advertisement): string {.discardable.}
+method setDateAdded*(this: Advertisement, dateAdded: string)
+method getDirectory*(this: Advertisement): string {.discardable.}
+method setDirectory*(this: Advertisement, directory: string)
+method getFramedLink*(this: Advertisement): string {.discardable.}
+method setFramedLink*(this: Advertisement, framedLink: string)
+method getListPrice*(this: Advertisement): Money {.discardable.}
+method setListPrice*(this: Advertisement, listPrice: Money) {.base.}
+method getOurPrice*(this: Advertisement): Money {.discardable.}
+method setOurPrice*(this: Advertisement, ourPrice: Money) {.base.}
+method getRank*(this: Advertisement): int32 {.discardable.}
+method setRank*(this: Advertisement, rank: int32)
+method getImage*(this: Advertisement): AdvertisementImageInterface {.discardable.}
+method setImage*(this: Advertisement, image: AdvertisementImageInterface)
+method getProduct*(this: Advertisement): AdvertisementProductInterface {.discardable.}
+method setProduct*(this: Advertisement, product: AdvertisementProductInterface)
+method getThumbnail*(this: Advertisement): AdvertisementThumbnailInterface {.discardable.}
+method setThumbnail*(this: Advertisement, thumbnail: AdvertisementThumbnailInterface)
+method getDisplayInBrowserContraintsInterface*(this: Advertisement): DisplayInBrowserContraintsInterface {.discardable.}
 
 
-class Advertisement(AdvertisementInterface):
 
-    def _init_fields(self) -> None:
-        from org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
-        from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
-        from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
-        from org.allbinary.business.user.commerce.money.Money import Money
-        from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
-        self.artist: str = None
-        self.artistLink: str = None
-        self.title: str = None
-        self.dateAdded: str = None
-        self.directory: str = None
-        self.framedLink: str = None
-        self.rank: int = 0
-        self.listPrice: Money = None
-        self.ourPrice: Money = None
-        self.image: AdvertisementImageInterface = None
-        self.product: AdvertisementProductInterface = None
-        self.thumbnail: AdvertisementThumbnailInterface = None
-        self.displayInBrowserContraintsInterface: DisplayInBrowserContraintsInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvertisement(this: Advertisement) =
+    this.artist = ""
+    this.artistLink = ""
+    this.title = ""
+    this.dateAdded = ""
+    this.directory = ""
+    this.framedLink = ""
+    this.rank = 0
     
-
-    def __init__(self) -> None:
-        self._init_fields()
-        self.displayInBrowserContraintsInterface = None
     
-
-    def getArtist(self) -> str:
-        return self.artist
     
-
-    def setArtist(self, artist: str) -> None:
-        self.artist = artist
     
-
-    def getArtistLink(self) -> str:
-        return self.artistLink
     
-
-    def setArtistLink(self, artistLink: str) -> None:
-        self.artistLink = artistLink
     
+    discard
 
-    def getTitle(self) -> str:
-        return self.title
-    
+proc initAdvertisement*(this: Advertisement) =
+        this.initFieldsAdvertisement()
+        this.displayInBrowserContraintsInterface = nil
 
-    def setTitle(self, title: str) -> None:
-        self.title = title
-    
+proc newAdvertisement*(): Advertisement =
+    result = Advertisement()
+    initAdvertisement(result)
 
-    def getDateAdded(self) -> str:
-        return self.dateAdded
-    
+method getArtist*(this: Advertisement): string {.discardable.} =
+        return this.artist
 
-    def setDateAdded(self, dateAdded: str) -> None:
-        self.dateAdded = dateAdded
-    
+method setArtist*(this: Advertisement, artist: string) =
+        this.artist = artist
 
-    def getDirectory(self) -> str:
-        return self.directory
-    
+method getArtistLink*(this: Advertisement): string {.discardable.} =
+        return this.artistLink
 
-    def setDirectory(self, directory: str) -> None:
-        self.directory = directory
-    
+method setArtistLink*(this: Advertisement, artistLink: string) =
+        this.artistLink = artistLink
 
-    def getFramedLink(self) -> str:
-        return self.framedLink
-    
+method getTitle*(this: Advertisement): string {.discardable.} =
+        return this.title
 
-    def setFramedLink(self, framedLink: str) -> None:
-        self.framedLink = framedLink
-    
+method setTitle*(this: Advertisement, title: string) =
+        this.title = title
 
-    def getListPrice(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.listPrice
-    
+method getDateAdded*(this: Advertisement): string {.discardable.} =
+        return this.dateAdded
 
-    def setListPrice(self, listPrice: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.listPrice = listPrice
-    
+method setDateAdded*(this: Advertisement, dateAdded: string) =
+        this.dateAdded = dateAdded
 
-    def getOurPrice(self) -> Money:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        return self.ourPrice
-    
+method getDirectory*(this: Advertisement): string {.discardable.} =
+        return this.directory
 
-    def setOurPrice(self, ourPrice: Money) -> None:
-        from org.allbinary.business.user.commerce.money.Money import Money
-        self.ourPrice = ourPrice
-    
+method setDirectory*(this: Advertisement, directory: string) =
+        this.directory = directory
 
-    def getRank(self) -> int:
-        return self.rank
-    
+method getFramedLink*(this: Advertisement): string {.discardable.} =
+        return this.framedLink
 
-    def setRank(self, rank: int) -> None:
-        self.rank = rank
-    
+method setFramedLink*(this: Advertisement, framedLink: string) =
+        this.framedLink = framedLink
 
-    def getImage(self) -> AdvertisementImageInterface:
-        from org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
-        return self.image
-    
+method getListPrice*(this: Advertisement): Money {.discardable.} =
+        return this.listPrice
 
-    def setImage(self, image: AdvertisementImageInterface) -> None:
-        from org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
-        self.image = image
-    
+method setListPrice*(this: Advertisement, listPrice: Money) {.base.} =
+        this.listPrice = listPrice
 
-    def getProduct(self) -> AdvertisementProductInterface:
-        from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
-        return self.product
-    
+method getOurPrice*(this: Advertisement): Money {.discardable.} =
+        return this.ourPrice
 
-    def setProduct(self, product: AdvertisementProductInterface) -> None:
-        from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
-        self.product = product
-    
+method setOurPrice*(this: Advertisement, ourPrice: Money) {.base.} =
+        this.ourPrice = ourPrice
 
-    def getThumbnail(self) -> AdvertisementThumbnailInterface:
-        from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
-        return self.thumbnail
-    
+method getRank*(this: Advertisement): int32 {.discardable.} =
+        return this.rank
 
-    def setThumbnail(self, thumbnail: AdvertisementThumbnailInterface) -> None:
-        from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
-        self.thumbnail = thumbnail
-    
+method setRank*(this: Advertisement, rank: int32) =
+        this.rank = rank
 
-    def getDisplayInBrowserContraintsInterface(self) -> DisplayInBrowserContraintsInterface:
-        from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
-        return self.displayInBrowserContraintsInterface
-# from org.allbinary.business.advertisement.image.AdvertisementImageInterface import AdvertisementImageInterface
-# from org.allbinary.business.advertisement.product.AdvertisementProductInterface import AdvertisementProductInterface
-# from org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface import AdvertisementThumbnailInterface
-# from org.allbinary.business.user.commerce.money.Money import Money
-# from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
+method getImage*(this: Advertisement): AdvertisementImageInterface {.discardable.} =
+        return this.image
 
+method setImage*(this: Advertisement, image: AdvertisementImageInterface) =
+        this.image = image
+
+method getProduct*(this: Advertisement): AdvertisementProductInterface {.discardable.} =
+        return this.product
+
+method setProduct*(this: Advertisement, product: AdvertisementProductInterface) =
+        this.product = product
+
+method getThumbnail*(this: Advertisement): AdvertisementThumbnailInterface {.discardable.} =
+        return this.thumbnail
+
+method setThumbnail*(this: Advertisement, thumbnail: AdvertisementThumbnailInterface) =
+        this.thumbnail = thumbnail
+
+method getDisplayInBrowserContraintsInterface*(this: Advertisement): DisplayInBrowserContraintsInterface {.discardable.} =
+        return this.displayInBrowserContraintsInterface
 

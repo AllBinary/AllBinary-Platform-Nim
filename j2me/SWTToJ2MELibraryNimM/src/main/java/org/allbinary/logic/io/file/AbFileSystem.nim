@@ -117,3 +117,9 @@ method close*(this: AbFileSystem, closeable: JObject): bool {.base, discardable.
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CLOSE, e)
             return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbFileSystem() {.used.} =
+        discard AbFileSystem.getInstance()
+        discard AbFileSystem.instance
+
+

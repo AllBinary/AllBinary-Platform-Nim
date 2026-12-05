@@ -1,83 +1,97 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageCompleteUtil* = ref object of JObject
+        ISREADY*: string
+        COMPLETE*: string
+
+proc newImageCompleteUtil*(): ImageCompleteUtil
+proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.}
+method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.}
+method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.}
+method handleTimeout*(this: ImageCompleteUtil, name: string) {.base.}
+method waitForAll*(this: ImageCompleteUtil) {.base.}
+
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/microemu/device/playn/PlaynImage as PlaynImageModule
+export PlaynImageModule
+
+var ImageCompleteUtil_instanceValue: ImageCompleteUtil
+var ImageCompleteUtil_instanceSet = false
+proc instance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil =
+    if not ImageCompleteUtil_instanceSet:
+        ImageCompleteUtil_instanceSet = true
+        ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+    ImageCompleteUtil_instanceValue
 
 
-class ImageCompleteUtil:
-    instance: ImageCompleteUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsImageCompleteUtil(this: ImageCompleteUtil) =
+    this.ISREADY = "isReady"
+    this.COMPLETE = "Image loading complete for: "
+    discard
 
-    def _init_fields(self) -> None:
-        self.ISREADY: str = "isReady"
-        self.COMPLETE: str = "Image loading complete for: "
+proc initImageCompleteUtil*(this: ImageCompleteUtil) =
+    this.initFieldsImageCompleteUtil()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newImageCompleteUtil*(): ImageCompleteUtil =
+    result = ImageCompleteUtil()
+    initImageCompleteUtil(result)
 
-    @staticmethod
-    def getInstance() -> ImageCompleteUtil:
+proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.} =
         return ImageCompleteUtil.instance
-    
 
-    # throws Exception
-    def waitForImage(self, image: Image, name: str) -> None:
-        from javax.microedition.lcdui.Image import Image
-        pass
-    
+method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.} =
+        discard
 
-    # throws Exception
-    def isReady(self, image: Image, name: str, timeDelayHelper: TimeDelayHelper) -> bool:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.microemu.device.playn.PlaynImage import PlaynImage
-        playnImage: PlaynImage = image
-        playnCoreImage: Image = playnImage.getImage()
-        if not playnCoreImage.isReady() or playnCoreImage.width() + playnCoreImage.height() <= 0:
-            self.handleTimeout(name)
-            return False
-        if not image.isReady():
+method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.} =
+        let playnImage: PlaynImage = PlaynImage(JObject(image))
+        let playnCoreImage: Image = Image(JObject(playnImage.getImage()))
+        if (not playnCoreImage.isReady()) or playnCoreImage.width() + playnCoreImage.height() <= 0:
+            this.handleTimeout(name)
+            return false
+        if (not image.isReady()):
             image.init(image.getImage())
-            if not image.isReady():
-                PreLogUtil.put("Waiting for Not Ready Image: " + image.getName(), self, self.ISREADY)
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(self.COMPLETE + image.getName(), self, commonStrings.SUCCESS)
-        return True
-    
+            if (not image.isReady()):
+                PreLogUtil.put(jstr("Waiting for Not Ready Image: ") & jstr(image.getName()), this, this.ISREADY)
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        PreLogUtil.put(jstr(this.COMPLETE) & jstr(image.getName()), this, commonStrings.SUCCESS)
+        return true
 
-    # throws Exception
-    def handleTimeout(self, name: str) -> None:
-        pass
-    
+method handleTimeout*(this: ImageCompleteUtil, name: string) {.base.} =
+        discard
 
-    # throws Exception
-    def waitForAll(self) -> None:
-        pass
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.microemu.device.playn.PlaynImage import PlaynImage
+method waitForAll*(this: ImageCompleteUtil) {.base.} =
+        discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckImageCompleteUtil() {.used.} =
+        discard ImageCompleteUtil.getInstance()
+        discard ImageCompleteUtil.instance
 
-def _ImageCompleteUtil_instance() -> object:
-    return ImageCompleteUtil()
-
-lazy_static(ImageCompleteUtil, "instance", _ImageCompleteUtil_instance)
 

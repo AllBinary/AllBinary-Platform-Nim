@@ -32,6 +32,7 @@ proc initSourceCollisionHelper*(this: SourceCollisionHelper, layerInterface: All
 method isCollidable*(this: SourceCollisionHelper, layerInterface: CollidableCompositeLayer): bool {.discardable.}
 
 
+
 proc initSourceCollisionHelper*(this: SourceCollisionHelper, layerInterface: AllBinaryLayer) =
         initCollisionHelper(this, layerInterface)
 

@@ -34,6 +34,7 @@ method updateMeasurement*(this: DrawVerticalStringUtil, graphics: Graphics, stri
 method paintVerticle*(this: DrawVerticalStringUtil, graphics: Graphics, string: string, x: int32, y: int32, anchor: int32) {.base.}
 method drawCenterString*(this: DrawVerticalStringUtil, graphics: Graphics, string: string, offset: int32, length: int32, x: int32, y: int32) {.base.}
 method drawCenterStrings*(this: DrawVerticalStringUtil, graphics: Graphics, stringArray: JArray[string], maxWidth: int32, x: int32, y: int32) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/AndroidUtil as AndroidUtilModule
@@ -61,6 +62,7 @@ proc instance*(t: typedesc[DrawVerticalStringUtil]): DrawVerticalStringUtil =
         DrawVerticalStringUtil_instanceValue = newDrawVerticalStringUtil()
     DrawVerticalStringUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsDrawVerticalStringUtil(this: DrawVerticalStringUtil) =
     this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
@@ -87,6 +89,7 @@ method updateMeasurement*(this: DrawVerticalStringUtil, graphics: Graphics, stri
         this.offsetY = 0
         if J2MEUtil.isHTML():
             this.charHeight = this.charHeight +% 1
+            discard
         elif openGLFeatureUtil.isAnyThreed():
             this.charHeight = this.charHeight +% 2
             if AndroidUtil.isAndroid():
@@ -151,4 +154,10 @@ method drawCenterStrings*(this: DrawVerticalStringUtil, graphics: Graphics, stri
                         offset = offset +% currentLength
                         currentLength = linePortion
                     extraLines = extraLines -% 1
+
+when defined(jStaticCheck):
+    proc jStaticCheckDrawVerticalStringUtil() {.used.} =
+        discard DrawVerticalStringUtil.getInstance()
+        discard DrawVerticalStringUtil.instance
+
 

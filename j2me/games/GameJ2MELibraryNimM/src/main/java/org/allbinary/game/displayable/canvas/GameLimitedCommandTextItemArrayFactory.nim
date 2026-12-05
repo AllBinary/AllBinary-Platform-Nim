@@ -27,6 +27,7 @@ type
 proc newGameLimitedCommandTextItemArrayFactory*(): GameLimitedCommandTextItemArrayFactory
 proc getInstance*(t: typedesc[GameLimitedCommandTextItemArrayFactory]): GameLimitedCommandTextItemArrayFactory {.discardable.}
 method getCommandTextItemArrayFactory*(this: GameLimitedCommandTextItemArrayFactory): CommandTextItemArrayFactory {.base, discardable.}
+
 import org/allbinary/graphics/form/item/LimitCommandsVisitor as LimitCommandsVisitorModule
 export LimitCommandsVisitorModule
 
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[GameLimitedCommandTextItemArrayFactory]): GameLimited
         GameLimitedCommandTextItemArrayFactory_instanceSet = true
         GameLimitedCommandTextItemArrayFactory_instanceValue = newGameLimitedCommandTextItemArrayFactory()
     GameLimitedCommandTextItemArrayFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameLimitedCommandTextItemArrayFactory(this: GameLimitedCommandTextItemArrayFactory) =
@@ -55,4 +57,10 @@ proc getInstance*(t: typedesc[GameLimitedCommandTextItemArrayFactory]): GameLimi
 
 method getCommandTextItemArrayFactory*(this: GameLimitedCommandTextItemArrayFactory): CommandTextItemArrayFactory {.base, discardable.} =
         return this.commandTextItemArrayFactory
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameLimitedCommandTextItemArrayFactory() {.used.} =
+        discard GameLimitedCommandTextItemArrayFactory.getInstance()
+        discard GameLimitedCommandTextItemArrayFactory.instance
+
 

@@ -21,6 +21,9 @@ import allbinary_java
 type
     ScreenListenerInterface* = ref object of JObject
 
+proc newScreenListenerInterface*(): ScreenListenerInterface = ScreenListenerInterface()
+
+
 
 method onFullScreen*(this: ScreenListenerInterface, isFullScreen: bool) {.base.} =
         raise newJException("AbstractMethodError", "onFullScreen")

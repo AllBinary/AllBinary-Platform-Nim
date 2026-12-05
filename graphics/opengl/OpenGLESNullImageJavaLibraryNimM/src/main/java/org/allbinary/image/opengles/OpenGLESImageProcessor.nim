@@ -30,6 +30,7 @@ method rotate*(this: OpenGLESImageProcessor, gl: GL10, angle: float32) {.base.}
 method scale*(this: OpenGLESImageProcessor, gl: GL10, scaleX: float32, scaleY: float32) {.base.}
 method colorMask*(this: OpenGLESImageProcessor, gl: GL10, red: float32, green: float32, blue: float32, alpha: float32) {.base.}
 
+
 var OpenGLESImageProcessor_instanceValue: OpenGLESImageProcessor
 var OpenGLESImageProcessor_instanceSet = false
 proc instance*(t: typedesc[OpenGLESImageProcessor]): OpenGLESImageProcessor =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[OpenGLESImageProcessor]): OpenGLESImageProcessor =
         OpenGLESImageProcessor_instanceSet = true
         OpenGLESImageProcessor_instanceValue = newOpenGLESImageProcessor()
     OpenGLESImageProcessor_instanceValue
+
 
 proc initOpenGLESImageProcessor*(this: OpenGLESImageProcessor) =
     discard
@@ -59,4 +61,10 @@ method scale*(this: OpenGLESImageProcessor, gl: GL10, scaleX: float32, scaleY: f
 
 method colorMask*(this: OpenGLESImageProcessor, gl: GL10, red: float32, green: float32, blue: float32, alpha: float32) {.base.} =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLESImageProcessor() {.used.} =
+        discard OpenGLESImageProcessor.getInstance()
+        discard OpenGLESImageProcessor.instance
+
 

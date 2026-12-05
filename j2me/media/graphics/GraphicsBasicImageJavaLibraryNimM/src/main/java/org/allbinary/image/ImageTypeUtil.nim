@@ -31,6 +31,7 @@ proc newImageTypeUtil*(): ImageTypeUtil
 proc initImageTypeUtil*(this: ImageTypeUtil)
 method isSupported*(this: ImageTypeUtil, mediaFileType: string): bool {.base, discardable.}
 proc getInstance*(t: typedesc[ImageTypeUtil]): ImageTypeUtil {.discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
@@ -44,6 +45,7 @@ proc SINGLETON*(t: typedesc[ImageTypeUtil]): ImageTypeUtil =
 proc `SINGLETON=`*(t: typedesc[ImageTypeUtil], value: ImageTypeUtil) =
     ImageTypeUtil_SINGLETONSet = true
     ImageTypeUtil_SINGLETONValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsImageTypeUtil(this: ImageTypeUtil) =
@@ -77,4 +79,10 @@ method isSupported*(this: ImageTypeUtil, mediaFileType: string): bool {.base, di
 
 proc getInstance*(t: typedesc[ImageTypeUtil]): ImageTypeUtil {.discardable.} =
         return ImageTypeUtil.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckImageTypeUtil() {.used.} =
+        discard ImageTypeUtil.getInstance()
+        discard ImageTypeUtil.SINGLETON
+
 

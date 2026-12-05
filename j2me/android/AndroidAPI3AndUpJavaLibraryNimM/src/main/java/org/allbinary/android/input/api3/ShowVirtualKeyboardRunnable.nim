@@ -1,61 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.api3
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import android/app/Activity as ActivityModule
+export ActivityModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+
+type
+    ShowVirtualKeyboardRunnable* = ref object of Runnable
+        logUtil*: LogUtil
+        activity*: Activity
+
+proc newShowVirtualKeyboardRunnable*(activity: Activity): ShowVirtualKeyboardRunnable
+proc initShowVirtualKeyboardRunnable*(this: ShowVirtualKeyboardRunnable, activity: Activity)
+method run*(this: ShowVirtualKeyboardRunnable)
+
+import android/content/Context as ContextModule
+export ContextModule
+import android/view/View as ViewModule
+export ViewModule
+import android/view/inputmethod/InputMethodManager as InputMethodManagerModule
+export InputMethodManagerModule
+import org/allbinary/android/activity/ViewCompositeInterface as ViewCompositeInterfaceModule
+export ViewCompositeInterfaceModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
-
-class ShowVirtualKeyboardRunnable(object):
-
-    def _init_fields(self) -> None:
-        from android.app.Activity import Activity
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.activity: Activity = None
+# Java field initializers run after the base initializer
+proc initFieldsShowVirtualKeyboardRunnable(this: ShowVirtualKeyboardRunnable) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, activity: Activity) -> None:
-        from android.app.Activity import Activity
-        self._init_fields()
-        self.activity = activity
-    
+proc initShowVirtualKeyboardRunnable*(this: ShowVirtualKeyboardRunnable, activity: Activity) =
+        this.initFieldsShowVirtualKeyboardRunnable()
+        this.activity = activity
 
-    def run(self) -> None:
-        from android.content.Context import Context
-        from android.view.View import View
-        from android.view.inputmethod.InputMethodManager import InputMethodManager
-        from org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newShowVirtualKeyboardRunnable*(activity: Activity): ShowVirtualKeyboardRunnable =
+    result = ShowVirtualKeyboardRunnable()
+    initShowVirtualKeyboardRunnable(result, activity)
+
+method run*(this: ShowVirtualKeyboardRunnable) =
         try:
-            inputMethodManager: InputMethodManager = self.activity.getSystemService(Context.INPUT_METHOD_SERVICE)
-            viewCompositeInterface: ViewCompositeInterface = self.activity
-            if viewCompositeInterface is None:
-                ForcedLogUtil.log("Activity Null", self)
-            view: View = viewCompositeInterface.getView()
+            let inputMethodManager: InputMethodManager = InputMethodManager(JObject(this.activity.getSystemService(Context.INPUT_METHOD_SERVICE)))
+            let viewCompositeInterface: ViewCompositeInterface = ViewCompositeInterface(JObject(this.activity))
+            if (jIsNil(viewCompositeInterface)):
+                ForcedLogUtil.log("Activity Null", this)
+            let view: View = viewCompositeInterface.getView()
             inputMethodManager.toggleSoftInputFromWindow(view.getWindowToken(), InputMethodManager.SHOW_FORCED, 0)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-# from android.app.Activity import Activity
-# from android.content.Context import Context
-# from android.view.View import View
-# from android.view.inputmethod.InputMethodManager import InputMethodManager
-# from org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
 

@@ -23,4 +23,7 @@ export IndexedAnimationInterfaceCompositeInterfaceModule
 type
     SequentialAnimationInterfaceCompositeInterface* = ref object of IndexedAnimationInterfaceCompositeInterface
 
+proc newSequentialAnimationInterfaceCompositeInterface*(): SequentialAnimationInterfaceCompositeInterface = SequentialAnimationInterfaceCompositeInterface()
+
+
 

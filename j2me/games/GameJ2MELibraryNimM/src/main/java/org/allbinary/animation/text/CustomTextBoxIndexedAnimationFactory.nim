@@ -36,6 +36,7 @@ proc newCustomTextBoxIndexedAnimationFactory*(fontSize: int32, maxLength: int32)
 proc initCustomTextBoxIndexedAnimationFactory*(this: CustomTextBoxIndexedAnimationFactory, fontSize: int32, maxLength: int32)
 method getInstance*(this: CustomTextBoxIndexedAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: CustomTextBoxIndexedAnimationFactory, scaleProperties: ScaleProperties)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import javax/microedition/lcdui/TextField as TextFieldModule

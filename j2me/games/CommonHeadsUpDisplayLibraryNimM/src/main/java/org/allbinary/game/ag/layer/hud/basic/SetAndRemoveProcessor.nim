@@ -31,6 +31,7 @@ proc initSetAndRemoveProcessor*(this: SetAndRemoveProcessor, updateMeasurementPr
 method process*(this: SetAndRemoveProcessor)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSetAndRemoveProcessor(this: SetAndRemoveProcessor) =
     

@@ -29,6 +29,7 @@ proc newLocationPaintable*(): LocationPaintable
 proc getInstance*(t: typedesc[LocationPaintable]): LocationPaintable {.discardable.}
 method paintXY*(this: LocationPaintable, graphics: Graphics, x: int32, y: int32)
 
+
 var LocationPaintable_instanceValue: LocationPaintable
 var LocationPaintable_instanceSet = false
 proc instance*(t: typedesc[LocationPaintable]): LocationPaintable =
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[LocationPaintable]): LocationPaintable =
         LocationPaintable_instanceSet = true
         LocationPaintable_instanceValue = newLocationPaintable()
     LocationPaintable_instanceValue
+
 
 proc initLocationPaintable*(this: LocationPaintable) =
     discard
@@ -49,4 +51,10 @@ proc getInstance*(t: typedesc[LocationPaintable]): LocationPaintable {.discardab
 
 method paintXY*(this: LocationPaintable, graphics: Graphics, x: int32, y: int32) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckLocationPaintable() {.used.} =
+        discard LocationPaintable.getInstance()
+        discard LocationPaintable.instance
+
 

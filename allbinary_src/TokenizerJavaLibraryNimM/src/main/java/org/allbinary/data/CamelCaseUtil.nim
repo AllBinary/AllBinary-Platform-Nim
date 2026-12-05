@@ -31,6 +31,7 @@ type
 proc newCamelCaseUtil*(): CamelCaseUtil
 proc getInstance*(t: typedesc[CamelCaseUtil]): CamelCaseUtil {.discardable.}
 method getAsCamelCase*(this: CamelCaseUtil, string: string, stringBuilder: StringMaker): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringValidationUtil as StringValidationUtilModule
 export StringValidationUtilModule
 import org/allbinary/logic/string/tokens/Tokenizer as TokenizerModule
@@ -47,6 +48,7 @@ proc instance*(t: typedesc[CamelCaseUtil]): CamelCaseUtil =
         CamelCaseUtil_instanceSet = true
         CamelCaseUtil_instanceValue = newCamelCaseUtil()
     CamelCaseUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCamelCaseUtil(this: CamelCaseUtil) =
@@ -79,4 +81,10 @@ method getAsCamelCase*(this: CamelCaseUtil, string: string, stringBuilder: Strin
                 word = (if stringValidationUtil.isEmpty(word): word else: newStringMaker().appendchar(Character.toUpperCase(jCharAt(word, 0))).append(jToLowerCase(jSubstring(word, 1))).toString())
                 stringBuilder.append(word)
         return stringBuilder.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckCamelCaseUtil() {.used.} =
+        discard CamelCaseUtil.getInstance()
+        discard CamelCaseUtil.instance
+
 

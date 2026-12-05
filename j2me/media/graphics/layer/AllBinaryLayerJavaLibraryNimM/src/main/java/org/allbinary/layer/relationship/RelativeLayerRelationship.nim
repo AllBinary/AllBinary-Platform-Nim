@@ -37,6 +37,7 @@ method getY*(this: RelativeLayerRelationship): int32 {.discardable.}
 method getZ*(this: RelativeLayerRelationship): int32 {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRelativeLayerRelationship(this: RelativeLayerRelationship) =
     this.layer = AllBinaryLayer.NULL_ALLBINARY_LAYER

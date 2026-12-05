@@ -31,6 +31,7 @@ proc newScrolledMotionGesturesHandler*(): ScrolledMotionGesturesHandler
 proc initScrolledMotionGesturesHandler*(this: ScrolledMotionGesturesHandler)
 proc getInstance*(t: typedesc[ScrolledMotionGesturesHandler]): ScrolledMotionGesturesHandler {.discardable.}
 method process*(this: ScrolledMotionGesturesHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener as BaseMotionGestureEventListenerModule
 export BaseMotionGestureEventListenerModule
 import org/allbinary/input/motion/gesture/observer/MotionGestureEvent as MotionGestureEventModule
@@ -44,11 +45,13 @@ proc SINGLETON*(t: typedesc[ScrolledMotionGesturesHandler]): ScrolledMotionGestu
         ScrolledMotionGesturesHandler_SINGLETONValue = newScrolledMotionGesturesHandler()
     ScrolledMotionGesturesHandler_SINGLETONValue
 
+
 proc getInstance*(t: typedesc[ScrolledMotionGesturesHandler]): ScrolledMotionGesturesHandler {.discardable.} =
         return ScrolledMotionGesturesHandler.SINGLETON
 
 proc initScrolledMotionGesturesHandler*(this: ScrolledMotionGesturesHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newScrolledMotionGesturesHandler*(): ScrolledMotionGesturesHandler =
@@ -58,6 +61,12 @@ proc newScrolledMotionGesturesHandler*(): ScrolledMotionGesturesHandler =
 method process*(this: ScrolledMotionGesturesHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let baseMotionGestureEventListener: BaseMotionGestureEventListener = BaseMotionGestureEventListener(JObject(eventListenerInterface))
         baseMotionGestureEventListener.onScrolledMotionGestureEvent(MotionGestureEvent(JObject(eventObject)))
+
+when defined(jStaticCheck):
+    proc jStaticCheckScrolledMotionGesturesHandler() {.used.} =
+        discard ScrolledMotionGesturesHandler.getInstance()
+        discard ScrolledMotionGesturesHandler.SINGLETON
+
 
 when declared(newScrolledMotionGesturesHandlerHook0):
     newScrolledMotionGesturesHandlerHook0 = proc (): BasicEventHandler = newScrolledMotionGesturesHandler()

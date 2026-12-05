@@ -53,3 +53,10 @@ proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardabl
 proc init*(t: typedesc[OpenGLImageCacheFactory]) =
         discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckOpenGLImageCacheFactory() {.used.} =
+        discard OpenGLImageCacheFactory.getInstance()
+        OpenGLImageCacheFactory.init()
+        discard OpenGLImageCacheFactory.IMAGE_CACHEPrivate
+
+

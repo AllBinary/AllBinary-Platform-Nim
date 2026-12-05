@@ -38,6 +38,7 @@ type
 proc newTimedFireAI*(delay: int32, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): TimedFireAI
 proc initTimedFireAI*(this: TimedFireAI, delay: int32, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput)
 method processAI*(this: TimedFireAI, allBinaryLayerManager: AllBinaryLayerManager)
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
@@ -54,6 +55,7 @@ proc TIME*(t: typedesc[TimedFireAI]): int32 =
         TimedFireAI_TIMESet = true
         TimedFireAI_TIMEValue = SmallIntegerSingletonFactory.getInstance().getAt(1)
     TimedFireAI_TIMEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsTimedFireAI(this: TimedFireAI) =
@@ -75,6 +77,11 @@ method processAI*(this: TimedFireAI, allBinaryLayerManager: AllBinaryLayerManage
         if this.maxFireDelayTimeHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime) and timeFiredInterface.getLastFireTime() +% this.maxFireDelayTimeHelper.delay < this.maxFireDelayTimeHelper.getStartTime():
             jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM1))
             this.maxFireDelayTimeHelper.delay = this.delay
+
+when defined(jStaticCheck):
+    proc jStaticCheckTimedFireAI() {.used.} =
+        discard TimedFireAI.TIME
+
 
 when declared(newTimedFireAIHook3):
     newTimedFireAIHook3 = proc (delay: int32, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): BasicAI = newTimedFireAI(delay, ownerLayerInterface, gameInput)

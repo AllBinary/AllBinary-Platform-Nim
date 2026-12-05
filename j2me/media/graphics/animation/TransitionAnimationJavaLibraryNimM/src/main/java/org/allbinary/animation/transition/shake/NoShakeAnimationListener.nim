@@ -25,13 +25,15 @@ type
 
 proc newNoShakeAnimationListener*(): NoShakeAnimationListener
 
-var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERValue: ShakeAnimationListener
-var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERSet = false
+
+var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticValue: ShakeAnimationListener
+var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticSet = false
 proc NO_SHAKE_ANIMATION_LISTENERStatic*(t: typedesc[NoShakeAnimationListener]): ShakeAnimationListener =
-    if not NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERSet:
-        NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERSet = true
-        NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERValue = newNoShakeAnimationListener()
-    NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERValue
+    if not NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticSet:
+        NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticSet = true
+        NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticValue = newNoShakeAnimationListener()
+    NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticValue
+
 
 proc initNoShakeAnimationListener*(this: NoShakeAnimationListener) =
     initShakeAnimationListener(this)
@@ -39,6 +41,11 @@ proc initNoShakeAnimationListener*(this: NoShakeAnimationListener) =
 proc newNoShakeAnimationListener*(): NoShakeAnimationListener =
     result = NoShakeAnimationListener()
     initNoShakeAnimationListener(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNoShakeAnimationListener() {.used.} =
+        discard NoShakeAnimationListener.NO_SHAKE_ANIMATION_LISTENERStatic
+
 
 when declared(newNoShakeAnimationListenerHook0):
     newNoShakeAnimationListenerHook0 = proc (): ShakeAnimationListener = newNoShakeAnimationListener()

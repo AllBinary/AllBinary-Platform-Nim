@@ -1,162 +1,173 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+
+type
+    HelperFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newHelperFactory*(): HelperFactory
+proc initHelperFactory*(this: HelperFactory)
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string, hashMap: HashMap, httpServletRequest: HttpServletRequest): JObject {.discardable.}
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string, hashMap: HashMap, specialhashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string): JObject {.discardable.}
+
+import org/allbinary/logic/system/loader/AbeFactory as AbeFactoryModule
+export AbeFactoryModule
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsHelperFactory(this: HelperFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-class HelperFactory:
+proc initHelperFactory*(this: HelperFactory) =
+        this.initFieldsHelperFactory()
+        discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc newHelperFactory*(): HelperFactory =
+    result = HelperFactory()
+    initHelperFactory(result)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    # throws LicensingException
-    @staticmethod
-    def getInstance(abeClientInformation: AbeClientInformationInterface, factoryName: str, className: str, hashMap: HashMap, httpServletRequest: HttpServletRequest) -> object:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string, hashMap: HashMap, httpServletRequest: HttpServletRequest): JObject {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            params: list[object] = [None] * (2)
-            classes: list[type] = [None] * (2)
-            abeFactory: AbeFactory = AbeFactory.getInstance()
-            classes[0] = type(hashMap)
+            var params: JArray[JObject] = newJArray[JObject](2, default(JObject))
+            var classes: JArray[string] = newJArray[system.string](2, "")
+            let abeFactory: AbeFactory = AbeFactory.getInstance()
+            classes[0] = jClassName(hashMap)
             classes[1] = abeFactory.getClass(abeClientInformation, "javax.servlet.http.HttpServletRequest")
-            params[0] = hashMap
-            params[1] = httpServletRequest
-            anyType: object = abeFactory.getInstance(abeClientInformation, className, classes, params)
+            params[0] = JObject(JObject(hashMap))
+            params[1] = JObject(JObject(httpServletRequest))
+            var anyType: JObject = abeFactory.getInstance(abeClientInformation, className, classes, params)
             return anyType
-        except LicensingException as e:
-            error: str = "Failed To Get Instance Args: HashMap=" + str(hashMap) + " HttpServletRequest=" + str(httpServletRequest)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            raise e
-        except Exception as e:
-            error: str = "Failed To Get Instance"
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                var error: string = jstr(jstr(jstr("Failed To Get Instance Args: HashMap=") & jstr(hashMap.toString())) & jstr(" HttpServletRequest=")) & jstr(httpServletRequest)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    logUtil.put(error, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                raise e
+            else:
+                let e = jexception
+                var error: string = "Failed To Get Instance"
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    logUtil.put(error, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                return nil
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(abeClientInformation: AbeClientInformationInterface, factoryName: str, className: str, hashMap: HashMap, pageContext: PageContext) -> object:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            params: list[object] = [None] * (2)
-            classes: list[type] = [None] * (2)
-            abeFactory: AbeFactory = AbeFactory.getInstance()
-            classes[0] = type(hashMap)
+            var params: JArray[JObject] = newJArray[JObject](2, default(JObject))
+            var classes: JArray[string] = newJArray[system.string](2, "")
+            let abeFactory: AbeFactory = AbeFactory.getInstance()
+            classes[0] = jClassName(hashMap)
             classes[1] = abeFactory.getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[0] = hashMap
-            params[1] = pageContext
-            anyType: object = abeFactory.getInstance(abeClientInformation, className, classes, params)
+            params[0] = JObject(JObject(hashMap))
+            params[1] = JObject(JObject(pageContext))
+            var anyType: JObject = abeFactory.getInstance(abeClientInformation, className, classes, params)
             return anyType
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                error: str = "Failed To Get Instance Args: HashMap=" + str(hashMap) + " PageContext=" + str(pageContext)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    var error: string = jstr(jstr(jstr("Failed To Get Instance Args: HashMap=") & jstr(hashMap.toString())) & jstr(" PageContext=")) & jstr(pageContext)
+                    logUtil.put(error, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()
+                    logUtil.put(commonStrings.EXCEPTION, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                return nil
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(abeClientInformation: AbeClientInformationInterface, factoryName: str, className: str, hashMap: HashMap, specialhashMap: HashMap, pageContext: PageContext) -> object:
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string, hashMap: HashMap, specialhashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            params: list[object] = [None] * (3)
-            classes: list[type] = [None] * (3)
-            abeFactory: AbeFactory = AbeFactory.getInstance()
-            classes[0] = type(hashMap)
-            classes[1] = type(specialhashMap)
+            var params: JArray[JObject] = newJArray[JObject](3, default(JObject))
+            var classes: JArray[string] = newJArray[system.string](3, "")
+            let abeFactory: AbeFactory = AbeFactory.getInstance()
+            classes[0] = jClassName(hashMap)
+            classes[1] = jClassName(specialhashMap)
             classes[2] = abeFactory.getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[0] = hashMap
-            params[1] = specialhashMap
-            params[2] = pageContext
-            anyType: object = abeFactory.getInstance(abeClientInformation, className, classes, params)
+            params[0] = JObject(JObject(hashMap))
+            params[1] = JObject(JObject(specialhashMap))
+            params[2] = JObject(JObject(pageContext))
+            var anyType: JObject = abeFactory.getInstance(abeClientInformation, className, classes, params)
             return anyType
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                error: str = "Failed To Get Instance Args: HashMap=" + str(hashMap) + " PageContext=" + str(pageContext)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            return None
-    
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    var error: string = jstr(jstr(jstr("Failed To Get Instance Args: HashMap=") & jstr(hashMap.toString())) & jstr(" PageContext=")) & jstr(pageContext)
+                    logUtil.put(error, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()
+                    logUtil.put(commonStrings.EXCEPTION, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                return nil
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    @staticmethod
-    def getInstance(abeClientInformation: AbeClientInformationInterface, factoryName: str, className: str) -> object:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
+proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string): JObject {.discardable.} =
+        let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            anyType: object = AbeFactory.getInstance().getInstance(abeClientInformation, className)
+            var anyType: JObject = AbeFactory.getInstance().getInstance(abeClientInformation, className)
             return anyType
-        except LicensingException as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            raise e
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
-            return None
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
-# from org.allbinary.string.CommonStrings import CommonStrings
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "LicensingException"):
+                let e = LicensingException(jexception)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()
+                    logUtil.put(commonStrings.EXCEPTION, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                raise e
+            else:
+                let e = jexception
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()
+                    logUtil.put(commonStrings.EXCEPTION, jstr(factoryName) & jstr("->HelperFactory"), "getInstance(String, String, HashMap, PageContext)", e)
+                return nil
+
+when defined(jStaticCheck):
+    proc jStaticCheckHelperFactory() {.used.} =
+        discard HelperFactory.getInstance(default(AbeClientInformationInterface), default(string), default(string), default(HashMap), default(HttpServletRequest))
+        discard HelperFactory.getInstance(default(AbeClientInformationInterface), default(string), default(string), default(HashMap), default(PageContext))
+        discard HelperFactory.getInstance(default(AbeClientInformationInterface), default(string), default(string), default(HashMap), default(HashMap), default(PageContext))
+        discard HelperFactory.getInstance(default(AbeClientInformationInterface), default(string), default(string))
 
 

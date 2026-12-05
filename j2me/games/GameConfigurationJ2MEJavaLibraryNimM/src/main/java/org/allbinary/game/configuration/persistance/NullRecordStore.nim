@@ -25,16 +25,18 @@ type
 
 proc newNullRecordStore*(): NullRecordStore
 
-var NullRecordStore_NULL_RECORD_STOREValue: NullRecordStore
-var NullRecordStore_NULL_RECORD_STORESet = false
+
+var NullRecordStore_NULL_RECORD_STOREStaticValue: NullRecordStore
+var NullRecordStore_NULL_RECORD_STOREStaticSet = false
 proc NULL_RECORD_STOREStatic*(t: typedesc[NullRecordStore]): NullRecordStore =
-    if not NullRecordStore_NULL_RECORD_STORESet:
-        NullRecordStore_NULL_RECORD_STORESet = true
-        NullRecordStore_NULL_RECORD_STOREValue = newNullRecordStore()
-    NullRecordStore_NULL_RECORD_STOREValue
+    if not NullRecordStore_NULL_RECORD_STOREStaticSet:
+        NullRecordStore_NULL_RECORD_STOREStaticSet = true
+        NullRecordStore_NULL_RECORD_STOREStaticValue = newNullRecordStore()
+    NullRecordStore_NULL_RECORD_STOREStaticValue
 proc `NULL_RECORD_STOREStatic=`*(t: typedesc[NullRecordStore], value: NullRecordStore) =
-    NullRecordStore_NULL_RECORD_STORESet = true
-    NullRecordStore_NULL_RECORD_STOREValue = value
+    NullRecordStore_NULL_RECORD_STOREStaticSet = true
+    NullRecordStore_NULL_RECORD_STOREStaticValue = value
+
 
 proc initNullRecordStore*(this: NullRecordStore) =
     initRecordStore(this)
@@ -42,6 +44,11 @@ proc initNullRecordStore*(this: NullRecordStore) =
 proc newNullRecordStore*(): NullRecordStore =
     result = NullRecordStore()
     initNullRecordStore(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullRecordStore() {.used.} =
+        discard NullRecordStore.NULL_RECORD_STOREStatic
+
 
 when declared(newNullRecordStoreHook0):
     newNullRecordStoreHook0 = proc (): RecordStore = newNullRecordStore()

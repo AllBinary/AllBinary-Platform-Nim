@@ -21,6 +21,9 @@ import allbinary_java
 type
     HardwareComponentInterface* = ref object of JObject
 
+proc newHardwareComponentInterface*(): HardwareComponentInterface = HardwareComponentInterface()
+
+
 
 method compareTo*(this: HardwareComponentInterface, componentInterface: HardwareComponentInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "compareTo")

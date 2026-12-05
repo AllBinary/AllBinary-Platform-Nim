@@ -38,6 +38,7 @@ method drawRegion*(this: PlatformImage, image: Image, x_src: int32, y_src: int32
 method getRGB*(this: PlatformImage, argb: JArray[int32], offset: int32, scanlength: int32, x: int32, y: int32, width: int32, height: int32, image: Image) {.base.}
 method setRGB*(this: PlatformImage, argb: JArray[int32], offset: int32, scanlength: int32, x: int32, y: int32, width: int32, height: int32, image: Image) {.base.}
 method getData*(this: PlatformImage, image: Image): JArray[int32] {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import javax/microedition/lcdui/NullImage as NullImageModule

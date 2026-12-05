@@ -27,6 +27,7 @@ type
 proc newMultipassState*(): MultipassState
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsMultipassState(this: MultipassState) =
     this.step = 0

@@ -36,6 +36,7 @@ type
 proc newXmlRpcRemoteHighScoresClient*(clientInfo: AbeClientInformationInterface, page: string, remoteMethod: string): XmlRpcRemoteHighScoresClient
 proc initXmlRpcRemoteHighScoresClient*(this: XmlRpcRemoteHighScoresClient, clientInfo: AbeClientInformationInterface, page: string, remoteMethod: string)
 method get*(this: XmlRpcRemoteHighScoresClient, anyType: JObject, cryptInterface: CryptInterface): JObject {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
@@ -88,10 +89,10 @@ method get*(this: XmlRpcRemoteHighScoresClient, anyType: JObject, cryptInterface
             var hashtable: ABHashtable = ABHashtable(JObject(anyType))
             this.logUtilOfXmlRpcRemoteHighScoresClient.putF(jstr(this.CLIENT_INFO) & jstr(hashtable.toString()), this, this.commonStrings.GET)
             param.add(hashtable)
-            var `result`: JObject = xmlRpcClient.executeWithCrypt(this.getRemoteMethod(), param, cryptInterface)
-            this.logUtilOfXmlRpcRemoteHighScoresClient.putF(jstr(this.RESULT) & jstr(`result`.toString()), this, this.commonStrings.GET)
+            var jresult: JObject = xmlRpcClient.executeWithCrypt(this.getRemoteMethod(), param, cryptInterface)
+            this.logUtilOfXmlRpcRemoteHighScoresClient.putF(jstr(this.RESULT) & jstr(jresult.toString()), this, this.commonStrings.GET)
             XmlRpcAbeClient.isOnline = true
-            return `result`
+            return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
             if jCatches(jexception, "IOException"):
@@ -102,7 +103,7 @@ method get*(this: XmlRpcRemoteHighScoresClient, anyType: JObject, cryptInterface
                 else:
                     raise newJException("Exception", this.HOST_NOT_RESOLVED_MSG)
             elif jCatches(jexception, "XmlRpcException"):
-                let e = jexception
+                let e = XmlRpcException(jexception)
                 this.logUtilOfXmlRpcRemoteHighScoresClient.put(this.SERVER_REPORTED_ERROR, this, this.commonStrings.GET, e)
                 return this.tryAnother(anyType)
             else:

@@ -1,56 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.workflow
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/data/tables/workflow/WorkFlowEntity as WorkFlowEntityModule
+export WorkFlowEntityModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    WorkFlowEntityFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newWorkFlowEntityFactory*(): WorkFlowEntityFactory
+proc initWorkFlowEntityFactory*(this: WorkFlowEntityFactory)
+proc getInstance*(t: typedesc[WorkFlowEntityFactory]): WorkFlowEntityFactory {.discardable.}
+method create2*(this: WorkFlowEntityFactory): WorkFlowEntity {.base, discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+
+var WorkFlowEntityFactory_instanceValue: WorkFlowEntityFactory
+var WorkFlowEntityFactory_instanceSet = false
+proc instance*(t: typedesc[WorkFlowEntityFactory]): WorkFlowEntityFactory =
+    if not WorkFlowEntityFactory_instanceSet:
+        WorkFlowEntityFactory_instanceSet = true
+        WorkFlowEntityFactory_instanceValue = newWorkFlowEntityFactory()
+    WorkFlowEntityFactory_instanceValue
 
 
-class WorkFlowEntityFactory:
-    instance: WorkFlowEntityFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsWorkFlowEntityFactory(this: WorkFlowEntityFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> WorkFlowEntityFactory:
+proc getInstance*(t: typedesc[WorkFlowEntityFactory]): WorkFlowEntityFactory {.discardable.} =
         return WorkFlowEntityFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initWorkFlowEntityFactory*(this: WorkFlowEntityFactory) =
+        this.initFieldsWorkFlowEntityFactory()
+        discard
 
-    def create2(self) -> WorkFlowEntity:
-        from org.allbinary.data.tables.workflow.WorkFlowEntity import WorkFlowEntity
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc newWorkFlowEntityFactory*(): WorkFlowEntityFactory =
+    result = WorkFlowEntityFactory()
+    initWorkFlowEntityFactory(result)
+
+method create2*(this: WorkFlowEntityFactory): WorkFlowEntity {.base, discardable.} =
         try:
-            return WorkFlowEntity()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return None
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+            return newWorkFlowEntity()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return nil
 
+when defined(jStaticCheck):
+    proc jStaticCheckWorkFlowEntityFactory() {.used.} =
+        discard WorkFlowEntityFactory.getInstance()
+        discard WorkFlowEntityFactory.instance
 
-def _WorkFlowEntityFactory_instance() -> object:
-    return WorkFlowEntityFactory()
-
-lazy_static(WorkFlowEntityFactory, "instance", _WorkFlowEntityFactory_instance)
 

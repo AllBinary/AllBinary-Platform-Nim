@@ -1,46 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.motion
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/media/image/comparison/motion/MotionRectangles as MotionRectanglesModule
+export MotionRectanglesModule
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+type
+    MotionRectanglesResultsEvent* = ref object of AllBinaryEventObject
+        frame*: int64
+        motionRectangles*: MotionRectangles
+
+proc newMotionRectanglesResultsEvent*(anyType: JObject, frame: int64, motionRectangles: MotionRectangles): MotionRectanglesResultsEvent
+proc initMotionRectanglesResultsEvent*(this: MotionRectanglesResultsEvent, anyType: JObject, frame: int64, motionRectangles: MotionRectangles)
+method getMotionRectangles*(this: MotionRectanglesResultsEvent): MotionRectangles {.base, discardable.}
+method setMotionRectangles*(this: MotionRectanglesResultsEvent, motionRectangles: MotionRectangles) {.base.}
+method getFrame*(this: MotionRectanglesResultsEvent): int64 {.base, discardable.}
 
 
-class MotionRectanglesResultsEvent(AllBinaryEventObject):
 
-    def _init_fields(self) -> None:
-        self.frame: int = None
-        self.motionRectangles: MotionRectangles = None
+# Java field initializers run after the base initializer
+proc initFieldsMotionRectanglesResultsEvent(this: MotionRectanglesResultsEvent) =
     
-
-    def __init__(self, anyType: object, frame: int, motionRectangles: MotionRectangles) -> None:
-        super().__init__(anyType)
-        self._init_fields()
-        self.frame = frame
-        self.setMotionRectangles(motionRectangles)
     
+    discard
 
-    def getMotionRectangles(self) -> MotionRectangles:
-        return self.motionRectangles
-    
+proc initMotionRectanglesResultsEvent*(this: MotionRectanglesResultsEvent, anyType: JObject, frame: int64, motionRectangles: MotionRectangles) =
+        initAllBinaryEventObject(this, anyType)
+        this.initFieldsMotionRectanglesResultsEvent()
+        this.frame = frame
+        this.setMotionRectangles(motionRectangles)
 
-    def setMotionRectangles(self, motionRectangles: MotionRectangles) -> None:
-        self.motionRectangles = motionRectangles
-    
+proc newMotionRectanglesResultsEvent*(anyType: JObject, frame: int64, motionRectangles: MotionRectangles): MotionRectanglesResultsEvent =
+    result = MotionRectanglesResultsEvent()
+    initMotionRectanglesResultsEvent(result, anyType, frame, motionRectangles)
 
-    def getFrame(self) -> int:
-        return self.frame
+method getMotionRectangles*(this: MotionRectanglesResultsEvent): MotionRectangles {.base, discardable.} =
+        return this.motionRectangles
 
+method setMotionRectangles*(this: MotionRectanglesResultsEvent, motionRectangles: MotionRectangles) {.base.} =
+        this.motionRectangles = motionRectangles
+
+method getFrame*(this: MotionRectanglesResultsEvent): int64 {.base, discardable.} =
+        return this.frame
+
+when declared(newMotionRectanglesResultsEventHook3):
+    newMotionRectanglesResultsEventHook3 = proc (anyType: JObject, frame: int64, motionRectangles: MotionRectangles): AllBinaryEventObject = newMotionRectanglesResultsEvent(anyType, frame, motionRectangles)
 

@@ -23,6 +23,9 @@ export HealthInterfaceModule
 type
     HealthVisitorInterface* = ref object of JObject
 
+proc newHealthVisitorInterface*(): HealthVisitorInterface = HealthVisitorInterface()
+
+
 
 method visit*(this: HealthVisitorInterface, healthInterface: HealthInterface) {.base.} =
         raise newJException("AbstractMethodError", "visit")

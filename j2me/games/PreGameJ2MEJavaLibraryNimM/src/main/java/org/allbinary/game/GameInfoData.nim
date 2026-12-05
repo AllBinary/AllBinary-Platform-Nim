@@ -31,6 +31,7 @@ proc newGameInfoData*(): GameInfoData
 proc initGameInfoData*(this: GameInfoData)
 proc getInstance*(t: typedesc[GameInfoData]): GameInfoData {.discardable.}
 
+
 var GameInfoData_instanceValue: GameInfoData
 var GameInfoData_instanceSet = false
 proc instance*(t: typedesc[GameInfoData]): GameInfoData =
@@ -38,6 +39,7 @@ proc instance*(t: typedesc[GameInfoData]): GameInfoData =
         GameInfoData_instanceSet = true
         GameInfoData_instanceValue = newGameInfoData()
     GameInfoData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGameInfoData(this: GameInfoData) =
@@ -59,4 +61,10 @@ proc initGameInfoData*(this: GameInfoData) =
 proc newGameInfoData*(): GameInfoData =
     result = GameInfoData()
     initGameInfoData(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInfoData() {.used.} =
+        discard GameInfoData.getInstance()
+        discard GameInfoData.instance
+
 

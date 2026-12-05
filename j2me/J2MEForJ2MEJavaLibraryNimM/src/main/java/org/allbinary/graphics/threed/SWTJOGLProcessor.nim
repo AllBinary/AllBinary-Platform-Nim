@@ -32,26 +32,27 @@ type
 
 proc newSWTJOGLProcessor*(): SWTJOGLProcessor
 proc getInstance*(t: typedesc[SWTJOGLProcessor]): SWTJOGLProcessor {.discardable.}
-method init*(this: SWTJOGLProcessor, display: JObject, comp: JObject) {.base.}
-method isHolderCreated*(this: SWTJOGLProcessor): bool {.base, discardable.}
-method setRenderer*(this: SWTJOGLProcessor, renderer: JObject) {.base.}
-method isJOGL*(this: SWTJOGLProcessor): bool {.base, discardable.}
-method createSurface*(this: SWTJOGLProcessor) {.base.}
-method onSurfaceCreated*(this: SWTJOGLProcessor) {.base.}
-method onSurfaceChangedForEvent*(this: SWTJOGLProcessor, event: JObject) {.base.}
-method onSurfaceChanged*(this: SWTJOGLProcessor) {.base.}
-method onSurfaceChangedWH*(this: SWTJOGLProcessor, width: int32, height: int32) {.base.}
-method addListener*(this: SWTJOGLProcessor) {.base.}
-method addListeners*(this: SWTJOGLProcessor, midlet: MIDlet) {.base.}
+method init*(this: SWTJOGLProcessor, display: JObject, comp: JObject)
+method isHolderCreated*(this: SWTJOGLProcessor): bool {.discardable.}
+method setRenderer*(this: SWTJOGLProcessor, renderer: JObject)
+method isJOGL*(this: SWTJOGLProcessor): bool {.discardable.}
+method createSurface*(this: SWTJOGLProcessor)
+method onSurfaceCreated*(this: SWTJOGLProcessor)
+method onSurfaceChangedForEvent*(this: SWTJOGLProcessor, event: JObject)
+method onSurfaceChanged*(this: SWTJOGLProcessor)
+method onSurfaceChangedWH*(this: SWTJOGLProcessor, width: int32, height: int32)
+method addListener*(this: SWTJOGLProcessor)
+method addListeners*(this: SWTJOGLProcessor, midlet: MIDlet)
 method run*(this: SWTJOGLProcessor)
-method clear*(this: SWTJOGLProcessor) {.base.}
-method setCustom*(this: SWTJOGLProcessor, width: int32, height: int32, ratio: float32) {.base.}
-method setRatioProcessor*(this: SWTJOGLProcessor, ratioProcessor: RatioProcessor) {.base.}
-method isPortraitRatioProcessor*(this: SWTJOGLProcessor): bool {.base, discardable.}
-method charWidth*(this: SWTJOGLProcessor, font: Font, ch: uint16): int32 {.base, discardable.}
-method charsWidth*(this: SWTJOGLProcessor, font: Font, ch: JArray[uint16], offset: int32, length: int32): int32 {.base, discardable.}
-method stringWidth*(this: SWTJOGLProcessor, font: Font, str: string): int32 {.base, discardable.}
-method substringWidth*(this: SWTJOGLProcessor, font: Font, str: string, offset: int32, len: int32): int32 {.base, discardable.}
+method clear*(this: SWTJOGLProcessor)
+method setCustom*(this: SWTJOGLProcessor, width: int32, height: int32, ratio: float32)
+method setRatioProcessor*(this: SWTJOGLProcessor, ratioProcessor: RatioProcessor)
+method isPortraitRatioProcessor*(this: SWTJOGLProcessor): bool {.discardable.}
+method charWidth*(this: SWTJOGLProcessor, font: Font, ch: uint16): int32 {.discardable.}
+method charsWidth*(this: SWTJOGLProcessor, font: Font, ch: JArray[uint16], offset: int32, length: int32): int32 {.discardable.}
+method stringWidth*(this: SWTJOGLProcessor, font: Font, str: string): int32 {.discardable.}
+method substringWidth*(this: SWTJOGLProcessor, font: Font, str: string, offset: int32, len: int32): int32 {.discardable.}
+
 
 var SWTJOGLProcessor_instanceValue: SWTJOGLProcessor
 var SWTJOGLProcessor_instanceSet = false
@@ -60,6 +61,7 @@ proc instance*(t: typedesc[SWTJOGLProcessor]): SWTJOGLProcessor =
         SWTJOGLProcessor_instanceSet = true
         SWTJOGLProcessor_instanceValue = newSWTJOGLProcessor()
     SWTJOGLProcessor_instanceValue
+
 
 proc initSWTJOGLProcessor*(this: SWTJOGLProcessor) =
     discard
@@ -71,63 +73,69 @@ proc newSWTJOGLProcessor*(): SWTJOGLProcessor =
 proc getInstance*(t: typedesc[SWTJOGLProcessor]): SWTJOGLProcessor {.discardable.} =
         return SWTJOGLProcessor.instance
 
-method init*(this: SWTJOGLProcessor, display: JObject, comp: JObject) {.base.} =
+method init*(this: SWTJOGLProcessor, display: JObject, comp: JObject) =
         discard
 
-method isHolderCreated*(this: SWTJOGLProcessor): bool {.base, discardable.} =
+method isHolderCreated*(this: SWTJOGLProcessor): bool {.discardable.} =
         return true
 
-method setRenderer*(this: SWTJOGLProcessor, renderer: JObject) {.base.} =
+method setRenderer*(this: SWTJOGLProcessor, renderer: JObject) =
         discard
 
-method isJOGL*(this: SWTJOGLProcessor): bool {.base, discardable.} =
+method isJOGL*(this: SWTJOGLProcessor): bool {.discardable.} =
         return false
 
-method createSurface*(this: SWTJOGLProcessor) {.base.} =
+method createSurface*(this: SWTJOGLProcessor) =
         discard
 
-method onSurfaceCreated*(this: SWTJOGLProcessor) {.base.} =
+method onSurfaceCreated*(this: SWTJOGLProcessor) =
         discard
 
-method onSurfaceChangedForEvent*(this: SWTJOGLProcessor, event: JObject) {.base.} =
+method onSurfaceChangedForEvent*(this: SWTJOGLProcessor, event: JObject) =
         discard
 
-method onSurfaceChanged*(this: SWTJOGLProcessor) {.base.} =
+method onSurfaceChanged*(this: SWTJOGLProcessor) =
         discard
 
-method onSurfaceChangedWH*(this: SWTJOGLProcessor, width: int32, height: int32) {.base.} =
+method onSurfaceChangedWH*(this: SWTJOGLProcessor, width: int32, height: int32) =
         discard
 
-method addListener*(this: SWTJOGLProcessor) {.base.} =
+method addListener*(this: SWTJOGLProcessor) =
         discard
 
-method addListeners*(this: SWTJOGLProcessor, midlet: MIDlet) {.base.} =
+method addListeners*(this: SWTJOGLProcessor, midlet: MIDlet) =
         discard
 
 method run*(this: SWTJOGLProcessor) =
         discard
 
-method clear*(this: SWTJOGLProcessor) {.base.} =
+method clear*(this: SWTJOGLProcessor) =
         discard
 
-method setCustom*(this: SWTJOGLProcessor, width: int32, height: int32, ratio: float32) {.base.} =
+method setCustom*(this: SWTJOGLProcessor, width: int32, height: int32, ratio: float32) =
         discard
 
-method setRatioProcessor*(this: SWTJOGLProcessor, ratioProcessor: RatioProcessor) {.base.} =
+method setRatioProcessor*(this: SWTJOGLProcessor, ratioProcessor: RatioProcessor) =
         discard
 
-method isPortraitRatioProcessor*(this: SWTJOGLProcessor): bool {.base, discardable.} =
+method isPortraitRatioProcessor*(this: SWTJOGLProcessor): bool {.discardable.} =
         return true
 
-method charWidth*(this: SWTJOGLProcessor, font: Font, ch: uint16): int32 {.base, discardable.} =
+method charWidth*(this: SWTJOGLProcessor, font: Font, ch: uint16): int32 {.discardable.} =
         raise newJException("RuntimeException", "")
 
-method charsWidth*(this: SWTJOGLProcessor, font: Font, ch: JArray[uint16], offset: int32, length: int32): int32 {.base, discardable.} =
+method charsWidth*(this: SWTJOGLProcessor, font: Font, ch: JArray[uint16], offset: int32, length: int32): int32 {.discardable.} =
         raise newJException("RuntimeException", "")
 
-method stringWidth*(this: SWTJOGLProcessor, font: Font, str: string): int32 {.base, discardable.} =
+method stringWidth*(this: SWTJOGLProcessor, font: Font, str: string): int32 {.discardable.} =
         raise newJException("RuntimeException", "")
 
-method substringWidth*(this: SWTJOGLProcessor, font: Font, str: string, offset: int32, len: int32): int32 {.base, discardable.} =
+method substringWidth*(this: SWTJOGLProcessor, font: Font, str: string, offset: int32, len: int32): int32 {.discardable.} =
         raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckSWTJOGLProcessor() {.used.} =
+        discard SWTJOGLProcessor.getInstance()
+        discard SWTJOGLProcessor.instance
+
 

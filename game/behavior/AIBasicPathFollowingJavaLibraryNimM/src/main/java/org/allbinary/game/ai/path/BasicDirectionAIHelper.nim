@@ -1,95 +1,111 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ai.path
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/direction/Direction as DirectionModule
+export DirectionModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
 
-import math
+type
+    BasicDirectionAIHelper* = ref object of JObject
+        name*: string
+        angleInfo*: AngleInfo
+
+proc newBasicDirectionAIHelper*(name: string, angleInfo: AngleInfo): BasicDirectionAIHelper
+proc initBasicDirectionAIHelper*(this: BasicDirectionAIHelper, name: string, angleInfo: AngleInfo)
+method turnAI*(this: BasicDirectionAIHelper, frame: int32): int32 {.base, discardable.}
+method getAIKeyPressed*(this: BasicDirectionAIHelper, frame: int32): int32 {.base, discardable.}
+method getAIKeyPressedFromDirection*(this: BasicDirectionAIHelper, geographicMapDirectionData: Direction): int32 {.base, discardable.}
+method getAngleInfoP*(this: BasicDirectionAIHelper): AngleInfo {.base, discardable.}
+method getName*(this: BasicDirectionAIHelper): string {.base, discardable.}
+
+import javax/microedition/lcdui/Canvas as CanvasModule
+export CanvasModule
+import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
+export DirectionFactoryModule
+import org/allbinary/math/AngleIncrementInfo as AngleIncrementInfoModule
+export AngleIncrementInfoModule
 
 
-class BasicDirectionAIHelper:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        self.name: str = None
-        self.angleInfo: AngleInfo = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicDirectionAIHelper(this: BasicDirectionAIHelper) =
     
-
-    def __init__(self, name: str, angleInfo: AngleInfo) -> None:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        self._init_fields()
-        self.name = name
-        self.angleInfo = angleInfo
     
+    discard
 
-    def turnAI(self, frame: int) -> int:
-        from javax.microedition.lcdui.Canvas import Canvas
-        keyDirection: int = -1
-        directionAngle: int = self.angleInfo.getAngleIncrementInfo().getFrameAngle(frame)
-        angle: int = self.angleInfo.getAngle()
-        degrees: int = abs(directionAngle - angle)
+proc initBasicDirectionAIHelper*(this: BasicDirectionAIHelper, name: string, angleInfo: AngleInfo) =
+        this.initFieldsBasicDirectionAIHelper()
+        this.name = name
+        this.angleInfo = angleInfo
+
+proc newBasicDirectionAIHelper*(name: string, angleInfo: AngleInfo): BasicDirectionAIHelper =
+    result = BasicDirectionAIHelper()
+    initBasicDirectionAIHelper(result, name, angleInfo)
+
+method turnAI*(this: BasicDirectionAIHelper, frame: int32): int32 {.base, discardable.} =
+        var keyDirection: int32 = -1
+        let directionAngle: int32 = this.angleInfo.getAngleIncrementInfo().getFrameAngle(frame)
+        let angle: int16 = this.angleInfo.getAngle()
+        let degrees: int32 = abs(directionAngle -% int32(angle))
         if degrees < 180:
-            if angle > directionAngle:
+            if int32(angle) > directionAngle:
                 keyDirection = Canvas.LEFT
-            elif angle < directionAngle:
+                discard
+            elif int32(angle) < directionAngle:
                 keyDirection = Canvas.RIGHT
         else:
-            if angle > directionAngle:
+            if int32(angle) > directionAngle:
                 keyDirection = Canvas.RIGHT
-            elif angle < directionAngle:
+                discard
+            elif int32(angle) < directionAngle:
                 keyDirection = Canvas.LEFT
         return keyDirection
-    
 
-    def getAIKeyPressed(self, frame: int) -> int:
-        from javax.microedition.lcdui.Canvas import Canvas
-        angle: int = ((int(self.angleInfo.getAngleIncrementInfo().getFrameAngle(int(frame))) + 32768) % 65536 - 32768)
-        if self.angleInfo.getAngle() != angle:
-            return self.turnAI(int(frame))
+method getAIKeyPressed*(this: BasicDirectionAIHelper, frame: int32): int32 {.base, discardable.} =
+        let angle: int16 = jToInt16(this.angleInfo.getAngleIncrementInfo().getFrameAngle(frame.intValue()))
+        if this.angleInfo.getAngle() != angle:
+            return this.turnAI(frame.intValue())
         else:
             return Canvas.UP
-    
 
-    def getAIKeyPressedFromDirection(self, geographicMapDirectionData: Direction) -> int:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.math.AngleIncrementInfo import AngleIncrementInfo
-        keyDirection: int = -1
-        angleIncrementInfo: AngleIncrementInfo = self.angleInfo.getAngleIncrementInfo()
-        directionFactory: DirectionFactory = DirectionFactory.getInstance()
-        if geographicMapDirectionData == directionFactory.DOWN:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.DOWN_FRAME)
-        elif geographicMapDirectionData == directionFactory.UP:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.UP_FRAME)
-        elif geographicMapDirectionData == directionFactory.LEFT:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.LEFT_FRAME)
-        elif geographicMapDirectionData == directionFactory.RIGHT:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.RIGHT_FRAME)
+method getAIKeyPressedFromDirection*(this: BasicDirectionAIHelper, geographicMapDirectionData: Direction): int32 {.base, discardable.} =
+        var keyDirection: int32 = -1
+        let angleIncrementInfo: AngleIncrementInfo = this.angleInfo.getAngleIncrementInfo()
+        let directionFactory: DirectionFactory = DirectionFactory.getInstance()
+        if (jSame(geographicMapDirectionData, directionFactory.DOWN)):
+            keyDirection = this.getAIKeyPressed(angleIncrementInfo.DOWN_FRAME)
+            discard
+        elif (jSame(geographicMapDirectionData, directionFactory.UP)):
+            keyDirection = this.getAIKeyPressed(angleIncrementInfo.UP_FRAME)
+            discard
+        elif (jSame(geographicMapDirectionData, directionFactory.LEFT)):
+            keyDirection = this.getAIKeyPressed(angleIncrementInfo.LEFT_FRAME)
+            discard
+        elif (jSame(geographicMapDirectionData, directionFactory.RIGHT)):
+            keyDirection = this.getAIKeyPressed(angleIncrementInfo.RIGHT_FRAME)
         return keyDirection
-    
 
-    def getAngleInfoP(self) -> AngleInfo:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        return self.angleInfo
-    
+method getAngleInfoP*(this: BasicDirectionAIHelper): AngleInfo {.base, discardable.} =
+        return this.angleInfo
 
-    def getName(self) -> str:
-        return self.name
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.math.AngleIncrementInfo import AngleIncrementInfo
-# from org.allbinary.math.AngleInfo import AngleInfo
-
+method getName*(this: BasicDirectionAIHelper): string {.base, discardable.} =
+        return this.name
 

@@ -26,6 +26,7 @@ type
 
 proc newFullScreenPaintableFactory*(): FullScreenPaintableFactory
 proc getInstance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFactory {.discardable.}
+
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
 export NullPaintableModule
 
@@ -36,6 +37,7 @@ proc instance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFact
         FullScreenPaintableFactory_instanceSet = true
         FullScreenPaintableFactory_instanceValue = newFullScreenPaintableFactory()
     FullScreenPaintableFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFullScreenPaintableFactory(this: FullScreenPaintableFactory) =
@@ -51,4 +53,10 @@ proc newFullScreenPaintableFactory*(): FullScreenPaintableFactory =
 
 proc getInstance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFactory {.discardable.} =
         return FullScreenPaintableFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckFullScreenPaintableFactory() {.used.} =
+        discard FullScreenPaintableFactory.getInstance()
+        discard FullScreenPaintableFactory.instance
+
 

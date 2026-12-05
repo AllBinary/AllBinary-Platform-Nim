@@ -39,6 +39,7 @@ method getHelpPaintableInterface*(this: BasicGameDemoPaintable): Paintable {.bas
 method setCurrentStatePaintable*(this: BasicGameDemoPaintable, currentStatePaintable: Paintable) {.base.}
 method getCurrentStatePaintable*(this: BasicGameDemoPaintable): Paintable {.base, discardable.}
 method getMainDemoStatePaintable*(this: BasicGameDemoPaintable): Paintable {.base, discardable.}
+
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
 export NullPaintableModule
 
@@ -66,8 +67,10 @@ proc newBasicGameDemoPaintable*(mainDemoStatePaintable: Paintable, ownershipPain
 method setState*(this: BasicGameDemoPaintable, state: int32) =
         if state == 0:
             this.setCurrentStatePaintable(this.getMainDemoStatePaintable())
+            discard
         elif state == 1:
             this.setCurrentStatePaintable(this.helpPaintableInterface)
+            discard
         else:
             this.setCurrentStatePaintable(this.ownershipPaintable)
 

@@ -84,3 +84,8 @@ method hasType*(this: BasicPlatormGeographicMapCellType, `type`: int32): bool {.
                     return true
         return false
 
+when defined(jStaticCheck):
+    proc jStaticCheckBasicPlatormGeographicMapCellType() {.used.} =
+        discard BasicPlatormGeographicMapCellType.createType(default(int32))
+
+

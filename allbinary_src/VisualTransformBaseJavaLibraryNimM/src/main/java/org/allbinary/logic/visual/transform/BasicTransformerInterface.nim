@@ -1,54 +1,49 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface as CompositeTransformInfoInterfaceModule
+export CompositeTransformInfoInterfaceModule
 
-from org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface import CompositeTransformInfoInterface
+type
+    BasicTransformerInterface* = ref object of CompositeTransformInfoInterface
+
+proc newBasicTransformerInterface*(): BasicTransformerInterface = BasicTransformerInterface()
 
 
-# Java interface
-class BasicTransformerInterface(CompositeTransformInfoInterface):
-    
 
-    def setInputStream(self, inputStream: InputStream) -> None:
-        from java.io.InputStream import InputStream
-        raise NotImplementedError()
-    
+method setInputStream*(this: BasicTransformerInterface, inputStream: InputStream) {.base.} =
+        raise newJException("AbstractMethodError", "setInputStream")
 
-    def setURIResolver(self, uriResolver: URIResolver) -> None:
-        raise NotImplementedError()
-    
+method setURIResolver*(this: BasicTransformerInterface, uriResolver: URIResolver) {.base.} =
+        raise newJException("AbstractMethodError", "setURIResolver")
 
-    def getStreamSource(self) -> StreamSource:
-        raise NotImplementedError()
-    
+method getStreamSource*(this: BasicTransformerInterface): StreamSource {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getStreamSource")
 
-    def getInputStream(self) -> InputStream:
-        from java.io.InputStream import InputStream
-        raise NotImplementedError()
-    
+method getInputStream*(this: BasicTransformerInterface): InputStream {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInputStream")
 
-    def getURIResolver(self) -> URIResolver:
-        raise NotImplementedError()
-    
+method getURIResolver*(this: BasicTransformerInterface): URIResolver {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getURIResolver")
 
-    # throws Exception
-    def translate(self, xmlDocumentStr: str) -> str:
-        raise NotImplementedError()
-# from java.io.InputStream import InputStream
-# from javax.xml.transform.URIResolver import URIResolver
-# from javax.xml.transform.stream.StreamSource import StreamSource
-
+method translate*(this: BasicTransformerInterface, xmlDocumentStr: string): string {.base, discardable.} =
+        raise newJException("AbstractMethodError", "translate")
 

@@ -1,144 +1,151 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.module.osgi
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/osgi/framework/BundleActivator as BundleActivatorModule
+export BundleActivatorModule
+import org/osgi/framework/BundleContext as BundleContextModule
+export BundleContextModule
+import org/osgi/framework/ServiceFactory as ServiceFactoryModule
+export ServiceFactoryModule
+import bundle/input/automation/module/configuration/InputAutomationConfigurationModuleChangeListener as InputAutomationConfigurationModuleChangeListenerModule
+export InputAutomationConfigurationModuleChangeListenerModule
+import org/allbinary/input/automation/module/InputAutomationModuleFactoryInterface as InputAutomationModuleFactoryInterfaceModule
+export InputAutomationModuleFactoryInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from org.osgi.framework.BundleActivator import BundleActivator
+type
+    InputAutomationModuleBundleActivator* = ref object of BundleActivator
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        inputAutomationModuleInterface*: JArray[InputAutomationModuleFactoryInterface]
+        serviceFactory*: ServiceFactory
+
+proc newInputAutomationModuleBundleActivator*(): InputAutomationModuleBundleActivator
+proc initInputAutomationModuleBundleActivator*(this: InputAutomationModuleBundleActivator)
+method init*(this: InputAutomationModuleBundleActivator) {.base.}
+method getInputAutomationConfigurationModuleChangeListener*(this: InputAutomationModuleBundleActivator, context: BundleContext): InputAutomationConfigurationModuleChangeListener {.base, discardable.}
+method addModules*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.}
+method registerAsService*(this: InputAutomationModuleBundleActivator, bundleContext: BundleContext) {.base.}
+method removeModules*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.}
+method start*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.}
+method stop*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.}
+method getInputAutomationModuleInterface*(this: InputAutomationModuleBundleActivator): JArray[InputAutomationModuleFactoryInterface] {.base, discardable.}
+method setInputAutomationModuleInterface*(this: InputAutomationModuleBundleActivator, inputAutomationModuleInterface: JArray[InputAutomationModuleFactoryInterface]) {.base.}
+method getServiceFactory*(this: InputAutomationModuleBundleActivator): JObject {.base, discardable.}
+method setServiceFactory*(this: InputAutomationModuleBundleActivator, serviceObject: ServiceFactory) {.base.}
+
+import org/osgi/framework/ServiceReference as ServiceReferenceModule
+export ServiceReferenceModule
+import bundle/input/automation/module/InputAutomationModuleServiceInterface as InputAutomationModuleServiceInterfaceModule
+export InputAutomationModuleServiceInterfaceModule
+import org/allbinary/input/automation/configuration/InputAutomationConfigurationModuleChangeEvent as InputAutomationConfigurationModuleChangeEventModule
+export InputAutomationConfigurationModuleChangeEventModule
+import org/allbinary/input/automation/configuration/InputAutomationConfigurationUtil as InputAutomationConfigurationUtilModule
+export InputAutomationConfigurationUtilModule
+import org/allbinary/osgi/OSGIActivatorUtil as OSGIActivatorUtilModule
+export OSGIActivatorUtilModule
 
 
-class InputAutomationModuleBundleActivator(BundleActivator):
-
-    def _init_fields(self) -> None:
-        from org.osgi.framework.ServiceFactory import ServiceFactory
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.inputAutomationModuleInterface: list[InputAutomationModuleFactoryInterface] = None
-        self.serviceFactory: ServiceFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsInputAutomationModuleBundleActivator(this: InputAutomationModuleBundleActivator) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self) -> None:
-        self._init_fields()
-        self.init()
     
+    discard
 
-    # throws Exception
-    def init(self) -> None:
-        raise RuntimeError()
-    
+proc initInputAutomationModuleBundleActivator*(this: InputAutomationModuleBundleActivator) =
+        this.initFieldsInputAutomationModuleBundleActivator()
+        this.init()
 
-    # throws Exception
-    def getInputAutomationConfigurationModuleChangeListener(self, context: BundleContext) -> InputAutomationConfigurationModuleChangeListener:
-        from org.osgi.framework.BundleContext import BundleContext
-        from org.osgi.framework.ServiceReference import ServiceReference
-        from bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
-        serviceReference: ServiceReference = context.getServiceReference(InputAutomationConfigurationModuleChangeListener.getName())
-        if serviceReference is not None:
-            inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = context.getService(serviceReference)
-            if inputAutomationConfigurationModuleChangeListener is None:
-                raise Exception("No Service For ServiceReference")
+proc newInputAutomationModuleBundleActivator*(): InputAutomationModuleBundleActivator =
+    result = InputAutomationModuleBundleActivator()
+    initInputAutomationModuleBundleActivator(result)
+
+method init*(this: InputAutomationModuleBundleActivator) {.base.} =
+        raise newJException("RuntimeException", "")
+
+method getInputAutomationConfigurationModuleChangeListener*(this: InputAutomationModuleBundleActivator, context: BundleContext): InputAutomationConfigurationModuleChangeListener {.base, discardable.} =
+        var serviceReference: ServiceReference = context.getServiceReference("InputAutomationConfigurationModuleChangeListener".getName())
+        if (not jIsNil(serviceReference)):
+            var inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = InputAutomationConfigurationModuleChangeListener(JObject(context.getService(serviceReference)))
+            if (jIsNil(inputAutomationConfigurationModuleChangeListener)):
+                raise newJException("Exception", "No Service For ServiceReference")
             return inputAutomationConfigurationModuleChangeListener
         else:
-            self.logUtil.putF("No ServiceReference: " + InputAutomationConfigurationModuleChangeListener.getName(), self, "addModules")
-            return None
-    
+            this.logUtil.putF(jstr("No ServiceReference: ") & jstr("InputAutomationConfigurationModuleChangeListener".getName()), this, "addModules")
+            return nil
 
-    def addModules(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil import InputAutomationConfigurationUtil
+method addModules*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "addModules")
-            inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = self.getInputAutomationConfigurationModuleChangeListener(context)
-            if inputAutomationConfigurationModuleChangeListener is not None:
-                for index in range(0, len(self.getInputAutomationModuleInterface())):
-                    inputAutomationConfigurationModuleChangeEvent: InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(self.getInputAutomationModuleInterface()[index])
-                    inputAutomationConfigurationModuleChangeListener.onAdd(inputAutomationConfigurationModuleChangeEvent)
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION, self, "addModules")
-    
+            this.logUtil.putF(this.commonStrings.START, this, "addModules")
+            var inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = this.getInputAutomationConfigurationModuleChangeListener(context)
+            if (not jIsNil(inputAutomationConfigurationModuleChangeListener)):
+                block:
+                    var index: int32 = 0
+                    while index < this.getInputAutomationModuleInterface().length:
+                        defer: index = index +% 1
+                        var inputAutomationConfigurationModuleChangeEvent: InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(this.getInputAutomationModuleInterface()[index])
+                        inputAutomationConfigurationModuleChangeListener.onAdd(inputAutomationConfigurationModuleChangeEvent)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(this.commonStrings.EXCEPTION, this, "addModules")
 
-    # throws Exception
-    def registerAsService(self, bundleContext: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.module.InputAutomationModuleServiceInterface import InputAutomationModuleServiceInterface
-        from org.allbinary.osgi.OSGIActivatorUtil import OSGIActivatorUtil
-        OSGIActivatorUtil.registerAsService(bundleContext, self.getServiceFactory(), InputAutomationModuleServiceInterface.getName())
-    
+method registerAsService*(this: InputAutomationModuleBundleActivator, bundleContext: BundleContext) {.base.} =
+        OSGIActivatorUtil.registerAsService(bundleContext, this.getServiceFactory(), "InputAutomationModuleServiceInterface".getName())
 
-    def removeModules(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        from bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
-        from org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil import InputAutomationConfigurationUtil
+method removeModules*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "removeModules")
-            inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = self.getInputAutomationConfigurationModuleChangeListener(context)
-            if inputAutomationConfigurationModuleChangeListener is not None:
-                for index in range(0, len(self.getInputAutomationModuleInterface())):
-                    inputAutomationConfigurationModuleChangeEvent: InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(self.getInputAutomationModuleInterface()[index])
-                    inputAutomationConfigurationModuleChangeListener.onRemove(inputAutomationConfigurationModuleChangeEvent)
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION, self, "removeModules")
-    
+            this.logUtil.putF(this.commonStrings.START, this, "removeModules")
+            var inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = this.getInputAutomationConfigurationModuleChangeListener(context)
+            if (not jIsNil(inputAutomationConfigurationModuleChangeListener)):
+                block:
+                    var index: int32 = 0
+                    while index < this.getInputAutomationModuleInterface().length:
+                        defer: index = index +% 1
+                        var inputAutomationConfigurationModuleChangeEvent: InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(this.getInputAutomationModuleInterface()[index])
+                        inputAutomationConfigurationModuleChangeListener.onRemove(inputAutomationConfigurationModuleChangeEvent)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(this.commonStrings.EXCEPTION, this, "removeModules")
 
-    # throws Exception
-    def start(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.START)
-        self.addModules(context)
-        self.registerAsService(context)
-    
+method start*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START)
+        this.addModules(context)
+        this.registerAsService(context)
 
-    # throws Exception
-    def stop(self, context: BundleContext) -> None:
-        from org.osgi.framework.BundleContext import BundleContext
-        self.logUtil.putF(self.commonStrings.START, self, "stop")
-        self.removeModules(context)
-    
+method stop*(this: InputAutomationModuleBundleActivator, context: BundleContext) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, "stop")
+        this.removeModules(context)
 
-    def getInputAutomationModuleInterface(self) -> list[InputAutomationModuleFactoryInterface]:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        return self.inputAutomationModuleInterface
-    
+method getInputAutomationModuleInterface*(this: InputAutomationModuleBundleActivator): JArray[InputAutomationModuleFactoryInterface] {.base, discardable.} =
+        return this.inputAutomationModuleInterface
 
-    def setInputAutomationModuleInterface(self, inputAutomationModuleInterface: list[InputAutomationModuleFactoryInterface]) -> None:
-        from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-        self.inputAutomationModuleInterface = inputAutomationModuleInterface
-    
+method setInputAutomationModuleInterface*(this: InputAutomationModuleBundleActivator, inputAutomationModuleInterface: JArray[InputAutomationModuleFactoryInterface]) {.base.} =
+        this.inputAutomationModuleInterface = inputAutomationModuleInterface
 
-    def getServiceFactory(self) -> object:
-        return self.serviceFactory
-    
+method getServiceFactory*(this: InputAutomationModuleBundleActivator): JObject {.base, discardable.} =
+        return this.serviceFactory
 
-    def setServiceFactory(self, serviceObject: ServiceFactory) -> None:
-        from org.osgi.framework.ServiceFactory import ServiceFactory
-        self.serviceFactory = serviceObject
-# from org.osgi.framework.BundleContext import BundleContext
-# from org.osgi.framework.ServiceFactory import ServiceFactory
-# from org.osgi.framework.ServiceReference import ServiceReference
-# from bundle.input.automation.module.InputAutomationModuleServiceInterface import InputAutomationModuleServiceInterface
-# from bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener import InputAutomationConfigurationModuleChangeListener
-# from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
-# from org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil import InputAutomationConfigurationUtil
-# from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.osgi.OSGIActivatorUtil import OSGIActivatorUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method setServiceFactory*(this: InputAutomationModuleBundleActivator, serviceObject: ServiceFactory) {.base.} =
+        this.serviceFactory = serviceObject
 

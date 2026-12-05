@@ -24,6 +24,7 @@ type
 proc newSynchObject*(): SynchObject
 
 
+
 proc initSynchObject*(this: SynchObject) =
     discard
 

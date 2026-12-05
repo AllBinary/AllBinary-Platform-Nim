@@ -30,6 +30,7 @@ method isLoaded*(this: RendererStateFactory): bool {.base, discardable.}
 method setSurfaceChanged*(this: RendererStateFactory, initialized: bool) {.base.}
 method isSurfaceChanged*(this: RendererStateFactory): bool {.base, discardable.}
 
+
 var RendererStateFactory_instanceValue: RendererStateFactory
 var RendererStateFactory_instanceSet = false
 proc instance*(t: typedesc[RendererStateFactory]): RendererStateFactory =
@@ -37,6 +38,7 @@ proc instance*(t: typedesc[RendererStateFactory]): RendererStateFactory =
         RendererStateFactory_instanceSet = true
         RendererStateFactory_instanceValue = newRendererStateFactory()
     RendererStateFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsRendererStateFactory(this: RendererStateFactory) =
@@ -65,4 +67,10 @@ method setSurfaceChanged*(this: RendererStateFactory, initialized: bool) {.base.
 
 method isSurfaceChanged*(this: RendererStateFactory): bool {.base, discardable.} =
         return this.surfaceChanged
+
+when defined(jStaticCheck):
+    proc jStaticCheckRendererStateFactory() {.used.} =
+        discard RendererStateFactory.getInstance()
+        discard RendererStateFactory.instance
+
 

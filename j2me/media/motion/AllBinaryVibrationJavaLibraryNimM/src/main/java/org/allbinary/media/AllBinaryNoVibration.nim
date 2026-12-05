@@ -26,6 +26,7 @@ type
 proc newAllBinaryNoVibration*(): AllBinaryNoVibration
 method vibrate*(this: AllBinaryNoVibration, duration: int32, `type`: int32, volume: int32)
 
+
 var AllBinaryNoVibration_NO_VIBRATIONValue: AllBinaryVibrationME
 var AllBinaryNoVibration_NO_VIBRATIONSet = false
 proc NO_VIBRATION*(t: typedesc[AllBinaryNoVibration]): AllBinaryVibrationME =
@@ -37,6 +38,7 @@ proc `NO_VIBRATION=`*(t: typedesc[AllBinaryNoVibration], value: AllBinaryVibrati
     AllBinaryNoVibration_NO_VIBRATIONSet = true
     AllBinaryNoVibration_NO_VIBRATIONValue = value
 
+
 proc initAllBinaryNoVibration*(this: AllBinaryNoVibration) =
     initAllBinaryVibrationME(this)
 
@@ -46,6 +48,11 @@ proc newAllBinaryNoVibration*(): AllBinaryNoVibration =
 
 method vibrate*(this: AllBinaryNoVibration, duration: int32, `type`: int32, volume: int32) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckAllBinaryNoVibration() {.used.} =
+        discard AllBinaryNoVibration.NO_VIBRATION
+
 
 when declared(newAllBinaryNoVibrationHook0):
     newAllBinaryNoVibrationHook0 = proc (): AllBinaryVibrationME = newAllBinaryNoVibration()

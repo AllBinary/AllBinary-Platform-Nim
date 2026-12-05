@@ -53,6 +53,7 @@ method isOverXYMaxVelocity*(this: VelocityProperties, maxVelocity: int32): bool 
 method setVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, otherAngle: int32)
 method addVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, otherAngle: int32)
 
+
 var VelocityProperties_NULL_VELOCITY_PROPERTIESValue: VelocityProperties
 var VelocityProperties_NULL_VELOCITY_PROPERTIESSet = false
 proc NULL_VELOCITY_PROPERTIES*(t: typedesc[VelocityProperties]): VelocityProperties =
@@ -60,6 +61,7 @@ proc NULL_VELOCITY_PROPERTIES*(t: typedesc[VelocityProperties]): VelocityPropert
         VelocityProperties_NULL_VELOCITY_PROPERTIESSet = true
         VelocityProperties_NULL_VELOCITY_PROPERTIESValue = newVelocityProperties(0, 0)
     VelocityProperties_NULL_VELOCITY_PROPERTIESValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsVelocityProperties(this: VelocityProperties) =
@@ -157,6 +159,11 @@ method setVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, o
 method addVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, otherAngle: int32) =
         jSuperStatement(procCall BasicVelocityProperties(this).addVelocityi(magnitude, angle, otherAngle))
         this.limitXYToForwardAndReverseMaxVelocity()
+
+when defined(jStaticCheck):
+    proc jStaticCheckVelocityProperties() {.used.} =
+        discard VelocityProperties.NULL_VELOCITY_PROPERTIES
+
 
 when declared(newVelocityPropertiesHook2):
     newVelocityPropertiesHook2 = proc (maxForwardVelocity: int32, maxReverseVelocity: int32): BasicVelocityProperties = newVelocityProperties(maxForwardVelocity, maxReverseVelocity)

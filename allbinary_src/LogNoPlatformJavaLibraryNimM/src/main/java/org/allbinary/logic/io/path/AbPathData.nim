@@ -32,6 +32,7 @@ method getExtensionWithDot*(this: AbPathData, filePath: string): string {.base, 
 method getExtension*(this: AbPathData, filePath: string): string {.base, discardable.}
 method getNameFromPath*(this: AbPathData, path: string): string {.base, discardable.}
 method removeNameFromPath*(this: AbPathData, path: string): string {.base, discardable.}
+
 import org/allbinary/logic/io/file/FilePathData as FilePathDataModule
 export FilePathDataModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[AbPathData]): AbPathData =
         AbPathData_instanceSet = true
         AbPathData_instanceValue = newAbPathData()
     AbPathData_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsAbPathData(this: AbPathData) =
@@ -112,4 +114,10 @@ method removeNameFromPath*(this: AbPathData, path: string): string {.base, disca
         else:
             var pathWithoutName: string = jSubstring(path, 0, endIndex)
             return pathWithoutName
+
+when defined(jStaticCheck):
+    proc jStaticCheckAbPathData() {.used.} =
+        discard AbPathData.getInstance()
+        discard AbPathData.instance
+
 

@@ -27,6 +27,7 @@ type
 
 proc newBasicBuildGameInitializerFactory*(): BasicBuildGameInitializerFactory
 method getInstance*(this: BasicBuildGameInitializerFactory): GameInitializationInterface {.discardable.}
+
 import org/allbinary/game/init/BaseGameInitialization as BaseGameInitializationModule
 export BaseGameInitializationModule
 
@@ -41,6 +42,7 @@ proc `NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY=`*(t: typedesc[BasicBuildGameInit
     BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYSet = true
     BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue = value
 
+
 proc initBasicBuildGameInitializerFactory*(this: BasicBuildGameInitializerFactory) =
     discard
 
@@ -50,4 +52,9 @@ proc newBasicBuildGameInitializerFactory*(): BasicBuildGameInitializerFactory =
 
 method getInstance*(this: BasicBuildGameInitializerFactory): GameInitializationInterface {.discardable.} =
         return BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicBuildGameInitializerFactory() {.used.} =
+        discard BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
+
 

@@ -32,6 +32,7 @@ proc initJ2MEGameInputMapping*(this: J2MEGameInputMapping)
 method init*(this: J2MEGameInputMapping, abeClientInformation: AbeClientInformationInterface)
 method isDelete*(this: J2MEGameInputMapping, input: Input): bool {.discardable.}
 method isSystemInput*(this: J2MEGameInputMapping, input: Input): bool {.discardable.}
+
 import org/allbinary/game/configuration/persistance/GamePersistanceStrings as GamePersistanceStringsModule
 export GamePersistanceStringsModule
 import org/allbinary/game/input/J2MEKeyFactory as J2MEKeyFactoryModule

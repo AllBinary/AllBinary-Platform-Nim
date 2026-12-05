@@ -34,6 +34,7 @@ type
 proc newOscillateVelocityMovement*(speedBasicDecimal: BasicDecimal, oscillateMin: int32, oscillateMax: int32): OscillateVelocityMovement
 proc initOscillateVelocityMovement*(this: OscillateVelocityMovement, speedBasicDecimal: BasicDecimal, oscillateMin: int32, oscillateMax: int32)
 method process*(this: OscillateVelocityMovement, layer: AllBinaryGameLayer)
+
 import org/allbinary/game/physics/velocity/VelocityProperties as VelocityPropertiesModule
 export VelocityPropertiesModule
 
@@ -60,11 +61,13 @@ method process*(this: OscillateVelocityMovement, layer: AllBinaryGameLayer) =
         jSuperStatement(procCall BasicConstantVelocityMovement(this).process(layer))
         if this.oscillate < this.oscillateMin:
             this.oscillatePositive = true
+            discard
         elif this.oscillate > this.oscillateMax:
             this.oscillatePositive = false
         if this.oscillatePositive:
             this.oscillate = this.oscillate +% 1
             this.getVelocityProperties().getVelocityXBasicDecimalP().addint(2000)
+            discard
         else:
             this.oscillate = this.oscillate -% 1
             this.getVelocityProperties().getVelocityXBasicDecimalP().subtractint(2000)

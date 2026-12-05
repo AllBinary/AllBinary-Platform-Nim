@@ -37,6 +37,7 @@ proc newTextFieldItemValidator*(textFieldItem: ABTextFieldItem, min: int32, max:
 proc initTextFieldItemValidator*(this: TextFieldItemValidator, textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool)
 method isValid*(this: TextFieldItemValidator): bool {.discardable.}
 method toList*(this: TextFieldItemValidator): BasicArrayList {.discardable.}
+
 import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
 export BooleanFactoryModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -67,17 +68,18 @@ proc newTextFieldItemValidator*(textFieldItem: ABTextFieldItem, min: int32, max:
 
 method isValid*(this: TextFieldItemValidator): bool {.discardable.} =
         var booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-        var `result`: bool = booleanFactory.TRUE
+        var jresult: bool = booleanFactory.TRUE
         let string: string = this.textFieldItem.getString()
         var textLength: int32 = jLength(string)
         if (textLength == 0 and this.allowOnEmpty) or textLength > this.min and textLength < this.max:
             discard
         else:
             if textLength < this.min:
-                `result` = booleanFactory.FALSE
+                jresult = booleanFactory.FALSE
+                discard
             elif textLength > this.max:
-                `result` = booleanFactory.FALSE
-        return `result`
+                jresult = booleanFactory.FALSE
+        return jresult
 
 method toList*(this: TextFieldItemValidator): BasicArrayList {.discardable.} =
         let list: BasicArrayList = newBasicArrayListD()
@@ -90,6 +92,7 @@ method toList*(this: TextFieldItemValidator): BasicArrayList {.discardable.} =
             let name: string = jSubstring(label, 0, jLength(label) -% 2)
             if textLength < this.min:
                 list.add(newStringMaker().append(name).append(" is to short").toString())
+                discard
             elif textLength > this.max:
                 list.add(newStringMaker().append(name).append(" is to long").toString())
         return list

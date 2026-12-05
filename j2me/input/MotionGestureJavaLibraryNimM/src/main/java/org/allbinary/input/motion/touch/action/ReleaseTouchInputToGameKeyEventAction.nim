@@ -30,6 +30,7 @@ proc newReleaseTouchInputToGameKeyEventAction*(): ReleaseTouchInputToGameKeyEven
 proc initReleaseTouchInputToGameKeyEventAction*(this: ReleaseTouchInputToGameKeyEventAction)
 proc getInstance*(t: typedesc[ReleaseTouchInputToGameKeyEventAction]): GameKeyCompleteMotionGestureInputEvent {.discardable.}
 method update*(this: ReleaseTouchInputToGameKeyEventAction)
+
 import org/allbinary/game/input/GameKeyFactory as GameKeyFactoryModule
 export GameKeyFactoryModule
 import org/allbinary/game/input/PlatformInputMappingFactory as PlatformInputMappingFactoryModule
@@ -53,6 +54,7 @@ proc instance*(t: typedesc[ReleaseTouchInputToGameKeyEventAction]): JObject =
 proc `instance=`*(t: typedesc[ReleaseTouchInputToGameKeyEventAction], value: JObject) =
     ReleaseTouchInputToGameKeyEventAction_instanceSet = true
     ReleaseTouchInputToGameKeyEventAction_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsReleaseTouchInputToGameKeyEventAction(this: ReleaseTouchInputToGameKeyEventAction) =
@@ -81,6 +83,12 @@ proc newReleaseTouchInputToGameKeyEventAction*(): ReleaseTouchInputToGameKeyEven
 
 method update*(this: ReleaseTouchInputToGameKeyEventAction) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckReleaseTouchInputToGameKeyEventAction() {.used.} =
+        discard ReleaseTouchInputToGameKeyEventAction.getInstance()
+        discard ReleaseTouchInputToGameKeyEventAction.instance
+
 
 when declared(newReleaseTouchInputToGameKeyEventActionHook0):
     newReleaseTouchInputToGameKeyEventActionHook0 = proc (): GameKeyCompleteMotionGestureInputEvent = newReleaseTouchInputToGameKeyEventAction()

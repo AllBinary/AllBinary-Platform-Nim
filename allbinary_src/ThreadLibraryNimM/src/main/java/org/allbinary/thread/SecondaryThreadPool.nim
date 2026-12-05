@@ -34,6 +34,7 @@ proc getInstance*(t: typedesc[SecondaryThreadPool]): ThreadPool {.discardable.}
 method runTask*(this: SecondaryThreadPool, task: Runnable)
 method startTask*(this: SecondaryThreadPool, task: Runnable)
 method completedTask*(this: SecondaryThreadPool, task: Runnable)
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[SecondaryThreadPool]): ThreadPool =
         SecondaryThreadPool_instanceSet = true
         SecondaryThreadPool_instanceValue = newSecondaryThreadPool("Secondary", 1, ThreadPool.NORMAL_PRIORITY)
     SecondaryThreadPool_instanceValue
+
 
 proc getInstance*(t: typedesc[SecondaryThreadPool]): ThreadPool {.discardable.} =
         return SecondaryThreadPool.instance
@@ -66,6 +68,12 @@ method startTask*(this: SecondaryThreadPool, task: Runnable) =
 
 method completedTask*(this: SecondaryThreadPool, task: Runnable) =
         this.logUtil.putF(newStringMaker().append(this.threadPoolStrings.COMPLETE_TASK).append(StringUtil.getInstance().toString(task)).appendlong(jCurrentTimeMillis()).toString(), this, this.commonStrings.RUN)
+
+when defined(jStaticCheck):
+    proc jStaticCheckSecondaryThreadPool() {.used.} =
+        discard SecondaryThreadPool.getInstance()
+        discard SecondaryThreadPool.instance
+
 
 when declared(newSecondaryThreadPoolHook3):
     newSecondaryThreadPoolHook3 = proc (poolName: string, numThreads: int32, priority: int32): ThreadPool = newSecondaryThreadPool(poolName, numThreads, priority)

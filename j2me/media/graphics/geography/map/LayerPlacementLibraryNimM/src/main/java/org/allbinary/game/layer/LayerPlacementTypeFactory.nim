@@ -32,6 +32,7 @@ type
 
 proc newLayerPlacementTypeFactory*(): LayerPlacementTypeFactory
 proc getInstance*(t: typedesc[LayerPlacementTypeFactory]): LayerPlacementTypeFactory {.discardable.}
+
 import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
 export DirectionFactoryModule
 
@@ -42,6 +43,7 @@ proc instance*(t: typedesc[LayerPlacementTypeFactory]): LayerPlacementTypeFactor
         LayerPlacementTypeFactory_instanceSet = true
         LayerPlacementTypeFactory_instanceValue = newLayerPlacementTypeFactory()
     LayerPlacementTypeFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLayerPlacementTypeFactory(this: LayerPlacementTypeFactory) =
@@ -61,4 +63,10 @@ proc newLayerPlacementTypeFactory*(): LayerPlacementTypeFactory =
 
 proc getInstance*(t: typedesc[LayerPlacementTypeFactory]): LayerPlacementTypeFactory {.discardable.} =
         return LayerPlacementTypeFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckLayerPlacementTypeFactory() {.used.} =
+        discard LayerPlacementTypeFactory.getInstance()
+        discard LayerPlacementTypeFactory.instance
+
 

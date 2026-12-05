@@ -1,14 +1,23 @@
 # Generated Code Do Not Modify
 # package org.osgi.framework
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    BundleException* = ref object of JException
+
+proc newBundleException*(): BundleException
 
 
 
-class BundleException(Exception):
+proc initBundleException*(this: BundleException) =
+    when declared(initException): initException(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    pass
+proc newBundleException*(): BundleException =
+    result = BundleException()
+    initBundleException(result)
 
+when declared(newBundleExceptionHook0):
+    newBundleExceptionHook0 = proc (): JException = newBundleException()
 

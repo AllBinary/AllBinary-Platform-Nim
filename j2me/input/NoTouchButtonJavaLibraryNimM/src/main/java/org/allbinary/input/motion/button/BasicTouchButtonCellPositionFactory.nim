@@ -26,6 +26,7 @@ proc initBasicTouchButtonCellPositionFactory*(this: BasicTouchButtonCellPosition
 proc init*(t: typedesc[BasicTouchButtonCellPositionFactory])
 
 
+
 proc initBasicTouchButtonCellPositionFactory*(this: BasicTouchButtonCellPositionFactory) =
         discard
         discard
@@ -36,4 +37,9 @@ proc newBasicTouchButtonCellPositionFactory*(): BasicTouchButtonCellPositionFact
 
 proc init*(t: typedesc[BasicTouchButtonCellPositionFactory]) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckBasicTouchButtonCellPositionFactory() {.used.} =
+        BasicTouchButtonCellPositionFactory.init()
+
 

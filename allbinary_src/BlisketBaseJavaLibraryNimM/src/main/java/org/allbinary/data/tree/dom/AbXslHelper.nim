@@ -1,63 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2022 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-# 
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2022 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
+export ByteArrayOutputStreamModule
+import org/allbinary/logic/io/file/AbFile as AbFileModule
+export AbFileModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AbXslHelper* = ref object of JObject
+
+proc newAbXslHelper*(): AbXslHelper
+proc getInstance*(t: typedesc[AbXslHelper]): AbXslHelper {.discardable.}
+method translate*(this: AbXslHelper, xslFile: AbFile, xmlFile: AbFile): string {.base, discardable.}
+method translate*(this: AbXslHelper, xslPath: AbPath, xmlPath: AbPath): string {.base, discardable.}
+method translate*(this: AbXslHelper, xsltFilePath: string, xmlFilePath: string): string {.base, discardable.}
+
+import org/allbinary/data/tree/dom/XslHelper as XslHelperModule
+export XslHelperModule
+
+var AbXslHelper_instanceValue: AbXslHelper
+var AbXslHelper_instanceSet = false
+proc instance*(t: typedesc[AbXslHelper]): AbXslHelper =
+    if not AbXslHelper_instanceSet:
+        AbXslHelper_instanceSet = true
+        AbXslHelper_instanceValue = newAbXslHelper()
+    AbXslHelper_instanceValue
 
 
-class AbXslHelper:
-    instance: AbXslHelper = None
-    
+proc initAbXslHelper*(this: AbXslHelper) =
+    discard
 
-    @staticmethod
-    def getInstance() -> AbXslHelper:
+proc newAbXslHelper*(): AbXslHelper =
+    result = AbXslHelper()
+    initAbXslHelper(result)
+
+proc getInstance*(t: typedesc[AbXslHelper]): AbXslHelper {.discardable.} =
         return AbXslHelper.instance
-    
 
-    # throws Exception
-    def translate(self, xslFile: AbFile, xmlFile: AbFile) -> str:
-        from org.allbinary.logic.io.file.AbFile import AbFile
-        return self.translate(xslFile.getAbsolutePath(), xmlFile.getAbsolutePath())
-    
+method translate*(this: AbXslHelper, xslFile: AbFile, xmlFile: AbFile): string {.base, discardable.} =
+        return this.translate(xslFile.getAbsolutePath(), xmlFile.getAbsolutePath())
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def translate(self, xslPath: AbPath, xmlPath: AbPath) -> str:
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        return self.translate(xslPath.getPath(), xmlPath.getPath())
-    
+method translate*(this: AbXslHelper, xslPath: AbPath, xmlPath: AbPath): string {.base, discardable.} =
+        return this.translate(xslPath.getPath(), xmlPath.getPath())
 
-    # throws Exception
-    # Java overloaded method: Python keeps the last definition
-    def translate(self, xsltFilePath: str, xmlFilePath: str) -> str:
-        from org.allbinary.data.tree.dom.XslHelper import XslHelper
+method translate*(this: AbXslHelper, xsltFilePath: string, xmlFilePath: string): string {.base, discardable.} =
         try:
-            outputStream: ByteArrayOutputStream = ByteArrayOutputStream()
-            return str(XslHelper.getInstance().translate(StreamSource(xsltFilePath), StreamSource(xmlFilePath), StreamResult(outputStream)))
-        except Exception as e:
+            let outputStream: ByteArrayOutputStream = newByteArrayOutputStream()
+            return XslHelper.getInstance().translate(newStreamSource(xsltFilePath), newStreamSource(xmlFilePath), newStreamResult(outputStream)).toString()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             raise e
-# from java.io.ByteArrayOutputStream import ByteArrayOutputStream
-# from javax.xml.transform.stream.StreamResult import StreamResult
-# from javax.xml.transform.stream.StreamSource import StreamSource
-# from org.allbinary.logic.io.file.AbFile import AbFile
-# from org.allbinary.logic.io.path.AbPath import AbPath
 
+when defined(jStaticCheck):
+    proc jStaticCheckAbXslHelper() {.used.} =
+        discard AbXslHelper.getInstance()
+        discard AbXslHelper.instance
 
-def _AbXslHelper_instance() -> object:
-    return AbXslHelper()
-
-lazy_static(AbXslHelper, "instance", _AbXslHelper_instance)
 

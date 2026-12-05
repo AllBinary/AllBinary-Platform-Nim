@@ -28,6 +28,7 @@ proc initExceptionUtil*(this: ExceptionUtil)
 proc getInstance*(t: typedesc[ExceptionUtil]): ExceptionUtil {.discardable.}
 method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discardable.}
 
+
 var ExceptionUtil_instanceValue: ExceptionUtil
 var ExceptionUtil_instanceSet = false
 proc instance*(t: typedesc[ExceptionUtil]): ExceptionUtil =
@@ -35,6 +36,7 @@ proc instance*(t: typedesc[ExceptionUtil]): ExceptionUtil =
         ExceptionUtil_instanceSet = true
         ExceptionUtil_instanceValue = newExceptionUtil()
     ExceptionUtil_instanceValue
+
 var ExceptionUtil_PRETEND_EXCEPTIONValue: JException
 var ExceptionUtil_PRETEND_EXCEPTIONSet = false
 proc PRETEND_EXCEPTION*(t: typedesc[ExceptionUtil]): JException =
@@ -42,6 +44,7 @@ proc PRETEND_EXCEPTION*(t: typedesc[ExceptionUtil]): JException =
         ExceptionUtil_PRETEND_EXCEPTIONSet = true
         ExceptionUtil_PRETEND_EXCEPTIONValue = newJException("Exception", "Not Really An Exception")
     ExceptionUtil_PRETEND_EXCEPTIONValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsExceptionUtil(this: ExceptionUtil) =
@@ -62,4 +65,11 @@ proc newExceptionUtil*(): ExceptionUtil =
 method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discardable.} =
         e.printStackTrace()
         return this.NONE
+
+when defined(jStaticCheck):
+    proc jStaticCheckExceptionUtil() {.used.} =
+        discard ExceptionUtil.getInstance()
+        discard ExceptionUtil.instance
+        discard ExceptionUtil.PRETEND_EXCEPTION
+
 

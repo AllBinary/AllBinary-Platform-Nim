@@ -1,99 +1,138 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    InputImageType* = ref object of JObject
+        name*: string
+        index*: int32
+
+proc newInputImageType*(name: string, index: int32): InputImageType
+proc initInputImageType*(this: InputImageType, name: string, index: int32)
+method toString*(this: InputImageType): string {.discardable.}
+method getName*(this: InputImageType): string {.base, discardable.}
+proc getInstance*(t: typedesc[InputImageType], imageTypeString: string): InputImageType {.discardable.}
+proc getAllAsVector*(t: typedesc[InputImageType]): BasicArrayList {.discardable.}
+method getIndex*(this: InputImageType): int32 {.base, discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+
+var InputImageType_hashMapValue: HashMap
+var InputImageType_hashMapSet = false
+proc hashMap*(t: typedesc[InputImageType]): HashMap =
+    if not InputImageType_hashMapSet:
+        InputImageType_hashMapSet = true
+        InputImageType_hashMapValue = StdUtil.getInstance().createHashMap()
+    InputImageType_hashMapValue
+proc `hashMap=`*(t: typedesc[InputImageType], value: HashMap) =
+    InputImageType_hashMapSet = true
+    InputImageType_hashMapValue = value
+
+var InputImageType_TYPE_VECTORValue: BasicArrayList
+var InputImageType_TYPE_VECTORSet = false
+proc TYPE_VECTORPrivate*(t: typedesc[InputImageType]): BasicArrayList =
+    if not InputImageType_TYPE_VECTORSet:
+        InputImageType_TYPE_VECTORSet = true
+        InputImageType_TYPE_VECTORValue = newBasicArrayListD()
+    InputImageType_TYPE_VECTORValue
+
+var InputImageType_CAPTUREValue: InputImageType
+var InputImageType_CAPTURESet = false
+proc CAPTURE*(t: typedesc[InputImageType]): InputImageType =
+    if not InputImageType_CAPTURESet:
+        InputImageType_CAPTURESet = true
+        InputImageType_CAPTUREValue = newInputImageType("Capture", 0)
+    InputImageType_CAPTUREValue
+proc `CAPTURE=`*(t: typedesc[InputImageType], value: InputImageType) =
+    InputImageType_CAPTURESet = true
+    InputImageType_CAPTUREValue = value
+
+var InputImageType_COMPARISONValue: InputImageType
+var InputImageType_COMPARISONSet = false
+proc COMPARISON*(t: typedesc[InputImageType]): InputImageType =
+    if not InputImageType_COMPARISONSet:
+        InputImageType_COMPARISONSet = true
+        InputImageType_COMPARISONValue = newInputImageType("Comparison", 1)
+    InputImageType_COMPARISONValue
+proc `COMPARISON=`*(t: typedesc[InputImageType], value: InputImageType) =
+    InputImageType_COMPARISONSet = true
+    InputImageType_COMPARISONValue = value
+
+var InputImageType_MOTIONValue: InputImageType
+var InputImageType_MOTIONSet = false
+proc MOTION*(t: typedesc[InputImageType]): InputImageType =
+    if not InputImageType_MOTIONSet:
+        InputImageType_MOTIONSet = true
+        InputImageType_MOTIONValue = newInputImageType("Motion", 2)
+    InputImageType_MOTIONValue
+proc `MOTION=`*(t: typedesc[InputImageType], value: InputImageType) =
+    InputImageType_MOTIONSet = true
+    InputImageType_MOTIONValue = value
 
 
-class InputImageType:
-    hashMap: HashMap = None
-    TYPE_VECTOR: BasicArrayList = None
-    CAPTURE: InputImageType = None
-    COMPARISON: InputImageType = None
-    MOTION: InputImageType = None
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.index: int = None
+# Java field initializers run after the base initializer
+proc initFieldsInputImageType(this: InputImageType) =
     
-
-    def __init__(self, name: str, index: int) -> None:
-        self._init_fields()
-        self.name = name
-        self.index = index
-        InputImageType.TYPE_VECTOR.add(self)
-        InputImageType.hashMap.put(self.getName(), self)
     
+    discard
 
-    def toString(self) -> str:
-        return "ImageType: " + self.getName()
+proc initInputImageType*(this: InputImageType, name: string, index: int32) =
+        this.initFieldsInputImageType()
+        this.name = name
+        this.index = index
+        InputImageType.TYPE_VECTORPrivate.add(this)
+        InputImageType.hashMap.put(this.getName(), this)
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+proc newInputImageType*(name: string, index: int32): InputImageType =
+    result = InputImageType()
+    initInputImageType(result, name, index)
 
-    def getName(self) -> str:
-        return self.name
-    
+method toString*(this: InputImageType): string {.discardable.} =
+        return jstr("ImageType: ") & jstr(this.getName())
 
-    @staticmethod
-    def getInstance(imageTypeString: str) -> InputImageType:
-        return InputImageType.hashMap.get(imageTypeString)
-    
+method getName*(this: InputImageType): string {.base, discardable.} =
+        return this.name
 
-    @staticmethod
-    def getAllAsVector() -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return InputImageType.TYPE_VECTOR
-    
+proc getInstance*(t: typedesc[InputImageType], imageTypeString: string): InputImageType {.discardable.} =
+        return InputImageType(JObject(InputImageType.hashMap.get(imageTypeString)))
 
-    def getIndex(self) -> int:
-        return self.index
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
+proc getAllAsVector*(t: typedesc[InputImageType]): BasicArrayList {.discardable.} =
+        return InputImageType.TYPE_VECTORPrivate
 
+method getIndex*(this: InputImageType): int32 {.base, discardable.} =
+        return this.index
 
-def _InputImageType_hashMap() -> object:
-    from java.util.HashMap import HashMap
-    from org.allbinary.logic.StdUtil import StdUtil
-    return StdUtil.getInstance().createHashMap()
+when defined(jStaticCheck):
+    proc jStaticCheckInputImageType() {.used.} =
+        discard InputImageType.getInstance(default(string))
+        discard InputImageType.getAllAsVector()
+        discard InputImageType.hashMap
+        discard InputImageType.TYPE_VECTORPrivate
+        discard InputImageType.CAPTURE
+        discard InputImageType.COMPARISON
+        discard InputImageType.MOTION
 
-lazy_static(InputImageType, "hashMap", _InputImageType_hashMap)
-
-def _InputImageType_TYPE_VECTOR() -> object:
-    from org.allbinary.util.BasicArrayList import BasicArrayList
-    from org.allbinary.util.BasicArrayListD import BasicArrayListD
-    return BasicArrayListD()
-
-lazy_static(InputImageType, "TYPE_VECTOR", _InputImageType_TYPE_VECTOR)
-
-def _InputImageType_CAPTURE() -> object:
-    return InputImageType("Capture", 0)
-
-lazy_static(InputImageType, "CAPTURE", _InputImageType_CAPTURE)
-
-def _InputImageType_COMPARISON() -> object:
-    return InputImageType("Comparison", 1)
-
-lazy_static(InputImageType, "COMPARISON", _InputImageType_COMPARISON)
-
-def _InputImageType_MOTION() -> object:
-    return InputImageType("Motion", 2)
-
-lazy_static(InputImageType, "MOTION", _InputImageType_MOTION)
 

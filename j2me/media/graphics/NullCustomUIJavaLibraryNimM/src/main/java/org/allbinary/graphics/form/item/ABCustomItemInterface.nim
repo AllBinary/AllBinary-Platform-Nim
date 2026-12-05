@@ -9,6 +9,9 @@ export GraphicsModule
 type
     ABCustomItemInterface* = ref object of JObject
 
+proc newABCustomItemInterface*(): ABCustomItemInterface = ABCustomItemInterface()
+
+
 
 method getMinimumWidth*(this: ABCustomItemInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getMinimumWidth")

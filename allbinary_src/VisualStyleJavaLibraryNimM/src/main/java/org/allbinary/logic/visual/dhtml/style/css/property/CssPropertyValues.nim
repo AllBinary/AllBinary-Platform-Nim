@@ -1,126 +1,145 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/data/tree/dom/DomNodeInterface as DomNodeInterfaceModule
+export DomNodeInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+type
+    CssPropertyValues* = ref object of DomNodeInterface
+        logUtil*: LogUtil
+        propertyValueVector*: BasicArrayList
+
+proc newCssPropertyValues*(): CssPropertyValues
+proc newCssPropertyValues*(node: Node): CssPropertyValues
+proc initCssPropertyValues*(this: CssPropertyValues)
+proc initCssPropertyValues*(this: CssPropertyValues, node: Node)
+method toHashMap*(this: CssPropertyValues): HashMap {.base, discardable.}
+method toXmlNode*(this: CssPropertyValues, document: Document): Node {.discardable.}
+
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/data/tree/dom/DomData as DomDataModule
+export DomDataModule
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyValueData as CssPropertyValueDataModule
+export CssPropertyValueDataModule
+import org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyData as CssPropertyDataModule
+export CssPropertyDataModule
 
 
-class CssPropertyValues(DomNodeInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.propertyValueVector: BasicArrayList = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsCssPropertyValues(this: CssPropertyValues) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.propertyValueVector = BasicArrayListD()
-    
+proc initCssPropertyValues*(this: CssPropertyValues) =
+        this.initFieldsCssPropertyValues()
+        this.propertyValueVector = newBasicArrayListD()
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData import CssPropertyValueData
-        from java.util.HashMap import HashMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.data.tree.dom.DomData import DomData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        indexPropertyValueHashMap: HashMap = StdUtil.getInstance().createHashMap()
-        self.propertyValueVector = BasicArrayListD()
-        cssPropertyNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(CssPropertyValueData.getInstance().NAME, node.getChildNodes())
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().STYLE):
-            self.logUtil.putF("Number Of Properties: " + str(cssPropertyNodeVector.size()), self, "CssProperties()")
-        size: int = cssPropertyNodeVector.size()
-        for index in range(0, size):
-            cssPropertyValueNode: Node = cssPropertyNodeVector.get(index)
-            valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode.getChildNodes())
-            propertyValue: str = DomNodeHelper.getTextNodeValue(valueNode)
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().STYLE):
-                self.logUtil.putF("Property Value: " + propertyValue, self, "CssProperties()")
-            indexNode: Node = DomSearchHelper.getNode(DomData.INDEX, cssPropertyValueNode.getChildNodes())
-            indexValue: str = DomNodeHelper.getTextNodeValue(indexNode)
-            indexPropertyValueHashMap.put(indexValue, propertyValue)
-        size2: int = indexPropertyValueHashMap.keySet().size()
-        for index in range(0, size2):
-            indexInt: int = int(index)
-            propertyValue: str = indexPropertyValueHashMap.get(str(indexInt))
-            self.propertyValueVector.add(propertyValue)
-    
+proc newCssPropertyValues*(): CssPropertyValues =
+    result = CssPropertyValues()
+    initCssPropertyValues(result)
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData import CssPropertyValueData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        commonSeps: CommonSeps = CommonSeps.getInstance()
-        cssPropertyValueData: CssPropertyValueData = CssPropertyValueData.getInstance()
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        stringBuffer: StringMaker = StringMaker()
-        size: int = self.propertyValueVector.size()
-        index = 0
-        while index < size:
-            value: str = self.propertyValueVector.get(index)
-            stringBuffer.delete(0, stringBuffer.length())
-            stringBuffer.append(cssPropertyValueData.NAME)
-            stringBuffer.append(commonSeps.BRACKET_OPEN)
-            stringBuffer.appendint(index)
-            stringBuffer.append(commonSeps.BRACKET_CLOSE)
-            hashMap.put(str(stringBuffer), value)
-            index += 1
-            index += 1
+proc initCssPropertyValues*(this: CssPropertyValues, node: Node) =
+        this.initFieldsCssPropertyValues()
+        var indexPropertyValueHashMap: HashMap = StdUtil.getInstance().createHashMap()
+        this.propertyValueVector = newBasicArrayListD()
+        var cssPropertyNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(CssPropertyValueData.getInstance().NAME, node.getChildNodes())
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE):
+            this.logUtil.putF(jstr("Number Of Properties: ") & jstr(cssPropertyNodeVector.size()), this, "CssProperties()")
+        let size: int32 = cssPropertyNodeVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var cssPropertyValueNode: Node = Node(JObject(cssPropertyNodeVector.get(index)))
+                var valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode.getChildNodes())
+                var propertyValue: string = DomNodeHelper.getTextNodeValue(valueNode)
+                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE):
+                    this.logUtil.putF(jstr("Property Value: ") & jstr(propertyValue), this, "CssProperties()")
+                var indexNode: Node = DomSearchHelper.getNode(DomData.INDEX, cssPropertyValueNode.getChildNodes())
+                var indexValue: string = DomNodeHelper.getTextNodeValue(indexNode)
+                indexPropertyValueHashMap.put(indexValue, propertyValue)
+        let size2: int32 = indexPropertyValueHashMap.keySet().size()
+        block:
+            var index: int32 = 0
+            while index < size2:
+                defer: index = index +% 1
+                var indexInt: int32 = index
+                var propertyValue: string = jstr(indexPropertyValueHashMap.get(indexInt.toString()))
+                this.propertyValueVector.add(propertyValue)
+
+proc newCssPropertyValues*(node: Node): CssPropertyValues =
+    result = CssPropertyValues()
+    initCssPropertyValues(result, node)
+
+method toHashMap*(this: CssPropertyValues): HashMap {.base, discardable.} =
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
+        let cssPropertyValueData: CssPropertyValueData = CssPropertyValueData.getInstance()
+        let hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        let stringBuffer: StringMaker = newStringMaker()
+        let size: int32 = this.propertyValueVector.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                var value: string = jstr(this.propertyValueVector.get(index))
+                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.append(cssPropertyValueData.NAME)
+                stringBuffer.append(commonSeps.BRACKET_OPEN)
+                stringBuffer.appendint(index)
+                stringBuffer.append(commonSeps.BRACKET_CLOSE)
+                hashMap.put(stringBuffer.toString(), value)
+                index = index +% 1
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData import CssPropertyData
-        from org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData import CssPropertyValueData
-        from java.util.HashMap import HashMap
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW):
-            hashMap: HashMap = self.toHashMap()
-            self.logUtil.putF("CssPropertyValues HashMap: " + str(hashMap), self, "toXmlNode()")
-        return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, self.propertyValueVector)
-# from java.util.HashMap import HashMap
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.data.tree.dom.DomData import DomData
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-
+method toXmlNode*(this: CssPropertyValues, document: Document): Node {.discardable.} =
+        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
+            var hashMap: HashMap = this.toHashMap()
+            this.logUtil.putF(jstr("CssPropertyValues HashMap: ") & jstr(hashMap.toString()), this, "toXmlNode()")
+        return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, this.propertyValueVector)
 

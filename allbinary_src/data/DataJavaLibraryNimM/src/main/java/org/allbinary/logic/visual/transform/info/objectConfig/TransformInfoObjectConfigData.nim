@@ -1,46 +1,68 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TransformInfoObjectConfigData* = ref object of JObject
+        NAME*: string
+        VARKEY*: string
+        UNCRYPTED_EXTENSION*: string
+        ENCRYPTED_EXTENSION*: string
+
+proc newTransformInfoObjectConfigData*(): TransformInfoObjectConfigData
+proc initTransformInfoObjectConfigData*(this: TransformInfoObjectConfigData)
+proc getInstance*(t: typedesc[TransformInfoObjectConfigData]): TransformInfoObjectConfigData {.discardable.}
+
+import org/allbinary/logic/io/file/CommonDataFileStrings as CommonDataFileStringsModule
+export CommonDataFileStringsModule
+
+var TransformInfoObjectConfigData_instanceValue: TransformInfoObjectConfigData
+var TransformInfoObjectConfigData_instanceSet = false
+proc instance*(t: typedesc[TransformInfoObjectConfigData]): TransformInfoObjectConfigData =
+    if not TransformInfoObjectConfigData_instanceSet:
+        TransformInfoObjectConfigData_instanceSet = true
+        TransformInfoObjectConfigData_instanceValue = newTransformInfoObjectConfigData()
+    TransformInfoObjectConfigData_instanceValue
 
 
-class TransformInfoObjectConfigData:
-    instance: TransformInfoObjectConfigData = None
+# Java field initializers run after the base initializer
+proc initFieldsTransformInfoObjectConfigData(this: TransformInfoObjectConfigData) =
+    this.NAME = "OBJECTCONFIG_NAME"
+    this.VARKEY = "$"
+    this.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
+    this.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
-        self.NAME: str = "OBJECTCONFIG_NAME"
-        self.VARKEY: str = "$"
-        self.UNCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
-        self.ENCRYPTED_EXTENSION: str = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
-    
-
-    @staticmethod
-    def getInstance() -> TransformInfoObjectConfigData:
+proc getInstance*(t: typedesc[TransformInfoObjectConfigData]): TransformInfoObjectConfigData {.discardable.} =
         return TransformInfoObjectConfigData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-# from org.allbinary.logic.io.file.CommonDataFileStrings import CommonDataFileStrings
+proc initTransformInfoObjectConfigData*(this: TransformInfoObjectConfigData) =
+        this.initFieldsTransformInfoObjectConfigData()
+        discard
 
+proc newTransformInfoObjectConfigData*(): TransformInfoObjectConfigData =
+    result = TransformInfoObjectConfigData()
+    initTransformInfoObjectConfigData(result)
 
-def _TransformInfoObjectConfigData_instance() -> object:
-    return TransformInfoObjectConfigData()
+when defined(jStaticCheck):
+    proc jStaticCheckTransformInfoObjectConfigData() {.used.} =
+        discard TransformInfoObjectConfigData.getInstance()
+        discard TransformInfoObjectConfigData.instance
 
-lazy_static(TransformInfoObjectConfigData, "instance", _TransformInfoObjectConfigData_instance)
 

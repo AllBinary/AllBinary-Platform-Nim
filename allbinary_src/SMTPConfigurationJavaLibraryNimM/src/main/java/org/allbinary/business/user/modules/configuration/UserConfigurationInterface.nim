@@ -1,56 +1,51 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/business/time/created/TimeCreated as TimeCreatedModule
+export TimeCreatedModule
+import org/allbinary/business/time/modified/TimeLastModified as TimeLastModifiedModule
+export TimeLastModifiedModule
+import org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationInterface as UserEmailConfigurationInterfaceModule
+export UserEmailConfigurationInterfaceModule
+
+type
+    UserConfigurationInterface* = ref object of JObject
+
+proc newUserConfigurationInterface*(): UserConfigurationInterface = UserConfigurationInterface()
 
 
 
-# Java interface
-class UserConfigurationInterface:
-    
+method getUserEmailConfigurationInterface*(this: UserConfigurationInterface): UserEmailConfigurationInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUserEmailConfigurationInterface")
 
-    def getUserEmailConfigurationInterface(self) -> UserEmailConfigurationInterface:
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-        raise NotImplementedError()
-    
+method setUserEmailConfigurationInterface*(this: UserConfigurationInterface, userEmailConfigurationInterface: UserEmailConfigurationInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setUserEmailConfigurationInterface")
 
-    def setUserEmailConfigurationInterface(self, userEmailConfigurationInterface: UserEmailConfigurationInterface) -> None:
-        from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-        raise NotImplementedError()
-    
+method getTimeCreated*(this: UserConfigurationInterface): TimeCreated {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeCreated")
 
-    def getTimeCreated(self) -> TimeCreated:
-        from org.allbinary.business.time.created.TimeCreated import TimeCreated
-        raise NotImplementedError()
-    
+method getTimeLastModified*(this: UserConfigurationInterface): TimeLastModified {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTimeLastModified")
 
-    def getTimeLastModified(self) -> TimeLastModified:
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        raise NotImplementedError()
-    
+method setTimeCreated*(this: UserConfigurationInterface, timeCreated: TimeCreated) {.base.} =
+        raise newJException("AbstractMethodError", "setTimeCreated")
 
-    def setTimeCreated(self, timeCreated: TimeCreated) -> None:
-        from org.allbinary.business.time.created.TimeCreated import TimeCreated
-        raise NotImplementedError()
-    
-
-    def setTimeLastModified(self, timeLastModified: TimeLastModified) -> None:
-        from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-        raise NotImplementedError()
-# from org.allbinary.business.time.created.TimeCreated import TimeCreated
-# from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
-# from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
-
+method setTimeLastModified*(this: UserConfigurationInterface, timeLastModified: TimeLastModified) {.base.} =
+        raise newJException("AbstractMethodError", "setTimeLastModified")
 

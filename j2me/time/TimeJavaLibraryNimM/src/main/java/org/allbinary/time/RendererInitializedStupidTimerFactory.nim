@@ -26,6 +26,7 @@ type
 proc newRendererInitializedStupidTimerFactory*(): RendererInitializedStupidTimerFactory
 proc getInstance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTimer {.discardable.}
 
+
 var RendererInitializedStupidTimerFactory_instanceValue: StupidTimer
 var RendererInitializedStupidTimerFactory_instanceSet = false
 proc instance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTimer =
@@ -33,6 +34,7 @@ proc instance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTimer 
         RendererInitializedStupidTimerFactory_instanceSet = true
         RendererInitializedStupidTimerFactory_instanceValue = newStupidTimer()
     RendererInitializedStupidTimerFactory_instanceValue
+
 
 proc initRendererInitializedStupidTimerFactory*(this: RendererInitializedStupidTimerFactory) =
     discard
@@ -43,4 +45,10 @@ proc newRendererInitializedStupidTimerFactory*(): RendererInitializedStupidTimer
 
 proc getInstance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTimer {.discardable.} =
         return RendererInitializedStupidTimerFactory.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckRendererInitializedStupidTimerFactory() {.used.} =
+        discard RendererInitializedStupidTimerFactory.getInstance()
+        discard RendererInitializedStupidTimerFactory.instance
+
 

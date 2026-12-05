@@ -32,6 +32,7 @@ method setCalendarWithTime*(this: TimeUtil, calendar: Calendar, yearString: stri
 method setExpirationCalendar*(this: TimeUtil, calendar: Calendar, yearsString: string, monthsString: string, daysString: string, hoursString: string, minutesString: string, secondsString: string) {.base.}
 method getTotalTime*(this: TimeUtil, yearString: string, monthString: string, dayString: string, hourString: string, minuteString: string, secondString: string): int64 {.base, discardable.}
 
+
 var TimeUtil_instanceValue: TimeUtil
 var TimeUtil_instanceSet = false
 proc instance*(t: typedesc[TimeUtil]): TimeUtil =
@@ -39,6 +40,7 @@ proc instance*(t: typedesc[TimeUtil]): TimeUtil =
         TimeUtil_instanceSet = true
         TimeUtil_instanceValue = newTimeUtil()
     TimeUtil_instanceValue
+
 var TimeUtil_calendarValue: Calendar
 var TimeUtil_calendarSet = false
 proc calendar*(t: typedesc[TimeUtil]): Calendar =
@@ -46,6 +48,7 @@ proc calendar*(t: typedesc[TimeUtil]): Calendar =
         TimeUtil_calendarSet = true
         TimeUtil_calendarValue = Calendar.getInstance()
     TimeUtil_calendarValue
+
 
 proc initTimeUtil*(this: TimeUtil) =
     discard
@@ -87,4 +90,11 @@ method getTotalTime*(this: TimeUtil, yearString: string, monthString: string, da
         this.setExpirationCalendar(TimeUtil.calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
         var timeDelta: int64 = TimeUtil.calendar.getTimeInMillis()
         return timeDelta -% time
+
+when defined(jStaticCheck):
+    proc jStaticCheckTimeUtil() {.used.} =
+        discard TimeUtil.getInstance()
+        discard TimeUtil.instance
+        discard TimeUtil.calendar
+
 

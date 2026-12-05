@@ -68,3 +68,9 @@ method setSurfaceChanged*(this: RendererStateFactory, initialized: bool) {.base.
 method isSurfaceChanged*(this: RendererStateFactory): bool {.base, discardable.} =
         return this.surfaceChanged
 
+when defined(jStaticCheck):
+    proc jStaticCheckRendererStateFactory() {.used.} =
+        discard RendererStateFactory.getInstance()
+        discard RendererStateFactory.instance
+
+

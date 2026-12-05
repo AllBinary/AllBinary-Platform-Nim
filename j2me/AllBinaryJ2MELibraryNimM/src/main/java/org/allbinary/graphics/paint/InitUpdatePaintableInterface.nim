@@ -29,4 +29,7 @@ type
 
 converter jAsUpdateInterface*(value: InitUpdatePaintableInterface): UpdateInterface = cast[UpdateInterface](value)
 converter jAsPaintableInterface*(value: InitUpdatePaintableInterface): PaintableInterface = cast[PaintableInterface](value)
+proc newInitUpdatePaintableInterface*(): InitUpdatePaintableInterface = InitUpdatePaintableInterface()
+
+
 

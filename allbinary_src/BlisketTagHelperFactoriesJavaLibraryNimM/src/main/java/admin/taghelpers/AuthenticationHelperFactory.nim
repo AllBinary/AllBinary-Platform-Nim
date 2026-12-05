@@ -1,64 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package admin.taghelpers
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import admin/taghelpers/TagHelperFactory as TagHelperFactoryModule
+export TagHelperFactoryModule
 
-from admin.taghelpers.TagHelperFactory import TagHelperFactory
+type
+    AuthenticationHelperFactory* = ref object of TagHelperFactory
+        logUtil*: LogUtil
+
+proc newAuthenticationHelperFactory*(): AuthenticationHelperFactory
+proc initAuthenticationHelperFactory*(this: AuthenticationHelperFactory)
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.}
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, httpServletRequest: HttpServletRequest): JObject {.discardable.}
+
+import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule
+export LicensingExceptionModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import admin/taghelpers/AuthenticationHelper as AuthenticationHelperModule
+export AuthenticationHelperModule
 
 
-class AuthenticationHelperFactory(TagHelperFactory):
+# Java field initializers run after the base initializer
+proc initFieldsAuthenticationHelperFactory(this: AuthenticationHelperFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc initAuthenticationHelperFactory*(this: AuthenticationHelperFactory) =
+        initTagHelperFactory(this)
+        this.initFieldsAuthenticationHelperFactory()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newAuthenticationHelperFactory*(): AuthenticationHelperFactory =
+    result = AuthenticationHelperFactory()
+    initAuthenticationHelperFactory(result)
 
-    # throws LicensingException
-    def getInstance(self, hashMap: HashMap, pageContext: PageContext) -> object:
-        from admin.taghelpers.AuthenticationHelper import AuthenticationHelper
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =
         try:
-            return AuthenticationHelper(hashMap, pageContext)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
-            return None
-    
+            return newAuthenticationHelper(hashMap, pageContext)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
+            return nil
 
-    # throws LicensingException
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, hashMap: HashMap, httpServletRequest: HttpServletRequest) -> object:
-        from admin.taghelpers.AuthenticationHelper import AuthenticationHelper
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, httpServletRequest: HttpServletRequest): JObject {.discardable.} =
         try:
-            return AuthenticationHelper(hashMap, httpServletRequest)
-        except Exception as e:
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
-            return None
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from javax.servlet.jsp.PageContext import PageContext
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+            return newAuthenticationHelper(hashMap, httpServletRequest)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
+            return nil
 
+when declared(newAuthenticationHelperFactoryHook0):
+    newAuthenticationHelperFactoryHook0 = proc (): TagHelperFactory = newAuthenticationHelperFactory()
 

@@ -24,6 +24,7 @@ type
 proc newSpecialMessageUtil*(): SpecialMessageUtil
 proc getInstance*(t: typedesc[SpecialMessageUtil]): SpecialMessageUtil {.discardable.}
 method get*(this: SpecialMessageUtil): string {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
@@ -45,6 +46,7 @@ proc SINGLETON*(t: typedesc[SpecialMessageUtil]): SpecialMessageUtil =
         SpecialMessageUtil_SINGLETONValue = newSpecialMessageUtil()
     SpecialMessageUtil_SINGLETONValue
 
+
 proc initSpecialMessageUtil*(this: SpecialMessageUtil) =
     discard
 
@@ -64,7 +66,14 @@ method get*(this: SpecialMessageUtil): string {.base, discardable.} =
         stringBuffer.append(" Option: ")
         if Features.getInstance().isDefault(OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT):
             stringBuffer.append(OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT.getName())
+            discard
         else:
             stringBuffer.append(OpenGLFeatureFactory.getInstance().OPENGL_MINIMUM.getName())
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckSpecialMessageUtil() {.used.} =
+        discard SpecialMessageUtil.getInstance()
+        discard SpecialMessageUtil.SINGLETON
+
 

@@ -27,6 +27,7 @@ proc newTouchButtonTurnRightResource*(): TouchButtonTurnRightResource
 proc initTouchButtonTurnRightResource*(this: TouchButtonTurnRightResource)
 proc getInstance*(t: typedesc[TouchButtonTurnRightResource]): TouchButtonResource {.discardable.}
 
+
 var TouchButtonTurnRightResource_instanceValue: TouchButtonResource
 var TouchButtonTurnRightResource_instanceSet = false
 proc instance*(t: typedesc[TouchButtonTurnRightResource]): TouchButtonResource =
@@ -34,6 +35,7 @@ proc instance*(t: typedesc[TouchButtonTurnRightResource]): TouchButtonResource =
         TouchButtonTurnRightResource_instanceSet = true
         TouchButtonTurnRightResource_instanceValue = newTouchButtonTurnRightResource()
     TouchButtonTurnRightResource_instanceValue
+
 
 proc getInstance*(t: typedesc[TouchButtonTurnRightResource]): TouchButtonResource {.discardable.} =
         return TouchButtonTurnRightResource.instance
@@ -44,6 +46,12 @@ proc initTouchButtonTurnRightResource*(this: TouchButtonTurnRightResource) =
 proc newTouchButtonTurnRightResource*(): TouchButtonTurnRightResource =
     result = TouchButtonTurnRightResource()
     initTouchButtonTurnRightResource(result)
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButtonTurnRightResource() {.used.} =
+        discard TouchButtonTurnRightResource.getInstance()
+        discard TouchButtonTurnRightResource.instance
+
 
 when declared(newTouchButtonTurnRightResourceHook0):
     newTouchButtonTurnRightResourceHook0 = proc (): TouchButtonResource = newTouchButtonTurnRightResource()

@@ -39,6 +39,7 @@ type
 proc newCommonLabels*(): CommonLabels
 proc getInstance*(t: typedesc[CommonLabels]): CommonLabels {.discardable.}
 
+
 var CommonLabels_instanceValue: CommonLabels
 var CommonLabels_instanceSet = false
 proc instance*(t: typedesc[CommonLabels]): CommonLabels =
@@ -46,6 +47,7 @@ proc instance*(t: typedesc[CommonLabels]): CommonLabels =
         CommonLabels_instanceSet = true
         CommonLabels_instanceValue = newCommonLabels()
     CommonLabels_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCommonLabels(this: CommonLabels) =
@@ -75,4 +77,10 @@ proc newCommonLabels*(): CommonLabels =
 
 proc getInstance*(t: typedesc[CommonLabels]): CommonLabels {.discardable.} =
         return CommonLabels.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCommonLabels() {.used.} =
+        discard CommonLabels.getInstance()
+        discard CommonLabels.instance
+
 

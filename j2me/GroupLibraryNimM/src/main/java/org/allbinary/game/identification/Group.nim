@@ -32,6 +32,7 @@ method getGroupName*(this: Group): string {.discardable.}
 method setName*(this: Group, name: string) {.base.}
 method getGroupId*(this: Group): int16 {.discardable.}
 method toString*(this: Group): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

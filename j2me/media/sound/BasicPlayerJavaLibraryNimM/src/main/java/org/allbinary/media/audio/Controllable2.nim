@@ -21,6 +21,9 @@ import allbinary_java
 type
     Controllable2* = ref object of JObject
 
+proc newControllable2*(): Controllable2 = Controllable2()
+
+
 
 method setVolume*(this: Controllable2, leftVolume: int32, rightVolume: int32) {.base.} =
         raise newJException("AbstractMethodError", "setVolume")

@@ -62,6 +62,7 @@ method getCellPosition*(this: TouchButton): CellPosition {.base, discardable.}
 method getRectangle*(this: TouchButton): Rectangle {.base, discardable.}
 method getTouchButtonInput*(this: TouchButton): TouchButtonInput {.base, discardable.}
 method toString*(this: TouchButton): string {.discardable.}
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/graphics/GPoint as GPointModule
@@ -154,6 +155,11 @@ method toString*(this: TouchButton): string {.discardable.} =
         stringBuffer.append(" yBorder: ")
         stringBuffer.appendint(this.yBorder)
         return stringBuffer.toString()
+
+when defined(jStaticCheck):
+    proc jStaticCheckTouchButton() {.used.} =
+        discard TouchButton.createButton(default(TouchButtonInput), default(TouchButtonResource), default(Rectangle), default(CellPosition), default(int32), default(int32))
+
 
 when declared(newTouchButtonHook7):
     newTouchButtonHook7 = proc (touchButtonInput: TouchButtonInput, animationInterface: Animation, hintAnimationInterface: Animation, rawRectangle: Rectangle, cellPosition: CellPosition, xBorder: int32, yBorder: int32): Paintable = newTouchButton(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)

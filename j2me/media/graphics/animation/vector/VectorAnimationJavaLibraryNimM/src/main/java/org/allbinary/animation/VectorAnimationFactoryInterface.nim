@@ -25,6 +25,9 @@ export VectorAnimationModule
 type
     VectorAnimationFactoryInterface* = ref object of JObject
 
+proc newVectorAnimationFactoryInterface*(): VectorAnimationFactoryInterface = VectorAnimationFactoryInterface()
+
+
 
 method getInstance*(this: VectorAnimationFactoryInterface, points: JArray[JArray[JArray[int32]]], basicColor: BasicColor): VectorAnimation {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

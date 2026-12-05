@@ -1,119 +1,160 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2009 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2009 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion.api5
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import android/view/MotionEvent as MotionEventModule
+export MotionEventModule
+import org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor as BaseGameInputMotionEventProcessorModule
+export BaseGameInputMotionEventProcessorModule
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
+import org/allbinary/input/motion/MotionRecognizer as MotionRecognizerModule
+export MotionRecognizerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor import BaseGameInputMotionEventProcessor
+type
+    GameInputMotionEventProcessorAPI5* = ref object of BaseGameInputMotionEventProcessor
+        logUtil*: LogUtil
+        displayInfo*: DisplayInfoSingleton
+        motionRecognizerArray*: JArray[MotionRecognizer]
+        TOTAL_MINUS_ONE*: int32
+
+proc newGameInputMotionEventProcessorAPI5*(): GameInputMotionEventProcessorAPI5
+proc initGameInputMotionEventProcessorAPI5*(this: GameInputMotionEventProcessorAPI5)
+proc getInstance*(t: typedesc[GameInputMotionEventProcessorAPI5]): GameInputMotionEventProcessorAPI5 {.discardable.}
+method isValid*(this: GameInputMotionEventProcessorAPI5, pointerId: int32): bool {.base, discardable.}
+method process*(this: GameInputMotionEventProcessorAPI5, motionEvent: MotionEvent)
+
+import org/allbinary/graphics/displayable/ScalableListener as ScalableListenerModule
+export ScalableListenerModule
+import org/allbinary/input/motion/AllMotionRecognizer as AllMotionRecognizerModule
+export AllMotionRecognizerModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/android/input/motion/api5/GameInputMotionInfoAPI5 as GameInputMotionInfoAPI5Module
+export GameInputMotionInfoAPI5Module
+
+var GameInputMotionEventProcessorAPI5_instanceValue: JObject
+var GameInputMotionEventProcessorAPI5_instanceSet = false
+proc instance*(t: typedesc[GameInputMotionEventProcessorAPI5]): JObject =
+    if not GameInputMotionEventProcessorAPI5_instanceSet:
+        GameInputMotionEventProcessorAPI5_instanceSet = true
+        GameInputMotionEventProcessorAPI5_instanceValue = NullUtil.getInstance().NULL_OBJECT
+    GameInputMotionEventProcessorAPI5_instanceValue
+proc `instance=`*(t: typedesc[GameInputMotionEventProcessorAPI5], value: JObject) =
+    GameInputMotionEventProcessorAPI5_instanceSet = true
+    GameInputMotionEventProcessorAPI5_instanceValue = value
 
 
-class GameInputMotionEventProcessorAPI5(BaseGameInputMotionEventProcessor):
-    instance: object = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.input.motion.MotionRecognizer import MotionRecognizer
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.motionRecognizerArray: list[MotionRecognizer] = None
-        self.TOTAL_MINUS_ONE: int = None
+# Java field initializers run after the base initializer
+proc initFieldsGameInputMotionEventProcessorAPI5(this: GameInputMotionEventProcessorAPI5) =
+    this.logUtil = LogUtil.getInstance()
+    this.displayInfo = DisplayInfoSingleton.getInstance()
     
+    
+    discard
 
-    @staticmethod
-    def getInstance() -> GameInputMotionEventProcessorAPI5:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getInstance*(t: typedesc[GameInputMotionEventProcessorAPI5]): GameInputMotionEventProcessorAPI5 {.discardable.} =
         if GameInputMotionEventProcessorAPI5.instance == NullUtil.getInstance().NULL_OBJECT:
-            GameInputMotionEventProcessorAPI5.instance = GameInputMotionEventProcessorAPI5()
-        return GameInputMotionEventProcessorAPI5.instance
-    
+            GameInputMotionEventProcessorAPI5.instance = newGameInputMotionEventProcessorAPI5()
+        return GameInputMotionEventProcessorAPI5(JObject(GameInputMotionEventProcessorAPI5.instance))
 
-    def __init__(self) -> None:
-        from org.allbinary.android.input.motion.api5.GameInputMotionInfoAPI5 import GameInputMotionInfoAPI5
-        from org.allbinary.input.motion.AllMotionRecognizer import AllMotionRecognizer
-        super().__init__()
-        self._init_fields()
-        size: int = GameInputMotionInfoAPI5.getInstance().MAX_POINTERS
-        self.motionRecognizerArray = [None] * (size)
-        self.TOTAL_MINUS_ONE = size
-        for index in range(0, size):
-            self.motionRecognizerArray[index] = AllMotionRecognizer()
-    
+proc initGameInputMotionEventProcessorAPI5*(this: GameInputMotionEventProcessorAPI5) =
+        initBaseGameInputMotionEventProcessor(this)
+        this.initFieldsGameInputMotionEventProcessorAPI5()
+        let size: int32 = GameInputMotionInfoAPI5.getInstance().MAX_POINTERS
+        this.motionRecognizerArray = cast[JArray[MotionRecognizer]](newJArray[AllMotionRecognizer](size, default(AllMotionRecognizer)))
+        this.TOTAL_MINUS_ONE = size
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                this.motionRecognizerArray[index] = newAllMotionRecognizer()
 
-    def isValid(self, pointerId: int) -> bool:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        if pointerId > self.TOTAL_MINUS_ONE:
-            message: str = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "
-            ForcedLogUtil.log(message + str(pointerId), self)
-            return False
+proc newGameInputMotionEventProcessorAPI5*(): GameInputMotionEventProcessorAPI5 =
+    result = GameInputMotionEventProcessorAPI5()
+    initGameInputMotionEventProcessorAPI5(result)
+
+method isValid*(this: GameInputMotionEventProcessorAPI5, pointerId: int32): bool {.base, discardable.} =
+        if pointerId > this.TOTAL_MINUS_ONE:
+            var message: string = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "
+            ForcedLogUtil.log(jstr(message) & jstr(pointerId), this)
+            return false
         else:
-            return True
-    
+            return true
 
-    def process(self, motionEvent: MotionEvent) -> None:
-        from android.view.MotionEvent import MotionEvent
-        from org.allbinary.graphics.displayable.ScalableListener import ScalableListener
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+method process*(this: GameInputMotionEventProcessorAPI5, motionEvent: MotionEvent) =
         try:
-            action: int = motionEvent.getAction()
-            total: int = len(self.motionRecognizerArray)
+            let action: int32 = motionEvent.getAction()
+            var total: int32 = this.motionRecognizerArray.length
             if total > motionEvent.getPointerCount():
                 total = motionEvent.getPointerCount()
+                discard
             else:
-                message: str = "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): "
-                ForcedLogUtil.log(message + str(motionEvent.getPointerCount()), self)
-            totalMinusOne: int = total - 1
+                var message: string = "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): "
+                ForcedLogUtil.log(jstr(message) & jstr(motionEvent.getPointerCount()), this)
+            let totalMinusOne: int32 = total -% 1
             if action == MotionEvent.ACTION_DOWN:
-                for pointerIndex in range(totalMinusOne, 0 - 1, -1):
-                    pointerId: int = motionEvent.getPointerId(pointerIndex)
-                    if self.isValid(pointerId):
-                        scalableListener: ScalableListener = self.displayInfo.getScalableListener()
-                        x: int = int(((motionEvent.getX(pointerIndex) - self.displayInfo.getLeft()) / scalableListener.getRatio(self.displayInfo.getRatio())))
-                        y: int = int(((motionEvent.getY(pointerIndex) - self.displayInfo.getTop()) / scalableListener.getRatio(self.displayInfo.getRatio())))
-                        self.motionRecognizerArray[pointerId].processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0)
+                block:
+                    var pointerIndex: int32 = totalMinusOne
+                    while pointerIndex >= 0:
+                        defer: pointerIndex = pointerIndex -% 1
+                        let pointerId: int32 = motionEvent.getPointerId(pointerIndex)
+                        if this.isValid(pointerId):
+                            let scalableListener: ScalableListener = this.displayInfo.getScalableListener()
+                            let x: int32 = int32((float32((motionEvent.getX(pointerIndex) -% this.displayInfo.getLeft())) / scalableListener.getRatio(this.displayInfo.getRatio())))
+                            let y: int32 = int32((float32((motionEvent.getY(pointerIndex) -% this.displayInfo.getTop())) / scalableListener.getRatio(this.displayInfo.getRatio())))
+                            this.motionRecognizerArray[pointerId].processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0)
             elif action == MotionEvent.ACTION_UP or action == MotionEvent.ACTION_CANCEL:
-                for pointerIndex in range(totalMinusOne, 0 - 1, -1):
-                    pointerId: int = motionEvent.getPointerId(pointerIndex)
-                    if self.isValid(pointerId):
-                        scalableListener: ScalableListener = self.displayInfo.getScalableListener()
-                        x: int = int(((motionEvent.getX(pointerIndex) - self.displayInfo.getLeft()) / scalableListener.getRatio(self.displayInfo.getRatio())))
-                        y: int = int(((motionEvent.getY(pointerIndex) - self.displayInfo.getTop()) / scalableListener.getRatio(self.displayInfo.getRatio())))
-                        self.motionRecognizerArray[pointerId].processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0)
+                block:
+                    var pointerIndex: int32 = totalMinusOne
+                    while pointerIndex >= 0:
+                        defer: pointerIndex = pointerIndex -% 1
+                        let pointerId: int32 = motionEvent.getPointerId(pointerIndex)
+                        if this.isValid(pointerId):
+                            let scalableListener: ScalableListener = this.displayInfo.getScalableListener()
+                            let x: int32 = int32((float32((motionEvent.getX(pointerIndex) -% this.displayInfo.getLeft())) / scalableListener.getRatio(this.displayInfo.getRatio())))
+                            let y: int32 = int32((float32((motionEvent.getY(pointerIndex) -% this.displayInfo.getTop())) / scalableListener.getRatio(this.displayInfo.getRatio())))
+                            this.motionRecognizerArray[pointerId].processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0)
             elif action == MotionEvent.ACTION_MOVE:
-                for pointerIndex in range(totalMinusOne, 0 - 1, -1):
-                    pointerId: int = motionEvent.getPointerId(pointerIndex)
-                    if self.isValid(pointerId):
-                        scalableListener: ScalableListener = self.displayInfo.getScalableListener()
-                        x: int = int(((motionEvent.getX(pointerIndex) - self.displayInfo.getLeft()) / scalableListener.getRatio(self.displayInfo.getRatio())))
-                        y: int = int(((motionEvent.getY(pointerIndex) - self.displayInfo.getTop()) / scalableListener.getRatio(self.displayInfo.getRatio())))
-                        self.motionRecognizerArray[pointerId].processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-# from android.view.MotionEvent import MotionEvent
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.displayable.ScalableListener import ScalableListener
-# from org.allbinary.input.motion.AllMotionRecognizer import AllMotionRecognizer
-# from org.allbinary.input.motion.MotionRecognizer import MotionRecognizer
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                block:
+                    var pointerIndex: int32 = totalMinusOne
+                    while pointerIndex >= 0:
+                        defer: pointerIndex = pointerIndex -% 1
+                        let pointerId: int32 = motionEvent.getPointerId(pointerIndex)
+                        if this.isValid(pointerId):
+                            let scalableListener: ScalableListener = this.displayInfo.getScalableListener()
+                            let x: int32 = int32((float32((motionEvent.getX(pointerIndex) -% this.displayInfo.getLeft())) / scalableListener.getRatio(this.displayInfo.getRatio())))
+                            let y: int32 = int32((float32((motionEvent.getY(pointerIndex) -% this.displayInfo.getTop())) / scalableListener.getRatio(this.displayInfo.getRatio())))
+                            this.motionRecognizerArray[pointerId].processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+
+when defined(jStaticCheck):
+    proc jStaticCheckGameInputMotionEventProcessorAPI5() {.used.} =
+        discard GameInputMotionEventProcessorAPI5.getInstance()
+        discard GameInputMotionEventProcessorAPI5.instance
 
 
-def _GameInputMotionEventProcessorAPI5_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(GameInputMotionEventProcessorAPI5, "instance", _GameInputMotionEventProcessorAPI5_instance)
+when declared(newGameInputMotionEventProcessorAPI5Hook0):
+    newGameInputMotionEventProcessorAPI5Hook0 = proc (): BaseGameInputMotionEventProcessor = newGameInputMotionEventProcessorAPI5()
 

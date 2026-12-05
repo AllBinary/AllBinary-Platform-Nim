@@ -1,56 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.j2me
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/GuiLog as GuiLogModule
+export GuiLogModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+
+type
+    GraphicsException* = ref object of JException
+        logUtil*: LogUtil
+        guiLog*: GuiLog
+
+proc newGraphicsException*(msg: string, obj: JObject, `method`: string): GraphicsException
+proc newGraphicsException*(msg: string, className: string, `method`: string): GraphicsException
+proc initGraphicsException*(this: GraphicsException, msg: string, obj: JObject, `method`: string)
+proc initGraphicsException*(this: GraphicsException, msg: string, className: string, `method`: string)
 
 
 
-class GraphicsException(Exception):
+# Java field initializers run after the base initializer
+proc initFieldsGraphicsException(this: GraphicsException) =
+    this.logUtil = LogUtil.getInstance()
+    this.guiLog = GuiLog.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.GuiLog import GuiLog
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.guiLog: GuiLog = GuiLog.getInstance()
-
-    def __init__(self, *args) -> None:
-        if len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-    
-
-    def _constructor3(self, msg: str, obj: object, method: str) -> None:
-        super().__init__(msg)
-        self._init_fields()
+proc initGraphicsException*(this: GraphicsException, msg: string, obj: JObject, `method`: string) =
+        initJException(this, msg)
+        this.initFieldsGraphicsException()
         try:
-            self.guiLog.showDialog(msg)
-            self.logUtil.put(msg, obj, method, self)
-        except Exception as e:
-            pass
-    
+            this.guiLog.showDialog(msg)
+            this.logUtil.put(msg, obj, `method`, this)
+        except CatchableError as jcaught:
+            discard
 
-    def _constructor3(self, msg: str, className: str, method: str) -> None:
-        super().__init__(msg)
-        self._init_fields()
+proc newGraphicsException*(msg: string, obj: JObject, `method`: string): GraphicsException =
+    result = GraphicsException()
+    initGraphicsException(result, msg, obj, `method`)
+
+proc initGraphicsException*(this: GraphicsException, msg: string, className: string, `method`: string) =
+        initJException(this, msg)
+        this.initFieldsGraphicsException()
         try:
-            self.guiLog.showDialog(msg)
-            self.logUtil.put(msg, className, method, self)
-        except Exception as e:
-            pass
-# from org.allbinary.logic.communication.log.GuiLog import GuiLog
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+            this.guiLog.showDialog(msg)
+            this.logUtil.put(msg, className, `method`, this)
+        except CatchableError as jcaught:
+            discard
 
+proc newGraphicsException*(msg: string, className: string, `method`: string): GraphicsException =
+    result = GraphicsException()
+    initGraphicsException(result, msg, className, `method`)
+
+when declared(newGraphicsExceptionHook3):
+    newGraphicsExceptionHook3 = proc (msg: string, obj: JObject, `method`: string): JException = newGraphicsException(msg, obj, `method`)
+
+when declared(newGraphicsExceptionHook3StringStringString):
+    newGraphicsExceptionHook3StringStringString = proc (msg: string, className: string, `method`: string): JException = newGraphicsException(msg, className, `method`)
 

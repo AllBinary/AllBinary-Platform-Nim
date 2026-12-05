@@ -1,45 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.vbo
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor as ObjectThreedOpenGLProcessorModule
+export ObjectThreedOpenGLProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor import ObjectThreedOpenGLProcessor
+type
+    ColorAttributePointerVBOOpenGLProcessor* = ref object of ObjectThreedOpenGLProcessor
+
+proc newColorAttributePointerVBOOpenGLProcessor*(): ColorAttributePointerVBOOpenGLProcessor
+proc initColorAttributePointerVBOOpenGLProcessor*(this: ColorAttributePointerVBOOpenGLProcessor)
+proc getInstance*(t: typedesc[ColorAttributePointerVBOOpenGLProcessor]): ColorAttributePointerVBOOpenGLProcessor {.discardable.}
+method process*(this: ColorAttributePointerVBOOpenGLProcessor, gl: GL10, anyType: JObject)
 
 
-class ColorAttributePointerVBOOpenGLProcessor(ObjectThreedOpenGLProcessor):
-    instance: ColorAttributePointerVBOOpenGLProcessor = None
-    
+var ColorAttributePointerVBOOpenGLProcessor_instanceValue: ColorAttributePointerVBOOpenGLProcessor
+var ColorAttributePointerVBOOpenGLProcessor_instanceSet = false
+proc instance*(t: typedesc[ColorAttributePointerVBOOpenGLProcessor]): ColorAttributePointerVBOOpenGLProcessor =
+    if not ColorAttributePointerVBOOpenGLProcessor_instanceSet:
+        ColorAttributePointerVBOOpenGLProcessor_instanceSet = true
+        ColorAttributePointerVBOOpenGLProcessor_instanceValue = newColorAttributePointerVBOOpenGLProcessor()
+    ColorAttributePointerVBOOpenGLProcessor_instanceValue
 
-    @staticmethod
-    def getInstance() -> ColorAttributePointerVBOOpenGLProcessor:
+
+proc getInstance*(t: typedesc[ColorAttributePointerVBOOpenGLProcessor]): ColorAttributePointerVBOOpenGLProcessor {.discardable.} =
         return ColorAttributePointerVBOOpenGLProcessor.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initColorAttributePointerVBOOpenGLProcessor*(this: ColorAttributePointerVBOOpenGLProcessor) =
+        when declared(initObjectThreedOpenGLProcessor): initObjectThreedOpenGLProcessor(this)
+        discard
+        discard
 
-    def process(self, gl: GL10, anyType: object) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
+proc newColorAttributePointerVBOOpenGLProcessor*(): ColorAttributePointerVBOOpenGLProcessor =
+    result = ColorAttributePointerVBOOpenGLProcessor()
+    initColorAttributePointerVBOOpenGLProcessor(result)
+
+method process*(this: ColorAttributePointerVBOOpenGLProcessor, gl: GL10, anyType: JObject) =
+        raise newJException("RuntimeException", "")
+
+when defined(jStaticCheck):
+    proc jStaticCheckColorAttributePointerVBOOpenGLProcessor() {.used.} =
+        discard ColorAttributePointerVBOOpenGLProcessor.getInstance()
+        discard ColorAttributePointerVBOOpenGLProcessor.instance
 
 
-def _ColorAttributePointerVBOOpenGLProcessor_instance() -> object:
-    return ColorAttributePointerVBOOpenGLProcessor()
-
-lazy_static(ColorAttributePointerVBOOpenGLProcessor, "instance", _ColorAttributePointerVBOOpenGLProcessor_instance)
+when declared(newColorAttributePointerVBOOpenGLProcessorHook0):
+    newColorAttributePointerVBOOpenGLProcessorHook0 = proc (): ObjectThreedOpenGLProcessor = newColorAttributePointerVBOOpenGLProcessor()
 

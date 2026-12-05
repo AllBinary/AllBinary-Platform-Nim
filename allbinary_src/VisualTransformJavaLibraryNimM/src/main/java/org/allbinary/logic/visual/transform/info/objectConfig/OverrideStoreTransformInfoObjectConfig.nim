@@ -1,62 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/system/security/licensing/AbeClientInformationInterface as AbeClientInformationInterfaceModule
+export AbeClientInformationInterfaceModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/allbinary/logic/visual/transform/info/objectConfig/GenericStoreTransformInfoObjectConfig as GenericStoreTransformInfoObjectConfigModule
+export GenericStoreTransformInfoObjectConfigModule
 
-from org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig import GenericStoreTransformInfoObjectConfig
+type
+    OverrideStoreTransformInfoObjectConfig* = ref object of GenericStoreTransformInfoObjectConfig
+
+proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): OverrideStoreTransformInfoObjectConfig
+proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): OverrideStoreTransformInfoObjectConfig
+proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string): OverrideStoreTransformInfoObjectConfig
+proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface)
+proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document)
+proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string)
+method generate*(this: OverrideStoreTransformInfoObjectConfig, objectConfigDocument: Document): Document {.discardable.}
 
 
-class OverrideStoreTransformInfoObjectConfig(GenericStoreTransformInfoObjectConfig):
 
-    def __init__(self, *args) -> None:
-        if len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 3:
-            self._constructor3(*args)
-        elif len(args) == 4:
-            self._constructor4(*args)
-    
+proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) =
+        initGenericStoreTransformInfoObjectConfig(this, abeClientInformation, transformInfoInterface)
 
-    def _constructor2(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(abeClientInformation, transformInfoInterface)
-    
+proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): OverrideStoreTransformInfoObjectConfig =
+    result = OverrideStoreTransformInfoObjectConfig()
+    initOverrideStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface)
 
-    def _constructor3(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Document import Document
-        super().__init__(abeClientInformation, transformInfoInterface, document)
-        self.setDocument(self.generate(self.toXmlDoc()))
-    
+proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document) =
+        initGenericStoreTransformInfoObjectConfig(this, abeClientInformation, transformInfoInterface, document)
+        this.setDocument(this.generate(this.toXmlDoc()))
 
-    def _constructor4(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: str, type_: str) -> None:
-        from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        super().__init__(abeClientInformation, transformInfoInterface, name, type_)
-        self.setDocument(self.generate(self.toXmlDoc()))
-    
+proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): OverrideStoreTransformInfoObjectConfig =
+    result = OverrideStoreTransformInfoObjectConfig()
+    initOverrideStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, document)
 
-    # throws Exception
-    def generate(self, objectConfigDocument: Document) -> Document:
-        from org.w3c.dom.Document import Document
-        newObjectConfigDocument: Document = super().generate(objectConfigDocument)
+proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
+        initGenericStoreTransformInfoObjectConfig(this, abeClientInformation, transformInfoInterface, name, `type`)
+        this.setDocument(this.generate(this.toXmlDoc()))
+
+proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string): OverrideStoreTransformInfoObjectConfig =
+    result = OverrideStoreTransformInfoObjectConfig()
+    initOverrideStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, name, `type`)
+
+method generate*(this: OverrideStoreTransformInfoObjectConfig, objectConfigDocument: Document): Document {.discardable.} =
+        var newObjectConfigDocument: Document = procCall GenericStoreTransformInfoObjectConfig(this).generate(objectConfigDocument)
         return newObjectConfigDocument
-# from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.w3c.dom.Document import Document
 
+when declared(newOverrideStoreTransformInfoObjectConfigHook2):
+    newOverrideStoreTransformInfoObjectConfigHook2 = proc (abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): GenericStoreTransformInfoObjectConfig = newOverrideStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface)
+
+when declared(newOverrideStoreTransformInfoObjectConfigHook3):
+    newOverrideStoreTransformInfoObjectConfigHook3 = proc (abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): GenericStoreTransformInfoObjectConfig = newOverrideStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document)
+
+when declared(newOverrideStoreTransformInfoObjectConfigHook4):
+    newOverrideStoreTransformInfoObjectConfigHook4 = proc (abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string): GenericStoreTransformInfoObjectConfig = newOverrideStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, name, `type`)
 

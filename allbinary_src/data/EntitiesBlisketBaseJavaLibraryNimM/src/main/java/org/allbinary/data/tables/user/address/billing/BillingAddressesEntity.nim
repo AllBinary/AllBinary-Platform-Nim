@@ -1,32 +1,48 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.data.tables.user.address.billing
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/data/tables/user/address/StreetAddressesEntity as StreetAddressesEntityModule
+export StreetAddressesEntityModule
 
-from org.allbinary.data.tables.user.address.StreetAddressesEntity import StreetAddressesEntity
+type
+    BillingAddressesEntity* = ref object of StreetAddressesEntity
+        TABLENAME*: string
+
+proc newBillingAddressesEntity*(userName: string): BillingAddressesEntity
+proc initBillingAddressesEntity*(this: BillingAddressesEntity, userName: string)
 
 
-class BillingAddressesEntity(StreetAddressesEntity):
 
-    def _init_fields(self) -> None:
-        self.TABLENAME: str = "billing"
-    
+# Java field initializers run after the base initializer
+proc initFieldsBillingAddressesEntity(this: BillingAddressesEntity) =
+    this.TABLENAME = "billing"
+    discard
 
-    def __init__(self, userName: str) -> None:
-        super().__init__(userName)
-        self._init_fields()
-        self.setTableName(self.TABLENAME)
+proc initBillingAddressesEntity*(this: BillingAddressesEntity, userName: string) =
+        initStreetAddressesEntity(this, userName)
+        this.initFieldsBillingAddressesEntity()
+        this.setTableName(this.TABLENAME)
 
+proc newBillingAddressesEntity*(userName: string): BillingAddressesEntity =
+    result = BillingAddressesEntity()
+    initBillingAddressesEntity(result, userName)
+
+when declared(newBillingAddressesEntityHook1):
+    newBillingAddressesEntityHook1 = proc (userName: string): StreetAddressesEntity = newBillingAddressesEntity(userName)
 

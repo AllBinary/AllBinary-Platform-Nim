@@ -93,3 +93,9 @@ method createN*(this: PathGenerator, geographicMapInterface: BasicGeographicMap,
 method isValid*(this: PathGenerator, pathList: BasicArrayList, geographicMapCellHistory: GeographicMapCellHistory): bool {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
+when defined(jStaticCheck):
+    proc jStaticCheckPathGenerator() {.used.} =
+        discard PathGenerator.getInstance()
+        discard PathGenerator.SINGLETON
+
+

@@ -25,6 +25,7 @@ type
 proc newLockedResources*(): LockedResources
 proc getInstance*(t: typedesc[LockedResources]): LockedResources {.discardable.}
 
+
 var LockedResources_instanceValue: LockedResources
 var LockedResources_instanceSet = false
 proc instance*(t: typedesc[LockedResources]): LockedResources =
@@ -32,6 +33,7 @@ proc instance*(t: typedesc[LockedResources]): LockedResources =
         LockedResources_instanceSet = true
         LockedResources_instanceValue = newLockedResources()
     LockedResources_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsLockedResources(this: LockedResources) =
@@ -47,4 +49,10 @@ proc newLockedResources*(): LockedResources =
 
 proc getInstance*(t: typedesc[LockedResources]): LockedResources {.discardable.} =
         return LockedResources.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckLockedResources() {.used.} =
+        discard LockedResources.getInstance()
+        discard LockedResources.instance
+
 

@@ -1,101 +1,127 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.help
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/awt/event/ActionEvent as ActionEventModule
+export ActionEventModule
+import java/io/File as FileModule
+export FileModule
+import java/net/URI as URIModule
+export URIModule
+import java/net/URL as URLModule
+export URLModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/java/help/Point as PointModule
+export PointModule
+import org/allbinary/logic/java/help/Dimension as DimensionModule
+export DimensionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    JavaHelpUtil* = ref object of JObject
+        logUtil*: LogUtil
+        point*: Point
+        dimension*: Dimension
+        contextSensitiveHelpActionEvent*: ActionEvent
+        commonStrings*: CommonStrings
+
+proc newJavaHelpUtil*(): JavaHelpUtil
+proc initJavaHelpUtil*(this: JavaHelpUtil)
+proc getInstance*(t: typedesc[JavaHelpUtil]): JavaHelpUtil {.discardable.}
+method getHelpSet*(this: JavaHelpUtil, filePath: string): HelpSet {.base, discardable.}
+method getHelpSet*(this: JavaHelpUtil, url: URL): HelpSet {.base, discardable.}
+method show*(this: JavaHelpUtil, helpSet: HelpSet) {.base.}
+proc main*(t: typedesc[JavaHelpUtil], args: JArray[string])
+
+import org/allbinary/logic/java/help/JLabel as JLabelModule
+export JLabelModule
+
+var JavaHelpUtil_instanceValue: JavaHelpUtil
+var JavaHelpUtil_instanceSet = false
+proc instance*(t: typedesc[JavaHelpUtil]): JavaHelpUtil =
+    if not JavaHelpUtil_instanceSet:
+        JavaHelpUtil_instanceSet = true
+        JavaHelpUtil_instanceValue = newJavaHelpUtil()
+    JavaHelpUtil_instanceValue
 
 
-class JavaHelpUtil:
-    instance: JavaHelpUtil = None
+# Java field initializers run after the base initializer
+proc initFieldsJavaHelpUtil(this: JavaHelpUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.point = newPoint(0, 0)
+    this.dimension = newDimension(640, 480)
+    this.contextSensitiveHelpActionEvent = newActionEvent(newJLabel(), ActionEvent.ACTION_FIRST, nil)
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.point: Point = Point(0, 0)
-        self.dimension: Dimension = Dimension(640, 480)
-        self.contextSensitiveHelpActionEvent: ActionEvent = ActionEvent(JLabel(), ActionEvent.ACTION_FIRST, None)
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> JavaHelpUtil:
+proc getInstance*(t: typedesc[JavaHelpUtil]): JavaHelpUtil {.discardable.} =
         return JavaHelpUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initJavaHelpUtil*(this: JavaHelpUtil) =
+        this.initFieldsJavaHelpUtil()
+        discard
 
-    def getHelpSet(self, filePath: str) -> HelpSet:
+proc newJavaHelpUtil*(): JavaHelpUtil =
+    result = JavaHelpUtil()
+    initJavaHelpUtil(result)
+
+method getHelpSet*(this: JavaHelpUtil, filePath: string): HelpSet {.base, discardable.} =
         try:
-            helpSetURI: URI = File(filePath).toURI()
-            helpSetURL: URL = helpSetURI.toURL()
-            return self.getHelpSet(helpSetURL)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "set", e)
-            return None
-    
+            var helpSetURI: URI = newJFile(filePath).toURI()
+            var helpSetURL: URL = helpSetURI.toURL()
+            return this.getHelpSet(helpSetURL)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "set", e)
+            return nil
 
-    # Java overloaded method: Python keeps the last definition
-    def getHelpSet(self, url: URL) -> HelpSet:
+method getHelpSet*(this: JavaHelpUtil, url: URL): HelpSet {.base, discardable.} =
         try:
-            return HelpSet(None, url)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "set", e)
-            return None
-    
+            return newHelpSet(nil, url)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "set", e)
+            return nil
 
-    def show(self, helpSet: HelpSet) -> None:
-        from org.allbinary.logic.java.help.DisplayHelpFromSource import DisplayHelpFromSource
+method show*(this: JavaHelpUtil, helpSet: HelpSet) {.base.} =
         try:
-            helpBroker: HelpBroker = helpSet.createHelpBroker()
-            helpBroker.setLocation(self.point)
-            helpBroker.setSize(self.dimension)
-            DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
-            self.logUtil.putF("CSH Action", JavaHelpUtil.getInstance(), "show")
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "show", e)
-    
+            var helpBroker: HelpBroker = helpSet.createHelpBroker()
+            helpBroker.setLocation(this.point)
+            helpBroker.setSize(this.dimension)
+            newDisplayHelpFromSource(helpBroker).actionPerformed(this.contextSensitiveHelpActionEvent)
+            this.logUtil.putF("CSH Action", JavaHelpUtil.getInstance(), "show")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "show", e)
 
-    @staticmethod
-    def main(args: list[str]) -> None:
+proc main*(t: typedesc[JavaHelpUtil], args: JArray[string]) =
         try:
-            javaHelpUtil: JavaHelpUtil = JavaHelpUtil.getInstance()
+            var javaHelpUtil: JavaHelpUtil = JavaHelpUtil.getInstance()
             javaHelpUtil.show(javaHelpUtil.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
-        except Exception as e:
-            pass
-# from java.awt import *
-# from java.awt.event.ActionEvent import ActionEvent
-# from java.io.File import File
-# from java.net.URI import URI
-# from java.net.URL import URL
-# from javax.help.CSH import CSH
-# from javax.help.HelpBroker import HelpBroker
-# from javax.help.HelpSet import HelpSet
-# from javax.swing import *
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.logic.java.help.Point import Point
-from org.allbinary.logic.java.help.Dimension import Dimension
-from org.allbinary.logic.java.help.JLabel import JLabel
+        except CatchableError as jcaught:
+            discard
 
+when defined(jStaticCheck):
+    proc jStaticCheckJavaHelpUtil() {.used.} =
+        discard JavaHelpUtil.getInstance()
+        JavaHelpUtil.main(default(JArray[string]))
+        discard JavaHelpUtil.instance
 
-def _JavaHelpUtil_instance() -> object:
-    return JavaHelpUtil()
-
-lazy_static(JavaHelpUtil, "instance", _JavaHelpUtil_instance)
 

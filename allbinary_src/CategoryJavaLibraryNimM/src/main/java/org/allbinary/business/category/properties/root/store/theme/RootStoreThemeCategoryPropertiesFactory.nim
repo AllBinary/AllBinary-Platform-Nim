@@ -1,93 +1,107 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.category.properties.root.store.theme
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/category/properties/CategoryPropertiesFactoryInterface as CategoryPropertiesFactoryInterfaceModule
+export CategoryPropertiesFactoryInterfaceModule
+import org/allbinary/business/category/properties/CategoryPropertiesInterface as CategoryPropertiesInterfaceModule
+export CategoryPropertiesInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/io/path/AbPath as AbPathModule
+export AbPathModule
+import org/allbinary/logic/visual/transform/info/TransformInfoInterface as TransformInfoInterfaceModule
+export TransformInfoInterfaceModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
 
-from org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface import CategoryPropertiesFactoryInterface
+type
+    RootStoreThemeCategoryPropertiesFactory* = ref object of CategoryPropertiesFactoryInterface
+        logUtil*: LogUtil
+        categoryPropertiesInterface*: CategoryPropertiesInterface
+
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface): RootStoreThemeCategoryPropertiesFactory
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, abPath: AbPath): RootStoreThemeCategoryPropertiesFactory
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreThemeCategoryPropertiesFactory
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreThemeCategoryPropertiesFactory
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface)
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, abPath: AbPath)
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, node: Node)
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap)
+method getInstance*(this: RootStoreThemeCategoryPropertiesFactory): CategoryPropertiesInterface {.discardable.}
+
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
+export LogConfigTypeFactoryModule
+import org/allbinary/logic/communication/log/config/type/LogConfigTypes as LogConfigTypesModule
+export LogConfigTypesModule
+import org/allbinary/business/category/properties/root/store/theme/RootStoreThemeCategoryProperties as RootStoreThemeCategoryPropertiesModule
+export RootStoreThemeCategoryPropertiesModule
 
 
-class RootStoreThemeCategoryPropertiesFactory(CategoryPropertiesFactoryInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.categoryPropertiesInterface: CategoryPropertiesInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
-        elif len(args) == 2:
-            self._constructor2(*args)
+# Java field initializers run after the base initializer
+proc initFieldsRootStoreThemeCategoryPropertiesFactory(this: RootStoreThemeCategoryPropertiesFactory) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def _constructor1(self, transformInfoInterface: TransformInfoInterface) -> None:
-        from org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties import RootStoreThemeCategoryProperties
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties(transformInfoInterface)
-    
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface) =
+        this.initFieldsRootStoreThemeCategoryPropertiesFactory()
+        this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface)))
 
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, abPath: AbPath) -> None:
-        from org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties import RootStoreThemeCategoryProperties
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.logic.io.path.AbPath import AbPath
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties(transformInfoInterface, abPath)
-    
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface): RootStoreThemeCategoryPropertiesFactory =
+    result = RootStoreThemeCategoryPropertiesFactory()
+    initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface)
 
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, node: Node) -> None:
-        from org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties import RootStoreThemeCategoryProperties
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        from org.w3c.dom.Node import Node
-        self._init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties(transformInfoInterface, node)
-    
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, abPath: AbPath) =
+        this.initFieldsRootStoreThemeCategoryPropertiesFactory()
+        this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface, abPath)))
 
-    def _constructor2(self, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) -> None:
-        from org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties import RootStoreThemeCategoryProperties
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-        self._init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties(transformInfoInterface, categoryPropertiesHashMap)
-    
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, abPath: AbPath): RootStoreThemeCategoryPropertiesFactory =
+    result = RootStoreThemeCategoryPropertiesFactory()
+    initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface, abPath)
 
-    def getInstance(self) -> CategoryPropertiesInterface:
-        from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-        from org.allbinary.string.CommonStrings import CommonStrings
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, node: Node) =
+        this.initFieldsRootStoreThemeCategoryPropertiesFactory()
+        this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface, node)))
+
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreThemeCategoryPropertiesFactory =
+    result = RootStoreThemeCategoryPropertiesFactory()
+    initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface, node)
+
+proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) =
+        this.initFieldsRootStoreThemeCategoryPropertiesFactory()
+        this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface, categoryPropertiesHashMap)))
+
+proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreThemeCategoryPropertiesFactory =
+    result = RootStoreThemeCategoryPropertiesFactory()
+    initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface, categoryPropertiesHashMap)
+
+method getInstance*(this: RootStoreThemeCategoryPropertiesFactory): CategoryPropertiesInterface {.discardable.} =
         try:
-            return self.categoryPropertiesInterface
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
-                self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return None
-# from java.util.HashMap import HashMap
-# from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.io.path.AbPath import AbPath
-# from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.w3c.dom.Node import Node
-
+            return CategoryPropertiesInterface(JObject(this.categoryPropertiesInterface))
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return nil
 

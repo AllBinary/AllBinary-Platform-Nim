@@ -37,6 +37,7 @@ proc newInGameOptionsFormFactory*(): InGameOptionsFormFactory
 proc getInstance*(t: typedesc[InGameOptionsFormFactory]): InGameOptionsFormFactory {.discardable.}
 method init*(this: InGameOptionsFormFactory, commandListener: CommandListener, initInterface: Init, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor) {.base.}
 method get*(this: InGameOptionsFormFactory): CommandForm {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -54,6 +55,7 @@ proc instance*(t: typedesc[InGameOptionsFormFactory]): JObject =
 proc `instance=`*(t: typedesc[InGameOptionsFormFactory], value: JObject) =
     InGameOptionsFormFactory_instanceSet = true
     InGameOptionsFormFactory_instanceValue = value
+
 
 # Java field initializers run after the base initializer
 proc initFieldsInGameOptionsFormFactory(this: InGameOptionsFormFactory) =
@@ -85,4 +87,10 @@ method init*(this: InGameOptionsFormFactory, commandListener: CommandListener, i
 
 method get*(this: InGameOptionsFormFactory): CommandForm {.base, discardable.} =
         return this.SINGLETON
+
+when defined(jStaticCheck):
+    proc jStaticCheckInGameOptionsFormFactory() {.used.} =
+        discard InGameOptionsFormFactory.getInstance()
+        discard InGameOptionsFormFactory.instance
+
 

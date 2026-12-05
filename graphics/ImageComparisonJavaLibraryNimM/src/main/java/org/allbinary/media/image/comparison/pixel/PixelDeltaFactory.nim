@@ -1,81 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image.comparison.pixel
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/util/cache/AutomaticCacheInterface as AutomaticCacheInterfaceModule
+export AutomaticCacheInterfaceModule
+import org/allbinary/media/image/comparison/pixel/PixelDelta as PixelDeltaModule
+export PixelDeltaModule
 
-from java.lang.JavaRuntimeStatic import lazy_static_block
+type
+    PixelDeltaFactory* = ref object of JObject
+        logUtil*: LogUtil
+
+proc newPixelDeltaFactory*(): PixelDeltaFactory
+proc initPixelDeltaFactory*(this: PixelDeltaFactory)
+proc getInstance*(t: typedesc[PixelDeltaFactory], x: int32, y: int32, rgb1: int32, rgb2: int32): PixelDelta {.discardable.}
+
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+import org/allbinary/logic/util/cache/CacheInterfaceFactory as CacheInterfaceFactoryModule
+export CacheInterfaceFactoryModule
+import org/allbinary/logic/util/cache/CachePolicyFactory as CachePolicyFactoryModule
+export CachePolicyFactoryModule
+import org/allbinary/logic/util/cache/CacheTypeFactory as CacheTypeFactoryModule
+export CacheTypeFactoryModule
+import org/allbinary/media/image/comparison/color/ColorDelta as ColorDeltaModule
+export ColorDeltaModule
+import org/allbinary/media/image/comparison/color/ColorDeltaFactory as ColorDeltaFactoryModule
+export ColorDeltaFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+
+var PixelDeltaFactory_cacheInterfaceValue: AutomaticCacheInterface
+var PixelDeltaFactory_cacheInterfaceSet = false
+proc cacheInterface*(t: typedesc[PixelDeltaFactory]): AutomaticCacheInterface =
+    if not PixelDeltaFactory_cacheInterfaceSet:
+        PixelDeltaFactory_cacheInterfaceSet = true
+        PixelDeltaFactory_cacheInterfaceValue = nil
+    PixelDeltaFactory_cacheInterfaceValue
+proc `cacheInterface=`*(t: typedesc[PixelDeltaFactory], value: AutomaticCacheInterface) =
+    PixelDeltaFactory_cacheInterfaceSet = true
+    PixelDeltaFactory_cacheInterfaceValue = value
 
 
-class PixelDeltaFactory:
-    cacheInterface: AutomaticCacheInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsPixelDeltaFactory(this: PixelDeltaFactory) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
-
-    @staticmethod
-    def _static_init() -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-        from org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
-        from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-        from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        STATIC_BLOCK: str = "Static Block"
-        instance: str = "PixelDeltaFactory"
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerPixelDeltaFactory() =
+        let logUtil: LogUtil = LogUtil.getInstance()
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        let STATIC_BLOCK: string = "Static Block"
+        let instance: string = "PixelDeltaFactory"
         try:
             logUtil.putF(commonStrings.START, instance, STATIC_BLOCK)
-            PixelDeltaFactory.cacheInterface = CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)
+            PixelDeltaFactory.cacheInterface = AutomaticCacheInterface(JObject(CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)))
             logUtil.putF(commonStrings.END, instance, STATIC_BLOCK)
-        except Exception as e:
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-    
+staticInitializerPixelDeltaFactory()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
 
-    # throws Exception
-    @staticmethod
-    def getInstance(x: int, y: int, rgb1: int, rgb2: int) -> PixelDelta:
-        from org.allbinary.media.image.comparison.pixel.PixelDelta import PixelDelta
-        from org.allbinary.media.image.comparison.pixel.PixelDelta import PixelDelta
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.media.image.comparison.color.ColorDelta import ColorDelta
-        from org.allbinary.media.image.comparison.color.ColorDeltaFactory import ColorDeltaFactory
-        point: GPoint = PointFactory.getInstance().createXY(x, y)
-        colorDelta: ColorDelta = ColorDeltaFactory.getInstance(rgb1, rgb2)
-        pixelDelta: PixelDelta = PixelDeltaFactory.cacheInterface.get(PixelDelta.getKey(point, colorDelta))
-        if pixelDelta is None:
-            pixelDelta = PixelDelta(point, colorDelta)
+proc initPixelDeltaFactory*(this: PixelDeltaFactory) =
+        this.initFieldsPixelDeltaFactory()
+        discard
+
+proc newPixelDeltaFactory*(): PixelDeltaFactory =
+    result = PixelDeltaFactory()
+    initPixelDeltaFactory(result)
+
+proc getInstance*(t: typedesc[PixelDeltaFactory], x: int32, y: int32, rgb1: int32, rgb2: int32): PixelDelta {.discardable.} =
+        var point: GPoint = PointFactory.getInstance().createXY(x, y)
+        var colorDelta: ColorDelta = ColorDeltaFactory.getInstance(rgb1, rgb2)
+        var pixelDelta: PixelDelta = PixelDelta(JObject(PixelDeltaFactory.cacheInterface.get(PixelDelta.getKey(point, colorDelta))))
+        if (jIsNil(pixelDelta)):
+            pixelDelta = newPixelDelta(point, colorDelta)
         return pixelDelta
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
-# from org.allbinary.logic.util.cache.CacheInterfaceFactory import CacheInterfaceFactory
-# from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
-# from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
-# from org.allbinary.media.image.comparison.color.ColorDelta import ColorDelta
-# from org.allbinary.media.image.comparison.color.ColorDeltaFactory import ColorDeltaFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when defined(jStaticCheck):
+    proc jStaticCheckPixelDeltaFactory() {.used.} =
+        discard PixelDeltaFactory.getInstance(default(int32), default(int32), default(int32), default(int32))
+        discard PixelDeltaFactory.cacheInterface
 
-lazy_static_block(PixelDeltaFactory, ("cacheInterface", ), PixelDeltaFactory._static_init)
 

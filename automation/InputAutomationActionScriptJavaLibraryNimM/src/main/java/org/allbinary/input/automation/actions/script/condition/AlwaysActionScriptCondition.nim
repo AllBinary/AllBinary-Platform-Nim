@@ -1,125 +1,158 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.automation.actions.script.condition
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Long as LongModule
+export LongModule
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/w3c/dom/Document as DocumentModule
+export DocumentModule
+import org/w3c/dom/Node as NodeModule
+export NodeModule
+import org/allbinary/input/automation/actions/script/condition/BasicProfileActionScriptCondition as BasicProfileActionScriptConditionModule
+export BasicProfileActionScriptConditionModule
+import org/allbinary/input/automation/actions/script/condition/AlwaysActionScriptConditionInterface as AlwaysActionScriptConditionInterfaceModule
+export AlwaysActionScriptConditionInterfaceModule
+import org/allbinary/input/automation/actions/script/condition/AlwaysActionScriptConditionJPanel as AlwaysActionScriptConditionJPanelModule
+export AlwaysActionScriptConditionJPanelModule
 
-from org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition import BasicProfileActionScriptCondition
-from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionInterface import AlwaysActionScriptConditionInterface
+type
+    AlwaysActionScriptCondition* = ref object of BasicProfileActionScriptCondition
+        logUtilOfAlwaysActionScriptCondition*: LogUtil
+        alwaysActionScriptConditionJPanel*: AlwaysActionScriptConditionJPanel
+        isOn*: bool
+
+converter jAsAlwaysActionScriptConditionInterface*(value: AlwaysActionScriptCondition): AlwaysActionScriptConditionInterface = cast[AlwaysActionScriptConditionInterface](value)
+proc newAlwaysActionScriptCondition*(node: Node): AlwaysActionScriptCondition
+proc newAlwaysActionScriptCondition*(): AlwaysActionScriptCondition
+proc initAlwaysActionScriptCondition*(this: AlwaysActionScriptCondition, node: Node)
+proc initAlwaysActionScriptCondition*(this: AlwaysActionScriptCondition)
+method init*(this: AlwaysActionScriptCondition)
+method isIsOn*(this: AlwaysActionScriptCondition): bool {.discardable.}
+method setIsOn*(this: AlwaysActionScriptCondition, isOn: bool)
+method showDialog*(this: AlwaysActionScriptCondition)
+method toHashMap*(this: AlwaysActionScriptCondition): HashMap {.discardable.}
+method toXmlNode*(this: AlwaysActionScriptCondition, document: Document): Node {.discardable.}
+method shouldProcess*(this: AlwaysActionScriptCondition, frame: int64): bool {.discardable.}
+method log*(this: AlwaysActionScriptCondition)
+
+var AlwaysActionScriptCondition_NAMEValue: string
+var AlwaysActionScriptCondition_NAMESet = false
+proc NAME*(t: typedesc[AlwaysActionScriptCondition]): string =
+    if not AlwaysActionScriptCondition_NAMESet:
+        AlwaysActionScriptCondition_NAMESet = true
+        AlwaysActionScriptCondition_NAMEValue = "Always On/Off"
+    AlwaysActionScriptCondition_NAMEValue
+
+import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
+export DomNodeHelperModule
+import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule
+export DomSearchHelperModule
+import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule
+export ModDomHelperModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
+import org/w3c/dom/NodeList as NodeListModule
+export NodeListModule
+import org/allbinary/input/automation/actions/script/condition/AlwaysActionScriptConditionData as AlwaysActionScriptConditionDataModule
+export AlwaysActionScriptConditionDataModule
 
 
-class AlwaysActionScriptCondition(BasicProfileActionScriptCondition, AlwaysActionScriptConditionInterface):
-    NAME: str = "Always On/Off"
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.alwaysActionScriptConditionJPanel: AlwaysActionScriptConditionJPanel = None
-        self.isOn: bool = False
-
-    def __init__(self, *args) -> None:
-        if len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 0:
-            self._constructor0(*args)
+# Java field initializers run after the base initializer
+proc initFieldsAlwaysActionScriptCondition(this: AlwaysActionScriptCondition) =
+    this.logUtilOfAlwaysActionScriptCondition = LogUtil.getInstance()
     
+    this.isOn = false
+    discard
 
-    def _constructor1(self, node: Node) -> None:
-        from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData import AlwaysActionScriptConditionData
-        from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData import AlwaysActionScriptConditionData
-        from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-        from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-        from org.w3c.dom.Node import Node
-        from org.w3c.dom.NodeList import NodeList
-        super().__init__(AlwaysActionScriptCondition.NAME, node)
-        self._init_fields()
-        actionNode: Node = DomSearchHelper.getNode(AlwaysActionScriptConditionData.NAME, node.getChildNodes())
-        if actionNode is not None:
-            nodeList: NodeList = actionNode.getChildNodes()
-            for index in range(0, nodeList.getLength()):
-                childNode: Node = nodeList.item(index)
-                if childNode.getNodeName().compareTo(AlwaysActionScriptConditionData.IS_ON) == 0:
-                    booleanString: str = DomNodeHelper.getTextNodeValue(childNode)
-                    self.setIsOn(booleanString)
-                else:
-                    raise Exception("Action Script Condition Unknown Node")
+proc initAlwaysActionScriptCondition*(this: AlwaysActionScriptCondition, node: Node) =
+        initBasicProfileActionScriptCondition(this, AlwaysActionScriptCondition.NAME, node)
+        this.initFieldsAlwaysActionScriptCondition()
+        var actionNode: Node = DomSearchHelper.getNode(AlwaysActionScriptConditionData.NAME, node.getChildNodes())
+        if (not jIsNil(actionNode)):
+            var nodeList: NodeList = actionNode.getChildNodes()
+            block:
+                var index: int32 = 0
+                while index < nodeList.getLength():
+                    defer: index = index +% 1
+                    var childNode: Node = nodeList.item(index)
+                    if childNode.getNodeName().compareTo(AlwaysActionScriptConditionData.IS_ON) == 0:
+                        var booleanString: string = DomNodeHelper.getTextNodeValue(childNode)
+                        this.setIsOn(booleanString.booleanValue())
+                        discard
+                    else:
+                        raise newJException("Exception", "Action Script Condition Unknown Node")
         else:
-            raise Exception("Action Script Condition Node Null")
-        self.init()
-    
+            raise newJException("Exception", "Action Script Condition Node Null")
+        this.init()
 
-    def _constructor0(self) -> None:
-        super().__init__(AlwaysActionScriptCondition.NAME)
-        self._init_fields()
-        self.init()
-    
+proc newAlwaysActionScriptCondition*(node: Node): AlwaysActionScriptCondition =
+    result = AlwaysActionScriptCondition()
+    initAlwaysActionScriptCondition(result, node)
 
-    def init(self) -> None:
-        from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionJPanel import AlwaysActionScriptConditionJPanel
-        self.alwaysActionScriptConditionJPanel = AlwaysActionScriptConditionJPanel(self)
-    
+proc initAlwaysActionScriptCondition*(this: AlwaysActionScriptCondition) =
+        initBasicProfileActionScriptCondition(this, AlwaysActionScriptCondition.NAME)
+        this.initFieldsAlwaysActionScriptCondition()
+        this.init()
 
-    def isIsOn(self) -> bool:
-        return self.isOn
-    
+proc newAlwaysActionScriptCondition*(): AlwaysActionScriptCondition =
+    result = AlwaysActionScriptCondition()
+    initAlwaysActionScriptCondition(result)
 
-    def setIsOn(self, isOn: bool) -> None:
-        self.isOn = isOn
-    
+method init*(this: AlwaysActionScriptCondition) =
+        this.alwaysActionScriptConditionJPanel = newAlwaysActionScriptConditionJPanel(this)
 
-    def showDialog(self) -> None:
-        self.alwaysActionScriptConditionJPanel.getAlwaysActionJDialog().setVisible(True)
-    
+method isIsOn*(this: AlwaysActionScriptCondition): bool {.discardable.} =
+        return this.isOn
 
-    def toHashMap(self) -> HashMap:
-        from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData import AlwaysActionScriptConditionData
-        from java.util.HashMap import HashMap
-        from org.allbinary.logic.StdUtil import StdUtil
-        hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(AlwaysActionScriptConditionData.IS_ON, str(self.isIsOn()))
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+method setIsOn*(this: AlwaysActionScriptCondition, isOn: bool) =
+        this.isOn = isOn
+
+method showDialog*(this: AlwaysActionScriptCondition) =
+        this.alwaysActionScriptConditionJPanel.getAlwaysActionJDialog().setVisible(true)
+
+method toHashMap*(this: AlwaysActionScriptCondition): HashMap {.discardable.} =
+        var hashMap: HashMap = StdUtil.getInstance().createHashMap()
+        hashMap.put(AlwaysActionScriptConditionData.IS_ON, jstr(this.isIsOn()))
+        this.logUtilOfAlwaysActionScriptCondition.putF(jstr("HashMap: ") & jstr(hashMap.toString()), this, "toHashMap()")
         return hashMap
-    
 
-    # throws Exception
-    def toXmlNode(self, document: Document) -> Node:
-        from org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData import AlwaysActionScriptConditionData
-        from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-        from org.w3c.dom.Document import Document
-        from org.w3c.dom.Node import Node
-        node: Node = super().toXmlNode(document)
-        node.appendChild(ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData.NAME, self.toHashMap()))
+method toXmlNode*(this: AlwaysActionScriptCondition, document: Document): Node {.discardable.} =
+        var node: Node = procCall BasicProfileActionScriptCondition(this).toXmlNode(document)
+        node.appendChild(ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData.NAME, this.toHashMap()))
         return node
-    
 
-    # throws Exception
-    def shouldProcess(self, frame: int) -> bool:
-        if self.isIsOn():
-            return super().shouldProcess(frame)
-        return False
-    
+method shouldProcess*(this: AlwaysActionScriptCondition, frame: int64): bool {.discardable.} =
+        if this.isIsOn():
+            return procCall BasicProfileActionScriptCondition(this).shouldProcess(frame)
+        return false
 
-    def log(self) -> None:
-        self.logUtil.putF("Is On: " + str(self.isIsOn()), self, "log")
-# from java.util.HashMap import HashMap
-# from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
-# from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
-# from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.w3c.dom.Document import Document
-# from org.w3c.dom.Node import Node
-# from org.w3c.dom.NodeList import NodeList
+method log*(this: AlwaysActionScriptCondition) =
+        this.logUtilOfAlwaysActionScriptCondition.putF(jstr("Is On: ") & jstr(this.isIsOn()), this, "log")
 
+when declared(newAlwaysActionScriptConditionHook1):
+    newAlwaysActionScriptConditionHook1 = proc (node: Node): BasicProfileActionScriptCondition = newAlwaysActionScriptCondition(node)
+
+when declared(newAlwaysActionScriptConditionHook0):
+    newAlwaysActionScriptConditionHook0 = proc (): BasicProfileActionScriptCondition = newAlwaysActionScriptCondition()
 

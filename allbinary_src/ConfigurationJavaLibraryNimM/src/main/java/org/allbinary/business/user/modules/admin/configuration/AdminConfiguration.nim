@@ -1,110 +1,114 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2011 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2011 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.modules.admin.configuration
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/util/HashMap as HashMapModule
+export HashMapModule
+import org/allbinary/business/context/configuration/ContextConfigurationInterface as ContextConfigurationInterfaceModule
+export ContextConfigurationInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/business/user/modules/admin/configuration/AdminConfigurationInterface as AdminConfigurationInterfaceModule
+export AdminConfigurationInterfaceModule
 
-import threading
-from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface import AdminConfigurationInterface
+type
+    AdminConfiguration* = ref object of AdminConfigurationInterface
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        contextConfigurationInterface*: ContextConfigurationInterface
+
+proc newAdminConfiguration*(): AdminConfiguration
+proc newAdminConfiguration*(request: HttpServletRequest): AdminConfiguration
+proc newAdminConfiguration*(storeHashMap: HashMap): AdminConfiguration
+proc initAdminConfiguration*(this: AdminConfiguration)
+proc initAdminConfiguration*(this: AdminConfiguration, request: HttpServletRequest)
+proc initAdminConfiguration*(this: AdminConfiguration, storeHashMap: HashMap)
+method getFormData*(this: AdminConfiguration, storeHashMap: HashMap) {.base.}
+method write*(this: AdminConfiguration)
+method getContextConfigurationInterface*(this: AdminConfiguration): ContextConfigurationInterface {.discardable.}
+method setContextConfigurationInterface*(this: AdminConfiguration, contextConfigurationInterface: ContextConfigurationInterface)
+
+import org/allbinary/business/context/configuration/ContextConfiguration as ContextConfigurationModule
+export ContextConfigurationModule
+import org/allbinary/business/context/configuration/ContextConfigurationData as ContextConfigurationDataModule
+export ContextConfigurationDataModule
+import org/allbinary/business/context/configuration/ContextConfigurationDomDocumentMapping as ContextConfigurationDomDocumentMappingModule
+export ContextConfigurationDomDocumentMappingModule
+import org/allbinary/business/context/configuration/ContextConfigurationInterfaceFactory as ContextConfigurationInterfaceFactoryModule
+export ContextConfigurationInterfaceFactoryModule
+import org/allbinary/business/context/configuration/ContextConfigurationPathUtil as ContextConfigurationPathUtilModule
+export ContextConfigurationPathUtilModule
+import org/allbinary/logic/communication/http/request/RequestParams as RequestParamsModule
+export RequestParamsModule
+import org/allbinary/logic/control/crypt/file/CryptFileWriter as CryptFileWriterModule
+export CryptFileWriterModule
+import org/allbinary/business/user/modules/admin/configuration/AdminConfigurationData as AdminConfigurationDataModule
+export AdminConfigurationDataModule
 
 
-class AdminConfiguration(AdminConfigurationInterface):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.contextConfigurationInterface: ContextConfigurationInterface = None
-
-    def __init__(self, *args) -> None:
-        if len(args) == 0:
-            self._constructor0(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
-        elif len(args) == 1:
-            self._constructor1(*args)
+# Java field initializers run after the base initializer
+proc initFieldsAdminConfiguration(this: AdminConfiguration) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
     
+    discard
 
-    def _constructor0(self) -> None:
-        from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationData import AdminConfigurationData
-        from org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory import ContextConfigurationInterfaceFactory
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.contextConfigurationInterface = ContextConfigurationInterfaceFactory.getInstance().getInstance(AdminConfigurationData.CONTEXTNAME)
-    
+proc initAdminConfiguration*(this: AdminConfiguration) =
+        this.initFieldsAdminConfiguration()
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        this.contextConfigurationInterface = ContextConfigurationInterfaceFactory.getInstance().getInstance(AdminConfigurationData.CONTEXTNAME)
 
-    def _constructor1(self, request: HttpServletRequest) -> None:
-        from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.getFormData(RequestParams(request).toHashMap())
-    
+proc newAdminConfiguration*(): AdminConfiguration =
+    result = AdminConfiguration()
+    initAdminConfiguration(result)
 
-    def _constructor1(self, storeHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        self._init_fields()
-        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.getFormData(storeHashMap)
-    
+proc initAdminConfiguration*(this: AdminConfiguration, request: HttpServletRequest) =
+        this.initFieldsAdminConfiguration()
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        this.getFormData(newRequestParams(request).toHashMap())
 
-    # throws Exception
-    def getFormData(self, storeHashMap: HashMap) -> None:
-        from java.util.HashMap import HashMap
-        from org.allbinary.business.context.configuration.ContextConfiguration import ContextConfiguration
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        self.logUtil.putF(self.commonStrings.START, self, "getFormData")
-        self.setContextConfigurationInterface(ContextConfiguration(storeHashMap))
-    
+proc newAdminConfiguration*(request: HttpServletRequest): AdminConfiguration =
+    result = AdminConfiguration()
+    initAdminConfiguration(result, request)
 
-    # throws Exception
-    def write(self) -> None:
-        with self._lock:
-            return self._write_unlocked()
+proc initAdminConfiguration*(this: AdminConfiguration, storeHashMap: HashMap) =
+        this.initFieldsAdminConfiguration()
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        this.getFormData(storeHashMap)
 
-    def _write_unlocked(self) -> None:
-        from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationData import AdminConfigurationData
-        from org.allbinary.business.context.configuration.ContextConfigurationData import ContextConfigurationData
-        from org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
-        from org.allbinary.business.context.configuration.ContextConfigurationPathUtil import ContextConfigurationPathUtil
-        from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
-        contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping(self.getContextConfigurationInterface())
-        cryptFileWriter: CryptFileWriter = CryptFileWriter(ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
+proc newAdminConfiguration*(storeHashMap: HashMap): AdminConfiguration =
+    result = AdminConfiguration()
+    initAdminConfiguration(result, storeHashMap)
+
+method getFormData*(this: AdminConfiguration, storeHashMap: HashMap) {.base.} =
+        this.logUtil.putF(this.commonStrings.START, this, "getFormData")
+        this.setContextConfigurationInterface(ContextConfigurationInterface(JObject(newContextConfiguration(storeHashMap))))
+
+method write*(this: AdminConfiguration) =
+        var contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = newContextConfigurationDomDocumentMapping(this.getContextConfigurationInterface())
+        var cryptFileWriter: CryptFileWriter = newCryptFileWriter(ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
         cryptFileWriter.write(ContextConfigurationPathUtil.getAbPath(AdminConfigurationData.CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
-    
 
-    def getContextConfigurationInterface(self) -> ContextConfigurationInterface:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        return self.contextConfigurationInterface
-    
+method getContextConfigurationInterface*(this: AdminConfiguration): ContextConfigurationInterface {.discardable.} =
+        return this.contextConfigurationInterface
 
-    def setContextConfigurationInterface(self, contextConfigurationInterface: ContextConfigurationInterface) -> None:
-        from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-        self.contextConfigurationInterface = contextConfigurationInterface
-# from java.util.HashMap import HashMap
-# from javax.servlet.http.HttpServletRequest import HttpServletRequest
-# from org.allbinary.business.context.configuration.ContextConfiguration import ContextConfiguration
-# from org.allbinary.business.context.configuration.ContextConfigurationData import ContextConfigurationData
-# from org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
-# from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
-# from org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory import ContextConfigurationInterfaceFactory
-# from org.allbinary.business.context.configuration.ContextConfigurationPathUtil import ContextConfigurationPathUtil
-# from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+method setContextConfigurationInterface*(this: AdminConfiguration, contextConfigurationInterface: ContextConfigurationInterface) =
+        this.contextConfigurationInterface = contextConfigurationInterface
 

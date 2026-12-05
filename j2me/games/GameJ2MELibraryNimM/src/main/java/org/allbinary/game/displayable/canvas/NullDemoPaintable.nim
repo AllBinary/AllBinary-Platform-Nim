@@ -26,13 +26,15 @@ type
 proc newNullDemoPaintable*(): NullDemoPaintable
 method showGamePaintable*(this: NullDemoPaintable)
 
-var NullDemoPaintable_NULL_DEMO_PAINTABLEValue: NullDemoPaintable
-var NullDemoPaintable_NULL_DEMO_PAINTABLESet = false
+
+var NullDemoPaintable_NULL_DEMO_PAINTABLEStaticValue: NullDemoPaintable
+var NullDemoPaintable_NULL_DEMO_PAINTABLEStaticSet = false
 proc NULL_DEMO_PAINTABLEStatic*(t: typedesc[NullDemoPaintable]): NullDemoPaintable =
-    if not NullDemoPaintable_NULL_DEMO_PAINTABLESet:
-        NullDemoPaintable_NULL_DEMO_PAINTABLESet = true
-        NullDemoPaintable_NULL_DEMO_PAINTABLEValue = newNullDemoPaintable()
-    NullDemoPaintable_NULL_DEMO_PAINTABLEValue
+    if not NullDemoPaintable_NULL_DEMO_PAINTABLEStaticSet:
+        NullDemoPaintable_NULL_DEMO_PAINTABLEStaticSet = true
+        NullDemoPaintable_NULL_DEMO_PAINTABLEStaticValue = newNullDemoPaintable()
+    NullDemoPaintable_NULL_DEMO_PAINTABLEStaticValue
+
 
 proc initNullDemoPaintable*(this: NullDemoPaintable) =
     discard
@@ -43,4 +45,9 @@ proc newNullDemoPaintable*(): NullDemoPaintable =
 
 method showGamePaintable*(this: NullDemoPaintable) =
         discard
+
+when defined(jStaticCheck):
+    proc jStaticCheckNullDemoPaintable() {.used.} =
+        discard NullDemoPaintable.NULL_DEMO_PAINTABLEStatic
+
 

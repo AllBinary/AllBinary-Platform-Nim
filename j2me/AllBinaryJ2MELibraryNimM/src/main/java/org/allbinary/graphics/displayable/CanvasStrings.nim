@@ -43,6 +43,7 @@ type
 
 proc newCanvasStrings*(): CanvasStrings
 proc getInstance*(t: typedesc[CanvasStrings]): CanvasStrings {.discardable.}
+
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
 export BasicArrayListUtilModule
 
@@ -53,6 +54,7 @@ proc instance*(t: typedesc[CanvasStrings]): CanvasStrings =
         CanvasStrings_instanceSet = true
         CanvasStrings_instanceValue = newCanvasStrings()
     CanvasStrings_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsCanvasStrings(this: CanvasStrings) =
@@ -85,4 +87,10 @@ proc newCanvasStrings*(): CanvasStrings =
 
 proc getInstance*(t: typedesc[CanvasStrings]): CanvasStrings {.discardable.} =
         return CanvasStrings.instance
+
+when defined(jStaticCheck):
+    proc jStaticCheckCanvasStrings() {.used.} =
+        discard CanvasStrings.getInstance()
+        discard CanvasStrings.instance
+
 
